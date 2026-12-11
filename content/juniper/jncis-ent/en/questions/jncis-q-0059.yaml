@@ -1,0 +1,35 @@
+id: jncis-q-0059
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Verification must show identity, adjacency level, database level, and installed route for a new IS-IS router."
+question: "Which read set proves those layers?"
+options:
+  - { id: a, text: "show vlans, show spanning-tree bridge, show route martian" }
+  - { id: b, text: "show ospf neighbor, show bgp summary, show lacp interfaces" }
+  - { id: c, text: "show isis adjacency, show isis database, show route protocol isis" }
+  - { id: d, text: "show dhcp-snooping bindings, show arp inspection statistics, show firewall filter" }
+answer: [c]
+explanation:
+  correct: "IS-IS proof is level aware: adjacency shows level and state, database shows LSPs per level, and route shows installed level and metric. Those three reads separate identity, flooding, and installation faults."
+  wrong:
+    a: "VLAN, STP, and martian reads belong to other domains."
+    b: "OSPF, BGP, and LACP neighbours prove other protocols."
+    d: "DHCP and filter reads prove Layer 2 security, not IS-IS."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/concept/isis-configuring-understanding.html
+    title: "Understanding IS-IS Configuration (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["IS-IS"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/example/isis-multi-level.html
+    title: "Example: Configuring a Multi-Level IS-IS Topology (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Level 1"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

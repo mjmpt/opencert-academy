@@ -1,0 +1,16 @@
+id: pl300-q-0034
+exam: pl-300
+lang: pt-br
+scenario: "Novos autores de relatório continuam escolhendo colunas-chave auxiliares e tabelas de staging em um painel de campos bagunçado."
+question: "Qual etapa de finalização do modelo ajuda mais? (Escolha uma.)"
+options:
+  - { id: a, text: "Ordenar os campos alfabeticamente" }
+  - { id: b, text: "Publicar as tabelas de staging como relatórios" }
+  - { id: c, text: "Adicionar mais visuais para que os autores fiquem na página" }
+  - { id: d, text: "Renomear campos para a linguagem do negócio, adicionar descrições e ocultar chaves e auxiliares da visão de relatório" }
+explanation:
+  correct: "Nomeação limpa, descrições e internos ocultos tornam o painel de campos confiável e reduzem a seleção errada de campos."
+  wrong:
+    a: "A ordenação alfabética deixa nomes crípticos e auxiliares visíveis."
+    b: "Publicar tabelas de staging expõe internos aos públicos."
+    c: "Mais visuais não corrigem erros de seleção de campos."

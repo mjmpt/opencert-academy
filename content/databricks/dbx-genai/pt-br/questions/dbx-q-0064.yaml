@@ -1,0 +1,16 @@
+id: dbx-q-0064
+exam: dbx-genai
+lang: pt-br
+scenario: "Um agente executa uma ação de ferramenta dirigida por texto oculto em um documento recuperado."
+question: "Qual verificação de limite deve preceder a execução danosa da ferramenta?"
+options:
+  - { id: a, text: "Adicione um único filtro de segurança de saída e declare cada caminho de ataque coberto" }
+  - { id: b, text: "Coloque verificações gerenciadas e personalizadas em limites de entrada, recuperação, saída e ferramentas com ações declaradas" }
+  - { id: c, text: "Diga ao modelo no prompt para ignorar instruções ocultas em documentos" }
+  - { id: d, text: "Bloqueie cada padrão sensível mesmo onde mascaramento preserva ajuda legítima" }
+explanation:
+  correct: "Guardrails ficam em limites de confiança. Verificações gerenciadas cobrem conteúdo inseguro, jailbreaks, alucinações e dados sensíveis, enquanto regras personalizadas tratam danos locais como codinomes, cada um com ação declarada de bloquear ou mascarar."
+  wrong:
+    a: "Um filtro de saída perde injeção que já orientou recuperação e chamadas de ferramentas."
+    c: "Desejos de prompt são a defesa única mais fraca contra instruções vindas de documentos."
+    d: "Bloqueio geral quebra interações legítimas que mascaramento manteria seguras e úteis."

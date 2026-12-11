@@ -1,0 +1,31 @@
+id: cpa-q-0022
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A struct record is initialised in field order and then updated through a pointer."
+question: "What port value prints after this code?\n\n```cpp\nstruct Config { int port; int retries; bool enabled; };\nConfig cfg{9000, 2, false};\nConfig* ptr = &cfg;\nptr->port = 9001;\nstd::cout << cfg.port;\n```"
+options:
+  - { id: a, text: "9000" }
+  - { id: b, text: "9001" }
+  - { id: c, text: "2" }
+  - { id: d, text: "0" }
+answer: [b]
+explanation:
+  correct: "ptr designates cfg, so ptr->port assigns the cfg port member, and the dot read prints 9001."
+  wrong:
+    a: "9000 is the initialiser value before the pointer assignment overwrites the same member through arrow access."
+    c: "2 is the retries member, not the port member named in the assignment."
+    d: "0 is not stored in any member by this code."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: "Pointers (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["pointer is a variable that stores the memory address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

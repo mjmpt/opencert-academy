@@ -1,0 +1,16 @@
+id: a86-q-0040
+exam: hpe6-a86
+lang: es
+scenario: "Los puertos de acceso de una VLAN pasan tráfico local entre sí, pero ningún host de la VLAN puede llegar a otras subredes. La VLAN no tiene ninguna dirección SVI en el switch de enrutamiento local."
+question: "¿Qué reparación se requiere?"
+options:
+  - { id: a, text: "Elevar la tasa de broadcast en los puertos de acceso" }
+  - { id: b, text: "Mover la VLAN a la posición nativa en cada troncal" }
+  - { id: c, text: "Desactivar spanning tree para la VLAN" }
+  - { id: d, text: "Cree la interfaz VLAN con la dirección de gateway planificada donde el enrutamiento sea local" }
+explanation:
+  correct: "Los miembros locales sin un gateway SVI tienen switching pero ninguna salida enrutada. Crear la interfaz VLAN con la dirección planificada suministra el gateway donde el servicio de capa 3 es local."
+  wrong:
+    a: "Tasas de broadcast más altas no crean un gateway ni rutas."
+    b: "La ubicación nativa es para tráfico troncal sin etiquetar y no suministra direccionamiento de gateway."
+    c: "Desactivar el control de bucles arriesgaría tormentas sin añadir servicio enrutado."

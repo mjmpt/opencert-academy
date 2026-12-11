@@ -1,0 +1,16 @@
+id: a86-q-0015
+exam: hpe6-a86
+lang: es
+scenario: "Una VLAN nueva debe soportar 50 hosts hoy con margen de crecimiento, y la persona ingeniera debe elegir un prefijo desde el plan del sitio."
+question: "¿Qué elección de prefijo encaja con el requisito?"
+options:
+  - { id: a, text: "Una /27 que da 30 hosts utilizables" }
+  - { id: b, text: "Una /28 que da 14 hosts utilizables" }
+  - { id: c, text: "Una /26 que da 62 hosts utilizables" }
+  - { id: d, text: "Una /30 que da 2 hosts utilizables" }
+explanation:
+  correct: "Un bloque /26 da 64 direcciones y 62 hosts utilizables, lo cual cubre 50 hosts con un margen pequeño de crecimiento dentro de la subred."
+  wrong:
+    a: "Una /27 da solo 30 hosts utilizables, por debajo del requisito de 50 hosts."
+    b: "Una /28 da solo 14 hosts utilizables."
+    d: "Una /30 es un tamaño de enlace punto a punto con 2 direcciones utilizables."

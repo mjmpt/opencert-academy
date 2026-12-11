@@ -1,0 +1,17 @@
+id: pl300-q-0071
+exam: pl-300
+lang: de
+scenario: "Eine Prognoselinie wird in einer Besprechung als exakte Zahl für das nächste Quartal zitiert. Das Konfidenzband ist breit und der Verlauf umfasst sechs Wochen."
+question: "Welche zwei Reaktionen sind professionell? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Die Prognose auf fünf Jahre erweitern, um sicher zu wirken" }
+  - { id: b, text: "Das Band entfernen, damit die Folie sauberer aussieht" }
+  - { id: c, text: "Die Prognose als Bereich mit ihrem Horizont und Band zitieren" }
+  - { id: d, text: "Kennzeichnen, dass sechs Wochen ein dünner Verlauf für eine saisonale Prognose ist" }
+  - { id: e, text: "Den Wert der Mittellinie als zugesagtes Ziel veröffentlichen" }
+explanation:
+  correct: "Ehrliche Prognostik berichtet den Bereich und erkennt dünnen Verlauf an, statt eine modellierte Mitte als Versprechen zu präsentieren."
+  wrong:
+    a: "Längere Horizonte erweitern die Unsicherheit, statt sie zu entfernen."
+    b: "Das Band zu verstecken versteckt die Unsicherheit, die Lesende beurteilen müssen."
+    e: "Die Mittellinie ist eine Projektion, keine Zusage."

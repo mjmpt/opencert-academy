@@ -1,0 +1,31 @@
+id: a86-q-0023
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A monitoring design must collect interface counters every five minutes and also alert quickly when an uplink fails. The team debates polling and traps."
+question: "Which statement about SNMP behaviour is correct?"
+options:
+  - { id: a, text: "Traps are acknowledged and therefore replace polling entirely" }
+  - { id: b, text: "SNMPv2c community strings are encrypted like passwords" }
+  - { id: c, text: "Polling collects counters on request, while traps alert without acknowledgement and should trigger confirmation by poll" }
+  - { id: d, text: "SNMP polling uses TCP port 443 by default" }
+answer: [c]
+explanation:
+  correct: "Polling is request and response collection. Traps are single unacknowledged alerts, so a trap driven action is confirmed with a follow up poll."
+  wrong:
+    a: "Traps carry no acknowledgement mechanism, so polling remains necessary for reliable collection."
+    b: "Community strings travel in clear text in SNMPv1 and v2c, which is why v3 users are preferred."
+    d: "SNMP polling normally uses UDP port 161, with traps sent to UDP port 162."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc959.txt
+    title: "RFC 959, File Transfer Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["File Transfer Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

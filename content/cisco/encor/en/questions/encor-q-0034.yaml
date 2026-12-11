@@ -1,0 +1,31 @@
+id: encor-q-0034
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A workload keeps the same endpoint identifier after moving between data centers. Edge devices update which routing locator currently reaches that identifier. No host renumbering occurs."
+question: "Which protocol concept is described?"
+options:
+  - { id: a, text: "VXLAN flood and learn, because VTEPs flood broadcasts whenever a locator changes" }
+  - { id: b, text: "LISP separating stable endpoint identifiers from current routing locators through mapping" }
+  - { id: c, text: "HSRP virtual gateways, because locators move between active and standby routers" }
+  - { id: d, text: "PAT overload, because translated ports preserve identity across provider networks" }
+answer: [b]
+explanation:
+  correct: "LISP maintains EID to RLOC mappings. The identifier stays with the workload while tunnel routers encapsulate toward the current locator."
+  wrong:
+    a: "VXLAN learning is segment based data plane discovery. Locator mapping language points to LISP."
+    c: "First hop protocols move a virtual gateway role. They do not maintain workload identity mappings across sites."
+    d: "PAT distinguishes translated flows by ports at a boundary. It does not map endpoint identity to site locators."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6830.txt
+    title: "RFC 6830, The Locator/ID Separation Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Locator/ID Separation Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

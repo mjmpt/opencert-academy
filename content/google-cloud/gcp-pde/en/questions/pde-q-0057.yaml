@@ -1,0 +1,31 @@
+id: pde-q-0057
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Business units receive emailed customer extracts that go stale and land in personal drives beyond revocation reach."
+question: "Which internal sharing pattern replaces extracts?"
+options:
+  - { id: a, text: "BigQuery sharing listings referencing publisher assets queried in place" }
+  - { id: b, text: "Bigger email attachments with weekly refresh reminders" }
+  - { id: c, text: "Shared personal drives with informal naming rules" }
+  - { id: d, text: "Direct table grants to every analyst in every project" }
+answer: [a]
+explanation:
+  correct: "Referenced listings keep ownership current and revocable centrally because subscribers hold no copies."
+  wrong:
+    b: "Attachments remain stale copies outside publisher control."
+    c: "Personal drives cannot enforce revocation or freshness."
+    d: "Direct grants over expose columns and raw tables."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/analytics-hub-introduction
+    title: "Introduction to BigQuery sharing (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["sharing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

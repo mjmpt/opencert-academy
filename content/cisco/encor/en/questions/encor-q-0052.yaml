@@ -1,0 +1,31 @@
+id: encor-q-0052
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Syslog messages from three routers during one incident carry timestamps minutes apart. NTP associations show one router unsynchronized with a large offset while the others align with the collector."
+question: "What should be fixed before timeline correlation is trusted?"
+options:
+  - { id: a, text: "Increase syslog severity levels so timestamps become more precise automatically" }
+  - { id: b, text: "Replace PTP grandmasters because NTP offsets cannot affect log correlation" }
+  - { id: c, text: "Correct NTP source, reachability or authentication so the router synchronizes with small offset" }
+  - { id: d, text: "Reformat syslog messages to local time on each device independently" }
+answer: [c]
+explanation:
+  correct: "Log correlation requires synchronized clocks. The unsynchronized router association and offset must be repaired before its timeline can be compared with peers."
+  wrong:
+    a: "Severity describes importance, not clock accuracy."
+    b: "PTP is a separate precision protocol. The evidence names NTP association state."
+    d: "Independent local formats worsen correlation. Synchronized UTC based device time is the basis for comparison."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5905.txt
+    title: "RFC 5905, Network Time Protocol Version 4 (IETF)"
+    checked: 2026-12-10
+    expect: ["Network Time Protocol Version 4"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

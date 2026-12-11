@@ -1,0 +1,35 @@
+id: genl-q-0043
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An overnight fine tuning run is handed to you with an approved configuration and a runbook. Loss falls steadily, while held out evaluation scores regress twice in a row."
+question: "What does the runbook discipline require?"
+options:
+  - { id: a, text: "Apply the escalation rule at two evaluation regressions, stop or pause at checkpoint, and page the senior engineer with logs attached" }
+  - { id: b, text: "Celebrate falling training loss and let the run finish because loss proves progress" }
+  - { id: c, text: "Quietly lower the learning rate mid run to rescue the final checkpoint" }
+  - { id: d, text: "Delete the evaluation checks so the run completes without interruption" }
+answer: [a]
+explanation:
+  correct: "Falling training loss with regressing held out scores is the overfitting signature, and pre-set escalation thresholds exist to act on it."
+  wrong:
+    b: "Training loss alone cannot distinguish learning from memorisation, which held out scores exist to judge."
+    c: "Silent mid run changes destroy provenance and leave the resulting model indefensible."
+    d: "Removing checks protects the schedule by blinding the team to a deteriorating model."
+sources:
+  - url: https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html
+    title: "NVIDIA NeMo Framework Overview (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["nemo", "customization"]
+  - url: https://docs.nvidia.com/nemo/index.html
+    title: "NVIDIA NeMo Documentation (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["nemo"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sap-q-0032
+exam: sap-c03
+lang: es
+scenario: "Una API guarda las sesiones de usuarias en la base de datos relacional. Las lecturas de sesión dominan las consultas, las filas caducan de forma desigual, y las consultas de pago se ralentizan cuando el tráfico de sesiones sube."
+question: "¿Qué patrón de servicio encaja mejor para el almacenamiento de sesiones?"
+options:
+  - { id: a, text: "Mantener las sesiones como filas en la misma base de datos transaccional" }
+  - { id: b, text: "Usar un almacén clave valor como DynamoDB o una caché como ElastiCache dimensionada para búsquedas de sesión por identificador" }
+  - { id: c, text: "Guardar cada sesión como un objeto S3 descargado por solicitud" }
+  - { id: d, text: "Guardar las sesiones en archivos locales en cada instancia de aplicación" }
+explanation:
+  correct: "Las búsquedas por clave primaria con caducidad encajan en un almacén clave valor o caché diseñado para acceso por identificador, retirando el tráfico de sesiones de la base de datos transaccional."
+  wrong:
+    a: "Mantener las sesiones en el almacén transaccional preserva la contención descrita."
+    c: "Las descargas de objetos por solicitud añaden latencia y coste de solicitudes inadecuados para lecturas de sesión."
+    d: "Los archivos locales rompen el escalado horizontal y pierden sesiones al sustituir instancias."

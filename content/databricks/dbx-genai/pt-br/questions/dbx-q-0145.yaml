@@ -1,0 +1,16 @@
+id: dbx-q-0145
+exam: dbx-genai
+lang: pt-br
+scenario: "A permissão de uma fonte expira enquanto seus trechos ainda respondem perguntas."
+question: "Qual caminho operacional deve remover a fonte expirada das respostas?"
+options:
+  - { id: a, text: "Ingira fontes convenientes primeiro e consulte o jurídico depois de o corpus construído" }
+  - { id: b, text: "Trate permissão de leitura de uma fonte como permissão para exibi-la a clientes" }
+  - { id: c, text: "Mantenha proveniência desconhecida quando a qualidade do conteúdo parecer excelente" }
+  - { id: d, text: "Admita fontes por direitos registrados de cópia, indexação e exibição, com caminhos de retirada" }
+explanation:
+  correct: "O escopo da licença é um filtro de admissão. Base de direitos, usos permitidos, aprovador e expiração por fonte governam cópia no pipeline e exibição em respostas, com retirada com chave quando a permissão termina."
+  wrong:
+    a: "Revisão legal posterior descobre risco em escala de corpus depois que a cópia já aconteceu."
+    b: "Direitos de leitura e direitos de exibição ao cliente são usos permitidos distintos nos termos da fonte."
+    c: "Proveniência desconhecida não pode apoiar direitos auditáveis de indexação e citação."

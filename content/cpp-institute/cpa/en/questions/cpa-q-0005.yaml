@@ -1,0 +1,31 @@
+id: cpa-q-0005
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reorder check guards a division with a nonzero test in the same condition."
+question: "With denom equal to 0, what happens when this condition is evaluated?\n\n```cpp\nbool ok = (denom != 0 && total / denom > 2);\n```"
+options:
+  - { id: a, text: "The division runs and the result is undefined" }
+  - { id: b, text: "The condition is false and no division runs" }
+  - { id: c, text: "The condition is true because division by zero yields a large value" }
+  - { id: d, text: "The program prints 1 for ok" }
+answer: [b]
+explanation:
+  correct: "The left test is false, so logical AND short-circuits and the guarded division is skipped."
+  wrong:
+    a: "Short-circuit evaluation skips the right operand when the left test is false, so the division never runs."
+    c: "Integer division by zero is undefined, and here it is avoided entirely by the guard."
+    d: "ok stores false because the guard test failed; nothing is printed by this statement."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
+    title: "C++ built-in operators, precedence, and associativity (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["precedence", "associativity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

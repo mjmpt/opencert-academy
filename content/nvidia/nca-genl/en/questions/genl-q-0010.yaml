@@ -1,0 +1,35 @@
+id: genl-q-0010
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Retrieval for refund questions ranks an expired policy page above the current one. The model answers confidently from the expired text."
+question: "Where does the fault most likely sit, and what is the first fix?"
+options:
+  - { id: a, text: "In the LLM, which needs a larger pretraining run to remember newer policies" }
+  - { id: b, text: "In the prompt, which needs stronger wording telling the model to prefer recent text" }
+  - { id: c, text: "In the embedding dimension, which needs to increase until ranking improves" }
+  - { id: d, text: "In the corpus, which needs curation of expired versions plus date and owner metadata filters so current policy ranks for general queries" }
+answer: [d]
+explanation:
+  correct: "Expired content in the index is a dataset governance fault, fixed by curation and metadata filters before generation is blamed."
+  wrong:
+    a: "A larger model still answers from whichever chunks retrieval supplies, including expired ones."
+    b: "Prompt wording cannot reliably override ranking that surfaces the wrong chunk first."
+    c: "Vector size does not encode currency, and expired text remains expired at any dimension."
+sources:
+  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
+    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["embedding model", "vectors"]
+  - url: https://docs.nvidia.com/cuvs/getting-started/introduction/vector-database
+    title: "What Is a Vector Database? NVIDIA cuVS (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["vector database", "vector search"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

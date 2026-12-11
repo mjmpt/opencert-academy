@@ -1,0 +1,31 @@
+id: sscp-q-0066
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payroll workstation beacons every ten minutes to a rare destination overnight after a remote login, with an unknown process tree."
+question: "Which queue item deserves first attention?"
+options:
+  - { id: a, text: "Routine printer status alerts" }
+  - { id: b, text: "A corrected timesheet email" }
+  - { id: c, text: "The manager board report download" }
+  - { id: d, text: "The overnight payroll beacon pattern" }
+answer: [d]
+explanation:
+  correct: "Asset criticality, timing, rarity and unknown process context make the beacon the highest priority hint."
+  wrong:
+    a: "Printer status is lower impact and usually explainable."
+    b: "Corrected timesheets are normal business activity."
+    c: "The explained board download carries strong benign context."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "NIST SP 800-92, Guide to Computer Security Log Management (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Computer Security Log Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

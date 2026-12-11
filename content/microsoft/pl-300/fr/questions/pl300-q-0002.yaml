@@ -1,0 +1,17 @@
+id: pl300-q-0002
+exam: pl-300
+lang: fr
+scenario: "Une équipe doit actualiser des rapports depuis une base de données du réseau local pour 40 utilisateurs. L'actualisation doit survivre au correctif de n'importe quel serveur unique."
+question: "Quelles deux actions favorisent une actualisation fiable ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Enregistrer les informations d'identification de la source de données dans les paramètres du jeu de données publié" }
+  - { id: b, text: "Modifier les informations d'identification dans chaque fichier de rapport avant la publication" }
+  - { id: c, text: "Importer les données à la main chaque matin depuis Desktop" }
+  - { id: d, text: "Utiliser le mode de passerelle personnel sur le portable de l'analyste principal" }
+  - { id: e, text: "Installer la passerelle standard sur des serveurs fiables et les regrouper en cluster" }
+explanation:
+  correct: "Le mode de passerelle standard prend en charge les clusters pour la résilience, et les informations d'identification publiées se gèrent dans les paramètres du jeu de données du service."
+  wrong:
+    b: "Les fichiers de rapport ne portent pas le magasin d'informations d'identification du service utilisé par l'actualisation planifiée."
+    c: "Des importations manuelles du matin ne fournissent pas une actualisation planifiée fiable pour 40 utilisateurs."
+    d: "Le mode personnel dépend d'une seule personne et d'une seule machine, ce qui contredit l'exigence de résilience."

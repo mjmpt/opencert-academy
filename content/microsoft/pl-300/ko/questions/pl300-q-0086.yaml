@@ -1,0 +1,16 @@
+id: pl300-q-0086
+exam: pl-300
+lang: ko
+scenario: "동적 RLS는 로그인한 각 사용자를 영토 매핑 테이블과 자동으로 일치시킵니다."
+question: "식을 완성하십시오. DimUserRegion[UserEmail]과 ____()의 동등식은 로그인한 ID를 반환합니다."
+options:
+  - { id: a, text: "CUSTOMDATA" }
+  - { id: b, text: "SELECTEDVALUE" }
+  - { id: c, text: "USERPRINCIPALNAME" }
+  - { id: d, text: "USERNAME" }
+explanation:
+  correct: "USERPRINCIPALNAME은 동적 RLS의 매핑 테이블 행과 일치하는 데 사용하는 인증 사용자 ID를 반환합니다."
+  wrong:
+    a: "CUSTOMDATA는 표준 서비스 매핑 패턴이 아니라 임베드 사용자 지정 ID 시나리오를 담당합니다."
+    b: "SELECTEDVALUE는 로그인한 사용자가 아니라 선택된 구성원 하나를 반환합니다."
+    d: "USERNAME은 서비스 UPN 매핑 값과 일치하지 않는 도메인 스타일 ID를 반환할 수 있습니다."

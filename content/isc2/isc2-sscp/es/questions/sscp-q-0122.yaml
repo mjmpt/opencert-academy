@@ -1,0 +1,16 @@
+id: sscp-q-0122
+exam: isc2-sscp
+lang: es
+scenario: "Los sensores solo necesitan informar a un colector, las cámaras a un grabador, y los lectores de credenciales a un controlador."
+question: "¿Qué patrón de segmentación encaja?"
+options:
+  - { id: a, text: "Exposición a Internet por comodidad del proveedor" }
+  - { id: b, text: "Recursos compartidos de oficina montados en sensores" }
+  - { id: c, text: "Una VLAN IoT con todas las clases de dispositivos hablando libremente" }
+  - { id: d, text: "Rutas limitadas separadas con denegación por defecto fuera de los flujos documentados" }
+explanation:
+  correct: "Cada clase de dispositivo debe conservar solo los flujos que su función exige, impuestos entre zonas."
+  wrong:
+    a: "La exposición pública invita al compromiso de dispositivos limitados."
+    b: "Los recursos de oficina exceden las necesidades del sensor y amplían el impacto."
+    c: "Las rutas libres de dispositivo a dispositivo maximizan el movimiento lateral."

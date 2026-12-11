@@ -1,0 +1,31 @@
+id: jncis-q-0066
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-7.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "show bgp summary cycles a neighbour through Idle and Active without reaching Established. Logs show OPEN notifications."
+question: "Which layer should be debugged first?"
+options:
+  - { id: a, text: "AS path selection attributes" }
+  - { id: b, text: "Session establishment: TCP reachability, AS, authentication, and capabilities" }
+  - { id: c, text: "MED deterministic comparison" }
+  - { id: d, text: "Local preference values" }
+answer: [b]
+explanation:
+  correct: "Idle and Active cycling with OPEN notifications is a session layer fault. TCP port 179 reachability, peer AS, authentication, and capability matching clear before any selection attribute discussion is meaningful."
+  wrong:
+    a: "Selection attributes operate only on routes from established sessions."
+    c: "Deterministic MED orders comparisons among received paths, after establishment."
+    d: "Local preference is set by import policy on received routes, after establishment."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/bgp/topics/topic-map/bgp-peering-sessions.html
+    title: "BGP Peering Sessions (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["BGP Peering Sessions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: pmle-q-0055
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Several small models each run dedicated idle endpoints. Their traffic peaks rarely coincide, and total idle cost is high."
+question: "Which serving design best fits if neighbour surge isolation is tested?"
+options:
+  - { id: a, text: "Keep separate dedicated endpoints regardless of utilisation" }
+  - { id: b, text: "Share a deployment resource pool sized for combined peaks, load tested with simultaneous surges" }
+  - { id: c, text: "Delete the smallest models during quiet hours" }
+  - { id: d, text: "Move all models to batch scoring" }
+answer: [b]
+explanation:
+  correct: "Shared resource pools suit small models with complementary peaks when combined peak capacity and neighbour behaviour are load tested."
+  wrong:
+    a: "Dedicated idle endpoints preserve the utilisation waste in the scenario."
+    c: "Deleting models during quiet hours breaks callers that need them."
+    d: "Interactive models cannot move to batch windows without changing the product."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute
+    title: "Configure compute resources for inference (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Configure compute resources for inference"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api
+    title: "Deploy a model by using the gcloud CLI (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["Deploy a model by using the gcloud CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

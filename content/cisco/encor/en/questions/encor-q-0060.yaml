@@ -1,0 +1,31 @@
+id: encor-q-0060
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two PIM sparse mode domains each keep a local rendezvous point. Operators need each domain to learn active sources from the other domain without merging into one shared RP."
+question: "Which mechanism exchanges active source information between domains?"
+options:
+  - { id: a, text: "IGMP querier election, because queriers advertise sources to remote RPs" }
+  - { id: b, text: "HSRP tracking, because standby RPs synchronize through virtual gateways" }
+  - { id: c, text: "MSDP source active advertisements between RPs in separate PIM domains" }
+  - { id: d, text: "OSPF summarization, because area ranges carry multicast source state" }
+answer: [c]
+explanation:
+  correct: "MSDP connects rendezvous points across domains by advertising active sources. Each domain keeps its local RP function while learning remote source activity."
+  wrong:
+    a: "IGMP operates on receiver links for membership. It does not exchange inter domain source activity."
+    b: "First hop tracking moves gateway roles. It does not distribute multicast active sources."
+    d: "OSPF carries unicast routing reachability. Cross domain source discovery is MSDP role here."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3618.txt
+    title: "RFC 3618, Multicast Source Discovery Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Multicast Source Discovery Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

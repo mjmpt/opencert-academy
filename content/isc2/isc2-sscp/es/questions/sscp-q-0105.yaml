@@ -1,0 +1,16 @@
+id: sscp-q-0105
+exam: isc2-sscp
+lang: es
+scenario: "Los portátiles de aula pueden alcanzar un servidor de finanzas en una red plana. La docencia aún solo necesita Internet y plataformas de aprendizaje."
+question: "¿Qué cambio de diseño limita la alcanzabilidad?"
+options:
+  - { id: a, text: "Segmente los dispositivos de aula en una zona denegada de acceso directo a finanzas, con cruces filtrados" }
+  - { id: b, text: "Monitorice más de cerca la red plana" }
+  - { id: c, text: "Cambie el nombre del servidor de finanzas por un nombre oculto" }
+  - { id: d, text: "Solo contraseñas de aula más fuertes" }
+explanation:
+  correct: "La denegación por defecto de la segmentación retira rutas que monitorizar una red plana solo observaría."
+  wrong:
+    b: "Vigilar el tráfico prohibido es más débil que prevenir el cruce."
+    c: "Los nombres oscuros no imponen la política de zonas."
+    d: "La fuerza del inicio no retira las rutas de red no autorizadas."

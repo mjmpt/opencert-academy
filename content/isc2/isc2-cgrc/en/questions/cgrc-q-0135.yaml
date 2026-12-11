@@ -1,0 +1,31 @@
+id: cgrc-q-0135
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A partner feed extends the boundary and bypasses a logging control. The ticket calls it a minor integration. What categorization is correct?"
+question: "How should a boundary extending partner feed be categorized?"
+options:
+  - { id: a, text: "Minor change within parameters" }
+  - { id: b, text: "Emergency change by default" }
+  - { id: c, text: "Significant change requiring reassessment of affected controls and authorizer review" }
+  - { id: d, text: "Documentation only change" }
+answer: [c]
+explanation:
+  correct: "Boundary and flow changes alter risk posture and assessed controls. Significance follows authorization consequence, not code size."
+  wrong:
+    a: "Minor handling assumes approved parameters unchanged."
+    b: "Emergencies describe urgency, not significance."
+    d: "New flows need testing, not paperwork alone."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: a86-q-0040
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Access ports in a VLAN pass local traffic among themselves, but no host in the VLAN can reach other subnets. The VLAN has no SVI address on the local routing switch."
+question: "Which repair is required?"
+options:
+  - { id: a, text: "Raise the broadcast rate on access ports" }
+  - { id: b, text: "Move the VLAN to the native position on every trunk" }
+  - { id: c, text: "Disable spanning tree for the VLAN" }
+  - { id: d, text: "Create the VLAN interface with the planned gateway address where routing is local" }
+answer: [d]
+explanation:
+  correct: "Local members without an SVI gateway have switching but no routed exit. Creating the VLAN interface with the planned address supplies the gateway where Layer 3 service is local."
+  wrong:
+    a: "Higher broadcast rates do not create a gateway or routes."
+    b: "Native placement is for untagged trunk traffic and does not supply gateway addressing."
+    c: "Disabling loop control would risk storms without adding routed service."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB, Station and Media Access Control Connectivity Discovery (LLDP) (IEEE)"
+    checked: 2026-12-10
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

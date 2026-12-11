@@ -1,0 +1,16 @@
+id: a86-q-0062
+exam: hpe6-a86
+lang: es
+scenario: "Un diseño de capa 2 debe converger rápidamente tras un fallo de enlace ascendente con el núcleo como raíz. Los switches de acceso deberían conservar el comportamiento por defecto de prioridad."
+question: "¿Qué patrón de configuración de spanning tree encaja?"
+options:
+  - { id: a, text: "Fijar temporizadores heredados lentos en todas partes y la prioridad más alta en el núcleo" }
+  - { id: b, text: "Fije el modo MSTP en todo el dominio y la prioridad más baja en el núcleo designado, con valores por defecto en los switches de acceso" }
+  - { id: c, text: "Bloquear permanentemente todos los enlaces ascendentes redundantes sin elección" }
+  - { id: d, text: "Desactivar spanning tree y confiar en el hash LAG entre armarios" }
+explanation:
+  correct: "MSTP en todo el dominio o modos rápidos por VLAN con un núcleo deliberadamente con prioridad baja producen convergencia rápida hacia la raíz prevista, con los valores por defecto de acceso por encima de ella."
+  wrong:
+    a: "Los temporizadores lentos contradicen la convergencia rápida, y la prioridad más alta en el núcleo elegiría una raíz de acceso."
+    c: "Los enlaces ascendentes bloqueados permanentemente sin elección desperdician la intención del diseño redundante."
+    d: "Desactivar el control de bucles en caminos redundantes crea bucles de broadcast."

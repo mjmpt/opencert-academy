@@ -1,0 +1,35 @@
+id: genl-q-0058
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A summarizer improvement programme changes prompt, model, and retrieval index between cycles. Scores move in both directions, and nobody can attribute gains."
+question: "What refinement discipline is missing?"
+options:
+  - { id: a, text: "More frequent changes so improvements arrive faster" }
+  - { id: b, text: "A new evaluation set built after each cycle to match the latest outputs" }
+  - { id: c, text: "Selection of the best single anecdote from each cycle as proof" }
+  - { id: d, text: "A fixed evaluation yardstick with a failure taxonomy, one variable changed per cycle where possible, and full cost and latency reruns" }
+answer: [d]
+explanation:
+  correct: "Refinement requires a stable yardstick and attributable changes, with failures classified before fixes are attempted."
+  wrong:
+    a: "Rapid bundled changes make attribution impossible when scores move."
+    b: "Rebuilding the yardstick per cycle destroys comparability across cycles."
+    c: "Anecdotes demonstrate existence, not measured improvement over real traffic."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sap-q-0077
+exam: sap-c03
+lang: es
+scenario: "Los snapshots de instancias retiradas se acumularon durante años. Finanzas pregunta qué cargos de almacenamiento EBS pueden retirarse con seguridad."
+question: "¿Qué proceso identifica y retira el desperdicio sin borrar puntos necesarios de recuperación?"
+options:
+  - { id: a, text: "Inventariar volúmenes desadjuntos y snapshots envejecidos, aplicar políticas de caducidad alineadas con la retención, y probar restauraciones de puntos retenidos antes de eliminar" }
+  - { id: b, text: "Eliminar cada snapshot mayor de una semana" }
+  - { id: c, text: "Mantener todos los snapshots permanentemente ante incertidumbre futura" }
+  - { id: d, text: "Desactivar copias hasta entender el inventario" }
+explanation:
+  correct: "La caducidad alineada con la retención más la verificación de restauración retira el almacenamiento huérfano preservando puntos probados de recuperación."
+  wrong:
+    b: "La eliminación general joven puede destruir snapshots aún exigidos por objetivos de recuperación."
+    c: "La retención permanente paga puntos de recuperación que nadie ha validado ni necesita."
+    d: "Desactivar copias crea riesgo de recuperación para resolver un problema de informes."

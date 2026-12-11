@@ -1,0 +1,16 @@
+id: pl300-q-0052
+exam: pl-300
+lang: it
+scenario: "Gli interessati chiedono quale regione sia cresciuta più rapidamente negli ultimi diciotto mesi."
+question: "Quale famiglia visiva si conviene alla domanda di tendenza? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Grafico a torta della quota regionale" }
+  - { id: b, text: "Grafico a linee con il tempo sull'asse" }
+  - { id: c, text: "Scheda che mostra solo il totale dell'ultimo mese" }
+  - { id: d, text: "Tabella di ogni riga d'ordine" }
+explanation:
+  correct: "Una tendenza nel tempo appartiene a un asse temporale, che un grafico a linee fornisce per confrontare il movimento regionale."
+  wrong:
+    a: "Una torta mostra la composizione in un punto anziché il cambiamento nel tempo."
+    c: "Una singola scheda nasconde il movimento di diciotto mesi."
+    d: "Il dettaglio a livello di ordine seppellisce la tendenza regionale su cui chiede la domanda."

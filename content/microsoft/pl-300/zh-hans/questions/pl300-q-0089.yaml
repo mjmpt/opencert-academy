@@ -1,0 +1,17 @@
+id: pl300-q-0089
+exam: pl-300
+lang: zh-hans
+scenario: "财务模型通过文件夹链接共享，到达了意外承包商。"
+question: "哪两层治理在决策时本可帮助？（选择两项。）"
+options:
+  - { id: a, text: "最低权限工作区和应用受众，而非文件夹链接" }
+  - { id: b, text: "更大的画布尺寸" }
+  - { id: c, text: "报告中更多书签" }
+  - { id: d, text: "封面页预测线" }
+  - { id: e, text: "让处理规则可见的 Confidential 敏感度标签" }
+explanation:
+  correct: "分类标签标记敏感处理，限定范围的受众替代造成暴露的宽泛链接。"
+  wrong:
+    b: "画布尺寸不影响分类或访问。"
+    c: "书签不治理谁收到内容。"
+    d: "预测不控制分发或分类。"

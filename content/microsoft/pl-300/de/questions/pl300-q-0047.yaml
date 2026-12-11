@@ -1,0 +1,16 @@
+id: pl300-q-0047
+exam: pl-300
+lang: de
+scenario: "Performance Analyzer zeigt schnelle DAX-Abfragezeiten, aber eine sehr hohe Visual-Anzeigezeit auf einer dichten Matrix."
+question: "Wo konzentriert sich die Latenz? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Der Kalendertabelle fehlt eine Markierung" }
+  - { id: b, text: "Measure-Logik scannt die Faktentabelle" }
+  - { id: c, text: "Rendern und Anordnen vieler Visual-Zeilen" }
+  - { id: d, text: "Gateway-Anmeldeinformationen laufen ab" }
+explanation:
+  correct: "Hohe Anzeigezeit bei schnellen Abfragen weist auf Renderkosten des Visuals hin, etwa zu viele Zeilen zum Anordnen."
+  wrong:
+    a: "Datentabellen-Markierungen beeinflussen die Zeitintelligenz, nicht die Anzeigedauer."
+    b: "Das Scannen des Fakts würde als hohe DAX-Abfragedauer erscheinen."
+    d: "Probleme mit Anmeldeinformationen lassen die Aktualisierung fehlschlagen, statt das Rendern zu verlangsamen."

@@ -1,0 +1,34 @@
+id: pmle-q-0063
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-5.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A workflow coordinator is proposed to sequence validation, pipeline start, owner notifications and follow up tasks around ML runs."
+question: "Which two coordinator rules keep ownership clean?"
+options:
+  - { id: a, text: "The coordinator starts, observes and reports, while pipeline stages retain ML quality authority" }
+  - { id: b, text: "The coordinator reimplements training inside workflow steps" }
+  - { id: c, text: "One generic failure message goes to a shared channel for all faults" }
+  - { id: d, text: "Alerts route by failure owner with run and artefact identifiers" }
+answer: [a, d]
+explanation:
+  correct: "Thin coordinators own operational choreography, pipelines own lifecycle gates, and routed alerts give each failure owner actionable evidence."
+  wrong:
+    b: "Reimplementing training in the coordinator splits ownership and gate authority."
+    c: "Generic unrouted alerts train owners to ignore failures."
+sources:
+  - url: https://docs.cloud.google.com/workflows/docs/overview
+    title: "Workflows overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Workflows overview"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction
+    title: "Introduction to Gemini Enterprise Agent Platform Pipelines (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Gemini Enterprise Agent Platform Pipelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

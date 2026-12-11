@@ -1,0 +1,35 @@
+id: dbx-q-0102
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Each environment rebuilds the chain and behaves slightly differently at launch."
+question: "Why does rebuilding per environment undermine the release?"
+options:
+  - { id: a, text: "Deploy experiment run artefacts by copying run identifiers into serving steps" }
+  - { id: b, text: "Rebuild the model per environment instead of promoting registered versions" }
+  - { id: c, text: "Register the artefact under a governed Unity Catalog name and deploy versions through aliases" }
+  - { id: d, text: "Register into a personal schema any workspace user can replace freely" }
+answer: [c]
+explanation:
+  correct: "Registration publishes a governed model identity with immutable versions. Aliases drive promotion and rollback, catalog privileges govern the lifecycle, and lineage ties production to producing evidence."
+  wrong:
+    a: "Run identifiers are development references without governance, placement, or promotion discipline."
+    b: "Rebuilds invalidate the evaluated artefact and multiply deployment drift per environment."
+    d: "Personal placement recreates notebook chaos with catalog branding."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow/models/
+    title: "Log, load, and register MLflow models (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Python MLflow models", "Unity Catalog"]
+  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/
+    title: "What is Unity Catalog (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Unity Catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

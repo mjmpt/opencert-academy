@@ -1,0 +1,16 @@
+id: sscp-q-0143
+exam: isc2-sscp
+lang: es
+scenario: "Las construcciones de contenedores descargan imágenes base públicas a diario, se ejecutan como root, montan directorios del host e incorporan secretos de base de datos en capas."
+question: "¿Qué fallos de contenedores se combinan aquí?"
+options:
+  - { id: a, text: "Las convenciones de nombres de contenedores" }
+  - { id: b, text: "Solo que la base de datos es demasiado pequeña" }
+  - { id: c, text: "Procedencia de imagen no confiable, privilegio excesivo de ejecución, montajes peligrosos y secretos en imágenes" }
+  - { id: d, text: "La disponibilidad del registro de noche" }
+explanation:
+  correct: "La seguridad de contenedores debe gobernar a la vez la procedencia de la cadena de suministro, el privilegio mínimo de ejecución, los montajes y el manejo de secretos."
+  wrong:
+    a: "Los nombres no conceden ni limitan la autoridad de ejecución."
+    b: "El tamaño no explica los fallos de privilegio ni de procedencia."
+    d: "El momento de disponibilidad es secundario frente a la confianza en el código descargado."

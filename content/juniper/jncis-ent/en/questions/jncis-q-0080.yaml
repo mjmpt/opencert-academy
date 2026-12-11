@@ -1,0 +1,31 @@
+id: jncis-q-0080
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-9.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Three switches are cabled with Virtual Chassis ports and configured from one chassis wide view. A member containing an uplink fails, and ports on surviving members keep the logical switch running."
+question: "What does the Virtual Chassis provide here?"
+options:
+  - { id: a, text: "Gateway redundancy for hosts" }
+  - { id: b, text: "Fast failure detection for adjacencies" }
+  - { id: c, text: "Link bundle negotiation" }
+  - { id: d, text: "One logical managed switch with member roles and a backup Routing Engine" }
+answer: [d]
+explanation:
+  correct: "A Virtual Chassis interconnects member switches into one logical switch managed as a single entity, with master and backup Routing Engine roles and Virtual Chassis ports between members. Surviving members continue forwarding logical interfaces after a member loss."
+  wrong:
+    a: "Gateway redundancy between routed interfaces is VRRP."
+    b: "Fast detection is BFD, bound to protocol adjacencies."
+    c: "Bundle negotiation is LACP inside aggregated interfaces."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/virtual-chassis/index.html
+    title: "Virtual Chassis User Guide for Switches (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Virtual Chassis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dbx-q-0118
+exam: dbx-genai
+lang: pt-br
+scenario: "Executivos sofrem respostas interativas lentas enquanto avaliação em lote satura o endpoint."
+question: "Como contenção interativa e em lote em um endpoint deve ser resolvida?"
+options:
+  - { id: a, text: "Copie uma configuração de tutorial inalterada depois que o corpus dobrar" }
+  - { id: b, text: "Prometa atualidade em tempo real sobre um padrão de sincronização noturno" }
+  - { id: c, text: "Corte filtros e colunas exigidos para reduzir a conta sem análise funcional" }
+  - { id: d, text: "Configure contagem, cadência de sincronização, capacidade de endpoint e direcionadores de custo juntos com trocas declaradas" }
+explanation:
+  correct: "Contagem de embeddings, frequência de atualização, latência e custo interagem. Contagens vêm de volume de fragmentos e dimensão, padrões de sincronização combinam com cadência, capacidade protege orçamentos interativos e cada direcionador de custo, incluindo reconstruções, é listado."
+  wrong:
+    a: "Configurações de tutorial ignoram contagens, cadência e orçamentos atuais neste espaço de trabalho."
+    b: "Promessas de atualidade devem corresponder à janela de padrão de sincronização realmente configurada."
+    c: "Excluir função exigida não é configuração de custo, é corte de escopo."

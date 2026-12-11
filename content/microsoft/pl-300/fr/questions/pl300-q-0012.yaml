@@ -1,0 +1,16 @@
+id: pl300-q-0012
+exam: pl-300
+lang: fr
+scenario: "Les totaux sont gonflés après le chargement. Le profilage montre que la clé candidate CustomerID se répète dans l'extraction de dimension client."
+question: "Que faut-il faire avant la modélisation ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Construire une relation plusieurs à plusieurs pour absorber les doublons" }
+  - { id: b, text: "Supprimer les doublons sur la clé candidate complète dans Power Query" }
+  - { id: c, text: "Additionner les doublons dans une mesure" }
+  - { id: d, text: "Masquer la table de dimension dans la vue du rapport" }
+explanation:
+  correct: "Les membres de dimension dupliqués brisent la promesse d'une ligne par clé, si bien que la déduplication sur la clé complète doit avoir lieu dans la requête."
+  wrong:
+    a: "Le traitement plusieurs à plusieurs ne répare pas une dimension qui devrait détenir une ligne par membre."
+    c: "Additionner les doublons dans DAX masque un défaut de chargement."
+    d: "Masquer la table laisse les clés dupliquées dans le modèle."

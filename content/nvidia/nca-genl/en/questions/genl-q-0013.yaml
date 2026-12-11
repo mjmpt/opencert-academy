@@ -1,0 +1,35 @@
+id: genl-q-0013
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A churn classifier uses a feature recording whether a refund was issued last week. Training accuracy looks outstanding, but production predictions disappoint."
+question: "What is the most likely defect?"
+options:
+  - { id: a, text: "Underfitting, because the model has too few features to capture churn patterns" }
+  - { id: b, text: "Feature leakage, because the refund flag uses information arising after the decision point it claims to predict" }
+  - { id: c, text: "Cross validation, because rotating folds inflated the estimate unfairly" }
+  - { id: d, text: "A missing majority class baseline in the evaluation report" }
+answer: [b]
+explanation:
+  correct: "Features derived from outcomes leak the future into training and inflate scores that collapse when the feature is unavailable at decision time."
+  wrong:
+    a: "The failure signature is inflated offline scores, not uniformly low scores from an undersized model."
+    c: "Cross validation estimates generalisation honestly and does not create leakage in a feature."
+    d: "A missing baseline weakens reporting, but it does not explain the train to production accuracy collapse."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

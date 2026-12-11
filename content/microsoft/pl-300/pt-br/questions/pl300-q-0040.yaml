@@ -1,0 +1,16 @@
+id: pl300-q-0040
+exam: pl-300
+lang: pt-br
+scenario: "Uma medida de participação regional usa ALL em toda a dimensão de cliente no denominador. Participações trimestrais agora ignoram também o segmentador de Ano."
+question: "O que deu errado? (Escolha uma.)"
+options:
+  - { id: a, text: "ALL na tabela limpou filtros relacionados ao ano que fluem pela dimensão, excedendo o escopo pretendido" }
+  - { id: b, text: "O numerador precisa de VALUES em vez de SUM" }
+  - { id: c, text: "DIVIDE deve ser substituído pelo operador barra" }
+  - { id: d, text: "A tabela de calendário deve ser excluída" }
+explanation:
+  correct: "Limpar a tabela inteira remove mais filtros que a única coluna Region que a medida pretendia ignorar."
+  wrong:
+    b: "A soma do numerador está correta; o escopo do denominador é o defeito."
+    c: "A escolha do operador não explica filtros de ano sendo limpos."
+    d: "O calendário não tem relação com o escopo amplo de ALL na dimensão."

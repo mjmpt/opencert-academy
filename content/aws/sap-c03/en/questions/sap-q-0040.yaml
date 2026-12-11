@@ -1,0 +1,31 @@
+id: sap-q-0040
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An SCP denies an action, but a developer with a broad Allow policy still expects access and proposes adding another Allow policy in the workload account to override it."
+question: "How will the request actually behave?"
+options:
+  - { id: a, text: "Access is allowed because the newest Allow policy wins" }
+  - { id: b, text: "Access remains denied because an SCP cap and any explicit deny cannot be overridden by an identity Allow" }
+  - { id: c, text: "Access is allowed only from the management account" }
+  - { id: d, text: "The SCP is ignored for roles created after it was attached" }
+answer: [b]
+explanation:
+  correct: "Effective permissions are the intersection with caps, and explicit denies win, so adding an allow inside the account cannot override the organisation cap."
+  wrong:
+    a: "Allows do not override caps or explicit denies in policy evaluation."
+    c: "Management account context does not create a bypass for workload principals."
+    d: "SCPs apply to principals in scope regardless of when the role was created."
+sources:
+  - url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+    title: "Service control policies (AWS Organizations)"
+    checked: 2026-12-10
+    expect: ["service control polic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

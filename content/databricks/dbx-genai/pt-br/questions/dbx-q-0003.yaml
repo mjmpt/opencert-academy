@@ -1,0 +1,16 @@
+id: dbx-q-0003
+exam: dbx-genai
+lang: pt-br
+scenario: "Tickets-limite com informação ausente recebem valores de prioridade inventados em vez do comportamento de reserva combinado."
+question: "Qual prática trata melhor tickets em que um campo obrigatório não pode ser determinado?"
+options:
+  - { id: a, text: "Peça que o modelo tome cuidado e retorne um parágrafo curto que o fluxo consiga interpretar" }
+  - { id: b, text: "Liste os campos obrigatórios em prosa, sem exemplo e sem valores permitidos" }
+  - { id: c, text: "Especifique campos nomeados com valores permitidos e um objeto de exemplo, e depois valide a resposta em código" }
+  - { id: d, text: "Aceite a explicação mais longa como resposta e remova a pontuação antes de analisar" }
+explanation:
+  correct: "Uma resposta formatada é um contrato com seu consumidor. Campos nomeados, valores enumerados, um exemplo concreto e validação em código tornam a conformidade testável, enquanto pedidos em prosa deixam a análise ao acaso."
+  wrong:
+    a: "Prosa curta convida o parser a adivinhar a estrutura pela redação, o que quebra na próxima resposta."
+    b: "Nomes de campos sem valores permitidos ainda permitem categorias inventadas e chaves extras."
+    d: "Explicações longas enterram o registro e remover pontuação não recupera campos ausentes."

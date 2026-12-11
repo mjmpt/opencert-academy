@@ -1,0 +1,31 @@
+id: sscp-q-0040
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Valid contractor assertions reach the portal, yet a contractor technician also gains finance exports through a broad portal group mapping."
+question: "Which separation failed?"
+options:
+  - { id: a, text: "Authentication at the home provider" }
+  - { id: b, text: "Authorisation mapping at the relying service" }
+  - { id: c, text: "Network cable quality to the plant" }
+  - { id: d, text: "Portal password reset wording" }
+answer: [b]
+explanation:
+  correct: "The plant service must map asserted claims to least privilege local roles and deny finance reach."
+  wrong:
+    a: "Home authentication proved identity correctly as stated."
+    c: "Cabling does not grant application exports."
+    d: "Reset wording does not create finance authorisation."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    title: "NIST SP 800-63B, Digital Identity Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

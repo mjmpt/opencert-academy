@@ -1,0 +1,16 @@
+id: pl300-q-0004
+exam: pl-300
+lang: it
+scenario: "Un report usa valori operativi quasi in tempo reale che devono riflettere l'origine nel momento in cui un elemento visivo viene renderizzato. Il volume dei dati è troppo grande per l'importazione."
+question: "Completi il nome della modalità: il report usa l'archiviazione ____ in modo che ciascun elemento visivo interroghi l'origine in tempo reale."
+options:
+  - { id: a, text: "Import" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Live connection" }
+  - { id: d, text: "Composite based" }
+explanation:
+  correct: "DirectQuery invia la query dell'elemento visivo all'origine in tempo reale anziché leggere una copia importata, il che corrisponde ai requisiti di freschezza e scala."
+  wrong:
+    a: "Import legge un'istantanea copiata dall'ultimo aggiornamento, non valori in tempo reale."
+    c: "Una connessione live presenta un modello semantico remoto anziché interrogare questa origine per ciascun elemento visivo."
+    d: "Composite non è il nome della modalità live per tabella qui richiesto."

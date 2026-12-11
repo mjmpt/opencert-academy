@@ -1,0 +1,35 @@
+id: pmle-q-0019
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Analysts prototype on production tables from personal notebook accounts outside the project, pasting results into chat."
+question: "What is the main governance problem?"
+options:
+  - { id: a, text: "Data access and sharing escape project controls and audit" }
+  - { id: b, text: "Notebooks always run too slowly" }
+  - { id: c, text: "Charts cannot be exported from notebooks" }
+  - { id: d, text: "BigQuery tables cannot be read from notebooks" }
+answer: [a]
+explanation:
+  correct: "Managed notebook environments inside the project keep identity, access and sharing under project controls."
+  wrong:
+    b: "Performance is not the core governance fault."
+    c: "Export mechanics do not address access control."
+    d: "Project notebooks can read BigQuery under proper identity."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction
+    title: "Introduction to Agent Platform Workbench (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Agent Platform Workbench"]
+  - url: https://docs.cloud.google.com/colab/docs/introduction
+    title: "Introduction to Colab Enterprise (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Colab Enterprise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

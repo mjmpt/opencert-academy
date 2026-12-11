@@ -1,0 +1,16 @@
+id: jsa-q-0024
+exam: jsa
+lang: es
+scenario: "Un ticket hereda de un registro base y el código pregunta si una instancia hija es también un registro base."
+question: "Para `class Child extends Base {}`, ¿qué da `new Child() instanceof Base`?"
+options:
+  - { id: a, text: "false, porque las cadenas de prototype no están relacionadas" }
+  - { id: b, text: "true solo tras una asignación manual de prototype" }
+  - { id: c, text: "Un error, porque clases sin relación no se pueden probar" }
+  - { id: d, text: "true" }
+explanation:
+  correct: "Las instancias de una subclase se encuentran en la cadena de prototypes del padre, así que la prueba es true."
+  wrong:
+    a: "`extends` vincula las cadenas, así que ambas clases están relacionadas."
+    b: "No hace falta asignación manual; el vínculo viene de `extends`."
+    c: "`instanceof` puede probar clases relacionadas sin lanzar error."

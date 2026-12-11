@@ -1,0 +1,16 @@
+id: dbx-q-0056
+exam: dbx-genai
+lang: pt-br
+scenario: "Usuários perguntam sobre taxas premium do mês passado supondo que o assistente conhece envios de formulário deles."
+question: "Qual desenho de aumento resolve melhor perguntas elípticas de usuários?"
+options:
+  - { id: a, text: "Peça ao modelo inferir conta, nível e período pelo tom da pergunta" }
+  - { id: b, text: "Resolva campos, termos e intenção em código em contexto rotulado com filtros de direitos" }
+  - { id: c, text: "Cole todo o formulário enviado e a conversa anterior em cada prompt" }
+  - { id: d, text: "Recupere primeiro e resolva referências vagas apenas se respostas parecerem genéricas" }
+explanation:
+  correct: "Perguntas elípticas precisam de referentes resolvidos antes da recuperação. Campos de formulário, termos extraídos e intenção detectada se tornam fatos rotulados de prompt e filtros de recuperação, com esclarecimento quando a resolução falha."
+  wrong:
+    a: "O tom não carrega informação confiável de conta, região ou nível para o modelo inferir."
+    c: "Despejos brutos desperdiçam orçamento e vazam contexto entre usuários e conversas."
+    d: "Recuperar antes da resolução busca evidência de nível errado que prompts posteriores não podem desver."

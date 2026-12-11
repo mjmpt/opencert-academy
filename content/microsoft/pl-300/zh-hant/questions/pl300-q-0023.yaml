@@ -1,0 +1,16 @@
+id: pl300-q-0023
+exam: pl-300
+lang: zh-hant
+scenario: "分析人員必須稽核沒有相符維度列的事實列，同時不改變事實資料表。"
+question: "下列哪種加入種類只列出未相符的事實列？（請選一項。）"
+options:
+  - { id: a, text: "Full outer join" }
+  - { id: b, text: "Inner join" }
+  - { id: c, text: "Right outer join" }
+  - { id: d, text: "Left anti join" }
+explanation:
+  correct: "left anti join 只傳回右側查無相符項的左表列，這正是孤兒稽核的樣式。"
+  wrong:
+    a: "Full outer 保留兩側的列，包括相符列。"
+    b: "Inner 只傳回相符列，與稽核需求相反。"
+    c: "Right outer 保留所有查詢列與相符事實，而非孤兒事實。"

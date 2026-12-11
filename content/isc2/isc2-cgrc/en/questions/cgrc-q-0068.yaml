@@ -1,0 +1,31 @@
+id: cgrc-q-0068
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Design standards for logging are offered as proof logging operated for twelve months. No logs or review records exist. What evidence mismatch is present?"
+question: "What mismatch do standards show for operation claims?"
+options:
+  - { id: a, text: "Too many documents supplied" }
+  - { id: b, text: "Missing vendor certificates" }
+  - { id: c, text: "Incorrect filing order" }
+  - { id: d, text: "Design proof is offered where operating proof is required" }
+answer: [d]
+explanation:
+  correct: "Standards prove expected design. Twelve months of operation needs dated logs, review actions and system records from the period."
+  wrong:
+    a: "Volume does not cure category mismatch."
+    b: "Certificates do not prove local operation."
+    c: "Filing order is not the evidentiary defect."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

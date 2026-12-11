@@ -1,0 +1,31 @@
+id: cgrc-q-0044
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A reviewer proposes removing quarterly account review and calls it a parameter frequency change to zero. What is the correct classification?"
+question: "How is removing account review entirely classified?"
+options:
+  - { id: a, text: "A routine parameter setting" }
+  - { id: b, text: "An overlay decision" }
+  - { id: c, text: "A documentation edit" }
+  - { id: d, text: "A deviation changing the compliance claim, needing risk acceptance" }
+answer: [d]
+explanation:
+  correct: "Setting a review frequency is tailoring. Removing the duty entirely renegotiates the requirement and needs accountable acceptance."
+  wrong:
+    a: "Zero frequency removes the control, not its setting."
+    b: "Overlays add or strengthen duties."
+    c: "Edits do not change acceptance authority needed."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/b/final
+    title: "SP 800-53B, Control Baselines for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["baselines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

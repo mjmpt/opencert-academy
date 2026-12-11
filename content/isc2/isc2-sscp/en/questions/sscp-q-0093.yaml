@@ -1,0 +1,31 @@
+id: sscp-q-0093
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A browser warns a portal certificate is expired and issued for another name. Staff click through to meet an ordering deadline."
+question: "What do the warnings indicate?"
+options:
+  - { id: a, text: "Proof the portal is faster than alternatives" }
+  - { id: b, text: "A healthy trust chain needing no ownership" }
+  - { id: c, text: "Encryption making identity checks unnecessary" }
+  - { id: d, text: "Validation failures for dates and name binding that must be resolved, not bypassed" }
+answer: [d]
+explanation:
+  correct: "Expiry and name mismatch break certificate validation, so the underlined binding cannot be trusted as presented."
+  wrong:
+    a: "Speed does not cure validation failure."
+    b: "Expired wrong name certificates are not a healthy chain."
+    c: "Encryption without identity can reach an impostor."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5280.txt
+    title: "RFC 5280, Internet X.509 PKI Certificate Profile (IETF)"
+    checked: 2026-12-10
+    expect: ["Public Key Infrastructure Certificate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cpa-q-0019
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.6]
+type: fill
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Checked access is requested at index 9 for a string of size 4."
+question: "Type the exception type thrown by at for that access, written as its qualified standard name without angle brackets."
+options:
+  - { id: a, text: "std::out_of_range" }
+  - { id: b, text: "std::range_error" }
+  - { id: c, text: "std::runtime_error" }
+  - { id: d, text: "segfault" }
+answer: [a]
+explanation:
+  correct: "at performs bounds checking and throws std::out_of_range when the index is beyond the valid range."
+  wrong:
+    b: "std::range_error is a different standard exception and is not the type thrown by string at."
+    c: "The checked access failure is reported as out_of_range, a logic error type, not runtime_error."
+    d: "A segfault is a crash outcome, not an exception type, and at checks the index before accessing storage."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/basic-concepts-cpp
+    title: "Basic Concepts (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["main function and command-line arguments", "C++ type system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

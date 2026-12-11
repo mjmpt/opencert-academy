@@ -1,0 +1,16 @@
+id: sscp-q-0137
+exam: isc2-sscp
+lang: es
+scenario: "Un sistema de reservas pasa a servicios en la nube de infraestructura. El proveedor asegura hosts e instalaciones, mientras el arrendatario fija contraseñas de invitados y reglas de firewall."
+question: "¿Qué deber permanece en el arrendatario?"
+options:
+  - { id: a, text: "Sistemas invitados, identidades, reglas de red y configuración de datos" }
+  - { id: b, text: "Las cerraduras físicas del centro de datos" }
+  - { id: c, text: "El parcheo del hipervisor por el arrendatario" }
+  - { id: d, text: "Ninguno, porque alquilar significa propiedad del proveedor" }
+explanation:
+  correct: "Los modelos de infraestructura dejan la configuración del arrendatario y los deberes sobre datos en el cliente."
+  wrong:
+    b: "Las cerraduras de instalaciones son responsabilidades del proveedor."
+    c: "Los arrendatarios no parchean el hipervisor del proveedor en este modelo."
+    d: "Los deberes del arrendatario persisten pese a los controles de plataforma del proveedor."

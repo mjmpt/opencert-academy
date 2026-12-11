@@ -1,0 +1,16 @@
+id: dbx-q-0019
+exam: dbx-genai
+lang: pt-br
+scenario: "Um pedido precisa de negociação aberta entre sistemas internos desconhecidos com lógica personalizada em cada etapa."
+question: "Qual pedido deve permanecer em código personalizado em vez de qualquer construtor delimitado?"
+options:
+  - { id: a, text: "Use o construtor conversacional para todos os pedidos porque chat parece familiar aos usuários" }
+  - { id: b, text: "Construa um supervisor para extração por esquema para que especialistas coordenem valores de campos" }
+  - { id: c, text: "Use extração para o chat de suporte porque linhas estruturadas são mais fáceis de analisar" }
+  - { id: d, text: "Combine formato da saída com o construtor: respostas de chat citadas, especialistas coordenados ou extração por esquema" }
+explanation:
+  correct: "Construtores são selecionados pelo formato da saída e pelas necessidades de coordenação. Conversa citada serve a Knowledge Assistant, delegação entre especialistas serve a um supervisor e campos definidos em volume servem a Information Extraction. Necessidades de esquema e coordenação prevalecem sobre familiaridade com a interface."
+  wrong:
+    a: "Familiaridade com chat não transforma trabalho de conjunto de dados em conversa nem fornece um esquema."
+    b: "Saídas de extração são tabelas de campos, então um supervisor adiciona roteamento sem produzir o conjunto de dados."
+    c: "Usuários de suporte precisam de respostas citadas em conversa, e não de linhas que devem montar sozinhos."

@@ -1,0 +1,31 @@
+id: encor-q-0037
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An exam stem names VNI values, VTEP addresses, UDP encapsulation and unknown unicast flooding inside tenant segments. Students must select the network virtualization concept without LISP mapping vocabulary."
+question: "Which concept matches the named fields?"
+options:
+  - { id: a, text: "LISP map server registration, because VNIs are exchanged as EID advertisements" }
+  - { id: b, text: "HSRP priority election, because VTEPs elect active gateways per segment" }
+  - { id: c, text: "VXLAN overlay carrying tenant Ethernet frames over an IP underlay between VTEPs" }
+  - { id: d, text: "MPLS VPN route targets, because VNI values are route distinguishers" }
+answer: [c]
+explanation:
+  correct: "VXLAN identifies tenant segments with VNIs and carries frames between VTEPs over UDP/IP. Flooding behavior for unknown destinations is part of the basic model."
+  wrong:
+    a: "LISP registrations map EIDs to RLOCs. VNI and VTEP language describes VXLAN encapsulation."
+    b: "Gateway election does not define VTEP encapsulation or segment flooding."
+    d: "Route distinguishers belong to VPN address uniqueness. VNI is a VXLAN segment identifier."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7348.txt
+    title: "RFC 7348, VXLAN (IETF)"
+    checked: 2026-12-10
+    expect: ["Virtual eXtensible Local Area Network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

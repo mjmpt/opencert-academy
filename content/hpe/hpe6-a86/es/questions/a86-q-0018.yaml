@@ -1,0 +1,16 @@
+id: a86-q-0018
+exam: hpe6-a86
+lang: es
+scenario: "Un inicio de sesión de aplicación falla tras un ping enrutado correcto. El registro del firewall muestra una respuesta reset desde el puerto del servidor durante el establecimiento de la conexión."
+question: "¿Qué interpretación de transporte coincide con un reset durante el establecimiento?"
+options:
+  - { id: a, text: "El paquete se perdió en un enlace de fibra por debajo de la capa 3" }
+  - { id: b, text: "El puerto de servicio envió un reset, lo cual indica un puerto cerrado o que rechaza en lugar de un filtrado silencioso" }
+  - { id: c, text: "ARP no resolvió la dirección del servidor" }
+  - { id: d, text: "El host de destino está en la VLAN equivocada" }
+explanation:
+  correct: "Un reset TCP durante el establecimiento de la conexión es una señal de rechazo de capa 4. Difiere de un tiempo agotado silencioso, que habitualmente indica filtrado o ninguna respuesta."
+  wrong:
+    a: "La entrega de capa 3 ya tuvo éxito para el ping y para que regresara el reset, así que el camino del enlace funciona."
+    c: "ARP es un mecanismo de subred local y el servidor está enrutado."
+    d: "La pertenencia a la VLAN ya quedó demostrada por el tráfico de ping enrutado correcto."

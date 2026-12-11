@@ -1,0 +1,16 @@
+id: sap-q-0069
+exam: sap-c03
+lang: es
+scenario: "Clientes de todo el mundo descargan la misma liberación de software de 2 GB miles de veces al día. El egress desde S3 del origen domina la factura de transferencia y las usuarias distantes esperan."
+question: "¿Qué diseño reduce tanto el coste de egress como la latencia?"
+options:
+  - { id: a, text: "Servir descargas directo desde S3 con mayor prioridad de transferencia" }
+  - { id: b, text: "Cachear la liberación tras Amazon CloudFront con S3 como origen y políticas de caché ajustadas a la mutabilidad de versiones" }
+  - { id: c, text: "Replicar la liberación a un bucket en cada Region manualmente en cada liberación" }
+  - { id: d, text: "Subir las tasas de solicitudes S3 para que las descargas terminen antes" }
+explanation:
+  correct: "La caché de borde de CloudFront convierte el egress repetido del origen en aciertos de caché cerca de usuarias, recortando tanto el coste de transferencia como la latencia para contenido distribuible."
+  wrong:
+    a: "El tratamiento por prioridad no reduce el volumen de egress por solicitud."
+    c: "La replicación manual por Region es pesada operativamente y aun sirve patrones regionales de egress sin caché con menor eficiencia."
+    d: "Los límites de tasa de solicitudes empeoran la finalización en lugar de cachear contenido en el borde."

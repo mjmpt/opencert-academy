@@ -1,0 +1,35 @@
+id: jncis-q-0035
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "DAI and source guard are enabled on a VLAN where snooping has no bindings yet, and a printer with a static IP and no DHCP lease loses connectivity at once."
+question: "What are the two correct fixes in order?"
+options:
+  - { id: a, text: "Raise bridge priority, then clear the MAC table" }
+  - { id: b, text: "Trust the printer port for DHCP offers, then disable guard" }
+  - { id: c, text: "Let snooping learn dynamic bindings first, and add a static binding for the printer" }
+  - { id: d, text: "Move the printer to the voice VLAN, then raise hello time" }
+answer: [c]
+explanation:
+  correct: "Enforcement requires bindings. Dynamic hosts need snooping to learn first, and static hosts need explicit static bindings in the same hierarchy. Trusting a host port for server offers would break the rogue server model."
+  wrong:
+    a: "STP and MAC clearing do not create IP bindings for inspection."
+    b: "Trust is for the path to real DHCP servers, not end host ports."
+    d: "VLAN moves and timers do not supply the missing binding."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/example/port-security-protect-from-arp-spoofing.html
+    title: "Example: Protecting Against ARP Spoofing Attacks (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["DHCP snooping"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/example/port-security-protect-from-spoofing-els.html
+    title: "Example: Configuring IP Source Guard and Dynamic ARP Inspection (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["IP Source Guard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

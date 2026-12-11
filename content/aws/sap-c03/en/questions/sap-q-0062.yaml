@@ -1,0 +1,31 @@
+id: sap-q-0062
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A steady baseline of right sized instances has run unchanged for two years. Finance asks why it still pays full On-Demand prices. A planned migration may change families next year."
+question: "Which purchasing model discounts the proven baseline while retaining shape flexibility?"
+options:
+  - { id: a, text: "Three year Reserved Instances fixed to the current instance shape" }
+  - { id: b, text: "Savings Plans committing dollars per hour of eligible compute across families and sizes" }
+  - { id: c, text: "Spot Instances for the entire baseline fleet" }
+  - { id: d, text: "Continued On-Demand purchasing with monthly renegotiation" }
+answer: [b]
+explanation:
+  correct: "Savings Plans commit spend rather than a fixed shape, discounting the steady baseline while allowing family and size movement if the planned migration changes shapes."
+  wrong:
+    a: "Fixed shape Reserved Instances discount the baseline but lock the shape the roadmap may change."
+    c: "Spot interruption risk is unsuitable for the predictable baseline services described."
+    d: "Continued On Demand leaves the proven discount opportunity unrealised."
+sources:
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+    title: "What are Savings Plans (AWS)"
+    checked: 2026-12-10
+    expect: ["savings plans"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

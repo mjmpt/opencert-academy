@@ -1,0 +1,17 @@
+id: pl300-q-0048
+exam: pl-300
+lang: pt-br
+scenario: "O tamanho do modelo é 4 GB e a atualização costuma estourar o tempo. A análise mostra uma coluna de texto de endereço completo na tabela fato."
+question: "Quais dois remédios atacam a causa? (Escolha duas.)"
+options:
+  - { id: a, text: "Mover o texto descritivo para fora da tabela fato, para dimensões, e remover colunas não usadas" }
+  - { id: b, text: "Ocultar a coluna de endereço da visão de relatório" }
+  - { id: c, text: "Reescrever uma medida com um nome mais curto" }
+  - { id: d, text: "Habilitar a atualização incremental para o histórico grande do fato" }
+  - { id: e, text: "Adicionar favoritos para acelerar a atualização" }
+explanation:
+  correct: "Reduzir a cardinalidade e as colunas não usadas encolhe o modelo, e a atualização incremental limita cada carga às partições alteradas."
+  wrong:
+    b: "Ocultar uma coluna não encolhe o modelo importado."
+    c: "Renomear uma medida não muda o volume de dados nem o custo de atualização."
+    e: "Favoritos armazenam visões e não afetam o processamento da atualização."

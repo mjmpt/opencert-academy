@@ -1,0 +1,16 @@
+id: jsa-q-0007
+exam: jsa
+lang: es
+scenario: "Se edita una copia superficial de un objeto de usuario, y la dirección anidada cambia de pronto también en el original."
+question: "¿Por qué una copia con spread comparte el objeto de dirección anidado?"
+options:
+  - { id: a, text: "Spread hace siempre una copia profunda completa de cada valor anidado" }
+  - { id: b, text: "Spread convierte objetos anidados en cadenas" }
+  - { id: c, text: "Spread copia los valores del nivel superior por referencia para los objetos anidados" }
+  - { id: d, text: "Spread congela el objeto anidado" }
+explanation:
+  correct: "Una copia superficial copia referencias un nivel hacia abajo, así que ambos objetos apuntan a la misma dirección anidada."
+  wrong:
+    a: "Solo un método de clonación profunda copia valores anidados recursivamente."
+    b: "Spread copia la referencia intacta; no convierte valores a cadena."
+    d: "Spread no congela nada."

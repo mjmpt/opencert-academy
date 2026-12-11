@@ -1,0 +1,16 @@
+id: pl300-q-0045
+exam: pl-300
+lang: pt-br
+scenario: "Uma medida longa de vendas versus meta repete o mesmo CALCULATE três vezes e revisores recusam editá-la."
+question: "Qual melhora preserva os resultados enquanto ajuda a revisão? (Escolha uma.)"
+options:
+  - { id: a, text: "Usar VAR para nomear resultados intermediários como ActualSales e TargetSales dentro de uma medida" }
+  - { id: b, text: "Mover o cálculo para uma coluna calculada" }
+  - { id: c, text: "Substituir DIVIDE por aninhamento manual" }
+  - { id: d, text: "Dividir a medida em três medidas com nomes mais curtos" }
+explanation:
+  correct: "VAR nomeia resultados intermediários uma vez, evitando repetição e tornando a lógica auditável sem mudar a avaliação."
+  wrong:
+    b: "Uma coluna armazenada ignoraria o contexto de filtro e quebraria a comparação."
+    c: "Um aninhamento mais profundo piora o problema de legibilidade."
+    d: "Dividir pode funcionar, mas a correção direta de legibilidade pedida são variáveis nomeadas dentro da medida."

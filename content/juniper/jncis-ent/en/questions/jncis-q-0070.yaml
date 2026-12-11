@@ -1,0 +1,35 @@
+id: jncis-q-0070
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-8.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer must identify which outer protocol GRE uses when it crosses an underlay network."
+question: "Which protocol number carries GRE?"
+options:
+  - { id: a, text: "Protocol 4" }
+  - { id: b, text: "Protocol 47 with a GRE header" }
+  - { id: c, text: "Protocol 89" }
+  - { id: d, text: "Protocol 112" }
+answer: [b]
+explanation:
+  correct: "GRE is IP protocol 47. The tunnel adds a GRE header identifying the inner protocol plus a new outer IP header. Protocol 4 is IPIP encapsulation without the GRE header."
+  wrong:
+    a: "Protocol 4 carries IPIP, not GRE."
+    c: "Protocol 89 carries OSPF."
+    d: "Protocol 112 carries VRRP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2784
+    title: "RFC 2784, Generic Routing Encapsulation (IETF)"
+    checked: 2026-12-10
+    expect: ["Generic Routing Encapsulation"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-encryption/topics/topic-map/configuring-gre-tunnel-interfaces.html
+    title: "Configuring GRE Tunnel Interfaces (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Configuring GRE Tunnel Interfaces"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

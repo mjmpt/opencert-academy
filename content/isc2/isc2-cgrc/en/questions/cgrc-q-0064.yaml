@@ -1,0 +1,31 @@
+id: cgrc-q-0064
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Implementation evidence sits in personal drives of an engineer who leaves the company. Tickets use nicknames and screenshots lack dates. What documentation failure is this?"
+question: "What failure does personal drive evidence create?"
+options:
+  - { id: a, text: "Efficient informal documentation" }
+  - { id: b, text: "Strong owner accountability" }
+  - { id: c, text: "Flexible evidence practices" }
+  - { id: d, text: "Records that do not survive staff change or support sampling" }
+answer: [d]
+explanation:
+  correct: "Indexed operational records with owners, parameters and dates survive departures. Personal custody makes evidence hostage to individuals."
+  wrong:
+    a: "Informality here destroys retrievability and credibility."
+    b: "Mailbox ownership is not accountable ownership."
+    c: "Flexibility without metadata fails assessor tests."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

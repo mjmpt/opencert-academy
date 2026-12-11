@@ -1,0 +1,16 @@
+id: encor-q-0042
+exam: encor
+lang: ja
+scenario: "2 台のスイッチがトランクを形成します。スイッチ A は VLAN 99 を native に使い、スイッチ B は VLAN 1 を native に使います。タグ付き VLAN 20 トラフィックは機能しますが、A 上のホストが送ったタグなしフレームは B 上で誤った VLAN に現れます。"
+question: "どのトランク判断が不一致ですか。"
+options:
+  - { id: a, text: "タグ付き VLAN 20 がすべてのトランク設定一致を証明するため、許可 VLAN リストです" }
+  - { id: b, text: "両端の native VLAN です。タグなしフレームは受信 native VLAN 文脈を引き継ぐためです" }
+  - { id: c, text: "タグなしフレームが native VLAN でメンバーを選ぶため、EtherChannel ハッシュです" }
+  - { id: d, text: "native VLAN がタグなしフレームごとに異なるルートを選出するため、RSTP ルート優先度です" }
+explanation:
+  correct: "Native VLAN はトランク上でのタグなしフレーム処理を定義します。不一致した値はタグなしトラフィックを各側で黙って異なる VLAN に置きます。"
+  wrong:
+    a: "タグ付き成功は VLAN 20 について許可リストが機能することを証明します。native 合意は証明しません。"
+    c: "ハッシュはバンドル メンバーを分散させます。タグなし VLAN メンバーシップを再定義しません。"
+    d: "ルート選出はブリッジ優先度とポートを使います。Native VLAN 不一致はタギング境界障害です。"

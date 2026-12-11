@@ -1,0 +1,16 @@
+id: sscp-q-0015
+exam: isc2-sscp
+lang: es
+scenario: "Un estándar de control cita un producto retirado, la persona responsable nombrada dejó la empresa, y la comparación trimestral de exportaciones no se ejecuta desde hace un año."
+question: "¿Qué acciones de mantenimiento se necesitan primero?"
+options:
+  - { id: a, text: "Transfiera la propiedad a la auditoría para mantener la independencia" }
+  - { id: b, text: "Espere a la auditoría anual para que redescubra las brechas" }
+  - { id: c, text: "Actualice el estándar, asigne una persona responsable nueva y restablezca las comparaciones de evidencia con disparadores de revisión" }
+  - { id: d, text: "Sustituya cada control por productos nuevos de inmediato" }
+explanation:
+  correct: "Los controles mantenidos necesitan estándares vigentes, responsables con responsabilidad asignada y comprobaciones programadas de evidencia activadas también por cambios además de fechas de calendario."
+  wrong:
+    a: "Las auditorías deben permanecer independientes y no pueden ser dueñas de los controles que evalúan."
+    b: "Esperar repite la negligencia que permitió persistir la deriva y la propiedad huérfana."
+    d: "La sustitución total ignora qué controles aún abordan requisitos válidos."

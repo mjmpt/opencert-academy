@@ -1,0 +1,16 @@
+id: pl300-q-0056
+exam: pl-300
+lang: fr
+scenario: "Une carte affiche 1.2 sans unité, et la réunion le redit comme 1.2 mille au lieu de 1.2 million."
+question: "Quelle décision de formatage a échoué ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La mesure a besoin d'une relation calendrier" }
+  - { id: b, text: "Le format de nombre et les unités n'ont pas été définis pour montrer clairement l'échelle" }
+  - { id: c, text: "La page a besoin de plus de segments" }
+  - { id: d, text: "Le graphique a besoin d'une ligne de tendance" }
+explanation:
+  correct: "Des unités et une précision manquantes dans les formats de nombre causent des lectures erronées d'un facteur mille lorsque les valeurs voyagent au-delà de la page."
+  wrong:
+    a: "Les relations calendrier ne contrôlent pas les unités d'échelle affichées."
+    c: "Les segments filtrent les lignes et ne définissent pas l'échelle des nombres."
+    d: "Les lignes de tendance aident la direction et ne corrigent pas l'affichage des unités."

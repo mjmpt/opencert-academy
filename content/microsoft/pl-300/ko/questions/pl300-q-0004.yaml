@@ -1,0 +1,16 @@
+id: pl300-q-0004
+exam: pl-300
+lang: ko
+scenario: "보고서는 시각 자료가 렌더링되는 순간의 원본을 반영해야 하는 실시간에 가까운 운영 값을 사용합니다. 데이터량이 너무 커서 가져올 수 없습니다."
+question: "모드 이름을 완성하십시오. 각 시각 자료가 원본에 실시간으로 쿼리하도록 보고서는 ____ 스토리지를 사용합니다."
+options:
+  - { id: a, text: "Import" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Live connection" }
+  - { id: d, text: "Composite based" }
+explanation:
+  correct: "DirectQuery는 가져온 사본을 읽는 대신 시각 자료 쿼리를 원본에 실시간으로 보내는데, 이는 신선도와 규모 요구 사항과 일치합니다."
+  wrong:
+    a: "Import는 실시간 값이 아니라 마지막 새로 고침의 복사 스냅샷을 읽습니다."
+    c: "라이브 연결은 시각 자료별로 이 원본에 쿼리하는 대신 원격 의미 모델을 제시합니다."
+    d: "Composite는 여기서 요청한 테이블별 실시간 모드 이름이 아닙니다."

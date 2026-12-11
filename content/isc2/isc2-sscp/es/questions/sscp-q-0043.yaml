@@ -1,0 +1,16 @@
+id: sscp-q-0043
+exam: isc2-sscp
+lang: es
+scenario: "Un script de cuenta de servicio de una persona que se marcha permanece propiedad de la persona empleada ya salida, con su secreto sin cambios y un rol potente de base de datos."
+question: "¿Qué acciones del ciclo de vida se requieren?"
+options:
+  - { id: a, text: "Dé el secreto a todo el equipo para la continuidad" }
+  - { id: b, text: "Ignórelo porque los scripts no tienen responsables" }
+  - { id: c, text: "Transfiera la propiedad, rote los secretos, limite los derechos y monitorice la cuenta" }
+  - { id: d, text: "Elimine el script sin comprobaciones de dependencia" }
+explanation:
+  correct: "Las identidades no humanas necesitan responsables que sobrevivan, rotación cuando se marchan los custodios, privilegio mínimo y monitorización."
+  wrong:
+    a: "Compartir secretos en equipo destruye la custodia y la responsabilidad individual."
+    b: "Los scripts dependen de identidades de servicio que los atacantes valoran mucho."
+    d: "La eliminación ciega puede romper dependencias sin evaluar la propiedad."

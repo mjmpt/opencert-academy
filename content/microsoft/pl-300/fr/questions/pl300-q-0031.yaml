@@ -1,0 +1,16 @@
+id: pl300-q-0031
+exam: pl-300
+lang: fr
+scenario: "En DAX, une mesure qui additionne la colonne de montant du fait s'écrit avec la fonction ____."
+question: "Complétez la mesure : Total Sales égale ____(FactOrders[Amount]) en utilisant le nom de fonction d'addition SUM."
+options:
+  - { id: a, text: "CountRows" }
+  - { id: b, text: "SUM" }
+  - { id: c, text: "TOTAL" }
+  - { id: d, text: "AGGREGATE" }
+explanation:
+  correct: "SUM agrège la colonne Amount dans le contexte de filtre actuel pour produire le total."
+  wrong:
+    a: "COUNTROWS compte les lignes plutôt que d'additionner les montants."
+    c: "TOTAL n'est pas la fonction d'agrégation DAX pour une somme de colonne."
+    d: "AGGREGATE n'est pas le nom de fonction utilisé dans ce motif de mesure."

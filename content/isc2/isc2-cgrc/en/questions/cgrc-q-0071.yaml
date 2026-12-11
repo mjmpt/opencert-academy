@@ -1,0 +1,31 @@
+id: cgrc-q-0071
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A contract lists forty assessed controls while the system owner expects eighty, learned one week before assessors arrive. What preparation must occur?"
+question: "What preparation resolves conflicting scope expectations?"
+options:
+  - { id: a, text: "Start testing and negotiate scope daily" }
+  - { id: b, text: "Let each side keep its expectation" }
+  - { id: c, text: "A signed plan locking boundary, controls, period, methods and logistics" }
+  - { id: d, text: "Expand testing until time expires" }
+answer: [c]
+explanation:
+  correct: "Written scope agreement before fieldwork prevents mid engagement disputes. Boundary, tailored set and period anchor every later decision."
+  wrong:
+    a: "Daily negotiation wastes fieldwork and erodes criteria."
+    b: "Parallel expectations guarantee a scope dispute."
+    d: "Unbounded expansion exhausts schedule without authority."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

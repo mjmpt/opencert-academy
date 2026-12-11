@@ -1,0 +1,31 @@
+id: cgrc-q-0096
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A residual risk statement for a disputed finding area reads number of open items equals risk. Leadership cannot decide. What should replace the count?"
+question: "How should residual risk be stated for authorizers?"
+options:
+  - { id: a, text: "Open item counts by team" }
+  - { id: b, text: "Control implementation percentages" }
+  - { id: c, text: "Days until assessment anniversary" }
+  - { id: d, text: "Mission harm exposure during remediation, with protection operating now" }
+answer: [d]
+explanation:
+  correct: "Authorizers weigh harm, protection and trajectory. Counts and percentages describe workload without expressing decision risk."
+  wrong:
+    a: "Workload counts do not state exposure."
+    b: "Percentages hide which deviations carry harm."
+    c: "Anniversaries schedule reviews, not risk statements."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

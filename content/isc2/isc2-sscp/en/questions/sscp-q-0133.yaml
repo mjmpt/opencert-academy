@@ -1,0 +1,31 @@
+id: sscp-q-0133
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Advisers use personal phones for client email, while the firm cannot separate private photos from client documents."
+question: "Which mobile model is required?"
+options:
+  - { id: a, text: "Managed work container for firm data on personal devices, with corporate devices fully managed where issued" }
+  - { id: b, text: "Ban all phones without alternatives for client work" }
+  - { id: c, text: "Rely on passphrases alone for separation" }
+  - { id: d, text: "Fully manage private phones without limits" }
+answer: [a]
+explanation:
+  correct: "Ownership models define container duties on personal devices and stronger control only on firm owned hardware."
+  wrong:
+    b: "Total bans without organised alternatives pushshadow use."
+    c: "Passcodes protect a device but do not separate data/apps."
+    d: "Private ownership limits lawful and practical full management."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/124/r2/final
+    title: "NIST SP 800-124 Rev. 2, Guidelines for Managing Mobile Device Security (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines for Managing the Security of Mobile Devices in the Enterprise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

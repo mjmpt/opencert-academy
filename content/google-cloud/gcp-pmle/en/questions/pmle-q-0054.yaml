@@ -1,0 +1,31 @@
+id: pmle-q-0054
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two inference shapes are trialled. Shape A needs eight replicas and misses the latency target. Shape B has a higher hourly rate, needs three replicas and meets the target with lower cost per thousand predictions."
+question: "Which shape should be approved?"
+options:
+  - { id: a, text: "Shape A for its lower hourly rate" }
+  - { id: b, text: "Neither, choose by model parameter count" }
+  - { id: c, text: "Shape B, judged by unit cost at the latency target with headroom" }
+  - { id: d, text: "Shape A after raising its maximum beyond quota" }
+answer: [c]
+explanation:
+  correct: "Inference guidance notes larger machines can lower overall cost through fewer replicas, so Shape B wins on unit cost at target latency."
+  wrong:
+    a: "Hourly rate ignores replica count and target failure."
+    b: "Parameter count does not state serving economics."
+    d: "Quota caps make imagined capacity unavailable in practice."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute
+    title: "Configure compute resources for inference (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Configure compute resources for inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

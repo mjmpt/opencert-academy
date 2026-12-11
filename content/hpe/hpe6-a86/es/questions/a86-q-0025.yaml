@@ -1,0 +1,16 @@
+id: a86-q-0025
+exam: hpe6-a86
+lang: es
+scenario: "Un diseño marca los medios de voz con DSCP 46 y el vídeo con una clase de reenvío asegurado, mientras el tráfico masivo de copia de seguridad recibe una marca de clase scavenger. El switch de acceso debe honrar el esquema en su borde."
+question: "¿Qué comportamiento de borde es correcto?"
+options:
+  - { id: a, text: "Confíe en las marcas de teléfonos identificados y remarque o limite por policing el tráfico de PC en la entrada por política" }
+  - { id: b, text: "Confiar en las marcas de cada PC conectado sin restricción" }
+  - { id: c, text: "Marcar todo el tráfico como best effort para mantener simple el diseño" }
+  - { id: d, text: "Enviar el tráfico de voz por la cola scavenger durante las copias de seguridad" }
+explanation:
+  correct: "La política de borde confía en las marcas de teléfonos gestionados y remarca o limita las marcas de los PC, lo cual impide que un host ordinario reclame la cola de voz."
+  wrong:
+    b: "La confianza sin restricción permite que cualquier host o malware reclame tratamiento de alta prioridad marcando su propio tráfico."
+    c: "El tratamiento best effort para cada clase elimina la protección que exigen los diseños convergentes."
+    d: "Los medios de voz deben evitar la clase scavenger, prevista para ceder ante todo el demás tráfico."

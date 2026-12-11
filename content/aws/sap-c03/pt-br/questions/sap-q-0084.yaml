@@ -1,0 +1,16 @@
+id: sap-q-0084
+exam: sap-c03
+lang: pt-br
+scenario: "O planejamento de ondas lista os servidores em ordem alfabética. A primeira onda falha depois, porque os serviços de autenticação e monitoramento de que ela depende não se moveram."
+question: "Como as ondas devem ser sequenciadas?"
+options:
+  - { id: a, text: "Alfabeticamente, por justiça entre as equipes" }
+  - { id: b, text: "Pela ordem de dependência, do mapeamento da descoberta, com serviços compartilhados e recursos da landing zone pousando antes das cargas dependentes" }
+  - { id: c, text: "Escolhendo primeiro os maiores servidores, para limpar o risco cedo" }
+  - { id: d, text: "Aleatoriamente, para evitar preferência das equipes" }
+explanation:
+  correct: "O mapeamento de dependências sequencia as fundações compartilhadas antes das cargas que as consomem, que é a disciplina central do planejamento de ondas."
+  wrong:
+    a: "A ordem alfabética não codifica nenhuma lógica técnica de dependência."
+    c: "Os maiores primeiro ignora que cargas grandes podem depender de serviços compartilhados não movidos."
+    d: "O sequenciamento aleatório reproduz a falha por acaso."

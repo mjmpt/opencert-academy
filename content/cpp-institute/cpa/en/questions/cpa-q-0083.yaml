@@ -1,0 +1,31 @@
+id: cpa-q-0083
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cleanup sequence releases a scalar and an array block, resets both handles to nullptr, then tests both handles."
+question: "What do the two null tests print after delete single; single = nullptr; delete[] block; block = nullptr;?"
+options:
+  - { id: a, text: "0 and 0" }
+  - { id: b, text: "1 and 1" }
+  - { id: c, text: "A compile error for deleting then testing" }
+  - { id: d, text: "Dangling values are printed" }
+answer: [b]
+explanation:
+  correct: "Each reset assigns the null value after its matching release, so single == nullptr and block == nullptr both print 1."
+  wrong:
+    a: "Both handles were reset to nullptr after release, so both equality tests with nullptr are true, not false."
+    c: "Assignment of nullptr to a pointer variable after delete is well formed and is the standard reset discipline."
+    d: "No address value is printed, and the reset handle no longer holds the dangling address."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: "Pointers (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["pointer is a variable that stores the memory address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: a86-q-0062
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Layer 2 design must converge rapidly after an uplink failure with the core as root. Access switches should keep default priority behaviour."
+question: "Which spanning tree configuration pattern fits?"
+options:
+  - { id: a, text: "Set legacy slow timers everywhere and highest priority at the core" }
+  - { id: b, text: "Set MSTP mode domain wide and lowest priority at the designated core, defaults on access switches" }
+  - { id: c, text: "Block all redundant uplinks permanently with no election" }
+  - { id: d, text: "Disable spanning tree and rely on LAG hashing between closets" }
+answer: [b]
+explanation:
+  correct: "Domain wide MSTP or rapid per VLAN modes with a deliberately low priority core produce rapid convergence to the intended root, with access defaults above it."
+  wrong:
+    a: "Slow timers contradict rapid convergence, and highest core priority would elect an access root."
+    c: "Permanently blocked uplinks without election waste the redundant design intent."
+    d: "Disabling loop control on redundant paths creates broadcast loops."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

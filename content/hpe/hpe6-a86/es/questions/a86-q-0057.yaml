@@ -1,0 +1,16 @@
+id: a86-q-0057
+exam: hpe6-a86
+lang: es
+scenario: "Un switch CX con valores de fábrica se monta en rack para un aula. La instaladora conecta el cable de consola como primer paso de configuración."
+question: "¿Qué acción inmediata pertenece a la primera sesión de consola?"
+options:
+  - { id: a, text: "Fije la contraseña de administrador cuando se le pida y establezca la identidad del dispositivo antes de conectar los puertos de usuario" }
+  - { id: b, text: "Conectar en vivo primero todos los puertos de usuario por rapidez" }
+  - { id: c, text: "Habilitar Telnet para una configuración remota cómoda" }
+  - { id: d, text: "Copiar la configuración del switch anterior sin comprobar la identidad" }
+explanation:
+  correct: "El primer inicio por consola pide la contraseña de administrador y establece la identidad con seguridad. Los puertos de usuario se unen a producción solo después de que existan identidad y control de acceso."
+  wrong:
+    b: "Los puertos de usuario en vivo en un dispositivo por defecto exponen el tráfico de producción antes de la protección."
+    c: "Telnet añadiría exposición en texto claro a una instalación nueva."
+    d: "La configuración copiada sin comprobaciones de identidad importa a ciegas direccionamiento y credenciales obsoletos."

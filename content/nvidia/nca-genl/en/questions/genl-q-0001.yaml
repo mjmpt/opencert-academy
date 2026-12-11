@@ -1,0 +1,35 @@
+id: genl-q-0001
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A support chatbot passed a demo with five managers trying it at once. Launch week expects 400 concurrent chats, and the senior engineer asks what evidence you will bring before any capacity decision is made."
+question: "What is the correct first piece of evidence to gather?"
+options:
+  - { id: a, text: "A satisfaction survey from the five demo managers about answer quality" }
+  - { id: b, text: "Results from a controlled load test that raises concurrency in steps with a production-like prompt mix, recording p95 latency, error rate, throughput, and GPU memory at each step" }
+  - { id: c, text: "An increase to the client timeout settings so slow answers stop failing" }
+  - { id: d, text: "An immediate purchase recommendation for the largest available GPU model" }
+answer: [b]
+explanation:
+  correct: "Stepped load with repeatable prompts shows where latency, errors, and memory pressure change, which is the evidence a capacity decision needs."
+  wrong:
+    a: "A five person demo measures friendly use, not launch load, and says nothing about queueing or memory at scale."
+    c: "Longer timeouts hide overload instead of measuring it, and users still wait through the delay."
+    d: "Buying hardware before measuring the bottleneck can spend heavily on capacity that does not address the limiting factor."
+sources:
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+  - url: https://docs.nvidia.com/deeplearning/tensorrt/latest/
+    title: "NVIDIA TensorRT Documentation (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["tensorrt", "inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

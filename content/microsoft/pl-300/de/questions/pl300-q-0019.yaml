@@ -1,0 +1,16 @@
+id: pl300-q-0019
+exam: pl-300
+lang: de
+scenario: "Ein Ordner erhält pro Tag eine CSV mit identischen Spalten für 90 Tage. Das Modell benötigt eine Tabelle Orders."
+question: "Welche Power Query-Operation kombiniert die Dateien? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Union über ein DAX-Measure" }
+  - { id: b, text: "Abfragen auf OrderDate zusammenführen (Merge)" }
+  - { id: c, text: "Abfragen anhängen, die alle Dateien stapeln" }
+  - { id: d, text: "Zeilen im Modell nach Tag gruppieren" }
+explanation:
+  correct: "Append stapelt Quellen gleicher Form vertikal und ergibt eine Tabelle Orders mit den kombinierten Zeilen."
+  wrong:
+    a: "DAX-Measures berechnen Werte und nehmen keine Dateien auf."
+    b: "Merge verknüpft über übereinstimmende Schlüssel, statt tägliche Dateien zu stapeln."
+    d: "Die Gruppierung aggregiert Zeilen und verliert Details auf Auftragsebene."

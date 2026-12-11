@@ -1,0 +1,16 @@
+id: pl300-q-0001
+exam: pl-300
+lang: it
+scenario: "Un ticket relativo a una dashboard afferma che il report pubblicato funziona sul laptop dell'analista, ma l'aggiornamento pianificato non riesce ogni notte. L'origine è un SQL Server nella rete aziendale."
+question: "Qual è il tassello mancante più probabile nel percorso di aggiornamento? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Un gateway dei dati locale (on-premises data gateway) installato su un server raggiungibile all'interno della rete aziendale" }
+  - { id: b, text: "Una connessione live al file del report sul laptop dell'analista" }
+  - { id: c, text: "Una dimensione della pagina più grande sulla tela del report" }
+  - { id: d, text: "Un orario di aggiornamento pianificato corrispondente agli orari di ufficio nel fuso orario dell'origine" }
+explanation:
+  correct: "Il servizio Power BI non può raggiungere direttamente un SQL Server locale, perciò un gateway all'interno della rete deve inoltrare il traffico di aggiornamento all'origine."
+  wrong:
+    b: "La connessione live bersaglia un modello semantico, non un file di report su un laptop."
+    c: "La dimensione della tela influisce sul layout, non sulla capacità del servizio di raggiungere l'origine."
+    d: "La tempistica dell'aggiornamento non crea raggiungibilità di rete verso un'origine nella rete locale."

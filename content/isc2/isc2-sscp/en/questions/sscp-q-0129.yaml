@@ -1,0 +1,31 @@
+id: sscp-q-0129
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Field laptops run for years with standing local administrator rights, no encryption check and stale patches."
+question: "Which endpoint lifecycle weakness is shown?"
+options:
+  - { id: a, text: "Issue baseline and continuous compliance controls were not maintained" }
+  - { id: b, text: "Field staff work remotely" }
+  - { id: c, text: "Client exports are digital" }
+  - { id: d, text: "Laptops are portable" }
+answer: [a]
+explanation:
+  correct: "Endpoint trust decays without hardened issue, patching, encryption verification and least privilege maintained over time."
+  wrong:
+    b: "Remote work needs managed controls, not their absence."
+    c: "Digital exports are the asset the controls should protect."
+    d: "Portability raises stakes but does not cause missing baselines."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Malware Incident Prevention and Handling for Desktops and Laptops"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

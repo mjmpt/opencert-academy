@@ -1,0 +1,16 @@
+id: pl300-q-0053
+exam: pl-300
+lang: it
+scenario: "Una colonna percentuale sommata per impostazione predefinita fa sì che un elemento visivo del tasso di sconto superi il 100 percento."
+question: "Qual è la correzione durevole? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Usare una misura di rapporto costruita con DIVIDE in modo che la logica viaggi in ogni elemento visivo" }
+  - { id: b, text: "Ordinare l'elemento visivo in modo decrescente" }
+  - { id: c, text: "Cambiare la tavolozza dei colori del grafico" }
+  - { id: d, text: "Ridurre la dimensione del carattere sull'elemento visivo" }
+explanation:
+  correct: "Le misure di rapporto recano la logica di aggregazione corretta in ogni elemento visivo, mentre le somme predefinite di colonna corrompono le colonne percentuali."
+  wrong:
+    b: "L'ordinamento cambia l'ordine, non i valori percentuali sommati."
+    c: "La tavolozza cambia solo la presentazione."
+    d: "La dimensione del carattere non cambia la logica di aggregazione."

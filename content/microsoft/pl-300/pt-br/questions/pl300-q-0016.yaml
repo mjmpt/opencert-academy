@@ -1,0 +1,16 @@
+id: pl300-q-0016
+exam: pl-300
+lang: pt-br
+scenario: "Um carregamento precisa sinalizar linhas onde Amount falhou na conversão sem parar toda a atualização."
+question: "Complete o padrão de expressão M: each ____ Value.Is(_, type number) otherwise false produz um sinalizador de validade por linha."
+options:
+  - { id: a, text: "try" }
+  - { id: b, text: "each" }
+  - { id: c, text: "trye" }
+  - { id: d, text: "catch" }
+explanation:
+  correct: "A expressão try avalia o teste de conversão e retorna o resultado otherwise em vez de gerar uma linha de erro."
+  wrong:
+    b: "each já é a palavra-chave de iterador de linha no padrão, não a guarda de erro."
+    c: "trye não é uma palavra-chave M."
+    d: "catch não é a palavra-chave de guarda M neste padrão."

@@ -1,0 +1,16 @@
+id: pl300-q-0005
+exam: pl-300
+lang: pt-br
+scenario: "O Financeiro precisa dos números do fechamento da manhã às 08:00 todos os dias. Os valores não precisam mudar entre atualizações, e a interação na página precisa parecer instantânea."
+question: "Qual modo de armazenamento combina melhor com este requisito? (Escolha uma.)"
+options:
+  - { id: a, text: "Import com atualização agendada antes das 08:00" }
+  - { id: b, text: "Modo personal de gateway a partir de um laptop de analista" }
+  - { id: c, text: "Live connection para uma cópia em planilha" }
+  - { id: d, text: "DirectQuery contra o warehouse para cada visual" }
+explanation:
+  correct: "Import armazena uma cópia no momento da atualização, então a atualização agendada da manhã oferece interações rápidas sobre números diários estáveis."
+  wrong:
+    b: "O modo personal de gateway é um caminho de conexão, não um modo de armazenamento adequado à publicação em equipe."
+    c: "Uma cópia em planilha não é nem um modelo governado nem uma fonte confiável de fechamento da manhã."
+    d: "DirectQuery responderia ao vivo, mas faz a velocidade de interação depender da carga do warehouse para valores que só precisam de atualidade diária."

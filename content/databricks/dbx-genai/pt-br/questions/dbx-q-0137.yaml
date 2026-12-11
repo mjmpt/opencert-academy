@@ -1,0 +1,16 @@
+id: dbx-q-0137
+exam: dbx-genai
+lang: pt-br
+scenario: "Respostas de faturamento devem permanecer úteis enquanto valores de cartão e identificadores nunca chegam a usuários ou registros."
+question: "Qual técnica atinge juntos os objetivos de confidencialidade e usabilidade?"
+options:
+  - { id: a, text: "Mascare valores sensíveis estruturados em limites de ingestão, recuperação, saída e registro" }
+  - { id: b, text: "Bloqueie cada resposta que contém padrão sensível, inclusive ajuda legítima de faturamento" }
+  - { id: c, text: "Mascare apenas a resposta final exibida enquanto prompts e registros mantêm valores brutos" }
+  - { id: d, text: "Use apenas padrões genéricos para codinomes da empresa que nenhum catálogo de padrões conhece" }
+explanation:
+  correct: "O mascaramento substitui segredos estruturados enquanto interações legítimas continuam, atingindo os objetivos de confidencialidade e usabilidade. Colocação antes de registro e armazenamento impede cópias viajando pelo pipeline."
+  wrong:
+    b: "Bloqueio geral satisfaz confidencialidade destruindo a ajuda de faturamento que o serviço existe para fornecer."
+    c: "Mascaramento tardio deixa valores brutos em traces, prompts e tabelas que sobrevivem à conversa."
+    d: "Segredos específicos da organização precisam de regras personalizadas além de padrões estruturados genéricos."

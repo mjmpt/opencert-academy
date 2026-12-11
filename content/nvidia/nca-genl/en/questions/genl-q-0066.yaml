@@ -1,0 +1,35 @@
+id: genl-q-0066
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A design lists a vector index but names no owner, refresh trigger, retention rule, or deletion path for the indexed manuals."
+question: "What is missing from the component design?"
+options:
+  - { id: a, text: "Nothing, because indexes maintain themselves after initial loading" }
+  - { id: b, text: "Only a larger embedding dimension, which substitutes for governance" }
+  - { id: c, text: "A second index as a spare, which replaces the need for owners" }
+  - { id: d, text: "Data lifecycle governance, because unowned indexes go stale, cannot honour takedowns, and fail audits within months" }
+answer: [d]
+explanation:
+  correct: "Every dataset needs an owner, refresh rule, retention, and deletion path, tested end to end including indexes and caches."
+  wrong:
+    a: "Corpora drift as documents change, so unowned indexes accumulate expired and forbidden content."
+    b: "Vector size does not assign accountability or remove unlawful content."
+    c: "Duplication increases stale copies and makes deletion harder, not governed."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+  - url: https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/
+    title: "AI Inference Microservices, NVIDIA NIM (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["inference microservices"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

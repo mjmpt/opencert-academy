@@ -1,0 +1,31 @@
+id: encor-q-0131
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A proposal claims agentless pushes will continue executing maintenance tasks on isolated routers while their only management path is down. The same proposal installs no local applet or cached execution mechanism."
+question: "Which limitation must be stated?"
+options:
+  - { id: a, text: "Agentless APIs always queue forever on devices until paths return without any design" }
+  - { id: b, text: "Routers cannot expose SSH, because agentless patterns apply only to cloud servers" }
+  - { id: c, text: "Credential rotation becomes unnecessary when management paths are down" }
+  - { id: d, text: "Agentless execution cannot reach a device whose management path is the failed component at execution time" }
+answer: [d]
+explanation:
+  correct: "External agentless pushes need reachable management channels at execution time. Local survivability requires a device local mechanism such as a tested EEM applet or an agent pattern designed for cached work."
+  wrong:
+    a: "Indefinite device queuing is not a property of SSH or API pushes without a local receiving agent."
+    b: "Network devices commonly expose SSH and APIs. That is why agentless fits their class."
+    c: "Isolation does not remove credential lifecycle needs when connectivity returns or local mechanisms act."
+sources:
+  - url: https://docs.python.org/3/tutorial/controlflow.html
+    title: "More Control Flow Tools (Python documentation)"
+    checked: 2026-12-10
+    expect: ["defining functions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

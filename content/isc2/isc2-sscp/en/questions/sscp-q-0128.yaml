@@ -1,0 +1,31 @@
+id: sscp-q-0128
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Hash hunting finds one additional host, but behaviour hunting by persistence task finds a second host with a mutated loader."
+question: "Which scope conclusion is correct?"
+options:
+  - { id: a, text: "Hash results define complete scope" }
+  - { id: b, text: "Behaviour hunting expands scope beyond exact hashes and must drive further eradication" }
+  - { id: c, text: "Mutated loaders are safe because hashes differ" }
+  - { id: d, text: "Second host can wait until symptoms appear" }
+answer: [b]
+explanation:
+  correct: "Indicators age and mutate, so behaviour patterns corroborate scope beyond exact file fingerprints."
+  wrong:
+    a: "Exact hashes miss variants that share persistence methods."
+    c: "Mutation does not imply benign or inactive code."
+    d: "Waiting allows continued harvesting and spread."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Malware Incident Prevention and Handling for Desktops and Laptops"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

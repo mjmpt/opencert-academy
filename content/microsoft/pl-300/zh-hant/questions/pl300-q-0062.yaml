@@ -1,0 +1,16 @@
+id: pl300-q-0062
+exam: pl-300
+lang: zh-hant
+scenario: "將報表頁面跳至已儲存畫面的按鈕，在 Power BI Desktop 中使用哪種操作類型？"
+question: "請補全句子：該按鈕操作是 ____ 操作。"
+options:
+  - { id: a, text: "Tooltip" }
+  - { id: b, text: "Q and A" }
+  - { id: c, text: "Bookmark" }
+  - { id: d, text: "Drillthrough" }
+explanation:
+  correct: "按鈕上的書籤操作會導覽至已儲存的書籤狀態，以供引導呈現。"
+  wrong:
+    a: "工具提示頁面在停留時出現，而非按鈕導覽。"
+    b: "Q and A 由輸入的問題建置視覺效果，而非按鈕狀態。"
+    d: "鑽取操作會將所點擊的項目帶入明細頁面。"

@@ -1,0 +1,31 @@
+id: cgrc-q-0132
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An executive signs a compliance statement she cannot trace to assessment results or open conditions. Marketing reviewed the language only. What control is missing?"
+question: "What makes statement signature a controlled activity?"
+options:
+  - { id: a, text: "Brand review alone" }
+  - { id: b, text: "Executive seniority as assurance" }
+  - { id: c, text: "Customer request urgency" }
+  - { id: d, text: "Compliance review tracing claims to scope, results and conditions before signature" }
+answer: [d]
+explanation:
+  correct: "Signature authority follows evidenced traceability. Factual review before signing prevents brand language from certifying untested claims."
+  wrong:
+    a: "Brand review protects tone, not truth."
+    b: "Rank does not create evidence."
+    c: "Urgency does not waive accuracy duties."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

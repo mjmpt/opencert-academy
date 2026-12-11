@@ -1,0 +1,31 @@
+id: sap-q-0039
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Developers may create Lambda execution roles for their own services. One developer creates a role and attaches the administrator managed policy to it, then uses the role freely."
+question: "Which control prevents escalation while preserving delegated role creation?"
+options:
+  - { id: a, text: "Remove all ability for developers to create roles" }
+  - { id: b, text: "Give role creators a permissions boundary limiting created roles to workload actions on tagged resources, using the iam:PermissionsBoundary condition" }
+  - { id: c, text: "Audit role creation monthly and remove abusive roles afterwards" }
+  - { id: d, text: "Require root approval for every Lambda deployment" }
+answer: [b]
+explanation:
+  correct: "A permissions boundary caps any policy attached to a created role, so delegated creation cannot mint administrator rights beyond the boundary."
+  wrong:
+    a: "Removing creation entirely may be safe but abandons the stated delegation requirement."
+    c: "Monthly audit detects escalation after access was already obtained."
+    d: "Root approval for deployments does not constrain role creation rights."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+    title: "Permissions boundaries for IAM entities (AWS)"
+    checked: 2026-12-10
+    expect: ["permissions boundaries", "permissions boundary"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

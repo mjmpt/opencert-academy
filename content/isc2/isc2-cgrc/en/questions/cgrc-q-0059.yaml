@@ -1,0 +1,31 @@
+id: cgrc-q-0059
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Identity, logging, backup and recovery are each tested alone and pass. In production, a denied session produces no log and recovery fails. What testing was missing?"
+question: "What test scope would have exposed these failures?"
+options:
+  - { id: a, text: "More isolated unit tests" }
+  - { id: b, text: "A longer launch checklist" }
+  - { id: c, text: "Integrated negative testing of interacting controls under failure conditions" }
+  - { id: d, text: "Vendor certification letters" }
+answer: [c]
+explanation:
+  correct: "Controls operate as a set in production. Integrated failure cases exercise the interactions assessors and incidents will test."
+  wrong:
+    a: "Isolated passes cannot reveal interaction defects."
+    b: "Checklists without integrated tests repeat the gap."
+    d: "Vendor papers do not test this system integration."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

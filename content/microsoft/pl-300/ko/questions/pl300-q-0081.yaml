@@ -1,0 +1,16 @@
+id: pl300-q-0081
+exam: pl-300
+lang: ko
+scenario: "서비스에서 배포 파이프라인 단계에 뒷받침한 컨테이너를 만들 때 ____ 작업 영역을 사용합니다."
+question: "용어를 완성하십시오. 각 파이프라인 단계는 항목을 담을 ____ 하나를 할당합니다."
+options:
+  - { id: a, text: "dataset" }
+  - { id: b, text: "bookmark" }
+  - { id: c, text: "slicer" }
+  - { id: d, text: "workspace" }
+explanation:
+  correct: "배포 파이프라인 단계는 작업 영역을 할당하므로 각 단계가 배포 항목의 자체 집합을 담습니다."
+  wrong:
+    a: "데이터셋은 단계 컨테이너가 아니라 작업 영역 안 항목입니다."
+    b: "북마크는 보고서 안 저장 뷰입니다."
+    c: "슬라이서는 단계 컨테이너가 아니라 시각 자료 필터입니다."

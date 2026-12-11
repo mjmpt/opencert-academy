@@ -1,0 +1,31 @@
+id: sap-q-0076
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Seven years of objects sit in the S3 Standard class. Access reports show most prefixes untouched after ninety days, while a small hot set is read daily."
+question: "Which lifecycle design follows the measured pattern?"
+options:
+  - { id: a, text: "Transition objects by proved age pattern such as ninety days to infrequent access classes, keep the hot set in Standard, and expire only after retention ends" }
+  - { id: b, text: "Move every object to Deep Archive immediately" }
+  - { id: c, text: "Keep everything in Standard because transitions are risky" }
+  - { id: d, text: "Delete all objects older than ninety days" }
+answer: [a]
+explanation:
+  correct: "Measured access patterns support age based class transitions for cold data with retention honoured, while hot data stays in the frequent class."
+  wrong:
+    b: "Immediate deep archive breaks daily reads and adds retrieval cost and latency."
+    c: "Permanent Standard pricing for cold data wastes storage spend indefinitely."
+    d: "Deleting at ninety days violates retention needs the scenario implies for archive data."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+    title: "Managing the lifecycle of objects (Amazon S3)"
+    checked: 2026-12-10
+    expect: ["lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

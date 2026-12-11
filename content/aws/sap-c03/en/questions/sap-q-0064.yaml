@@ -1,0 +1,31 @@
+id: sap-q-0064
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team proposes a three year commitment for instances measured at 12 percent CPU utilisation. The proposal claims the discount percentage alone proves savings."
+question: "What must happen before any commitment purchase?"
+options:
+  - { id: a, text: "Purchase immediately because discounts always reduce total cost" }
+  - { id: b, text: "Rightsize the instances from utilisation data first, because committing oversized instances discounts waste instead of removing it" }
+  - { id: c, text: "Increase instance sizes so utilisation of the commitment improves" }
+  - { id: d, text: "Commit in a different Region to improve the percentage" }
+answer: [b]
+explanation:
+  correct: "Rightsizing removes waste before commitment, and coverage calculations on the corrected shape determine whether a discounted commitment actually saves money."
+  wrong:
+    a: "Discounts on oversized waste can lock in higher total cost for the term."
+    c: "Enlarging instances to suit a purchase worsens waste by design."
+    d: "Region changes do not correct oversized instance selection."
+sources:
+  - url: https://aws.amazon.com/pricing/
+    title: "AWS pricing (AWS)"
+    checked: 2026-12-10
+    expect: ["pricing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

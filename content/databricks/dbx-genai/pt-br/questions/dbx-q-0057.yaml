@@ -1,0 +1,16 @@
+id: dbx-q-0057
+exam: dbx-genai
+lang: pt-br
+scenario: "Um usuário recebe preços de um nível que seu direito não inclui."
+question: "Qual falha explica evidência de nível errado chegando ao prompt?"
+options:
+  - { id: a, text: "Peça ao modelo inferir conta, nível e período pelo tom da pergunta" }
+  - { id: b, text: "Cole todo o formulário enviado e a conversa anterior em cada prompt" }
+  - { id: c, text: "Resolva campos, termos e intenção em código em contexto rotulado com filtros de direitos" }
+  - { id: d, text: "Recupere primeiro e resolva referências vagas apenas se respostas parecerem genéricas" }
+explanation:
+  correct: "Perguntas elípticas precisam de referentes resolvidos antes da recuperação. Campos de formulário, termos extraídos e intenção detectada se tornam fatos rotulados de prompt e filtros de recuperação, com esclarecimento quando a resolução falha."
+  wrong:
+    a: "O tom não carrega informação confiável de conta, região ou nível para o modelo inferir."
+    b: "Despejos brutos desperdiçam orçamento e vazam contexto entre usuários e conversas."
+    d: "Recuperar antes da resolução busca evidência de nível errado que prompts posteriores não podem desver."

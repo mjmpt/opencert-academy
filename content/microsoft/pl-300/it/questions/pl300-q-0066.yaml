@@ -1,0 +1,16 @@
+id: pl300-q-0066
+exam: pl-300
+lang: it
+scenario: "Dopo una rinominazione di misura, un elemento visivo guidato da parametro fallisce silenziosamente. La definizione del parametro punta ancora al vecchio nome della misura."
+question: "Qual è la causa e la correzione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La pagina necessita di un layout per telefono" }
+  - { id: b, text: "I filtri necessitano di propagazione bidirezionale" }
+  - { id: c, text: "Lo slicer necessita di sincronizzazione a più pagine" }
+  - { id: d, text: "I riferimenti NAMEOF nel parametro puntano alla misura rinominata, perciò aggiorni il DAX del parametro" }
+explanation:
+  correct: "I parametri di campo fanno riferimento a campi reali tramite NAMEOF, perciò le rinominazioni richiedono l'aggiornamento della definizione del parametro."
+  wrong:
+    a: "Il layout non corregge i legami dei nomi delle misure."
+    b: "La direzione dei filtri non aggiorna i riferimenti dei parametri."
+    c: "L'ambito di sincronizzazione non ripara riferimenti di campo rotti."

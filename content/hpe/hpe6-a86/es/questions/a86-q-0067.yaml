@@ -1,0 +1,16 @@
+id: a86-q-0067
+exam: hpe6-a86
+lang: es
+scenario: "Un enlace enrutado entre dos switches está activo en ambos extremos. Un lado se direcciona como 10.10.0.1/30 y el otro como 10.10.0.2/24. Las entradas ARP para el siguiente salto permanecen vacías."
+question: "¿Qué fallo coincide con la evidencia?"
+options:
+  - { id: a, text: "Spanning tree que bloquea el puerto enrutado" }
+  - { id: b, text: "Agotamiento del presupuesto PoE en el enlace" }
+  - { id: c, text: "Discrepancia de prefijo punto a punto que crea silencio ARP en el enlace enrutado" }
+  - { id: d, text: "Desbordamiento de la tabla de vecinas LLDP" }
+explanation:
+  correct: "Las longitudes de prefijo discrepantes en un enlace punto a punto rompen la vista del host sobre entrega local frente a enrutada. El silencio ARP con ambas interfaces activas es la firma."
+  wrong:
+    a: "Los puertos enrutados no participan en decisiones de reenvío de spanning tree para VLAN de hosts en este patrón."
+    b: "El PoE afecta a dispositivos alimentados y no detiene ARP en un enlace enrutado de cobre con enlace activo."
+    d: "La capacidad de la tabla de vecinas no produce aquí un silencio selectivo de siguiente salto."

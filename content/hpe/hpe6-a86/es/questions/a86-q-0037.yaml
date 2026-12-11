@@ -1,0 +1,16 @@
+id: a86-q-0037
+exam: hpe6-a86
+lang: es
+scenario: "Un puerto de escritorio debe atender un PC en la VLAN del personal con tráfico sin etiquetar. El enlace ascendente al núcleo debe transportar las VLAN de personal, voz e invitados etiquetadas."
+question: "¿Qué pareja de configuración de puertos es correcta?"
+options:
+  - { id: a, text: "Modo acceso con la VLAN del personal en el puerto de escritorio, modo troncal con la lista de VLAN permitidas en el enlace ascendente" }
+  - { id: b, text: "Modo troncal en el puerto de escritorio y modo acceso en el enlace ascendente" }
+  - { id: c, text: "Modo enrutado en ambos puertos sin decisiones de VLAN" }
+  - { id: d, text: "Asignación de VLAN nativa en el puerto de escritorio sin VLAN de acceso" }
+explanation:
+  correct: "Los puertos de acceso transportan una VLAN sin etiquetar para endpoints. Los puertos troncales transportan muchas VLAN etiquetadas más la VLAN nativa, que es el patrón switch a switch."
+  wrong:
+    b: "Invertir los modos etiquetaría el tráfico del PC de forma inesperada y dejaría el enlace ascendente con una única VLAN sin etiquetar."
+    c: "Los puertos enrutados terminan VLAN para enlaces punto a punto y no son el patrón de acceso de escritorio."
+    d: "Una VLAN nativa pertenece a los troncales y no transporta tráfico ordinario de usuarias."

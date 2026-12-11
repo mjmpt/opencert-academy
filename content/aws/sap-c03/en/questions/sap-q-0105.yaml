@@ -1,0 +1,30 @@
+id: sap-q-0105
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-5.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Select TWO deployment properties that support safe rollback. Select two."
+question: "Which two statements are correct?"
+options:
+  - { id: a, text: "Blue green rollback can redirect traffic to the idle prior environment" }
+  - { id: b, text: "Lambda alias weight shifts can return traffic to the prior version quickly" }
+  - { id: c, text: "Rebuilding a different artefact per environment improves rollback certainty" }
+  - { id: d, text: "Timers alone prove a canary version is healthy" }
+answer: [a, b]
+explanation:
+  correct: "Blue green retains a prior environment for traffic return, and alias weights shift function traffic instantly between versions."
+  wrong:
+    c: "Rebuilding per environment means production may run untested bits that rollback cannot reproduce."
+    d: "Promotion timers observe no health signal and cannot prove canary safety."
+sources:
+  - url: https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html
+    title: "What is CodeDeploy (AWS)"
+    checked: 2026-12-10
+    expect: ["codedeploy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

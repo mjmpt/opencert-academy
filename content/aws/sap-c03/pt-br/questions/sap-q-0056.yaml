@@ -1,0 +1,16 @@
+id: sap-q-0056
+exam: sap-c03
+lang: pt-br
+scenario: "Dados sensíveis devem ser comprovadamente retidos por sete anos, e depois comprovadamente excluídos, incluindo réplicas e cópias de backup. As equipes hoje expiram apenas os objetos do bucket primário."
+question: "Qual projeto completa a governança de retenção e exclusão?"
+options:
+  - { id: a, text: "Expiração por ciclo de vida em toda localização de cópia, alinhada à matriz de retenção, com Object Lock durante o período exigido e evidência de exclusão em logs centrais" }
+  - { id: b, text: "Exclusão manual pelos operadores, a cada trimestre, a partir do bucket primário" }
+  - { id: c, text: "Reter todas as cópias indefinidamente, para estar seguro" }
+  - { id: d, text: "Excluir a chave KMS enquanto cópias permanecem em outras Regions" }
+explanation:
+  correct: "Retenção e exclusão devem cobrir primários, réplicas, backups e logs juntos, com imutabilidade durante a retenção e evidência depois da expiração."
+  wrong:
+    b: "A exclusão manual só na primária perde cópias e carece de evidência consistente."
+    c: "A retenção indefinida viola o requisito de exclusão e continua pagando por dados."
+    d: "A exclusão da chave em um local não governa cópias criptografadas sob outras chaves ou Regions."

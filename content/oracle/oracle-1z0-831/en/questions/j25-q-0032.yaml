@@ -1,0 +1,35 @@
+id: j25-q-0032
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A base class declares a public method, and a subclass tries to override it as a package private method with examined behaviour."
+question: "How does the compiler treat the reduced access override?"
+options:
+  - { id: a, text: "It accepts it and base reference calls dispatch to the package private body" }
+  - { id: b, text: "It rejects it only when the subclass is in a different package" }
+  - { id: c, text: "It rejects it because an override cannot reduce the access of the method it replaces" }
+  - { id: d, text: "It accepts it because any access combination is legal in an override" }
+answer: [c]
+explanation:
+  correct: "Access narrowing in an override is a compile error: a public superclass method requires a public or wider, which public already is, implementation. The subclass must keep public access for the overriding method."
+  wrong:
+    a: "No dispatch question arises because the declaration never compiles. If it did compile, base reference calls would still select the runtime override, so access narrowing is prevented precisely to keep that contract safe."
+    b: "The access rule applies in every package arrangement. Package boundaries affect whether the method is callable from a given site, not whether the override declaration itself is legal."
+    d: "An override may widen access relative to the superclass method but never narrow it. The widening only direction protects callers who hold the superclass reference and expect the declared access to be honoured."
+sources:
+  - url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html
+    title: "Classes (JLS SE 25)"
+    checked: 2026-12-10
+    expect: ["class declarations"]
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
+    title: "Defining Methods (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["method signature", "overloading"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

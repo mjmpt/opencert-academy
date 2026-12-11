@@ -1,0 +1,35 @@
+id: genl-q-0046
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Web text intended for pretraining, instruction examples for fine tuning, and ranked response pairs for preference training arrive in one folder with similar names."
+question: "What should preparation enforce first?"
+options:
+  - { id: a, text: "A single blended dataset because more text always improves every stage" }
+  - { id: b, text: "Training on all three sets together to save preparation time" }
+  - { id: c, text: "Removal of licences and provenance logs because they slow collection" }
+  - { id: d, text: "A written contract per dataset covering source, licence, format, quality gates, and exclusions, matched to its training stage purpose" }
+answer: [d]
+explanation:
+  correct: "Stage contracts prevent category errors, since pretraining buys breadth, fine tuning buys instruction fidelity, and preference data buys judgement."
+  wrong:
+    a: "Blending contracts teaches the wrong behaviour for each stage, however large the result looks."
+    b: "Joint training on mismatched formats corrupts the purpose of each stage dataset."
+    c: "Provenance and licence records enable takedown and compliance, and removing them creates legal exposure."
+sources:
+  - url: https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html
+    title: "NVIDIA NeMo Framework Overview (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["nemo", "customization"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

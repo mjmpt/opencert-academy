@@ -1,0 +1,16 @@
+id: sscp-q-0010
+exam: isc2-sscp
+lang: es
+scenario: "Un ordenador de pagos no puede ejecutar el agente estándar de monitorización porque el proveedor prohíbe cambios. Está aislado en su propio segmento con reglas de firewall solo hacia el procesador y conciliación diaria de la persona propietaria."
+question: "¿Cómo debe describirse ese acuerdo?"
+options:
+  - { id: a, text: "Solo controles detectivos, porque el aislamiento revela ataques" }
+  - { id: b, text: "Evitación del riesgo porque el ordenador se retiró del servicio" }
+  - { id: c, text: "Cobertura preventiva completa sin riesgo restante" }
+  - { id: d, text: "Controles compensatorios que reducen una brecha nombrada con riesgo residual aceptado" }
+explanation:
+  correct: "El aislamiento, las rutas estrictas y la conciliación equilibran el agente ausente mientras permanece un riesgo residual que necesita aceptación responsable."
+  wrong:
+    a: "El aislamiento previene muchas rutas, y la conciliación detecta, por lo que el conjunto no es solo detectivo."
+    b: "El ordenador permanece en servicio, por lo que la actividad no se evitó."
+    c: "Los controles compensatorios reducen el riesgo pero no borran la brecha del agente ausente."

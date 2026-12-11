@@ -1,0 +1,35 @@
+id: genl-q-0051
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Software tests for a nondeterministic assistant assert exact answer text on sampled outputs. Runs fail intermittently despite unchanged code."
+question: "What test design correction is required?"
+options:
+  - { id: a, text: "Assert properties and score distributions instead: schema compliance, grounding behaviour, refusal correctness, and golden set rubric ranges" }
+  - { id: b, text: "Freeze the model temperature at zero during all tests including production" }
+  - { id: c, text: "Delete flaky tests until the suite passes consistently" }
+  - { id: d, text: "Replace assertions with manual reading of three favourite outputs" }
+answer: [a]
+explanation:
+  correct: "Nondeterministic systems need property and distribution checks, since exact sampled text varies run to run at nonzero temperature."
+  wrong:
+    b: "Test temperature settings must reflect production behaviour rather than disguise variance."
+    c: "Deleting failing tests hides nondeterminism instead of modelling it honestly."
+    d: "Three favourite outputs are demos, not coverage of formats, grounding, or regressions."
+sources:
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+  - url: https://docs.nvidia.com/deeplearning/tensorrt/latest/
+    title: "NVIDIA TensorRT Documentation (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["tensorrt", "inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

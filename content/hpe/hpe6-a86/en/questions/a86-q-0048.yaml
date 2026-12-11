@@ -1,0 +1,31 @@
+id: a86-q-0048
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A multi year cost comparison includes hardware, management subscriptions, support lifecycle and release train currency for each family."
+question: "Which comparison method is correct?"
+options:
+  - { id: a, text: "Compare chassis price only on day one" }
+  - { id: b, text: "Assume the shared AOS-CX name makes lifecycle identical for every SKU" }
+  - { id: c, text: "Ignore release notes because hardware forwarding never changes" }
+  - { id: d, text: "Compare total ownership including management bundles, licensing differences and support lifecycle per SKU" }
+answer: [d]
+explanation:
+  correct: "Total ownership includes management bundles, licensing model and lifecycle support for the exact SKU, verified in datasheets and release information."
+  wrong:
+    a: "Day one chassis price omits recurring management and support costs that decide multi year value."
+    b: "Shared operating system branding does not equalise SKU feature depth or lifecycle dates."
+    c: "Release changes affect feature availability and security patching over the lifecycle."
+sources:
+  - url: https://support.hpe.com/hpesc/public/api/document/sd00007450en_us?page=content.json
+    title: "AOS-CX Fundamentals Guide, initial configuration using the CLI (HPE)"
+    checked: 2026-12-10
+    expect: ["Initial configuration using the CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

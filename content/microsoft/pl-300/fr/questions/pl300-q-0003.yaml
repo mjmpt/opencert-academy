@@ -1,0 +1,16 @@
+id: pl300-q-0003
+exam: pl-300
+lang: fr
+scenario: "Un dossier reçoit une exportation CSV par jour avec des colonnes identiques. Le rapport doit ajouter tous les fichiers."
+question: "Quelle approche de connexion convient à cette source ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Connexion directe au rapport de la semaine dernière" }
+  - { id: b, text: "Connecteur web pointant vers le chemin du dossier" }
+  - { id: c, text: "Connecteur de dossier qui ajoute les fichiers quotidiens" }
+  - { id: d, text: "DirectQuery vers les fichiers CSV" }
+explanation:
+  correct: "Un connecteur de dossier lit les fichiers depuis un chemin stable et peut ajouter des exportations de même forme dans une seule table."
+  wrong:
+    a: "La connexion directe réutilise un modèle sémantique, elle n'ingère pas de nouveaux fichiers."
+    b: "Un connecteur web récupère un point de terminaison web, et non un dossier local de fichiers."
+    d: "DirectQuery s'applique à des sources de type base de données, et non à des ajouts de CSV par dossier."

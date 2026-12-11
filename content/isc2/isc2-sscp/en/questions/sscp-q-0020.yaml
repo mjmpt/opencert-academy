@@ -1,0 +1,31 @@
+id: sscp-q-0020
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A software inventory lists product names but not versions, licence counts or support status across offices."
+question: "Which risk does that inventory leave unmanaged?"
+options:
+  - { id: a, text: "Unsupported and unlicensed software carrying vulnerabilities and compliance exposure" }
+  - { id: b, text: "Internet bandwidth used by software updates" }
+  - { id: c, text: "Office printer paper consumption" }
+  - { id: d, text: "Staff holiday entitlement balances" }
+answer: [a]
+explanation:
+  correct: "Software assets need version, entitlement and support state to manage licences, patching and unsupported exposure."
+  wrong:
+    b: "Bandwidth reporting does not reveal licence overuse or end of support flaws."
+    c: "Printer supplies are unrelated to software lifecycle risk."
+    d: "Leave balances have no connection to software asset management."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dbx-q-0091
+exam: dbx-genai
+lang: pt-br
+scenario: "Cada chamador pode invocar o endpoint, e manuais restritos vazam pela recuperação a usuários não autorizados."
+question: "Qual desenho de acesso corrige invocação e vazamento a jusante juntos?"
+options:
+  - { id: a, text: "Conceda a cada usuário do espaço de trabalho direitos manage sobre o endpoint por conveniência operacional" }
+  - { id: b, text: "Execute recuperação e ferramentas sob uma única identidade poderosa de endpoint para todos os chamadores" }
+  - { id: c, text: "Embuta chaves externas de API como literais em código de cadeia para configuração simples" }
+  - { id: d, text: "Conceda direitos estreitos de consulta ao endpoint e preserve direitos de chamadores em recursos governados a jusante" }
+explanation:
+  correct: "Permissão de endpoint bloqueia invocação, enquanto privilégios a jusante governam índices, tabelas e funções. Direitos de chamadores preservados por recurso evitam um túnel privilegiado, e segredos vivem em armazenamento governado."
+  wrong:
+    a: "Direitos amplos de manage permitem a chamadores substituir o que usuários aprovados recebem do endpoint."
+    b: "Uma identidade túnel recupera trechos restritos que seus chamadores nunca poderiam abrir diretamente."
+    c: "Chaves literais viajam com código e artefatos para cada ambiente e versão."

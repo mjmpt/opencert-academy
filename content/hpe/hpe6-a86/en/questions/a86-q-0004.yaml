@@ -1,0 +1,31 @@
+id: a86-q-0004
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new office run measures 115 metres from closet switch to wall jack including patch cords. The installer proposes Cat6 cable and a faster switch port."
+question: "What is the correct design decision?"
+options:
+  - { id: a, text: "Accept the run because Cat6 is faster than Cat5e" }
+  - { id: b, text: "Accept the run if the switch port is 10 Gbps" }
+  - { id: c, text: "Shorten only the patch cords and keep the installed cable" }
+  - { id: d, text: "Move the switch or add a network point so the channel stays within 100 metres" }
+answer: [d]
+explanation:
+  correct: "The 100 metre limit covers the whole channel including patch cords, so the topology must change rather than the cable category or switch speed."
+  wrong:
+    a: "Category improves bandwidth and crosstalk performance but does not extend the standard channel length."
+    b: "Port speed does not change the physical reach limit for the horizontal channel."
+    c: "Patch cord shortening helps only if the total channel including installed cable falls within the limit."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

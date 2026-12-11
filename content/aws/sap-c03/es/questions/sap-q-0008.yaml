@@ -1,0 +1,16 @@
+id: sap-q-0008
+exam: sap-c03
+lang: es
+scenario: "Un fabricante necesita un clasificador propio de defectos entrenado con sus propias fotos etiquetadas de un fallo concreto de producción. Las etiquetas genéricas de imagen no bastan, y ningún servicio administrado ofrece esta clasificación exacta."
+question: "¿Qué enfoque es apropiado?"
+options:
+  - { id: a, text: "Enviar las fotos a Amazon Rekognition y aceptar sus etiquetas genéricas como el clasificador" }
+  - { id: b, text: "Entrenar y desplegar un modelo personalizado con Amazon SageMaker, evaluarlo con datos etiquetados reservados, y supervisar la deriva tras el lanzamiento" }
+  - { id: c, text: "Usar Amazon Textract para extraer texto de las fotos" }
+  - { id: d, text: "Usar Comprehend para clasificar los nombres de archivo de las fotos" }
+explanation:
+  correct: "Una tarea personalizada sobre datos etiquetados propios es el caso de SageMaker, con evaluación sobre datos reservados y supervisión de deriva en producción como parte del despliegue."
+  wrong:
+    a: "Las etiquetas genéricas no pueden representar una clase propia de defecto definida por los datos del fabricante."
+    c: "Textract extrae texto y tablas de documentos, no clasificación visual de defectos."
+    d: "La clasificación estilo sentimiento de nombres de archivo no inspecciona el contenido de las fotos."

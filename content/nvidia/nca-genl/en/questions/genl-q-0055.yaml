@@ -1,0 +1,35 @@
+id: genl-q-0055
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Preference training needs ranked responses for a support assistant. Raters are contractors asked to label chats containing personal details from real customers."
+question: "What must be arranged before collection begins?"
+options:
+  - { id: a, text: "Informed instructions and consent handling, personal data minimisation, workload and content protections for raters, and agreement checks on the rubric" }
+  - { id: b, text: "Raw transcript access for raters with no instructions beyond personal judgement" }
+  - { id: c, text: "Payment delayed until labels match the model preferences being trained" }
+  - { id: d, text: "Removal of all quality checks so raters feel fully trusted" }
+answer: [a]
+explanation:
+  correct: "Human judgement data needs ethical collection design, clear rubrics, privacy limits, and rater protection to produce defensible labels."
+  wrong:
+    b: "Vague instructions plus sensitive raw data produce noisy labels and privacy exposure."
+    c: "Paying for agreement with target preferences corrupts labels into echoes of the model."
+    d: "Removing checks entirely abandons label quality control that protects downstream training."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+  - url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    title: "OWASP Top 10 for Large Language Model Applications (OWASP)"
+    checked: 2026-12-10
+    expect: ["large language model applications"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: j25-q-0022
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A constant for the maximum loan days is declared as a static final int in a loan service and read from several classes."
+question: "What does the static final combination state about the field?"
+options:
+  - { id: a, text: "One class level value assigned exactly once during class initialisation and shared by all readers" }
+  - { id: b, text: "A value that each subclass may reassign through its own constructor" }
+  - { id: c, text: "One value per instance that cannot change after each constructor runs" }
+  - { id: d, text: "A compile time error because constants must be declared with public access" }
+answer: [a]
+explanation:
+  correct: "Static means a single copy belongs to the class rather than to instances, and final means that copy is assigned exactly once, during class initialisation for a static field. Every reader therefore observes the same constant value."
+  wrong:
+    b: "A final field cannot be reassigned anywhere after its single assignment, including in subclasses. Subclassing does not create a second assignment right for a static final constant."
+    c: "Per instance storage describes a non static final field. The declaration in the scenario is static, so there is one shared class level copy, not a copy inside every loan object."
+    d: "Access modifiers on constants are a design choice, not a compilation requirement. A private or package static final constant is legal Java and common for class internal limits."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
+    title: "Class Members (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["class variables", "class methods"]
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html
+    title: "Providing Constructors for Your Classes (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["providing constructors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

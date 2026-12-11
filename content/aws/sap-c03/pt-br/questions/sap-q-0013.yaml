@@ -1,0 +1,16 @@
+id: sap-q-0013
+exam: sap-c03
+lang: pt-br
+scenario: "Custos do chat dobraram depois que uma mudança encheu cada prompt com manuais inteiros. As respostas não melhoraram, e a latência aumentou visivelmente para os usuários."
+question: "Qual correção segue a prática de projeto de recuperação?"
+options:
+  - { id: a, text: "Aumentar a janela de contexto, para que manuais ainda maiores caibam" }
+  - { id: b, text: "Recuperar apenas os chunks mais correspondentes por pergunta, e manter o contexto delimitado à consulta" }
+  - { id: c, text: "Trocar todas as perguntas para o maior modelo disponível" }
+  - { id: d, text: "Antepor o histórico completo da conversa a cada requisição, independentemente da relevância" }
+explanation:
+  correct: "A recuperação delimitada envia só as passagens relevantes, cortando o custo em tokens e a latência, ao manter o contexto útil perto da pergunta."
+  wrong:
+    a: "Uma janela maior eleva o teto para o desperdício, em vez de remover tokens irrelevantes."
+    c: "O maior modelo eleva o custo por token e a latência, sem corrigir a relevância do contexto."
+    d: "O histórico completo repete conteúdo irrelevante em cada turno e compõe o problema de custo."

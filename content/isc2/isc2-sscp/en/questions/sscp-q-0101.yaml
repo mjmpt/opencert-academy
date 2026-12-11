@@ -1,0 +1,31 @@
+id: sscp-q-0101
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "One source probes hundreds of sequential ports and reads service banners across a server range overnight."
+question: "Which attack phase is shown?"
+options:
+  - { id: a, text: "Reconnaissance scanning to discover exposed services" }
+  - { id: b, text: "Successful password authentication" }
+  - { id: c, text: "Backup restoration" }
+  - { id: d, text: "Data exfiltration over encrypted channels" }
+answer: [a]
+explanation:
+  correct: "Sequential probes and banner gathering map exposure before exploitation is attempted."
+  wrong:
+    b: "Probes stop at discovery rather than successful sign in."
+    c: "Restoration is a defender recovery activity."
+    d: "Bulk encrypted outbound transfer is not described."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Intrusion Detection and Prevention Systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

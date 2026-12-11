@@ -1,0 +1,31 @@
+id: encor-q-0029
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Operations and guest VRFs both need DNS at 10.90.0.53. Engineering proposes leaking only that host route into both tables. A later test shows the full office table also appeared in GUEST after a route map change."
+question: "Which design rule was violated?"
+options:
+  - { id: a, text: "DNS must live in the global table because VRFs cannot contain host routes" }
+  - { id: b, text: "Leaks must be scoped to the intended prefix or prefix list, with negative tests for forbidden networks" }
+  - { id: c, text: "Route targets automatically limit leaks to one host when any leak exists" }
+  - { id: d, text: "Guest interfaces should join the global table permanently to share services safely" }
+answer: [b]
+explanation:
+  correct: "Shared services across VRFs require explicit scoped leaks. A precise prefix match plus a forbidden prefix test proves only DNS crossed the boundary."
+  wrong:
+    a: "Host routes per VRF are normal routing entries. Global placement is a design choice, not a protocol requirement."
+    c: "Targets control sharing at VPN scope and do not magically narrow a broad local import to one host."
+    d: "Moving guest interfaces to global removes the isolation the VRF design was created to provide."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

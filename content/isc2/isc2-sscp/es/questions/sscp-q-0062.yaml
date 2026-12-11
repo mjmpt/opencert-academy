@@ -1,0 +1,16 @@
+id: sscp-q-0062
+exam: isc2-sscp
+lang: es
+scenario: "Los relojes de firewalls, servidores y cámaras difieren en minutos, de modo que una cronología de incidente no puede reconstruirse con confianza."
+question: "¿Qué fundamentos de evidencia deben corregirse?"
+options:
+  - { id: a, text: "Más widgets del panel" }
+  - { id: b, text: "Reglas de contraseñas más estrictas" }
+  - { id: c, text: "Solo una retención más larga de registros" }
+  - { id: d, text: "Sincronización horaria, reenvío protegido fuera del host y protecciones de integridad" }
+explanation:
+  correct: "La evidencia correlacionable necesita hora alineada, almacenamiento protegido fuera del host y resistencia a manipulaciones."
+  wrong:
+    a: "Los widgets no alinean relojes ni protegen registros."
+    b: "Las contraseñas no resuelven la integridad de la cronología."
+    c: "La retención conserva más tiempo marcas temporales erróneas sin corregir la correlación."

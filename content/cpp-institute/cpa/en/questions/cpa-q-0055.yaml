@@ -1,0 +1,31 @@
+id: cpa-q-0055
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A show helper takes a value and an optional width with a default in its declaration."
+question: "Which call is legal under int show declaration int show(int value, int width = 8);?"
+options:
+  - { id: a, text: "show()" }
+  - { id: b, text: "show(3)" }
+  - { id: c, text: "show(width = 8)" }
+  - { id: d, text: "show(3, 4, 5)" }
+answer: [b]
+explanation:
+  correct: "One argument is supplied and the trailing width default 8 fills the omitted parameter."
+  wrong:
+    a: "value has no default, so a zero argument call cannot complete the parameter list."
+    c: "Positional calls cannot skip the first parameter by naming a default for a later one in this form."
+    d: "Three arguments exceed the two parameter list, defaults notwithstanding."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

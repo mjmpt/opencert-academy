@@ -1,0 +1,17 @@
+id: pl300-q-0055
+exam: pl-300
+lang: it
+scenario: "Un elemento visivo ignora la storia di Region della pagina mentre gli elementi visivi fratelli le obbediscono. Il riquadro dei filtri mostra un filtro nascosto a livello di elemento visivo su quel grafico."
+question: "Quali due azioni seguono? (Ne scelga due.)"
+options:
+  - { id: a, text: "Duplicare la pagina per il grafico" }
+  - { id: b, text: "Abilitare il filtraggio bidirezionale" }
+  - { id: c, text: "Ispezionare l'ambito dei filtri nel riquadro dei filtri per quell'elemento visivo" }
+  - { id: d, text: "Rimuovere o allineare il filtro nascosto a livello di elemento visivo all'intenzione della pagina" }
+  - { id: e, text: "Riscrivere ogni misura nella pagina" }
+explanation:
+  correct: "I livelli di ambito dei filtri spiegano gli elementi visivi in disaccordo, e la rimozione del filtro nascosto ripristina il contesto di pagina inteso."
+  wrong:
+    a: "Duplicare le pagine perpetua il filtro incoerente."
+    b: "Il filtraggio bidirezionale non ripara un filtro nascosto a livello di elemento visivo."
+    e: "Le riscritture delle misure sono inutili quando la causa è la collocazione dei filtri."

@@ -1,0 +1,16 @@
+id: jsa-q-0013
+exam: jsa
+lang: es
+scenario: "Un auxiliar construye registros de usuario sin la palabra clave `new` para un script pequeño."
+question: "¿Qué hace una función factoría?"
+options:
+  - { id: a, text: "Crea y devuelve un objeto nuevo en cada llamada" }
+  - { id: b, text: "Exige `new` antes de poder ejecutarse" }
+  - { id: c, text: "Guarda todos los resultados en su propio prototype" }
+  - { id: d, text: "Solo puede llamarse una vez" }
+explanation:
+  correct: "Una factoría es una función regular que construye y devuelve un objeto nuevo."
+  wrong:
+    b: "Las factorías corren como llamadas simples; no se requiere `new`."
+    c: "Los objetos devueltos son independientes; los resultados no se guardan en el prototype de la función."
+    d: "Una factoría puede llamarse cualquier número de veces."

@@ -1,0 +1,16 @@
+id: sscp-q-0048
+exam: isc2-sscp
+lang: es
+scenario: "El personal salta las peticiones lentas de acceso compartiendo carpetas, mientras las gerencias añaden excepciones permanentes para equipos favoritos."
+question: "¿Qué par de correcciones aborda el problema del sistema?"
+options:
+  - { id: a, text: "Cerraduras más estrictas sin vía de petición" }
+  - { id: b, text: "Vías usables de petición para el acceso legítimo más excepciones con responsable y vencimiento" }
+  - { id: c, text: "Concesiones discrecionales de propietarias sin revisiones" }
+  - { id: d, text: "Políticas de atributos sin pruebas" }
+explanation:
+  correct: "Las vías legítimas usables reducen los atajos, mientras los registros de excepciones con responsables y vencimiento detienen la deriva permanente."
+  wrong:
+    a: "Las cerraduras sin vías aumentan los atajos de uso compartido."
+    c: "Las concesiones de propietarias sin revisión reproducen el problema de deriva."
+    d: "Las políticas sin probar pueden bloquear el trabajo e invitar derivaciones."

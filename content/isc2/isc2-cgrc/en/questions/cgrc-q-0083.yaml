@@ -1,0 +1,31 @@
+id: cgrc-q-0083
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A manager email states reviews happened. System logs for the period show no review actions on privileged accounts. Which source governs and what follows?"
+question: "How should conflicting recollection and system records be resolved?"
+options:
+  - { id: a, text: "Email and logs weigh equally" }
+  - { id: b, text: "Manager seniority resolves conflicts" }
+  - { id: c, text: "Contemporaneous system records outweigh recollection, with expanded sampling before rating" }
+  - { id: d, text: "Rating waits for staff consensus" }
+answer: [c]
+explanation:
+  correct: "Reliability rules agreed in planning rank contemporaneous system records above reconstructions. Material conflict expands sampling or live testing before judgment."
+  wrong:
+    a: "Equal weight ignores source reliability differences."
+    b: "Seniority is not an evidence rule."
+    d: "Consensus cannot manufacture period evidence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

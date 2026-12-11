@@ -1,0 +1,35 @@
+id: genl-q-0018
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A retrieval service must search millions of vectors with permission and date filters, returning approximate neighbours quickly as the corpus grows."
+question: "Which component carries this duty?"
+options:
+  - { id: a, text: "NumPy loaded matrices searched by brute force on every request without an index" }
+  - { id: b, text: "spaCy dependency parsing applied to vectors at query time" }
+  - { id: c, text: "A spreadsheet of embeddings sorted by document title" }
+  - { id: d, text: "A vector database indexing embeddings for filtered nearest neighbour search at production scale" }
+answer: [d]
+explanation:
+  correct: "Indexed search with metadata filtering and durability at scale is the vector database role in this architecture."
+  wrong:
+    a: "Brute force scans over millions of vectors cannot meet latency needs as the corpus grows."
+    b: "Parsing operates on text structure and has no role in searching numeric vectors."
+    c: "A titled spreadsheet provides neither indexing, filtering, nor query latency for embedding search."
+sources:
+  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
+    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["embedding model", "vectors"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

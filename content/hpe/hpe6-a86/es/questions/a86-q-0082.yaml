@@ -1,0 +1,16 @@
+id: a86-q-0082
+exam: hpe6-a86
+lang: es
+scenario: "Tras un reinicio del switch, la evidencia local necesaria para la línea temporal de la avería ha desaparecido. El colector de monitorización en todo el sitio conservó el mismo periodo desde los registros reenviados."
+question: "¿Qué práctica habría conservado la evidencia del switch por diseño?"
+options:
+  - { id: a, text: "Registrar solo en el buffer local con retención corta" }
+  - { id: b, text: "Reenviar los registros fuera del dispositivo a un colector con hora sincronizada" }
+  - { id: c, text: "Desactivar los registros durante el horario laboral" }
+  - { id: d, text: "Copiar manualmente los relojes de memoria en la instalación" }
+explanation:
+  correct: "Los registros reenviados con hora NTP común sobreviven a los reinicios y se correlacionan entre dispositivos, y conservan la evidencia de línea temporal que pierden los buffers locales."
+  wrong:
+    a: "Los buffers solo locales se evaporan al reiniciar exactamente cuando se necesita la línea temporal."
+    c: "Desactivar los registros elimina la evidencia por política."
+    d: "Fijar el reloj manualmente deriva y aun así mantiene la evidencia como rehén de la supervivencia del dispositivo."

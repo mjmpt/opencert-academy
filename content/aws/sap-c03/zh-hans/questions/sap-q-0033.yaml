@@ -1,0 +1,16 @@
+id: sap-q-0033
+exam: sap-c03
+lang: zh-hans
+scenario: "二十应用实例须带文件锁挂载一共享 POSIX 文件系统作文档工作流。整体对象 API 要重写应用。"
+question: "哪存储接口匹配需求？"
+options:
+  - { id: a, text: "按键访问 Amazon S3 对象" }
+  - { id: b, text: "单 EBS 卷附加每实例" }
+  - { id: c, text: "全部实例经 NFS 挂载 Amazon EFS" }
+  - { id: d, text: "夜间脚本同步实例存储磁盘" }
+explanation:
+  correct: "EFS 经 NFS 给许多并发挂载共享文件语义，匹配 POSIX 式锁和共享需求。"
+  wrong:
+    a: "对象存储缺此工作流原生 POSIX 文件锁和目录语义。"
+    b: "EBS 卷一次附加一实例，不能如此共享。"
+    d: "临时磁盘脚本同步脆弱，丢锁保证。"

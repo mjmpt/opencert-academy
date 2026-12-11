@@ -1,0 +1,17 @@
+id: pl300-q-0038
+exam: pl-300
+lang: fr
+scenario: "Un auteur de rapports doit décider entre une colonne stockée et une mesure pour un nouveau total."
+question: "Quels deux énoncés séparent correctement les mesures des colonnes calculées ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Les colonnes calculées répondent à chaque changement de segment" }
+  - { id: b, text: "Les mesures stockent des résultats pour chaque ligne du modèle" }
+  - { id: c, text: "Les colonnes calculées sont moins coûteuses pour les grandes tables de faits" }
+  - { id: d, text: "Les colonnes calculées stockent une valeur par ligne lors de l'actualisation et ignorent les segments" }
+  - { id: e, text: "Les mesures se calculent au temps de la requête dans le contexte de filtre actuel" }
+explanation:
+  correct: "Les colonnes sont une logique de ligne stockée, tandis que les mesures sont une logique au temps de la requête dans le contexte de filtre sans résultats stockés."
+  wrong:
+    a: "Les colonnes stockées ne peuvent pas répondre aux changements de segments."
+    b: "Les mesures ne stockent aucun résultat par ligne."
+    c: "Les colonnes stockées ajoutent une taille de modèle et un coût d'actualisation sur les grands faits."

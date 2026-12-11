@@ -1,0 +1,16 @@
+id: sap-q-0026
+exam: sap-c03
+lang: zh-hans
+scenario: "子网实例得公共 IP 却无法到达互联网。子网路由表仅含本地路由。"
+question: "子网设计缺什么？"
+options:
+  - { id: a, text: "出站流量更具体安全组规则" }
+  - { id: b, text: "子网路由表到互联网网关路由" }
+  - { id: c, text: "更大子网 CIDR 块" }
+  - { id: d, text: "实例第二弹性 IP 地址" }
+explanation:
+  correct: "公共访问需要路由表到互联网网关项；仅公共 IP 不创造互联网可达性。"
+  wrong:
+    a: "安全组过滤路由投递流量，不创造路径。"
+    c: "子网尺寸影响地址数，而非默认路由。"
+    d: "另一公共地址补偿不了缺失网关路由。"

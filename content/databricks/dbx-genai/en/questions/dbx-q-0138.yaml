@@ -1,0 +1,35 @@
+id: dbx-q-0138
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Displayed answers look clean although stored traces retain raw card numbers."
+question: "Which masking placement fault leaves raw values in stored traces?"
+options:
+  - { id: a, text: "Block every response containing a sensitive pattern, including legitimate billing help" }
+  - { id: b, text: "Mask only the final displayed answer while prompts and logs retain raw values" }
+  - { id: c, text: "Mask structured sensitive values at ingestion, retrieval, output, and logging boundaries" }
+  - { id: d, text: "Use generic patterns alone for company codenames no pattern catalogue knows" }
+answer: [c]
+explanation:
+  correct: "Masking replaces structured secrets while legitimate interactions continue, meeting both confidentiality and usability objectives. Placement before logging and storage prevents copies from travelling through the pipeline."
+  wrong:
+    a: "Blanket blocking satisfies confidentiality by destroying the billing help the service exists to provide."
+    b: "Late masking leaves raw values in traces, prompts, and tables that outlive the conversation."
+    d: "Organisation specific secrets need custom rules beyond generic structured patterns."
+sources:
+  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies
+    title: "Guardrails for AI services (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Guardrails for AI services"]
+  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/
+    title: "What is Unity Catalog (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Unity Catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

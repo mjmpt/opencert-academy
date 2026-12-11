@@ -1,0 +1,16 @@
+id: sap-q-0064
+exam: sap-c03
+lang: pt-br
+scenario: "Uma equipe propõe um compromisso de três anos para instâncias medidas com 12 por cento de utilização de CPU. A proposta afirma que o percentual de desconto, isolado, prova a economia."
+question: "O que deve acontecer antes de qualquer compra de compromisso?"
+options:
+  - { id: a, text: "Comprar de imediato, porque descontos sempre reduzem o custo total" }
+  - { id: b, text: "Dimensionar corretamente as instâncias a partir dos dados de utilização primeiro, porque comprometer instâncias superdimensionadas desconta o desperdício em vez de removê-lo" }
+  - { id: c, text: "Aumentar os tamanhos das instâncias, para melhorar a utilização do compromisso" }
+  - { id: d, text: "Comprometer em uma Region diferente, para melhorar o percentual" }
+explanation:
+  correct: "O dimensionamento correto remove o desperdício antes do compromisso, e os cálculos de cobertura sobre o formato corrigido determinam se um compromisso com desconto realmente economiza dinheiro."
+  wrong:
+    a: "Descontos sobre desperdício superdimensionado podem travar um custo total maior pelo período."
+    c: "Ampliar instâncias para servir a uma compra piora o desperdício por projeto."
+    d: "Mudanças de Region não corrigem a seleção de instâncias superdimensionadas."

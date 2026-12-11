@@ -1,0 +1,16 @@
+id: pl300-q-0015
+exam: pl-300
+lang: zh-hans
+scenario: "RegionName 上的合并对两表明显存在的行返回空值。一侧键带尾随空格。"
+question: "最可能的修复是什么？（选择一项。）"
+options:
+  - { id: a, text: "添加计算列计数空值" }
+  - { id: b, text: "把合并切换为内联接" }
+  - { id: c, text: "合并前用 trim 步骤清洗联接键两侧" }
+  - { id: d, text: "从查找展开更多列" }
+explanation:
+  correct: "文本键必须精确匹配，trim 联接两侧可消除造成空值的不可见不匹配。"
+  wrong:
+    a: "计数空值只度量损害，未修复联接键。"
+    b: "内联接会删除未匹配行，而不是修复键。"
+    d: "展开更多字段不会修复键不等。"

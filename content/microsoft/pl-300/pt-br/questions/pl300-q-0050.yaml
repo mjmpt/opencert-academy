@@ -1,0 +1,16 @@
+id: pl300-q-0050
+exam: pl-300
+lang: pt-br
+scenario: "Um analista reescreve uma medida lenta e comemora a velocidade, mas totais filtrados não combinam mais com o total de controle."
+question: "O que falhou? (Escolha uma.)"
+options:
+  - { id: a, text: "O modelo precisava de uma marca de calendário" }
+  - { id: b, text: "Os usuários segmentaram a página durante o teste" }
+  - { id: c, text: "A reescrita mudou a semântica enquanto melhorava a latência, então a equivalência não foi provada" }
+  - { id: d, text: "O Performance Analyzer gravou a página" }
+explanation:
+  correct: "Uma medida mais rápida com totais diferentes é um bug de correção, e é por isso que reescritas exigem verificações lado a lado dos resultados."
+  wrong:
+    a: "Marcas de calendário não explicam totais mudados por uma reescrita."
+    b: "Segmentar durante o teste é comportamento esperado de contexto, não um defeito de reescrita."
+    d: "Gravar o desempenho é a etapa de medição, não a causa da incompatibilidade."

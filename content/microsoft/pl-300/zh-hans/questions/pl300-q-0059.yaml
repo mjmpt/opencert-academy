@@ -1,0 +1,16 @@
+id: pl300-q-0059
+exam: pl-300
+lang: zh-hans
+scenario: "坐标轴建自已除以 1000 的度量值而标题无单位，用户引用为以单个美元计的销售。"
+question: "最佳预防设计是什么？（选择一项。）"
+options:
+  - { id: a, text: "按降序排序" }
+  - { id: b, text: "为图表添加更多颜色" }
+  - { id: c, text: "以单位命名度量值和标题，如 Sales in USD thousands" }
+  - { id: d, text: "删除坐标轴" }
+explanation:
+  correct: "烘进度量值名称和标题的单位随导出和截图传递，防止刻度误读。"
+  wrong:
+    a: "排序改变顺序，不改变单位解释。"
+    b: "颜色不能传达数值刻度。"
+    d: "删除坐标轴去掉读者需要的证据。"

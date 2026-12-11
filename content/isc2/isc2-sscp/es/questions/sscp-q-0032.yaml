@@ -1,0 +1,16 @@
+id: sscp-q-0032
+exam: isc2-sscp
+lang: es
+scenario: "Los registros de credenciales muestran una entrada a las 02:00 en una sala de servidores, mientras los registros de inicio no muestran a ninguna persona administradora dentro. Las imágenes de cámara se conservan pero los relojes difieren en nueve minutos."
+question: "¿Qué deben hacer primero las personas investigadoras?"
+options:
+  - { id: a, text: "Trate la entrada con credencial como intrusión probada y cierre el caso" }
+  - { id: b, text: "Sincronice las fuentes horarias, preserve las imágenes y correlacione la evidencia de credenciales, inicios y cámara" }
+  - { id: c, text: "Elimine los registros de credenciales porque los relojes discrepan" }
+  - { id: d, text: "Pida al personal que evite el trabajo nocturno hasta mejorar los relojes" }
+explanation:
+  correct: "Correlacionar evidencia independiente física y lógica con bases horarias alineadas establece qué ocurrió."
+  wrong:
+    a: "Un solo evento de credencial sin corroboración no prueba intrusión ni identidad."
+    c: "Los relojes en conflicto son motivo para corregir la correlación, no para eliminar evidencia."
+    d: "Las restricciones laborales no investigan la entrada inexplicada."

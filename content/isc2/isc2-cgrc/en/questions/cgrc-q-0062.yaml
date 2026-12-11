@@ -1,0 +1,31 @@
+id: cgrc-q-0062
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator requests privileged access, approves it, performs the work and reviews the logs showing compliant activity. What control principle failed?"
+question: "What principle does self approval and self review violate?"
+options:
+  - { id: a, text: "Efficiency in small teams" }
+  - { id: b, text: "Segregation between request, approval, execution oversight and review" }
+  - { id: c, text: "Trust in senior administrators" }
+  - { id: d, text: "Log completeness" }
+answer: [b]
+explanation:
+  correct: "Segregation prevents one person controlling every step of privileged action. Self review removes the independent check logs exist to provide."
+  wrong:
+    a: "Small teams still separate approval from execution review."
+    c: "Seniority does not replace segregation."
+    d: "Complete logs still mislead when the actor reviews them."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

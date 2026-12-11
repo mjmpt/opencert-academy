@@ -1,0 +1,31 @@
+id: sscp-q-0077
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A claims intake service must return within one business day and may lose no more than four hours of data."
+question: "Which pair expresses those duties?"
+options:
+  - { id: a, text: "RPO one day and RTO four hours" }
+  - { id: b, text: "Maximum contains one day and maximum copies four hours" }
+  - { id: c, text: "Recovery owner one day and review four hours" }
+  - { id: d, text: "RTO one day and RPO four hours" }
+answer: [d]
+explanation:
+  correct: "Recovery time objective governs downtime, and recovery point objective governs tolerable data age."
+  wrong:
+    a: "The objectives are reversed in this pairing."
+    b: "Labels must use the standard RTO and RPO meanings."
+    c: "Owners and reviews are plan elements, not these objectives."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-12-10
+    expect: ["Contingency Planning Guide for Federal Information Systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

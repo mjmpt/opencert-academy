@@ -1,0 +1,31 @@
+id: pde-q-0070
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Every team labels its jobs critical, so schedulers cannot prioritise and close still misses deadlines."
+question: "What restores honest prioritisation?"
+options:
+  - { id: a, text: "Remove quotas so capacity resolves itself" }
+  - { id: b, text: "Classify by business consequence with service levels and attribute spend per class" }
+  - { id: c, text: "Accept first come scheduling permanently" }
+  - { id: d, text: "Let the loudest team set priority weekly" }
+answer: [b]
+explanation:
+  correct: "Explicit consequence classes with priced service levels and attribution keep critical labels meaningful."
+  wrong:
+    a: "Without bounds one workload can starve all others."
+    c: "Arrival order caused the deadline miss described."
+    d: "Volume based priority is politics, not consequence."
+sources:
+  - url: https://cloud.google.com/architecture/framework/cost-optimization
+    title: "Well-Architected Framework: cost optimization pillar (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["cost optimization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

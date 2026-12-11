@@ -1,0 +1,31 @@
+id: sap-q-0043
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Development and production share one customer managed KMS key for sensitive data. A dev compromise exposes the key usage path to production data, and the auditor rejects the design."
+question: "Which key design corrects the separation failure?"
+options:
+  - { id: a, text: "Separate customer managed keys per environment and data class, with key policies granting decrypt only to the consuming service roles" }
+  - { id: b, text: "Keep one shared key but rotate it monthly" }
+  - { id: c, text: "Move the shared key to an alias with a shorter name" }
+  - { id: d, text: "Disable the shared key during development hours" }
+answer: [a]
+explanation:
+  correct: "Per environment and class keys isolate compromise and policy scope, with decrypt grants limited to the roles that need each environment data."
+  wrong:
+    b: "Rotation of a shared key does not restore environment separation."
+    c: "Aliases are naming conveniences and do not change access scope."
+    d: "Scheduled disabling breaks production availability without fixing shared access."
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+    title: "AWS KMS concepts (AWS)"
+    checked: 2026-12-10
+    expect: ["kms keys"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

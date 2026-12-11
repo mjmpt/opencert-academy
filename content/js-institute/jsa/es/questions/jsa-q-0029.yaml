@@ -1,0 +1,16 @@
+id: jsa-q-0029
+exam: jsa
+lang: es
+scenario: "Un informe necesita el conteo de identificadores únicos de cliente desde una lista con repeticiones."
+question: "¿Qué estructura incorporada guarda cada identificador una sola vez?"
+options:
+  - { id: a, text: "Un `Set` construido desde la lista" }
+  - { id: b, text: "Un arreglo que nunca se comprueba por repeticiones" }
+  - { id: c, text: "Un objeto usado solo como contador con claves de cadena" }
+  - { id: d, text: "Un valor `Date` por cada identificador" }
+explanation:
+  correct: "Un Set elimina duplicados conservando el orden de primera inserción."
+  wrong:
+    b: "Un arreglo simple conserva repeticiones salvo que código extra las elimine."
+    c: "Las claves de objeto convierten valores en cadenas y no son aquí la estructura directa de conjunto."
+    d: "Las fechas representan tiempos, no colecciones únicas de identificadores."

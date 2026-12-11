@@ -1,0 +1,31 @@
+id: sscp-q-0052
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An unsupported accounting package is retired and accounts migrate to a supported system, removing its flaw exposure entirely."
+question: "Which treatment is this?"
+options:
+  - { id: a, text: "Acceptance of residual flaw risk" }
+  - { id: b, text: "Mitigation by monitoring the old package forever" }
+  - { id: c, text: "Avoidance by removing the risky activity" }
+  - { id: d, text: "Transfer to the software vendor" }
+answer: [c]
+explanation:
+  correct: "Avoidance removes the activity creating the risk rather than shielding it indefinitely."
+  wrong:
+    a: "Acceptance would tolerate the flaw in continued use."
+    b: "Shielding the old package would be mitigation, not removal."
+    d: "Vendor responsibility does not arise merely by retiring the tool."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "NIST SP 800-37 Rev. 2, Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["Risk Management Framework for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

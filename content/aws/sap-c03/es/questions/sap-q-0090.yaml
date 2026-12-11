@@ -1,0 +1,16 @@
+id: sap-q-0090
+exam: sap-c03
+lang: es
+scenario: "El contenido estático de productos ya sirve con éxito desde dos Regions mediante buckets replicados y una CDN. Una propuesta añade un nivel nuevo de aplicación warm standby para él."
+question: "¿Cuál es la mejor valoración de DR?"
+options:
+  - { id: a, text: "El servicio existente de contenido replicado puede ya cumplir sus objetivos, así que valide el comportamiento de recuperación antes de comprar niveles duplicados" }
+  - { id: b, text: "Cada carga necesita un warm standby sin atender su postura actual" }
+  - { id: c, text: "La caché CDN elimina la necesidad de probar la recuperación de contenido" }
+  - { id: d, text: "La replicación de objetos elimina la necesidad del diseño de conmutación DNS" }
+explanation:
+  correct: "La replicación existente de contenido Multi Region debe medirse primero frente a su RTO y RPO, evitando el gasto en niveles duplicados donde los objetivos ya se cumplen."
+  wrong:
+    b: "El warm standby general ignora cargas cuyo diseño actual ya satisface objetivos."
+    c: "La caché no sustituye ejercitar la recuperación del origen y el retardo de replicación."
+    d: "La dirección DNS y de endpoints sigue formando parte de la recuperación de cara a usuarias aun con objetos replicados."

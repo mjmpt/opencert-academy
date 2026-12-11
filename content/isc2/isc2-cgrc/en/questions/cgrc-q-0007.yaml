@@ -1,0 +1,31 @@
+id: cgrc-q-0007
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A benefits agency copies production case files with income and health notes into a test environment inside the same network. Developers say location makes it safe. What is the primary error?"
+question: "What error does the test copy request make?"
+options:
+  - { id: a, text: "Test environments never need access control" }
+  - { id: b, text: "Synthetic data is always less realistic" }
+  - { id: c, text: "Sensitivity travels with the data, and test purpose does not justify production personal data" }
+  - { id: d, text: "Internal networks exempt privacy duties" }
+answer: [c]
+explanation:
+  correct: "Classification and purpose follow the data. A copy inside the network still exposes regulated personal data for a purpose that synthetic or masked data can serve."
+  wrong:
+    a: "Test copies need strong control precisely because data remains sensitive."
+    b: "Realism can be achieved with synthetic or masked data for most testing."
+    d: "Privacy duties apply inside the network and follow copy creation."
+sources:
+  - url: https://www.nist.gov/privacy-framework
+    title: "Privacy Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["privacy framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

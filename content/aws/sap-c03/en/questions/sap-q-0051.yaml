@@ -1,0 +1,31 @@
+id: sap-q-0051
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Production workloads run in the organisation management account because teams find it convenient and unrestricted."
+question: "Why is this a governance defect?"
+options:
+  - { id: a, text: "The management account offers fewer Regions than member accounts" }
+  - { id: b, text: "Its root user bypasses most SCP restrictions, so workloads there escape the guardrails applied to member accounts" }
+  - { id: c, text: "Member accounts cannot host production workloads" }
+  - { id: d, text: "The management account charges more for EC2" }
+answer: [b]
+explanation:
+  correct: "SCPs generally do not constrain the management account in the same way, so placing workloads there removes preventive guardrails by design."
+  wrong:
+    a: "Region availability is not the governing difference described."
+    c: "Member accounts are the intended home for production workloads under guardrails."
+    d: "Pricing differences do not drive this governance risk."
+sources:
+  - url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+    title: "AWS Organizations (AWS)"
+    checked: 2026-12-10
+    expect: ["aws organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

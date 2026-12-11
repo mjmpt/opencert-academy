@@ -1,0 +1,16 @@
+id: sscp-q-0012
+exam: isc2-sscp
+lang: es
+scenario: "Tras instalar controles, permanece un defecto conocido en una herramienta interna. La persona propietaria del sistema firma la aceptación, registra la monitorización compensatoria, y fija una revisión en tres meses."
+question: "¿Qué ha ocurrido con el riesgo restante?"
+options:
+  - { id: a, text: "Se ha transferido automáticamente a la persona proveedora de la herramienta" }
+  - { id: b, text: "Se ha evitado porque la herramienta sigue en ejecución" }
+  - { id: c, text: "Se ha convertido en riesgo residual aceptado formalmente por una persona responsable autorizada" }
+  - { id: d, text: "Ha desaparecido porque se añadió monitorización" }
+explanation:
+  correct: "El riesgo que queda tras el tratamiento es riesgo residual, y la aceptación firmada con monitorización y revisión vuelve con responsabilidad asignada la decisión."
+  wrong:
+    a: "No consta transferencia alguna, y la responsabilidad permanece en la organización."
+    b: "La evitación retiraría la actividad de la herramienta, no la toleraría con controles."
+    d: "La monitorización reduce la exposición pero no hace desaparecer el riesgo residual."

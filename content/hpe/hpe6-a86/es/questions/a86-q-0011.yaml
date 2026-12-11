@@ -1,0 +1,16 @@
+id: a86-q-0011
+exam: hpe6-a86
+lang: es
+scenario: "Una sala de formación con 400 plazas comparte una VLAN. Los contadores de broadcast suben bruscamente cada mañana y un portátil defectuoso parece empeorar la carga."
+question: "¿Cuál es la mejor primera acción de contención?"
+options:
+  - { id: a, text: "Sustituir el switch del núcleo por un modelo más rápido" }
+  - { id: b, text: "Desactivar el enrutamiento entre VLAN durante la mañana" }
+  - { id: c, text: "Identifique el puerto ruidoso desde los contadores de interfaz y la tabla MAC, después ponga ese puerto en cuarentena" }
+  - { id: d, text: "Mover todas las impresoras a la VLAN de usuarios para equilibrar la carga" }
+explanation:
+  correct: "Los contadores identifican el puerto de origen, la tabla MAC nombra la dirección de origen, y poner un puerto en cuarentena termina el impacto de la tormenta mientras continúa la investigación."
+  wrong:
+    a: "Un hardware más rápido no arregla un dispositivo fuente defectuoso que inunda un dominio de broadcast."
+    b: "Las fronteras de enrutamiento contienen los dominios por diseño y desactivarlas empeora el alcance."
+    d: "Añadir impresoras a una VLAN de usuarios sobrecargada aumenta la carga del dominio de broadcast."

@@ -1,0 +1,31 @@
+id: encor-q-0056
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A distribution switch serving VLAN 40 fails. Hosts keep gateway 10.40.0.254 without configuration changes because a standby Layer 3 device answers for the same virtual gateway address."
+question: "Which mechanism protected the first hop?"
+options:
+  - { id: a, text: "Static NAT publication, because gateway addresses are translated at the edge router" }
+  - { id: b, text: "EtherChannel suspension recovery, because bundles present one virtual IP address" }
+  - { id: c, text: "HSRP or VRRP virtual gateway with active and standby routers sharing the host gateway address" }
+  - { id: d, text: "Spanning tree root guard, because root ports present virtual addresses to hosts" }
+answer: [c]
+explanation:
+  correct: "First hop redundancy protocols present one virtual gateway address across routers. Hosts keep the same next hop while the active role moves to the standby."
+  wrong:
+    a: "NAT translates routed flows at boundaries. It does not share a local subnet gateway role between devices."
+    b: "EtherChannels aggregate links under one logical interface. They do not create a virtual Layer 3 gateway address."
+    d: "Root guard protects spanning tree root placement. It does not answer ARP for a virtual gateway."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5798.txt
+    title: "RFC 5798, Virtual Router Redundancy Protocol for IPv6 (IETF)"
+    checked: 2026-12-10
+    expect: ["Virtual Router Redundancy Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

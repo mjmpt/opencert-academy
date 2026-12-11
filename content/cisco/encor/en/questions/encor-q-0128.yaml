@@ -1,0 +1,31 @@
+id: encor-q-0128
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A controller pushes configuration to routers over SSH and RESTCONF. No permanent automation program is installed on the routers, and per device outcomes are recorded by the controller connection results."
+question: "Which orchestration pattern is described?"
+options:
+  - { id: a, text: "Agentless orchestration through standard management channels exposed by network devices" }
+  - { id: b, text: "Agent based orchestration, because every SSH login installs a permanent endpoint agent" }
+  - { id: c, text: "Device virtualization, because SSH sessions create virtual machines on routers" }
+  - { id: d, text: "EEM only automation, because RESTCONF connections are local applets by definition" }
+answer: [a]
+explanation:
+  correct: "Agentless tools connect through SSH, NETCONF, RESTCONF or APIs that devices already expose, with no permanent endpoint agent lifecycle."
+  wrong:
+    b: "SSH connections do not install a permanent agent service as the pattern definition."
+    c: "Management connections do not create guest operating systems on network devices."
+    d: "EEM applets execute locally on the device. Controller SSH and RESTCONF pushes are external agentless management."
+sources:
+  - url: https://docs.ansible.com/ansible/latest/getting_started/get_started_ansible.html
+    title: "Getting started with Ansible (Ansible documentation)"
+    checked: 2026-12-10
+    expect: ["Ansible"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

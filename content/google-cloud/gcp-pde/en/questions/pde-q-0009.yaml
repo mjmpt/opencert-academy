@@ -1,0 +1,35 @@
+id: pde-q-0009
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After a Dataflow worker restart, dashboard revenue counts double. Events are redelivered after unacknowledged processing, and the sink appends every delivery."
+question: "Which fix produces a once only effect in curated data?"
+options:
+  - { id: a, text: "Make the sink idempotent and deduplicate by event identifier within a window covering redelivery and lateness" }
+  - { id: b, text: "Hold deduplication state in one worker memory variable" }
+  - { id: c, text: "Disable acknowledgements so messages are never redelivered" }
+  - { id: d, text: "Assume Pub/Sub guarantees exactly once delivery into BigQuery" }
+answer: [a]
+explanation:
+  correct: "At least once delivery plus idempotent, deduplicated writes yields exactly one curated row per event despite restarts."
+  wrong:
+    b: "In memory state vanishes on restart, which is when duplicates arrive."
+    c: "Without acknowledgements the system cannot know when processing finished safely."
+    d: "Runner processing guarantees do not make external appends exactly once."
+sources:
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "Pub/Sub overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Pub/Sub"]
+  - url: https://cloud.google.com/dataflow/docs/overview
+    title: "Cloud Dataflow overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Dataflow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

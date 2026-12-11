@@ -1,0 +1,31 @@
+id: a86-q-0070
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A commissioning engineer must validate a new closet quickly and completely before students arrive. Ten show commands are available."
+question: "Which opening validation pair is correct?"
+options:
+  - { id: a, text: "Application login tests from every desk first" }
+  - { id: b, text: "show version for platform and release, then show interface brief for mode, state, reason and speed per port" }
+  - { id: c, text: "Route table reading before identity is known" }
+  - { id: d, text: "Filtered configuration review with no live state checks" }
+answer: [b]
+explanation:
+  correct: "Identity and release first, then the interface brief hardware truth display, open a validation pass that later feature checks can rely on."
+  wrong:
+    a: "Desk logins test many layers at once and cannot isolate commissioning faults efficiently."
+    c: "Routes presuppose the correct platform, release and interface state."
+    d: "Intent review without live state misses down ports and hardware mismatches."
+sources:
+  - url: https://support.hpe.com/hpesc/public/api/document/sd00007450en_us?page=content.json
+    title: "AOS-CX Fundamentals Guide, initial configuration using the CLI (HPE)"
+    checked: 2026-12-10
+    expect: ["Initial configuration using the CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

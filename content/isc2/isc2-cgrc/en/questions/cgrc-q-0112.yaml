@@ -1,0 +1,31 @@
+id: cgrc-q-0112
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Expired risk acceptance for a logging gap is discovered during review. Interim review stopped last month. What governance action is required?"
+question: "What happens when risk acceptance expires without renewal?"
+options:
+  - { id: a, text: "Automatic indefinite extension" }
+  - { id: b, text: "Deletion from the register" }
+  - { id: c, text: "Assessor waiver for the gap" }
+  - { id: d, text: "Return to authorizer for fresh acceptance or intervention, with protection restored" }
+answer: [d]
+explanation:
+  correct: "Expiry returns decisions to accountable authority. Expired interim protection widens exposure until governance decides anew."
+  wrong:
+    a: "Acceptances do not extend themselves."
+    b: "Deletion hides live risk."
+    c: "Waivers belong to authorizers, not assessors."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

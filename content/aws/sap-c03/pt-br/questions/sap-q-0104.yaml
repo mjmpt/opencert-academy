@@ -1,0 +1,16 @@
+id: sap-q-0104
+exam: sap-c03
+lang: pt-br
+scenario: "Migrações de esquema de banco de dados são enviadas com o código do aplicativo. As equipes querem que a reversão do código permaneça um caminho viável de segurança depois de uma liberação ruim."
+question: "Qual prática de esquema sustenta a reversão?"
+options:
+  - { id: a, text: "Mudanças destrutivas de esquema, na mesma liberação que descarta imediatamente as colunas antigas" }
+  - { id: b, text: "Migrações retrocompatíveis de expandir e contrair, para que o código anterior possa rodar contra o esquema intermediário durante as janelas de reversão" }
+  - { id: c, text: "Edições manuais do esquema de produção durante o incidente" }
+  - { id: d, text: "Acoplar a reversão à restauração completa do banco de dados, em cada liberação" }
+explanation:
+  correct: "As mudanças de expandir e contrair mantêm o código antigo e o novo compatíveis ao longo da implantação, então a reversão do tráfego não deixa o código preso a um esquema incompatível."
+  wrong:
+    a: "A destruição imediata das estruturas antigas faz o código anterior falhar depois da reversão."
+    c: "A edição manual no incidente contorna a revisão e a repetibilidade."
+    d: "A reversão baseada em restauração impõe perda de dados e indisponibilidade desproporcionais à reversão do código."

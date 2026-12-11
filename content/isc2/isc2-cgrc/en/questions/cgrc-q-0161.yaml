@@ -1,0 +1,31 @@
+id: cgrc-q-0161
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Closure lessons about orphan keys and retention surprises are filed with the project. The next migration repeats both errors. What program step was missed?"
+question: "How should decommissioning lessons propagate?"
+options:
+  - { id: a, text: "Update closure checklists and successor requirements with lived failures" }
+  - { id: b, text: "Archive lessons unread" }
+  - { id: c, text: "Blame the retiring team" }
+  - { id: d, text: "Extend successor timelines generally" }
+answer: [a]
+explanation:
+  correct: "Checklists updated with observed failures become program assets. Filed lessons without checklist integration teach each migration team the same repeat errors."
+  wrong:
+    b: "Archives do not change future closure behavior."
+    c: "Blame does not assign preventive duties."
+    d: "Generic time extensions do not revoke orphan trust."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management of Information Systems (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

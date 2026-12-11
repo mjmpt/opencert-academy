@@ -1,0 +1,31 @@
+id: encor-q-0071
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyzer connects to a switch port that also carries a user workstation in normal service. Engineers need copies of frames from a voice gateway port on the same switch without disconnecting the gateway."
+question: "Which capture method and destination rule fit?"
+options:
+  - { id: a, text: "Local SPAN copying the gateway source to a dedicated monitor port with no normal endpoint attached" }
+  - { id: b, text: "RSPAN across a trunk to another building because the analyzer is on the same switch" }
+  - { id: c, text: "ERSPAN over routed links because same switch ports cannot be mirrored locally" }
+  - { id: d, text: "Flow export alone because conversation records show every frame payload for protocol debugging" }
+answer: [a]
+explanation:
+  correct: "Same switch mirroring uses a local SPAN session to a dedicated destination port. Production sources continue normally while copies go to the analyzer port."
+  wrong:
+    b: "RSPAN is for delivering copies across switches through a reserved VLAN. Local placement needs SPAN."
+    c: "ERSPAN crosses routed boundaries. It is unnecessary when analyzer and source share one switch."
+    d: "Flow records summarize conversations. They do not provide frame payload evidence like a packet capture."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3176.txt
+    title: "RFC 3176, sFlow: A Method for Monitoring Traffic (IETF)"
+    checked: 2026-12-10
+    expect: ["sFlow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

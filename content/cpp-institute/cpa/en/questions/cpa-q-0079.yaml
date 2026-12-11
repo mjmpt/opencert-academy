@@ -1,0 +1,31 @@
+id: cpa-q-0079
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A walker starts at an array first element and advances by element units."
+question: "What element does walker designate after int* walker = values; ++walker; on values {5, 9, 2}?"
+options:
+  - { id: a, text: "The element holding 5" }
+  - { id: b, text: "The element holding 9" }
+  - { id: c, text: "The element holding 2" }
+  - { id: d, text: "The one past end position" }
+answer: [b]
+explanation:
+  correct: "The pre-increment advances by one element unit from index 0 to index 1, which holds 9."
+  wrong:
+    a: "5 is the starting element at index 0 before the increment step."
+    c: "2 is at index 2 and would need two advancement steps from the start."
+    d: "One step from index 0 in a three element array lands at index 1, not the sentinel."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: "Pointers (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["pointer is a variable that stores the memory address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

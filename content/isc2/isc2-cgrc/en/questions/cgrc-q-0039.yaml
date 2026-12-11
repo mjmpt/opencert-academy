@@ -1,0 +1,31 @@
+id: cgrc-q-0039
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team starts control selection from provider tiers and drops baseline requirements the tier lacks, with no risk decisions. What discipline was violated?"
+question: "What violated discipline does tier based selection show?"
+options:
+  - { id: a, text: "Efficient procurement alignment" }
+  - { id: b, text: "Vendor risk transfer" }
+  - { id: c, text: "Baseline first selection with documented tailoring and deviations" }
+  - { id: d, text: "Modern platform adoption" }
+answer: [c]
+explanation:
+  correct: "Selection starts from obligations and the impact baseline. Dropping duties without recorded risk acceptance is cherry picking."
+  wrong:
+    a: "Procurement convenience does not amend compliance duties."
+    b: "Tiers allocate tasks, they do not accept risk."
+    d: "Adoption still needs baseline traceability."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/b/final
+    title: "SP 800-53B, Control Baselines for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["baselines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jncis-q-0067
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A session is Established and the peer sends a test prefix. show route protocol bgp detail shows the path inactive with an import policy reject reason."
+question: "Which read proves whether the peer actually advertises the prefix?"
+options:
+  - { id: a, text: "show bgp summary prefix count alone" }
+  - { id: b, text: "show route forwarding-table only" }
+  - { id: c, text: "Received routes for that neighbour, before local policy effects are judged" }
+  - { id: d, text: "show lacp interfaces for the border link" }
+answer: [c]
+explanation:
+  correct: "Received routes reads separate peer behaviour from local policy. If the prefix is present pre policy and inactive post policy, import policy is the rejecting layer. Summary counts and forwarding reads cannot make that separation."
+  wrong:
+    a: "Counts prove volume, not whether this prefix was offered."
+    b: "Forwarding shows only installed results, hiding policy rejects."
+    d: "LACP proves bundle state, unrelated to BGP receipt."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/bgp/topics/topic-map/bgp-peering-sessions.html
+    title: "BGP Peering Sessions (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["BGP Peering Sessions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

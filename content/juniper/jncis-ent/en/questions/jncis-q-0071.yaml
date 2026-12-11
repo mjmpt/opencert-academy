@@ -1,0 +1,31 @@
+id: jncis-q-0071
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-8.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A design carries only IP packets over a simple tunnel with no GRE header requirements and minimal overhead. The outer header protocol is 4."
+question: "Which tunnel type is described?"
+options:
+  - { id: a, text: "GRE" }
+  - { id: b, text: "MPLS LSP" }
+  - { id: c, text: "IPIP encapsulation" }
+  - { id: d, text: "L2TP session" }
+answer: [c]
+explanation:
+  correct: "IPIP, RFC 2003, wraps an IP packet in a new outer IP header with protocol 4 and no GRE header. Overhead is the outer IP header alone, commonly budgeted at 20 bytes, versus GRE outer IP plus GRE header."
+  wrong:
+    a: "GRE adds a GRE header and uses protocol 47."
+    b: "An LSP is a label switched path, not IP protocol 4 encapsulation."
+    d: "L2TP is a tunnelling protocol with its own session model, not protocol 4 IPIP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2003
+    title: "RFC 2003, IP Encapsulation within IP (IETF)"
+    checked: 2026-12-10
+    expect: ["IP Encapsulation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

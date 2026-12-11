@@ -1,0 +1,17 @@
+id: pl300-q-0064
+exam: pl-300
+lang: it
+scenario: "L'esplorazione del dettaglio prodotto costringe gli utenti a lasciare la pagina di panoramica e perdere il proprio posto."
+question: "Quali due aggiunte aiutano senza navigazione? (Ne scelga due.)"
+options:
+  - { id: a, text: "Una pagina di suggerimento che mostra la tendenza del prodotto su cui si passa il mouse" }
+  - { id: b, text: "Un filtro di suggerimento configurato sul campo su cui si passa il mouse" }
+  - { id: c, text: "Eliminare il grafico di panoramica" }
+  - { id: d, text: "Duplicare ogni elemento visivo come tabella" }
+  - { id: e, text: "Un suggerimento più pesante con dettaglio completo degli ordini" }
+explanation:
+  correct: "Le pagine di suggerimento rispondono alla domanda successiva al passaggio del mouse, e il loro filtro deve corrispondere all'elemento su cui si passa il mouse per mostrare il contesto corretto."
+  wrong:
+    c: "Eliminare la panoramica rimuove il punto di partenza necessario agli utenti."
+    d: "Le tabelle duplicate peggiorano il problema di navigazione."
+    e: "I suggerimenti pesanti sono lenti al passaggio del mouse e vanificano lo scopo."

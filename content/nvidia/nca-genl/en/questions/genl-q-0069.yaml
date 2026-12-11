@@ -1,0 +1,35 @@
+id: genl-q-0069
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Live chat latency breaches its target for one minute, then recovers. A colleague wants a page level alert on every such minute."
+question: "What threshold design is sounder?"
+options:
+  - { id: a, text: "Page on any single minute outside target regardless of duration" }
+  - { id: b, text: "Alert on sustained deviation from a recorded baseline with warning and critical levels, each tied to a runbook action" }
+  - { id: c, text: "Alert only after users complain in public channels" }
+  - { id: d, text: "Remove percentile alerting because averages recover quickly" }
+answer: [b]
+explanation:
+  correct: "Persistence against baseline separates incidents from noise, and levels match response urgency to severity."
+  wrong:
+    a: "Single minute pages create fatigue and cause real incidents to be ignored."
+    c: "User complaints are the failure of monitoring, not its trigger design."
+    d: "Averages hide the percentile breaches users actually experienced during that minute."
+sources:
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+  - url: https://docs.python.org/3/library/index.html
+    title: "Python Standard Library (Python.org)"
+    checked: 2026-12-10
+    expect: ["python standard library"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

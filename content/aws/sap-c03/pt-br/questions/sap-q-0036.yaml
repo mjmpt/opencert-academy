@@ -1,0 +1,16 @@
+id: sap-q-0036
+exam: sap-c03
+lang: pt-br
+scenario: "Investigadores precisam atravessar relações entre contas, dispositivos e transações, para encontrar anéis conectados por atributos compartilhados. Junções relacionais em muitos saltos estão ficando impossíveis de manter."
+question: "Qual categoria de banco de dados se encaixa em consultas de travessia de grafo?"
+options:
+  - { id: a, text: "Amazon Neptune, para relações e travessias em grafo" }
+  - { id: b, text: "Buckets do Amazon S3 na classe de armazenamento padrão" }
+  - { id: c, text: "Volumes EBS, com um arquivo de índice personalizado" }
+  - { id: d, text: "Tabelas colunares do Amazon Redshift, sem modelo de grafo" }
+explanation:
+  correct: "O Neptune é projetado para armazenamento em grafo de propriedades e consultas de travessia entre entidades conectadas."
+  wrong:
+    b: "O armazenamento de objetos não tem um mecanismo de travessia de grafos."
+    c: "Um volume em bloco, com um índice construído à mão, recria mal a engenharia de banco de dados."
+    d: "Um warehouse colunar atende a varreduras analíticas, e não a padrões interativos de travessia de grafo."

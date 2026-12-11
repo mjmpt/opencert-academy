@@ -1,0 +1,16 @@
+id: dbx-q-0026
+exam: dbx-genai
+lang: pt-br
+scenario: "A recuperação classifica fragmentos de menu alto em perguntas de política que compartilham vocabulário de menu."
+question: "Qual etapa explica fragmentos de menu classificando alto em perguntas de política?"
+options:
+  - { id: a, text: "Remova boilerplate de todo o corpus e conteúdo navegacional durante a preparação, com registro de remoção" }
+  - { id: b, text: "Instrua o modelo no momento do prompt a ignorar menus, rodapés e avisos obsoletos" }
+  - { id: c, text: "Apague cada linha repetida, inclusive avisos repetidos de segurança, sem revisão" }
+  - { id: d, text: "Exclua documentos inteiros sempre que qualquer boilerplate aparecer neles" }
+explanation:
+  correct: "Boilerplate polui embeddings, classificações e citações antes do início da geração. Filtragem na preparação baseada em repetição em todo o corpus, verificada inspecionando remoções agrupadas, protege a recuperação sem desejos de prompt."
+  wrong:
+    b: "Instruções de prompt não desfazem classificações e embeddings alterados por conteúdo lixo."
+    c: "Exclusão cega por repetição remove avisos repetidos legítimos junto com boilerplate verdadeiro."
+    d: "Exclusão de documento inteiro descarta conhecimento atual porque um rodapé se repete nas páginas."

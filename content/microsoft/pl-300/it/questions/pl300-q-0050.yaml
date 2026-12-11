@@ -1,0 +1,16 @@
+id: pl300-q-0050
+exam: pl-300
+lang: it
+scenario: "Un analista riscrive una misura lenta e celebra la velocità, ma i totali filtrati non corrispondono più al totale di controllo."
+question: "Che cosa è fallito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Il modello necessitava di una segnatura del calendario" }
+  - { id: b, text: "Gli utenti hanno segmentato la pagina durante i test" }
+  - { id: c, text: "La riscrittura ha cambiato la semantica migliorando la latenza, perciò l'equivalenza non è stata provata" }
+  - { id: d, text: "Performance Analyzer ha registrato la pagina" }
+explanation:
+  correct: "Una misura più veloce con totali diversi è un bug di correttezza, ed è per questo che le riscritture richiedono controlli affiancati dei risultati."
+  wrong:
+    a: "Le segnature del calendario non spiegano totali cambiati da una riscrittura."
+    b: "La segmentazione durante i test è comportamento di contesto atteso, non un difetto di riscrittura."
+    d: "Registrare le prestazioni è il passaggio di misurazione, non la causa della mancata corrispondenza."

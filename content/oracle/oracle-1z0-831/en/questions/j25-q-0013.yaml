@@ -1,0 +1,35 @@
+id: j25-q-0013
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A switch expression over a service level enum handles two of three constants and has no default branch. The build fails at the switch expression line."
+question: "What must be added for the switch expression to compile?"
+options:
+  - { id: a, text: "A return statement before the switch expression" }
+  - { id: b, text: "A branch for the missing constant, or a default branch, because switch expressions must be exhaustive" }
+  - { id: c, text: "A yield statement in each existing branch" }
+  - { id: d, text: "A break statement at the end of each handled branch" }
+answer: [b]
+explanation:
+  correct: "A switch expression must produce a value on every path, so the compiler requires every enum constant to be covered or a default branch to exist. Adding either satisfies exhaustiveness and lets the expression compile."
+  wrong:
+    a: "Returning before the switch would make the expression unreachable in that method shape and does not address exhaustiveness. The compiler checks the selector coverage at the switch itself."
+    c: "Yield is needed only when a branch is a block that must produce a value. The missing coverage is the compile error here, and yield in the existing single expression branches changes nothing."
+    d: "Arrow switch expressions do not fall through and do not use break to leave a branch. The failure is about covering every possible selector value, not about branch termination."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/switch.html
+    title: "The switch Statement (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["switch expression"]
+  - url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html
+    title: "Blocks, Statements, and Patterns (JLS SE 25)"
+    checked: 2026-12-10
+    expect: ["blocks, statements, and patterns"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: encor-q-0118
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A new hire copies a Catalyst Center device identifier into an SD-WAN Manager tunnel statistics query because both responses are JSON over HTTPS. The query returns no matching tunnel and the hire assumes the WAN is down."
+question: "Which estate distinction was missed?"
+options:
+  - { id: a, text: "Both controllers share one identifier namespace because JSON keys carry universal meaning" }
+  - { id: b, text: "Catalyst Center manages campus inventory objects while SD-WAN Manager manages overlay edges, tunnels and locators with different identifier semantics" }
+  - { id: c, text: "Tunnel statistics are campus assurance records, so device IDs should match tunnel locators exactly" }
+  - { id: d, text: "Token headers prove resource compatibility across every Cisco controller API" }
+answer: [b]
+explanation:
+  correct: "Similar HTTPS and JSON mechanics hide different managed objects and identifiers. Campus device IDs cannot be substituted into WAN tunnel locator queries."
+  wrong:
+    a: "JSON syntax similarity does not unify resource identity across estates."
+    c: "Tunnel statistics belong to the WAN overlay estate, not campus client assurance records."
+    d: "Authentication proves client access to a platform. It does not make resource identifiers portable between platforms."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8040.txt
+    title: "RFC 8040, RESTCONF Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["RESTCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

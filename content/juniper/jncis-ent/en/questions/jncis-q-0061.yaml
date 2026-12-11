@@ -1,0 +1,35 @@
+id: jncis-q-0061
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-7.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A BGP session must be established over TCP before any routes move. One side listens and the other connects, then OPEN messages exchange AS numbers and hold times."
+question: "Which port and opening message pair is correct?"
+options:
+  - { id: a, text: "TCP 179 with OPEN negotiation, then KEEPALIVE and UPDATE exchange" }
+  - { id: b, text: "UDP 179 with Hello packets only" }
+  - { id: c, text: "TCP 179 with Link State Updates" }
+  - { id: d, text: "IP protocol 89 with Database Description packets" }
+answer: [a]
+explanation:
+  correct: "BGP runs over TCP port 179. OPEN negotiates hold time and capabilities, KEEPALIVE sustains the hold timer, and UPDATE carries reachability and withdrawals. OSPF packet types belong to protocol 89 link state flooding."
+  wrong:
+    b: "BGP is TCP based and uses OPEN, not OSPF hellos."
+    c: "Link State Updates are OSPF, not BGP messages."
+    d: "Protocol 89 is OSPF; BGP descriptions use four message types."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/bgp/topics/topic-map/bgp-peering-sessions.html
+    title: "BGP Peering Sessions (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["BGP Peering Sessions"]
+  - url: https://www.rfc-editor.org/rfc/rfc4271
+    title: "RFC 4271, A Border Gateway Protocol 4 (IETF)"
+    checked: 2026-12-10
+    expect: ["Border Gateway Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: pl300-q-0083
+exam: pl-300
+lang: fr
+scenario: "Un rapport promu lit la base de données de test en production. La définition du rapport est par ailleurs correcte."
+question: "Quels deux contrôles traitent la cause ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Renommer le rapport avec le mot Production" }
+  - { id: b, text: "Éditer le fichier du rapport après chaque promotion" }
+  - { id: c, text: "Des règles de déploiement liant le serveur de production par stade" }
+  - { id: d, text: "Un contrôle de stade confirmant les liaisons de sources avant le déploiement" }
+  - { id: e, text: "Une ligne constante sur la page d'accueil" }
+explanation:
+  correct: "Les valeurs d'environnement appartiennent aux règles de déploiement vérifiées à la porte de stade, afin que la logique se promeuve sans changement pendant que les liaisons permutent."
+  wrong:
+    a: "Les titres ne redirigent pas les connexions."
+    b: "Des éditions après promotion recréent la dérive que les pipelines visent à prévenir."
+    e: "Les lignes de référence ne modifient pas les liaisons de source de données."

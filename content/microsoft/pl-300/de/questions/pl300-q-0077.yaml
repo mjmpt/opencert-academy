@@ -1,0 +1,16 @@
+id: pl300-q-0077
+exam: pl-300
+lang: de
+scenario: "Ein Erkenntnis-Hinweis verkündet stark steigende Verkäufe. Das Folienteam möchte ihn ohne Datums- oder Filterkontext in einem Vorstandspaket zitieren."
+question: "Was ist die professionelle Reaktion? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Bewegungsgröße und Ursache bestätigen und dann Datumsbereich und Filter neben der Behauptung angeben" }
+  - { id: b, text: "Das Diagramm entfernen und nur den Erkenntnissatz behalten" }
+  - { id: c, text: "Den Erkenntniszeitraum mit dem Vorjahr mitteln, um ihn zu glätten" }
+  - { id: d, text: "Den Hinweis wörtlich zitieren, weil eingebaute Erkenntnisse verifiziert sind" }
+explanation:
+  correct: "Erkenntnis-Hinweise regen Untersuchungen an, und zitierte Behauptungen brauchen Verifizierung plus angegebenen Kontext."
+  wrong:
+    b: "Das Diagramm zu entfernen entfernt den Beweis, der nötig ist, um die Behauptung zu beurteilen."
+    c: "Perioden zu mitteln verändert die Behauptung, statt sie zu verifizieren."
+    d: "Eingebaute Erkenntnisse beschreiben die Assoziation sichtbarer Daten, keine verifizierte Geschäftsursache."

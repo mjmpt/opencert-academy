@@ -1,0 +1,31 @@
+id: encor-q-0094
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After CoPP deployment, a core router continues forwarding transit traffic while SSH logins time out during a flood addressed to the router itself. Interface ACLs on transit paths show the flood sources passing toward other networks."
+question: "Which protection scope addresses packets destined to the device processor?"
+options:
+  - { id: a, text: "Transit QoS shaping on a LAN interface, because processor files travel as bulk queue traffic" }
+  - { id: b, text: "Control Plane Policing attached under the control-plane context with classes for management and routing at engineered rates" }
+  - { id: c, text: "A standard ACL matching one source address on an access port, because floods use one source" }
+  - { id: d, text: "Larger VTY timeout values, because processor starvation is a session timer fault" }
+answer: [b]
+explanation:
+  correct: "CoPP polices traffic addressed to the device control plane by class and rate, protecting management and routing processes while transit forwarding continues separately."
+  wrong:
+    a: "Transit shaping governs user packets crossing interfaces. It does not allocate processor capacity for device addressed packets."
+    c: "A single source standard ACL cannot represent distributed or varied flood sources and is not processor class policy."
+    d: "Timeouts end idle sessions after login. They do not restore processor capacity during a flood."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

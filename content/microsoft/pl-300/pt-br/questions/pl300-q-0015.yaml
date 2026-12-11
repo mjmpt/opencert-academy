@@ -1,0 +1,16 @@
+id: pl300-q-0015
+exam: pl-300
+lang: pt-br
+scenario: "Um merge em RegionName retorna nulos para linhas que claramente existem nas duas tabelas. Um lado carrega espaços finais na chave."
+question: "Qual é a correção mais provável? (Escolha uma.)"
+options:
+  - { id: a, text: "Adicionar uma coluna calculada que conte os nulos" }
+  - { id: b, text: "Mudar o merge para um inner join" }
+  - { id: c, text: "Limpar a chave de junção nos dois lados com etapas de aparo antes de mesclar" }
+  - { id: d, text: "Expandir mais colunas da consulta" }
+explanation:
+  correct: "Chaves de texto precisam combinar exatamente, então aparar os dois lados da junção remove a incompatibilidade invisível que causa nulos."
+  wrong:
+    a: "Contar nulos mede o dano sem corrigir a chave de junção."
+    b: "Um inner join excluiria as linhas sem correspondência em vez de reparar a chave."
+    d: "Expandir mais campos não corrige a desigualdade das chaves."

@@ -1,0 +1,16 @@
+id: sap-q-0024
+exam: sap-c03
+lang: ko
+scenario: "Active Directory 통합 SMB 공유 Windows 파일 서버를 교체해야 합니다. 편집자는 관리형 Windows 파일 의미론, AWS 스토리지 백업, 셀프 관리형 파일 서버 없음이 필요합니다."
+question: "프로토콜 요구에 맞는 관리형 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "Amazon FSx for Windows File Server" }
+  - { id: b, text: "편집 워크스테이션 하나에 마운트한 Amazon EBS 볼륨" }
+  - { id: c, text: "Windows 네트워크 공유로 직접 액세스한 S3 객체" }
+  - { id: d, text: "더 큰 인스턴스 유형으로 산 파일 서버 실행 EC2 인스턴스" }
+explanation:
+  correct: "FSx for Windows는 이 프로토콜 적합에 Active Directory 통합과 AWS 백업 통합을 갖춘 관리형 SMB 파일 서비스를 제공합니다."
+  wrong:
+    b: "블록 볼륨 하나는 편집자 공유 Windows 파일 서버가 될 수 없습니다."
+    c: "S3는 객체 API를 가지며 네이티브 SMB 공유 의미론 직접 제시하지 않습니다."
+    d: "셀프 관리형 인스턴스는 요구가 제거하는 운영 부담 보존합니다."

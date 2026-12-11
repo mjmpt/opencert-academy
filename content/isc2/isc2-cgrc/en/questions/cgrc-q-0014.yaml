@@ -1,0 +1,31 @@
+id: cgrc-q-0014
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The team that built a system also tests it and approves its authorization exception. Findings look clean. What governance principle is violated?"
+question: "What principle is violated when builders approve their own exception?"
+options:
+  - { id: a, text: "Efficiency of small teams" }
+  - { id: b, text: "Separation of implementation from independent assessment and risk acceptance" }
+  - { id: c, text: "Vendor independence rules" }
+  - { id: d, text: "Documentation brevity" }
+answer: [b]
+explanation:
+  correct: "Independent challenge is what makes assessment and acceptance credible. Merged builder, assessor and approver roles remove that challenge."
+  wrong:
+    a: "Small teams still need independent review for high risk decisions."
+    c: "The issue is internal role separation, not vendor rules."
+    d: "Brevity is unrelated to approval independence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

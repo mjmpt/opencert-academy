@@ -1,0 +1,16 @@
+id: pl300-q-0047
+exam: pl-300
+lang: zh-hans
+scenario: "Performance Analyzer 显示密集矩阵的 DAX 查询时间很快，但视觉对象显示时间非常高。"
+question: "延迟集中在哪里？（选择一项。）"
+options:
+  - { id: a, text: "日历表缺少标记" }
+  - { id: b, text: "扫描事实表的度量值逻辑" }
+  - { id: c, text: "渲染和布局众多视觉行" }
+  - { id: d, text: "网关凭据过期" }
+explanation:
+  correct: "查询快而显示时间高指向视觉渲染成本，例如要布局的行太多。"
+  wrong:
+    a: "日期表标记影响时间智能，不影响显示时长。"
+    b: "事实扫描会呈现为高 DAX 查询时长。"
+    d: "凭据问题使刷新失败，不会减慢渲染。"

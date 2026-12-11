@@ -1,0 +1,16 @@
+id: dbx-q-0005
+exam: dbx-genai
+lang: pt-br
+scenario: "Respostas soam fluentes enquanto o sistema recupera trechos quase corretos para perguntas de manuais."
+question: "Qual diagnóstico se encaixa melhor em respostas fluentes construídas sobre trechos recuperados errados?"
+options:
+  - { id: a, text: "Atribua formatos de tarefa de geração, recuperação e extração a cada etapa antes de escolher modelos" }
+  - { id: b, text: "Selecione uma configuração de modelo de chat para cobrir busca, embedding e extração juntas" }
+  - { id: c, text: "Compare marcas de modelos primeiro e deixe o formato da tarefa emergir dos resultados de demonstração" }
+  - { id: d, text: "Use uma tarefa de geração para embeddings porque texto gerado pode classificar trechos" }
+explanation:
+  correct: "O formato da tarefa segue o resultado de negócio e seu consumidor. Recuperação precisa de embeddings, redação precisa de geração e extração precisa de saída estruturada, então etapas devem ser atribuídas antes de modelos serem comparados."
+  wrong:
+    b: "Uma configuração não pode fornecer vetores de embedding e contratos de extração estruturada ao mesmo tempo."
+    c: "Comparação de marcas antes da definição da tarefa otimiza para um trabalho nunca especificado."
+    d: "Geração produz texto, e não os vetores contra os quais um recuperador compara embeddings de fragmentos."

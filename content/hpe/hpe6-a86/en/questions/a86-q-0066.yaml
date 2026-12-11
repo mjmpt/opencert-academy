@@ -1,0 +1,31 @@
+id: a86-q-0066
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A staff VLAN must route locally on a new CX switch. The VLAN definition exists, access ports are correct, and hosts obtain addresses in the subnet."
+question: "Which Layer 3 build step is still required?"
+options:
+  - { id: a, text: "Set the staff VLAN as native on every trunk" }
+  - { id: b, text: "Create interface vlan for the staff VLAN with the planned gateway IP address and enable it" }
+  - { id: c, text: "Raise the spanning tree priority for the VLAN" }
+  - { id: d, text: "Move staff ports to routed mode with no gateway" }
+answer: [b]
+explanation:
+  correct: "The SVI supplies the gateway address inside the VLAN. Without interface vlan addressing, members switch locally and have no routed exit."
+  wrong:
+    a: "Native placement affects untagged trunk carriage and does not create a gateway."
+    c: "Priority changes topology roles without adding Layer 3 service."
+    d: "Routed host ports remove the shared VLAN gateway pattern the design requires."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

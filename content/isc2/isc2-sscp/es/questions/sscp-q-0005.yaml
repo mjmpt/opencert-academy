@@ -1,0 +1,16 @@
+id: sscp-q-0005
+exam: isc2-sscp
+lang: es
+scenario: "Estudiantes cambian notas en un servidor escolar, mientras el personal de nómina no puede alcanzar sus recursos compartidos durante la respuesta."
+question: "¿Qué conjunto de objetivos resulta dañado en ese incidente?"
+options:
+  - { id: a, text: "Solo la confidencialidad, porque todos los incidentes son brechas de privacidad" }
+  - { id: b, text: "Solo la disponibilidad, porque las notas alteradas siguen disponibles" }
+  - { id: c, text: "Ninguno, porque el servidor permanece encendido durante todo el incidente" }
+  - { id: d, text: "La integridad y la disponibilidad, sin evidencia aún de daño a la confidencialidad" }
+explanation:
+  correct: "Las notas alteradas dañan la integridad, la nómina bloqueada daña la disponibilidad, y aún no consta evidencia de lectura no autorizada contra la confidencialidad."
+  wrong:
+    a: "Aquí no consta lectura no autorizada, por lo que la confidencialidad no es el daño demostrado."
+    b: "La integridad falla cuando los registros cambian sin autoridad, más allá de la mera alcanzabilidad."
+    c: "El equipo encendido sigue fallando en integridad y disponibilidad para los usuarios."

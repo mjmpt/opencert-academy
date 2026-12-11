@@ -1,0 +1,16 @@
+id: dbx-q-0178
+exam: dbx-genai
+lang: pt-br
+scenario: "Especialistas deixam comentários semanais enquanto os mesmos erros factuais recorrem por meses."
+question: "Qual processo de incorporação transforma revisão semanal de especialistas em melhoria?"
+options:
+  - { id: a, text: "Colete comentários de especialistas em documentos compartilhados que engenheiros leem quando há tempo" }
+  - { id: b, text: "Faça média da discordância entre especialistas e codifique a maioria como verdade de referência silenciosamente" }
+  - { id: c, text: "Lance correções por intuição de desenvolvedor sem execução de regressão sobre casos de especialistas" }
+  - { id: d, text: "Converta comentários de especialistas em casos rotulados com dono que bloqueiam lançamentos e acompanham recorrência" }
+explanation:
+  correct: "O feedback de especialistas melhora agentes apenas como casos rotulados com evidência, veredito, classe de defeito e dono. Discordância vira decisões de desenho registradas, e casos acumulados bloqueiam promoção."
+  wrong:
+    a: "Comentários lidos por cima não podem reproduzir falhas, rotear correções nem provar que a recorrência parou."
+    b: "Maiorias silenciosas corrompem rótulos e reintroduzem ambiguidade de política no lançamento."
+    c: "Correções por intuição sem evidência de regressão deixam defeitos provados voltarem sem detecção."

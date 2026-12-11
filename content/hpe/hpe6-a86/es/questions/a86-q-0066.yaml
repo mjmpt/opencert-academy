@@ -1,0 +1,16 @@
+id: a86-q-0066
+exam: hpe6-a86
+lang: es
+scenario: "Una VLAN de personal debe enrutar localmente en un switch CX nuevo. La definición de VLAN existe, los puertos de acceso son correctos, y los hosts obtienen direcciones en la subred."
+question: "¿Qué paso de construcción de capa 3 aún se requiere?"
+options:
+  - { id: a, text: "Fijar la VLAN del personal como nativa en cada troncal" }
+  - { id: b, text: "Cree interface vlan para la VLAN del personal con la dirección IP de gateway planificada y habilítela" }
+  - { id: c, text: "Elevar la prioridad de spanning tree para la VLAN" }
+  - { id: d, text: "Mover los puertos del personal a modo enrutado sin gateway" }
+explanation:
+  correct: "La SVI suministra la dirección de gateway dentro de la VLAN. Sin direccionamiento interface vlan, los miembros conmutan localmente y no tienen salida enrutada."
+  wrong:
+    a: "La ubicación nativa afecta al transporte troncal sin etiquetar y no crea un gateway."
+    c: "La prioridad cambia los papeles de topología sin añadir servicio de capa 3."
+    d: "Los puertos de host enrutados eliminan el patrón compartido de gateway VLAN que exige el diseño."

@@ -1,0 +1,15 @@
+id: pl300-q-0020
+exam: pl-300
+lang: zh-hant
+scenario: "Orders 必須保留每一列，即使客戶查詢查無相符項。未相符的訂單需要審查，而非刪除。"
+question: "下列哪兩項選擇符合？（請選兩項。）"
+options:
+  - { id: a, text: "從 Orders 到 Customers 的 inner join" }
+  - { id: b, text: "從 Orders 到 Customers 的 left outer join" }
+  - { id: c, text: "只展開模型需要的客戶欄位" }
+  - { id: d, text: "展開後刪除 null 客戶列" }
+explanation:
+  correct: "left outer join 保留所有訂單列，只展開所需的查詢欄位能保持事實精簡，同時 null 仍可見供審查。"
+  wrong:
+    a: "inner join 會刪除客戶查詢未中的訂單。"
+    d: "刪除 null 列會移除必須審查的營收。"

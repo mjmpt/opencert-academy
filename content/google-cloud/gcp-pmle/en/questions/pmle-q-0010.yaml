@@ -1,0 +1,31 @@
+id: pmle-q-0010
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A support bot must collect an issue over several turns, check an account, book a visit and hand off to a person when needed."
+question: "Which platform shape fits this product?"
+options:
+  - { id: a, text: "A one shot Natural Language sentiment call per message" }
+  - { id: b, text: "Dialogflow CX with flows, state and handoff design" }
+  - { id: c, text: "Batch scoring of completed conversations" }
+  - { id: d, text: "A Vision API labelling screenshots" }
+answer: [b]
+explanation:
+  correct: "Multi turn state, branching flows and handoffs are the conversational platform use case."
+  wrong:
+    a: "Per message sentiment has no dialogue state or booking flow."
+    c: "Batch scoring a finished conversation cannot conduct the conversation."
+    d: "Image labels do not manage dialogue, booking or handoff."
+sources:
+  - url: https://docs.cloud.google.com/dialogflow/docs
+    title: "Dialogflow CX (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Dialogflow CX"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

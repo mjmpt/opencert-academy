@@ -1,0 +1,16 @@
+id: a86-q-0029
+exam: hpe6-a86
+lang: es
+scenario: "Los registros de varios switches no pueden correlacionarse tras un incidente porque los relojes de los switches discrepan y los buffers locales se perdieron al reiniciar."
+question: "¿Qué prácticas de gestión previenen esta pérdida de evidencia?"
+options:
+  - { id: a, text: "Sincronice la hora con NTP y reenvíe los registros fuera del switch a un colector" }
+  - { id: b, text: "Usar una contraseña compartida para que los registros sean fáciles de leer" }
+  - { id: c, text: "Desactivar el registro para reducir la carga del switch durante los incidentes" }
+  - { id: d, text: "Fijar los relojes de los switches manualmente una vez en la instalación" }
+explanation:
+  correct: "La hora común desde NTP y la recogida de registros fuera del dispositivo conservan una línea temporal de incidente comparable que sobrevive a los reinicios."
+  wrong:
+    b: "Las contraseñas compartidas dañan la responsabilidad y no conservan la evidencia de registros."
+    c: "Desactivar el registro elimina la evidencia por completo."
+    d: "Los relojes manuales derivan y discrepan entre switches con el tiempo."

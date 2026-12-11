@@ -1,0 +1,17 @@
+id: pl300-q-0078
+exam: pl-300
+lang: fr
+scenario: "Les parties prenantes citent des moyennes pour chaque question lors d'une réunion de pilotage."
+question: "Quels deux appariements de statistique à question sont corrects ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Une taille de commande typique sous obliquité appelle une somme de toutes les commandes" }
+  - { id: b, text: "Des questions de plage future appellent seulement une ligne constante" }
+  - { id: c, text: "Des questions de niveau de service appellent la moyenne seule" }
+  - { id: d, text: "Une taille de commande typique sous obliquité appelle une médiane" }
+  - { id: e, text: "Des questions de dispersion et de niveau de service appellent un percentile" }
+explanation:
+  correct: "Les médianes décrivent des valeurs typiques sous obliquité, et les percentiles répondent aux questions de dispersion et de seuils que les moyennes dissimulent."
+  wrong:
+    a: "Une somme totale répond aux questions de total, et non à la taille typique des commandes."
+    b: "Les plages futures proviennent de prévisions avec bandes, et non de lignes constantes."
+    c: "Les moyennes masquent le comportement de queue dont les niveaux de service dépendent."

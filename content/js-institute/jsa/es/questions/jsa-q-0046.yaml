@@ -1,0 +1,16 @@
+id: jsa-q-0046
+exam: jsa
+lang: es
+scenario: "Un auxiliar de suma recoge cualquier número de precios en una lista rest."
+question: "El código ejecuta `function total(...nums) { return nums.length; } console.log(total(10, 20, 30));` El número impreso es ____."
+options:
+  - { id: a, text: "6" }
+  - { id: b, text: "3" }
+  - { id: c, text: "10" }
+  - { id: d, text: "30" }
+explanation:
+  correct: "El parámetro rest recoge los tres argumentos en un arreglo de longitud 3."
+  wrong:
+    a: "La función devuelve el conteo de elementos recogidos, no su suma."
+    c: "10 es el primer elemento, no la longitud devuelta."
+    d: "30 es el último elemento, no la longitud devuelta."

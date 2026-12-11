@@ -1,0 +1,16 @@
+id: sscp-q-0056
+exam: isc2-sscp
+lang: es
+scenario: "Una gerencia pide a un profesional que declare en el ticket una transferencia transfronteriza discutida como claramente lícita, actuando como asesora jurídica."
+question: "¿Qué límite es correcto?"
+options:
+  - { id: a, text: "Dé una conclusión legal con confianza para cerrar el ticket" }
+  - { id: b, text: "Implemente las salvaguardas especificadas, preserve hechos y evidencia, y escale la interpretación al asesoramiento jurídico autorizado" }
+  - { id: c, text: "Ignore la jurisdicción porque los servidores están cifrados" }
+  - { id: d, text: "Elimine registros que crean cuestiones legales" }
+explanation:
+  correct: "Los profesionales implementan y evidencian controles, mientras la interpretación legal pertenece a asesoras autorizadas."
+  wrong:
+    a: "Las conclusiones legales amateur con confianza crean riesgo y exceden la competencia del rol."
+    c: "Cifrar ayuda a la protección pero no zanja la jurisdicción ni la base jurídica."
+    d: "Eliminar para eludir preguntas puede incumplir deberes de retención y evidencia."

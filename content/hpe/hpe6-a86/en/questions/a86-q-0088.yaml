@@ -1,0 +1,31 @@
+id: a86-q-0088
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A switch is retired after a refresh. Its configuration, credentials and monitoring entries are handed to the next environment with the hardware disposal paperwork."
+question: "Which retirement action is required before disposal or redeployment?"
+options:
+  - { id: a, text: "Leave the administrator password in place for the next owner convenience" }
+  - { id: b, text: "Keep polling the retired serial for asset history" }
+  - { id: c, text: "Copy its trunk allowed lists into the new switch without review" }
+  - { id: d, text: "Zeroize the device under the vendor procedure for its family and revoke its credentials, communities and monitoring enrolment" }
+answer: [d]
+explanation:
+  correct: "Secure retirement exports the final record, revokes access, removes monitoring enrolment and zeroizes device secrets before the hardware leaves control."
+  wrong:
+    a: "Live credentials leaving with hardware become an audit and security finding."
+    b: "Polling a disposed device produces permanent false gaps in monitoring."
+    c: "Unreviewed copied policy imports stale VLAN intent into the new design."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-12-10
+    expect: ["patch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

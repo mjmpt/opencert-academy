@@ -1,0 +1,31 @@
+id: a86-q-0028
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hardening review lists Telnet enabled, HTTP management enabled, unused wall ports live, and one shared administrator password used by three installers."
+question: "Which set of actions belongs in the remediation?"
+options:
+  - { id: a, text: "Rename the switch and increase uplink speed" }
+  - { id: b, text: "Move all wall ports to the guest VLAN for isolation" }
+  - { id: c, text: "Publish the shared password in the handover note" }
+  - { id: d, text: "Enable SSH only management from admin stations, disable unused ports and services, and issue named least privilege accounts" }
+answer: [d]
+explanation:
+  correct: "Remediation restricts management to encrypted access from admin stations, closes unused surface and replaces shared credentials with named role based accounts."
+  wrong:
+    a: "Identity and uplink speed do not close management exposure."
+    b: "Guest VLAN placement still leaves ports live and reachable by guests."
+    c: "Sharing the credential wider expands the audit finding instead of closing it."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "RFC 4251, The Secure Shell (SSH) Protocol Architecture (IETF)"
+    checked: 2026-12-10
+    expect: ["Secure Shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

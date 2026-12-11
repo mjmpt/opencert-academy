@@ -1,0 +1,16 @@
+id: pl300-q-0077
+exam: pl-300
+lang: fr
+scenario: "Un appel d'insight annonce une forte hausse des ventes. L'équipe des documents veut le citer sans contexte de dates ni de filtres dans un dossier de conseil."
+question: "Quelle est la réponse professionnelle ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Confirmer la taille et la cause du mouvement, puis énoncer la plage de dates et les filtres à côté de l'affirmation" }
+  - { id: b, text: "Supprimer le graphique et garder seulement la phrase d'insight" }
+  - { id: c, text: "Faire la moyenne de la période d'insight avec l'an dernier pour la lisser" }
+  - { id: d, text: "Citer l'appel mot pour mot parce que les insights intégrés sont vérifiés" }
+explanation:
+  correct: "Les appels d'insight invitent à enquêter, et les affirmations citées exigent une vérification plus un contexte énoncé."
+  wrong:
+    b: "Dépouiller le graphique retire la preuve nécessaire pour juger l'affirmation."
+    c: "Faire la moyenne de périodes modifie l'affirmation au lieu de la vérifier."
+    d: "Les insights intégrés décrivent une association dans les données visibles, et non une cause d'entreprise vérifiée."

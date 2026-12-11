@@ -1,0 +1,31 @@
+id: encor-q-0038
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VXLAN fabric migrates from flood and learn to EVPN. Endpoint reachability now arrives through BGP advertisements before tenant traffic needs discovery on a new VTEP. The encapsulation between VTEPs remains VXLAN."
+question: "What changed and what stayed the same?"
+options:
+  - { id: a, text: "Encapsulation changed to GRE while BGP replaced VTEPs as tunnel endpoints" }
+  - { id: b, text: "Discovery changed from data plane learning to EVPN control plane advertisements, while VXLAN still carries tenant frames" }
+  - { id: c, text: "VNIs were replaced by VLAN IDs because BGP limits segment scale to 4096" }
+  - { id: d, text: "The underlay stopped needing IP reachability because EVPN routes carry tenant frames directly" }
+answer: [b]
+explanation:
+  correct: "EVPN supplies MAC and IP reachability advertisements for control plane VXLAN. VTEP encapsulation and VNI segmentation remain the data plane model."
+  wrong:
+    a: "GRE is a separate encapsulation. EVPN controlled fabrics in this scenario still use VXLAN VTEPs."
+    c: "BGP EVPN does not impose a 4096 segment limit. VNI space remains the VXLAN identifier field."
+    d: "Underlay IP routing between VTEPs remains a prerequisite for encapsulated traffic."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7432.txt
+    title: "RFC 7432, BGP MPLS-Based Ethernet VPN (IETF)"
+    checked: 2026-12-10
+    expect: ["BGP MPLS-Based Ethernet VPN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

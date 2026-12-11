@@ -1,0 +1,35 @@
+id: pmle-q-0011
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legal assistant must summarise clauses in house style using only retrieved contract text and cite the passage used."
+question: "What design best supports faithful answers?"
+options:
+  - { id: a, text: "Fine tune first and skip retrieval to save design time" }
+  - { id: b, text: "Let the model answer from general knowledge with no sources" }
+  - { id: c, text: "Use a foundation model with retrieved passages in context and require citations" }
+  - { id: d, text: "Print the retrieved text without model summarisation" }
+answer: [c]
+explanation:
+  correct: "Grounding in retrieved passages with required citations keeps answers tied to supplied sources and checkable."
+  wrong:
+    a: "Tuning before retrieval fixes cannot compensate for missing context at answer time."
+    b: "Ungrounded general knowledge invites invented clause content."
+    d: "Raw retrieval is not a summary in house style."
+sources:
+  - url: https://docs.cloud.google.com/gemini/platform/models/model-garden
+    title: "Model garden overview (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Model garden overview"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference
+    title: "Generate content with the Gemini API (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Generate content with the Gemini API"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

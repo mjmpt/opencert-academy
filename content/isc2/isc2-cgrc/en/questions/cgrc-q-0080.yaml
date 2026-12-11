@@ -1,0 +1,31 @@
+id: cgrc-q-0080
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A finding reads improvement recommended for logging practices, with no requirement, period or impact. The owner cannot plan correction. What is missing?"
+question: "What elements make a finding actionable?"
+options:
+  - { id: a, text: "A stronger adjective like critical" }
+  - { id: b, text: "More screenshots attached" }
+  - { id: c, text: "Owner signature accepting vagueness" }
+  - { id: d, text: "Tailored requirement, observation, period scope, evidence and risk impact" }
+answer: [d]
+explanation:
+  correct: "Precise findings drive corrective action and retest. Vague recommendations cannot be planned, owned or verified."
+  wrong:
+    a: "Severity labels do not substitute for missing elements."
+    b: "Attachments without stated observation still argue nothing."
+    c: "Signatures on vague text create no corrective path."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sscp-q-0080
+exam: isc2-sscp
+lang: es
+scenario: "Durante una semana de inundación, el personal de reclamaciones acepta reclamaciones nuevas mediante formularios telefónicos mientras los servidores permanecen inalcanzables, y después restaura los sistemas."
+question: "¿Qué término cubre el puente telefónico y en papel?"
+options:
+  - { id: a, text: "Restauración de recuperación ante desastres" }
+  - { id: b, text: "Solución provisional de continuidad del negocio que mantiene en funcionamiento las funciones esenciales" }
+  - { id: c, text: "Transferencia de riesgo a una aseguradora" }
+  - { id: d, text: "Adquisición forense" }
+explanation:
+  correct: "La continuidad mantiene en marcha las funciones esenciales durante una interrupción, distinta de la restauración posterior de sistemas."
+  wrong:
+    a: "La restauración reconstruye sistemas tras el periodo puente."
+    c: "El seguro transfiere consecuencias financieras, no operaciones de admisión."
+    d: "La forense preserva evidencia, no la admisión de negocio en este escenario."

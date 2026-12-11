@@ -1,0 +1,16 @@
+id: sscp-q-0090
+exam: isc2-sscp
+lang: es
+scenario: "Las visitas deben hacer clic superando una advertencia de certificado de un portal por un nombre erróneo antes de que continúen las subidas."
+question: "¿Qué servicio de seguridad ha fallado pese al cifrado?"
+options:
+  - { id: a, text: "La rotación de contraseñas" }
+  - { id: b, text: "El enrutamiento de red entre sedes" }
+  - { id: c, text: "La autenticidad del servidor, porque el certificado no prueba el host previsto" }
+  - { id: d, text: "La rapidez del cifrado masivo" }
+explanation:
+  correct: "El cifrado TLS hacia un endpoint no autenticado no prueba la identidad prevista del servidor."
+  wrong:
+    a: "La rotación no se relaciona con la advertencia."
+    b: "El enrutamiento no valida la identidad del certificado."
+    d: "La rapidez no cura el fallo de autenticación por nombre erróneo."

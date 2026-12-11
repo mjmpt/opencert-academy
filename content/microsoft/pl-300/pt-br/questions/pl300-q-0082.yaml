@@ -1,0 +1,16 @@
+id: pl300-q-0082
+exam: pl-300
+lang: pt-br
+scenario: "Uma correção foi editada diretamente no relatório de produção na sexta-feira. Na segunda, teste e produção divergiram na lógica."
+question: "Qual projeto de ciclo de vida evita a divergência? (Escolha uma.)"
+options:
+  - { id: a, text: "Modo personal de gateway para o editor" }
+  - { id: b, text: "Filtros bidirecionais nas duas cópias" }
+  - { id: c, text: "Mais favoritos em produção" }
+  - { id: d, text: "Pipelines de implantação promovendo mudanças testadas para frente por estágios" }
+explanation:
+  correct: "Pipelines substituem edições ao vivo em produção por promoção por estágios, comparando e testando mudanças antes que cheguem à produção."
+  wrong:
+    a: "O modo de gateway afeta caminhos de conexão, não o controle de mudanças."
+    b: "A direção de filtro não impede a deriva de edições."
+    c: "Favoritos armazenam visões e não governam a promoção."

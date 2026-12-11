@@ -1,0 +1,31 @@
+id: sscp-q-0117
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Clinic guests and staff share one printed wireless passphrase, and guests can reach appointment systems."
+question: "What wireless flaw dominates?"
+options:
+  - { id: a, text: "Shared authentication and flat reachability erase guest and staff trust separation" }
+  - { id: b, text: "Access points are mounted too high" }
+  - { id: c, text: "Wireless encryption is slower than cables" }
+  - { id: d, text: "Passphrase is too short for guests" }
+answer: [a]
+explanation:
+  correct: "One collective secret plus flat network reach gives any visitor staff equivalent wireless trust."
+  wrong:
+    b: "Mounting height does not explain appointment access."
+    c: "Speed comparison does not govern authorisation."
+    d: "Length alone does not fix shared trust and internal reachability."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["802.11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

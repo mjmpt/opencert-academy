@@ -1,0 +1,31 @@
+id: cgrc-q-0020
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A federal customer adopts SP 800-53 baselines by contract. Enterprise customers ask for ISO/IEC 27001. Internal teams follow CIS Controls for hardening order. Leadership asks which one framework to keep. What is correct?"
+question: "How should one program handle the three frameworks?"
+options:
+  - { id: a, text: "Drop two frameworks and keep the favorite" }
+  - { id: b, text: "Claim the strictest framework covers all audiences" }
+  - { id: c, text: "Rebuild evidence separately for each framework" }
+  - { id: d, text: "Record each adoption route and map overlapping controls once with honest deltas" }
+answer: [d]
+explanation:
+  correct: "Adoption route determines force. Mandatory catalogs, scoped certification and voluntary sequencing guidance can operate in one program with mapped evidence."
+  wrong:
+    a: "Dropping binding duties breaks contracts and law."
+    b: "Strictness in one scope does not certify another scope."
+    c: "Duplicate evidence wastes budget and creates contradictions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/b/final
+    title: "SP 800-53B, Control Baselines for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["baselines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

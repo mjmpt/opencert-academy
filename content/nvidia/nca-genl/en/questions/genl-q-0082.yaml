@@ -1,0 +1,35 @@
+id: genl-q-0082
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Counterfactual CV tests exchange only names signalling different backgrounds. Shortlist scores drop systematically for one name set on identical qualifications."
+question: "What does this evidence establish?"
+options:
+  - { id: a, text: "A formatting curiosity with no bearing on decisions" }
+  - { id: b, text: "Proof that qualifications language inherently encodes the name effect" }
+  - { id: c, text: "A reason to delete names from the test while keeping the scored system unchanged" }
+  - { id: d, text: "Direct sensitivity to an irrelevant group marker, requiring pipeline audit and mitigation before consequential use" }
+answer: [d]
+explanation:
+  correct: "Matched pairs isolate the marker as the cause of score differences, which is actionable bias evidence."
+  wrong:
+    a: "Systematic score movement on matched inputs bears directly on outcome fairness."
+    b: "Identical qualifications remove content as the explanation for the name driven gap."
+    c: "Hiding the probe does not change the production behaviour the probe exposed."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/bias
+    title: "Bias Glossary Term (NIST CSRC)"
+    checked: 2026-12-10
+    expect: ["bias"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

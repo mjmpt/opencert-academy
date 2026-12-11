@@ -1,0 +1,31 @@
+id: encor-q-0050
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The same prefix arrives through OSPF internal and EIGRP internal routes. Metric comparisons favor EIGRP in a classroom exercise, while Cisco administrative distances are OSPF 110 and EIGRP internal 90 in the reference table given to students for one platform variant."
+question: "Which selection principle must be applied carefully in the scenario?"
+options:
+  - { id: a, text: "Protocol metrics always override administrative distance even across different protocols" }
+  - { id: b, text: "Administrative distance decides between routes from different protocols after best path criteria inside each protocol" }
+  - { id: c, text: "Area IDs decide cross protocol routes before distance values are considered" }
+  - { id: d, text: "Feasible distance and OSPF cost can be numerically compared as one shared metric" }
+answer: [b]
+explanation:
+  correct: "Routes from different protocols compete through administrative distance before metric comparison across protocols. Metrics compare only within the protocol that owns the route family."
+  wrong:
+    a: "Cross protocol comparison reverses Cisco selection order. Administrative distance is the gatekeeper."
+    c: "Area membership describes OSPF scope. It is not the cross protocol selection criterion."
+    d: "OSPF cost and EIGRP metric use different scales and cannot be compared as one number."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328.txt
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-12-10
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

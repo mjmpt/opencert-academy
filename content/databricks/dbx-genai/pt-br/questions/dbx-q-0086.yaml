@@ -1,0 +1,16 @@
+id: dbx-q-0086
+exam: dbx-genai
+lang: pt-br
+scenario: "O supervisor adivinha valores de contratos enquanto um especialista de dados fica sem uso."
+question: "Que falha de delegação explica números inventados ao lado de trechos corretos?"
+options:
+  - { id: a, text: "Delegue perguntas de tabelas a um especialista Genie com contexto resolvido e permissões de quem chama" }
+  - { id: b, text: "Deixe o supervisor inventar números a partir de trechos de documentos quando tabelas são necessárias" }
+  - { id: c, text: "Roteie perguntas por descrições vagas de especialistas sem regras de propriedade" }
+  - { id: d, text: "Delegue sob uma identidade privilegiada para o acesso a tabelas ficar mais simples" }
+explanation:
+  correct: "Um especialista Genie atende perguntas governadas de dados dentro de um desenho multiagente. Contexto resolvido viaja com cada delegação, direitos de quem chama governam acesso a tabelas e descrições mais regras de combinação decidem o roteamento."
+  wrong:
+    b: "Fluência documental não pode fornecer números governados precisos que o supervisor inventa."
+    c: "Propriedade vaga envia perguntas de dados a especialistas em documentos e de volta."
+    d: "Delegação privilegiada amplia o acesso de quem chama e vaza agregados restritos."

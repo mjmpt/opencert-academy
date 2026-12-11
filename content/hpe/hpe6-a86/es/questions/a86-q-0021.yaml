@@ -1,0 +1,16 @@
+id: a86-q-0021
+exam: hpe6-a86
+lang: es
+scenario: "Una persona ingeniera debe enviar imágenes de switch y archivar configuraciones en un servidor a través de un camino no confiable. Las elecciones disponibles incluyen FTP y SFTP."
+question: "¿Qué elección es adecuada y por qué?"
+options:
+  - { id: a, text: "SFTP, porque funciona sobre SSH en el puerto 22 con autenticación y cifrado" }
+  - { id: b, text: "FTP, porque es más rápido y tiene amplio soporte" }
+  - { id: c, text: "Telnet, porque cifra las credenciales de sesión por diseño" }
+  - { id: d, text: "TFTP sobre el puerto TCP 23 para transferencias autenticadas" }
+explanation:
+  correct: "SFTP transfiere archivos dentro de una sesión SSH con autenticación del servidor y cifrado, lo cual lo convierte en la elección correcta para archivos de configuración e imágenes en caminos no confiables."
+  wrong:
+    b: "FTP envía credenciales y datos en texto claro y no conviene para transferencias sensibles en caminos no confiables."
+    c: "Telnet es texto claro y no cifra las credenciales."
+    d: "TFTP suele usar UDP puerto 69 sin autenticación, y el puerto 23 es Telnet."

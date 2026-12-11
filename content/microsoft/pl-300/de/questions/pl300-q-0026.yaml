@@ -1,0 +1,16 @@
+id: pl300-q-0026
+exam: pl-300
+lang: de
+scenario: "Ein Modell zeigt viele Hilfs-Staging-Tabellen im Feldbereich. Spätere Abfragen hängen von diesen Helfern ab."
+question: "Welche Abfrageeinstellung bereinigt den Bereich, ohne Abhängigkeiten zu brechen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Tabellen nur in der Modellansicht ausblenden" }
+  - { id: b, text: "Helfer mit einem vorangehenden Unterstrich umbenennen" }
+  - { id: c, text: "Jede Staging-Abfrage löschen" }
+  - { id: d, text: "Das Laden für Staging-Abfragen deaktivieren, während die Referenzen erhalten bleiben" }
+explanation:
+  correct: "Das Deaktivieren des Ladens hält Staging-Abfragen aus dem Modell heraus, während nachgelagerte Referenzabfragen sie weiterhin verwenden."
+  wrong:
+    a: "Ausblenden beeinflusst die Darstellung, aber geladene Helfer belegen weiterhin das Modell."
+    b: "Umbenennen verändert das Ladeverhalten nicht."
+    c: "Helfer zu löschen bricht Abfragen, die auf sie verweisen."

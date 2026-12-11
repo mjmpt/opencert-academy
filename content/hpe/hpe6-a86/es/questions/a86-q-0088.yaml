@@ -1,0 +1,16 @@
+id: a86-q-0088
+exam: hpe6-a86
+lang: es
+scenario: "Un switch se retira tras una renovación. Su configuración, sus credenciales y sus entradas de monitorización pasan al siguiente entorno con el papeleo de desecho del hardware."
+question: "¿Qué acción de retirada se requiere antes del desecho o el redespliegue?"
+options:
+  - { id: a, text: "Dejar la contraseña de administrador en su sitio para comodidad de la siguiente propietaria" }
+  - { id: b, text: "Seguir haciendo polling al número de serie retirado para el historial de activos" }
+  - { id: c, text: "Copiar sus listas de VLAN permitidas en troncales al switch nuevo sin revisión" }
+  - { id: d, text: "Borre de forma segura el dispositivo según el procedimiento del fabricante para su familia y revoque sus credenciales, comunidades y alta de monitorización" }
+explanation:
+  correct: "La retirada segura exporta el registro final, revoca el acceso, retira el alta de monitorización y borra de forma segura los secretos del dispositivo antes de que el hardware salga del control."
+  wrong:
+    a: "Las credenciales vivas que salen con el hardware se convierten en un hallazgo de auditoría y seguridad."
+    b: "Hacer polling a un dispositivo desechado produce huecos falsos permanentes en la monitorización."
+    c: "La política copiada sin revisar importa intención obsoleta de VLAN al diseño nuevo."

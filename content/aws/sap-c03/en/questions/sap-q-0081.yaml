@@ -1,0 +1,31 @@
+id: sap-q-0081
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retailer must exit its data centre in eighteen months. The programme proposes rewriting all eighty applications in cloud native patterns before any movement."
+question: "Which MAP based strategy corrects the programme?"
+options:
+  - { id: a, text: "Assess the portfolio, assign a pattern per application from the 7 Rs, mobilise the landing zone, pilot waves, then execute funded waves" }
+  - { id: b, text: "Rewrite everything first because replatforming delays value" }
+  - { id: c, text: "Replicate all servers immediately and discover dependencies during cutover" }
+  - { id: d, text: "Retire every application older than five years" }
+answer: [a]
+explanation:
+  correct: "MAP phases assessment evidence, mobilisation readiness and wave execution, with pattern selection per application matching deadline, differentiation and dependency reality."
+  wrong:
+    b: "Rewrite everything maximises risk and delay against a fixed exit deadline."
+    c: "Replication before discovery repeats the wave failure mode at estate scale."
+    d: "Age based retirement discards business systems without assessment."
+sources:
+  - url: https://aws.amazon.com/migration-acceleration-program/
+    title: "AWS Migration Acceleration Program (AWS)"
+    checked: 2026-12-10
+    expect: ["migration acceleration program"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

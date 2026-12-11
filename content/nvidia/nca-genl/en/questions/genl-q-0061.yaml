@@ -1,0 +1,35 @@
+id: genl-q-0061
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An experiment cell reports accuracy 0.91. The record omits the data snapshot, prompt version, decoding settings, and hardware used."
+question: "What is lost by this record?"
+options:
+  - { id: a, text: "Only the headline number, because accuracy summarises the experiment completely" }
+  - { id: b, text: "Reproducibility, because nobody can rerun the cell or compare it fairly with later experiments" }
+  - { id: c, text: "Nothing important, because skilled engineers can reconstruct settings from memory" }
+  - { id: d, text: "Statistical significance, which depends solely on the accuracy value" }
+answer: [b]
+explanation:
+  correct: "Experiments teach cumulatively only when configuration, data snapshot, and scoring setup are recorded for replay."
+  wrong:
+    a: "Accuracy without its conditions cannot be compared, audited, or extended by the next experiment."
+    c: "Human memory decays and staff rotate, which is why records exist."
+    d: "Significance needs sample and design information, not a bare point estimate."
+sources:
+  - url: https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html
+    title: "NVIDIA NeMo Framework Overview (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["nemo", "customization"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

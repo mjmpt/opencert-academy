@@ -1,0 +1,35 @@
+id: pmle-q-0024
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team promotes models from notebook memory. Nobody can state which feature table and split produced the deployed model."
+question: "What should experiment tracking record for each serious run?"
+options:
+  - { id: a, text: "Only the final metric and model file name" }
+  - { id: b, text: "Chat messages about the run" }
+  - { id: c, text: "Data identifiers, parameters, held out metrics and artefact references" }
+  - { id: d, text: "The notebook cell execution order only" }
+answer: [c]
+explanation:
+  correct: "Run records with data ids, parameters, held out metrics and artefacts make promotion auditable and reproducible."
+  wrong:
+    a: "A metric and file name cannot reconstruct what was tried."
+    b: "Chat is not a queryable run record."
+    d: "Execution order alone omits data and settings that define the run."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/intro-vertex-ai-experiments
+    title: "Introduction to Gemini platform Experiments (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Gemini platform Experiments"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/run-training-job-experiments
+    title: "Run training job with experiment tracking (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Run training job with experiment tracking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

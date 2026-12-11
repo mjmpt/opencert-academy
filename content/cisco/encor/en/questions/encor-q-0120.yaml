@@ -1,0 +1,31 @@
+id: encor-q-0120
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An overnight run log shows POST creates returning 201, a GET returning 200 with interface JSON and a DELETE returning 204 with no body. Device read backs confirm the intended changes."
+question: "How should the success codes be classified?"
+options:
+  - { id: a, text: "Verb appropriate 2xx success outcomes: created for POST, ok with representation for GET and no content for DELETE" }
+  - { id: b, text: "Server faults, because any code other than 200 means the API failed to complete" }
+  - { id: c, text: "Authentication failures, because created resources require supervisor approval codes" }
+  - { id: d, text: "Client validation errors, because success bodies contain JSON object structures" }
+answer: [a]
+explanation:
+  correct: "HTTP success families pair specific codes with verbs and outcomes. The read backs confirm state, so the 201, 200 and 204 pattern is healthy."
+  wrong:
+    b: "2xx codes indicate success. Specific non 200 success codes describe created or empty outcomes."
+    c: "Approval workflows are application policy concepts, not the meaning of 201 or 204 families."
+    d: "JSON bodies are normal API representations. Validation errors use 4xx families with error payloads."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8040.txt
+    title: "RFC 8040, RESTCONF Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["RESTCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sscp-q-0082
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A health vendor encrypts its database but stores decryption keys in the same backup folder as encrypted backups."
+question: "What requirement failure dominates?"
+options:
+  - { id: a, text: "Backup retention periods are documented carefully" }
+  - { id: b, text: "Patient records need no protection duties" }
+  - { id: c, text: "Algorithm choice is too modern" }
+  - { id: d, text: "Key custody separation failed, so backup theft yields both data and keys" }
+answer: [d]
+explanation:
+  correct: "Keys must be protected separately from the data they protect, with controlled custody and rotation."
+  wrong:
+    a: "Careful retention is not the failure described."
+    b: "Health data duties make protection essential."
+    c: "Modern algorithms are not the stated weakness."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+    title: "NIST SP 800-131A Rev. 2, Transitioning Cryptographic Algorithms (NIST)"
+    checked: 2026-12-10
+    expect: ["Transitioning the Use of Cryptographic Algorithms and Key Lengths"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

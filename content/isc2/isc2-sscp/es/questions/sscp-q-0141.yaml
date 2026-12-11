@@ -1,0 +1,16 @@
+id: sscp-q-0141
+exam: isc2-sscp
+lang: es
+scenario: "Las máquinas virtuales de clientes se ejecutan en un host cuya interfaz de gestión es alcanzable desde redes generales de invitados."
+question: "¿Qué plano debe aislarse?"
+options:
+  - { id: a, text: "El plano de gestión del hipervisor, restringido a redes protegidas de administración con autenticación fuerte" }
+  - { id: b, text: "Las redes de impresoras" }
+  - { id: c, text: "Las políticas de fondo de pantalla de invitados" }
+  - { id: d, text: "Los ajustes de pantalla de invitados" }
+explanation:
+  correct: "La capa de gestión de la virtualización controla cada inquilino y exige acceso aislado fuertemente autenticado."
+  wrong:
+    b: "Las rutas de impresoras no gestionan hipervisores."
+    c: "El fondo de pantalla es cosmético, no un plano de control."
+    d: "Los ajustes de pantalla no conceden control del host."

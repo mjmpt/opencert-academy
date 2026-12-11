@@ -1,0 +1,16 @@
+id: sscp-q-0069
+exam: isc2-sscp
+lang: es
+scenario: "El personal informa de archivos compartidos cifrados, y una administración servicial propone borrar el primer servidor de inmediato antes de capturar registros."
+question: "¿Qué debe proteger primero la persona líder del incidente mientras contiene la propagación?"
+options:
+  - { id: a, text: "La autoridad de declaración, el aislamiento y la preservación de evidencia antes del borrado" }
+  - { id: b, text: "La rapidez del cierre del ticket" }
+  - { id: c, text: "Las disposiciones de asientos en la oficina" }
+  - { id: d, text: "El tiempo de actividad del servidor a toda costa" }
+explanation:
+  correct: "Las personas líderes declaran la gravedad, contienen la propagación y preservan registros e imágenes para que la erradicación apunte a la causa real."
+  wrong:
+    b: "Un cierre rápido sin evidencia deja desconocidos la entrada y la persistencia."
+    c: "Los asientos no se relacionan con la secuencia del incidente."
+    d: "La actividad sin contención permite que el cifrado se extienda más."

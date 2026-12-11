@@ -1,0 +1,15 @@
+id: pl300-q-0020
+exam: pl-300
+lang: fr
+scenario: "Orders doit garder chaque ligne même lorsque la recherche de client n'a aucune concordance. Les commandes sans concordance ont besoin d'une revue, et non d'une suppression."
+question: "Quels deux choix conviennent ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Jointure interne de Orders vers Customers" }
+  - { id: b, text: "Jointure left outer de Orders vers Customers" }
+  - { id: c, text: "Développer uniquement les champs client dont le modèle a besoin" }
+  - { id: d, text: "Supprimer les lignes à client nul après le développement" }
+explanation:
+  correct: "Une jointure left outer préserve toutes les lignes de commandes, et développer uniquement les champs de recherche nécessaires garde le fait léger pendant que les valeurs nulles restent visibles pour la revue."
+  wrong:
+    a: "Une jointure interne supprime les commandes dont la recherche de client rate."
+    d: "Supprimer les lignes nulles retire un revenu qui doit être examiné."

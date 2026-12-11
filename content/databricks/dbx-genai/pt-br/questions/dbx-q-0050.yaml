@@ -1,0 +1,16 @@
+id: dbx-q-0050
+exam: dbx-genai
+lang: pt-br
+scenario: "Respostas piloto leem bem enquanto inventam detalhes de política e vazam um codinome de projeto."
+question: "Qual avaliação apoia melhor uma decisão de lançamento neste piloto?"
+options:
+  - { id: a, text: "Rotule defeitos por requisito e componente dono, tratando divulgações de segurança como bloqueadoras de lançamento" }
+  - { id: b, text: "Aprove o piloto porque a prosa lê com fluência e usuários parecem satisfeitos" }
+  - { id: c, text: "Faça média de avaliações do piloto em uma pontuação sem classes de defeito nem donos" }
+  - { id: d, text: "Troque para um modelo maior para defeitos de tom, divulgação e formato igualmente" }
+explanation:
+  correct: "A avaliação qualitativa pontua amostras contra correção, fundamentação, formato, tom e segurança e depois roteia cada classe de defeito a seu dono. Divulgações de segurança bloqueiam lançamento independentemente da fluência média."
+  wrong:
+    b: "Fluência não passa em nenhuma das verificações de fundamentação, formato, tom ou segurança por si só."
+    c: "Médias escondem classes de defeito e deixam cada correção sem dono nem conjunto de regressão."
+    d: "Trocas de modelo não podem reparar falhas de divulgação, formato e tom pertencentes a outros componentes."

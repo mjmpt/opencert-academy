@@ -1,0 +1,31 @@
+id: sscp-q-0097
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A branch laptop links at layer 1, learns a printer MAC on the wrong VLAN, and has no route to a server subnet."
+question: "Which layered diagnosis fits?"
+options:
+  - { id: a, text: "Physical link works, switching VLAN is wrong, and routing to the server network is missing" }
+  - { id: b, text: "DNS failed because names are long" }
+  - { id: c, text: "The printer needs a larger paper tray" }
+  - { id: d, text: "Application reinstall first" }
+answer: [a]
+explanation:
+  correct: "Each symptom sits at a different layer: link proven, VLAN corrected, then gateway routing added."
+  wrong:
+    b: "Name length does not explain VLAN and subnet symptoms."
+    c: "Paper capacity does not affect network visibility."
+    d: "Applications cannot fix wrong VLANs or missing routes."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

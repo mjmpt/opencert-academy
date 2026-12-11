@@ -1,0 +1,34 @@
+id: pmle-q-0033
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team shortlists two build paths for a real time scoring feature and must choose before committing the architecture."
+question: "Which two prototype tests belong in the shortlist comparison?"
+options:
+  - { id: a, text: "Model size in isolation from callers" }
+  - { id: b, text: "Vendor benchmark rank without local data" }
+  - { id: c, text: "Representative data quality against the business metric" }
+  - { id: d, text: "Latency and error behaviour at realistic concurrency and payloads" }
+answer: [c, d]
+explanation:
+  correct: "Shortlist evidence needs quality on representative data plus operating behaviour under realistic load, because constraints decide the winner."
+  wrong:
+    a: "Parameter count alone predicts neither quality nor serving behaviour."
+    b: "External benchmarks do not measure fit to company data or callers."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview
+    title: "AutoML training overview (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["AutoML training overview"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions
+    title: "Get online inferences from a custom trained model (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Get online inferences from a custom trained model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

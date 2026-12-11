@@ -1,0 +1,31 @@
+id: a86-q-0061
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Basic setup is complete: hostname, management address, users and SSH. The installer prepares to close the ticket."
+question: "Which final basic configuration action belongs before user ports are enabled?"
+options:
+  - { id: a, text: "Copy the running configuration to a named checkpoint and record it as the baseline" }
+  - { id: b, text: "Delete the checkpoint to keep the switch clean" }
+  - { id: c, text: "Raise all access port speeds to maximum" }
+  - { id: d, text: "Disable logging until the first incident" }
+answer: [a]
+explanation:
+  correct: "A named checkpoint of the finished baseline is the rollback reference for later changes and belongs in the commissioning record."
+  wrong:
+    b: "Deleting rollback state removes the recovery point just created."
+    c: "Port speed forcing creates duplex mismatch risk and is unrelated to baselines."
+    d: "Disabling logs destroys incident evidence from day one."
+sources:
+  - url: https://support.hpe.com/hpesc/public/api/document/sd00007450en_us?page=content.json
+    title: "AOS-CX Fundamentals Guide, initial configuration using the CLI (HPE)"
+    checked: 2026-12-10
+    expect: ["Initial configuration using the CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

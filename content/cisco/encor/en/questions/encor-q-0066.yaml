@@ -1,0 +1,31 @@
+id: encor-q-0066
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A monitoring server polls interface counters from a router. User traffic forwards normally, yet the server receives no SNMP data and shows unreachable management status for that device only."
+question: "Which separation explains the symptom?"
+options:
+  - { id: a, text: "Forwarding success proves SNMP must also work because management shares the data plane exactly" }
+  - { id: b, text: "Management plane reachability, credentials or ACLs can fail while transit forwarding remains healthy" }
+  - { id: c, text: "SNMP polling creates user traffic, so normal forwarding would have stopped the poller" }
+  - { id: d, text: "Syslog severity changed the SNMP community on the management server" }
+answer: [b]
+explanation:
+  correct: "SNMP depends on device management reachability, authentication and access controls. Healthy transit forwarding does not guarantee management plane service."
+  wrong:
+    a: "Polling is addressed to the device processor over management paths. Data plane forwarding success is insufficient proof."
+    c: "The poller observed a management failure. It does not explain normal user forwarding and is not presented as its cause."
+    d: "Syslog severity labels events. It does not alter SNMP credentials or management routing."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411.txt
+    title: "RFC 3411, An Architecture for Describing SNMP Management Frameworks (IETF)"
+    checked: 2026-12-10
+    expect: ["Simple Network Management Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

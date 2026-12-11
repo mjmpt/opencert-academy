@@ -1,0 +1,16 @@
+id: pl300-q-0063
+exam: pl-300
+lang: it
+scenario: "Gli utenti cliccano un cliente in un grafico di riepilogo e necessitano delle righe d'ordine solo per quel cliente su una pagina di dettaglio."
+question: "Quale configurazione fornisce quel comportamento? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Una linea costante al totale del cliente" }
+  - { id: b, text: "Un segnalibro denominato Customer Detail" }
+  - { id: c, text: "Una pagina di drillthrough con un filtro di drillthrough su Customer" }
+  - { id: d, text: "Uno slicer sincronizzato tra tutte le pagine" }
+explanation:
+  correct: "Il drillthrough reca il cliente cliccato come contesto di filtro nella pagina di dettaglio, dove il filtro configurato limita ogni elemento visivo."
+  wrong:
+    a: "Le linee di riferimento non navigano né filtrano le pagine di dettaglio."
+    b: "I segnalibri riproducono stati salvati della pagina anziché il contesto dell'elemento cliccato."
+    d: "Gli slicer sincronizzati condividono una selezione, ma non recano un elemento cliccato nel dettaglio."

@@ -1,0 +1,35 @@
+id: pmle-q-0046
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payments service must score each transaction immediately and fall back safely when scoring is unavailable."
+question: "Which serving shape and caller rule fit?"
+options:
+  - { id: a, text: "Nightly batch scoring read the next morning" }
+  - { id: b, text: "Model Garden browsing at request time" }
+  - { id: c, text: "Offline evaluation with ML.EVALUATE per transaction" }
+  - { id: d, text: "Online endpoint predictions with a stated fallback decision for timeouts" }
+answer: [d]
+explanation:
+  correct: "Interactive decisions need online endpoint responses, and the caller design must state its timeout fallback explicitly."
+  wrong:
+    a: "Batch results arrive too late for per transaction decisions."
+    b: "Catalogue browsing does not serve predictions to callers."
+    c: "Evaluation measures quality offline, it does not score live transactions."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions
+    title: "Get online inferences from a custom trained model (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Get online inferences from a custom trained model"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api
+    title: "Deploy a model by using the gcloud CLI (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["Deploy a model by using the gcloud CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

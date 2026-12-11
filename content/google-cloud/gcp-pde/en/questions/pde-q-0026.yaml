@@ -1,0 +1,31 @@
+id: pde-q-0026
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Product asks for a five minute rolling concurrency average updated every minute, shown provisionally and corrected as late events arrive."
+question: "Which window and trigger combination matches the request?"
+options:
+  - { id: a, text: "Tumbling one minute windows with a single watermark firing" }
+  - { id: b, text: "Sliding five minute windows advancing each minute, emitting at the watermark and again for late panes in accumulating mode" }
+  - { id: c, text: "Session windows with a thirty minute gap and no triggers" }
+  - { id: d, text: "Fixed daily windows with manual refresh" }
+answer: [b]
+explanation:
+  correct: "Sliding windows encode the rolling definition, and repeated late firings with accumulation replace provisional panes with corrected ones."
+  wrong:
+    a: "Tumbling buckets answer a different question and never correct panes."
+    c: "Sessions model inactivity gaps, not rolling averages."
+    d: "Daily batches cannot show evolving live concurrency."
+sources:
+  - url: https://docs.cloud.google.com/dataflow/docs/concepts/streaming-pipelines
+    title: "Streaming pipelines in Dataflow (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["streaming"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

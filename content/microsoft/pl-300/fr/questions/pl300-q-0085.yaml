@@ -1,0 +1,16 @@
+id: pl300-q-0085
+exam: pl-300
+lang: fr
+scenario: "Les responsables du territoire West doivent voir uniquement les lignes West dans chaque visuel, appliqué par le moteur."
+question: "Quel mécanisme de sécurité convient ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Un signet pour West" }
+  - { id: b, text: "Des valeurs par défaut de segment synchronisé" }
+  - { id: c, text: "Masquer les lignes East dans un visuel de table" }
+  - { id: d, text: "Un rôle statique de sécurité au niveau des lignes filtrant Region sur West" }
+explanation:
+  correct: "Les rôles de sécurité au niveau des lignes appliquent des filtres DAX qui restreignent les lignes visibles des membres affectés à chaque requête."
+  wrong:
+    a: "Les signets présentent des vues enregistrées mais n'appliquent pas la sécurité des lignes."
+    b: "Les valeurs par défaut des segments sont des choix de présentation ajustables par l'utilisateur."
+    c: "Masquer des lignes dans un visuel ne sécurise ni les autres visuels ni les exportations."

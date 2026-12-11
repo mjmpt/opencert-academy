@@ -1,0 +1,31 @@
+id: cgrc-q-0148
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Internal, customer and regulatory audits each demand evidence in separate binders within one year. Facts begin to diverge between binders. What design should replace this?"
+question: "What single design serves all audit types accurately?"
+options:
+  - { id: a, text: "Separate binders per auditor" }
+  - { id: b, text: "Rehearsed narratives per forum" }
+  - { id: c, text: "Outsourced audit preparation" }
+  - { id: d, text: "One indexed evidence system with scoped extracts per auditor" }
+answer: [d]
+explanation:
+  correct: "Scoped extracts preserve audience relevance with identical facts. Divergent binders manufacture contradictions across authorities."
+  wrong:
+    a: "Separate records drift under editing pressure."
+    b: "Rehearsal cannot reconcile conflicting facts at sampling."
+    c: "Outsourcing preparation does not unify the evidence base."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cpa-q-0014
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.5]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A parser reads a device address written with a leading zero."
+question: "Type the decimal value of the integer literal 0177."
+options:
+  - { id: a, text: "177" }
+  - { id: b, text: "127" }
+  - { id: c, text: "175" }
+  - { id: d, text: "255" }
+answer: [b]
+explanation:
+  correct: "0177 is octal: 1*64 plus 7*8 plus 7 equals 127 in decimal."
+  wrong:
+    a: "177 treats the leading zero as decoration, but a leading zero selects octal."
+    c: "175 is not the octal value of 0177 under base eight computation."
+    d: "255 is the value of 0xff, not of the octal literal 0177."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
+    title: "Built-in types (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Built-in types", "integral"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

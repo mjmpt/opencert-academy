@@ -1,0 +1,16 @@
+id: pl300-q-0046
+exam: pl-300
+lang: zh-hans
+scenario: "报告页渲染超过一分钟。团队数周来靠猜测修复。"
+question: "第一步专业做法是什么？（选择一项。）"
+options:
+  - { id: a, text: "向页面添加更多度量值" }
+  - { id: b, text: "在日终重新发布" }
+  - { id: c, text: "到处启用双向筛选" }
+  - { id: d, text: "在 Performance Analyzer 中录制页面并检查各视觉对象时长" }
+explanation:
+  correct: "Performance Analyzer 按 DAX 查询时间和显示时间对视觉对象排名，以证据代替猜测。"
+  wrong:
+    a: "在不知元凶前添加更多度量值增加页面成本。"
+    b: "重新发布会重复那些已经慢的查询。"
+    c: "双向筛选改变传播，未经诊断往往增加成本。"

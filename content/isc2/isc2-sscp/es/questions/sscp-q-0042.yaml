@@ -1,0 +1,16 @@
+id: sscp-q-0042
+exam: isc2-sscp
+lang: es
+scenario: "Una persona empleada pasa de ventas a finanzas, gana derechos de pago, y conserva indefinidamente las herramientas de informes de ventas."
+question: "¿Qué paso de movimiento falta?"
+options:
+  - { id: a, text: "Comparta una cuenta de equipo durante la transición" }
+  - { id: b, text: "Espere a la siguiente auditoría anual" }
+  - { id: c, text: "Conceda el acceso al rol nuevo en una fecha planificada con retirada del rol viejo" }
+  - { id: d, text: "Elimine la identidad y recree la manualmente" }
+explanation:
+  correct: "Las personas que se mueven necesitan fechas explícitas de concesión y retirada con responsabilidad de ambas gerencias, más la transferencia de elementos en propiedad."
+  wrong:
+    a: "Las cuentas compartidas durante la transición destruyen la atribución."
+    b: "Las esperas anuales dejan en su sitio emparejamientos conflictivos de derechos."
+    d: "Recrear la identidad pierde la continuidad de auditoría y aún necesita decisiones de derechos."

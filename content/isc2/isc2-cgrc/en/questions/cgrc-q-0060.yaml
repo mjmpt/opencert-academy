@@ -1,0 +1,31 @@
+id: cgrc-q-0060
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Six months after launch, leaver accounts remain active for weeks and patches wait for misaligned vendor windows. Launch testing had passed. What is now required?"
+question: "What sustains implemented controls after launch?"
+options:
+  - { id: a, text: "A repeat of launch project" }
+  - { id: b, text: "Replacement of all tooling" }
+  - { id: c, text: "Annual assessment only" }
+  - { id: d, text: "Operating routines for lifecycle, patching, drift and review with evidence" }
+answer: [d]
+explanation:
+  correct: "Implementation decays without scheduled operating duties. Routines with owners and evidence keep controls effective between assessments."
+  wrong:
+    a: "Repeating the project ignores the routine gap."
+    b: "Tool replacement without routines repeats erosion."
+    c: "Annual snapshots miss daily decay."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

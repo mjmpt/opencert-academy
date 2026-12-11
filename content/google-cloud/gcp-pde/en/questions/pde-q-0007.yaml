@@ -1,0 +1,31 @@
+id: pde-q-0007
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Finance requires a revenue table by 07:00. One source file arrives late twice a month and the team publishes partial totals without telling anyone."
+question: "Which design best protects the 07:00 promise?"
+options:
+  - { id: a, text: "Retry the whole pipeline every minute until morning" }
+  - { id: b, text: "Publish whatever landed and add a note in the monthly report" }
+  - { id: c, text: "State freshness and completeness checks in a data contract, holding publication and alerting when checks fail" }
+  - { id: d, text: "Increase worker count so late files process faster" }
+answer: [c]
+explanation:
+  correct: "A contract with publish gates turns the freshness and completeness promise into testable conditions with a defined hold and alert path."
+  wrong:
+    a: "Unbounded retries exhaust quotas and still lack any completeness decision."
+    b: "Silent partial publication presents wrong revenue as final, which is the harm in the stem."
+    d: "Faster processing does not make a late file arrive earlier."
+sources:
+  - url: https://cloud.google.com/architecture/framework/reliability
+    title: "Well-Architected Framework: reliability pillar (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["reliability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

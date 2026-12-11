@@ -1,0 +1,16 @@
+id: sscp-q-0074
+exam: isc2-sscp
+lang: es
+scenario: "Una unidad pasa entre tres escritorios durante un fin de semana sin entradas de custodia, y después el análisis empieza sobre el original."
+question: "¿Qué requisitos forenses fallaron?"
+options:
+  - { id: a, text: "El tiempo de espera del bloqueo de pantalla" }
+  - { id: b, text: "La auditoría de la cola de impresoras" }
+  - { id: c, text: "El registro de la cadena de custodia y el análisis sobre copias de trabajo verificadas" }
+  - { id: d, text: "La rapidez del cierre del ticket" }
+explanation:
+  correct: "La custodia debe registrar personas que la manejan, motivos y transferencias, y el análisis debe usar copias con hash que protejan los originales."
+  wrong:
+    a: "El bloqueo de pantalla no gobierna el manejo de evidencia."
+    b: "La auditoría de impresoras no se relaciona con la integridad de medios incautados."
+    d: "La rapidez no cura las brechas de custodia ni el riesgo de alteración del original."

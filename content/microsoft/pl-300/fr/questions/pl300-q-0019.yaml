@@ -1,0 +1,16 @@
+id: pl300-q-0019
+exam: pl-300
+lang: fr
+scenario: "Un dossier reçoit un CSV par jour avec des colonnes identiques pendant 90 jours. Le modèle a besoin d'une seule table Orders."
+question: "Quelle opération Power Query combine les fichiers ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Union via une mesure DAX" }
+  - { id: b, text: "Fusionner les requêtes sur OrderDate" }
+  - { id: c, text: "Ajouter les requêtes en empilant tous les fichiers" }
+  - { id: d, text: "Regrouper les lignes par jour dans le modèle" }
+explanation:
+  correct: "Append empile verticalement des sources de même forme, ce qui donne une seule table Orders avec les lignes combinées."
+  wrong:
+    a: "Les mesures DAX calculent des valeurs et n'ingèrent pas de fichiers."
+    b: "Merge joint sur des clés concordantes plutôt que d'empiler des fichiers quotidiens."
+    d: "Le regroupement agrège les lignes et perd le détail au niveau de la commande."

@@ -1,0 +1,31 @@
+id: sap-q-0001
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retail portal runs on two servers sized for December peaks. Traffic surges in December, hardware sits idle for ten months, and one disk failure took the catalogue offline for a day."
+question: "Which redesign best applies cloud design principles to this workload?"
+options:
+  - { id: a, text: "Keep the two servers and add a larger disk for the catalogue volume" }
+  - { id: b, text: "Replace the servers with a load balancer and an Auto Scaling group across two Availability Zones, with managed database backups" }
+  - { id: c, text: "Move both servers unchanged to single EC2 instances and buy larger instances for December" }
+  - { id: d, text: "Add a second office server and synchronize files between sites every night" }
+answer: [b]
+explanation:
+  correct: "Elastic, stateless tiers behind a load balancer scale for peaks and contract afterwards, and placement across zones plus managed backups removes the single disk failure mode."
+  wrong:
+    a: "A larger disk improves one server but keeps fixed peak capacity and a single failure domain."
+    c: "Lift and shift to single instances preserves fixed sizing and single points of failure."
+    d: "File synchronization between two servers does not provide elastic scaling or tested recovery."
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    title: "AWS Well-Architected Framework (AWS)"
+    checked: 2026-12-10
+    expect: ["well-architected framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

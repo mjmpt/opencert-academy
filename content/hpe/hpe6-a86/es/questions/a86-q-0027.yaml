@@ -1,0 +1,16 @@
+id: a86-q-0027
+exam: hpe6-a86
+lang: es
+scenario: "Un switch nuevo se monta en rack con valores de fábrica, enlaces ascendentes conectados, y puertos de usuario habilitados antes de que nadie fije contraseñas. La dirección por defecto responde desde la VLAN del personal."
+question: "¿Qué afirmación identifica el fallo principal?"
+options:
+  - { id: a, text: "Al modelo de switch le falta una GUI web para configuración segura" }
+  - { id: b, text: "La prioridad de spanning tree se fijó demasiado baja en el núcleo" }
+  - { id: c, text: "La instalación expuso un dispositivo sin proteger con acceso por defecto en una VLAN de producción" }
+  - { id: d, text: "El presupuesto PoE se calculó en puertos en lugar de vatios" }
+explanation:
+  correct: "El orden de protección es el fallo: identidad, credenciales, restricción de gestión y servicios inseguros desactivados deben preceder a la conexión de puertos de usuario."
+  wrong:
+    a: "La disponibilidad de GUI no causa la exposición descrita en el enunciado; el acceso por defecto en una VLAN de usuarios sí la causa."
+    b: "Fijar la prioridad del núcleo no abre el acceso de gestión por defecto a los hosts del personal."
+    d: "La aritmética PoE afecta a los dispositivos alimentados, no a la alcanzabilidad de gestión."

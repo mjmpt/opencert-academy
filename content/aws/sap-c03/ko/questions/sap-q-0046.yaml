@@ -1,0 +1,16 @@
+id: sap-q-0046
+exam: sap-c03
+lang: ko
+scenario: "포털이 로드 밸런서에 자동 교체와 서버별 인증서 파일 없음을 갖춘 퍼블릭 신뢰 TLS 인증서가 필요합니다."
+question: "AWS 로드 밸런서용 관리형 인증서를 제공하는 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "AWS Certificate Manager" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS CloudHSM" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+explanation:
+  correct: "ACM은 도메인 검증 뒤 로드 밸런서와 배포 인증서를 프로비저닝하고 교체하여 수동 파일 처리를 제거합니다."
+  wrong:
+    b: "Secrets Manager는 시크릿 값 저장하고 자격 증명 교체하며 리스너 TLS 인증서 발급하지 않습니다."
+    c: "CloudHSM은 전용 하드웨어 키 보관을 제공하며 관리형 퍼블릭 TLS 발급 아닙니다."
+    d: "Route 53 Resolver는 DNS 해석 처리하며 인증서 수명 주기 아닙니다."

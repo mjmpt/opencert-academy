@@ -1,0 +1,16 @@
+id: pl300-q-0076
+exam: pl-300
+lang: fr
+scenario: "Les utilisateurs tapent des questions telles que les ventes par région le trimestre dernier et attendent des graphiques sensés, mais les réponses utilisent des noms de champs cryptiques."
+question: "Quel travail sur le modèle améliore le plus Q&A ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Renommer les champs en langage des utilisateurs et ajouter des synonymes pour les termes courants" }
+  - { id: b, text: "Publier plus de signets" }
+  - { id: c, text: "Activer le filtrage bidirectionnel" }
+  - { id: d, text: "Ajouter des lignes constantes à chaque visuel" }
+explanation:
+  correct: "Q&A construit des visuels à partir des noms de champs et des synonymes, si bien que le nommage en langage d'entreprise est le point de levier."
+  wrong:
+    b: "Les signets présentent des états enregistrés et n'améliorent pas la correspondance en langage naturel."
+    c: "La direction des filtres n'enseigne pas le vocabulaire à Q&A."
+    d: "Les lignes de référence n'affectent pas l'analyse des questions."

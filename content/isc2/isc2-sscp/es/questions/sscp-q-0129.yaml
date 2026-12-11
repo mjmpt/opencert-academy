@@ -1,0 +1,16 @@
+id: sscp-q-0129
+exam: isc2-sscp
+lang: es
+scenario: "Los portátiles de campo funcionan durante años con derechos permanentes de administrador local, sin comprobación de cifrado y con parches obsoletos."
+question: "¿Qué debilidad del ciclo de vida de endpoints se muestra?"
+options:
+  - { id: a, text: "La línea base de entrega y los controles continuos de cumplimiento no se mantuvieron" }
+  - { id: b, text: "El personal de campo trabaja a distancia" }
+  - { id: c, text: "Las exportaciones de clientes son digitales" }
+  - { id: d, text: "Los portátiles son portables" }
+explanation:
+  correct: "La confianza en endpoints decae sin entrega reforzada, parcheo, verificación del cifrado y privilegio mínimo mantenidos en el tiempo."
+  wrong:
+    b: "El trabajo a distancia necesita controles gestionados, no su ausencia."
+    c: "Las exportaciones digitales son el activo que los controles deberían proteger."
+    d: "La portabilidad eleva lo que está en juego pero no causa la ausencia de líneas base."

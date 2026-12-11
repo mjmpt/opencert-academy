@@ -1,0 +1,16 @@
+id: pl300-q-0047
+exam: pl-300
+lang: pt-br
+scenario: "O Performance Analyzer mostra tempos rápidos de consulta DAX, mas tempo de exibição visual muito alto em uma matriz densa."
+question: "Onde a latência está concentrada? (Escolha uma.)"
+options:
+  - { id: a, text: "A tabela de calendário sem uma marca" }
+  - { id: b, text: "A lógica da medida varrendo a tabela fato" }
+  - { id: c, text: "A renderização e o layout de muitas linhas visuais" }
+  - { id: d, text: "Credenciais de gateway expirando" }
+explanation:
+  correct: "Tempo de exibição alto com consultas rápidas aponta para custo de renderização visual, como linhas demais para fazer layout."
+  wrong:
+    a: "Marcas de tabela de datas afetam a inteligência de tempo, não a duração de exibição."
+    b: "A varredura do fato apareceria como duração alta da consulta DAX."
+    d: "Problemas de credencial falham a atualização em vez de deixar a renderização lenta."

@@ -1,0 +1,15 @@
+id: pl300-q-0029
+exam: pl-300
+lang: zh-hans
+scenario: "为将筛选事实表的星型模型设计 DimProduct。"
+question: "DimProduct 应具备哪两项属性？（选择两项。）"
+options:
+  - { id: a, text: "产品描述性属性存放在 DimProduct 中" }
+  - { id: b, text: "订单金额在每产品行重复" }
+  - { id: c, text: "为历史容忍重复产品键" }
+  - { id: d, text: "每产品成员一行且键唯一" }
+explanation:
+  correct: "维度每成员一行，并存放描述性属性，事件度量值留在事实表中。"
+  wrong:
+    b: "金额是事实度量值，不是维度属性。"
+    c: "重复键破坏每成员一行承诺和筛选行为。"

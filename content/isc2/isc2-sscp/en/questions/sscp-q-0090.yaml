@@ -1,0 +1,31 @@
+id: sscp-q-0090
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Visitors must click through a portal certificate warning for a wrong name before uploads proceed."
+question: "What security service has failed despite encryption?"
+options:
+  - { id: a, text: "Password rotation" }
+  - { id: b, text: "Network routing between sites" }
+  - { id: c, text: "Server authenticity, because the certificate does not prove the intended host" }
+  - { id: d, text: "Bulk encryption speed" }
+answer: [c]
+explanation:
+  correct: "TLS encryption to an unauthenticated endpoint does not prove the intended server identity."
+  wrong:
+    a: "Rotation is unrelated to the warning."
+    b: "Routing does not validate certificate identity."
+    d: "Speed does not cure wrong name authentication failure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+    title: "NIST SP 800-52 Rev. 2, TLS Implementation Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines for the Selection, Configuration, and Use of Transport Layer Security (TLS) Implementations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

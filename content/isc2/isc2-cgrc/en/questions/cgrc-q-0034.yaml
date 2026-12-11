@@ -1,0 +1,31 @@
+id: cgrc-q-0034
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A baseline record says appropriate settings are used for account review frequency, with no value or owner. Assessors cannot test the claim. What is the defect?"
+question: "What defect makes assessors unable to test this claim?"
+options:
+  - { id: a, text: "Too many parameters recorded" }
+  - { id: b, text: "An undefined parameter with no owner or rationale" }
+  - { id: c, text: "Excessive assessor skepticism" }
+  - { id: d, text: "Missing vendor tooling" }
+answer: [b]
+explanation:
+  correct: "Parameters convert controls into testable values with owners. Vague appropriateness language cannot be examined, tested or rated satisfied."
+  wrong:
+    a: "Recorded values are the point, not the problem."
+    c: "Assessors correctly require testable tailored claims."
+    d: "Tools enforce values, they do not define them."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

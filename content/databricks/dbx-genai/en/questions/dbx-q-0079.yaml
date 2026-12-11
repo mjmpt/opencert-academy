@@ -1,0 +1,35 @@
+id: dbx-q-0079
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Notebook behaviour works while the deployed endpoint version behaves differently."
+question: "What missing contract explains notebook and endpoint behaviour diverging?"
+options:
+  - { id: a, text: "Build the agent untraced and debug from final answers after tuning finishes" }
+  - { id: b, text: "Rewrite agent logic for deployment instead of serving the tested entry contract" }
+  - { id: c, text: "Evaluate final text only because traces complicate the development loop" }
+  - { id: d, text: "Trace agent runs from day one, serve behind an entry contract, and promote registered versions" }
+answer: [d]
+explanation:
+  correct: "Agentic code branches dynamically, so MLflow traces record model and tool steps for debugging and evaluation. One entry contract serves notebooks and endpoints, and registered versions carry promotion."
+  wrong:
+    a: "Final text cannot explain wrong tool choices, bad arguments, or skipped steps."
+    b: "Rewriting for deployment discards the tested behaviour and invites serving drift."
+    c: "Text only scoring misses trajectory faults that traces and scorers exist to expose."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/
+    title: "Develop agents on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Agent Bricks", "MLflow Tracing"]
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview
+    title: "MLflow Tracing overview (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["MLflow Tracing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

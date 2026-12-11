@@ -1,0 +1,30 @@
+id: pde-q-0055
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-4.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A launched model decays silently after a partner changes a code meaning. Infrastructure dashboards stay green and retraining depends on memory."
+question: "Which ML operations design catches and responds to decay?"
+options:
+  - { id: a, text: "Notebook retraining when someone remembers" }
+  - { id: b, text: "Server CPU monitoring as the only signal" }
+  - { id: c, text: "Tracked Vertex AI Pipelines producing versioned dataset and model runs on schedule" }
+  - { id: d, text: "Drift monitoring on features and predictions with alert thresholds" }
+answer: [c, d]
+explanation:
+  correct: "Pipelines industrialise tracked retraining, and drift signals warn of distribution change before delayed accuracy collapses."
+  wrong:
+    a: "Memory based notebooks are the decay mechanism described."
+    b: "Compute health cannot detect semantic data drift."
+sources:
+  - url: https://cloud.google.com/vertex-ai/docs/pipelines/introduction
+    title: "Introduction to Vertex AI Pipelines (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["pipelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

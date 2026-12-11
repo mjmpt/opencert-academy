@@ -1,0 +1,31 @@
+id: cpa-q-0034
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.1]
+type: fill
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A do while body increments a counter and its condition is false from the start."
+question: "Type the number of times the body runs. The code is int runs = 0; int choice = 0; do { ++runs; } while (choice != 0);"
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "1" }
+  - { id: c, text: "2" }
+  - { id: d, text: "Infinite" }
+answer: [b]
+explanation:
+  correct: "The body executes once, increments runs to 1, and only then tests the false condition."
+  wrong:
+    a: "0 would be the while outcome, but a do while body runs once before its first test."
+    c: "A second run would require the trailing condition to be true after the first body execution."
+    d: "The condition is false after one body run, so the loop terminates."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/expressions-cpp
+    title: "Expressions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Expressions", "precedence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cgrc-q-0035
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An overlay adds public exposure monitoring beyond the baseline, traced to a documented threat assessment. A manager calls it preference based gold plating. What decides the matter?"
+question: "What makes an overlay addition legitimate?"
+options:
+  - { id: a, text: "Manager seniority over the architect" }
+  - { id: b, text: "Vendor recommendation strength" }
+  - { id: c, text: "Traceability to risk assessment or obligation, recorded with the control set" }
+  - { id: d, text: "Cost of the monitoring tool" }
+answer: [c]
+explanation:
+  correct: "Overlays strengthen baselines for threat, legal or sector context. Documented rationale distinguishes legitimate strengthening from preference."
+  wrong:
+    a: "Authority supports decisions, rationale justifies the overlay."
+    b: "Vendor advice is input, not obligation tracing."
+    d: "Cost affects resourcing, not legitimacy."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/b/final
+    title: "SP 800-53B, Control Baselines for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["baselines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

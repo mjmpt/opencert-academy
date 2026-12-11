@@ -1,0 +1,31 @@
+id: cgrc-q-0040
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A control record lists identifiers with implemented beside each. No parameters, owners or evidence pointers appear. Interviews disagree. What happens next in assessment?"
+question: "What does an identifier only record cause assessors to do?"
+options:
+  - { id: a, text: "Accept implemented labels as proof" }
+  - { id: b, text: "Reduce testing to save time" }
+  - { id: c, text: "Rate controls by interview confidence" }
+  - { id: d, text: "Expand sampling because documentation cannot narrow scope" }
+answer: [d]
+explanation:
+  correct: "Complete records let assessors plan targeted samples. Bare identifiers force reconstruction and expanded sampling."
+  wrong:
+    a: "Labels are claims, not evidence."
+    b: "Uncertainty increases, not decreases, assessor work."
+    c: "Confidence from interviews cannot replace records."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

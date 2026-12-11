@@ -1,0 +1,16 @@
+id: sap-q-0034
+exam: sap-c03
+lang: pt-br
+scenario: "Os usuários precisam de busca de texto completo sobre descrições de produtos, com classificação por relevância. As consultas hoje varrem uma tabela relacional e retornam devagar, com classificação ruim."
+question: "Qual serviço especializado se encaixa no padrão de busca?"
+options:
+  - { id: a, text: "Amazon OpenSearch Service, para busca de texto completo por índice invertido" }
+  - { id: b, text: "Uma instância RDS maior, para as mesmas varreduras da tabela" }
+  - { id: c, text: "Transições de classe de armazenamento do S3 para o texto dos produtos" }
+  - { id: d, text: "ElastiCache, sem nenhuma mudança de índice" }
+explanation:
+  correct: "O OpenSearch constrói índices invertidos para busca de texto completo e classificação por relevância, o que varreduras relacionais não conseguem igualar com eficiência."
+  wrong:
+    b: "Escalar a tabela varrida não cria busca por relevância baseada em índice."
+    c: "Classes de armazenamento mudam o custo de objetos, e não o comportamento de indexação de texto."
+    d: "Um cache sem índice ainda precisa que a consulta lenta subjacente erre ou acerte."

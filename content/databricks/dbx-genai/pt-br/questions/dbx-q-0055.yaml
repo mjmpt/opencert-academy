@@ -1,0 +1,16 @@
+id: dbx-q-0055
+exam: dbx-genai
+lang: pt-br
+scenario: "Um desenho vence recall rotulado, mas estoura o orçamento de prompt de geração."
+question: "Como limites de modelo afetam um desenho vencedor em recall que estoura prompts?"
+options:
+  - { id: a, text: "Escolha o desenho cujos fragmentos parecem mais arrumados em uma listagem de pasta" }
+  - { id: b, text: "Selecione os maiores fragmentos disponíveis para contexto nunca poder faltar" }
+  - { id: c, text: "Adote uma estratégia favorita para cada perfil de falha no corpus" }
+  - { id: d, text: "Compare desenhos em recuperação rotulada por classe de falha dentro de limites de embedding e prompt" }
+explanation:
+  correct: "A seleção de fragmentação é empírica. Métricas rotuladas de recuperação por classe de falha, limites rígidos de modelo e custo de reparo decidem entre desenhos, com reparo pai-filho servindo à fome de contexto por fragmentos pequenos."
+  wrong:
+    a: "Arrumação de pasta mede estética de armazenamento, e não classificação nem completude de contexto."
+    b: "Fragmentos grandes demais diluem embeddings e deslocam evidência dentro de orçamentos de prompt."
+    c: "Uma estratégia não pode reparar igualmente fome de contexto, diluição de classificação e dano de limite."

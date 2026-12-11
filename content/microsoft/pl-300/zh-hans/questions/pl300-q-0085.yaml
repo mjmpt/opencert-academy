@@ -1,0 +1,16 @@
+id: pl300-q-0085
+exam: pl-300
+lang: zh-hans
+scenario: "West 领土经理必须在每个视觉对象中仅看到 West 行，并由引擎强制。"
+question: "哪种安全机制适用？（选择一项。）"
+options:
+  - { id: a, text: "West 书签" }
+  - { id: b, text: "同步切片器默认" }
+  - { id: c, text: "在一个表格视觉对象中隐藏 East 行" }
+  - { id: d, text: "把 Region 筛选为 West 的静态行级安全角色" }
+explanation:
+  correct: "行级安全角色应用 DAX 筛选，对每个查询限制分配成员可见的行。"
+  wrong:
+    a: "书签呈现已保存视图，但不强制行安全。"
+    b: "切片器默认是用户可调整呈现选择。"
+    c: "在一个视觉对象隐藏行不能保护其他视觉对象或导出。"

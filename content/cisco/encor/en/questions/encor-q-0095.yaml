@@ -1,0 +1,31 @@
+id: encor-q-0095
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CoPP policy protects SSH from the operations jump host and routing protocol traffic. After deployment, OSPF adjacencies flap during convergence bursts while SSH works normally."
+question: "Which tuning conclusion is correct?"
+options:
+  - { id: a, text: "Disable CoPP entirely because routing classes should never receive processor allocations" }
+  - { id: b, text: "Raise the SSH class rate until convergence bursts fit inside management allocation" }
+  - { id: c, text: "Move the CoPP service policy to a physical interface so routing traffic bypasses processor limits" }
+  - { id: d, text: "Increase the routing class allocation based on convergence evidence while keeping management and default classes bounded" }
+answer: [d]
+explanation:
+  correct: "CoPP rates must survive legitimate bursts per class. Routing convergence evidence points to a routing class rate adjustment rather than abandoning processor protection."
+  wrong:
+    a: "Removing CoPP loses protection against device addressed floods. Class tuning is the scoped correction."
+    b: "SSH allocation does not govern OSPF convergence traffic in a separate routing class."
+    c: "Moving attachment to an interface changes policy scope to transit QoS and loses control plane meaning."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2474.txt
+    title: "RFC 2474, Definition of the Differentiated Services Field (IETF)"
+    checked: 2026-12-10
+    expect: ["Differentiated Services Field"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

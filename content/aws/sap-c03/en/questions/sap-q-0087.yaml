@@ -1,0 +1,31 @@
+id: sap-q-0087
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Payment services require recovery within four hours and data loss of at most fifteen minutes. The current nightly backup restore takes nine hours and is untested."
+question: "Which design meets the stated objectives?"
+options:
+  - { id: a, text: "Continue nightly backups and document faster intent" }
+  - { id: b, text: "Warm standby in the recovery Region with continuous data replication lag alarmed inside fifteen minutes, templated application tiers, and timed failover exercises" }
+  - { id: c, text: "Pilot light with backups copied weekly" }
+  - { id: d, text: "Longer backup retention in the primary Region" }
+answer: [b]
+explanation:
+  correct: "Warm standby deployed from templates with measured replication lag and exercised promotion can evidence a four hour recovery with fifteen minute data loss."
+  wrong:
+    a: "Intent does not change a nine hour untested restore outcome."
+    c: "Weekly pilot light copies cannot bound data loss to fifteen minutes."
+    d: "Retention length in the primary Region does not create recovery Region capability."
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    title: "AWS Well-Architected Framework (AWS)"
+    checked: 2026-12-10
+    expect: ["well-architected framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

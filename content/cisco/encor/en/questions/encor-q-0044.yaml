@@ -1,0 +1,31 @@
+id: encor-q-0044
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an MST migration, VLANs 30 and 40 root at Core2 while VLANs 10 and 20 root at Core1. A closet switch has the correct name and revision but maps VLAN 30 to instance 1. It does not follow the Core2 root for VLAN 30."
+question: "What explains the closet switch behavior?"
+options:
+  - { id: a, text: "Root guard blocked Core2 because MST instances always reject superior BPDUs" }
+  - { id: b, text: "BPDU guard errdisabled the closet uplink so instance mapping cannot be received" }
+  - { id: c, text: "The closet switch is outside the intended MST region for VLAN 30 because its instance mapping differs" }
+  - { id: d, text: "Lowest MAC address always wins, so mapping differences are irrelevant to roots" }
+answer: [c]
+explanation:
+  correct: "MST region membership requires matching name, revision and VLAN to instance mapping. A different mapping places the switch in another region for boundary behavior."
+  wrong:
+    a: "Root guard reacts to superior BPDUs on guarded ports. The described fault is mapping disagreement."
+    b: "Errdisable on a host edge port does not define MST region membership for switch uplinks."
+    d: "Bridge priority and MAC influence election inside an instance. Mapping determines which instance a VLAN belongs to."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323
+    title: "IEEE 802.1Q-2022, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["802.1Q-2022"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

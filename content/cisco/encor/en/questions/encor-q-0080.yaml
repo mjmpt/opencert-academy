@@ -1,0 +1,31 @@
+id: encor-q-0080
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Assurance views show client health falling in one building during afternoons. The insight ranks switch uplink congestion first. Device counters then show high utilization and output drops on that uplink with clean physical counters."
+question: "How should operators use the platform result?"
+options:
+  - { id: a, text: "Treat the insight as triage, verify uplink queue evidence on the device, then act on congestion with post change health comparison" }
+  - { id: b, text: "Restart wireless radios immediately because client health scores map directly to radio faults" }
+  - { id: c, text: "Accept the insight as root cause proof without reading switch counters" }
+  - { id: d, text: "Close the ticket when a later quiet period raises the health score briefly" }
+answer: [a]
+explanation:
+  correct: "Assurance correlation directs attention to a domain. Device counters prove the mechanism, and the same load window after the change validates recovery."
+  wrong:
+    b: "Client health can fall for uplink causes. Radio restarts without domain evidence can worsen the incident."
+    c: "Ranked patterns are suggestions from telemetry. Mechanism proof still comes from device output."
+    d: "Quiet period recovery does not prove the afternoon load fault was fixed."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5424.txt
+    title: "RFC 5424, The Syslog Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Syslog Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

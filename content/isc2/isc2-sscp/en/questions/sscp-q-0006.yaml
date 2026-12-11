@@ -1,0 +1,31 @@
+id: sscp-q-0006
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two systems run the same outdated software. One is an internet facing payment server holding card data, and the other is an isolated training laptop."
+question: "How should risk be judged for the two systems?"
+options:
+  - { id: a, text: "Lower for the payment server because it is better maintained" }
+  - { id: b, text: "Ignored until an attacker reports successful exploitation" }
+  - { id: c, text: "Equal, because the vulnerability is identical" }
+  - { id: d, text: "Higher for the payment server because exposure and impact are greater" }
+answer: [d]
+explanation:
+  correct: "Risk combines threat, vulnerability, exposure and impact, so the exposed payment system carries higher risk from the same flaw."
+  wrong:
+    a: "Better maintenance is not stated and does not erase the greater exposure and impact."
+    b: "Waiting for exploitation ignores assessment before harm occurs."
+    c: "Identical flaws do not create identical risk when exposure and asset value differ."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/confidentiality
+    title: "NIST glossary, confidentiality (NIST)"
+    checked: 2026-12-10
+    expect: ["confidentiality"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

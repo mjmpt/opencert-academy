@@ -1,0 +1,16 @@
+id: sap-q-0080
+exam: sap-c03
+lang: es
+scenario: "Las bases de datos de desarrollo corren las veinticuatro horas a tamaño de producción todo el mes, aunque las personas desarrolladoras las usan solo entre semana."
+question: "¿Qué patrón de coste encaja en bases de datos no productivas?"
+options:
+  - { id: a, text: "Instancias a tamaño de producción corriendo continuamente por defecto" }
+  - { id: b, text: "Formas menores con programaciones de inicio parada fuera del horario laboral y refresco por snapshot en lugar de réplicas permanentes" }
+  - { id: c, text: "Clústeres Multi AZ de producción duplicados exactamente para desarrollo" }
+  - { id: d, text: "Ninguna copia para datos de desarrollo bajo ninguna regla de retención" }
+explanation:
+  correct: "Las formas dimensionadas correctamente y las programaciones alinean el coste no productivo con el uso real, mientras el refresco por snapshot sustituye la capacidad duplicada permanente donde corresponde."
+  wrong:
+    a: "El dimensionamiento continuo de producción paga tarifas de producción por horas inactivas de desarrollo."
+    c: "Duplicar la topología de producción en desarrollo duplica el patrón de desperdicio."
+    d: "Abandonar por completo las reglas de retención arriesga puntos necesarios de recuperación de desarrollo."

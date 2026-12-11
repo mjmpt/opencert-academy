@@ -1,0 +1,31 @@
+id: cpa-q-0053
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A function declared to return int returns a double expression on one branch."
+question: "What value does the caller receive when that branch returns 7.9?"
+options:
+  - { id: a, text: "7.9 as a double result" }
+  - { id: b, text: "8 by rounding" }
+  - { id: c, text: "7 as an int result" }
+  - { id: d, text: "A runtime error at the caller" }
+answer: [c]
+explanation:
+  correct: "The return expression converts to the declared int return type by truncation toward zero."
+  wrong:
+    a: "The declared return type is int, so the return expression converts to int before delivery."
+    b: "Return conversion to int truncates toward zero, giving 7, not a rounded 8."
+    d: "The conversion is defined and compile time checked against the declared return type."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

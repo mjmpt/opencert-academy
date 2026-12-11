@@ -1,0 +1,16 @@
+id: jsa-q-0030
+exam: jsa
+lang: es
+scenario: "Un script pequeño ordena números de un solo dígito y los une para una etiqueta."
+question: "El código ejecuta `console.log([3, 1, 2].sort().join(\"-\"));` El texto impreso es ____."
+options:
+  - { id: a, text: "3-1-2" }
+  - { id: b, text: "1-2-3" }
+  - { id: c, text: "1-2-3-" }
+  - { id: d, text: "123" }
+explanation:
+  correct: "El ordenamiento predeterminado ordena los valores de un solo dígito en ascendente, y `join` coloca `-` entre ellos."
+  wrong:
+    a: "Sort reordena los valores antes de la unión, así que el orden original desaparece."
+    c: "No hay separador final tras el último elemento."
+    d: "El separador se incluye entre los elementos."

@@ -1,0 +1,31 @@
+id: sap-q-0093
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A downstream payment provider hangs without returning errors. Checkout threads accumulate, timeouts are absent, and the healthy parts of the platform starve."
+question: "Which caller protections prevent cascade failure?"
+options:
+  - { id: a, text: "Retries every second with no backoff until the provider responds" }
+  - { id: b, text: "Timeouts on dependency calls, bounded retries with backoff and jitter, and circuit breakers that fail fast while cooling down" }
+  - { id: c, text: "Larger thread pools with no timeout policy" }
+  - { id: d, text: "Removing health checks so traffic keeps flowing to the hung dependency" }
+answer: [b]
+explanation:
+  correct: "Timeouts, bounded backoff retries and circuit breakers protect caller resources and the struggling dependency from retry amplification."
+  wrong:
+    a: "Immediate retries amplify load on an already hung dependency."
+    c: "Bigger pools without timeouts merely delay exhaustion."
+    d: "Removing health checks sends more traffic into failure."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+    title: "What is Amazon CloudWatch (AWS)"
+    checked: 2026-12-10
+    expect: ["cloudwatch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

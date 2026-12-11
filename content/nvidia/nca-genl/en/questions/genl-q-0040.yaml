@@ -1,0 +1,35 @@
+id: genl-q-0040
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Satisfaction rises the week a prompt changes, and a marketing campaign launches the same week bringing many new users. The product lead credits the prompt."
+question: "What is the analyst obligation at this point?"
+options:
+  - { id: a, text: "Credit the prompt because the timing matches the change under discussion" }
+  - { id: b, text: "Extend the trend chart until the campaign effect becomes visually obvious" }
+  - { id: c, text: "List rival explanations including audience mix, seasonality, concurrent launches, and instrumentation, then test them with segment breakdowns" }
+  - { id: d, text: "Suppress the campaign from the timeline because it sits outside the product team" }
+answer: [c]
+explanation:
+  correct: "Trends propose candidates, and rival factors must be listed and tested before credit is assigned."
+  wrong:
+    a: "Timing coincidence is the weakest form of causal evidence when a known rival shares the window."
+    b: "A longer chart does not separate effects that segment data could resolve."
+    d: "Hiding a concurrent launch removes the key confounder from the evidence the room needs."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

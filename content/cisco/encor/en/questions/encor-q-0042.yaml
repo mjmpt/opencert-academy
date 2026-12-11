@@ -1,0 +1,31 @@
+id: encor-q-0042
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two switches form a trunk. Switch A uses VLAN 99 as native. Switch B uses VLAN 1 as native. Tagged VLAN 20 traffic works, while untagged frames sent by hosts on A appear in the wrong VLAN on B."
+question: "Which trunk decision is mismatched?"
+options:
+  - { id: a, text: "Allowed VLAN list, because tagged VLAN 20 proves every trunk setting matches" }
+  - { id: b, text: "Native VLAN on both ends, because untagged frames inherit the receiving native VLAN context" }
+  - { id: c, text: "EtherChannel hashing, because untagged frames choose members by native VLAN" }
+  - { id: d, text: "RSTP root priority, because native VLANs elect different roots per untagged frame" }
+answer: [b]
+explanation:
+  correct: "Native VLAN defines untagged frame handling on a trunk. Mismatched values silently place untagged traffic in different VLANs on each side."
+  wrong:
+    a: "Tagged success proves the allowed list works for VLAN 20. It does not prove native agreement."
+    c: "Hashing distributes bundle members. It does not redefine untagged VLAN membership."
+    d: "Root election uses bridge priority and ports. Native VLAN mismatch is a tagging boundary fault."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

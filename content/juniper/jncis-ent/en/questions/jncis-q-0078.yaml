@@ -1,0 +1,35 @@
+id: jncis-q-0078
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-9.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Hosts keep gateway 192.0.2.254 while the router holding that address changes after a failure. Priority 150 beats priority 110, and preempt is enabled on the recovered router."
+question: "Which mechanism and election rule are shown?"
+options:
+  - { id: a, text: "OSPF DR election by priority then router ID" }
+  - { id: b, text: "VRRP mastership by highest priority, with preempt reclaim" }
+  - { id: c, text: "IS-IS DIS election by system ID" }
+  - { id: d, text: "STP root election by bridge priority" }
+answer: [b]
+explanation:
+  correct: "VRRP elects a master per virtual router group by priority, highest wins, and preempt lets a recovered higher priority router reclaim mastership. Hosts keep one virtual gateway address and a virtual MAC throughout."
+  wrong:
+    a: "OSPF DR election is for broadcast adjacency roles, not host gateways."
+    c: "DIS election is IS-IS broadcast pseudonode selection."
+    d: "STP root election chooses a bridge, not a gateway owner."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/vrrp-understanding.html
+    title: "Understanding VRRP (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Virtual Router Redundancy Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc3768
+    title: "RFC 3768, Virtual Router Redundancy Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Virtual Router Redundancy Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

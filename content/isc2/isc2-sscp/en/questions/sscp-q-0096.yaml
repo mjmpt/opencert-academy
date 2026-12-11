@@ -1,0 +1,31 @@
+id: sscp-q-0096
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Forgotten subdomains hold certificates near expiry with no owners, causing repeated outages and emergency renewals."
+question: "Which PKI discipline is missing?"
+options:
+  - { id: a, text: "Longer validity periods for everything" }
+  - { id: b, text: "Certificate inventory with owners, expiry alerts and renewal procedures" }
+  - { id: c, text: "More click through user training" }
+  - { id: d, text: "Root key publication" }
+answer: [b]
+explanation:
+  correct: "Trust bindings must be inventoried and renewed under named ownership before expiry breaks service."
+  wrong:
+    a: "Longer validity increases exposure and still expires unmanaged."
+    c: "Users should not click through validation failures as routine."
+    d: "Root keys must remain protected, never published."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5280.txt
+    title: "RFC 5280, Internet X.509 PKI Certificate Profile (IETF)"
+    checked: 2026-12-10
+    expect: ["Public Key Infrastructure Certificate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

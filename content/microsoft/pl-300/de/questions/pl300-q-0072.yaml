@@ -1,0 +1,16 @@
+id: pl300-q-0072
+exam: pl-300
+lang: de
+scenario: "Ein Tag spitzt weit über das Muster hinaus in einer ansonsten glatten täglichen Umsatzreihe während einer bekannten Aktion."
+question: "Welche Funktion kennzeichnet den Punkt zur Untersuchung? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Anomalieerkennung auf dem Zeitreihen-Visual" }
+  - { id: b, text: "Eine konstante Linie beim Spitzenwert" }
+  - { id: c, text: "Ein Kreisdiagramm der Wochentage" }
+  - { id: d, text: "Die Achse absteigend sortieren" }
+explanation:
+  correct: "Die Anomalieerkennung hebt Punkte hervor, die vom erwarteten Muster abweichen, sodass die Analystin oder der Analyst Ursachen wie die Aktion untersuchen kann."
+  wrong:
+    b: "Konstante Linien markieren Ziele, keine Abweichungen."
+    c: "Wochentags-Kreise werten das Muster der Zeitreihe nicht aus."
+    d: "Absteigendes Sortieren zerstört die Zeitreihenfolge, die die Anomalieerkennung braucht."

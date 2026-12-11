@@ -1,0 +1,31 @@
+id: pde-q-0024
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "One malformed point of sale file arrives among forty good files. The batch job crashes and no stores get morning numbers."
+question: "How should bad records be handled in the build?"
+options:
+  - { id: a, text: "Silently skip bad lines with no record" }
+  - { id: b, text: "Append bad lines to the curated table for later inspection" }
+  - { id: c, text: "Crash the run so operators notice immediately" }
+  - { id: d, text: "Quarantine rejected records with reasons while good slices publish" }
+answer: [d]
+explanation:
+  correct: "Quarantine isolates rejects with evidence while the good business date slices publish on schedule."
+  wrong:
+    a: "Silent skipping loses data without an audit trail."
+    b: "Curated tables must not hold unvalidated rejects."
+    c: "Crashing punishes all stores for one bad file."
+sources:
+  - url: https://cloud.google.com/dataflow/docs/overview
+    title: "Cloud Dataflow overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Dataflow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

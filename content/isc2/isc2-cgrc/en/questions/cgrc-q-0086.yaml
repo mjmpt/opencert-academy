@@ -1,0 +1,31 @@
+id: cgrc-q-0086
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ratings in a draft report cannot be traced to samples, methods or evidence references. Owners dispute every judgment. What quality is missing?"
+question: "What quality lets owners respond to ratings?"
+options:
+  - { id: a, text: "Stronger rating adjectives" }
+  - { id: b, text: "Traceability from rating to methods, samples and evidence" }
+  - { id: c, text: "Confidential evidence handling only" }
+  - { id: d, text: "Faster report delivery" }
+answer: [b]
+explanation:
+  correct: "Traceable ratings tell owners what was tested, over which period, and what evidence would change judgment. Without that link, review becomes argument."
+  wrong:
+    a: "Adjectives do not supply provenance."
+    c: "Confidentiality protects data, not reasoning gaps."
+    d: "Speed worsens untraceable judgments."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

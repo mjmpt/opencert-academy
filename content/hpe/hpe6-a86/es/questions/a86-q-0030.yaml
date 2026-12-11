@@ -1,0 +1,16 @@
+id: a86-q-0030
+exam: hpe6-a86
+lang: es
+scenario: "Dos switches de acceso se enlazan con dos cables paralelos por redundancia. Las personas usuarias informan de tormentas de broadcast intermitentes y direcciones MAC que oscilan entre caminos."
+question: "¿Qué tecnología previene este comportamiento de bucle por diseño?"
+options:
+  - { id: a, text: "Agregación de enlaces solo en los puertos de acceso" }
+  - { id: b, text: "Control de spanning tree que bloquea un camino redundante por topología" }
+  - { id: c, text: "Elevar la tasa de reenvío del switch" }
+  - { id: d, text: "Desactivar LLDP en los enlaces ascendentes" }
+explanation:
+  correct: "Los caminos redundantes de capa 2 entran en bucle sin spanning tree. RSTP o MSTP elige una raíz y bloquea los puertos redundantes para que quede un camino activo por topología."
+  wrong:
+    a: "La agregación empaqueta enlaces en un enlace lógico y es un diseño válido, pero el fallo del enunciado es un bucle sin control entre caminos separados sin control de bucles."
+    c: "Un reenvío más rápido empeora el impacto de la tormenta en lugar de prevenir bucles."
+    d: "El descubrimiento de vecinas LLDP no crea bucles de reenvío y desactivarlo esconde evidencia."

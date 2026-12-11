@@ -1,0 +1,31 @@
+id: a86-q-0036
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.10]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A single large backup flow through a four member LAG never exceeds the speed of one member link, while many client flows aggregate to high total throughput."
+question: "Which LAG property explains the result?"
+options:
+  - { id: a, text: "LACP rate limits each flow to slow timers" }
+  - { id: b, text: "The lag interface discards traffic above member speed" }
+  - { id: c, text: "Spanning tree rate limits single flows by design" }
+  - { id: d, text: "Hashing pins each flow to one member, so one flow cannot exceed member speed" }
+answer: [d]
+explanation:
+  correct: "Flow hashing distributes conversations across members. A single flow stays on one member and is capped at that member speed, while many flows use the aggregate width."
+  wrong:
+    a: "LACP timers govern protocol exchange frequency, not per flow throughput caps."
+    b: "The aggregate forwards the flow at member speed rather than discarding excess as a policer would."
+    c: "Spanning tree topology sees one logical aggregate link in this design."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AX/6768/
+    title: "IEEE 802.1AX, Link Aggregation (IEEE)"
+    checked: 2026-12-10
+    expect: ["Link Aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

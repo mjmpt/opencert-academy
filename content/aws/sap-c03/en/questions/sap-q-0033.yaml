@@ -1,0 +1,31 @@
+id: sap-q-0033
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Twenty application instances must mount one shared POSIX file system with file locking for a document workflow. Whole object APIs would require rewriting the application."
+question: "Which storage interface matches the requirement?"
+options:
+  - { id: a, text: "Amazon S3 objects accessed by key" }
+  - { id: b, text: "A single EBS volume attached to every instance" }
+  - { id: c, text: "Amazon EFS mounted by all instances over NFS" }
+  - { id: d, text: "Instance store disks synchronized by a nightly script" }
+answer: [c]
+explanation:
+  correct: "EFS provides shared file semantics over NFS for many concurrent mounts, matching POSIX style locking and sharing needs."
+  wrong:
+    a: "Object storage lacks native POSIX file locking and directory semantics for this workflow."
+    b: "An EBS volume attaches to one instance at a time and cannot be shared this way."
+    d: "Script synchronization of ephemeral disks is fragile and loses locking guarantees."
+sources:
+  - url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
+    title: "What is Amazon Elastic File System (AWS)"
+    checked: 2026-12-10
+    expect: ["elastic file system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

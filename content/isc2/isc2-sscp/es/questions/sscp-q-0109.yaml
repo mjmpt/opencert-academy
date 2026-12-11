@@ -1,0 +1,16 @@
+id: sscp-q-0109
+exam: isc2-sscp
+lang: es
+scenario: "El personal en casa recibe un túnel completo de oficina para alcanzar el correo, y el mismo túnel alcanza la base de datos de donantes."
+question: "¿Qué defecto de diseño de rutas existe?"
+options:
+  - { id: a, text: "El acceso remoto concede presencia en la red en lugar de alcanzabilidad limitada por aplicación" }
+  - { id: b, text: "El correo necesita autenticación" }
+  - { id: c, text: "Los datos de donantes se guardan digitalmente" }
+  - { id: d, text: "El personal en casa usa portátiles" }
+explanation:
+  correct: "La autorización del túnel debe limitarse por usuario, dispositivo y aplicación en lugar de conceder toda la red."
+  wrong:
+    b: "La autenticación del correo no justifica el alcance de red a la base de datos."
+    c: "El almacenamiento digital no implica rutas remotas amplias."
+    d: "La elección de dispositivo por sí sola no es el defecto descrito."

@@ -1,0 +1,31 @@
+id: encor-q-0102
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A compromised lobby workstation can reach every internal subnet because the campus is flat. The redesign must state blast radius after one host falls, not only perimeter strength."
+question: "Which design principle should be added?"
+options:
+  - { id: a, text: "Increase perimeter firewall throughput so flat internal routing becomes secure by capacity" }
+  - { id: b, text: "Segmentation with explicit allowed communication paths so compromise reaches only permitted neighbors" }
+  - { id: c, text: "Longer passwords on the lobby workstation so malware cannot execute locally" }
+  - { id: d, text: "MACsec on one uplink so flat routing inherits group policy automatically" }
+answer: [b]
+explanation:
+  correct: "Segmentation limits lateral movement to designed paths. Blast radius is defined by allowed neighbors after compromise, which a flat network leaves unlimited."
+  wrong:
+    a: "Perimeter capacity does not segment internal host to host reachability."
+    c: "Credential strength matters for accounts. It does not limit network paths available to malware running as the user."
+    d: "Link encryption protects a wire. It does not by itself define allowed group communication paths across the campus."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "RFC 8446, The Transport Layer Security Protocol Version 1.3 (IETF)"
+    checked: 2026-12-10
+    expect: ["Transport Layer Security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: a86-q-0060
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer finishes basic setup and needs encrypted remote administration on the management VRF without clear text services."
+question: "Which command pattern enables the required service on AOS-CX?"
+options:
+  - { id: a, text: "telnet server enable for all user VLANs" }
+  - { id: b, text: "user netops role administrators password" }
+  - { id: c, text: "copy running-config checkpoint baseline" }
+  - { id: d, text: "ssh server vrf mgmt" }
+answer: [d]
+explanation:
+  correct: "The ssh server command enables the SSH server per VRF on AOS-CX, here on the mgmt VRF. It operates after the admin password is set."
+  wrong:
+    a: "Telnet enablement adds clear text exposure and contradicts the requirement."
+    b: "The user command creates an account with group syntax on CX, and the option wording uses the wrong keyword pattern here."
+    c: "A checkpoint saves state and does not enable any management service."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "RFC 4251, The Secure Shell (SSH) Protocol Architecture (IETF)"
+    checked: 2026-12-10
+    expect: ["Secure Shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: jsa-q-0032
+exam: jsa
+lang: es
+scenario: "Una tabla de búsqueda indexa registros por objetos completos, no por cadenas."
+question: "¿Qué estructura acepta objetos como claves directamente?"
+options:
+  - { id: a, text: "Un objeto plano, cuyas claves se vuelven cadenas" }
+  - { id: b, text: "Un arreglo buscado solo con bucles basados en índices" }
+  - { id: c, text: "Un `Set` usado como tabla de clave valor" }
+  - { id: d, text: "Un `Map`" }
+explanation:
+  correct: "Las claves de Map pueden ser cualquier valor, incluidos objetos, con la identidad conservada."
+  wrong:
+    a: "Las claves de objetos planos se convierten en cadenas, así que objetos distintos colisionan."
+    b: "Una búsqueda manual puede funcionar, pero no es la estructura directa de clave valor."
+    c: "Un Set guarda valores simples, no pares de clave valor."

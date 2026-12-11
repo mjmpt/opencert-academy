@@ -1,0 +1,16 @@
+id: a86-q-0026
+exam: hpe6-a86
+lang: es
+scenario: "Una persona ingeniera configura una cola de prioridad estricta para voz sin un policer. Un dispositivo con mal comportamiento empieza a marcar el tráfico masivo como voz a velocidad de línea."
+question: "¿Qué fallo sigue?"
+options:
+  - { id: a, text: "La calidad de voz mejora porque más tráfico recibe prioridad" }
+  - { id: b, text: "La clase de prioridad estricta puede dejar sin servicio a las clases bajas porque se atiende siempre primero cuando no está vacía" }
+  - { id: c, text: "Las colas desaparecen porque la prioridad evita por completo la congestión" }
+  - { id: d, text: "Los valores DSCP dejan de importar tras el primer salto" }
+explanation:
+  correct: "La prioridad estricta atiende la cola superior siempre que tiene paquetes. El abuso sin policing de esa clase deja sin servicio a cada clase inferior, así que se requieren policers y reglas de confianza en el borde."
+  wrong:
+    a: "El tratamiento prioritario ayuda a la voz genuina solo mientras la clase permanece pequeña y con policing."
+    c: "La prioridad cambia el orden de planificación y no elimina la necesidad de capacidad durante la sobrecarga."
+    d: "Las marcas siguen siendo la entrada a la política de colas en cada salto por diseño."

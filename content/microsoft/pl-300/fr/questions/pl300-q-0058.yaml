@@ -1,0 +1,16 @@
+id: pl300-q-0058
+exam: pl-300
+lang: fr
+scenario: "Une question demande comment la composition des ventes se répartit entre quatre catégories de produits dans chaque trimestre."
+question: "Quel visuel présente le mieux la composition avec la taille préservée ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Un nuage de points du prix contre la quantité" }
+  - { id: b, text: "Une carte du total des ventes de l'entreprise" }
+  - { id: c, text: "Des barres empilées par trimestre et par catégorie" }
+  - { id: d, text: "Un camembert avec quatorze parts par trimestre" }
+explanation:
+  correct: "Les barres empilées montrent une composition de parties dans un tout à travers les trimestres pendant que la longueur des barres préserve l'ampleur."
+  wrong:
+    a: "Le nuage de points répond aux questions de relation, et non de composition."
+    b: "Une carte du total de l'entreprise ne montre aucune répartition par catégorie."
+    d: "Quatorze parts par trimestre submergent un camembert et masquent la comparaison des trimestres."

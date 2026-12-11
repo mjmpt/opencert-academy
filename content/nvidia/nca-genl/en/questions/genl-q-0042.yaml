@@ -1,0 +1,35 @@
+id: genl-q-0042
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Rival explanations remain plausible after segment checks: a pricing change and the prompt change share the same launch week, and no holdout exists."
+question: "What is the professional deliverable?"
+options:
+  - { id: a, text: "A confident verdict favouring the prompt because it is the change the team controls" }
+  - { id: b, text: "A decision to stop measuring until the rivals expire on their own" }
+  - { id: c, text: "A blended credit split invented in the meeting between pricing and prompt effects" }
+  - { id: d, text: "A factor verdict table stating what was checked and what remains uncertain, plus a recommended discriminating test such as a staggered rollout or holdout" }
+answer: [d]
+explanation:
+  correct: "Unresolved ambiguity should convert into a designed test with pre-stated criteria, priced against the cost of acting early."
+  wrong:
+    a: "Control ownership does not make an explanation true, and favoured causes still need discriminating evidence."
+    b: "Waiting without a test design wastes the window and leaves the next decision equally uninformed."
+    c: "Invented splits present guesses as measurements and cannot guide the next action."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

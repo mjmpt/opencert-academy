@@ -1,0 +1,30 @@
+id: pde-q-0032
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A night operator must repair one bad week without the pipeline author. There is no runbook, inputs were discarded after processing, and backfill steps are unknown."
+question: "Which operational elements are missing?"
+options:
+  - { id: a, text: "Retained raw inputs for the replay window" }
+  - { id: b, text: "Longer meetings to locate the author" }
+  - { id: c, text: "Guesswork based on the last similar incident" }
+  - { id: d, text: "A current runbook with backfill and rollback steps owned by the team" }
+answer: [d, a]
+explanation:
+  correct: "Runbooks make procedures executable without the author, and retained inputs make replay and rollback physically possible."
+  wrong:
+    b: "Locating the author is the fragility the runbook exists to remove."
+    c: "Guessing repeats incidents instead of following tested steps."
+sources:
+  - url: https://cloud.google.com/architecture/framework/operational-excellence
+    title: "Well-Architected Framework: operational excellence pillar (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["operational excellence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

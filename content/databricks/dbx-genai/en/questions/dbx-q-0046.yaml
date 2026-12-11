@@ -1,0 +1,35 @@
+id: dbx-q-0046
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Developers debate LangChain, hand written calls, and a full agent framework for a simple retrieval flow."
+question: "Which selection process best fits the component inventory and platform?"
+options:
+  - { id: a, text: "Choose the framework with the largest community regardless of component needs" }
+  - { id: b, text: "Adopt an agent runtime for a fixed retrieve then answer flow" }
+  - { id: c, text: "Hand write every call for a growing tool based agent with many integrations" }
+  - { id: d, text: "Inventory required components, then match framework, runtime shape, and Databricks tracing support" }
+answer: [d]
+explanation:
+  correct: "Framework selection follows the component inventory. Fixed flows need chain components, dynamic tool choice needs an agent runtime, and Databricks endpoint plus MLflow tracing integration belongs in the comparison."
+  wrong:
+    a: "Popularity supplies no prompt, retriever, parser, or tracing contract by itself."
+    b: "Agent machinery adds dynamic unpredictability a fixed flow never requested."
+    c: "Repeated hand written glue multiplies maintenance across a growing tool surface."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview
+    title: "MLflow Tracing overview (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["MLflow Tracing"]
+  - url: https://docs.databricks.com/aws/en/mlflow/
+    title: "MLflow on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["MLflow", "Unity Catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: pl300-q-0033
+exam: pl-300
+lang: fr
+scenario: "Un rapport lent montre des filtres traversant tout le modèle après que le filtrage bidirectionnel a été activé partout pour corriger un visuel."
+question: "Quelles deux corrections sont appropriées ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Justifier tout filtre bidirectionnel restant pour un besoin plusieurs à plusieurs énoncé" }
+  - { id: b, text: "Activer le filtrage bidirectionnel sur chaque relation" }
+  - { id: c, text: "Remplacer les tables de dimensions par des colonnes texte plates sur les faits" }
+  - { id: d, text: "Masquer les relations inactives afin que personne ne les voie" }
+  - { id: e, text: "Ramener les relations à une direction unique dimension vers fait par défaut" }
+explanation:
+  correct: "Le filtrage à direction unique est le défaut sûr de l'étoile, et le filtrage bidirectionnel devrait être une exception justifiée plutôt qu'un paramètre global."
+  wrong:
+    b: "Le filtrage bidirectionnel global est la cause de la propagation dans tout le modèle."
+    c: "Des colonnes texte sur les faits abandonnent les chemins de filtre de l'étoile."
+    d: "Masquer des relations ne modifie pas leur comportement de filtre."

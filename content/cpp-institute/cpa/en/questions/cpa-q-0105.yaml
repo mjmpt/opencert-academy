@@ -1,0 +1,31 @@
+id: cpa-q-0105
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Base pointers hold a Circle and a Square whose letter operations are virtual overrides."
+question: "What letters print from calling letter() on each base pointer in order?"
+options:
+  - { id: a, text: "BB" }
+  - { id: b, text: "CS" }
+  - { id: c, text: "SC" }
+  - { id: d, text: "A compile error for calling through base pointers" }
+answer: [b]
+explanation:
+  correct: "Virtual dispatch selects Circle letter C for the first dynamic object and Square letter S for the second."
+  wrong:
+    a: "BB would follow from non virtual static dispatch to the base body for both objects."
+    c: "SC reverses the object order; the first pointer holds the Circle and the second holds the Square."
+    d: "Calling a public virtual function through a base pointer is the standard dispatch pattern."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/virtual-functions
+    title: "Virtual Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["virtual function", "derived class"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

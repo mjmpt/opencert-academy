@@ -1,0 +1,16 @@
+id: pl300-q-0016
+exam: pl-300
+lang: ko
+scenario: "적재기는 전체 새로 고침을 중단하지 않고 Amount 변환에 실패한 행에 플래그를 붙여야 합니다."
+question: "M 식 패턴을 완성하십시오. each ____ Value.Is(_, type number) otherwise false 가 행별 유효성 플래그를 줍니다."
+options:
+  - { id: a, text: "try" }
+  - { id: b, text: "each" }
+  - { id: c, text: "trye" }
+  - { id: d, text: "catch" }
+explanation:
+  correct: "try 식은 변환 테스트를 평가하고 오류 행을 올리는 대신 otherwise 결과를 반환합니다."
+  wrong:
+    b: "each는 오류 가드가 아니라 패턴에 이미 있는 행 반복자 키워드입니다."
+    c: "trye는 M 키워드가 아닙니다."
+    d: "catch는 이 패턴의 M 가드 키워드가 아닙니다."

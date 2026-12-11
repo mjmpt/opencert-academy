@@ -1,0 +1,31 @@
+id: cpa-q-0076
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A settings value is updated through a handle received by pointer."
+question: "What stored value prints when *ptr = 20 runs with ptr bound to stored initially holding 10?"
+options:
+  - { id: a, text: "10" }
+  - { id: b, text: "20" }
+  - { id: c, text: "nullptr" }
+  - { id: d, text: "The address of stored" }
+answer: [b]
+explanation:
+  correct: "Dereference designates the pointee object, so the assignment stores 20 into stored itself."
+  wrong:
+    a: "10 is the initial pointee value before the dereference assignment overwrites it."
+    c: "nullptr would be assigned to a pointer variable, not selected by dereferencing it as the target."
+    d: "The assignment target after dereference is the int object, and its printed value is 20."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: "Pointers (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["pointer is a variable that stores the memory address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

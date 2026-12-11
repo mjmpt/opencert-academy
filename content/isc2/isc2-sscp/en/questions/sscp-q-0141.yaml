@@ -1,0 +1,31 @@
+id: sscp-q-0141
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Client virtual machines run on a host whose management interface is reachable from general guest networks."
+question: "Which plane must be isolated?"
+options:
+  - { id: a, text: "Hypervisor management plane, restricted to protected admin networks with strong authentication" }
+  - { id: b, text: "Printer networks" }
+  - { id: c, text: "Guest wallpaper policies" }
+  - { id: d, text: "Guest display settings" }
+answer: [a]
+explanation:
+  correct: "The virtualisation management layer controls every tenant and requires isolated strongly authenticated access."
+  wrong:
+    b: "Printer paths do not manage hypervisors."
+    c: "Wallpaper is cosmetic, not a control plane."
+    d: "Display settings do not grant host control."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/125/b/final
+    title: "NIST SP 800-125B, Secure Virtual Network Configuration for VM Protection (NIST)"
+    checked: 2026-12-10
+    expect: ["Secure Virtual Network Configuration for Virtual Machine (VM) Protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

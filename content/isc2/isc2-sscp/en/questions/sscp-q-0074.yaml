@@ -1,0 +1,31 @@
+id: sscp-q-0074
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A drive passes between three desks over a weekend with no custody entries, then analysis begins on the original."
+question: "Which forensic requirements failed?"
+options:
+  - { id: a, text: "Screen lock timeout" }
+  - { id: b, text: "Printer queue auditing" }
+  - { id: c, text: "Chain of custody recording and analysis on verified working copies" }
+  - { id: d, text: "Fast ticket closure" }
+answer: [c]
+explanation:
+  correct: "Custody must record holders, reasons and transfers, and analysis should use hashed copies protecting originals."
+  wrong:
+    a: "Screen lock does not govern evidence handling."
+    b: "Printer auditing is unrelated to seized media integrity."
+    d: "Speed does not cure custody gaps or original alteration risk."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Integrating Forensic Techniques into Incident Response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

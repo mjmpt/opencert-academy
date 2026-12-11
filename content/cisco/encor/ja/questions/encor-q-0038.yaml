@@ -1,0 +1,16 @@
+id: encor-q-0038
+exam: encor
+lang: ja
+scenario: "VXLAN ファブリックは flood and learn から EVPN へ移行します。エンドポイント到達性は今や、新しい VTEP 上でテナント トラフィックが発見を必要とする前に、BGP 通知を通じて到着します。VTEP 間のカプセル化は VXLAN のままです。"
+question: "何が変わり、何が同じままですか。"
+options:
+  - { id: a, text: "カプセル化が GRE に変わり、BGP が VTEP をトンネル エンドポイントとして置き換えました" }
+  - { id: b, text: "発見がデータ プレーン学習から EVPN コントロール プレーン通知に変わりましたが、VXLAN は依然としてテナント フレームを運びます" }
+  - { id: c, text: "BGP がセグメント スケールを 4096 に制限するため、VNI が VLAN ID に置き換えられました" }
+  - { id: d, text: "EVPN ルートがテナント フレームを直接運ぶため、アンダーレイの IP 到達性が不要になりました" }
+explanation:
+  correct: "EVPN はコントロール プレーン VXLAN 向けに MAC と IP 到達性通知を提供します。VTEP カプセル化と VNI セグメンテーションはデータ プレーン モデルとして残ります。"
+  wrong:
+    a: "GRE は別カプセル化です。このシナリオの EVPN 制御ファブリックは依然として VXLAN VTEP を使います。"
+    c: "BGP EVPN は 4096 セグメント上限を課しません。VNI 空間は VXLAN 識別子フィールドとして残ります。"
+    d: "VTEP 間のアンダーレイ IP ルーティングは、カプセル化トラフィック向け前提条件として残ります。"

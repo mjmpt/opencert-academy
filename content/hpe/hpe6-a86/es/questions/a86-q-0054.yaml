@@ -1,0 +1,16 @@
+id: a86-q-0054
+exam: hpe6-a86
+lang: es
+scenario: "Los clientes exigen evidencia mensual de tiempo activo para armarios que nadie visita. En el informe actual se mencionan las luces de enlace."
+question: "¿Qué patrón de monitorización suministra la evidencia?"
+options:
+  - { id: a, text: "Solo mensajes trap diarios sin archivo de polling" }
+  - { id: b, text: "Historial de polling SNMP para alcanzabilidad, contadores y estado PoE, con traps confirmadas por polling para eventos" }
+  - { id: c, text: "Fotografías sin auditar de luces indicadoras" }
+  - { id: d, text: "Comprobaciones de ping de memoria sin registros" }
+explanation:
+  correct: "Los archivos de polling suministran historial continuo de alcanzabilidad, contadores y PoE para la prueba al cliente, mientras las traps avisan y se confirman por polling."
+  wrong:
+    a: "Las traps sin confirmación solas dejan huecos siempre que un mensaje se pierde."
+    c: "Las fotografías de luces demuestran un momento, no un mes de tiempo activo."
+    d: "Las comprobaciones sin registrar no pueden evidenciarse ante los clientes."

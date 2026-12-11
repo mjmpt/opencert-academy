@@ -1,0 +1,31 @@
+id: a86-q-0019
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A name lookup service must answer small queries quickly where a late retransmission is worse than a lost reply. The design team debates TCP and UDP for this service."
+question: "Which transport choice matches the requirement and why?"
+options:
+  - { id: a, text: "TCP, because connections guarantee delivery for every query" }
+  - { id: b, text: "Neither, because name queries are Layer 2 broadcasts" }
+  - { id: c, text: "UDP, because the service uses lightweight datagrams without connection setup overhead" }
+  - { id: d, text: "TCP only on port 443 for all name queries" }
+answer: [c]
+explanation:
+  correct: "DNS style queries classically use UDP on port 53. Datagrams avoid connection setup cost, and lost replies are handled by a fresh query."
+  wrong:
+    a: "Guaranteed delivery adds handshake and retransmission delay that this query pattern does not need."
+    b: "Name queries to a resolver service are IP traffic using UDP port 53, not local Layer 2 broadcasts."
+    d: "Port 443 is HTTPS web traffic, not the standard name service port."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc768.txt
+    title: "RFC 768, User Datagram Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["User Datagram Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

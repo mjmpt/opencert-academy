@@ -1,0 +1,16 @@
+id: jsa-q-0016
+exam: jsa
+lang: es
+scenario: "Leer una propiedad encuentra un valor en el prototype, y el código asigna después a la instancia."
+question: "¿Qué hace la asignación en esa situación?"
+options:
+  - { id: a, text: "Escribe a través hasta el objeto prototype para cada instancia" }
+  - { id: b, text: "Elimina la propiedad del prototype" }
+  - { id: c, text: "Falla porque la propiedad es heredada" }
+  - { id: d, text: "Crea o actualiza una propiedad propia en la instancia, y oculta al prototype" }
+explanation:
+  correct: "La asignación crea una propiedad propia en el receptor. Las lecturas posteriores encuentran primero el valor propio."
+  wrong:
+    a: "Una asignación simple no modifica el prototype compartido."
+    b: "Asignar no elimina nada del prototype."
+    c: "Las propiedades heredadas son legibles y ocultables por una propiedad propia."

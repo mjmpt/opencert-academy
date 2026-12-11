@@ -1,0 +1,16 @@
+id: sap-q-0087
+exam: sap-c03
+lang: es
+scenario: "Los servicios de pago exigen recuperación en cuatro horas y pérdida de datos de como máximo quince minutos. La restauración actual desde la copia nocturna tarda nueve horas y no está probada."
+question: "¿Qué diseño cumple los objetivos indicados?"
+options:
+  - { id: a, text: "Continuar con copias nocturnas y documentar la intención de ir más rápido" }
+  - { id: b, text: "Warm standby en la Region de recuperación con retardo de replicación continua alarmado dentro de quince minutos, niveles de aplicación por plantillas, y ejercicios cronometrados de conmutación" }
+  - { id: c, text: "Pilot light con copias copiadas semanalmente" }
+  - { id: d, text: "Mayor retención de copias en la Region primaria" }
+explanation:
+  correct: "Un warm standby desplegado desde plantillas con retardo de replicación medido y promoción ejercitada puede evidenciar una recuperación de cuatro horas con quince minutos de pérdida de datos."
+  wrong:
+    a: "La intención no cambia el resultado de nueve horas de una restauración no probada."
+    c: "Las copias semanales pilot light no pueden acotar la pérdida de datos a quince minutos."
+    d: "La longitud de retención en la Region primaria no crea capacidad en la Region de recuperación."

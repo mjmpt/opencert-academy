@@ -1,0 +1,35 @@
+id: pde-q-0014
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The same reconciliation logic exists in diverging Dataflow and Spark copies. Fixes in one copy reappear as bugs in the other, and a third client platform waits for a rewrite."
+question: "Which architecture stops the divergence?"
+options:
+  - { id: a, text: "Copy the newest code to each platform and maintain all copies" }
+  - { id: b, text: "Keep transforms in a portable model or standard SQL, isolate platform calls in source and sink adapters, and test with shared fixtures" }
+  - { id: c, text: "Rewrite logic natively for every platform to use local features" }
+  - { id: d, text: "Test only on each client production data before release" }
+answer: [b]
+explanation:
+  correct: "Portable logic with platform adapters and shared tests lets one codebase serve every runner, so fixes travel once."
+  wrong:
+    a: "Maintaining copies guarantees continued divergence."
+    c: "Native rewrites multiply logic and lose the shared test base."
+    d: "Testing on production data risks customer records and still tests copies separately."
+sources:
+  - url: https://docs.cloud.google.com/dataflow/model/programming-model
+    title: "Dataflow programming model (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["programming model"]
+  - url: https://cloud.google.com/docs/terraform/terraform-overview
+    title: "Terraform on Google Cloud overview"
+    checked: 2026-12-10
+    expect: ["Terraform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

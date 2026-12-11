@@ -1,0 +1,31 @@
+id: cpa-q-0059
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A strict helper declares a mutable reference parameter and a caller passes a literal."
+question: "What happens for strict(42) when strict takes int&?"
+options:
+  - { id: a, text: "42 binds as a temporary copy" }
+  - { id: b, text: "The call is ill formed" }
+  - { id: c, text: "42 is incremented in place" }
+  - { id: d, text: "It binds to a global default" }
+answer: [b]
+explanation:
+  correct: "Mutable lvalue reference parameters require lvalue arguments, so a literal cannot bind."
+  wrong:
+    a: "A non const lvalue reference cannot bind to a literal temporary argument."
+    c: "No object exists at the call site for the reference to alias, so no in place update can occur."
+    d: "Reference parameters have no default object; they must be initialised by a caller lvalue."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

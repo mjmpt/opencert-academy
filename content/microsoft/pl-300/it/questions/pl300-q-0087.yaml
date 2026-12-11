@@ -1,0 +1,16 @@
+id: pl300-q-0087
+exam: pl-300
+lang: it
+scenario: "Un utente appartiene a un ruolo Workers che nega le righe payroll e a un ruolo Managers che consente tutte le righe payroll. L'utente vede tutte le righe payroll."
+question: "Perché? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La sicurezza a livello di oggetto sovrascrive automaticamente i ruoli di riga" }
+  - { id: b, text: "La sicurezza a livello di riga è fallita e deve essere ricostruita" }
+  - { id: c, text: "Più filtri di ruolo si combinano in modo additivo come un'unione, perciò il ruolo di concessione governa il risultato dell'unione" }
+  - { id: d, text: "La tabella payroll necessita di un segnalibro" }
+explanation:
+  correct: "I filtri RLS si uniscono tra i ruoli assegnati anziché intersecarsi, perciò l'appartenenza a un ruolo che consente tutto espone le righe."
+  wrong:
+    a: "OLS è un livello separato sulle colonne e non definisce la matematica dell'unione dei ruoli."
+    b: "Il comportamento di unione è semantica RLS progettata, non un fallimento del motore."
+    d: "I segnalibri non cambiano la combinazione dei filtri dei ruoli."

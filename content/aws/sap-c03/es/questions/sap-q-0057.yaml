@@ -1,0 +1,16 @@
+id: sap-q-0057
+exam: sap-c03
+lang: es
+scenario: "Un asistente bancario debe rechazar consejo de inversión que no está aprobado para dar, redactar identificadores personales en prompts y salidas, y fundamentar respuestas en documentos aprobados."
+question: "¿Qué capacidad de Bedrock impone estas políticas fuera del prompt?"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails con temas denegados, filtros de información sensible, filtros de contenido y un comprobador de fundamentación" }
+  - { id: b, text: "Un prompt de sistema más largo que pida al modelo que se comporte" }
+  - { id: c, text: "Ajustes de temperatura más altos en el modelo" }
+  - { id: d, text: "Guardar prompts en un bucket S3 privado" }
+explanation:
+  correct: "Las guardrails aplican políticas de temas denegados, datos sensibles, contenido y fundamentación como controles de invocación, con independencia de la persuasión del prompt."
+  wrong:
+    b: "Las instrucciones del prompt por sí solas pueden eludirse hablando con la entrada de usuaria."
+    c: "La temperatura cambia la aleatoriedad, no la imposición de políticas."
+    d: "Guardar prompts en privado no filtra contenido de entrada ni de salida."

@@ -1,0 +1,16 @@
+id: jsa-q-0057
+exam: jsa
+lang: es
+scenario: "Una pantalla de carga debe saber si el trabajo asíncrono sigue corriendo, terminó o falló."
+question: "¿Qué tres estados describen una promesa?"
+options:
+  - { id: a, text: "Pending, fulfilled y rejected" }
+  - { id: b, text: "Running, complete y stopped" }
+  - { id: c, text: "Open, closed y errored como nombres de estado" }
+  - { id: d, text: "Queued, active y archived como nombres de estado" }
+explanation:
+  correct: "Esos son los tres estados de promesa en el lenguaje de especificación que usa MDN."
+  wrong:
+    b: "Esas palabras describen trabajos en general, no los nombres de estado de promesa."
+    c: "Errored no es el nombre de estado rejected usado para promesas."
+    d: "Esas palabras no son estados de promesa."

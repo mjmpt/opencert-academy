@@ -1,0 +1,16 @@
+id: sscp-q-0135
+exam: isc2-sscp
+lang: es
+scenario: "Los teléfonos inscritos superan las comprobaciones el primer día, y después derivan sin parches y con jailbreak pero conservan tokens de finanzas durante meses."
+question: "¿Qué control móvil continuo falta?"
+options:
+  - { id: a, text: "Una retención más larga del contenedor para salidas" }
+  - { id: b, text: "Contraseñas de inscripción más fuertes" }
+  - { id: c, text: "Acceso condicional basado en salud que comprueba parches, cifrado y estado de jailbreak antes de emitir tokens" }
+  - { id: d, text: "Pantallas de teléfono mayores" }
+explanation:
+  correct: "La confianza móvil debe recomprobarse continuamente, con acceso elevado o denegado cuando falla la salud del dispositivo."
+  wrong:
+    a: "Una retención más larga para salidas aumenta la exposición."
+    b: "Las credenciales de inscripción no detectan el estado posterior de compromiso."
+    d: "El tamaño del hardware no afecta a la confianza en tokens."

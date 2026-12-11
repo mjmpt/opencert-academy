@@ -1,0 +1,16 @@
+id: pl300-q-0074
+exam: pl-300
+lang: pt-br
+scenario: "Influenciadores principais classifica Categoria e Região como os correlatos mais fortes de uma queda de vendas. A equipe quer anunciar a causa à liderança."
+question: "Qual etapa deve preceder o anúncio? (Escolha uma.)"
+options:
+  - { id: a, text: "Adicionar os campos como segmentadores e parar" }
+  - { id: b, text: "Enviar por e-mail a captura da classificação sem contexto" }
+  - { id: c, text: "Publicar a classificação de influenciadores como causa provada" }
+  - { id: d, text: "Confirmar os direcionadores em um gráfico simples sob filtros idênticos e dimensionar o efeito" }
+explanation:
+  correct: "Classificações exploratórias sugerem hipóteses, então confirmar em um gráfico simples com filtros correspondentes e efeitos dimensionados precede conclusões."
+  wrong:
+    a: "Segmentadores sozinhos não verificam a magnitude do direcionador."
+    b: "Uma captura sem contexto convida à leitura errada que o exame penaliza."
+    c: "Associação em um visual de influenciadores não é causalidade provada."

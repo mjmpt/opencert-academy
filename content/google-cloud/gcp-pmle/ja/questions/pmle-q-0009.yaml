@@ -1,0 +1,16 @@
+id: pmle-q-0009
+exam: gcp-pmle
+lang: ja
+scenario: "チームはスキャン済み請求書からの構造化項目と、自由テキスト苦情ごとの感情スコアを必要としています。"
+question: "2タスクに合うペアリングはどれですか。"
+options:
+  - { id: a, text: "請求書項目向け Document AI、苦情テキスト向け Natural Language API" }
+  - { id: b, text: "請求書向け Vision API、苦情向け Speech to Text" }
+  - { id: c, text: "請求書向け Dialogflow、感情向け Vision API" }
+  - { id: d, text: "両タスク向け BigQuery ML クラスタリング" }
+explanation:
+  correct: "Document AI は文書から構造化項目を抽出し、Natural Language API はテキストの感情を分析します。"
+  wrong:
+    b: "どちらのサービスも述べられた入力と出力に合いません。"
+    c: "会話フローと画像ラベルは請求書項目を抽出せず、感情をスコアリングしません。"
+    d: "バックログ・テキストのクラスタリングは項目を抽出せず、苦情ごとに感情を与えません。"

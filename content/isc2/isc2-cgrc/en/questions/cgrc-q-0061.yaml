@@ -1,0 +1,31 @@
+id: cgrc-q-0061
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A critical vulnerability is being exploited on an internet facing system. Normal patch cadence is monthly. What path applies?"
+question: "How should actively exploited exposure be patched?"
+options:
+  - { id: a, text: "Emergency expedited patching with verification and retrospective review" }
+  - { id: b, text: "Wait for the monthly window" }
+  - { id: c, text: "Patch without verification to save time" }
+  - { id: d, text: "Accept risk indefinitely" }
+answer: [a]
+explanation:
+  correct: "Emergency paths compress schedules for exploited exposure while keeping verification and later review. Waiting accepts known active risk."
+  wrong:
+    b: "Monthly cadence is wrong for active exploitation."
+    c: "Unverified emergency fixes risk failed remediation."
+    d: "Indefinite acceptance needs governance, not silence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management of Information Systems (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

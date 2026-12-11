@@ -1,0 +1,31 @@
+id: a86-q-0064
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A two member LACP uplink must carry VLANs 20 and 99 with 99 untagged. Members are physical ports 49 and 50 on the access switch."
+question: "Which configuration shape is correct?"
+options:
+  - { id: a, text: "Configure different allowed lists on each member port and no lag interface policy" }
+  - { id: b, text: "Make one member routed and the other a trunk for load sharing" }
+  - { id: c, text: "Set native VLAN 20 on the lag and allow only untagged staff traffic" }
+  - { id: d, text: "Configure trunk native and allowed lists on the lag interface, set lacp mode active there, and add members with the lag command" }
+answer: [d]
+explanation:
+  correct: "LAG policy lives on the lag interface: trunk native, allowed list and LACP mode active, with physical ports joining through the lag member command."
+  wrong:
+    a: "Per member trunk policy fragments the logical link the design intends to present as one aggregate."
+    b: "A routed member cannot join a switched LAG trunk in this pattern."
+    c: "Native 99 carries no user traffic in the design, and staff VLAN 20 is tagged on the trunk."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

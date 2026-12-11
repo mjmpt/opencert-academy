@@ -1,0 +1,35 @@
+id: genl-q-0038
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A chart reports that completion rose from two percent to four percent. The slide title says performance doubled, with no counts, window, or population stated."
+question: "What is missing for an honest claim?"
+options:
+  - { id: a, text: "A brighter title font so the doubling claim carries more weight" }
+  - { id: b, text: "A second axis showing unrelated traffic volume for context" }
+  - { id: c, text: "Removal of the baseline period because growth claims need no reference point" }
+  - { id: d, text: "The exact measure stated as percentage points alongside percent change, plus counts, population, and date window in the title or caption" }
+answer: [d]
+explanation:
+  correct: "Two percent to four percent is both a two point rise and a doubling, and honest charts state which claim is made with its context."
+  wrong:
+    a: "Emphasis does not substitute for the missing definitions and denominators."
+    b: "Dual axes invite false impressions and do not clarify the percent claim."
+    c: "Without a reference window and population, the growth claim cannot be checked or quoted responsibly."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

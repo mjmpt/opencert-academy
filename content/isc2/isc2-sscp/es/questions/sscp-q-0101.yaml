@@ -1,0 +1,16 @@
+id: sscp-q-0101
+exam: isc2-sscp
+lang: es
+scenario: "Una fuente sondea cientos de puertos secuenciales y lee banners de servicio en un rango de servidores durante la noche."
+question: "¿Qué fase de ataque se muestra?"
+options:
+  - { id: a, text: "Escaneo de reconocimiento para descubrir servicios expuestos" }
+  - { id: b, text: "Autenticación de contraseña con éxito" }
+  - { id: c, text: "Restauración de copias" }
+  - { id: d, text: "Exfiltración de datos por canales cifrados" }
+explanation:
+  correct: "Los sondeos secuenciales y la captura de banners mapean la exposición antes de intentarse una explotación."
+  wrong:
+    b: "Los sondeos se detienen en el descubrimiento en lugar de un inicio con éxito."
+    c: "La restauración es una actividad de recuperación del defensor."
+    d: "No se describe una transferencia masiva cifrada de salida."

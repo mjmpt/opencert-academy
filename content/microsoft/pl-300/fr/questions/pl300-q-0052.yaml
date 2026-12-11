@@ -1,0 +1,16 @@
+id: pl300-q-0052
+exam: pl-300
+lang: fr
+scenario: "Les parties prenantes demandent quelle région a crû le plus vite au cours des dix-huit derniers mois."
+question: "Quelle famille de visuels convient à la question de tendance ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Un camembert de la part régionale" }
+  - { id: b, text: "Un graphique linéaire avec le temps sur l'axe" }
+  - { id: c, text: "Une carte montrant uniquement le total du dernier mois" }
+  - { id: d, text: "Une table de chaque ligne de commande" }
+explanation:
+  correct: "Une tendance dans le temps appartient à un axe temporel, qu'un graphique linéaire fournit pour comparer les mouvements régionaux."
+  wrong:
+    a: "Un camembert montre une composition à un instant plutôt qu'un changement dans le temps."
+    c: "Une seule carte masque le mouvement sur dix-huit mois."
+    d: "Le détail au niveau de la commande enterre la tendance régionale demandée par la question."

@@ -1,0 +1,16 @@
+id: pl300-q-0053
+exam: pl-300
+lang: de
+scenario: "Eine standardmäßig summierte Prozentspalte lässt ein Visual zur Rabattrate 100 Prozent überschreiten."
+question: "Was ist die dauerhafte Korrektur? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ein mit DIVIDE gebautes Verhältnis-Measure verwenden, damit die Logik in jedes Visual reist" }
+  - { id: b, text: "Das Visual absteigend sortieren" }
+  - { id: c, text: "Die Farbpalette des Diagramms verändern" }
+  - { id: d, text: "Die Schriftgröße auf dem Visual verringern" }
+explanation:
+  correct: "Verhältnis-Measures tragen korrekte Aggregationslogik in jedes Visual, während Standardsummen von Spalten Prozentspalten verfälschen."
+  wrong:
+    b: "Sortieren verändert die Reihenfolge, nicht die summierten Prozentwerte."
+    c: "Die Palette verändert nur die Darstellung."
+    d: "Die Schriftgröße verändert die Aggregationslogik nicht."

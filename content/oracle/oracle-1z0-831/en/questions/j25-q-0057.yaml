@@ -1,0 +1,35 @@
+id: j25-q-0057
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A partner framework injects values into private fields of a billing configuration package by reflection. Direct compile time references assist nothing in that path, and access is denied at runtime."
+question: "Which directive in the billing module descriptor permits the framework reflective access?"
+options:
+  - { id: a, text: "opens naming the billing configuration package, because opens grants deep reflective access without exporting for direct use" }
+  - { id: b, text: "provides naming the framework service, because services authorise all reflective calls" }
+  - { id: c, text: "exports to the partner module, because reflective access is ordinary public access" }
+  - { id: d, text: "requires transitive naming the framework module, because transitivity opens reflective reads" }
+answer: [a]
+explanation:
+  correct: "An opens directive, optionally qualified to named modules, permits setAccessible style reflection into the named package while ordinary references remain governed by exports. That is precisely the framework injection contract the scenario describes."
+  wrong:
+    b: "Provides registers a service implementation for discovery by consumers. It plays no part in authorising reflection into the provider package, which remains governed by the opens contract."
+    c: "Exports governs compile time and linkage references to public types. Deep reflection into private members is a different mechanism governed by opens, so expanding exports leaves the injection failure unchanged."
+    d: "Requires governs what the billing module itself may read, not what others may reflect into it. Transitivity propagates read edges to consumers and has no bearing on the partner deep reflection path."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/module/ModuleDescriptor.html
+    title: "ModuleDescriptor (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["service provider"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Module.html
+    title: "Module (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["class Module"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

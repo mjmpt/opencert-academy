@@ -1,0 +1,16 @@
+id: pl300-q-0023
+exam: pl-300
+lang: fr
+scenario: "Un analyste doit auditer les lignes de faits sans ligne de dimension concordante, sans modifier la table de faits."
+question: "Quel type de jointure liste uniquement les lignes de faits sans concordance ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Jointure full outer" }
+  - { id: b, text: "Jointure interne" }
+  - { id: c, text: "Jointure right outer" }
+  - { id: d, text: "Jointure left anti" }
+explanation:
+  correct: "Une jointure left anti renvoie uniquement les lignes de la table de gauche sans concordance à droite, ce qui est le motif d'audit d'orphelins."
+  wrong:
+    a: "Full outer garde les lignes des deux côtés, y compris les lignes concordantes."
+    b: "Inner renvoie les concordances uniquement, l'inverse du besoin d'audit."
+    c: "Right outer garde toutes les lignes de recherche et les faits concordants, et non les faits orphelins."

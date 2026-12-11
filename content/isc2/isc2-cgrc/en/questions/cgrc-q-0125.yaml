@@ -1,0 +1,31 @@
+id: cgrc-q-0125
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Vendor milestones slipped twice. Conditions are proposed with monthly reporting but no consequence on miss. What must conditions include?"
+question: "What makes authorization conditions enforceable?"
+options:
+  - { id: a, text: "Owners, reporting cadence and automatic consequences on missed milestones" }
+  - { id: b, text: "Reporting without consequences" }
+  - { id: c, text: "Milestones without owners" }
+  - { id: d, text: "Conditions reviewed annually only" }
+answer: [a]
+explanation:
+  correct: "Enforceable conditions convert approval into managed acceptance. Automatic narrowing or escalation on misses gives dates governance teeth."
+  wrong:
+    b: "Reports without consequences become notification theater."
+    c: "Unowned milestones cannot be enforced."
+    d: "Annual review arrives after condition value expires."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

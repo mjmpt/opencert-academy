@@ -1,0 +1,31 @@
+id: cgrc-q-0127
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Marketing drafts a one page statement of full compliance with all frameworks for one assessed product version. Open findings under conditions exist. What must change?"
+question: "What must a compliance statement include to be accurate?"
+options:
+  - { id: a, text: "Full compliance headlines" }
+  - { id: b, text: "Framework logos without scope" }
+  - { id: c, text: "Scope, version, period, criteria, open findings, conditions and retest dates" }
+  - { id: d, text: "Customer names as endorsements" }
+answer: [c]
+explanation:
+  correct: "Scoped statements tell the truth inside their assessment. Open items and conditions are material facts customers relying on the statement must see."
+  wrong:
+    a: "Full claims erase known conditions."
+    b: "Logos imply broader certification than assessed."
+    d: "Endorsements are not compliance evidence."
+sources:
+  - url: https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline
+    title: "CGRC certification exam outline (ISC2)"
+    checked: 2026-12-10
+    expect: ["governance, risk and compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pde-q-0065
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Test environments cannot be rebuilt because buckets, datasets, and bindings were created by console clicks known to one engineer."
+question: "Which practice makes environments reproducible?"
+options:
+  - { id: a, text: "Describe resources in Terraform modules with per environment variables and remote locked state" }
+  - { id: b, text: "Use faster manual scripts that click through APIs" }
+  - { id: c, text: "Grant the engineer editor rights permanently" }
+  - { id: d, text: "Document screenshots of the console for the next engineer" }
+answer: [a]
+explanation:
+  correct: "Declarative modules plus variables recreate environments from reviewed code, with remote state tracking real resources safely."
+  wrong:
+    b: "Scripted clicking remains imperative archaeology without declarative convergence."
+    c: "Standing privilege does not create repeatability."
+    d: "Screenshots preserve appearance, not reproducible configuration."
+sources:
+  - url: https://cloud.google.com/docs/terraform/terraform-overview
+    title: "Terraform on Google Cloud overview"
+    checked: 2026-12-10
+    expect: ["Terraform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

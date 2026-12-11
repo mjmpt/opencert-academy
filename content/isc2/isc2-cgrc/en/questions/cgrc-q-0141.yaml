@@ -1,0 +1,31 @@
+id: cgrc-q-0141
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Monitoring dashboards exist for eighteen months but two are never reviewed and no thresholds trigger action. What is missing?"
+question: "What turns monitoring data into compliance activity?"
+options:
+  - { id: a, text: "Named owners, review cadence, action thresholds and evidenced decisions" }
+  - { id: b, text: "More dashboard charts" }
+  - { id: c, text: "Longer data retention" }
+  - { id: d, text: "Vendor monitoring tiers" }
+answer: [a]
+explanation:
+  correct: "Signals earn value when owners review them and thresholds route action. Unreviewed dashboards are storage performing oversight."
+  wrong:
+    b: "Charts multiply presentation without decisions."
+    c: "Retention preserves data nobody acts on."
+    d: "Tiers change tooling, not review duties."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/137/final
+    title: "SP 800-137, Information Security Continuous Monitoring (NIST)"
+    checked: 2026-12-10
+    expect: ["continuous monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

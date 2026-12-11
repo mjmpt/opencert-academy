@@ -1,0 +1,31 @@
+id: cgrc-q-0124
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Safety interlock findings affect only automation functions. Manual operation can run non safety work safely with staffing. What decision tool fits?"
+question: "What decision excludes highest harm while preserving value?"
+options:
+  - { id: a, text: "Full denial of all warehouse work" }
+  - { id: b, text: "Full authorization including safety functions" }
+  - { id: c, text: "Delay with no interim operation plan" }
+  - { id: d, text: "Narrowed authorization for the non safety scope with retest gates" }
+answer: [d]
+explanation:
+  correct: "Scope narrowing isolates dangerous functions behind manual procedures and retest requirements. It protects safety without sacrificing separable mission value."
+  wrong:
+    a: "Denial wastes separable safe capability."
+    b: "Full authorization accepts safety harm disproportionately."
+    c: "Unplanned delay forfeits available mitigations."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

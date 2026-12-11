@@ -1,0 +1,16 @@
+id: sap-q-0006
+exam: sap-c03
+lang: pt-br
+scenario: "Faturas chegam como imagens digitalizadas. Os contadores precisam do nome do fabricante, do número da fatura, da data de vencimento e dos totais por linha, extraídos como campos estruturados, com os itens de baixa confiança sinalizados para revisão em vez de digitados à mão."
+question: "Qual serviço gerenciado e padrão se encaixam nesse requisito?"
+options:
+  - { id: a, text: "Amazon Comprehend para detectar o sentimento nos arquivos de imagem digitalizados" }
+  - { id: b, text: "Um endpoint personalizado do SageMaker, treinado do zero em imagens de faturas pela equipe financeira" }
+  - { id: c, text: "Amazon Textract analyze-document com os recursos FORMS e TABLES, armazenando as saídas e roteando os campos de baixa confiança para revisão" }
+  - { id: d, text: "Amazon Rekognition para detectar rostos nas digitalizações das faturas" }
+explanation:
+  correct: "O Textract extrai pares chave-valor e tabelas de documentos, e uma fila de revisão roteada por confiança trata os campos incertos sem construir um modelo."
+  wrong:
+    a: "O Comprehend analisa sentimento e entidades em texto, e não a extração de layout de documentos digitalizados."
+    b: "Treinar um modelo personalizado é desnecessário quando um serviço gerenciado de extração de documentos corresponde à tarefa."
+    d: "O Rekognition analisa imagens e cenas de vídeo, e não campos de formulários ou tabelas de faturas."

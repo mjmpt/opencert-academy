@@ -1,0 +1,16 @@
+id: sap-q-0101
+exam: sap-c03
+lang: pt-br
+scenario: "Liberações são construídas num notebook e enviadas manualmente. Ninguém consegue afirmar qual build está rodando em produção, nem reverter mais rápido do que restaurar um backup do servidor."
+question: "Qual fundamento de pipeline corrige a proveniência e a reversão?"
+options:
+  - { id: a, text: "Janelas maiores de upload às sextas, com dois operadores" }
+  - { id: b, text: "Integração contínua, construindo um artefato versionado uma vez, promovido sem alterações pelos estágios até a produção, com histórico de implantação" }
+  - { id: c, text: "Snapshots dos servidores, tirados antes de cada upload" }
+  - { id: d, text: "Um login compartilhado de produção para o operador de liberação" }
+explanation:
+  correct: "A CI constrói um único artefato versionado e testado, e a CD promove esse artefato idêntico, com implantações rastreáveis e caminhos projetados de reversão."
+  wrong:
+    a: "Janelas manuais mais longas não criam proveniência nem reversão rápida."
+    c: "Snapshots são uma reversão lenta de infraestrutura, e perdem as mudanças de estado do aplicativo."
+    d: "Logins compartilhados pioram a responsabilização pelas liberações."

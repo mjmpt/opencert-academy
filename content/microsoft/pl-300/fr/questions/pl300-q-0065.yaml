@@ -1,0 +1,16 @@
+id: pl300-q-0065
+exam: pl-300
+lang: fr
+scenario: "Un seul visuel doit permettre aux utilisateurs de basculer entre Sales, Quantity et Margin depuis un segment."
+question: "Complétez le nom du motif DAX : la liste de bascule construite avec des entrées NAMEOF est un paramètre ____."
+options:
+  - { id: a, text: "MeasureOnly" }
+  - { id: b, text: "SwitchList" }
+  - { id: c, text: "DynamicTable" }
+  - { id: d, text: "Field" }
+explanation:
+  correct: "Un paramètre de champ détient des références NAMEOF vers des champs sélectionnables et se lie à un visuel afin qu'un segment puisse les basculer."
+  wrong:
+    a: "MeasureOnly n'est pas le nom du type de paramètre de champ dans Power BI."
+    b: "SwitchList n'est pas le nom intégré du paramètre."
+    c: "DynamicTable n'est pas le nom de la fonctionnalité de paramètre."

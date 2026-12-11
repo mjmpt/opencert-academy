@@ -1,0 +1,16 @@
+id: pl300-q-0077
+exam: pl-300
+lang: it
+scenario: "Un richiamo di insight annuncia vendite in forte aumento. Il team delle diapositive vuole citarlo senza contesto di date o filtri in un pacchetto per il consiglio."
+question: "Qual è la risposta professionale? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Confermare dimensione e causa del movimento, quindi dichiarare l'intervallo di date e i filtri accanto all'affermazione" }
+  - { id: b, text: "Rimuovere il grafico e mantenere solo la frase dell'insight" }
+  - { id: c, text: "Fare la media del periodo dell'insight con l'anno scorso per livellare" }
+  - { id: d, text: "Citare il richiamo parola per parola perché gli insight integrati sono verificati" }
+explanation:
+  correct: "I richiami di insight invitano a indagare, e le affermazioni citate necessitano di verifica più contesto dichiarato."
+  wrong:
+    b: "Togliere il grafico rimuove le prove necessarie per giudicare l'affermazione."
+    c: "Fare la media dei periodi cambia l'affermazione anziché verificarla."
+    d: "Gli insight integrati descrivono l'associazione dei dati visibili, non una causa aziendale verificata."

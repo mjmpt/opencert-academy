@@ -1,0 +1,16 @@
+id: pl300-q-0073
+exam: pl-300
+lang: ko
+scenario: "소수 큰 주문이 평균을 왜곡할 때 전형적 주문을 설명하기 위해 DAX는 중간값 반복자 ____를 제공합니다."
+question: "함수를 완성하십시오. Median Order Value는 팩트 행에 ____X를 사용합니다."
+options:
+  - { id: a, text: "MEDIANX" }
+  - { id: b, text: "AVERAGEX" }
+  - { id: c, text: "PERCENTILEX.INC" }
+  - { id: d, text: "MEDIAN" }
+explanation:
+  correct: "MEDIANX는 식을 평가하며 행을 반복하고 중간값을 반환하는데, 이는 평균보다 왜곡에 강합니다."
+  wrong:
+    b: "AVERAGEX는 평균을 반환하며 큰 주문에 여전히 민감합니다."
+    c: "PERCENTILEX.INC는 요청한 중간값이 아니라 선택한 백분위수를 반환합니다."
+    d: "MEDIAN은 단일 열을 집계합니다. 빈칸 위치는 행 단위 반복자 형식인 MEDIANX를 요구합니다."

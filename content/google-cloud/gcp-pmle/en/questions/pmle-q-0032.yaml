@@ -1,0 +1,35 @@
+id: pmle-q-0032
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A notebook prototype performs well on a flat file extract. Product asks to launch for all customers next week."
+question: "What must the design add before production?"
+options:
+  - { id: a, text: "A bigger notebook and a launch date" }
+  - { id: b, text: "More prototype cells with the same extract" }
+  - { id: c, text: "A press announcement draft" }
+  - { id: d, text: "Governed data paths, serving shape, promotion gates, owners and rollback" }
+answer: [d]
+explanation:
+  correct: "Production design requires governed refresh, serving configuration, evaluation gates, ownership and a rollback version."
+  wrong:
+    a: "Compute size does not supply production governance."
+    b: "More exploration on the same extract proves no operating readiness."
+    c: "Announcements do not address data, serving or rollback risk."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview
+    title: "Serverless training overview (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Serverless training overview"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction
+    title: "Introduction to Model Registry (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Introduction to Model Registry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

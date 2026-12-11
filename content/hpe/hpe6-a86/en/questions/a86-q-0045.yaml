@@ -1,0 +1,31 @@
+id: a86-q-0045
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A branch has one upstream core, one default path, and a short list of remote summaries. No dynamic routing requirement exists in the design."
+question: "Which software capability on entry CX models fits the branch?"
+options:
+  - { id: a, text: "Layer 2 switching with static routing support, ACLs, QoS, sFlow and IPv6 as advertised for the entry range" }
+  - { id: b, text: "Full dynamic routing with thousands of learned routes as the only acceptable answer" }
+  - { id: c, text: "No routing support, so hosts must use a flat network" }
+  - { id: d, text: "Overlay forwarding as a prerequisite for any routed branch" }
+answer: [a]
+explanation:
+  correct: "Entry CX 6000 and CX 6100 models are described with static routing support, which matches a single default path branch design with summaries."
+  wrong:
+    b: "Thousands of learned routes exceed the stated requirement and the entry role."
+    c: "Flat networking fails the segmented branch design in the surrounding lessons."
+    d: "Static routed branch designs do not require overlay forwarding."
+sources:
+  - url: https://buy.hpe.com/us/en/networking/switches/fixed-port-l3-managed-ethernet-switches/hpe-networking-cx6100-switch-series/p/1013114991
+    title: "HPE Networking CX6100 Switch Series (HPE)"
+    checked: 2026-12-10
+    expect: ["CX6100"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

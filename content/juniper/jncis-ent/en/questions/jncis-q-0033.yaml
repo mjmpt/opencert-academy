@@ -1,0 +1,31 @@
+id: jncis-q-0033
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After snooping learns bindings, a host sends ARP replies claiming the gateway IP from its own MAC on a different port. DAI is configured for the VLAN."
+question: "What should DAI do?"
+options:
+  - { id: a, text: "Drop the ARP packet because it fails binding inspection" }
+  - { id: b, text: "Forward the ARP reply because the gateway is trusted" }
+  - { id: c, text: "Learn the new binding automatically" }
+  - { id: d, text: "Route the ARP through the IRB" }
+answer: [a]
+explanation:
+  correct: "DAI validates ARP packets against the snooping binding table. A claim that does not match the bound MAC, IP, VLAN, and port is dropped and counted in inspection statistics."
+  wrong:
+    b: "Gateway trust does not override a failed binding inspection."
+    c: "DAI enforces bindings; it does not create them from spoofed claims."
+    d: "ARP inspection happens at Layer 2 on the access VLAN."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/example/port-security-protect-from-spoofing-els.html
+    title: "Example: Configuring IP Source Guard and Dynamic ARP Inspection (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["IP Source Guard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

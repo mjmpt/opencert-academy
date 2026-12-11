@@ -1,0 +1,31 @@
+id: sap-q-0075
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Platform engineers need per resource effective prices after Savings Plans discounts to find orphaned volumes and idle load balancers in specific accounts."
+question: "Which data source provides line item detail with discounts applied?"
+options:
+  - { id: a, text: "Cost and Usage Reports delivered to a central S3 bucket and queryable with Athena" }
+  - { id: b, text: "The marketing pricing web page" }
+  - { id: c, text: "Instance metadata from each server" }
+  - { id: d, text: "CloudTrail management events alone" }
+answer: [a]
+explanation:
+  correct: "CUR line items carry resource identifiers, tags, usage and applicable discounts, enabling per resource effective price queries."
+  wrong:
+    b: "Pricing pages list catalogue rates, not account resource consumption after discounts."
+    c: "Instance metadata describes a running server, not billed line items."
+    d: "CloudTrail records API activity, not cost line items with pricing elements."
+sources:
+  - url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
+    title: "Cost and usage reports (AWS Data Exports)"
+    checked: 2026-12-10
+    expect: ["cost and usage reports"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

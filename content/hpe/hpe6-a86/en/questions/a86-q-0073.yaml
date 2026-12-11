@@ -1,0 +1,31 @@
+id: a86-q-0073
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Half a classroom row has no network while the neighbouring row works. Links are up at both rows and replaced patch leads changed nothing."
+question: "Which scoped first check fits the pattern?"
+options:
+  - { id: a, text: "Confirm VLAN membership for ports in each row with show vlan" }
+  - { id: b, text: "Replace the core switch immediately" }
+  - { id: c, text: "Readdress the whole school subnet" }
+  - { id: d, text: "Disable spanning tree on the access switch" }
+answer: [a]
+explanation:
+  correct: "A fault bounded by a patch row implicates template variables, and VLAN membership output proves the domain assignment row by row."
+  wrong:
+    b: "Wholesale core replacement ignores the row pattern evidence."
+    c: "Renumbering a school subnet is disproportionate before membership is proven."
+    d: "Disabling loop control risks storms without addressing assignment faults."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792.txt
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: jsa-q-0036
+exam: jsa
+lang: es
+scenario: "Un script de facturación redondea mitades y una prueba con una mitad negativa discrepa de las expectativas."
+question: "¿Qué es `Math.round(-1.5)` en JavaScript?"
+options:
+  - { id: a, text: "-2" }
+  - { id: b, text: "-1.5 sin redondeo" }
+  - { id: c, text: "Un error porque round acepta solo positivos" }
+  - { id: d, text: "-1" }
+explanation:
+  correct: "JavaScript redondea un caso .5 hacia infinito positivo, así que -1.5 redondea a -1."
+  wrong:
+    a: "Eso sería redondear alejándose de cero, lo que Math.round no hace con negativos."
+    b: "Math.round devuelve siempre un entero para entrada finita."
+    c: "Math.round acepta números negativos."

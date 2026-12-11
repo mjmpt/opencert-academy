@@ -1,0 +1,16 @@
+id: sap-q-0027
+exam: sap-c03
+lang: es
+scenario: "Todas las subredes privadas en tres zonas comparten un NAT gateway en la zona A. Un fallo de la zona A elimina el acceso saliente a internet para toda la VPC, y suben los cargos por transferencia entre zonas."
+question: "¿Qué rediseño corrige ambos problemas?"
+options:
+  - { id: a, text: "Añadir una segunda IP elástica al único NAT gateway" }
+  - { id: b, text: "Colocar un NAT gateway en la subred pública de cada zona y apuntar cada tabla de rutas privada a su NAT zonal" }
+  - { id: c, text: "Mover todas las instancias de aplicación a las subredes públicas" }
+  - { id: d, text: "Retirar los NAT gateways y asignar IP públicas a cada instancia" }
+explanation:
+  correct: "Los NAT gateways son zonales, así que uno por zona da egress local por zona, elimina el único punto de fallo, y evita la horquilla entre zonas."
+  wrong:
+    a: "Una segunda dirección en un gateway no cambia su colocación zonal."
+    c: "La colocación pública expone instancias de aplicación y abandona el diseño por niveles."
+    d: "Retirar NAT y exponer instancias intercambia coste por una regresión grave de seguridad."

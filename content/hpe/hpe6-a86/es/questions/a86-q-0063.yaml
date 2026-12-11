@@ -1,0 +1,16 @@
+id: a86-q-0063
+exam: hpe6-a86
+lang: es
+scenario: "Un bloque de plantilla para puertos de escritorio se copia por error en un enlace ascendente. El enlace ascendente recibe después BPDU superiores durante un cambio de topología y deja de reenviar el tráfico del edificio."
+question: "¿Qué ajuste edge causó el comportamiento de avería?"
+options:
+  - { id: a, text: "Loop protection que supera su intervalo de transmisión" }
+  - { id: b, text: "Descubrimiento de vecinas LLDP en el enlace ascendente" }
+  - { id: c, text: "Admin edge con BPDU guard aplicado a un puerto que debe participar como enlace ascendente" }
+  - { id: d, text: "Asignación de VLAN nativa troncal en la interfaz lag" }
+explanation:
+  correct: "El error de BPDU guard desactiva un puerto que recibe BPDU. En un enlace ascendente que debe transportar BPDU de topología, la plantilla edge de escritorio se vuelve una avería de edificio."
+  wrong:
+    a: "Los intervalos de instrumentación de bucles no desactivan puertos por recibir BPDU legítimas de topología en este patrón."
+    b: "El descubrimiento de vecinas informa de la identidad y no detiene el reenvío."
+    d: "La asignación nativa afecta al transporte de VLAN sin etiquetar, no a la participación en BPDU."

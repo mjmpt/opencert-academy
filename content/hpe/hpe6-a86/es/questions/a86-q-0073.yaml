@@ -1,0 +1,16 @@
+id: a86-q-0073
+exam: hpe6-a86
+lang: es
+scenario: "Media fila de aula no tiene red mientras la fila vecina funciona. Los enlaces están activos en ambas filas y los cables de conexión sustituidos no cambiaron nada."
+question: "¿Qué primera comprobación acotada encaja con el patrón?"
+options:
+  - { id: a, text: "Confirme la pertenencia a la VLAN de los puertos de cada fila con show vlan" }
+  - { id: b, text: "Sustituir el switch del núcleo de inmediato" }
+  - { id: c, text: "Redireccionar toda la subred de la escuela" }
+  - { id: d, text: "Desactivar spanning tree en el switch de acceso" }
+explanation:
+  correct: "Un fallo acotado por una fila de parcheo implica variables de plantilla, y la salida de pertenencia a la VLAN demuestra la asignación de dominio fila a fila."
+  wrong:
+    b: "La sustitución completa del núcleo ignora la evidencia del patrón por filas."
+    c: "Renumerar una subred escolar es desproporcionado antes de demostrar la pertenencia."
+    d: "Desactivar el control de bucles arriesga tormentas sin abordar los fallos de asignación."

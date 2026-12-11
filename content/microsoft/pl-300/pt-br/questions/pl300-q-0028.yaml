@@ -1,0 +1,16 @@
+id: pl300-q-0028
+exam: pl-300
+lang: pt-br
+scenario: "Uma única tabela plana repete endereço do cliente, nome do produto e gerente em doze milhões de linhas de pedido. Os segmentadores se comportam de forma inconsistente entre visuais."
+question: "Qual redesenho combina com a orientação de esquema em estrela? (Escolha uma.)"
+options:
+  - { id: a, text: "Manter a tabela plana e adicionar mais medidas" }
+  - { id: b, text: "Dividir em uma tabela fato para eventos de pedido mais tabelas de dimensão para produto, cliente e data" }
+  - { id: c, text: "Ocultar as colunas repetidas da visão de relatório" }
+  - { id: d, text: "Ordenar a tabela plana por cliente antes de publicar" }
+explanation:
+  correct: "Um esquema em estrela separa fatos de eventos de dimensões descritivas para que os filtros fluam por chaves até as linhas fato de forma consistente."
+  wrong:
+    a: "Mais medidas não podem corrigir caminhos de filtro inconsistentes em uma tabela plana."
+    c: "Ocultar colunas deixa a estrutura duplicada e os problemas de filtro intactos."
+    d: "Ordenar linhas não cria relações de dimensão."

@@ -1,0 +1,16 @@
+id: pl300-q-0045
+exam: pl-300
+lang: it
+scenario: "Una lunga misura vendite rispetto a obiettivo ripete lo stesso CALCULATE tre volte e i revisori si rifiutano di modificarla."
+question: "Quale miglioramento preserva i risultati aiutando la revisione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Usare VAR per denominare risultati intermedi come ActualSales e TargetSales entro una misura" }
+  - { id: b, text: "Spostare il calcolo in una colonna calcolata" }
+  - { id: c, text: "Sostituire DIVIDE con un annidamento manuale" }
+  - { id: d, text: "Dividere la misura in tre misure con nomi più corti" }
+explanation:
+  correct: "VAR nomina i risultati intermedi una volta, evitando la ripetizione e rendendo la logica sottoponibile a verifica senza cambiare la valutazione."
+  wrong:
+    b: "Una colonna archiviata ignorerebbe il contesto di filtro e romperebbe il confronto."
+    c: "Un annidamento più profondo peggiora il problema di leggibilità."
+    d: "La divisione può funzionare, ma la correzione diretta di leggibilità richiesta sono variabili denominate entro la misura."

@@ -1,0 +1,16 @@
+id: pl300-q-0005
+exam: pl-300
+lang: it
+scenario: "Il reparto Finanza necessita dei numeri di chiusura del mattino alle 08:00 ogni giorno. I valori non devono cambiare tra un aggiornamento e l'altro, e l'interazione con la pagina deve apparire immediata."
+question: "Quale modalità di archiviazione si conviene meglio a questo requisito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Import con aggiornamento pianificato prima delle 08:00" }
+  - { id: b, text: "Modalità gateway personal da un laptop dell'analista" }
+  - { id: c, text: "Connessione live a una copia in foglio di calcolo" }
+  - { id: d, text: "DirectQuery sul warehouse per ogni elemento visivo" }
+explanation:
+  correct: "Import archivia una copia al momento dell'aggiornamento, perciò un aggiornamento mattutino pianificato offre interazioni rapide su numeri giornalieri stabili."
+  wrong:
+    b: "La modalità gateway personal è un percorso di connessione, non una modalità di archiviazione adatta alla pubblicazione di team."
+    c: "Una copia in foglio di calcolo non è né un modello governato né un'origine affidabile per la chiusura del mattino."
+    d: "DirectQuery risponderebbe in tempo reale, ma rende la velocità di interazione dipendente dal carico del warehouse per valori che necessitano solo di freschezza giornaliera."

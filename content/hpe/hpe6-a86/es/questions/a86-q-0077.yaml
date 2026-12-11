@@ -1,0 +1,16 @@
+id: a86-q-0077
+exam: hpe6-a86
+lang: es
+scenario: "Un LAG ascendente de cuatro miembros transporta tráfico pero el rendimiento total coincide con un miembro en horas punta. Todos los enlaces físicos están activos."
+question: "¿Qué comprobaciones aíslan al agregado parcial?"
+options:
+  - { id: a, text: "Estado agregado más estado de miembros LACP con show interface lag y show lacp interfaces en un miembro" }
+  - { id: b, text: "Tamaño del ámbito DHCP en la VLAN de servidores" }
+  - { id: c, text: "Valores de máscara de subred del host en el aula" }
+  - { id: d, text: "Conteos de refresco de página de la GUI web por puerto" }
+explanation:
+  correct: "El estado agregado y de miembros LACP revela cuántos miembros participan de verdad y se sincronizan, y separa un grupo parcial de un límite de capacidad del diseño."
+  wrong:
+    b: "El tamaño del ámbito afecta a la disponibilidad de direcciones, no a la participación de miembros del agregado."
+    c: "Las máscaras de host afectan a las decisiones de gateway, no al estado de sincronización LACP."
+    d: "Las opciones de visualización GUI no cambian la evidencia de pertenencia al agregado."

@@ -1,0 +1,16 @@
+id: sscp-q-0036
+exam: isc2-sscp
+lang: es
+scenario: "Una base de datos robada de contraseñas usa hashes rápidos sin sal. Los atacantes recuperan muchas contraseñas reutilizables en días."
+question: "¿Qué fallo de diseño de almacenamiento ocurrió?"
+options:
+  - { id: a, text: "Las contraseñas eran demasiado largas para teclearlas" }
+  - { id: b, text: "El hashing rápido sin sal convino al adivinaje sin conexión en lugar del hashing lento con sal para contraseñas" }
+  - { id: c, text: "La base de datos estaba cifrada en reposo" }
+  - { id: d, text: "Se capacitó a los usuarios para notificar el phishing" }
+explanation:
+  correct: "El almacenamiento de contraseñas necesita funciones adaptativas lentas con sal para que los hashes robados resistan el adivinaje sin conexión."
+  wrong:
+    a: "La carga de tecleo no explica la recuperación masiva desde hashes rápidos robados."
+    c: "El cifrado del almacenamiento no protege las contraseñas tras la divulgación de la base de datos."
+    d: "La capacitación contra phishing no vuelve seguros los hashes rápidos para almacenamiento."

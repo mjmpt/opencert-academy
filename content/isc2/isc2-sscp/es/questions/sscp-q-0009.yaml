@@ -1,0 +1,16 @@
+id: sscp-q-0009
+exam: isc2-sscp
+lang: es
+scenario: "Una señal en la puerta de una tienda advierte de que las cámaras monitorizan a quienes entran, y la mayoría de los intentos de robo se detiene en la entrada."
+question: "¿A qué categoría de control sirven principalmente la señal y la cámara visible?"
+options:
+  - { id: a, text: "Detectiva, porque registra cada robo después" }
+  - { id: b, text: "Disuasiva, porque la presencia visible desalienta el intento" }
+  - { id: c, text: "De recuperación, porque restaura la actividad comercial tras el robo" }
+  - { id: d, text: "Correctiva, porque repara el inventario robado" }
+explanation:
+  correct: "Los controles disuasivos desalientan los intentos antes de que empiecen, a diferencia del registro detectivo o la reparación correctiva tras el daño."
+  wrong:
+    a: "Grabar tras un intento es función detectiva, mientras el desaliento visible es el efecto principal declarado."
+    c: "La recuperación restaura el servicio tras un evento en lugar de desalentar la entrada."
+    d: "La señal busca prevenir intentos, no reparar inventario tras un robo."

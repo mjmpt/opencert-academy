@@ -1,0 +1,35 @@
+id: j25-q-0085
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-10.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A French Canadian guest requests the booking screens. The French bundle lacks the cancellation label key, while the base bundle defines it in English."
+question: "Which value does getString return for the cancellation label?"
+options:
+  - { id: a, text: "The French book button value, because bundle lookup reuses nearby keys on a miss" }
+  - { id: b, text: "Null, returned silently so the screen can hide the missing label" }
+  - { id: c, text: "The base bundle English value, inherited through the parent chain after the French bundle misses the key" }
+  - { id: d, text: "MissingResourceException, because a specific bundle missing a key never consults parents" }
+answer: [c]
+explanation:
+  correct: "ResourceBundle parents supply keys that a specific candidate omits, walking from the requested locale forms through the default locale forms to the base. The cancellation label therefore resolves to the base English text until a French translation is added."
+  wrong:
+    a: "Lookup is by exact key along the chain and never substitutes a neighbouring key value. An unrelated label such as the book button cannot stand in for cancellation text on any miss rule."
+    b: "A key absent from the entire chain throws MissingResourceException rather than returning null. Silent nulls would hide untranslated strings until runtime screens showed blanks, the defect the exception exists to surface early."
+    d: "Bundle resolution builds a parent chain from specific to general candidates. A key absent in the French bundle is supplied by its parent in the fallback chain rather than failing immediately."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ResourceBundle.html
+    title: "ResourceBundle (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["resource bundle", "getbundle"]
+  - url: https://docs.oracle.com/javase/tutorial/i18n/index.html
+    title: "Internationalization (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["locale"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

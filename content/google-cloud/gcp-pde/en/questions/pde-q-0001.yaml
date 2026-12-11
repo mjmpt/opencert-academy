@@ -1,0 +1,31 @@
+id: pde-q-0001
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A nightly Dataflow job runs under the developer account that created it. The developer leaves, the job keeps running under a dormant personal identity, and an auditor finds the identity holds project editor rights."
+question: "What should the team change first?"
+options:
+  - { id: a, text: "Run the job under a dedicated service account granted only the bucket and dataset roles it needs" }
+  - { id: b, text: "Grant the team a shared editor role so anyone can restart the job" }
+  - { id: c, text: "Download a service account key for the developer to use from a laptop" }
+  - { id: d, text: "Add monitoring on the existing personal identity and keep the grant" }
+answer: [a]
+explanation:
+  correct: "A dedicated workload identity with narrow predefined roles keeps the job running after staff changes and satisfies least privilege."
+  wrong:
+    b: "A shared editor role widens privilege further and still ties the job to people rather than a workload identity."
+    c: "A downloaded key recreates the revocation and impersonation problems of personal credentials."
+    d: "Monitoring records misuse of an over privileged identity but does not reduce the privilege."
+sources:
+  - url: https://cloud.google.com/iam/docs/overview
+    title: "Identity and Access Management overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Identity and Access Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

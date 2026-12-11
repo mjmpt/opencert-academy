@@ -1,0 +1,16 @@
+id: pl300-q-0037
+exam: pl-300
+lang: fr
+scenario: "Une colonne calculée étiquetée Total Sales a été précalculée par ligne lors de l'actualisation. Le segment Region ne modifie pas la carte qui l'utilise."
+question: "Quelle correction est juste ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Remplacer le total de colonne par une mesure afin qu'elle s'évalue dans le contexte de filtre" }
+  - { id: b, text: "Ajouter la colonne à plus de visuels" }
+  - { id: c, text: "Activer le filtrage bidirectionnel" }
+  - { id: d, text: "Garder la colonne et trier la carte" }
+explanation:
+  correct: "Les totaux qui doivent respecter les segments appartiennent à des mesures évaluées dans le contexte de filtre, et non à des colonnes stockées par ligne."
+  wrong:
+    b: "Réutiliser la colonne propage le même problème de contexte à plus de visuels."
+    c: "Le filtrage bidirectionnel ne peut pas faire recalculer des valeurs stockées par tranche."
+    d: "Le tri ne rend pas une colonne stockée sensible aux filtres."

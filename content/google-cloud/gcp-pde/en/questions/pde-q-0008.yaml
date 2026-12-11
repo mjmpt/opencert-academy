@@ -1,0 +1,31 @@
+id: pde-q-0008
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A load job hits rate limits during a volume spike. Immediate retries from many workers collide and deepen the failure."
+question: "What retry behaviour should the pipeline use?"
+options:
+  - { id: a, text: "Retry only once per day" }
+  - { id: b, text: "Disable retries so failures stay visible" }
+  - { id: c, text: "Retry immediately with no delay" }
+  - { id: d, text: "Exponential backoff with jitter, a retry budget, and idempotent writes" }
+answer: [d]
+explanation:
+  correct: "Backoff with jitter spreads retries, a budget bounds them, and idempotent writes make replay safe."
+  wrong:
+    a: "A daily retry misses operational deadlines for transient errors."
+    b: "No retries convert recoverable transients into manual incidents."
+    c: "Immediate synchronized retries recreate the collision that caused the failure."
+sources:
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "Pub/Sub overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Pub/Sub"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0045
+exam: pl-300
+lang: de
+scenario: "Ein langes Measure für Verkäufe gegenüber dem Ziel wiederholt dasselbe CALCULATE dreimal, und Gutachterinnen und Gutachter weigern sich, es zu bearbeiten."
+question: "Welche Verbesserung bewahrt die Ergebnisse und hilft der Prüfung? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "VAR verwenden, um Zwischenergebnisse wie ActualSales und TargetSales innerhalb eines Measures zu benennen" }
+  - { id: b, text: "Die Berechnung in eine berechnete Spalte verschieben" }
+  - { id: c, text: "DIVIDE durch manuelle Verschachtelung ersetzen" }
+  - { id: d, text: "Das Measure in drei Measures mit kürzeren Namen aufteilen" }
+explanation:
+  correct: "VAR benennt Zwischenergebnisse einmal, vermeidet Wiederholung und macht die Logik prüfbar, ohne die Auswertung zu verändern."
+  wrong:
+    b: "Eine gespeicherte Spalte würde den Filterkontext ignorieren und den Vergleich brechen."
+    c: "Tiefere Verschachtelung verschlechtert das Lesbarkeitsproblem."
+    d: "Aufteilen kann funktionieren, aber die gefragte direkte Korrektur der Lesbarkeit sind benannte Variablen innerhalb des Measures."

@@ -1,0 +1,16 @@
+id: sap-q-0057
+exam: sap-c03
+lang: zh-hans
+scenario: "银行助手须拒绝未获批准投资建议，提示词输出掩码个人标识符，以批准文档为据作答。"
+question: "哪 Bedrock 能力在提示词外强制这些政策？"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails 带拒绝主题、敏感信息过滤、内容过滤和根据检查器" }
+  - { id: b, text: "更长系统提示词请模型表现好" }
+  - { id: c, text: "模型更高温度设置" }
+  - { id: d, text: "私有 S3 存储桶存提示词" }
+explanation:
+  correct: "Guardrails 把拒绝主题、敏感数据、内容和根据政策作调用控制应用，独立提示词劝说。"
+  wrong:
+    b: "仅提示词指示可被用户输入绕开。"
+    c: "温度改随机性而非政策强制。"
+    d: "私有提示词存储不过滤输入输出内容。"

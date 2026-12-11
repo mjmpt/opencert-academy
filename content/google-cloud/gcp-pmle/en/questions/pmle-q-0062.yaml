@@ -1,0 +1,39 @@
+id: pmle-q-0062
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Features arrive from a partner file once daily, while retraining also runs on a monthly calendar."
+question: "Which trigger pairing fits the rhythms?"
+options:
+  - { id: a, text: "Clock triggers guessing file arrival times" }
+  - { id: b, text: "Manual triggers only for both" }
+  - { id: c, text: "Event trigger on confirmed complete file arrival for daily stages, schedule for monthly retraining" }
+  - { id: d, text: "Batch predictions as the trigger source" }
+answer: [c]
+explanation:
+  correct: "Events prove data readiness for file driven stages, and schedules prove calendar cadence for periodic retraining."
+  wrong:
+    a: "Guessing arrival times trains on partial or stale files."
+    b: "Manual only triggers lose the automation benefit and timing discipline."
+    d: "Prediction outputs are results, not reliable input readiness signals."
+sources:
+  - url: https://docs.cloud.google.com/pubsub/docs/overview
+    title: "What is Pub/Sub (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["What is Pub/Sub"]
+  - url: https://docs.cloud.google.com/scheduler/docs/overview
+    title: "About Cloud Scheduler (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["About Cloud Scheduler"]
+  - url: https://docs.cloud.google.com/workflows/docs/overview
+    title: "Workflows overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Workflows overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

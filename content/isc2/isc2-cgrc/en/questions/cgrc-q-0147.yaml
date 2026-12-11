@@ -1,0 +1,31 @@
+id: cgrc-q-0147
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A monitoring threshold for missed log reviews breaches twice. No owner is named for response. What loop element is absent?"
+question: "What loop element fails when thresholds have no owner?"
+options:
+  - { id: a, text: "More sensitive thresholds" }
+  - { id: b, text: "Faster email alerts" }
+  - { id: c, text: "Accountable response routing from signal to corrective action" }
+  - { id: d, text: "Dashboard tool upgrades" }
+answer: [c]
+explanation:
+  correct: "Thresholds only govern when a named owner receives, decides and evidences action. Alert volume without ownership is noise with charts."
+  wrong:
+    a: "Sensitivity increases signals needing owners."
+    b: "Email speed does not assign accountability."
+    d: "Upgrades do not create response duties."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/137/final
+    title: "SP 800-137, Information Security Continuous Monitoring (NIST)"
+    checked: 2026-12-10
+    expect: ["continuous monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

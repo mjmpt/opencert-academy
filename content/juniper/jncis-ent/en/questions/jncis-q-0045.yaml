@@ -1,0 +1,35 @@
+id: jncis-q-0045
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Neighbours on a broadcast segment are in 2-Way state. The pair is not the DR router pair, and routes beyond the segment arrive normally through the DR."
+question: "How should the 2-Way state be judged?"
+options:
+  - { id: a, text: "As correct: non DR pairs stop at 2-Way on broadcast networks" }
+  - { id: b, text: "As a fault to fix with timers" }
+  - { id: c, text: "As proof the LSDB is corrupt" }
+  - { id: d, text: "As an ExStart stall" }
+answer: [a]
+explanation:
+  correct: "On broadcast segments only DR and BDR pairs reach Full. Other pairs stop at 2-Way by design, and database exchange happens with the DR, not between every pair."
+  wrong:
+    b: "Timers do not change the intended 2-Way ceiling for non DR pairs."
+    c: "A corrupt LSDB would show database differences, not normal 2-Way behaviour."
+    d: "ExStart is a later exchange state, distinct from 2-Way."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/ospf/topics/topic-map/configuring-ospf-areas.html
+    title: "Configuring OSPF Areas (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["OSPF Areas"]
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-12-10
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

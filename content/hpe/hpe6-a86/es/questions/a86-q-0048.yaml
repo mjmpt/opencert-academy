@@ -1,0 +1,16 @@
+id: a86-q-0048
+exam: hpe6-a86
+lang: es
+scenario: "Una comparación de costes de varios años incluye hardware, suscripciones de gestión, ciclo de vida de soporte y vigencia del tren de versiones de cada familia."
+question: "¿Qué método de comparación es correcto?"
+options:
+  - { id: a, text: "Comparar solo el precio del chasis en el día uno" }
+  - { id: b, text: "Suponer que el nombre compartido AOS-CX hace idéntico el ciclo de vida de cada SKU" }
+  - { id: c, text: "Ignorar las notas de versión porque el reenvío de hardware nunca cambia" }
+  - { id: d, text: "Comparar el coste total de propiedad, incluidos paquetes de gestión, diferencias de licencias y ciclo de vida de soporte por SKU" }
+explanation:
+  correct: "El coste total de propiedad incluye paquetes de gestión, modelo de licencias y soporte de ciclo de vida del SKU exacto, verificado en fichas e información de versiones."
+  wrong:
+    a: "El precio del chasis en el día uno omite costes recurrentes de gestión y soporte que deciden el valor de varios años."
+    b: "La marca compartida del sistema operativo no iguala la profundidad de funciones ni las fechas de ciclo de vida por SKU."
+    c: "Los cambios de versión afectan a la disponibilidad de funciones y al parcheo de seguridad a lo largo del ciclo de vida."

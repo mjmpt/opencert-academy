@@ -1,0 +1,17 @@
+id: pl300-q-0006
+exam: pl-300
+lang: it
+scenario: "Dieci report dipartimentali ricostruiscono le stesse tabelle del warehouse con misure leggermente diverse. I totali derivano tra i report."
+question: "Quali due mosse progettuali riducono la deriva? (Ne scelga due.)"
+options:
+  - { id: a, text: "Centralizzare le misure condivise nel modello semantico" }
+  - { id: b, text: "Copiare le misure tra i file a mano ogni mese" }
+  - { id: c, text: "Attivare i filtri bidirezionali in ogni file" }
+  - { id: d, text: "Pubblicare un unico modello semantico governato e collegare i report in live connection" }
+  - { id: e, text: "Mantenere una copia importata separata in ogni file di report" }
+explanation:
+  correct: "Un unico modello governato con connessioni live centralizza tabelle e misure, perciò i report smettono di divergere."
+  wrong:
+    b: "Le misure copiate a mano divergono alla modifica successiva."
+    c: "I filtri bidirezionali non centralizzano le definizioni e possono aggiungere ambiguità."
+    e: "Le copie importate separate per file sono la causa della deriva."

@@ -1,0 +1,31 @@
+id: cgrc-q-0114
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Response milestones in a package precede vendor hardware delivery by two months. What package element is defective?"
+question: "What defect makes response milestones incredible?"
+options:
+  - { id: a, text: "Ambitious scheduling culture" }
+  - { id: b, text: "Dates that ignore procurement and dependency reality" }
+  - { id: c, text: "Insufficient meeting cadence" }
+  - { id: d, text: "Missing vendor logos" }
+answer: [b]
+explanation:
+  correct: "Feasible milestones survive dependency checks. Authorizers return packages whose dates contradict supply evidence."
+  wrong:
+    a: "Ambition without feasibility is fiction."
+    c: "Meetings do not change lead times."
+    d: "Logos do not verify schedules."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

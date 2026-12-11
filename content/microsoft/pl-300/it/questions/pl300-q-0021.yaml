@@ -1,0 +1,16 @@
+id: pl300-q-0021
+exam: pl-300
+lang: it
+scenario: "Dopo un'espansione da merge, il conteggio delle righe salta da 100000 ordini a 340000 righe. Gli ordini sono stati duplicati."
+question: "Qual è la causa più probabile? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La tabella Orders necessita invece di una misura DAX" }
+  - { id: b, text: "Le unioni left outer triplicano sempre i conteggi delle righe" }
+  - { id: c, text: "Il passaggio di espansione necessita di più colonne selezionate" }
+  - { id: d, text: "La tabella di ricerca presenta chiavi duplicate, perciò l'espansione moltiplica le righe dei fatti" }
+explanation:
+  correct: "Espandere una ricerca con chiavi duplicate abbina ciascuna riga dei fatti a più righe di dimensione e gonfia il risultato."
+  wrong:
+    a: "La scelta della misura non cambia i conteggi delle righe in una query."
+    b: "Le unioni left outer conservano le righe di sinistra; la crescita indica corrispondenze non univoche sul lato destro."
+    c: "Selezionare più campi non moltiplica le righe."

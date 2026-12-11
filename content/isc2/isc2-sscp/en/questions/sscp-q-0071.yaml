@@ -1,0 +1,31 @@
+id: sscp-q-0071
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Email is compromised during ransomware response, yet responders keep coordinating fixes inside the same mailbox accounts."
+question: "What preparation gap is exposed?"
+options:
+  - { id: a, text: "Slow ticket numbering" }
+  - { id: b, text: "Too many printed contact lists" }
+  - { id: c, text: "No out of band communication channel prepared for incidents" }
+  - { id: d, text: "Insufficient server memory" }
+answer: [c]
+explanation:
+  correct: "Preparation includes alternate communication paths when primary email cannot be trusted."
+  wrong:
+    a: "Ticket numbers do not restore trustworthy communication."
+    b: "Printed lists help contacts but do not replace a trusted channel."
+    d: "Memory does not explain compromised coordination."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    title: "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)"
+    checked: 2026-12-10
+    expect: ["Computer Security Incident Handling Guide"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

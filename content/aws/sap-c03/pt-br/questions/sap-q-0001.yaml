@@ -1,0 +1,16 @@
+id: sap-q-0001
+exam: sap-c03
+lang: pt-br
+scenario: "Um portal de varejo roda em dois servidores dimensionados para os picos de dezembro. O tráfego colapsa em dezembro, o hardware fica ocioso por dez meses, e uma falha de disco deixou o catálogo fora do ar por um dia."
+question: "Qual redesenho aplica melhor os princípios de projeto em nuvem a esta carga?"
+options:
+  - { id: a, text: "Manter os dois servidores e adicionar um disco maior para o volume do catálogo" }
+  - { id: b, text: "Substituir os servidores por um balanceador de carga e um grupo de Auto Scaling em duas Availability Zones, com backups gerenciados do banco de dados" }
+  - { id: c, text: "Mover os dois servidores sem alterações para instâncias EC2 únicas e comprar instâncias maiores para dezembro" }
+  - { id: d, text: "Adicionar um segundo servidor no escritório e sincronizar os arquivos entre os locais toda noite" }
+explanation:
+  correct: "Camadas elásticas, sem estado, atrás de um balanceador de carga escalam para picos e se contraem depois, e o posicionamento entre zonas, mais backups gerenciados, remove o modo de falha do disco único."
+  wrong:
+    a: "Um disco maior melhora um servidor, mas mantém a capacidade fixa de pico e um único domínio de falha."
+    c: "O lift and shift para instâncias únicas preserva o dimensionamento fixo e pontos únicos de falha."
+    d: "A sincronização de arquivos entre dois servidores não oferece escalonamento elástico nem recuperação testada."

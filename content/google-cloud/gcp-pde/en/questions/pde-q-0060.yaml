@@ -1,0 +1,35 @@
+id: pde-q-0060
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Carriers need shipment events within seconds for live planning. Hourly file drops arrive too late, while direct topic access violates policy."
+question: "Which mechanism shares the live events under publisher control?"
+options:
+  - { id: a, text: "Nightly warehouse extracts by email" }
+  - { id: b, text: "Partner service account keys for the production topic" }
+  - { id: c, text: "Public topic with documented naming conventions" }
+  - { id: d, text: "Stream sharing of a Pub/Sub topic through a governed listing" }
+answer: [d]
+explanation:
+  correct: "Stream sharing keeps topic ownership with the publisher and revokes subscriptions centrally while delivering live events."
+  wrong:
+    a: "Nightly extracts cannot meet a seconds level planning need."
+    b: "Lent keys bypass governance and accountability."
+    c: "Public access abandons access control entirely."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/analytics-hub-stream-sharing
+    title: "Stream sharing with Pub/Sub (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["sharing"]
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "Pub/Sub overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Pub/Sub"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

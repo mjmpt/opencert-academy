@@ -1,0 +1,31 @@
+id: sscp-q-0004
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A practitioner is asked to lead a firewall migration despite never having performed one, with the change window starting tomorrow."
+question: "Which action best matches the duty of competence?"
+options:
+  - { id: a, text: "Proceed alone and learn during the live window" }
+  - { id: b, text: "Refuse all involvement and leave the migration unstaffed" }
+  - { id: c, text: "Disclose the skill gap, request supervision or a reviewer, and prepare before the window" }
+  - { id: d, text: "Hide the gap because confidence impresses the project sponsor" }
+answer: [c]
+explanation:
+  correct: "Competence means working within skill or under supervision, disclosing limits early so qualified help can be assigned."
+  wrong:
+    a: "Learning alone during a live migration risks production harm from avoidable errors."
+    b: "Total refusal without escalation or preparation wastes available supervised paths to complete the work."
+    d: "Concealing a skill gap breaks honesty and prevents the employer from managing risk."
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics (ISC2)"
+    checked: 2026-12-10
+    expect: ["Code of Ethics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

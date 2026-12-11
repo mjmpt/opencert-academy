@@ -1,0 +1,31 @@
+id: sscp-q-0065
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A finance manager downloads a large report at 07:00 on board meeting day, matching usual size and portal use."
+question: "What triage conclusion fits?"
+options:
+  - { id: a, text: "Benign disposition likely after context and corroboration checks are recorded" }
+  - { id: b, text: "Isolate the manager immediately without questions" }
+  - { id: c, text: "Ignore all large downloads forever" }
+  - { id: d, text: "Declare incident from download size alone" }
+answer: [a]
+explanation:
+  correct: "Role, schedule and corroborated normal patterns explain the event, recorded as benign with reasons."
+  wrong:
+    b: "Isolation without corroboration punishes normal work and wastes response."
+    c: "Blanket ignoring misses future genuinely anomalous downloads."
+    d: "Size alone ignores strong legitimate context."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "NIST SP 800-92, Guide to Computer Security Log Management (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Computer Security Log Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cpa-q-0084
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A retry loop allocates a fresh block into its only handle on each pass without releasing the previous block."
+question: "What happens to the allocation from the first pass after the second assignment overwrites the handle?"
+options:
+  - { id: a, text: "It is released automatically by the overwrite" }
+  - { id: b, text: "It becomes unreachable and leaked" }
+  - { id: c, text: "Both blocks share one handle safely" }
+  - { id: d, text: "The first block is deleted by its destructor" }
+answer: [b]
+explanation:
+  correct: "With the sole handle overwritten, no pointer remains to release the first block, so its storage leaks."
+  wrong:
+    a: "Assignment to a pointer variable copies a new address value; it never releases the previously designated block."
+    c: "One pointer variable holds exactly one address value at a time and cannot retain both blocks."
+    d: "Raw new blocks have no automatic destructor trigger on pointer overwrite."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: "Pointers (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["pointer is a variable that stores the memory address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

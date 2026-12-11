@@ -1,0 +1,35 @@
+id: jncis-q-0029
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A filter must drop frames from one rogue source MAC across the whole staff VLAN before forwarding."
+question: "Which attachment and family fit?"
+options:
+  - { id: a, text: "Family ethernet-switching filter on the VLAN, input" }
+  - { id: b, text: "Family inet filter on the IRB, output" }
+  - { id: c, text: "OSPF export policy on the ABR" }
+  - { id: d, text: "BGP import policy on the border" }
+answer: [a]
+explanation:
+  correct: "Layer 2 filters live under forwarding-options family ethernet-switching and attach at VLAN scope in the input direction to judge arriving frames for the whole domain before the switching decision applies."
+  wrong:
+    b: "Inet filters match IP fields on routed interfaces, not source MAC at Layer 2."
+    c: "Routing policy acts on routes, not individual frames in a VLAN."
+    d: "BGP import policy acts on BGP paths, not switch frames."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/firewall-filter-overview.html
+    title: "Firewall Filter Overview (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Firewall Filters"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
+    title: "Bridging and VLANs (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Ethernet switching table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

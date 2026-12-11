@@ -1,0 +1,35 @@
+id: genl-q-0008
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sales chatbot holds long conversations. After forty turns, early instructions and user preferences start disappearing from responses, and the assistant contradicts itself."
+question: "What is the most likely design cause and remedy?"
+options:
+  - { id: a, text: "The embedding model for product facts needs retraining with larger vectors" }
+  - { id: b, text: "The summarizer for meeting notes should be removed from the product entirely" }
+  - { id: c, text: "Unmanaged history exceeds the effective context budget, so older turns need deliberate summarisation or truncation policy" }
+  - { id: d, text: "The system prompt should be made longer with more rules added at the end" }
+answer: [c]
+explanation:
+  correct: "Growing history eventually crowds out instructions and early preferences, so history needs a summarisation policy inside the context limit."
+  wrong:
+    a: "Product retrieval quality does not explain loss of early conversation content within a session."
+    b: "Meeting summarisation is a separate compression task and is not causing in conversation memory loss."
+    d: "Adding more rules worsens crowding and can bury the original instructions deeper in the prompt."
+sources:
+  - url: https://www.nvidia.com/en-us/glossary/retrieval-augmented-generation/
+    title: "Retrieval-Augmented Generation Glossary (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["retrieval-augmented generation"]
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

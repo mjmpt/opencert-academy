@@ -1,0 +1,16 @@
+id: jsa-q-0028
+exam: jsa
+lang: es
+scenario: "El código comprueba si un método pertenece al prototype compartido o a una sola instancia."
+question: "¿Qué prueba muestra que dos instancias comparten el método de clase?"
+options:
+  - { id: a, text: "Comprobar que cada instancia tiene el método como clave propia" }
+  - { id: b, text: "Llamar `Object.keys` y esperar el nombre del método" }
+  - { id: c, text: "Esperar que cada instancia guarde una copia separada del método" }
+  - { id: d, text: "Comparar `a.method === b.method` en dos instancias" }
+explanation:
+  correct: "Ambas instancias resuelven el método mediante el mismo prototype, así que el valor de función es idéntico."
+  wrong:
+    a: "El método es heredado, no una clave enumerable propia."
+    b: "`Object.keys` no listaría el método del prototype."
+    c: "Las instancias comparten el método del prototype en lugar de copiarlo."

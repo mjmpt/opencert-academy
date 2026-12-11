@@ -1,0 +1,16 @@
+id: sscp-q-0057
+exam: isc2-sscp
+lang: es
+scenario: "Un escaneo informa de un defecto medio en un servidor de pagos orientado a Internet con explotación pública, y de un defecto con puntuación mayor en un portátil aislado de capacitación."
+question: "¿Qué debe remediarse primero?"
+options:
+  - { id: a, text: "El servidor de pagos porque se combinan explotabilidad, exposición y valor" }
+  - { id: b, text: "Ninguno hasta la auditoría anual" }
+  - { id: c, text: "Ambos a la vez en producción sin anillos" }
+  - { id: d, text: "El portátil de capacitación porque su puntuación es la mayor" }
+explanation:
+  correct: "El contexto decide la prioridad, y la exposición explotada en un activo crítico supera a una puntuación mayor aislada."
+  wrong:
+    b: "Esperar deja abierta una ruta crítica explotable conocida."
+    c: "Un despliegue simultáneo sin anillos arriesga la disponibilidad en todo el entorno."
+    d: "La gravedad sola ignora exposición, explotabilidad y valor del activo."

@@ -1,0 +1,31 @@
+id: sscp-q-0010
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payment computer cannot run the standard monitoring agent because the vendor forbids changes. It is isolated on its own segment with processor only firewall rules and daily owner reconciliation."
+question: "How should this arrangement be described?"
+options:
+  - { id: a, text: "Detective controls only, because isolation reveals attacks" }
+  - { id: b, text: "Risk avoidance because the computer was removed from service" }
+  - { id: c, text: "Full preventive coverage with no remaining risk" }
+  - { id: d, text: "Compensating controls that reduce a named gap with residual risk accepted" }
+answer: [d]
+explanation:
+  correct: "Isolation, strict paths and reconciliation offset the missing agent while residual risk remains and needs owner acceptance."
+  wrong:
+    a: "Isolation prevents many paths, and reconciliation detects, so the set is not detective only."
+    b: "The computer stays in service, so the activity was not avoided."
+    c: "Compensating controls reduce risk but do not erase the missing agent gap."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

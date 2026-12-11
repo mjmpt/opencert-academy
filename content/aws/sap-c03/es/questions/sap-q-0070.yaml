@@ -1,0 +1,16 @@
+id: sap-q-0070
+exam: sap-c03
+lang: es
+scenario: "Un diseño central de inspección fuerza cada flujo mediante un cortafuegos central. El tráfico a servicios de AWS desde subredes privadas ahora paga procesamiento transit, de cortafuegos y NAT y rinde mal."
+question: "¿Cómo deben separarse las clases de flujo?"
+options:
+  - { id: a, text: "Mantener la inspección central solo para clases obligatorias de egress, y colocar el tráfico a servicios de AWS en VPC endpoints locales a la VPC" }
+  - { id: b, text: "Inspeccionar cada flujo centralmente porque la consistencia simplifica auditorías" }
+  - { id: c, text: "Retirar el cortafuegos por completo para ahorrar coste de procesamiento" }
+  - { id: d, text: "Enrutar el tráfico a servicios de AWS por internet público para eludir la inspección" }
+explanation:
+  correct: "La clasificación de flujos mantiene la inspección exigida para clases de egress mientras el tráfico a servicios en endpoints evita peajes de tránsito diseñados para rutas de internet."
+  wrong:
+    b: "La inspección general es la ruta accidental cara que describe el escenario."
+    c: "Retirar la inspección obligatoria falla el requisito regulatorio."
+    d: "El enrutamiento por internet público para tráfico a servicios rompe la privacidad y añade coste de egress."

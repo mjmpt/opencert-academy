@@ -1,0 +1,16 @@
+id: a86-q-0017
+exam: hpe6-a86
+lang: es
+scenario: "Un host de la VLAN 20 debe enviar tráfico a su gateway predeterminado en 192.168.20.1. El host conoce la dirección IP del gateway pero no su dirección MAC."
+question: "¿Qué ocurre a continuación en la subred del host?"
+options:
+  - { id: a, text: "El host envía una solicitud ARP por la dirección IP del gateway y el gateway responde con su dirección MAC" }
+  - { id: b, text: "El switch enruta el paquete usando solo la tabla MAC" }
+  - { id: c, text: "El host difunde la carga útil a cada VLAN del switch" }
+  - { id: d, text: "DNS resuelve el nombre del gateway a una dirección MAC" }
+explanation:
+  correct: "ARP resuelve una dirección IP local a una dirección MAC dentro de la misma subred. El gateway responde a la solicitud ARP broadcast con su MAC, lo cual habilita la entrega de tramas al gateway."
+  wrong:
+    b: "Las tablas MAC reenvían tramas después de conocer las direcciones; ARP suministra primero la MAC del gateway que el host necesita."
+    c: "ARP y el encuadrado broadcast permanecen dentro de la frontera local de la VLAN."
+    d: "La resolución de nombres asigna nombres a direcciones IP, no direcciones IP a direcciones MAC."

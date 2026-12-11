@@ -1,0 +1,35 @@
+id: dbx-q-0124
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.12]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hand updated index serves half rebuilt results while a live prompt edit ships unevaluated."
+question: "Which pipeline design best governs index, prompt, and component changes?"
+options:
+  - { id: a, text: "Update production indexes and prompts by hand during release windows" }
+  - { id: b, text: "Gate index syncs, prompt promotion, and component tests in a pipeline with rehearsed rollback" }
+  - { id: c, text: "Test only assembled agent behaviour with no component fixtures at all" }
+  - { id: d, text: "Promote model, prompt, and index independently because each team owns its piece" }
+answer: [b]
+explanation:
+  correct: "Pipeline stages verify indexes by retrieval smoke tests, evaluate prompt candidates before alias movement, test components with fixtures, and promote coherent version sets with rollback rehearsed."
+  wrong:
+    a: "Hand edits bypass readiness checks, evaluation gates, and promotion records."
+    c: "Assembled only testing cannot locate whether retrieval, tools, or parsers failed."
+    d: "Independent promotion mixes new code with old prompts and indexes into incoherent sets."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/prompt-version-mgmt/prompt-registry
+    title: "MLflow Prompt Registry (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Prompt Registry", "Unity Catalog"]
+  - url: https://docs.databricks.com/aws/en/ai-search/ai-search
+    title: "Databricks AI Search (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Databricks AI Search", "Delta Sync Index"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

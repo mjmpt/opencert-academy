@@ -1,0 +1,35 @@
+id: dbx-q-0082
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.12]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Pre launch labelled scores pass, then a corpus update changes live answers and spend."
+question: "Which phase distinction explains both reports being correct at once?"
+options:
+  - { id: a, text: "Treat the pre release pass as a permanent guarantee under live traffic change" }
+  - { id: b, text: "Call live dashboard watching an evaluation of the next candidate version" }
+  - { id: c, text: "Use different scorers offline and online so production drops cannot be compared" }
+  - { id: d, text: "Keep labelled pre release evaluation separate from live monitoring, sharing scorers without merging phases" }
+answer: [d]
+explanation:
+  correct: "Evaluation proves a version on labelled data before release. Monitoring observes shipped behaviour under uncontrolled traffic. Shared scorers keep results comparable while phase conclusions stay scoped."
+  wrong:
+    a: "Offline proof expires when corpora, traffic, prompts, or models change after release."
+    b: "Live observation cannot prove an unshipped candidate beats the incumbent cleanly."
+    c: "Different rulers offline and online destroy comparability between the phases."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring
+    title: "Set up production monitoring (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["production monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

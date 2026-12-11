@@ -1,0 +1,35 @@
+id: dbx-q-0123
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.11]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A stage retry writes its result twice and the next stage reads both copies."
+question: "Which write behaviour makes stage retries safe for readers?"
+options:
+  - { id: a, text: "Keep intermediate state only in prompt text across restarts and retries" }
+  - { id: b, text: "Merge session transcripts and long term preferences into one undifferentiated store" }
+  - { id: c, text: "Store session state and durable memory as keyed governed records with retention and deletion paths" }
+  - { id: d, text: "Append stage results under retry so later stages read duplicates as current" }
+answer: [c]
+explanation:
+  correct: "Sessions scope one interaction and memory persists across conversations under consent. Structured keyed stores survive restarts, support idempotent resume, and carry retention plus deletion discipline."
+  wrong:
+    a: "Prompt text is a rendering, so restarts and retries corrupt state held only there."
+    b: "Merged scopes leak working context into durable memory and lose session boundaries."
+    d: "Append under retry duplicates intermediate results that readers cannot distinguish."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents
+    title: "Agent memory and sessions (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Agent memory and sessions"]
+  - url: https://docs.databricks.com/aws/en/delta/
+    title: "What is Delta Lake in Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Delta Lake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

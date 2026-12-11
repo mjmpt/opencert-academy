@@ -1,0 +1,16 @@
+id: sscp-q-0040
+exam: isc2-sscp
+lang: es
+scenario: "Afirmaciones válidas de contratistas alcanzan el portal, pero una persona técnica contratista también obtiene exportaciones de finanzas mediante un mapeo amplio de grupos del portal."
+question: "¿Qué separación falló?"
+options:
+  - { id: a, text: "La autenticación en el proveedor de origen" }
+  - { id: b, text: "El mapeo de autorización en el servicio dependiente" }
+  - { id: c, text: "La calidad del cable de red hacia la planta" }
+  - { id: d, text: "La redacción del restablecimiento de contraseña del portal" }
+explanation:
+  correct: "El servicio de planta debe mapear las reclamaciones afirmadas a roles locales de privilegio mínimo y denegar el alcance a finanzas."
+  wrong:
+    a: "La autenticación en origen probó correctamente la identidad, según lo afirmado."
+    c: "El cableado no concede exportaciones de aplicación."
+    d: "La redacción del restablecimiento no crea autorización de finanzas."

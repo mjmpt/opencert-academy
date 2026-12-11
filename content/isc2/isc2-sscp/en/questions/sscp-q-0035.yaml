@@ -1,0 +1,31 @@
+id: sscp-q-0035
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Users approve unexpected push prompts repeatedly until one prompt grants an attacker access to finance systems."
+question: "Which control best addresses approval fatigue for approvers?"
+options:
+  - { id: a, text: "Biometric readers at reception only" }
+  - { id: b, text: "More push prompts until users answer carefully" }
+  - { id: c, text: "Number matching prompts plus context and alerts on anomalous approvals" }
+  - { id: d, text: "Longer passwords for finance users" }
+answer: [c]
+explanation:
+  correct: "Number matching forces attention to the genuine sign in, supported by context checks and anomaly alerts."
+  wrong:
+    a: "Reception biometrics do not govern remote approval behaviour."
+    b: "More prompts increase fatigue and accidental approvals."
+    d: "Password length does not stop a user approving a live session."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    title: "NIST SP 800-63B, Digital Identity Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

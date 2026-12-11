@@ -1,0 +1,16 @@
+id: sscp-q-0065
+exam: isc2-sscp
+lang: es
+scenario: "Una gerencia de finanzas descarga un informe grande a las 07:00 el día de la reunión del consejo, coincidiendo con el tamaño habitual y el uso del portal."
+question: "¿Qué conclusión de triaje conviene?"
+options:
+  - { id: a, text: "Disposición benigna probable después de registrar las comprobaciones de contexto y corroboración" }
+  - { id: b, text: "Aísle a la gerencia de inmediato sin preguntas" }
+  - { id: c, text: "Ignore para siempre todas las descargas grandes" }
+  - { id: d, text: "Declare un incidente solo por el tamaño de la descarga" }
+explanation:
+  correct: "El rol, el horario y los patrones normales corroborados explican el evento, registrado como benigno con motivos."
+  wrong:
+    b: "Aislar sin corroboración castiga el trabajo normal y desperdicia la respuesta."
+    c: "Ignorar en bloque pierde futuras descargas genuinamente anómalas."
+    d: "El tamaño solo ignora un contexto legítimo fuerte."

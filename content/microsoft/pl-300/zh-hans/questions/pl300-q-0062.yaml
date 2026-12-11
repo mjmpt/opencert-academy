@@ -1,0 +1,16 @@
+id: pl300-q-0062
+exam: pl-300
+lang: zh-hans
+scenario: "把报告页跳到已保存视图的按钮，在 Power BI Desktop 中使用哪种操作类型？"
+question: "补全句子：该按钮操作是 ____ 操作。"
+options:
+  - { id: a, text: "Tooltip" }
+  - { id: b, text: "Q and A" }
+  - { id: c, text: "Bookmark" }
+  - { id: d, text: "Drillthrough" }
+explanation:
+  correct: "按钮上的书签操作导航到已保存书签状态，用于引导呈现。"
+  wrong:
+    a: "工具提示页在悬停时出现，而非按钮导航。"
+    b: "Q and A 从键入问题构建视觉对象，不处理按钮状态。"
+    d: "下钻操作将所点击项带入明细页。"

@@ -1,0 +1,31 @@
+id: encor-q-0104
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script sets limit as the string 10, reads a threshold variable as integer 10 and compares them directly in a conditional. The branch behaves as if the values differ in the intended comparison logic."
+question: "Which Python concept explains the fault?"
+options:
+  - { id: a, text: "Indentation changes value types when a block closes" }
+  - { id: b, text: "Imports convert strings to integers automatically at comparison time" }
+  - { id: c, text: "Types matter because a string value and an integer value are different objects for direct comparison" }
+  - { id: d, text: "Loop variables retain the last hostname and override limit silently" }
+answer: [c]
+explanation:
+  correct: "Python values carry types. Input and collected text remain strings until converted, so direct comparison with an integer threshold does not behave as numeric comparison."
+  wrong:
+    a: "Indentation controls block membership, not runtime type conversion."
+    b: "Imports load libraries. They do not implicitly convert compared values."
+    d: "Loop retention can matter in other traces, but the named fault is string versus integer type."
+sources:
+  - url: https://docs.python.org/3/tutorial/introduction.html
+    title: "An Informal Introduction to Python (Python documentation)"
+    checked: 2026-12-10
+    expect: ["Python"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

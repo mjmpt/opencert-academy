@@ -1,0 +1,16 @@
+id: pl300-q-0039
+exam: pl-300
+lang: it
+scenario: "Una misura di quota del totale deve ignorare lo slicer Region nel denominatore mantenendo lo slicer Year."
+question: "Completi lo schema: CALCULATE(SUM(FactOrders[Amount]), ____(DimCustomer[Region]))"
+options:
+  - { id: a, text: "SELECTEDVALUE" }
+  - { id: b, text: "ALL" }
+  - { id: c, text: "VALUES" }
+  - { id: d, text: "FILTER" }
+explanation:
+  correct: "ALL sulla colonna Region cancella solo il filtro di quella colonna entro CALCULATE, lasciando attivi altri slicer come Year."
+  wrong:
+    a: "SELECTEDVALUE restituisce un valore selezionato anziché cancellare i filtri."
+    c: "VALUES restituisce i membri visibili anziché cancellare il filtro."
+    d: "FILTER restituisce una tabella filtrata e non è qui lo schema di cancellazione del filtro."

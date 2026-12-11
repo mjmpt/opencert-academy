@@ -1,0 +1,35 @@
+id: j25-q-0026
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A billing class exposes its internal list of charges through a getter that returns the field reference directly. A reporting method clears the returned list and the class totals change."
+question: "Which encapsulation repair protects the internal list?"
+options:
+  - { id: a, text: "Make the field static so all copies of the list stay consistent" }
+  - { id: b, text: "Return a copy of the list, or an unmodifiable view, instead of the internal reference" }
+  - { id: c, text: "Declare the field volatile so clearing it becomes visible to the class" }
+  - { id: d, text: "Mark the getter method final so subclasses cannot override it" }
+answer: [b]
+explanation:
+  correct: "Handing out the field reference lets any caller mutate class state behind the type invariants. Returning a defensive copy, or a view that refuses mutation, keeps the internal list under the class control."
+  wrong:
+    a: "Static would share one list across every billing instance, widening the leak to all objects. The repair restricts what callers can reach, instead of sharing reachability further."
+    c: "Volatile governs visibility of the reference across threads and does not prevent mutation of the list contents. Callers would still clear the shared list, only now with guaranteed visibility of the damage."
+    d: "Final on the method prevents overriding, which does not stop callers from mutating the returned list. The leak is through the returned reference, not through a subclass override of the accessor."
+sources:
+  - url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html
+    title: "Classes (JLS SE 25)"
+    checked: 2026-12-10
+    expect: ["class declarations"]
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html
+    title: "Providing Constructors for Your Classes (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["providing constructors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

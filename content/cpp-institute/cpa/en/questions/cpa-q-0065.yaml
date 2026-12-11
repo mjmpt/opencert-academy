@@ -1,0 +1,31 @@
+id: cpa-q-0065
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tool reads its first user argument only after checking the count."
+question: "With no user arguments, what does this guard do?\n\n```cpp\nif (argc > 1) {\n    shown = argv[1][0];\n}\n```"
+options:
+  - { id: a, text: "It reads argv[1] which is the null slot" }
+  - { id: b, text: "It skips the read and shown keeps its prior value" }
+  - { id: c, text: "It reads the program name as the argument" }
+  - { id: d, text: "It terminates with an exception" }
+answer: [b]
+explanation:
+  correct: "argc>1 is false with no user words, so the branch is skipped safely."
+  wrong:
+    a: "The guard condition is false at argc 1, so the controlled statement does not run."
+    c: "argv[1] indexing is reached only on the true path, which this invocation does not take."
+    d: "Skipping a guarded read is ordinary branch behaviour and raises no exception."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args
+    title: "main function and command-line arguments (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["main function", "argc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

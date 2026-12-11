@@ -1,0 +1,35 @@
+id: pmle-q-0058
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A pipeline trains successfully, then deploys automatically although the candidate evaluation report shows recall below the incumbent."
+question: "Which pipeline element is missing or broken?"
+options:
+  - { id: a, text: "A larger staging bucket" }
+  - { id: b, text: "More parallel training workers" }
+  - { id: c, text: "A monthly schedule instead of weekly" }
+  - { id: d, text: "An evaluation gate with authority to block registration and deployment" }
+answer: [d]
+explanation:
+  correct: "Gates must read structured evaluation reports and block promotion when thresholds or incumbent comparison fail."
+  wrong:
+    a: "Storage size does not enforce quality policy."
+    b: "Parallelism does not judge candidate quality."
+    c: "Cadence does not create promotion authority."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction
+    title: "Introduction to Gemini Enterprise Agent Platform Pipelines (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Gemini Enterprise Agent Platform Pipelines"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction
+    title: "Model evaluation in Gemini platform (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Model evaluation in Gemini platform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

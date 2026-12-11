@@ -1,0 +1,16 @@
+id: sscp-q-0007
+exam: isc2-sscp
+lang: es
+scenario: "Un atacante supera un filtro web mal configurado, pero los permisos del host bloquean el acceso a la base de datos y la monitorización alerta a quienes responden en minutos."
+question: "¿Qué concepto ilustra ese resultado por capas?"
+options:
+  - { id: a, text: "Transferencia de riesgo porque el daño permaneció pequeño" }
+  - { id: b, text: "Un solo control que elimina la necesidad de los demás" }
+  - { id: c, text: "Defensa en profundidad con capas independientes de prevención, acceso y detección" }
+  - { id: d, text: "Seguridad por oscuridad porque la base de datos permaneció oculta" }
+explanation:
+  correct: "Las capas independientes detuvieron o revelaron cada una una etapa distinta, de modo que un fallo del filtro no se convirtió en compromiso completo."
+  wrong:
+    a: "Ninguna aseguradora ni contrato transfirió la consecuencia en este escenario."
+    b: "Ningún control único tuvo éxito en solitario, y las capas restantes muestran por qué importa la superposición."
+    d: "La oscuridad no desempeñó ningún papel declarado, y trabajaron los permisos más la monitorización."

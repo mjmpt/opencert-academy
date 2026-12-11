@@ -1,0 +1,16 @@
+id: pl300-q-0070
+exam: pl-300
+lang: it
+scenario: "Un responsabile vuole una linea obiettivo a un milione su un grafico mensile delle vendite, senza scrivere una misura riutilizzabile."
+question: "Quale funzionalità la aggiunge più rapidamente? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Un segnalibro" }
+  - { id: b, text: "Un filtro di drillthrough" }
+  - { id: c, text: "Una colonna calcolata sulla tabella dei fatti" }
+  - { id: d, text: "La linea costante del riquadro Analisi" }
+explanation:
+  correct: "Le linee di riferimento del riquadro Analisi, come un obiettivo costante, sono ausili visivi aggiunti senza modifiche al modello."
+  wrong:
+    a: "I segnalibri archiviano stati della pagina anziché disegnare linee di riferimento."
+    b: "I filtri di drillthrough limitano le pagine di dettaglio e non disegnano nulla."
+    c: "Una colonna archiviata al valore obiettivo gonfierebbe il fatto e richiederebbe comunque logica visiva."

@@ -1,0 +1,35 @@
+id: pde-q-0077
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Four hundred weekly alerts go unread. A real deadline breach hides among flaky warnings and stale runbooks slow response."
+question: "Which awareness redesign works at night?"
+options:
+  - { id: a, text: "Promise based alerts with owners, severity tiers, tuned thresholds, and current runbooks" }
+  - { id: b, text: "More alerts covering every retry and metric wobble" }
+  - { id: c, text: "One broadcast channel for all teams and severities" }
+  - { id: d, text: "Depend on the author being reachable by phone" }
+answer: [a]
+explanation:
+  correct: "Signal quality, tiered ownership, and maintained runbooks convert failures into actionable night responses."
+  wrong:
+    b: "Volume is the fatigue mechanism described."
+    c: "Broadcast routing destroys ownership and severity meaning."
+    d: "Hero dependence fails when the author is unavailable."
+sources:
+  - url: https://cloud.google.com/monitoring/docs/monitoring-overview
+    title: "Cloud Monitoring overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Monitoring"]
+  - url: https://cloud.google.com/architecture/framework/operational-excellence
+    title: "Well-Architected Framework: operational excellence pillar (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["operational excellence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

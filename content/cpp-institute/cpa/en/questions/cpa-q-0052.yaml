@@ -1,0 +1,31 @@
+id: cpa-q-0052
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A typed helper has returns inside two guards and a final return after them."
+question: "What value does score(9) deliver in this helper?\n\n```cpp\nint score(int raw) {\n    if (raw < 0) return 0;\n    return raw / 2;\n}\n```"
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "9" }
+  - { id: c, text: "4" }
+  - { id: d, text: "4.5" }
+answer: [c]
+explanation:
+  correct: "The guard is passed and raw/2 in integer division yields 4."
+  wrong:
+    a: "0 is the guard return for negative input, but 9 passes the guard test."
+    b: "9 is the argument itself; the final return delivers the integer quotient."
+    d: "The declared return type is int and the division is integer division, so 4.5 is never delivered."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

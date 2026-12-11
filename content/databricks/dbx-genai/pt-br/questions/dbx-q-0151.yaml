@@ -1,0 +1,16 @@
+id: dbx-q-0151
+exam: dbx-genai
+lang: pt-br
+scenario: "Prompts permanecem curtos pela recuperação enquanto um prêmio de contexto longo é proposto."
+question: "Qual resultado de sonda enfraquece pagar por arquitetura de contexto longo?"
+options:
+  - { id: a, text: "Selecione o maior modelo apenas por sua liderança estreita de qualidade" }
+  - { id: b, text: "Escolha o menor modelo mais barato apesar de falhas repetidas de segurança" }
+  - { id: c, text: "Pague por arquitetura de contexto longo que prompts da carga nunca exercitam" }
+  - { id: d, text: "Elimine por limites de segurança, formato e latência e depois classifique qualidade e custo entre sobreviventes" }
+explanation:
+  correct: "A seleção de tamanho é filtragem por limites sobre um painel quantitativo. Contratos rígidos eliminam primeiro, sondas de arquitetura confirmam encaixe na carga e métricas decisórias são registradas para revisão posterior."
+  wrong:
+    a: "Uma liderança estreita de qualidade não pode prevalecer sobre limites de latência ou custo que o painel também mostra."
+    b: "Falhas de segurança eliminam o candidato mais barato independentemente de velocidade e preço."
+    c: "Recursos de arquitetura não usados cobram aluguel sem melhorar desfechos da aplicação."

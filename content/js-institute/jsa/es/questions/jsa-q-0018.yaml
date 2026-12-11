@@ -1,0 +1,16 @@
+id: jsa-q-0018
+exam: jsa
+lang: es
+scenario: "Cada ticket debe empezar con estado `open` salvo que un argumento del constructor lo sustituya."
+question: "¿Dónde pertenece el valor predeterminado de un campo público en esta forma de clase?"
+options:
+  - { id: a, text: "Solo dentro de un getter sin campo alguno" }
+  - { id: b, text: "En una declaración de campo como `status = \"open\";`" }
+  - { id: c, text: "En un comentario sobre la clase" }
+  - { id: d, text: "Como campo estático cuando cada ticket necesita su propio valor" }
+explanation:
+  correct: "Una declaración de campo público inicializa el campo para cada instancia nueva."
+  wrong:
+    a: "Un getter puede calcular un valor, pero no es el predeterminado de campo descrito."
+    c: "Los comentarios no tienen efecto en ejecución."
+    d: "Un campo estático se comparte en la clase, no se guarda por ticket."

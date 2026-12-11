@@ -1,0 +1,35 @@
+id: j25-q-0080
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-9.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two cart fields reference one shared Tag object before serialisation. After the round trip the recovered fields are compared with ==."
+question: "What does the identity comparison between the restored tag fields report?"
+options:
+  - { id: a, text: "True only when the Tag class overrides equals" }
+  - { id: b, text: "False, because deserialisation creates one copy per field reference" }
+  - { id: c, text: "True, because stream handles preserve shared identity within one serialisation stream" }
+  - { id: d, text: "False for objects but true for primitives stored in the same graph" }
+answer: [c]
+explanation:
+  correct: "ObjectOutputStream assigns a handle the first time an object appears and writes back references thereafter. ObjectInputStream resolves those handles to one reconstructed instance, so the two fields still alias each other after the round trip."
+  wrong:
+    a: "Identity of restored references comes from stream handles, entirely independent of equals overrides. equals governs value comparison semantics, while handle resolution governs whether two fields point at one instance."
+    b: "The stream records object handles for repeated references inside one stream. Both fields therefore resolve to the same restored Tag instance, and identity is preserved rather than duplicated per field."
+    d: "Primitives are copied by value in the stream and have no identity to preserve, so a primitive identity comparison is never the comparison being made here. The handle rule concerns referenced objects, the tag in this scenario."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectOutputStream.html
+    title: "ObjectOutputStream (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["class ObjectOutputStream"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectInputStream.html
+    title: "ObjectInputStream (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["serializing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

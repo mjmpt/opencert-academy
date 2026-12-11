@@ -1,0 +1,17 @@
+id: pl300-q-0017
+exam: pl-300
+lang: de
+scenario: "Die Bereinigung hat 18 Prozent der Zeilen aus einem Auftragsauszug entfernt. Niemand hat dokumentiert, warum."
+question: "Welche zwei Verifizierungsschritte sollten folgen? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Bereinigte Spalten erneut profilieren, um zu bestätigen, dass sich die Fehler- und Leeranzahlen verbessert haben" }
+  - { id: b, text: "Jede Summe um 18 Prozent erhöhen, um zu kompensieren" }
+  - { id: c, text: "Zuerst veröffentlichen und Benutzer Abweichungen melden lassen" }
+  - { id: d, text: "Die Bereinigungsschritte entfernen und Rohdaten ausliefern" }
+  - { id: e, text: "Zeilen- und Schlüsselanzahlen vor und nach der Bereinigung gegen die Quelle vergleichen" }
+explanation:
+  correct: "Vorher- und Nachher-Anzahlen plus eine erneute Profilierung beweisen, was die Bereinigung verändert hat und ob die beabsichtigte Verbesserung tatsächlich eingetreten ist."
+  wrong:
+    b: "Summen um einen geratenen Prozentsatz aufzublähen versteckt den Datenverlust."
+    c: "Unverifizierte Bereinigung zu veröffentlichen exportiert das Risiko an die Berichtbenutzer."
+    d: "Zur Rückkehr zu Rohdaten führt die Fehler und Duplikate wieder ein, die die Bereinigung adressiert hat."

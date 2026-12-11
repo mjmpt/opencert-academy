@@ -1,0 +1,31 @@
+id: a86-q-0018
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An application login fails after a successful routed ping. The firewall log shows a reset reply from the server port during connection setup."
+question: "Which transport interpretation matches a reset during setup?"
+options:
+  - { id: a, text: "The packet was lost on a fiber link below Layer 3" }
+  - { id: b, text: "The service port sent a reset, indicating a closed or refusing port rather than silent filtering" }
+  - { id: c, text: "ARP failed to resolve the server address" }
+  - { id: d, text: "The destination host sits in the wrong VLAN" }
+answer: [b]
+explanation:
+  correct: "A TCP reset during connection setup is a Layer 4 refusal signal. It differs from a silent timeout, which usually indicates filtering or no response."
+  wrong:
+    a: "Layer 3 delivery already succeeded for ping and for the reset to return, so the link path works."
+    c: "ARP is a local subnet mechanism and the server is routed."
+    d: "VLAN membership was already proven by successful routed ping traffic."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc793.txt
+    title: "RFC 793, Transmission Control Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Transmission Control Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

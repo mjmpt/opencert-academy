@@ -1,0 +1,16 @@
+id: a86-q-0050
+exam: hpe6-a86
+lang: es
+scenario: "Un diseño de armario apila seis switches de clase CX 6100 como un dispositivo lógico y debe sobrevivir al fallo de un enlace de stacking sin aislar miembros."
+question: "¿Qué descripción de topología y papeles es correcta?"
+options:
+  - { id: a, text: "Topología en cadena sin miembro en standby" }
+  - { id: b, text: "Topología en anillo con papeles de conductor y standby que protege frente al fallo de un único enlace o miembro" }
+  - { id: c, text: "Switches independientes con gateways por caja" }
+  - { id: d, text: "Enlaces de tipo hub entre miembros para stacking" }
+explanation:
+  correct: "Las topologías VSF en anillo protegen frente a fallos de un único enlace y de miembros, y funcionan con papeles de conductor y standby como un dispositivo lógico dentro del rango soportado de miembros."
+  wrong:
+    a: "Una cadena puede dividirse ante el fallo de un único enlace y aun así necesita un diseño con standby."
+    c: "Los gateways por caja abandonan el requisito de dispositivo lógico único."
+    d: "Los enlaces de stacking usan puertos designados de alta velocidad, no comportamiento de hub."

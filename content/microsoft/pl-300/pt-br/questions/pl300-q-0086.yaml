@@ -1,0 +1,16 @@
+id: pl300-q-0086
+exam: pl-300
+lang: pt-br
+scenario: "O RLS dinâmico combina cada usuário conectado a uma tabela de mapeamento de território automaticamente."
+question: "Complete a expressão: DimUserRegion[UserEmail] igual a ____() retorna a identidade conectada."
+options:
+  - { id: a, text: "CUSTOMDATA" }
+  - { id: b, text: "SELECTEDVALUE" }
+  - { id: c, text: "USERPRINCIPALNAME" }
+  - { id: d, text: "USERNAME" }
+explanation:
+  correct: "USERPRINCIPALNAME retorna a identidade autenticada do usuário usada para combinar a linha da tabela de mapeamento no RLS dinâmico."
+  wrong:
+    a: "CUSTOMDATA atende cenários incorporados de identidade personalizada em vez do padrão padrão de mapeamento no serviço."
+    b: "SELECTEDVALUE retorna um único membro selecionado, não o usuário conectado."
+    d: "USERNAME pode retornar identidades no estilo de domínio que não combinam com valores de UPN de mapeamento no serviço."

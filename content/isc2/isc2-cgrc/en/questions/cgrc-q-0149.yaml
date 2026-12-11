@@ -1,0 +1,31 @@
+id: cgrc-q-0149
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An internal audit is for improvement, a customer audit verifies contract promises, and a regulator enforces law. What differs legitimately between them?"
+question: "What differs by audit type apart from facts presented?"
+options:
+  - { id: a, text: "Authority, evidence rights, scope and consequence handling" }
+  - { id: b, text: "Facts about control operation" }
+  - { id: c, text: "Evidence dates and periods" }
+  - { id: d, text: "Honesty obligations" }
+answer: [a]
+explanation:
+  correct: "Consequences and access rights vary by authority. Factual accuracy and period evidence must never vary, or integrity findings follow."
+  wrong:
+    b: "Shading facts by audience is misrepresentation."
+    c: "Dates are historical facts for every auditor."
+    d: "Honesty duties are universal across forums."
+sources:
+  - url: https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline
+    title: "CGRC certification exam outline (ISC2)"
+    checked: 2026-12-10
+    expect: ["governance, risk and compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

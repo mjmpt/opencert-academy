@@ -1,0 +1,16 @@
+id: pl300-q-0025
+exam: pl-300
+lang: zh-hant
+scenario: "增量重新整理需要兩個具保留名稱的 Power Query 日期參數。"
+question: "請精確輸入第一個參數名稱：____Start"
+options:
+  - { id: a, text: "Window" }
+  - { id: b, text: "Refresh" }
+  - { id: c, text: "Slice" }
+  - { id: d, text: "Range" }
+explanation:
+  correct: "RangeStart 是增量重新整理原則要求的兩個保留且大小寫敏感的參數名稱之一。"
+  wrong:
+    a: "WindowStart 不是保留的參數名稱。"
+    b: "RefreshStart 不是保留的參數名稱。"
+    c: "SliceStart 不是保留的參數名稱。"

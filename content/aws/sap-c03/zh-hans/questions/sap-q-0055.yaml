@@ -1,0 +1,16 @@
+id: sap-q-0055
+exam: sap-c03
+lang: zh-hans
+scenario: "审计员抽样一账户，问上季度哪些资源公开可访问且未加密，并要配置历史证明答案。"
+question: "哪服务加中心聚合可随时间回答？"
+options:
+  - { id: a, text: "AWS Config 安全账户历史聚合评估加密和公开访问规则" }
+  - { id: b, text: "控制台主页 EC2 实例数" }
+  - { id: c, text: "季度提交支持案例" }
+  - { id: d, text: "账户注册表 AMI 名" }
+explanation:
+  correct: "Config 记录配置历史持续评估规则，聚合使抽样账户可中心查询。"
+  wrong:
+    b: "实例数不描述加密或暴露状态历史。"
+    c: "支持案例是无关运维通信。"
+    d: "AMI 名不证明存储桶或卷随时间配置。"

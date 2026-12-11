@@ -1,0 +1,31 @@
+id: cpa-q-0089
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.2]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A setter parameter shares the member name count."
+question: "Type the keyword that must prefix the member in this->count = count; to store the parameter into the object. Answer with the single keyword before the arrow."
+options:
+  - { id: a, text: "this" }
+  - { id: b, text: "self" }
+  - { id: c, text: "current" }
+  - { id: d, text: "obj" }
+answer: [a]
+explanation:
+  correct: "this designates the current object, so this->count selects the member and the right side count is the parameter."
+  wrong:
+    b: "C++ has no self keyword for the current object; the implicit object pointer is named this."
+    c: "current is not a C++ keyword in this role and would be an ordinary identifier."
+    d: "obj is an ordinary identifier spelling, not the keyword naming the implicit object pointer."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
+    title: "Constructors (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["member initializer list", "explicit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

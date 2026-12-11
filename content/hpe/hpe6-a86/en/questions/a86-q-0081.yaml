@@ -1,0 +1,31 @@
+id: a86-q-0081
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Configuration review shows perfect trunk settings, yet one closet reaches the wrong core. The patch record claims the labelled cable run."
+question: "Which tool evidence overrides the paperwork?"
+options:
+  - { id: a, text: "show lldp neighbor-info naming the actual far end chassis and port on each uplink" }
+  - { id: b, text: "show version scrolling for release notes" }
+  - { id: c, text: "show ip route sorting by prefix" }
+  - { id: d, text: "show mac-address-table count totals only" }
+answer: [a]
+explanation:
+  correct: "LLDP neighbour identity is live physical evidence from the connected device itself and overrides stale patch records."
+  wrong:
+    b: "Release output does not identify cabling paths."
+    c: "Route sorting does not prove Layer 2 physical connections."
+    d: "Raw MAC counts do not name far end switch ports."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792.txt
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

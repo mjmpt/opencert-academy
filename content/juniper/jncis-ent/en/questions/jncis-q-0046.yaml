@@ -1,0 +1,31 @@
+id: jncis-q-0046
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A router has routing-options router-id 192.0.2.1 configured, a loopback 10.255.0.1/32, and interface addresses in 192.168 ranges. Its OSPF neighbour detail shows router ID 192.0.2.1."
+question: "Which selection rule produced that ID?"
+options:
+  - { id: a, text: "Highest interface address" }
+  - { id: b, text: "Configured router-id takes precedence over loopback address" }
+  - { id: c, text: "Lowest loopback address" }
+  - { id: d, text: "DR election result" }
+answer: [b]
+explanation:
+  correct: "Junos selects router ID in order: configured routing-options router-id first, then the highest loopback address, then the highest active interface address. The configured value therefore wins over the loopback here."
+  wrong:
+    a: "Interface addresses are considered only when no configured ID and no loopback exist."
+    c: "Loopback selection uses the highest address, and configured ID outranks it anyway."
+    d: "DR election uses the already selected router ID as a tie break; it does not create it."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/ospf/topics/topic-map/configuring-ospf-areas.html
+    title: "Configuring OSPF Areas (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["OSPF Areas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

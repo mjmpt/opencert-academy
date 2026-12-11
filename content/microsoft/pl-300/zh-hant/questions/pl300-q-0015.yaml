@@ -1,0 +1,16 @@
+id: pl300-q-0015
+exam: pl-300
+lang: zh-hant
+scenario: "依 RegionName 合併時，兩張資料表中明顯存在的列傳回 null。同一側的索引鍵帶有尾端空格。"
+question: "最可能的修法是什麼？（請選一項。）"
+options:
+  - { id: a, text: "新增一個計算 null 數量的計算資料行" }
+  - { id: b, text: "將合併切換為 inner join" }
+  - { id: c, text: "合併前以修剪步驟清理兩側的加入索引鍵" }
+  - { id: d, text: "從查詢表展開更多資料行" }
+explanation:
+  correct: "文字索引鍵必須精確相符，因此修剪加入的兩側能移除造成 null 的看不見的不匹配。"
+  wrong:
+    a: "計算 null 能量測損害，卻無法修正加入索引鍵。"
+    b: "inner join 會刪除未相符的列，而非修復索引鍵。"
+    d: "展開更多欄位無法修正索引鍵不等。"

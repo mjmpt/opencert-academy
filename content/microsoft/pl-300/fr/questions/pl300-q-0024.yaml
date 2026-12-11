@@ -1,0 +1,16 @@
+id: pl300-q-0024
+exam: pl-300
+lang: fr
+scenario: "Les dates de commande arrivent en texte dans des chaînes de format 2026-13-01 provenant de plusieurs fichiers, et le tri des mois est alphabétique."
+question: "Quelle correction appartient à Power Query ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Trier la colonne texte dans le visuel" }
+  - { id: b, text: "Analyser explicitement les dates en types date et joindre un modèle calendrier" }
+  - { id: c, text: "Renommer les mois afin que l'ordre alphabétique corresponde à l'ordre du calendrier" }
+  - { id: d, text: "Ajouter une mesure qui extrait le texte du mois" }
+explanation:
+  correct: "De vrais types date plus une table calendrier offrent un regroupement et un tri chronologiques, en remplaçant le comportement des dates texte."
+  wrong:
+    a: "Le tri dans le visuel ne peut pas réparer des dates typées en texte."
+    c: "Renommer brise les étiquettes et laisse toujours des dates texte."
+    d: "Extraire du texte dans DAX ne crée pas un type date pour le calendrier."

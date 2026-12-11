@@ -1,0 +1,16 @@
+id: sap-q-0089
+exam: sap-c03
+lang: pt-br
+scenario: "Um banco de dados standby usa replicação assíncrona entre Regions. O resumo do fabricante alega zero perda de dados diante de uma falha de Region."
+question: "Como o arquiteto deve declarar o RPO honesto?"
+options:
+  - { id: a, text: "Zero, porque a replicação é gerenciada" }
+  - { id: b, text: "Limitado pelo atraso de replicação medido no momento da falha, que deve ser monitorado em relação ao orçamento de RPO" }
+  - { id: c, text: "Igual ao período de retenção do backup" }
+  - { id: d, text: "Zero durante o horário comercial, e um dia à noite" }
+explanation:
+  correct: "A replicação assíncrona pode perder a janela em voo no momento da falha, então o atraso medido sob carga define o ponto alcançável de recuperação."
+  wrong:
+    a: "A replicação gerenciada não torna síncrona uma cópia assíncrona."
+    c: "A retenção de backup limita a perda baseada em restauração, e não o atraso de replicação."
+    d: "Limites inventados por horário do dia não têm base no mecanismo de replicação."

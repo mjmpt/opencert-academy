@@ -1,0 +1,16 @@
+id: pl300-q-0041
+exam: pl-300
+lang: zh-hans
+scenario: "度量值需要当前筛选下可见的不同地区名称，作为诊断标签。"
+question: "补全调用：CONCATENATEX(____(DimCustomer[Region]), DimCustomer[Region]) 读取可见成员。"
+options:
+  - { id: a, text: "ALL" }
+  - { id: b, text: "CALCULATE" }
+  - { id: c, text: "SUM" }
+  - { id: d, text: "VALUES" }
+explanation:
+  correct: "VALUES 返回当前上下文中该列的不同可见值，契合诊断模式。"
+  wrong:
+    a: "ALL 返回忽略筛选的全部值，而非仅可见成员。"
+    b: "CALCULATE 修改上下文，不列出可见成员。"
+    c: "SUM 聚合数字，不能列出地区名称。"

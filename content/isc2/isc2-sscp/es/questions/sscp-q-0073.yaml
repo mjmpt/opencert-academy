@@ -1,0 +1,16 @@
+id: sscp-q-0073
+exam: isc2-sscp
+lang: es
+scenario: "Se incauta una estación de trabajo sospechosa. La primera persona examinadora quiere reiniciarla para instalar una herramienta de obtención de imágenes."
+question: "¿Qué tiene de erróneo reiniciar primero?"
+options:
+  - { id: a, text: "La memoria viva, las conexiones y los procesos en ejecución se pierden al reiniciar, según el orden de volatilidad" }
+  - { id: b, text: "Las imágenes de disco no pueden hacerse tras reinicios" }
+  - { id: c, text: "Las pantallas no pueden fotografiarse tras el apagado" }
+  - { id: d, text: "Los reinicios mejoran la calidad de la evidencia volátil" }
+explanation:
+  correct: "La evidencia volátil debe capturarse en vivo cuando sea lícito y seguro antes de que el apagado la destruya."
+  wrong:
+    b: "La obtención de imágenes de disco sigue siendo posible pero después y sin el estado vivo."
+    c: "La fotografía es posible pero se pierde el contexto vivo de procesos."
+    d: "Reiniciar borra la capa de evidencia más frágil."

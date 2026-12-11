@@ -1,0 +1,31 @@
+id: cgrc-q-0066
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "One perfect quarter of account reviews is presented for a year long claim. Other quarters were informal and backdated comments appear. What should assessors do?"
+question: "How should assessors treat one favorable quarter for a year claim?"
+options:
+  - { id: a, text: "Accept the quarter as representative" }
+  - { id: b, text: "Expand sampling, question integrity and rate the full period honestly" }
+  - { id: c, text: "Average the quarters into satisfied" }
+  - { id: d, text: "Ask for a manager assurance letter" }
+answer: [b]
+explanation:
+  correct: "Claims cover periods, so evidence must cover periods. Favorable samples and backdating demand expansion and integrity escalation."
+  wrong:
+    a: "Representativeness cannot be assumed from the best quarter."
+    c: "Averaging hides failing periods inside the claim."
+    d: "Assurance without records does not cure evidence defects."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

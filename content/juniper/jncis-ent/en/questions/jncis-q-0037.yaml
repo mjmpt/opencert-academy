@@ -1,0 +1,31 @@
+id: jncis-q-0037
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Four /24 routes are summarised by an aggregate 198.51.100.0/22 discard route. All four contributors are removed during a fault."
+question: "What happens to the aggregate route?"
+options:
+  - { id: a, text: "It withdraws because no contributing route remains" }
+  - { id: b, text: "It stays installed as a permanent summary" }
+  - { id: c, text: "It stays but forwards to the default next hop" }
+  - { id: d, text: "It becomes a generated route" }
+answer: [a]
+explanation:
+  correct: "An aggregate exists only while at least one contributing route exists. With discard as its next hop, it also drops unmatched traffic inside the summary while contributors are present. Losing all contributors withdraws the summary itself."
+  wrong:
+    b: "Permanence is a static route property, not an aggregate property."
+    c: "Discard next hop drops unmatched traffic silently; it does not forward to a default."
+    d: "Generated routes depend on policy conditions, a separate mechanism."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config-route-aggregation.html
+    title: "Configuring Route Aggregation (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Route Aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

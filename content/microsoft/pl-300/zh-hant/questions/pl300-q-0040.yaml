@@ -1,0 +1,16 @@
+id: pl300-q-0040
+exam: pl-300
+lang: zh-hant
+scenario: "某區域佔比度量值在分母對整個客戶維度使用 ALL。季度佔比現在也忽略了 Year 切片器。"
+question: "出了什麼問題？（請選一項。）"
+options:
+  - { id: a, text: "對資料表使用 ALL 清除了經由維度流動的年份相關篩選，超出預期範圍" }
+  - { id: b, text: "分子需要以 VALUES 取代 SUM" }
+  - { id: c, text: "DIVIDE 應以斜線運算子取代" }
+  - { id: d, text: "應刪除行事曆資料表" }
+explanation:
+  correct: "清除整張資料表會移除比度量值原意要忽略的單一 Region 資料行還多的篩選。"
+  wrong:
+    b: "分子加總正確；缺陷在分母範圍。"
+    c: "運算子選擇無法解釋年份篩選被清除。"
+    d: "行事曆與維度整體的 ALL 範圍無關。"

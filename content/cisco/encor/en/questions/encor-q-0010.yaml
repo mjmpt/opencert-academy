@@ -1,0 +1,31 @@
+id: encor-q-0010
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A rollout plan promises that broadband savings eliminate all controller cost and that one policy template can be pushed to every store on the first night without pilot testing. Headquarters also serves as the tunnel hub for all stores."
+question: "Which risk statement is correct?"
+options:
+  - { id: a, text: "The plan is sound because templates cannot propagate errors beyond one store at a time" }
+  - { id: b, text: "Central policy and hub capacity create estate wide blast radius, so pilot groups and hub sizing must be part of the design" }
+  - { id: c, text: "SD-WAN removes the need for local switching, firewall rules and underlay routing at stores" }
+  - { id: d, text: "Tunnel state alone proves every application follows the intended path during congestion" }
+answer: [b]
+explanation:
+  correct: "Centralized templates scale both correct policy and errors. Hub capacity and measured application paths must be engineered and pilot tested before estate rollout."
+  wrong:
+    a: "A template scoped to all stores can alter every site from one push. Pilot scoping is the safeguard."
+    c: "Local switching and underlay prerequisites remain. The overlay adds tunnels and policy on top of them."
+    d: "Tunnel up state is necessary evidence, not proof of per application path selection under load."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4301.txt
+    title: "RFC 4301, Security Architecture for the Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Security Architecture for the Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

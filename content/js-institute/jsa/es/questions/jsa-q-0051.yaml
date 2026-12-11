@@ -1,0 +1,16 @@
+id: jsa-q-0051
+exam: jsa
+lang: es
+scenario: "Un manejador de botón pierde el receptor del objeto al pasarse como callback."
+question: "¿Qué llamada fija el receptor al objeto?"
+options:
+  - { id: a, text: "`obj.method()` copiado a una variable sin ningún enlace" }
+  - { id: b, text: "`obj.method.call = obj;` como asignación" }
+  - { id: c, text: "`obj.method.bind(obj)`" }
+  - { id: d, text: "Llamar el método mediante un envoltorio flecha simple sin uso del receptor" }
+explanation:
+  correct: "`bind` devuelve una función cuyo `this` queda fijo en el objeto dado."
+  wrong:
+    a: "Copiar la referencia a la función no enlaza un receptor."
+    b: "Asignar una propiedad llamada call no invoca el mecanismo de enlace."
+    d: "Un envoltorio flecha ayuda solo si llama explícitamente el método en el objeto."

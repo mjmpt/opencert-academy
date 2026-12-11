@@ -1,0 +1,31 @@
+id: encor-q-0110
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A nested payload closes the inner address object with a square bracket. Members after that point shift into the wrong parent and the API parser reports a structure error far from the bracket."
+question: "What construction habit prevents the fault class?"
+options:
+  - { id: a, text: "Increase indentation randomly until the parser error moves to the end of file" }
+  - { id: b, text: "Match bracket pairs by nesting level and validate with a parser or serializer before sending" }
+  - { id: c, text: "Replace nested objects with longer single level objects in every API payload" }
+  - { id: d, text: "Use comments inside JSON to explain which bracket closes which object" }
+answer: [b]
+explanation:
+  correct: "Nesting structure must pair braces and brackets at each level. Serializer generated payloads and parser validation catch mismatched closers before transmission."
+  wrong:
+    a: "Indentation is presentation only. Random changes do not repair grammar pairing."
+    c: "Nested models are part of API resources. Flattening changes semantics and schema compliance."
+    d: "Comments are not valid JSON grammar and cannot guide the parser."
+sources:
+  - url: https://docs.python.org/3/library/json.html
+    title: "Python json module documentation"
+    checked: 2026-12-10
+    expect: ["JSON"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cgrc-q-0095
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A corrective milestone falls before the hardware delivery lead time arrives. The authorizer flags the plan as fiction. What check was skipped?"
+question: "What feasibility check must milestones pass?"
+options:
+  - { id: a, text: "Faster milestone promises" }
+  - { id: b, text: "Removal of hardware dependencies" }
+  - { id: c, text: "Dependency and procurement lead time verification" }
+  - { id: d, text: "Owner optimism about vendors" }
+answer: [c]
+explanation:
+  correct: "Dated plans must survive dependency reality. Lead times, staffing and procurement gates determine feasible milestones."
+  wrong:
+    a: "Compression without feasibility worsens credibility."
+    b: "Dependencies exist whether plans name them or not."
+    d: "Optimism is not schedule evidence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

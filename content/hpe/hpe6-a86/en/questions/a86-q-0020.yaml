@@ -1,0 +1,31 @@
+id: a86-q-0020
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A monitoring check reports that a web service on TCP port 443 times out from user hosts, while ICMP ping to the same server responds normally."
+question: "What is the best conclusion from this evidence?"
+options:
+  - { id: a, text: "The access switch port must be down" }
+  - { id: b, text: "The host subnet mask must be wrong" }
+  - { id: c, text: "ARP resolution to the gateway has failed" }
+  - { id: d, text: "Layer 3 routing works, so investigate Layer 4 filtering or the service state on port 443" }
+answer: [d]
+explanation:
+  correct: "Ping proves routed Layer 3 reachability, so a TCP timeout isolates the fault to transport filtering, service state or application behaviour on the named port."
+  wrong:
+    a: "A down access port would block ping as well as the web connection."
+    b: "A wrong mask would disrupt gateway use and ping reachability would normally fail too."
+    c: "Gateway ARP failure would prevent routed traffic including ping from leaving the subnet."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc793.txt
+    title: "RFC 793, Transmission Control Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Transmission Control Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cgrc-q-0157
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Primary servers are sanitized, but test copies and rotating backups retain admissions data outside the plan. An auditor samples them months later. What scope error occurred?"
+question: "Why do copies defeat primary sanitization?"
+options:
+  - { id: a, text: "Backups, replicas and test copies are inside disposition scope" }
+  - { id: b, text: "Copies are operational debris" }
+  - { id: c, text: "Auditors sample only primaries" }
+  - { id: d, text: "Sanitization certificates cover copies" }
+answer: [a]
+explanation:
+  correct: "Forgotten copies preserve exposure after primaries are destroyed. Closure plans must disposition every copy with expiry or destruction proof."
+  wrong:
+    b: "Debris containing regulated data is risk, not clutter."
+    c: "Auditors follow data, not server labels."
+    d: "Certificates scope to media and systems they name."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
+    title: "SP 800-88 Rev. 2, Guidelines for Media Sanitization (NIST)"
+    checked: 2026-12-10
+    expect: ["media sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

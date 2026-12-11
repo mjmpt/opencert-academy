@@ -1,0 +1,16 @@
+id: encor-q-0045
+exam: encor
+lang: ja
+scenario: "ブリッジ優先度が非常に低い新しいクローゼット スイッチが財務 VLAN のルートになります。クローゼットに面するディストリビューション ポートは、アクセス接続スイッチがルート選出で決して勝てないようにしなければなりません。"
+question: "どの guard と配置が意図したルートを保護しますか。"
+options:
+  - { id: a, text: "真のルートへのディストリビューション アップリンク上の BPDU guard です。そこでは superior BPDU を期待するためです" }
+  - { id: b, text: "欠けた BPDU がクローゼット優先度主張を知らせるため、ホスト アクセス ポート上の loop guard です" }
+  - { id: c, text: "状態なしに superior メッセージを黙って取り除くため、すべてのディストリビューション ポート上の BPDU filter です" }
+  - { id: d, text: "その方向から superior BPDU が到着したときに VLAN 向け転送をブロックするよう、クローゼット スイッチに面するディストリビューション ポート上の root guard です" }
+explanation:
+  correct: "Root guard は、決してルートになってはならないスイッチに面するポートに属します。その方向からの superior BPDU により、ポートは root inconsistent 状態へ移動します。"
+  wrong:
+    a: "Errdisable を伴う BPDU guard はホスト エッジ ポートに適します。本当の root ポートは正当に superior BPDU を受け取ります。"
+    b: "Loop guard は欠けた期待 BPDU に反応します。クローゼット スイッチからの superior 優先度主張には反応しません。"
+    c: "黙ったフィルタリングはトポロジ情報を隠し、ループを作ることがあります。Root guard が明示的保護状態です。"

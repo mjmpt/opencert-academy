@@ -1,0 +1,16 @@
+id: jsa-q-0053
+exam: jsa
+lang: es
+scenario: "Un bucle sobre un objeto simple de ajustes con `for...of` falla en ejecución."
+question: "¿Por qué falla `for...of` en ese objeto?"
+options:
+  - { id: a, text: "Los objetos planos no son iterables salvo que implementen el protocolo iterable" }
+  - { id: b, text: "`for...of` funciona en cada objeto por defecto" }
+  - { id: c, text: "El objeto necesita una propiedad length numérica para `for...of`" }
+  - { id: d, text: "`for...of` solo falla en modo estricto" }
+explanation:
+  correct: "Iterar necesita un iterador. Los objetos planos no aportan uno por defecto."
+  wrong:
+    b: "`for...of` exige un iterable como un arreglo o una cadena."
+    c: "El acceso basado en length pertenece al manejo tipo arreglo, no al protocolo iterable."
+    d: "El fallo ocurre también en modo normal."

@@ -1,0 +1,16 @@
+id: sap-q-0062
+exam: sap-c03
+lang: es
+scenario: "Una línea base estable de instancias bien dimensionadas ha corrido sin cambios durante dos años. Finanzas pregunta por qué aún paga precios completos On-Demand. Una migración planeada puede cambiar familias el año próximo."
+question: "¿Qué modelo de compra descuenta la línea base probada manteniendo flexibilidad de forma?"
+options:
+  - { id: a, text: "Reserved Instances de tres años fijadas a la forma actual de instancia" }
+  - { id: b, text: "Savings Plans que comprometen dólares por hora de cómputo elegible entre familias y tamaños" }
+  - { id: c, text: "Spot Instances para toda la flota base" }
+  - { id: d, text: "Compras continuadas On-Demand con renegociación mensual" }
+explanation:
+  correct: "Savings Plans compromete gasto en lugar de una forma fija, descontando la línea base estable mientras permite moverse entre familias y tamaños si la migración planeada cambia las formas."
+  wrong:
+    a: "Las Reserved Instances de forma fija descuentan la línea base pero fijan la forma que la hoja de ruta puede cambiar."
+    c: "El riesgo de interrupción Spot no encaja en los servicios predecibles de línea base descritos."
+    d: "Seguir On Demand deja sin realizar la oportunidad probada de descuento."

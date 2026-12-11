@@ -1,0 +1,16 @@
+id: encor-q-0109
+exam: encor
+lang: ja
+scenario: "インターフェイス ペイロードでは、enabled ブールを JSON テキストで yes に設定する必要があります。Python ソース辞書は True を使い、エンコーダーは直列化中にワイヤ綴りを出します。"
+question: "ブール true をワイヤ上で表す JSON リテラルを入力してください。"
+options:
+  - { id: a, text: "true" }
+  - { id: b, text: "True" }
+  - { id: c, text: "TRUE" }
+  - { id: d, text: "yes" }
+explanation:
+  correct: "JSON ブール true はワイヤ上で小文字で綴られます。Python True は JSON エンコーダーを通じてその綴りへ直列化されます。"
+  wrong:
+    b: "大文字 True は Python リテラル綴りであり、有効な JSON テキストではありません。"
+    c: "大文字 TRUE は JSON リテラルではありません。"
+    d: "Yes はこの文脈では文字列概念であり、スキーマ フィールドが必要とするブール リテラルではありません。"

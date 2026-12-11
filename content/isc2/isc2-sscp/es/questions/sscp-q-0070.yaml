@@ -1,0 +1,16 @@
+id: sscp-q-0070
+exam: isc2-sscp
+lang: es
+scenario: "Tras la contención, los hosts se reconstruyen pero no se hace caza del punto de entrada ni de la persistencia. Los archivos cifrados se detienen un día y después reaparecen."
+question: "¿Qué error del ciclo de vida explica la recurrencia?"
+options:
+  - { id: a, text: "Las copias se probaron en un laboratorio" }
+  - { id: b, text: "La gravedad se declaró formalmente" }
+  - { id: c, text: "La recuperación ocurrió antes de erradicar la causa y la persistencia" }
+  - { id: d, text: "Las actualizaciones de comunicación fueron demasiado frecuentes" }
+explanation:
+  correct: "Restaurar el servicio antes de retirar la causa y la persistencia permite la reinfección desde el acceso superviviente."
+  wrong:
+    a: "Las pruebas en laboratorio de copias apoyan la recuperación en lugar de causar reinfección."
+    b: "La declaración habilita la autoridad y no causa recurrencia."
+    d: "La frecuencia de actualizaciones no causa recurrencia del malware."

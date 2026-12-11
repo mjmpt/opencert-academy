@@ -1,0 +1,31 @@
+id: encor-q-0009
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The chain wants payment, corporate and guest wireless traffic separated across shared broadband transports at every store. Routes for one segment must never appear in another segment on the same edge device."
+question: "Which SD-WAN concept provides that separation?"
+options:
+  - { id: a, text: "Segments with separate routing and policy for each traffic type over shared transports" }
+  - { id: b, text: "One global routing table with VLAN IDs rewritten at the provider boundary" }
+  - { id: c, text: "Disabling tunnel encryption so segment tags become visible to the ISP" }
+  - { id: d, text: "Static routes on the LTE modem that override overlay policy per store" }
+answer: [a]
+explanation:
+  correct: "Segments operate as separate routing spaces with their own routes and policy. Shared transports can carry all segments while forwarding decisions stay isolated per segment."
+  wrong:
+    b: "Separate VLAN IDs alone do not create separate Layer 3 routing tables on the edge device."
+    c: "Segmentation is an overlay routing and policy property. Visible tags at the provider are not the mechanism."
+    d: "Modem static routes govern underlay next hops and cannot define overlay segment separation."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4364.txt
+    title: "RFC 4364, BGP/MPLS IP Virtual Private Networks (IETF)"
+    checked: 2026-12-10
+    expect: ["BGP/MPLS IP Virtual Private Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

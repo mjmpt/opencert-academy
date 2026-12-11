@@ -1,0 +1,17 @@
+id: pl300-q-0011
+exam: pl-300
+lang: pt-br
+scenario: "Uma visão de distribuição mostra um valor de Region ocupando quase todas as linhas, e valores com uma cauda longa dez vezes a mediana."
+question: "Quais duas conclusões de perfil são apropriadas? (Escolha duas.)"
+options:
+  - { id: a, text: "Fazer a média dos valores e publicar sem notar a distorção" }
+  - { id: b, text: "Renomear a coluna Region para corrigir a distribuição" }
+  - { id: c, text: "Confirmar com o responsável pelos dados se a categoria dominante e os valores grandes são eventos reais de negócio" }
+  - { id: d, text: "Excluir todos os valores grandes como erros presumidos antes de verificar" }
+  - { id: e, text: "Verificar se um valor padrão foi gravado na coluna Region na fonte" }
+explanation:
+  correct: "Categorias dominantes e valores discrepantes precisam de confirmação contra o comportamento da fonte e a realidade do negócio antes de qualquer decisão de limpeza."
+  wrong:
+    a: "Fazer a média sem notar a distorção representa mal os pedidos típicos."
+    b: "Renomear uma coluna não muda sua distribuição de valores."
+    d: "Excluir valores grandes sem verificar pode remover vendas realmente grandes."

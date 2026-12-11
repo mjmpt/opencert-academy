@@ -1,0 +1,16 @@
+id: pl300-q-0039
+exam: pl-300
+lang: zh-hant
+scenario: "佔總計比度量值必須在分母忽略 Region 切片器，同時保留 Year 切片器。"
+question: "請補全樣式：CALCULATE(SUM(FactOrders[Amount]), ____(DimCustomer[Region]))"
+options:
+  - { id: a, text: "SELECTEDVALUE" }
+  - { id: b, text: "ALL" }
+  - { id: c, text: "VALUES" }
+  - { id: d, text: "FILTER" }
+explanation:
+  correct: "對 Region 資料行使用 ALL，只在 CALCULATE 內清除該資料行的篩選，Year 等其他切片器仍有效。"
+  wrong:
+    a: "SELECTEDVALUE 傳回單一選取的值，而非清除篩選。"
+    c: "VALUES 傳回可見成員，而非清除篩選。"
+    d: "FILTER 傳回已篩選的資料表，不是此處的清除篩選樣式。"

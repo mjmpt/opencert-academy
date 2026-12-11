@@ -1,0 +1,31 @@
+id: encor-q-0004
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A branch opens its inventory application in a regional cloud service. Local users need fast access to that service, while headquarters finance systems still require central inspection. The branch has a routed local network and one broadband circuit."
+question: "Which egress principle best fits the branch design?"
+options:
+  - { id: a, text: "Force cloud application traffic through headquarters because central inspection must apply to every packet" }
+  - { id: b, text: "Select egress per application, using direct regional breakout for approved cloud services and central paths for regulated finance traffic" }
+  - { id: c, text: "Replace local routing with a stretched headquarters VLAN so cloud traffic inherits headquarters policy automatically" }
+  - { id: d, text: "Disable local internet access at branches because cloud applications invalidate campus tiers" }
+answer: [b]
+explanation:
+  correct: "Cloud connected design chooses the exit path per application sensitivity. Approved cloud services can break out regionally while regulated traffic follows the central inspected path."
+  wrong:
+    a: "Centralizing every flow adds latency and backhaul cost and contradicts direct cloud access goals."
+    c: "Stretching a VLAN across sites does not create cloud egress policy and enlarges the broadcast domain."
+    d: "Local tiers remain for campus forwarding. Cloud egress is an edge decision and does not remove campus design."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323
+    title: "IEEE 802.1Q-2022, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["802.1Q-2022"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

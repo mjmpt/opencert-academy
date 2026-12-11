@@ -1,0 +1,16 @@
+id: pl300-q-0084
+exam: pl-300
+lang: fr
+scenario: "Un espace de travail consommant de grandes ressources de capacité a besoin que ses performances et fonctionnalités soient liées à la capacité financée."
+question: "Quelle action d'administration assigne cette intention ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Affecter l'espace de travail à la capacité Fabric prévue" }
+  - { id: b, text: "Ajouter un signet au rapport de capacité" }
+  - { id: c, text: "Renommer l'espace de travail" }
+  - { id: d, text: "Activer une mise en page téléphone" }
+explanation:
+  correct: "L'affectation de capacité sur l'espace de travail détermine les ressources et les fonctionnalités disponibles pour ses éléments."
+  wrong:
+    b: "Les signets sont des vues de rapport et n'affectent aucune capacité."
+    c: "Renommer ne modifie pas l'adossement en capacité."
+    d: "La mise en page téléphone est une conception de présentation dans Desktop."

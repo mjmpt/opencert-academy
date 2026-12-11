@@ -1,0 +1,31 @@
+id: pmle-q-0013
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Before training, an engineer profiles a lending table and finds applications and customers at different grains in two source tables."
+question: "Why must grain be settled before joining for training?"
+options:
+  - { id: a, text: "BigQuery requires all tables to share one grain" }
+  - { id: b, text: "Grain affects only query cost, not correctness" }
+  - { id: c, text: "Joins across grains can duplicate rows and inflate labels" }
+  - { id: d, text: "Labels are grain independent by definition" }
+answer: [c]
+explanation:
+  correct: "Joining an application grain table to a customer grain table without care duplicates rows and distorts training and evaluation."
+  wrong:
+    a: "Mixed grain sources are normal, the join design must handle them."
+    b: "Grain affects correctness of rows and labels, not only cost."
+    d: "Label meaning depends on the row unit being predicted."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["BigQuery overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

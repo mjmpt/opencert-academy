@@ -1,0 +1,16 @@
+id: pl300-q-0030
+exam: pl-300
+lang: it
+scenario: "Filtrare Product Category su Bikes cambia l'elemento visivo tabellare, ma un totale in scheda resta relativo all'intera azienda. La misura della scheda somma una colonna archiviata sull'estratto piatto."
+question: "Quale errore di livello spiega la scheda? (Ne scelga uno.)"
+options:
+  - { id: a, text: "I nomi dei mesi necessitano di una colonna di ordinamento" }
+  - { id: b, text: "La pagina necessita di un segnalibro" }
+  - { id: c, text: "L'elemento visivo della scheda è troppo piccolo" }
+  - { id: d, text: "Una colonna archiviata non può rispondere ai filtri dello slicer; il totale appartiene a una misura sulle righe dei fatti raggiunte tramite relazioni" }
+explanation:
+  correct: "Le colonne archiviate ignorano il contesto di filtro, mentre le misure sui fatti rispondono ai filtri delle dimensioni che arrivano tramite relazioni."
+  wrong:
+    a: "L'ordinamento dei mesi non spiega l'ignoranza di un filtro di categoria."
+    b: "I segnalibri presentano stati salvati e non calcolano totali."
+    c: "La dimensione dell'elemento visivo non controlla il comportamento di filtro delle misure."

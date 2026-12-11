@@ -1,0 +1,35 @@
+id: pde-q-0004
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A contract requires the company to hold its own encryption keys for a vendor bucket so it can revoke readable access by disabling the key. Raw transcripts must expire in ninety days."
+question: "Which pair of settings meets the contract?"
+options:
+  - { id: a, text: "No encryption plus bucket versioning for ninety days" }
+  - { id: b, text: "Customer managed keys plus permanent retention lock on every object" }
+  - { id: c, text: "Google managed keys plus manual deletion tickets" }
+  - { id: d, text: "Customer managed encryption keys plus a lifecycle rule deleting objects after ninety days" }
+answer: [d]
+explanation:
+  correct: "CMEK puts key control with the company, and an automatic lifecycle delete rule enforces the ninety day expiry."
+  wrong:
+    a: "Unencrypted storage fails the contract, and versioning extends rather than limits retention."
+    b: "A permanent lock conflicts with the ninety day deletion duty."
+    c: "Google managed keys do not give the company key revocation control, and manual tickets are unreliable."
+sources:
+  - url: https://cloud.google.com/kms/docs/concepts
+    title: "Cloud Key Management Service concepts (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Key Management Service"]
+  - url: https://cloud.google.com/storage/docs/lifecycle
+    title: "Object lifecycle management (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

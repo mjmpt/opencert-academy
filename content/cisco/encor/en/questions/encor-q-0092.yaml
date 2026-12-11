@@ -1,0 +1,31 @@
+id: encor-q-0092
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An ACL begins with permit ip any any, followed by a specific deny for guest traffic to the management network. Guest management probes still pass and the deny statement shows zero hits."
+question: "Which ACL evaluation rule explains the result?"
+options:
+  - { id: a, text: "First match wins, so the broad permit at the top makes the later specific deny unreachable" }
+  - { id: b, text: "Implicit deny runs before explicit statements, so order never affects ACL outcomes" }
+  - { id: c, text: "Standard ACLs ignore sequence numbers and evaluate the longest prefix first" }
+  - { id: d, text: "Hit counters only increment on deny statements when logging is enabled" }
+answer: [a]
+explanation:
+  correct: "ACLs evaluate sequentially until the first match. A broad permit placed before a specific deny shadows the deny completely."
+  wrong:
+    b: "Implicit deny is the final unmatched outcome, not the first evaluation step."
+    c: "Sequence order governs evaluation. Prefix length does not reorder standard ACL statements."
+    d: "Hit counters increment on matches for permit and deny statements without requiring logging."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8519.txt
+    title: "RFC 8519, YANG Data Model for Access Control Lists (IETF)"
+    checked: 2026-12-10
+    expect: ["Access Control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

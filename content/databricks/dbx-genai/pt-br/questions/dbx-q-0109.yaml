@@ -1,0 +1,16 @@
+id: dbx-q-0109
+exam: dbx-genai
+lang: pt-br
+scenario: "Experimentos em notebook chamam um provedor diretamente com uma chave colada em células."
+question: "Qual falha de governança decorre de chamadas diretas de provedor em notebook?"
+options:
+  - { id: a, text: "Construa e opere infraestrutura de Model Serving para uma tarefa padrão gerenciada de chat" }
+  - { id: b, text: "Chame provedores externos de notebooks com chaves literais para cada experimento" }
+  - { id: c, text: "Presuma que qualquer endpoint de fundação acessível é intercambiável sem sondas" }
+  - { id: d, text: "Roteie modelos gerenciados por endpoints Foundation Model API e artefatos próprios por serviço personalizado" }
+explanation:
+  correct: "Propriedade decide o caminho de serviço. Capacidade gerenciada de fundação é consumida por endpoints governados, artefatos da equipe servem como endpoints personalizados e sondas ainda selecionam qual modelo gerenciado fica à frente do serviço."
+  wrong:
+    a: "Operar serviço para uma tarefa gerenciada gasta esforço que a plataforma já fornece."
+    b: "Chaves literais contornam permissões de endpoint, atribuição de uso e governança de espaço de trabalho."
+    c: "Modelos gerenciados diferem em formatos, idiomas, ferramentas, latência e custo por pedido."

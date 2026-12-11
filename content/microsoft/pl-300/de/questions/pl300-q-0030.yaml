@@ -1,0 +1,16 @@
+id: pl300-q-0030
+exam: pl-300
+lang: de
+scenario: "Das Filtern von Product Category auf Bikes verändert das Tabellenvisual, aber eine Kartensumme bleibt unternehmensweit. Das Karten-Measure summiert eine gespeicherte Spalte auf dem flachen Auszug."
+question: "Welcher Schichtfehler erklärt die Karte? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Monatsnamen benötigen eine Sortierspalte" }
+  - { id: b, text: "Die Seite benötigt ein Lesezeichen" }
+  - { id: c, text: "Das Kartenvisual ist zu klein" }
+  - { id: d, text: "Eine gespeicherte Spalte kann nicht auf Slicer-Filter reagieren, die Summe gehört in ein Measure über Faktzeilen, die über Beziehungen erreicht werden" }
+explanation:
+  correct: "Gespeicherte Spalten ignorieren den Filterkontext, während Measures über den Fakt auf Dimensionsfilter reagieren, die über Beziehungen eintreffen."
+  wrong:
+    a: "Die Monatssortierung erklärt nicht, warum ein Kategoriefilter ignoriert wird."
+    b: "Lesezeichen präsentieren gespeicherte Zustände und berechnen keine Summen."
+    c: "Die Visual-Größe steuert das Filterverhalten von Measures nicht."

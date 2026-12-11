@@ -1,0 +1,16 @@
+id: sscp-q-0107
+exam: isc2-sscp
+lang: es
+scenario: "Una regla amplia de permiso se sitúa encima de reglas de denegación en un firewall de zona. Las pruebas muestran que el tráfico prohibido aún pasa."
+question: "¿Qué propiedad de regla causa el fallo?"
+options:
+  - { id: a, text: "El firewall tiene una interfaz de gestión" }
+  - { id: b, text: "El registro de reglas está activado" }
+  - { id: c, text: "El orden de primera coincidencia permite que el permiso amplio decida antes de alcanzar las denegaciones" }
+  - { id: d, text: "La inspección con estado está activa" }
+explanation:
+  correct: "La evaluación de ACL suele detenerse en la primera coincidencia, por lo que el orden y la amplitud deciden los resultados antes que las denegaciones posteriores."
+  wrong:
+    a: "Las interfaces de gestión no causan la coincidencia de paquetes."
+    b: "El registro anota decisiones pero no reordena las coincidencias."
+    d: "El seguimiento de estado no cura un permiso temprano demasiado amplio."

@@ -1,0 +1,16 @@
+id: pl300-q-0004
+exam: pl-300
+lang: zh-hant
+scenario: "某報表使用近即時的營運值，必須在視覺效果渲染的當下反映來源。資料量大到無法匯入。"
+question: "請補全模式名稱：該報表使用 ____ 儲存，讓每個視覺效果即時查詢來源。"
+options:
+  - { id: a, text: "Import" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Live connection" }
+  - { id: d, text: "Composite based" }
+explanation:
+  correct: "DirectQuery 會將視覺效果查詢即時送至來源，而非讀取匯入的副本，這符合時效性與規模需求。"
+  wrong:
+    a: "Import 讀取的是上次重新整理的複製快照，而非即時值。"
+    c: "即時連線呈現的是遠端語意模型，而非逐視覺效果查詢此來源。"
+    d: "Composite 不是此處所問的逐資料表即時模式名稱。"

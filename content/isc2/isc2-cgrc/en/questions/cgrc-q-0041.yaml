@@ -1,0 +1,31 @@
+id: cgrc-q-0041
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Design standards and operating logs are filed together unlabeled. Well written standards are presented as proof controls operated all year. What evidence error is present?"
+question: "What error mixes design proof with operating proof?"
+options:
+  - { id: a, text: "Design artifacts prove intent, operation needs period operating records" }
+  - { id: b, text: "Too much evidence provided" }
+  - { id: c, text: "Assessor confusion about filing" }
+  - { id: d, text: "Standards should never be shown" }
+answer: [a]
+explanation:
+  correct: "Evidence class must match assertion type. Standards prove expected state, dated logs and tickets prove operation during the period."
+  wrong:
+    b: "Volume is not the defect, misclassification is."
+    c: "Labeling resolves the confusion assessors legitimately raise."
+    d: "Design evidence is necessary for design claims."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

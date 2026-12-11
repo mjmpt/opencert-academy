@@ -1,0 +1,16 @@
+id: pl300-q-0025
+exam: pl-300
+lang: pt-br
+scenario: "A atualização incremental precisa de dois parâmetros de data do Power Query com nomes reservados."
+question: "Digite o primeiro nome de parâmetro exatamente: ____Start"
+options:
+  - { id: a, text: "Window" }
+  - { id: b, text: "Refresh" }
+  - { id: c, text: "Slice" }
+  - { id: d, text: "Range" }
+explanation:
+  correct: "RangeStart é um dos dois nomes de parâmetro reservados e sensíveis à caixa que as políticas de atualização incremental exigem."
+  wrong:
+    a: "WindowStart não é o nome de parâmetro reservado."
+    b: "RefreshStart não é o nome de parâmetro reservado."
+    c: "SliceStart não é o nome de parâmetro reservado."

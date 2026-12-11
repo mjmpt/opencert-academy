@@ -1,0 +1,31 @@
+id: sap-q-0107
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Application servers are replaced by Auto Scaling during incidents, taking their local logs with them. Investigators cannot reconstruct requests after the fact."
+question: "Where must application logs be shipped by design?"
+options:
+  - { id: a, text: "To a file on the surviving office server" }
+  - { id: b, text: "Centralised to CloudWatch Logs with structured fields and correlation identifiers, retained per investigation needs" }
+  - { id: c, text: "Nowhere, because metrics replace logs entirely" }
+  - { id: d, text: "Into the next instance launch template user data" }
+answer: [b]
+explanation:
+  correct: "Central log shipping survives instance replacement and makes cross fleet structured queries with correlation identifiers possible."
+  wrong:
+    a: "Office server files depend on manual collection and miss replaced instances."
+    c: "Metrics summarise behaviour but cannot reconstruct individual request events."
+    d: "User data is a bootstrap script location, not a log store."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+    title: "What is CloudWatch Logs (AWS)"
+    checked: 2026-12-10
+    expect: ["cloudwatch logs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

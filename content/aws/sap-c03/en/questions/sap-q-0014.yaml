@@ -1,0 +1,31 @@
+id: sap-q-0014
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team wants to replace the underlying Bedrock model. Marketing claims suggest better quality, but nobody has measured the effect on citations, refusals or harmful output."
+question: "What is the correct promotion process?"
+options:
+  - { id: a, text: "Promote immediately and monitor user complaints for a week" }
+  - { id: b, text: "Run a fixed evaluation set covering accuracy, citation, refusal and safety cases on staging, compare with the incumbent, and keep the prior configuration for rollback" }
+  - { id: c, text: "Ask the model itself which version it prefers" }
+  - { id: d, text: "Replace the model only in the prompt text so rollback is a documentation change" }
+answer: [b]
+explanation:
+  correct: "A fixed evaluation set makes model change measurable, and retaining the prior configuration gives a tested rollback path."
+  wrong:
+    a: "Complaint monitoring detects harm after customers experience it and lacks controlled comparisons."
+    c: "Model self preference is not an evaluation method."
+    d: "Changing prompt text without version control still lacks measurement and a tested rollback."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+    title: "Amazon Bedrock overview (AWS)"
+    checked: 2026-12-10
+    expect: ["bedrock"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

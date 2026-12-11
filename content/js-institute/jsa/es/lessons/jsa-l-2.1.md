@@ -1,0 +1,85 @@
+---
+id: jsa-l-2.1
+exam: jsa
+lang: es
+title: "Declarar clases con constructores, campos y métodos"
+summary: "Declare clases con constructores y campos públicos, defina métodos de instancia y cree instancias correctamente con new."
+---
+
+## Escenario
+
+Un módulo de facturación pasa de funciones constructoras a clases para que las reglas de validación se vean en una sola declaración. El primer borrador declara un constructor que fija un saldo, un método deposit y un campo para el titular. Las instancias creadas sin new fallan en ejecución, lo que el equipo trata al principio como defecto de la clase. Un segundo borrador inicializa un campo en el constructor y como campo de clase a la vez, y el valor final depende del orden de declaración. El ticket exige una declaración de clase limpia, con tiempos de inicialización predecibles.
+
+## Lo que necesita saber
+
+### Ideas centrales
+
+**Declaraciones de clase**: Una declaración de clase introduce una función constructora con nombre, con un prototype para sus métodos y una estructura interna definida. Las clases se evalúan en modo estricto y no se elevan como las declaraciones de función, así que usar una clase antes de su declaración en orden de código falla. La forma declarativa se lee como un plano, aunque se construye con la misma maquinaria de prototypes que las funciones constructoras. Indique que las clases son constructoras en modo estricto y no se elevan.
+
+**Constructores en clases**: Un constructor de clase llamado explícitamente constructor se ejecuta cuando new crea una instancia, después de aplicarse las reglas de orden de los campos. Asigna campos mediante this y puede validar parámetros antes de asignar. Una clase sin constructor explícito recibe uno predeterminado, que reenvía argumentos al padre en clases derivadas o no hace nada en clases base. Nombre el constructor como el paso de preparación por instancia para las llamadas con new.
+
+**Campos públicos de clase**: Los campos públicos declarados en el cuerpo de una clase se instalan como propiedades propias en cada instancia durante la construcción. Sus inicializadores corren en orden de declaración en el punto que especifica el lenguaje, y pueden sobrescribir asignaciones del constructor cuando ambos fijan el mismo nombre. El momento de los campos es así parte del contrato de orden, no un detalle menor. Coloque los inicializadores de campo con deliberación, porque corren durante la construcción en orden.
+
+### Cómo encajan las piezas
+
+**Métodos de instancia**: Los métodos declarados en el cuerpo de una clase viven en el prototype, los comparten las instancias y reciben this del receptor de la llamada. Son no enumerables, a diferencia de los métodos añadidos por asignación en estilos antiguos. Llamar un método mediante una instancia sigue la misma regla de receptor que los métodos de objeto, incluidos los fallos al extraer sin bind. Describa los métodos de clase como funciones del prototype compartidas, enlazadas por la forma de llamada.
+
+**Crear instancias con new**: Los constructores de clase lanzan error cuando se llaman sin new, lo que evita las escrituras globales accidentales de las funciones constructoras simples. La expresión new crea la instancia, ejecuta los campos y la lógica del constructor, y produce la instancia. Esa imposición es una ventaja práctica de las clases en código moderno, más allá de la legibilidad. Cree siempre instancias de clase mediante new y espere que las llamadas simples lancen error.
+
+**Expresiones de clase**: Una expresión de clase asignada a una variable crea un valor de clase anónimo o con nombre opcional, usable de las mismas formas. Conviene para factorías que generan una clase desde parámetros. El valor resultante se comporta como una clase declarada una vez creada, incluidos métodos del prototype y la imposición de new. Use expresiones de clase cuando haya que fabricar un valor de clase.
+
+| Miembro de clase | Dónde vive | Se ejecuta cuando |
+|---|---|---|
+| campo | propiedad propia por instancia | durante la construcción |
+| Cuerpo del constructor | asignaciones a this | durante la invocación con new |
+| método | prototype, compartido | al llamar |
+| Miembro estático | en la propia clase | al acceder por la clase |
+
+### Comprobar su comprensión
+
+Un ejercicio fiable de laboratorio: declare una clase con un inicializador de campo que registra una línea, un constructor que registra otra y un método que registra una tercera. Cree una instancia, llame después el método y empareje cada línea con su fase. Las líneas de construcción aparecen durante new, antes de toda llamada a método, y la del método solo al invocarlo. Después fije la misma propiedad desde el campo y desde el constructor, y prediga el superviviente antes de ejecutar el cambio. Ese ejercicio cubre la trampa de orden más probada en declaraciones de clase. Terminar con un intento de llamada simple muestra el TypeError que distingue a los constructores de clase de los antiguos constructores de función en las preguntas de escenario.
+
+Trabaje en orden fijo en cada ejercicio: escriba primero el ejemplo ejecutable más pequeño, prediga la salida antes de ejecutarlo y cambie un detalle cada vez. Las respuestas de JavaScript suelen depender de una sola distinción, como propiedad propia frente a heredada o llamada a método frente a referencia extraída. Aislarla en un script mínimo evita que un ejemplo grande oculte la regla exacta que examina el examen, y le da una comprobación repetible tras cada edición.
+
+## Cómo funciona en la práctica
+
+El campo holder se inicializa primero, el constructor asigna después el titular y el saldo suministrados, y deposit actualiza la instancia mediante this.
+
+```js
+class Account {
+  holder = "unassigned";
+  constructor(holder, balance) {
+    this.holder = holder;
+    this.balance = balance;
+  }
+  deposit(amount) { this.balance += amount; return this.balance; }
+}
+const acct = new Account("Ada", 50);
+console.log(acct.deposit(25), acct.holder);
+```
+
+La llamada a deposit devuelve 75 porque el método corre con acct como receptor y suma a su campo balance propio. La lectura de holder devuelve Ada, lo que muestra que la asignación del constructor venció al inicializador de campo asignado antes durante la construcción. Invertir ese orden en el fuente cambiaría qué valor sobrevive, por lo que el momento de los campos pertenece a las listas de revisión. Crear una instancia sin new lanzaría un TypeError en lugar de producir un objeto usable, protección que falta en las funciones constructoras simples. Los escenarios del examen exploran orden de declaración, inicialización de campos, comportamiento del receptor del método y el requisito de new como hechos separados dentro de una clase breve.
+
+## Errores comunes
+
+- **Llamar una clase sin new.** Los constructores de clase lanzan error en llamadas simples; crear instancias exige el operador new.
+- **Fijar un campo en dos lugares sin conocer el orden.** Inicializadores de campo y asignaciones del constructor corren en momentos definidos, y gana el efecto posterior.
+- **Esperar que las declaraciones de clase se eleven como funciones.** Las clases están en zona muerta temporal antes de su declaración y lanzan error si se usan pronto.
+- **Extraer métodos de clase esperando conservar el receptor.** Los métodos ordinarios del prototype aún dependen del receptor de la llamada.
+- **Confundir un valor de clase con una instancia.** La declaración crea una función constructora; new crea las instancias con datos.
+
+## Enfoque del examen
+
+- Trace el orden de inicialización de campos en relación con asignaciones del constructor para la misma propiedad.
+- Indique que los métodos de clase viven en el prototype y no son enumerables.
+- Prediga el error cuando se llama una clase sin new.
+- Explique qué hace un constructor predeterminado en una clase base y en una derivada.
+
+## Resumen
+
+- **Declaraciones de clase**: Indique que las clases son constructoras en modo estricto y no se elevan.
+- **Constructores en clases**: Nombre el constructor como el paso de preparación por instancia para las llamadas con new.
+- **Campos públicos de clase**: Coloque los inicializadores de campo con deliberación, porque corren durante la construcción en orden.
+- **Métodos de instancia**: Describa los métodos de clase como funciones del prototype compartidas, enlazadas por la forma de llamada.
+- **Crear instancias con new**: Cree siempre instancias de clase mediante new y espere que las llamadas simples lancen error.
+- **Expresiones de clase**: Use expresiones de clase cuando haya que fabricar un valor de clase.

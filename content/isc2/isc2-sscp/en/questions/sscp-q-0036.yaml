@@ -1,0 +1,31 @@
+id: sscp-q-0036
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A stolen password database uses fast unsalted hashes. Attackers recover many reusable passwords within days."
+question: "Which storage design failure occurred?"
+options:
+  - { id: a, text: "Passwords were too long for users to type" }
+  - { id: b, text: "Fast unsalted hashing suited offline guessing instead of slow salted password hashing" }
+  - { id: c, text: "The database was encrypted at rest" }
+  - { id: d, text: "Users were trained to report phishing" }
+answer: [b]
+explanation:
+  correct: "Password storage needs slow salted adaptive functions so stolen hashes resist offline guessing."
+  wrong:
+    a: "Typing burden does not explain mass recovery from stolen fast hashes."
+    c: "Storage encryption does not protect passwords after database disclosure."
+    d: "Phishing training does not make fast hashes safe for storage."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    title: "NIST SP 800-63B, Digital Identity Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

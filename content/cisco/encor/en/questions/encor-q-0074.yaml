@@ -1,0 +1,31 @@
+id: encor-q-0074
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Operations needs continuous delay, jitter and loss evidence between a branch and headquarters over an afternoon. A single manual ping during a quiet moment repeatedly looks normal."
+question: "Which IP SLA pattern meets the need?"
+options:
+  - { id: a, text: "One ICMP echo operation executed once during ticket creation" }
+  - { id: b, text: "SNMP polling of interface names without scheduled probe operations" }
+  - { id: c, text: "Scheduled IP SLA operations from branch to headquarters recording success, delay and loss over time" }
+  - { id: d, text: "Traceroute executed repeatedly by users because stored hop stars equal scheduled measurements" }
+answer: [c]
+explanation:
+  correct: "Scheduled IP SLA probes accumulate timestamped path statistics during the complaint window, including spikes a single quiet test misses."
+  wrong:
+    a: "One manual probe cannot characterize afternoon patterns or averages."
+    b: "Interface polling shows device counters, not synthetic path delay and loss measurements."
+    d: "Manual traceroute lacks scheduled operation storage and consistent source, target and threshold definitions."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5357.txt
+    title: "RFC 5357, A Two-Way Active Measurement Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Two-Way Active Measurement Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

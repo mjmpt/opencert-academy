@@ -1,0 +1,31 @@
+id: encor-q-0053
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A measurement network requires sub microsecond synchronization to a grandmaster clock for coordinated sensors. Ordinary enterprise NTP accuracy is insufficient for the control application."
+question: "Which protocol concept fits the requirement?"
+options:
+  - { id: a, text: "PAT overload, because port translation timestamps sensor packets precisely" }
+  - { id: b, text: "HSRP timers, because standby hellos synchronize clocks across gateways" }
+  - { id: c, text: "SNMP polling, because manager polls can set device clocks to nanosecond accuracy" }
+  - { id: d, text: "PTP under IEEE 1588 with grandmaster selection and timestamp corrections for path delay" }
+answer: [d]
+explanation:
+  correct: "PTP is designed for precision synchronization with a grandmaster, best master selection and delay corrections. That model targets accuracy far beyond general enterprise NTP use."
+  wrong:
+    a: "PAT translates address and port fields. It provides no clock synchronization service."
+    b: "First hop timers control gateway roles, not precision clock distribution."
+    c: "SNMP reads and sets management objects in specified contexts. Precision time sync is the PTP protocol role here."
+sources:
+  - url: https://standards.ieee.org/ieee/1588/6825/
+    title: "IEEE 1588-2019, Precision Clock Synchronization Protocol (IEEE)"
+    checked: 2026-12-10
+    expect: ["Precision Clock Synchronization Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

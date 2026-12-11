@@ -1,0 +1,31 @@
+id: pde-q-0034
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Shared workers on a cluster read and write common files through file paths, while analysts later scan the results. The team proposes storing everything as warehouse tables for the workers."
+question: "What is wrong with the proposal?"
+options:
+  - { id: a, text: "Workers should read from transactional tables directly" }
+  - { id: b, text: "Workers need managed file semantics such as Filestore for shared files, separate from later analytical storage" }
+  - { id: c, text: "Nothing, warehouses provide POSIX file semantics" }
+  - { id: d, text: "Files should be stored only as session keys" }
+answer: [b]
+explanation:
+  correct: "Shared file workloads need file system semantics, and analytical landing can happen afterwards into the warehouse."
+  wrong:
+    a: "Transactional tables do not replace file semantics for many workers."
+    c: "BigQuery tables do not present a shared POSIX file system to workers."
+    d: "Session key stores do not serve file path workloads."
+sources:
+  - url: https://cloud.google.com/filestore/docs/overview
+    title: "Filestore overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Filestore"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

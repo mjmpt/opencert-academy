@@ -1,0 +1,16 @@
+id: sscp-q-0127
+exam: isc2-sscp
+lang: es
+scenario: "Una persona analista quiere abrir un adjunto sospechoso de factura en una estación de trabajo normal de oficina para observar el comportamiento con rapidez."
+question: "¿Qué método de análisis se requiere en su lugar?"
+options:
+  - { id: a, text: "Ejecútelo en el servidor de finanzas fuera de horario" }
+  - { id: b, text: "Ábralo voluntariamente en producción para ahorrar tiempo" }
+  - { id: c, text: "Análisis estático y dinámico dentro de un sandbox aislado con comportamiento monitorizado" }
+  - { id: d, text: "Reenvíelo a todo el personal para pedir opiniones" }
+explanation:
+  correct: "Las muestras se analizan solo en entornos aislados monitorizados, nunca ejecutándolas en sistemas de producción."
+  wrong:
+    a: "Ejecutar en servidor pone en peligro datos y servicios de producción."
+    b: "Ejecutar por curiosidad arriesga la máquina de la analista y el entorno."
+    d: "La ejecución colectiva multiplica la exposición."

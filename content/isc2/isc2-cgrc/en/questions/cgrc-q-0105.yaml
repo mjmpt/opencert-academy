@@ -1,0 +1,31 @@
+id: cgrc-q-0105
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Leadership wants the final report to overstate assurance by removing sampling limits for a customer win. What must the assessment lead preserve?"
+question: "What must final reports never remove for audience comfort?"
+options:
+  - { id: a, text: "Assurance limits, dissent and evidence based rationale" }
+  - { id: b, text: "Sampling limits and contested contexts" }
+  - { id: c, text: "Customer friendly summaries" }
+  - { id: d, text: "Executive brevity" }
+answer: [a]
+explanation:
+  correct: "Reliance rests on knowing what was sampled, contested and limited. Comfort edits convert assurance documents into marketing and deserve refusal."
+  wrong:
+    b: "Comfort summaries derive from locked reports, not replacements."
+    c: "Brevity belongs in summaries with limits retained."
+    d: "Removing limits is the defect this scenario tests."
+sources:
+  - url: https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline
+    title: "CGRC certification exam outline (ISC2)"
+    checked: 2026-12-10
+    expect: ["governance, risk and compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: encor-q-0015
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A design review compares a traditional campus with an SD-Access fabric for endpoint movement between buildings. The presenter must state the main discovery difference without discussing brands."
+question: "Which contrast is correct?"
+options:
+  - { id: a, text: "Traditional switches use a central mapping database while fabric edges flood unknown traffic across buildings" }
+  - { id: b, text: "Both designs require spanning tree root election on every access link before hosts can move" }
+  - { id: c, text: "Fabric edges eliminate IP routing between virtual networks and borders" }
+  - { id: d, text: "Traditional learning floods to discover locations while the fabric control plane distributes current endpoint mappings" }
+answer: [d]
+explanation:
+  correct: "Traditional discovery relies on local learning and flooding in Layer 2 domains. Fabric control plane mapping updates endpoint location centrally for forwarding decisions."
+  wrong:
+    a: "The mechanisms are reversed. Fabric mapping replaces much of the flooding discovery model."
+    b: "Spanning tree remains relevant in traditional and legacy segments, not as the fabric endpoint discovery mechanism."
+    c: "Virtual networks still route through fabric and border functions. Mapping changes discovery, not the need for routing."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7348.txt
+    title: "RFC 7348, VXLAN (IETF)"
+    checked: 2026-12-10
+    expect: ["Virtual eXtensible Local Area Network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

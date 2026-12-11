@@ -1,0 +1,31 @@
+id: sscp-q-0084
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Payment rules and client contracts require tested encryption for card paths, approved algorithms and key management evidence, while a project proposes a home grown cipher."
+question: "Which response follows requirements?"
+options:
+  - { id: a, text: "Accept the cipher because staff understand it" }
+  - { id: b, text: "Reject home grown design, specify approved mechanisms and demand custody evidence" }
+  - { id: c, text: "Encrypt only the file names" }
+  - { id: d, text: "Rely on vendor marketing for compliance" }
+answer: [b]
+explanation:
+  correct: "Mandated cryptography must use approved standard mechanisms with testable custody and configuration evidence."
+  wrong:
+    a: "Familiarity does not make custom cryptography safe or compliant."
+    c: "File names are not the protected card data path."
+    d: "Marketing does not satisfy contractual evidence duties."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+    title: "NIST SP 800-131A Rev. 2, Transitioning Cryptographic Algorithms (NIST)"
+    checked: 2026-12-10
+    expect: ["Transitioning the Use of Cryptographic Algorithms and Key Lengths"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

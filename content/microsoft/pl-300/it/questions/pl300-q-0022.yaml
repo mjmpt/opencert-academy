@@ -1,0 +1,16 @@
+id: pl300-q-0022
+exam: pl-300
+lang: it
+scenario: "In M, un passaggio di unione aggiunge una colonna di ricerca annidata da una tabella corrispondente, da espandere in seguito."
+question: "Completi il nome della funzione: Table.____ crea quella colonna annidata unendo sulle colonne chiave."
+options:
+  - { id: a, text: "Combine" }
+  - { id: b, text: "NestJoin" }
+  - { id: c, text: "Join" }
+  - { id: d, text: "Merge" }
+explanation:
+  correct: "Table.NestedJoin esegue il passaggio di unione che produce la colonna di ricerca annidata espansa successivamente."
+  wrong:
+    a: "Table.Combine aggiunge le tabelle anziché unirle su chiavi."
+    c: "Table.Join unisce due tabelle direttamente in un'unica tabella; non crea la colonna di ricerca annidata richiesta qui."
+    d: "Merge queries è il nome del comando dell'interfaccia utente, non la funzione Table qui chiamata."

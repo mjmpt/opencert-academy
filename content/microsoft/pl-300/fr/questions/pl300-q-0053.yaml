@@ -1,0 +1,16 @@
+id: pl300-q-0053
+exam: pl-300
+lang: fr
+scenario: "Une colonne de pourcentages additionnée par défaut fait dépasser 100 pour cent à un visuel de taux de remise."
+question: "Quelle est la correction durable ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Utiliser une mesure de ratio construite avec DIVIDE afin que la logique voyage vers chaque visuel" }
+  - { id: b, text: "Trier le visuel par ordre décroissant" }
+  - { id: c, text: "Changer la palette de couleurs du graphique" }
+  - { id: d, text: "Réduire la taille de police sur le visuel" }
+explanation:
+  correct: "Les mesures de ratio portent une logique d'agrégation correcte dans chaque visuel, tandis que les sommes de colonnes par défaut corrompent les colonnes de pourcentages."
+  wrong:
+    b: "Le tri modifie l'ordre, et non les valeurs de pourcentages additionnées."
+    c: "La palette modifie uniquement la présentation."
+    d: "La taille de police ne modifie pas la logique d'agrégation."

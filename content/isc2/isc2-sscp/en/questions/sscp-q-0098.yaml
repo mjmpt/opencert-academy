@@ -1,0 +1,31 @@
+id: sscp-q-0098
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Host A is 192.168.30.44 with mask 255.255.255.0. Host B is 192.168.20.10. A gateway is 192.168.30.1."
+question: "How does A reach B?"
+options:
+  - { id: a, text: "By broadcast because switches learn MAC addresses" }
+  - { id: b, text: "By DNS translation without IP routing" }
+  - { id: c, text: "Directly because both use private addresses" }
+  - { id: d, text: "Through its gateway, because B is on a different IP network requiring routing" }
+answer: [d]
+explanation:
+  correct: "Different subnets require a router, reached via the local default gateway."
+  wrong:
+    a: "Broadcasts stay inside a broadcast domain and do not cross routers."
+    b: "Names resolve addresses but packets still need routed delivery."
+    c: "Private ranges still separate into distinct subnets."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

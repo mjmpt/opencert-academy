@@ -1,0 +1,35 @@
+id: dbx-q-0111
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Queries slow under load although index content and freshness look correct."
+question: "Which component owns the interactive latency symptom under load?"
+options:
+  - { id: a, text: "Treat Vector Search and AI Search as separate products needing separate designs" }
+  - { id: b, text: "Scale the search endpoint to fix stale passages after source updates" }
+  - { id: c, text: "Separate endpoint capacity, index content, embedding ownership, and source governance as components" }
+  - { id: d, text: "Rebuild indexes to fix query latency caused by insufficient endpoint capacity" }
+answer: [c]
+explanation:
+  correct: "Endpoints serve queries, indexes hold vectors and synced columns, embedding models define vector space, and source tables own governed content. AI Search was formerly Vector Search within the same component model."
+  wrong:
+    a: "The names are document generations for one family, not two competing component models."
+    b: "Endpoint capacity cannot refresh index content whose sync or source is stale."
+    d: "Index rebuilds change content structures, not the serving capacity answering queries."
+sources:
+  - url: https://docs.databricks.com/aws/en/ai-search/ai-search
+    title: "Databricks AI Search (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Databricks AI Search", "Delta Sync Index"]
+  - url: https://docs.databricks.com/aws/en/ai-search/create-ai-search
+    title: "Create AI Search endpoints and indexes (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Create AI Search endpoints and indexes", "Delta Sync Index"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

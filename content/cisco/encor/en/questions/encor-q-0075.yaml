@@ -1,0 +1,31 @@
+id: encor-q-0075
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "IP SLA ICMP echo statistics show 47 successes, 2 failures and round trip times averaging 48 ms with a 96 ms maximum during user complaints. The provider claims the path is stable because one later ping succeeded."
+question: "Which interpretation is correct?"
+options:
+  - { id: a, text: "Two failures prove total outage for the entire window" }
+  - { id: b, text: "Maximum values are irrelevant because averages always describe user experience fully" }
+  - { id: c, text: "One later ping invalidates scheduled samples from the complaint period" }
+  - { id: d, text: "Scheduled samples support intermittent path degradation during the window and outweigh a single quiet ping" }
+answer: [d]
+explanation:
+  correct: "Timestamped operation results with failures and delay spikes align with intermittent complaints. A later quiet ping does not erase window evidence."
+  wrong:
+    a: "Most probes succeeded. The pattern is degradation and intermittent loss, not a continuous outage."
+    b: "Maximum spikes explain stalls users felt, so they are diagnostically relevant beside averages."
+    c: "Scheduled evidence from the complaint window has stronger temporal value than one later manual test."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2330.txt
+    title: "RFC 2330, Framework for IP Performance Metrics (IETF)"
+    checked: 2026-12-10
+    expect: ["Framework for IP Performance Metrics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

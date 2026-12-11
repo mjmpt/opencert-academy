@@ -1,0 +1,31 @@
+id: cgrc-q-0099
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Owner responses correct three factual errors with period evidence. Ratings for those items change with rationale noted. What rule permits the change?"
+question: "When may final ratings change after owner response?"
+options:
+  - { id: a, text: "When owners strongly disagree" }
+  - { id: b, text: "When leadership requests closure" }
+  - { id: c, text: "Only on qualifying evidence documented against fixed criteria" }
+  - { id: d, text: "When reports need better optics" }
+answer: [c]
+explanation:
+  correct: "Adjudication moves ratings on evidenced corrections. Pressure, optics and disagreement without proof leave ratings standing."
+  wrong:
+    a: "Disagreement is recorded, it does not change evidence weight."
+    b: "Leadership preference cannot amend period facts."
+    d: "Optics are the failure adjudication exists to prevent."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: jncis-q-0047
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A neighbour is stuck in Loading. Database Description exchange completed, but requested LSAs never arrive in full."
+question: "Which packet exchange is stalling?"
+options:
+  - { id: a, text: "Hello discovery" }
+  - { id: b, text: "OPEN negotiation" }
+  - { id: c, text: "Link State Request and the LSAs it pulls" }
+  - { id: d, text: "BFD control packets" }
+answer: [c]
+explanation:
+  correct: "Loading follows header exchange: the router requests missing LSAs with Link State Request packets and waits for Link State Updates. A stall there points at flooding, MTU for updates, or database inconsistency, not hello discovery."
+  wrong:
+    a: "Hello faults stall discovery before 2-Way, not in Loading."
+    b: "OPEN is a BGP message, not an OSPF packet."
+    d: "BFD is a separate failure detection protocol bound to adjacencies."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-12-10
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

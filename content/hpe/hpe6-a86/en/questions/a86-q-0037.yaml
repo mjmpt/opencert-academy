@@ -1,0 +1,31 @@
+id: a86-q-0037
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.11]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A desk port must serve one PC in the staff VLAN with untagged traffic. The uplink to the core must carry staff, voice and guest VLANs tagged."
+question: "Which port configuration pair is correct?"
+options:
+  - { id: a, text: "Access mode with the staff VLAN on the desk port, trunk mode with the allowed VLAN list on the uplink" }
+  - { id: b, text: "Trunk mode on the desk port and access mode on the uplink" }
+  - { id: c, text: "Routed mode on both ports with no VLAN decisions" }
+  - { id: d, text: "Native VLAN assignment on the desk port with no access VLAN" }
+answer: [a]
+explanation:
+  correct: "Access ports carry one untagged VLAN for endpoints. Trunk ports carry many tagged VLANs plus the native VLAN, which is the switch to switch pattern."
+  wrong:
+    b: "Reversing the modes would tag PC traffic unexpectedly and leave the uplink with one untagged VLAN only."
+    c: "Routed ports terminate VLANs for point to point links and are not the desk access pattern."
+    d: "A native VLAN belongs on trunks and carries no ordinary user traffic."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

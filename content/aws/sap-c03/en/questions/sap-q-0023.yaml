@@ -1,0 +1,31 @@
+id: sap-q-0023
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A producer wants cloud transcoding on 50 TB of new footage. Sending raw footage to the cloud for processing and returning intermediates consumes most of the week link capacity."
+question: "Which placement redesign reduces repeated wide area movement?"
+options:
+  - { id: a, text: "Increase daytime link priority for transcoding traffic" }
+  - { id: b, text: "Store the S3 copy once in AWS and run transcoding beside that copy, returning only finished derivatives" }
+  - { id: c, text: "Transcode repeatedly on premises and upload every intermediate version" }
+  - { id: d, text: "Compress intermediates with larger video files to save rounds trips" }
+answer: [b]
+explanation:
+  correct: "Moving processing to the data avoids repeated movement of raw and intermediate files, leaving only finished derivatives to cross the link."
+  wrong:
+    a: "Priority scheduling does not remove the volume that must cross the link."
+    c: "Repeated on premises transcoding plus uploads preserves the expensive movement pattern."
+    d: "Larger files increase transfer volume rather than reducing trips."
+sources:
+  - url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+    title: "What is AWS DataSync (AWS)"
+    checked: 2026-12-10
+    expect: ["datasync"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

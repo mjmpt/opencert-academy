@@ -1,0 +1,16 @@
+id: pl300-q-0016
+exam: pl-300
+lang: zh-hans
+scenario: "加载器必须标记 Amount 转换失败的行，而不停掉整体刷新。"
+question: "补全 M 表达式模式：每个 ____ Value.Is(_, type number) otherwise false 给出逐行有效标志。"
+options:
+  - { id: a, text: "try" }
+  - { id: b, text: "each" }
+  - { id: c, text: "trye" }
+  - { id: d, text: "catch" }
+explanation:
+  correct: "try 表达式评估转换测试，并返回 otherwise 结果，而不是抛出错误行。"
+  wrong:
+    b: "each 在此模式中已经是行迭代器关键字，不是错误防护。"
+    c: "trye 不是 M 关键字。"
+    d: "catch 不是此模式中的 M 防护关键字。"

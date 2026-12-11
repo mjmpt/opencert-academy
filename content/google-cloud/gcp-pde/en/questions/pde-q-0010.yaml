@@ -1,0 +1,31 @@
+id: pde-q-0010
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One malformed record type fails every attempt and blocks its partition, while support cannot find the bad records later."
+question: "How should the pipeline handle these records?"
+options:
+  - { id: a, text: "Crash the job on the first failure for visibility" }
+  - { id: b, text: "Route them with errors to a dead letter topic or table, alert on growth, and replay after repair" }
+  - { id: c, text: "Retry each record forever until it passes" }
+  - { id: d, text: "Drop them silently to keep the stream clean" }
+answer: [b]
+explanation:
+  correct: "Dead letter handling keeps bad records visible and replayable without blocking the main flow."
+  wrong:
+    a: "Crashing the job punishes every good record for one bad one."
+    c: "Infinite retries on a poison record block progress indefinitely."
+    d: "Silent dropping is data loss with no repair path."
+sources:
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "Pub/Sub overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Pub/Sub"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

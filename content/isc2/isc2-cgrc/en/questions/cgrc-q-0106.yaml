@@ -1,0 +1,31 @@
+id: cgrc-q-0106
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A corrective register lists fourteen fixes, five without owners and several without dates. Leadership asks whether risk is falling. What is the assessment?"
+question: "What does an ownerless dateless register document?"
+options:
+  - { id: a, text: "Team commitment across programs" }
+  - { id: b, text: "Intentions, not managed risk reduction" }
+  - { id: c, text: "Adequate informal planning" }
+  - { id: d, text: "Proof of future fixes" }
+answer: [b]
+explanation:
+  correct: "POA&M discipline requires named owners, resources, milestones and interim protection per item. Without them the register cannot show risk movement."
+  wrong:
+    a: "Commitment without accountability does not manage risk."
+    c: "Informality is the defect being measured."
+    d: "Future fixes need present plans to be credible."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,17 @@
+id: pl300-q-0027
+exam: pl-300
+lang: fr
+scenario: "L'actualisation d'un jeu de données publié échoue aux étapes de combinaison qui fonctionnaient dans Desktop. Les sources couvrent un entrepôt et un partage de fichiers."
+question: "Quels deux contrôles sont pertinents ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Les signets sont publiés avec le rapport" }
+  - { id: b, text: "Les titres des visuels utilisent de plus petites polices" }
+  - { id: c, text: "Les niveaux de confidentialité sont définis afin que les sources puissent être combinées" }
+  - { id: d, text: "Les informations d'identification du service et l'accessibilité de la passerelle pour chaque source" }
+  - { id: e, text: "La page du rapport possède une mise en page téléphone" }
+explanation:
+  correct: "Le comportement de combinaison dépend des niveaux de confidentialité, et l'actualisation du service dépend des informations d'identification et de l'accessibilité de la passerelle que la réussite dans Desktop ne prouve pas."
+  wrong:
+    a: "Les signets stockent des vues et n'affectent pas la combinaison des sources."
+    b: "Les choix de polices n'affectent pas le comportement des informations d'identification ni de confidentialité des requêtes."
+    e: "La mise en page téléphone est une présentation, sans lien avec les étapes de combinaison de l'actualisation."

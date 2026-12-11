@@ -1,0 +1,31 @@
+id: a86-q-0077
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A four member uplink LAG carries traffic but total throughput matches one member during peak hours. Physical links all show up."
+question: "Which checks isolate the partial aggregate?"
+options:
+  - { id: a, text: "Aggregate state plus LACP member state with show interface lag and show lacp interfaces on a member" }
+  - { id: b, text: "DHCP scope size on the server VLAN" }
+  - { id: c, text: "Host subnet mask values in the classroom" }
+  - { id: d, text: "Web GUI page refresh counts per port" }
+answer: [a]
+explanation:
+  correct: "Aggregate and member LACP state reveal how many members actually participate and synchronise, separating a partial group from a capacity design limit."
+  wrong:
+    b: "Scope size affects address availability, not aggregate member participation."
+    c: "Host masks affect gateway decisions, not LACP synchronisation state."
+    d: "GUI display choices do not change aggregate membership evidence."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792.txt
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sscp-q-0132
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Engineers demand permanent local administrator rights because approvals are slow, and they share the password to work faster."
+question: "Which endpoint design fix addresses cause?"
+options:
+  - { id: a, text: "Publish the shared administrator password formally" }
+  - { id: b, text: "Standard accounts with fast approved temporary elevation and usable support paths" }
+  - { id: c, text: "Remove endpoint detection from field laptops" }
+  - { id: d, text: "Allow personal cloud storage for exports" }
+answer: [b]
+explanation:
+  correct: "Workable elevation paths remove the operational reason for standing shared privilege while preserving least privilege."
+  wrong:
+    a: "Formalising sharing destroys accountability."
+    c: "Removing detection increases field device blindness."
+    d: "Unmanaged storage extends data exposure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Malware Incident Prevention and Handling for Desktops and Laptops"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

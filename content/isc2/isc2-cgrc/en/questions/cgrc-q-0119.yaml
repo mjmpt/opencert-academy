@@ -1,0 +1,31 @@
+id: cgrc-q-0119
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During authorizer review, questions arrive about interim staffing expiry. The program owner answers from the trace register and logs a condition. Why does this work?"
+question: "What makes authorizer question handling credible?"
+options:
+  - { id: a, text: "Fast informal assurances" }
+  - { id: b, text: "New binders built overnight" }
+  - { id: c, text: "Answers trace to package evidence with decisions recorded" }
+  - { id: d, text: "Selective document sharing" }
+answer: [c]
+explanation:
+  correct: "Trace registers let programs answer from the submitted record and convert answers into recorded conditions. Improvisation undermines the package basis."
+  wrong:
+    a: "Assurance without records repeats submission defects."
+    b: "Overnight binders diverge from the reviewed package."
+    d: "Selective sharing destroys reliance."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

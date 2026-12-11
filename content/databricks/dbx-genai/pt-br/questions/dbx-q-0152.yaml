@@ -1,0 +1,16 @@
+id: dbx-q-0152
+exam: dbx-genai
+lang: pt-br
+scenario: "Chat público, classificação em lote e ajuda de codificação compartilham um widget de satisfação enquanto incidentes passam despercebidos."
+question: "Qual seleção de métricas se encaixa melhor em cada cenário de implantação?"
+options:
+  - { id: a, text: "Copie um modelo de dashboard e widget médio de satisfação para cada implantação" }
+  - { id: b, text: "Combine métricas ao vivo com promessa, decisões, percentis e qualidade amostrada de cada implantação" }
+  - { id: c, text: "Relate latência média para serviços interativos e volume de tokens sozinho para qualidade" }
+  - { id: d, text: "Monitore cada sinal possível por padrão sem decisão nem dono anexados" }
+explanation:
+  correct: "Métricas-chave seguem promessas do cenário. Chat público precisa de latência de cauda e qualidade amostrada, serviços em lote precisam de sinais de conclusão e falha, e cada métrica precisa de decisão e dono."
+  wrong:
+    a: "Modelos compartilhados cegam cada cenário para as falhas de que sua própria promessa se importa."
+    c: "Médias escondem dor de cauda e volume nunca mede se respostas permaneceram corretas."
+    d: "Inundações de sinais sem dono produzem dashboards nos quais ninguém age durante incidentes."

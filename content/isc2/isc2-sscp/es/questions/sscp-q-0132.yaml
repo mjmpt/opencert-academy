@@ -1,0 +1,16 @@
+id: sscp-q-0132
+exam: isc2-sscp
+lang: es
+scenario: "Personas de ingeniería exigen derechos permanentes de administrador local porque las aprobaciones son lentas, y comparten la contraseña para trabajar más rápido."
+question: "¿Qué corrección de diseño de endpoints aborda la causa?"
+options:
+  - { id: a, text: "Publique formalmente la contraseña compartida de administrador" }
+  - { id: b, text: "Cuentas estándar con elevación temporal aprobada rápida y vías usables de soporte" }
+  - { id: c, text: "Retire la detección de endpoints de portátiles de campo" }
+  - { id: d, text: "Permita el almacenamiento personal en la nube para exportaciones" }
+explanation:
+  correct: "Las vías usables de elevación retiran el motivo operativo del privilegio compartido permanente preservando el privilegio mínimo."
+  wrong:
+    a: "Formalizar el uso compartido destruye la responsabilidad individual."
+    c: "Retirar la detección aumenta la ceguera de dispositivos de campo."
+    d: "El almacenamiento no gestionado extiende la exposición de datos."

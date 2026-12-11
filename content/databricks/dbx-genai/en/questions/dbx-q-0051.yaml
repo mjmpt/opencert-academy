@@ -1,0 +1,35 @@
+id: dbx-q-0051
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Reviewers report a single satisfaction average for a pilot with several distinct defect types."
+question: "What is missing from the single average satisfaction report?"
+options:
+  - { id: a, text: "Approve the pilot because prose reads fluently and users sound satisfied" }
+  - { id: b, text: "Average pilot ratings into one score with no defect classes or owners" }
+  - { id: c, text: "Label defects by requirement and owning component, treating safety disclosures as launch blockers" }
+  - { id: d, text: "Swap to a larger model for tone, disclosure, and format defects alike" }
+answer: [c]
+explanation:
+  correct: "Qualitative assessment grades samples against correctness, grounding, format, tone, and safety, then routes each defect class to its owner. Safety disclosures block launch regardless of average fluency."
+  wrong:
+    a: "Fluency passes none of the grounding, format, tone, or safety checks by itself."
+    b: "Averages hide defect classes and leave every fix without an owner or regression set."
+    d: "Model swaps cannot repair disclosure, format, and tone faults owned by other components."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies
+    title: "Guardrails for AI services (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Guardrails for AI services"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

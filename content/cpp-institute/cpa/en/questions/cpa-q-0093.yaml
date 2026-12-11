@@ -1,0 +1,31 @@
+id: cpa-q-0093
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two block scope reports construct in order first and second, each destructor prints its name tag."
+question: "In what order do their destructors run at block exit?"
+options:
+  - { id: a, text: "first then second" }
+  - { id: b, text: "second then first" }
+  - { id: c, text: "Simultaneously at block exit" }
+  - { id: d, text: "Only second is destroyed automatically" }
+answer: [b]
+explanation:
+  correct: "Block scope objects are destroyed in reverse construction order, so second ends before first."
+  wrong:
+    a: "Construction order is not destruction order for automatic objects; lifetimes unwind in reverse."
+    c: "Destruction is sequenced one object at a time in reverse construction order."
+    d: "Both automatic objects are destroyed at scope exit unless their lifetime is transferred out of the block."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
+    title: "Constructors (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["member initializer list", "explicit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

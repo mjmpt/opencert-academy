@@ -1,0 +1,35 @@
+id: pmle-q-0038
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance asks when a hyperparameter study should stop. Recent rounds move the held out metric only within noise."
+question: "What is the sound recommendation?"
+options:
+  - { id: a, text: "Apply the predeclared stop margin and redirect spend to data or features" }
+  - { id: b, text: "Run indefinitely until a large jump appears" }
+  - { id: c, text: "Widen the search without a budget" }
+  - { id: d, text: "Report the best trial from noise as the champion" }
+answer: [a]
+explanation:
+  correct: "Diminishing returns call for the stop rule, with effort redirected to improvements that buy measurable quality."
+  wrong:
+    b: "Indefinite search burns budget chasing noise."
+    c: "Unbounded widening multiplies cost without evidence of gain."
+    d: "Noise winners regress on untouched data and mislead promotion."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/hyperparameter-tuning-overview
+    title: "Overview of hyperparameter tuning (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Overview of hyperparameter tuning"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/intro-vertex-ai-experiments
+    title: "Introduction to Gemini platform Experiments (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Gemini platform Experiments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

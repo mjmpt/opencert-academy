@@ -1,0 +1,16 @@
+id: sscp-q-0077
+exam: isc2-sscp
+lang: es
+scenario: "Un servicio de admisión de reclamaciones debe volver en un día laborable y no puede perder más de cuatro horas de datos."
+question: "¿Qué par expresa esos deberes?"
+options:
+  - { id: a, text: "RPO un día y RTO cuatro horas" }
+  - { id: b, text: "Contención máxima un día y copias máximas cuatro horas" }
+  - { id: c, text: "Persona responsable de recuperación un día y revisión cuatro horas" }
+  - { id: d, text: "RTO un día y RPO cuatro horas" }
+explanation:
+  correct: "El objetivo de tiempo de recuperación gobierna el tiempo muerto, y el objetivo de punto de recuperación gobierna la antigüedad tolerable de los datos."
+  wrong:
+    a: "Los objetivos están invertidos en este emparejamiento."
+    b: "Las etiquetas deben usar los significados estándar de RTO y RPO."
+    c: "Las personas responsables y las revisiones son elementos del plan, no estos objetivos."

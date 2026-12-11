@@ -1,0 +1,31 @@
+id: cgrc-q-0102
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Edited report copies circulate with different ratings and no version identifiers. Customers rely on conflicting versions. What control failed?"
+question: "What version discipline protects report reliance?"
+options:
+  - { id: a, text: "Free editing by each audience" }
+  - { id: b, text: "Locked final version with distribution, redaction rules and change log" }
+  - { id: c, text: "Rating changes by email thread" }
+  - { id: d, text: "Deletion of drafts without records" }
+answer: [b]
+explanation:
+  correct: "Version control makes one report of record reliable. Derived extracts must trace to the locked version, never to working copies."
+  wrong:
+    a: "Audience edits fragment the factual record."
+    c: "Email threads are not configuration management."
+    d: "Draft handling supports, not replaces, final locking."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

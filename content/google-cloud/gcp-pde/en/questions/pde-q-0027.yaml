@@ -1,0 +1,31 @@
+id: pde-q-0027
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A finance DAG starts loading at 02:00 by clock. The supplier file sometimes lands at 02:40, so loads read empty or partial inputs."
+question: "What orchestration element should gate the load?"
+options:
+  - { id: a, text: "Higher task retries on the load" }
+  - { id: b, text: "A downstream task that deletes empty partitions" }
+  - { id: c, text: "A sensor waiting for the expected object for the logical date" }
+  - { id: d, text: "A longer sleep task fixed at one hour" }
+answer: [c]
+explanation:
+  correct: "A sensor blocks the load until the real input for the logical date exists, converting variable arrival into a safe start condition."
+  wrong:
+    a: "Retries of an empty read do not create the missing file."
+    b: "Deleting evidence after a bad load hides the sequencing fault."
+    d: "Fixed sleeps still race variable supplier behaviour."
+sources:
+  - url: https://cloud.google.com/composer/docs/composer-3/composer-overview
+    title: "Cloud Composer overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Composer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

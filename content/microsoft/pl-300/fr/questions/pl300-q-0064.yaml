@@ -1,0 +1,17 @@
+id: pl300-q-0064
+exam: pl-300
+lang: fr
+scenario: "Explorer le détail produit force les utilisateurs à quitter la page d'ensemble et ils perdent leur place."
+question: "Quels deux ajouts aident sans navigation ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Une page d'info-bulle montrant la tendance du produit survolé" }
+  - { id: b, text: "Un filtre d'info-bulle configuré sur le champ survolé" }
+  - { id: c, text: "Supprimer le graphique d'ensemble" }
+  - { id: d, text: "Dupliquer chaque visuel en table" }
+  - { id: e, text: "Une info-bulle plus lourde avec le détail complet des commandes" }
+explanation:
+  correct: "Les pages d'info-bulle répondent à la question suivante au survol, et leur filtre doit correspondre à l'élément survolé pour montrer le bon contexte."
+  wrong:
+    c: "Supprimer l'ensemble retire le point de départ dont les utilisateurs ont besoin."
+    d: "Des tables dupliquées aggravent le problème de navigation."
+    e: "Des info-bulles lourdes traînent au survol et défont l'objectif."

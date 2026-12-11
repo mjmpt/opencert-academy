@@ -1,0 +1,16 @@
+id: sap-q-0078
+exam: sap-c03
+lang: zh-hans
+scenario: "Aurora 集群收费高。实例小时适中，存储大，I/O 请求费主导数据库账单。"
+question: "此 I/O 繁重形态应评哪 Aurora 定价选项？"
+options:
+  - { id: a, text: "Aurora I/O Optimized，以更高存储价换免逐请求 I/O 费，实测 I/O 建模交叉点后" }
+  - { id: b, text: "加更多只读副本吸收 I/O 费" }
+  - { id: c, text: "集群永久移更大实例形态" }
+  - { id: d, text: "停存储加密降 I/O 费" }
+explanation:
+  correct: "I/O Optimized 定价合每百万 I/O 费超存储溢价集群，交叉点从实测工作负载 I/O 计算。"
+  wrong:
+    b: "副本加实例存储成本，不去主 I/O 请求费。"
+    c: "更大形态抬实例小时而不解决 I/O 计量。"
+    d: "加密设置不去 Aurora I/O 定价机制。"

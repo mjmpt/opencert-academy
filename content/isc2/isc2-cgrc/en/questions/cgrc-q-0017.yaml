@@ -1,0 +1,31 @@
+id: cgrc-q-0017
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A crosswalk maps a privacy requirement to a catalog control and marks the product compliant. Testing shows only half the requirement elements are covered. What is the error?"
+question: "What error does treating a crosswalk as equivalence make?"
+options:
+  - { id: a, text: "Partial coverage is hidden, and deltas need testing" }
+  - { id: b, text: "Crosswalks are never useful" }
+  - { id: c, text: "Controls should never be mapped" }
+  - { id: d, text: "Privacy duties cannot use catalogs" }
+answer: [a]
+explanation:
+  correct: "Crosswalks show overlap, not equivalence. Honest mapping marks full, partial or no coverage and attaches delta tests for gaps."
+  wrong:
+    b: "Crosswalks are useful for planning when deltas are surfaced."
+    c: "Mapping controls is efficient and legitimate."
+    d: "Catalog controls can support privacy duties with gap analysis."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/b/final
+    title: "SP 800-53B, Control Baselines for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["baselines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

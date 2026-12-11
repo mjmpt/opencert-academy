@@ -1,0 +1,16 @@
+id: sap-q-0076
+exam: sap-c03
+lang: zh-hans
+scenario: "七年对象坐在 S3 Standard 类。访问报告显示多数前缀九十天后无人碰，小热点集每日读。"
+question: "哪生命周期设计跟实测模式？"
+options:
+  - { id: a, text: "对象按已证明龄模式如九十天转低频类，热点集留 Standard，仅保留结束到期" }
+  - { id: b, text: "每对象立即移 Deep Archive" }
+  - { id: c, text: "一切留 Standard 因为转移风险" }
+  - { id: d, text: "删除九十天以上全部对象" }
+explanation:
+  correct: "实测访问模式支持冷数据按龄类转移并遵保留，热点数据留频繁类。"
+  wrong:
+    b: "立即深归档破坏每日读并加检索成本延迟。"
+    c: "冷数据永久 Standard 定价无限浪费存储支出。"
+    d: "九十天删违场景暗示归档数据保留需要。"

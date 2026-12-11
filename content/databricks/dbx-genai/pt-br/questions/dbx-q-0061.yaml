@@ -1,0 +1,16 @@
+id: dbx-q-0061
+exam: dbx-genai
+lang: pt-br
+scenario: "O comprimento dobra após uma edição de tom embora cada fato permaneça correto."
+question: "Qual medição pega o custo oculto do ajuste de estilo?"
+options:
+  - { id: a, text: "Reescreva todo o prompt mais caloroso e espere que a disciplina factual sobreviva à edição" }
+  - { id: b, text: "Descreva o estilo desejado apenas com adjetivos como amigável e profissional" }
+  - { id: c, text: "Mude tom, comprimento, estrutura e persona em uma grande revisão de prompt" }
+  - { id: d, text: "Mantenha invariantes de fundamentação e recusa fixos ajustando apresentação com um exemplo alvo" }
+explanation:
+  correct: "O ajuste de linha de base a desejado muda apenas a camada de apresentação. Invariantes de fundamentação, citações e recusa permanecem fixos, um exemplo alvo especifica o formato e o mesmo conjunto rotulado resgata fatos ao lado do estilo."
+  wrong:
+    a: "Reescritas completas comumente descartam instruções de fundamentação que protegiam a precisão factual."
+    b: "Adjetivos de estilo produzem formatos inconsistentes comparados com um exemplo alvo concreto."
+    c: "Mudanças agrupadas tornam regressões não atribuíveis quando fatos se movem durante uma edição de estilo."

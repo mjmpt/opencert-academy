@@ -1,0 +1,16 @@
+id: pl300-q-0019
+exam: pl-300
+lang: it
+scenario: "Una cartella riceve un CSV al giorno con colonne identiche per 90 giorni. Il modello necessita di un'unica tabella Orders."
+question: "Quale operazione Power Query combina i file? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Unione tramite una misura DAX" }
+  - { id: b, text: "Merge delle query su OrderDate" }
+  - { id: c, text: "Aggiunta (append) delle query che impila tutti i file" }
+  - { id: d, text: "Raggruppamento delle righe per giorno nel modello" }
+explanation:
+  correct: "L'aggiunta impila verticalmente origini con la stessa forma, dando un'unica tabella Orders con le righe combinate."
+  wrong:
+    a: "Le misure DAX calcolano valori e non ingeriscono file."
+    b: "Il merge unisce su chiavi corrispondenti anziché impilare file giornalieri."
+    d: "Il raggruppamento aggrega le righe e perde il dettaglio a livello di ordine."

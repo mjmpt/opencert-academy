@@ -1,0 +1,31 @@
+id: a86-q-0059
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Operators need show command access daily, while only two senior engineers may change configuration. Local accounts are being created on a CX switch."
+question: "Which account pattern is correct?"
+options:
+  - { id: a, text: "One shared administrator account for everyone" }
+  - { id: b, text: "Auditor accounts with full configuration rights for daily operators" }
+  - { id: c, text: "Named operator accounts in the operators group plus administrator accounts only for the senior engineers" }
+  - { id: d, text: "No passwords until the first incident review" }
+answer: [c]
+explanation:
+  correct: "CX local user groups separate authority: operators run operational and show work, administrators change configuration, and auditors read logs. Named least privilege accounts match those roles."
+  wrong:
+    a: "Shared administrator credentials destroy accountability and exceed least privilege for daily operators."
+    b: "Auditor authority is read focused and does not include full configuration rights."
+    d: "Passwordless administration leaves the device open from installation onward."
+sources:
+  - url: https://support.hpe.com/hpesc/public/api/document/sd00007450en_us?page=content.json
+    title: "AOS-CX Fundamentals Guide, initial configuration using the CLI (HPE)"
+    checked: 2026-12-10
+    expect: ["Initial configuration using the CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

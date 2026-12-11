@@ -1,0 +1,16 @@
+id: a86-q-0058
+exam: hpe6-a86
+lang: es
+scenario: "Se debate el direccionamiento de gestión para un switch equipado con un puerto de gestión dedicado. Una propuesta direcciona la gestión dentro de la VLAN del personal."
+question: "¿Qué forma de direccionamiento es correcta?"
+options:
+  - { id: a, text: "Direcciona el switch dentro de la VLAN del personal porque los hosts del personal son probadoras cómodas" }
+  - { id: b, text: "Direccione la interfaz mgmt dentro de su VRF de gestión, alcanzable solo desde estaciones de administración" }
+  - { id: c, text: "Usar la dirección por defecto de fábrica en cada switch" }
+  - { id: d, text: "Dejar la gestión sin direccionamiento y depender solo de la consola para siempre" }
+explanation:
+  correct: "Las interfaces de gestión dedicadas residen en la VRF mgmt solo para administración. El direccionamiento en la VLAN del personal expone la gestión del switch a cada host del personal."
+  wrong:
+    a: "Las probadoras cómodas son exactamente la alcanzabilidad no autorizada que prohíbe la separación de gestión."
+    c: "Las direcciones idénticas por defecto crean colisiones y ambigüedad sin gestionar."
+    d: "La operación solo por consola derrota por diseño la administración remota."

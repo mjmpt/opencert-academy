@@ -1,0 +1,31 @@
+id: cpa-q-0091
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A report class has a default constructor initialising rows to zero."
+question: "What row count does Report first; hold immediately after declaration?"
+options:
+  - { id: a, text: "An indeterminate value" }
+  - { id: b, text: "0" }
+  - { id: c, text: "9" }
+  - { id: d, text: "The declaration becomes a function" }
+answer: [b]
+explanation:
+  correct: "The default constructor runs for a plain declaration and initialises rows to 0."
+  wrong:
+    a: "The written default constructor initialises rows in its initialiser list, so the value is determinate."
+    c: "9 is not the value the default initialiser list stores in rows here."
+    d: "Report first; with a semicolon and no parentheses declares an object, unlike the most vexing parse spelling with parentheses."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
+    title: "Constructors (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["member initializer list", "explicit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

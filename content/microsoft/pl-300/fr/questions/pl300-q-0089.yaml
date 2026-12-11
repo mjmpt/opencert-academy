@@ -1,0 +1,17 @@
+id: pl300-q-0089
+exam: pl-300
+lang: fr
+scenario: "Un modèle financier a été partagé par lien de dossier et a atteint un prestataire involontaire."
+question: "Quelles deux couches de gouvernance auraient aidé au moment de la décision ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Des publics d'espace de travail et d'application au moindre privilège au lieu de liens de dossier" }
+  - { id: b, text: "Une plus grande taille de canevas" }
+  - { id: c, text: "Plus de signets dans le rapport" }
+  - { id: d, text: "Une ligne de prévision sur la page de couverture" }
+  - { id: e, text: "Une étiquette de sensibilité Confidential rendant visibles les règles de traitement" }
+explanation:
+  correct: "Les étiquettes de classification signalent un traitement sensible, et des publics limités remplacent les liens larges qui ont créé l'exposition."
+  wrong:
+    b: "La taille du canevas n'affecte ni la classification ni l'accès."
+    c: "Les signets ne gouvernent pas qui reçoit le contenu."
+    d: "Les prévisions ne contrôlent ni la distribution ni la classification."

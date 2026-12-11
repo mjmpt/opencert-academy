@@ -1,0 +1,31 @@
+id: pde-q-0041
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A bucket holds files named final, final_v2, and REAL.csv from several teams. Analysts cannot find authoritative production data."
+question: "Which lake layout fixes the chaos?"
+options:
+  - { id: a, text: "Use a governed prefix scheme by zone, source, and event date enforced by landing jobs" }
+  - { id: b, text: "Rename files manually each week" }
+  - { id: c, text: "Move everything into one warehouse table with no zones" }
+  - { id: d, text: "Keep names but add a search page over the bucket" }
+answer: [a]
+explanation:
+  correct: "Zone, source, and date prefixes encode trust and navigateability, and landing jobs enforce the convention."
+  wrong:
+    b: "Manual renaming decays immediately."
+    c: "Collapsing zones mixes raw evidence with consumer data."
+    d: "Search over chaos finds files without establishing authority."
+sources:
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Storage classes in Cloud Storage (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["storage classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

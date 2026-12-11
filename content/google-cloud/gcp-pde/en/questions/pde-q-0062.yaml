@@ -1,0 +1,31 @@
+id: pde-q-0062
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Streaming load varies tenfold between night and prime time events. Finance fears both idle workers and unbounded scaling bills."
+question: "Which capacity pattern fits?"
+options:
+  - { id: a, text: "Fixed maximum workers around the clock" }
+  - { id: b, text: "Autoscaling with a minimum for latency and a maximum bound for budget" }
+  - { id: c, text: "Preemptible workers only with no retries" }
+  - { id: d, text: "Autoscaling with no maximum and no alarms" }
+answer: [b]
+explanation:
+  correct: "Bounded autoscaling tracks variable load inside a protected cost envelope."
+  wrong:
+    a: "Fixed peak sizing wastes the quiet periods quantified in the stem."
+    c: "Preemptible only capacity without fault tolerance risks interruption."
+    d: "Unbounded scaling invites the runaway bill finance fears."
+sources:
+  - url: https://cloud.google.com/dataproc/docs/concepts
+    title: "Managed Service for Apache Spark concepts (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Apache Spark"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

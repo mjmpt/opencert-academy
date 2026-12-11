@@ -1,0 +1,31 @@
+id: a86-q-0031
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a core failure, the network converges in seconds and the intended backup switch becomes root through proposal and agreement exchanges on point to point links."
+question: "Which behaviour is described?"
+options:
+  - { id: a, text: "Legacy STP waiting through long listening and learning timers" }
+  - { id: b, text: "Static route withdrawal with no topology exchange" }
+  - { id: c, text: "Rapid spanning tree convergence replacing slow timer based transitions" }
+  - { id: d, text: "LACP negotiation between core switches" }
+answer: [c]
+explanation:
+  correct: "RSTP family behaviour uses proposal and agreement handshakes on point to point links to converge rapidly after topology changes."
+  wrong:
+    a: "Long listening and learning delays describe legacy STP behaviour, not the rapid exchanges in the stem."
+    b: "Route withdrawal is a Layer 3 mechanism, not spanning tree convergence."
+    d: "LACP negotiates aggregate membership, not root selection after failure."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

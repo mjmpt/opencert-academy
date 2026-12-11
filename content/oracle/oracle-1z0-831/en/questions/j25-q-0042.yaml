@@ -1,0 +1,35 @@
+id: j25-q-0042
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cleanup routine returns a result from inside try, and the team asks on which exit paths the finally block that flushes the output writer runs."
+question: "When does a finally block run relative to a return in try?"
+options:
+  - { id: a, text: "On return, on normal completion and on exception paths, except when the process exits or is killed" }
+  - { id: b, text: "Never after a return statement, because return leaves the method immediately" }
+  - { id: c, text: "Only after the catch block runs, so success paths skip cleanup" }
+  - { id: d, text: "Only when the try block completes normally without a return" }
+answer: [a]
+explanation:
+  correct: "Finally executes as the try construct exits by any path, including return with a pending value and abrupt completion by exception. The stated exceptions are process level events such as System.exit or a kill, where no Java code runs again."
+  wrong:
+    b: "Return evaluates its expression, then finally runs, then the caller receives the value. The trace order finally before the delivered result is the standard exam prediction for this shape."
+    c: "Success paths pass through finally without any catch running. Cleanup that must happen on success belongs in finally precisely because catch blocks are skipped when nothing was thrown."
+    d: "The pending return does not skip finally. Cleanup placed there runs on the return path as the method result is being delivered, which is the point of the construct."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html
+    title: "Exceptions (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["the catch or specify requirement", "the try block"]
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
+    title: "The try-with-resources Statement (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["try-with-resources", "autocloseable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

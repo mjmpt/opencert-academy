@@ -1,0 +1,31 @@
+id: sap-q-0068
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Private application servers need outbound internet only for operating system patches and package downloads. No inbound internet access is intended."
+question: "Which device provides this outbound only path from private subnets?"
+options:
+  - { id: a, text: "An internet gateway attached directly to the private route table" }
+  - { id: b, text: "A NAT gateway in a public subnet of the same zone" }
+  - { id: c, text: "A Gateway Load Balancer in the private subnet" }
+  - { id: d, text: "A VPC peering connection to a public VPC" }
+answer: [b]
+explanation:
+  correct: "NAT gateways translate outbound initiated private connections to the internet and return replies, without exposing inbound initiation to instances."
+  wrong:
+    a: "An internet gateway route would make the subnet public, contrary to the design."
+    c: "Gateway Load Balancers insert appliances and do not provide NAT egress translation."
+    d: "Peering to a public VPC does not by itself provide controlled internet egress."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+    title: "NAT gateways (Amazon VPC)"
+    checked: 2026-12-10
+    expect: ["nat gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

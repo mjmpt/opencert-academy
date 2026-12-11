@@ -1,0 +1,31 @@
+id: cpa-q-0024
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "On a little endian target, one unsigned int is stored through a union and its first byte is read through the byte member as an integer cast."
+question: "What does static_cast<int>(word.bytes[0]) print after word.whole is assigned 1u, where bytes is an unsigned char array member of the union?"
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "1" }
+  - { id: c, text: "256" }
+  - { id: d, text: "Undefined behaviour in every case" }
+answer: [b]
+explanation:
+  correct: "The first byte in memory on the stated little endian target is the low byte of value 1, and character access to object bytes is the defined reading pattern."
+  wrong:
+    a: "0 would be a later byte of the little endian representation, not the first low byte holding value 1."
+    c: "256 would require a two byte interpretation, but bytes[0] is a single unsigned char element."
+    d: "Reading object bytes through a character member is permitted; the undefined pattern is reading the inactive differently typed member as a value."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
+    title: "Built-in types (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Built-in types", "integral"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

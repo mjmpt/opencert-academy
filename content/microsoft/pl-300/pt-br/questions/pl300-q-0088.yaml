@@ -1,0 +1,16 @@
+id: pl300-q-0088
+exam: pl-300
+lang: pt-br
+scenario: "Colunas de salário de RH não devem existir para usuários gerais de relatório, enquanto a filtragem regional por linha também se aplica."
+question: "Qual camada oculta colunas inteiras? (Escolha uma.)"
+options:
+  - { id: a, text: "Segurança em nível de linha" }
+  - { id: b, text: "Segurança em nível de objeto" }
+  - { id: c, text: "Apenas rótulos de confidencialidade" }
+  - { id: d, text: "Favoritos" }
+explanation:
+  correct: "A segurança em nível de objeto nega acesso a tabelas ou colunas sensíveis para que usuários não autorizados não possam vê-las, complementando filtros de linha."
+  wrong:
+    a: "O RLS filtra linhas e ainda expõe a existência da coluna e valores dentro das linhas permitidas."
+    c: "Rótulos classificam o tratamento e não removem colunas da visão do modelo."
+    d: "Favoritos armazenam visões e não impõem segurança de coluna."

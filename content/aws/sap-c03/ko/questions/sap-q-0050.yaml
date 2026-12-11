@@ -1,0 +1,16 @@
+id: sap-q-0050
+exam: sap-c03
+lang: ko
+scenario: "재무는 태깅 표준이 없고 각 팀이 키를 발명해 공유 NAT 게이트웨이와 Transit Gateway 비용을 배분할 수 없습니다."
+question: "공통 태그 분류법을 강제하는 거버넌스 메커니즘은 무엇입니까?"
+options:
+  - { id: a, text: "허용 키와 값 제약 Organizations 태그 정책, 계정 벤딩 기준선 적용" }
+  - { id: b, text: "예 태그 월간 이메일 리마인더" }
+  - { id: c, text: "서비스만 Cost Explorer 그룹화" }
+  - { id: d, text: "가장 큰 리소스 뒤 계정 이름 변경" }
+explanation:
+  correct: "Organizations 태그 정책은 조직 전반 키와 값을 제약하고 벤딩은 태그 없는 리소스 누적 전에 적용합니다."
+  wrong:
+    b: "집행 없는 리마인더는 본 대로 일관 태깅 만들지 않습니다."
+    c: "서비스 그룹화는 공유 비용을 소유 팀에 배분할 수 없습니다."
+    d: "계정 이름은 CUR 배분용 개별 리소스 태그하지 않습니다."

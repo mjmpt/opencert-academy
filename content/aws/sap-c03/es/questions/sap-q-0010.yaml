@@ -1,0 +1,16 @@
+id: sap-q-0010
+exam: sap-c03
+lang: es
+scenario: "Las fotos de daños en paquetes se etiquetan automáticamente a la llegada. Las reclamaciones mal etiquetadas aumentan porque las fotos borrosas se etiquetan con baja confianza y se aceptan sin comprobaciones."
+question: "¿Qué cambio de diseño mejora la calidad sin detener el flujo?"
+options:
+  - { id: a, text: "Subir el umbral de etiquetas de Rekognition y enrutar las fotos por debajo del umbral a una cola de revisión humana con la imagen origen adjunta" }
+  - { id: b, text: "Retirar las puntuaciones de confianza del almacenamiento para simplificar el proceso de reclamaciones" }
+  - { id: c, text: "Guardar solo los nombres de etiquetas y borrar las fotos originales tras etiquetar" }
+  - { id: d, text: "Llamar repetidamente la API de etiquetado hasta que aparezca una etiqueta de alta confianza" }
+explanation:
+  correct: "Los umbrales de confianza con una ruta de revisión humana para elementos inciertos protegen la calidad de reclamaciones manteniendo automatización para casos claros, y conservar las fotos origen permite auditoría."
+  wrong:
+    b: "Borrar los datos de confianza elimina la señal de calidad necesaria para enrutar casos inciertos."
+    c: "Borrar los originales impide revisión, apelación y reprocesamiento cuando las etiquetas se disputan."
+    d: "Las llamadas idénticas repetidas no mejoran una entrada borrosa y añaden coste sin información nueva."

@@ -1,0 +1,16 @@
+id: jsa-q-0054
+exam: jsa
+lang: es
+scenario: "Un generador produce dos números en secuencia."
+question: "El código ejecuta `function* g() { yield 7; yield 8; } const it = g(); console.log(it.next().value);` El número impreso es ____."
+options:
+  - { id: a, text: "8" }
+  - { id: b, text: "7" }
+  - { id: c, text: "undefined" }
+  - { id: d, text: "it" }
+explanation:
+  correct: "La primera llamada a `next()` corre hasta el primer yield y devuelve su valor, 7."
+  wrong:
+    a: "8 lo produce el segundo yield, que aún no ha corrido."
+    c: "El primer resultado tiene un valor, así que no es undefined."
+    d: "El texto impreso es el valor producido, no la variable iteradora."

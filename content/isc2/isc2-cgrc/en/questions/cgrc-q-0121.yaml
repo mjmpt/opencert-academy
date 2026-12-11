@@ -1,0 +1,31 @@
+id: cgrc-q-0121
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two systems each have seven open findings. One trends down with funded fixes and operating interim controls. The other has aging items and expired protections. What differs?"
+question: "What can make identical counts carry opposite postures?"
+options:
+  - { id: a, text: "Trajectory, protection credibility and aging" }
+  - { id: b, text: "Finding count equality settles posture" }
+  - { id: c, text: "Severity colors are standardized" }
+  - { id: d, text: "Tool counts differ" }
+answer: [a]
+explanation:
+  correct: "Posture is a moving picture of residual risk. Direction, operating protection and staleness separate otherwise identical tallies."
+  wrong:
+    b: "Counts equate workloads, not risk pictures."
+    c: "Colors without context still hide trajectory."
+    d: "Tooling counts do not state exposure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/39/final
+    title: "SP 800-39, Managing Information Security Risk (NIST)"
+    checked: 2026-12-10
+    expect: ["managing information security risk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sap-q-0020
+exam: sap-c03
+lang: pt-br
+scenario: "Vinte VPCs em quatro contas precisam de roteamento segmentado até uma VPC de serviços compartilhados e até locais no local, com VPCs de desenvolvimento incapazes de alcançar VPCs de produção."
+question: "Qual projeto central oferece roteamento transitivo e segmentado entre contas?"
+options:
+  - { id: a, text: "Uma malha completa de conexões de peering de VPC, gerenciada por par" }
+  - { id: b, text: "Um transit gateway em uma conta de rede, compartilhado pelo RAM, com tabelas de rotas separadas por classe de ambiente" }
+  - { id: c, text: "Rotear todo o tráfego entre VPCs por um internet gateway público" }
+  - { id: d, text: "Uma única VPC plana contendo toda carga diretamente" }
+explanation:
+  correct: "Um hub compartilhado de transit gateway roteia de forma transitiva, e a segmentação por tabela de rotas impõe a separação de ambientes entre contas."
+  wrong:
+    a: "O peering não é transitivo, e uma malha completa não escala para vinte VPCs."
+    c: "O roteamento pela internet pública para tráfego privado entre VPCs quebra o isolamento e a privacidade."
+    d: "Uma única VPC plana colapsa fronteiras de conta e a segmentação."

@@ -1,0 +1,16 @@
+id: sap-q-0025
+exam: sap-c03
+lang: es
+scenario: "Un plan de copias espera tratamiento de bóveda estilo cinta en instalaciones locales mientras las copias retenidas pasan a almacenamiento de archivo de bajo coste en AWS con un flujo de retención adoptado."
+question: "¿Qué modo de Storage Gateway coincide con operaciones estilo cinta?"
+options:
+  - { id: a, text: "Volume Gateway en modo almacenado" }
+  - { id: b, text: "Tape Gateway que presenta una biblioteca virtual de cintas respaldada por clases de almacenamiento S3 Glacier" }
+  - { id: c, text: "File Gateway con recursos compartidos NFS" }
+  - { id: d, text: "Subidas directas de objetos S3 desde el software de copias sin gateway" }
+explanation:
+  correct: "Tape Gateway emula operaciones de biblioteca de cintas para software de copias compatible mientras guarda los datos de bóveda en clases Glacier en AWS."
+  wrong:
+    a: "Los volúmenes en modo almacenado presentan almacenamiento en bloques con snapshots en la nube, no semántica de biblioteca de cintas."
+    c: "Los recursos de archivos sirven protocolos de archivo en lugar de flujos de dispositivos de cinta."
+    d: "Las subidas directas eluden la interfaz orientada a cinta que el software existente espera."

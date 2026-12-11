@@ -1,0 +1,33 @@
+id: pde-q-0033
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "User sessions need millions of key lookups per day, orders need cross account transactions, sensor history needs yearly analytic scans, and workers share files."
+question: "Which storage assignment matches the workload verbs?"
+options:
+  - { id: a, text: "Bigtable for session key lookups" }
+  - { id: b, text: "Cloud SQL or Spanner for transactional orders" }
+  - { id: c, text: "BigQuery partitioned tables for sensor history scans" }
+  - { id: d, text: "BigQuery for high frequency session transactions" }
+answer: [a, b, c]
+explanation:
+  correct: "Keyed lookups, relational transactions, and analytical scans each map to the store family shaped for that verb."
+  wrong:
+    d: "Warehouse tables are the wrong mechanics for per session transactional updates."
+sources:
+  - url: https://cloud.google.com/bigtable/docs/overview
+    title: "Bigtable overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Bigtable"]
+  - url: https://cloud.google.com/spanner/docs/overview
+    title: "Spanner overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Spanner"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

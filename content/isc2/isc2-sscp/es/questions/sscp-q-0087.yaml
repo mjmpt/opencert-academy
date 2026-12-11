@@ -1,0 +1,16 @@
+id: sscp-q-0087
+exam: isc2-sscp
+lang: es
+scenario: "Una instrucción de pago debe probar origen para que la persona remitente no pueda negar después la aprobación, más allá de la protección con secreto compartido."
+question: "¿Qué mecanismo presta esa prueba?"
+options:
+  - { id: a, text: "Cifrado TLS hacia cualquier servidor que responda" }
+  - { id: b, text: "Un secreto compartido de autenticación de mensajes guardado por ambas partes" }
+  - { id: c, text: "Una firma digital verificada con la clave pública de la persona firmante" }
+  - { id: d, text: "Un hash de archivo publicado sin clave" }
+explanation:
+  correct: "Las firmas vinculan origen e integridad con la persona titular de la clave privada verificable por otras personas, lo cual apoya el no repudio."
+  wrong:
+    a: "El cifrado del canal por sí solo no prueba el origen de la instrucción para disputas posteriores."
+    b: "Cualquier titular del secreto compartido podría falsificar el código, lo cual derrota la resistencia a la negación."
+    d: "Un hash sin autenticar solo prueba alteración frente a una referencia confiable."

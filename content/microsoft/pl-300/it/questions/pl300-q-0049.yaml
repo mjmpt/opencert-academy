@@ -1,0 +1,16 @@
+id: pl300-q-0049
+exam: pl-300
+lang: it
+scenario: "Un report DirectQuery rallenta mentre gli utenti esplorano nuovi percorsi di drill. Le query ripetute chiedono totali giornalieri per prodotto."
+question: "Quale ottimizzazione corrisponde allo schema? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Più colonne calcolate sulla tabella dei fatti" }
+  - { id: b, text: "Modalità gateway personal su un laptop" }
+  - { id: c, text: "Segnalibri per ciascun percorso di drill" }
+  - { id: d, text: "Aggregazioni alla granularità giornaliera per prodotto in modo che le query rispondano dai riepiloghi" }
+explanation:
+  correct: "Le aggregazioni pre-riassumono le query ripetute a una granularità più grossolana, rispondendo ai percorsi di drill comuni senza eseguire la scansione del dettaglio ogni volta."
+  wrong:
+    a: "Le colonne calcolate aggiungono dettaglio archiviato e non riassumono le query DirectQuery."
+    b: "La modalità gateway non cambia l'economia della granularità delle query."
+    c: "I segnalibri presentano stati salvati anziché accelerare le query all'origine."

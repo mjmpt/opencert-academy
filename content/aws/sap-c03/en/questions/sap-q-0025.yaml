@@ -1,0 +1,31 @@
+id: sap-q-0025
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A backup plan expects tape style vault handling on premises while the retained copies move to low cost archive storage in AWS with an adopted retention workflow."
+question: "Which Storage Gateway mode matches tape style operations?"
+options:
+  - { id: a, text: "Volume Gateway in stored mode" }
+  - { id: b, text: "Tape Gateway presenting a virtual tape library backed by S3 Glacier storage classes" }
+  - { id: c, text: "File Gateway with NFS shares" }
+  - { id: d, text: "Direct S3 object uploads from the backup software with no gateway" }
+answer: [b]
+explanation:
+  correct: "Tape Gateway emulates tape library operations for compatible backup software while storing vault data in Glacier classes in AWS."
+  wrong:
+    a: "Stored mode volumes present block storage with cloud snapshots, not tape library semantics."
+    c: "File shares serve file protocols rather than tape device workflows."
+    d: "Direct uploads bypass the tape oriented interface the existing software expects."
+sources:
+  - url: https://docs.aws.amazon.com/storagegateway/latest/userguide/Welcome.html
+    title: "AWS Storage Gateway (AWS)"
+    checked: 2026-12-10
+    expect: ["storage gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

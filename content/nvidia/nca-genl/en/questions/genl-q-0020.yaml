@@ -1,0 +1,35 @@
+id: genl-q-0020
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A widely shared preprint reports strong results, but no independent replication exists and the evaluation used only short prompts in one language."
+question: "How should an associate classify this evidence?"
+options:
+  - { id: a, text: "Established practice, because strong preprint results settle deployment questions" }
+  - { id: b, text: "Irrelevant, because only results in languages used internally may ever be read" }
+  - { id: c, text: "Promising but unproven for production use, requiring a local test matched to the intended prompts, languages, and budgets" }
+  - { id: d, text: "Certain to generalise because the method leads the preprint leaderboard" }
+answer: [c]
+explanation:
+  correct: "Single study results with narrow conditions are hypotheses for local validation, not deployment evidence."
+  wrong:
+    a: "Unreplicated results with narrow conditions do not settle production questions."
+    b: "Evidence from other settings is useful precisely as a candidate for local testing, not as material to ignore."
+    d: "Leaderboard position describes one benchmark context and cannot guarantee transfer to different prompts and languages."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

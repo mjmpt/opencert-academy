@@ -1,0 +1,16 @@
+id: pl300-q-0069
+exam: pl-300
+lang: pt-br
+scenario: "Um tour de favoritos publicado funciona na máquina do autor, mas os botões parecem mortos para os leitores."
+question: "Qual é a causa provável? (Escolha uma.)"
+options:
+  - { id: a, text: "O layout de telefone está ausente" }
+  - { id: b, text: "As medidas precisam de DIVIDE" }
+  - { id: c, text: "O calendário precisa de uma hierarquia" }
+  - { id: d, text: "Os favoritos eram pessoais e nunca foram publicados com o relatório" }
+explanation:
+  correct: "Apenas favoritos publicados viajam com o relatório; favoritos pessoais ficam na conta do autor."
+  wrong:
+    a: "O layout de telefone afeta o arranjo em telas pequenas, não a disponibilidade de favoritos."
+    b: "DIVIDE protege razões e não publica favoritos."
+    c: "Hierarquias afetam o detalhamento, não ações de botão."

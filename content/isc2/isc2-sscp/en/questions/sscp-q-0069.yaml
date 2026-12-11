@@ -1,0 +1,31 @@
+id: sscp-q-0069
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Staff report encrypted shared files, and a helpful administrator proposes wiping the first server immediately before logs are captured."
+question: "What should the incident lead protect first while containing spread?"
+options:
+  - { id: a, text: "Declaration authority, isolation and evidence preservation before wiping" }
+  - { id: b, text: "Ticket closure speed" }
+  - { id: c, text: "Office seating arrangements" }
+  - { id: d, text: "Server uptime at any cost" }
+answer: [a]
+explanation:
+  correct: "Leads declare severity, contain spread and preserve logs and images so eradication targets the real cause."
+  wrong:
+    b: "Fast closure without evidence leaves entry and persistence unknown."
+    c: "Seating is unrelated to incident sequencing."
+    d: "Uptime without containment lets encryption spread further."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    title: "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)"
+    checked: 2026-12-10
+    expect: ["Computer Security Incident Handling Guide"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

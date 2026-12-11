@@ -1,0 +1,31 @@
+id: encor-q-0108
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A handwritten API payload uses single quoted keys, Python True for an enabled flag and a trailing comma before the closing brace. The server returns a JSON parse error before model validation."
+question: "Which repair produces valid JSON syntax?"
+options:
+  - { id: a, text: "Double quoted keys, lowercase true and no trailing comma, followed by parser validation" }
+  - { id: b, text: "Single quotes retained because JSON accepts either quote style in object names" }
+  - { id: c, text: "True retained because serializers and wire text use identical boolean spellings" }
+  - { id: d, text: "Trailing comma retained for readability because strict parsers ignore final separators" }
+answer: [a]
+explanation:
+  correct: "JSON requires double quoted strings, lowercase true literals and no trailing comma. Local parsing separates syntax validity from later model checks."
+  wrong:
+    b: "JSON strings use double quotes. Single quote style from code examples is invalid wire syntax."
+    c: "Python literals serialize to lowercase JSON spellings. Handwritten wire text must use JSON forms."
+    d: "Strict JSON grammar does not allow a trailing comma after the final member."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8259.txt
+    title: "RFC 8259, The JavaScript Object Notation Data Interchange Format (IETF)"
+    checked: 2026-12-10
+    expect: ["JavaScript Object Notation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

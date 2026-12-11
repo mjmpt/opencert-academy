@@ -1,0 +1,16 @@
+id: dbx-q-0084
+exam: dbx-genai
+lang: pt-br
+scenario: "Falhas de produção surpreendem a equipe porque nenhum caso colhido entrou na avaliação."
+question: "Como traces surpreendentes de produção devem entrar no ciclo de vida?"
+options:
+  - { id: a, text: "Mantenha avaliação rotulada pré-lançamento separada de monitoramento ao vivo, compartilhando pontuadores sem mesclar fases" }
+  - { id: b, text: "Trate o passe pré-lançamento como garantia permanente sob mudança de tráfego ao vivo" }
+  - { id: c, text: "Chame observação ao vivo de dashboard de avaliação da próxima versão candidata" }
+  - { id: d, text: "Use pontuadores diferentes offline e online para quedas de produção não poderem ser comparadas" }
+explanation:
+  correct: "A avaliação prova uma versão em dados rotulados antes do lançamento. O monitoramento observa comportamento lançado sob tráfego descontrolado. Pontuadores compartilhados mantêm resultados comparáveis enquanto conclusões de fase permanecem delimitadas."
+  wrong:
+    b: "Prova offline expira quando corpora, tráfego, prompts ou modelos mudam após o lançamento."
+    c: "Observação ao vivo não pode provar que uma candidata não lançada vence a atual com limpeza."
+    d: "Réguas diferentes offline e online destroem a comparabilidade entre as fases."

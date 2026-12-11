@@ -1,0 +1,16 @@
+id: sscp-q-0092
+exam: isc2-sscp
+lang: es
+scenario: "La administración SSH permite el inicio con contraseña desde Internet con intentos ilimitados, mientras el inicio con clave está disponible."
+question: "¿Qué reforzado conviene a la ruta de shell?"
+options:
+  - { id: a, text: "Desactive las comprobaciones de clave de host para acelerar el inicio" }
+  - { id: b, text: "Exija autenticación de usuario basada en claves, verifique las claves de host y limite los fallos en ritmo" }
+  - { id: c, text: "Sustituya SSH por telnet por sencillez" }
+  - { id: d, text: "Publique las contraseñas de administración en el manual operativo" }
+explanation:
+  correct: "La protección SSH necesita identidad autenticada del host, autenticación fuerte de usuario y controles de fallos."
+  wrong:
+    a: "Saltar la verificación del host invita a la suplantación."
+    c: "Telnet envía credenciales y comandos sin la protección de SSH."
+    d: "Publicar contraseñas destruye la autenticación."

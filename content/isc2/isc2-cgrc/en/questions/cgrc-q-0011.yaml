@@ -1,0 +1,31 @@
+id: cgrc-q-0011
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An exception approved last year has no expiry date, no compensating control and no owner. What is missing from this exception record?"
+question: "What elements must a valid exception record contain?"
+options:
+  - { id: a, text: "Only a future fix date" }
+  - { id: b, text: "A vendor assurance letter" }
+  - { id: c, text: "Weakness, interim protection, owner, milestones and expiry or review date" }
+  - { id: d, text: "Team consensus to keep it open" }
+answer: [c]
+explanation:
+  correct: "Exceptions are risk decisions with interim protection and an end. A fix date alone leaves current exposure unmanaged and unowned."
+  wrong:
+    a: "A date without protection still leaves risk operating today."
+    b: "Vendor letters do not accept organization risk."
+    d: "Consensus without owner and expiry creates forgotten exceptions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

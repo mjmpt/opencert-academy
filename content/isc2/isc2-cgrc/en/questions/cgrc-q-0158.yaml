@@ -1,0 +1,31 @@
+id: cgrc-q-0158
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two hundred accounts from the retired system remain enabled in the directory and nine privileged keys still authenticate to partner services. What closure element failed?"
+question: "What must end for trust at decommissioning?"
+options:
+  - { id: a, text: "Server power and network cables" }
+  - { id: b, text: "Accounts, privileged credentials, certificates, keys and partner connections revoked with proof" }
+  - { id: c, text: "User communications about retirement" }
+  - { id: d, text: "Budget line closure" }
+answer: [b]
+explanation:
+  correct: "Trust elements outlive hardware and create shadow access. Checklist verification against authoritative sources proves revocation completely."
+  wrong:
+    a: "Power states do not govern identities."
+    c: "Communications do not disable credentials."
+    d: "Budgets do not revoke keys."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

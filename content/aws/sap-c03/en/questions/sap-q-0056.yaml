@@ -1,0 +1,31 @@
+id: sap-q-0056
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Sensitive data must be provably retained for seven years and then provably deleted, including replicas and backup copies. Teams currently expire the primary bucket objects only."
+question: "Which design completes retention and deletion governance?"
+options:
+  - { id: a, text: "Lifecycle expiry on every copy location aligned to the retention matrix, with Object Lock during the required period and deletion evidence in central logs" }
+  - { id: b, text: "Manual deletion by operators each quarter from the primary bucket" }
+  - { id: c, text: "Retaining all copies indefinitely to be safe" }
+  - { id: d, text: "Deleting the KMS key while copies remain in other Regions" }
+answer: [a]
+explanation:
+  correct: "Retention and deletion must cover primaries, replicas, backups and logs together, with immutability during retention and evidence after expiry."
+  wrong:
+    b: "Manual primary only deletion misses copies and lacks consistent evidence."
+    c: "Indefinite retention violates the deletion requirement and keeps paying for data."
+    d: "Key deletion in one location does not govern copies encrypted under other keys or Regions."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+    title: "Managing the lifecycle of objects (Amazon S3)"
+    checked: 2026-12-10
+    expect: ["lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

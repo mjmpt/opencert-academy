@@ -1,0 +1,31 @@
+id: cgrc-q-0079
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An assessor saves all findings for the final meeting to maintain leverage. Owners feel ambushed and dispute everything. What discipline is missing?"
+question: "What fieldwork habit prevents surprise findings?"
+options:
+  - { id: a, text: "Longer final meetings" }
+  - { id: b, text: "Written threats to owners" }
+  - { id: c, text: "Daily huddles surfacing evidence gaps and draft findings early" }
+  - { id: d, text: "Reduced owner communication" }
+answer: [c]
+explanation:
+  correct: "Daily communication lets owners correct records or propose amendments while options remain. Surprise maximizes dispute and minimizes correction."
+  wrong:
+    a: "Longer meetings do not cure late disclosure."
+    b: "Threats escalate conflict without improving evidence."
+    d: "Silence is the failure being remedied."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

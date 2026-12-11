@@ -1,0 +1,35 @@
+id: jncis-q-0042
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An FBF forwarding instance has a static default to 192.0.2.2, but its routes show inactive and packets steered there drop. Interface routes from inet.0 are not imported into the instance."
+question: "What is missing?"
+options:
+  - { id: a, text: "Local preference 200 on the static route" }
+  - { id: b, text: "A rib-group import-rib inet.0 for the forwarding instance" }
+  - { id: c, text: "OSPF stub configuration on the instance" }
+  - { id: d, text: "A larger forwarding table" }
+answer: [b]
+explanation:
+  correct: "Forwarding instances need imported interface routes to resolve directly connected next hops. The rib-group import named in protocols or routing-options copies inet.0 routes into the steering instance tables that reference the group."
+  wrong:
+    a: "Local preference is a BGP attribute and does not resolve next hops."
+    c: "Stub areas are OSPF area types, unrelated to FBF instance resolution."
+    d: "Table size does not create missing imported routes."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/example/logical-systems-filter-based-forwarding.html
+    title: "Example: Configuring Filter-Based Forwarding on Logical Systems (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Filter-Based Forwarding"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/routing-overview/topics/concept/routing-instances-overview.html
+    title: "Routing Instances Overview (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Routing Instances"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sap-q-0050
+exam: sap-c03
+lang: zh-hans
+scenario: "财务无法分摊共享 NAT 网关和中转网关成本，因为无标签标准，每团队发明键。"
+question: "哪治理机制强制共同标签分类？"
+options:
+  - { id: a, text: "Organizations 标签策略约束允许键值，账户供应基线应用" }
+  - { id: b, text: "每月邮件提醒附示例标签" }
+  - { id: c, text: "Cost Explorer 仅按服务分组" }
+  - { id: d, text: "账户按最大资源重命名" }
+explanation:
+  correct: "Organizations 标签策略组织范围约束键值，供应在未标资源累积前应用它们。"
+  wrong:
+    b: "无强制提醒产生如所见不一致标签。"
+    c: "服务分组无法把共享成本分到归属团队。"
+    d: "账户名不为 CUR 分摊标单个资源。"

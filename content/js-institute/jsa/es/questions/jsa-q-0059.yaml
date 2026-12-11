@@ -1,0 +1,16 @@
+id: jsa-q-0059
+exam: jsa
+lang: es
+scenario: "Una página muestra datos aunque el servidor respondió 404 con un cuerpo de error."
+question: "¿Qué hace `fetch` ante un estado HTTP de error?"
+options:
+  - { id: a, text: "Rechaza para cada estado fuera de 200 a 299" }
+  - { id: b, text: "Lanza error antes de que empiece la cadena de promesa" }
+  - { id: c, text: "Resuelve, así que el código debe comprobar `response.ok` o `status`" }
+  - { id: d, text: "Devuelve solo el texto del cuerpo de la respuesta" }
+explanation:
+  correct: "Fetch rechaza ante fallo de red. Los estados HTTP de error resuelven y quien llama debe comprobarlos."
+  wrong:
+    a: "El manejo del estado queda en manos de quien llama."
+    b: "La promesa se crea normalmente; no ocurre un lanzamiento inmediato."
+    d: "Quien llama recibe un objeto Response y lee su cuerpo desde él."

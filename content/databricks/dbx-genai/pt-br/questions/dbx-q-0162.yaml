@@ -1,0 +1,16 @@
+id: dbx-q-0162
+exam: dbx-genai
+lang: pt-br
+scenario: "O gasto em tokens triplica com crescimento modesto de tráfego, contextos longos, novas tentativas e um trabalho descontrolado."
+question: "Qual primeiro passo separa as três causas de gasto neste incidente?"
+options:
+  - { id: a, text: "Imponha um corte geral de tokens em todo o tráfego antes de atribuir qualquer gasto" }
+  - { id: b, text: "Corte contextos às cegas até a qualidade fundamentada quebrar na avaliação" }
+  - { id: c, text: "Atribua gasto por causa e identidade e depois aplique alavancas Databricks correspondentes com métricas de verificação" }
+  - { id: d, text: "Racione todos os usuários porque um trabalho de notebook causou o pico" }
+explanation:
+  correct: "O controle de custo começa com atribuição. Disciplina de contexto, correções de confiabilidade para tempestades de novas tentativas, escolha de modelo e limites delimitados por identidade tratam cada um uma causa atribuída distinta."
+  wrong:
+    a: "Cortes gerais punem tráfego legítimo enquanto trabalhos descontrolados e defeitos de novas tentativas continuam."
+    b: "Cortes não avaliados trocam gasto por falhas de fundamentação que usuários relatarão."
+    d: "Racionamento coletivo perde a identidade cuja permissão e limites precisam de delimitação."

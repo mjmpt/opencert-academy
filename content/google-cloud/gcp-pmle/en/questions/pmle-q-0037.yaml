@@ -1,0 +1,35 @@
+id: pmle-q-0037
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A tuning study optimises training loss and produces a champion that disappoints on later data."
+question: "What should the study have optimised and reserved?"
+options:
+  - { id: a, text: "The held out business promotion metric, with untouched data reserved for the final check" }
+  - { id: b, text: "Training loss with more trials" }
+  - { id: c, text: "The fastest trial time" }
+  - { id: d, text: "Model size within the search space" }
+answer: [a]
+explanation:
+  correct: "Tuning must target the decision metric on held out data and reserve untouched data to guard against search overfitting."
+  wrong:
+    b: "Training loss improvements need not transfer to future quality."
+    c: "Speed of trials is a budget concern, not the promotion target."
+    d: "Size is a constraint to record, not the quality objective."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/hyperparameter-tuning-overview
+    title: "Overview of hyperparameter tuning (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Overview of hyperparameter tuning"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction
+    title: "Model evaluation in Gemini platform (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Model evaluation in Gemini platform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

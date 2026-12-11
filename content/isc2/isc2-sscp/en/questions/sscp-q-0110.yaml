@@ -1,0 +1,31 @@
+id: sscp-q-0110
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Payroll servers can browse any internet site and contact arbitrary external addresses during browsing sessions."
+question: "Which architecture control is missing?"
+options:
+  - { id: a, text: "Larger server monitors" }
+  - { id: b, text: "Staff VLAN renaming" }
+  - { id: c, text: "Inbound port forwarding" }
+  - { id: d, text: "Egress filtering through approved inspected paths with destination limits" }
+answer: [d]
+explanation:
+  correct: "Sensitive servers need controlled outbound paths so compromise cannot freely reach command or theft channels."
+  wrong:
+    a: "Display hardware does not filter outbound destinations."
+    b: "Renaming zones does not restrict flows."
+    c: "Inbound forwarding governs entry, not server initiated egress."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines on Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

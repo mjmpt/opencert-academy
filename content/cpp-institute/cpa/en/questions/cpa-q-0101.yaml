@@ -1,0 +1,31 @@
+id: cpa-q-0101
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two bases each declare a name member and a most derived object refers to name unqualified."
+question: "What does the compiler do with the unqualified reference?"
+options:
+  - { id: a, text: "It picks the first base in the list" }
+  - { id: b, text: "It merges both members into one" }
+  - { id: c, text: "It reports ambiguity until qualified by a base name" }
+  - { id: d, text: "It compiles because derived scope hides both" }
+answer: [c]
+explanation:
+  correct: "Unqualified lookup finding equally viable members from two bases is ambiguous and needs qualification through a chosen base."
+  wrong:
+    a: "Base order governs construction order, not lookup preference for ambiguous names."
+    b: "Separate base subobjects keep separate same named members; merging would require a shared virtual base design."
+    d: "Derived hiding applies to derived declarations competing with bases, not to a tie between two bases."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/inheritance-cpp
+    title: "Inheritance (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Single inheritance", "Multiple base classes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0013
+exam: pl-300
+lang: de
+scenario: "Beträge treffen mit Währungssymbolen und Tausendertrennzeichen ein, sodass das SUM-Measure Leerwerte zurückliefert."
+question: "Vervollständigen Sie die Power Query-Idee: den Text zu einer Zahl analysieren, indem zuerst die Symbole mit der M-Funktion ____ entfernt werden."
+options:
+  - { id: a, text: "Table.RemoveColumns" }
+  - { id: b, text: "List.Remove" }
+  - { id: c, text: "Number.FromText" }
+  - { id: d, text: "Text.Remove" }
+explanation:
+  correct: "Text.Remove entfernt die Währungssymbole und Trennzeichen, sodass die anschließende Umwandlung in eine Zahl gelingen kann."
+  wrong:
+    a: "Table.RemoveColumns verwirft ganze Spalten statt Zeichen innerhalb von Werten."
+    b: "List.Remove entfernt Listenelemente, keine Zeichen aus Text."
+    c: "Number.FromText wandelt Text um, entfernt die Symbole aber nicht zuerst."

@@ -1,0 +1,31 @@
+id: encor-q-0124
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An EEM applet contains ordered syslog and CLI actions but no event statement. Operators expect it to run when a router interface fails."
+question: "Which structural element is missing?"
+options:
+  - { id: a, text: "A larger action count, because execution begins after ten actions exist" }
+  - { id: b, text: "An event detector clause naming the interface link state trigger and arguments" }
+  - { id: c, text: "A controller template variable, because EEM applets only run from Catalyst Center" }
+  - { id: d, text: "A RESTCONF token, because local applets authenticate to themselves over HTTPS" }
+answer: [b]
+explanation:
+  correct: "An applet needs an event detector to define when actions run. Actions without a trigger are inert configuration."
+  wrong:
+    a: "Action count does not create execution conditions."
+    c: "EEM execution is device local and does not require a controller template to fire."
+    d: "Local applet execution follows device configuration and privilege rules, not RESTCONF token presentation."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6241.txt
+    title: "RFC 6241, Network Configuration Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Network Configuration Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

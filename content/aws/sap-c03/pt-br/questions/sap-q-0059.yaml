@@ -1,0 +1,16 @@
+id: sap-q-0059
+exam: sap-c03
+lang: pt-br
+scenario: "Um endpoint generativo implantado para um piloto recebe tráfego abusivo, que queima rapidamente o orçamento de tokens sob uma única identidade de cliente comprometida."
+question: "Quais controles limitam o abuso de custo no endpoint do modelo?"
+options:
+  - { id: a, text: "Autenticação, throttling e alarmes de uso por tenant na camada de API, com direitos de invocação do modelo delimitados pelo IAM" }
+  - { id: b, text: "Invocação pública ilimitada, com revisão da fatura depois do fim do mês" }
+  - { id: c, text: "Elevar a janela de contexto do modelo, para absorver o abuso" }
+  - { id: d, text: "Desativar o CloudTrail para as APIs de invocação" }
+explanation:
+  correct: "Throttles autenticados por tenant, alarmes de gasto e permissões delimitadas de invocação limitam a velocidade de abuso antes que a fatura mensal chegue."
+  wrong:
+    b: "A invocação pública ilimitada convida exatamente à queima descrita."
+    c: "Um contexto maior eleva o custo por requisição e piora a economia do abuso."
+    d: "Desativar o logging de auditoria remove a evidência necessária para atribuir o abuso."

@@ -1,0 +1,16 @@
+id: pl300-q-0008
+exam: pl-300
+lang: de
+scenario: "Eine Desktop-Datei aktualisiert Daten aus einem lokalen Pfad ohne Fehler. Nach der Veröffentlichung zeigt derselbe Bericht veraltete Werte, und der Aktualisierungsverlauf zeigt Pfadfehler."
+question: "Was ist die beste Diagnose? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Measures sind falsch, sodass die Summen veraltet bleiben" }
+  - { id: b, text: "Desktop kann Pfade erreichen, die der Dienst nicht erreichen kann, sodass der veröffentlichte Aktualisierungspfad defekt ist" }
+  - { id: c, text: "Die Arbeitsfläche benötigt ein Telefon-Layout, bevor die Aktualisierung funktioniert" }
+  - { id: d, text: "Der Bericht benötigt mehr Lesezeichen, um sich zu aktualisieren" }
+explanation:
+  correct: "Lokaler Erfolg in Desktop beweist keine Erreichbarkeit im Dienst, die veröffentlichte Aktualisierung braucht einen Pfad oder ein Gateway, den der Dienst tatsächlich verwenden kann."
+  wrong:
+    a: "Measure-Logik verursacht keine Dateipfadfehler im Aktualisierungsverlauf."
+    c: "Das Telefon-Layout beeinflusst die Darstellung, nicht die Ausführung der Aktualisierung."
+    d: "Lesezeichen speichern Ansichten und beeinflussen die Erreichbarkeit der Quelle nicht."

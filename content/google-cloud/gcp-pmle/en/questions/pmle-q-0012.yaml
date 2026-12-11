@@ -1,0 +1,30 @@
+id: pmle-q-0012
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-1.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Model Garden categories are being reviewed with a data lead who wants a general language capability adapted to company tasks."
+question: "Which two statements about Model Garden are correct?"
+options:
+  - { id: a, text: "Foundation models are pretrained multitask models that can be tuned or customised for tasks" }
+  - { id: b, text: "Model Garden replaces the need for any evaluation" }
+  - { id: c, text: "Task specific solutions are prebuilt models for defined jobs" }
+  - { id: d, text: "Every catalogue model must be self hosted by the caller" }
+answer: [a, c]
+explanation:
+  correct: "The catalogue separates foundation models, fine tunable models and task specific solutions, each with different customisation expectations."
+  wrong:
+    b: "Evaluation remains the application team responsibility for every path."
+    d: "Hosted generative serving patterns are handled by the platform for catalogue models."
+sources:
+  - url: https://docs.cloud.google.com/gemini/platform/models/model-garden
+    title: "Model garden overview (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Model garden overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

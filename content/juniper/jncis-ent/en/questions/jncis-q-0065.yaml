@@ -1,0 +1,31 @@
+id: jncis-q-0065
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-7.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A route learned by EBGP is advertised to IBGP peers. At an internal router the route is inactive because the EBGP next hop address has no IGP route."
+question: "Which IBGP requirement failed?"
+options:
+  - { id: a, text: "IGP reachability to the BGP next hop inside the AS" }
+  - { id: b, text: "TTL 1 on the internal hop" }
+  - { id: c, text: "MED received from the provider" }
+  - { id: d, text: "Confederation identifier matching" }
+answer: [a]
+explanation:
+  correct: "IBGP preserves the EBGP next hop by default. Internal routers therefore need IGP routes to that border address to resolve and install the BGP route. Session health alone does not make next hops reachable."
+  wrong:
+    b: "TTL 1 is the direct EBGP link assumption, not the internal next hop rule."
+    c: "MED is a selection hint and does not govern reachability."
+    d: "Confederations are an optional scaling design, not a basic reachability requirement."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4271
+    title: "RFC 4271, A Border Gateway Protocol 4 (IETF)"
+    checked: 2026-12-10
+    expect: ["Border Gateway Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

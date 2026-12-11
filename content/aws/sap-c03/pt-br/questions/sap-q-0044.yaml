@@ -1,0 +1,16 @@
+id: sap-q-0044
+exam: sap-c03
+lang: pt-br
+scenario: "Durante um evento suspeito de ransomware, um operador desativa a chave KMS de produção usada pelo RDS e pelo S3. O aplicativo imediatamente não consegue ler os próprios dados."
+question: "Por que desativar a chave causou esta interrupção?"
+options:
+  - { id: a, text: "Chaves KMS não podem ser desativadas enquanto existir qualquer concessão, em qualquer lugar" }
+  - { id: b, text: "Desativar uma chave KMS torna as operações criptográficas com essa chave indisponíveis até ela ser reativada" }
+  - { id: c, text: "O RDS volta automaticamente para armazenamento em texto puro quando o KMS está desativado" }
+  - { id: d, text: "O S3 exclui objetos cujas chaves estão desativadas" }
+explanation:
+  correct: "Uma chave desativada não consegue descriptografar chaves de dados, então os serviços dependentes perdem o acesso aos dados criptografados até a chave ser reativada por um principal autorizado."
+  wrong:
+    a: "Concessões existentes não impedem a desativação da chave, que é uma ação governada de administração de chaves."
+    c: "Os serviços não voltam silenciosamente para texto puro quando as chaves de criptografia estão indisponíveis."
+    d: "Os objetos ficam inacessíveis, em vez de excluídos automaticamente pela desativação da chave."

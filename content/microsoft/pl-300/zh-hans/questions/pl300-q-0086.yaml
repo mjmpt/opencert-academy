@@ -1,0 +1,16 @@
+id: pl300-q-0086
+exam: pl-300
+lang: zh-hans
+scenario: "动态 RLS 自动把每登录用户匹配到领土映射表。"
+question: "补全表达式：DimUserRegion[UserEmail] 等于 ____() 返回登录身份。"
+options:
+  - { id: a, text: "CUSTOMDATA" }
+  - { id: b, text: "SELECTEDVALUE" }
+  - { id: c, text: "USERPRINCIPALNAME" }
+  - { id: d, text: "USERNAME" }
+explanation:
+  correct: "USERPRINCIPALNAME 返回用于匹配动态 RLS 映射表行的已验证用户身份。"
+  wrong:
+    a: "CUSTOMDATA 服务嵌入自定义身份场景，而非标准服务映射模式。"
+    b: "SELECTEDVALUE 返回单个选中成员，不是登录用户。"
+    d: "USERNAME 可能返回与服务 UPN 映射值不匹配的域式身份。"

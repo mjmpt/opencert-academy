@@ -1,0 +1,16 @@
+id: a86-q-0081
+exam: hpe6-a86
+lang: ja
+scenario: "設定レビューは完璧なトランク設定を示しますが、1つの配線盤が誤ったコアに到達します。パッチ記録はラベル付けされたケーブル配線を主張します。"
+question: "書類仕事を上書きするツール証拠はどれですか。"
+options:
+  - { id: a, text: "各アップリンクで実際の遠端シャーシとポートを名指すshow lldp neighbor-info" }
+  - { id: b, text: "リリースノートのためのshow versionスクロール" }
+  - { id: c, text: "プレフィックスによるshow ip routeソート" }
+  - { id: d, text: "show mac-address-table件数の合計のみ" }
+explanation:
+  correct: "LLDP隣接機器識別は、接続された機器自体からのライブ物理証拠であり、陳腐化したパッチ記録を上書きします。"
+  wrong:
+    b: "リリース出力では配線経路は特定されません。"
+    c: "ルートソートではレイヤー2物理接続は証明されません。"
+    d: "生のMAC数では遠端スイッチポートは名指されません。"

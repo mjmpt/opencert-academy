@@ -1,0 +1,31 @@
+id: pde-q-0059
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A carrier contract ends today. Partner queries must stop immediately, and deleting partner copies by request cannot be verified."
+question: "Which sharing design enforces termination?"
+options:
+  - { id: a, text: "Partner database credentials rotated annually" }
+  - { id: b, text: "Encrypted files whose keys were emailed to the partner" }
+  - { id: c, text: "Referenced BigQuery sharing subscription revoked by the publisher" }
+  - { id: d, text: "Hourly file drops with a polite deletion request" }
+answer: [c]
+explanation:
+  correct: "Publisher revocation of a referenced subscription stops partner reads at once because no copy is held."
+  wrong:
+    a: "Annual rotation is too slow and leaves access paths broad."
+    b: "Emailed keys give the partner enduring decryption power."
+    d: "File drops leave copies whose deletion cannot be verified."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/analytics-hub-manage-exchanges
+    title: "Manage data exchanges in BigQuery sharing (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["data exchanges"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

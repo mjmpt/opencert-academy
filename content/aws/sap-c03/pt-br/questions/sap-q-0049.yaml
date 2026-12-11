@@ -1,0 +1,16 @@
+id: sap-q-0049
+exam: sap-c03
+lang: pt-br
+scenario: "Uma equipe de segurança precisa administrar o Security Hub e o GuardDuty para a organização, diariamente. Hoje, toda ação exige o usuário root da conta de gerenciamento."
+question: "Qual recurso do Organizations permite a administração delegada diária?"
+options:
+  - { id: a, text: "Anexar a SCP FullAWSAccess a cada conta de carga" }
+  - { id: b, text: "Designar a conta de segurança como administradora delegada para esses serviços" }
+  - { id: c, text: "Compartilhar a senha da conta de gerenciamento com a equipe de segurança" }
+  - { id: d, text: "Desativar as SCPs, para que a equipe de segurança possa agir em cada conta como root" }
+explanation:
+  correct: "Administradores delegados executam serviços designados para a organização a partir de uma conta membro, mantendo a conta de gerenciamento fora das operações diárias."
+  wrong:
+    a: "Uma SCP de acesso completo é a linha de base padrão de teto, e não um mecanismo de delegação para administrar serviço."
+    c: "Compartilhar credenciais de root destrói a responsabilização e o controle."
+    d: "Remover as barreiras de SCP para ganhar acesso inverte o modelo de governança."

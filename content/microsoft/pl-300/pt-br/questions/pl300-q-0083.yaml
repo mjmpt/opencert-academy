@@ -1,0 +1,17 @@
+id: pl300-q-0083
+exam: pl-300
+lang: pt-br
+scenario: "Um relatório promovido lê o banco de teste em produção. A definição do relatório está de outro modo correta."
+question: "Quais dois controles tratam a causa? (Escolha duas.)"
+options:
+  - { id: a, text: "Renomear o relatório com a palavra Production" }
+  - { id: b, text: "Editar o arquivo do relatório após cada promoção" }
+  - { id: c, text: "Regras de implantação vinculando o servidor de produção por estágio" }
+  - { id: d, text: "Uma verificação de estágio confirmando os vínculos de fonte antes de implantar" }
+  - { id: e, text: "Uma linha constante na página inicial" }
+explanation:
+  correct: "Valores de ambiente pertencem a regras de implantação verificadas no portão do estágio, então a lógica promove sem mudança enquanto os vínculos trocam."
+  wrong:
+    a: "Títulos não redirecionam conexões."
+    b: "Edições pós-promoção recriam a deriva que os pipelines existem para evitar."
+    e: "Linhas de referência não mudam vínculos de fonte de dados."

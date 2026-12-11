@@ -1,0 +1,31 @@
+id: pde-q-0080
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Fresh revenue cannot arrive before the close meeting, but labelled yesterday data with exclusions noted would let finance proceed honestly."
+question: "What degradation pattern fits the consumer contract?"
+options:
+  - { id: a, text: "Present last good data under today label" }
+  - { id: b, text: "Invent estimated revenue without disclosure" }
+  - { id: c, text: "Publish nothing and say nothing until recovery" }
+  - { id: d, text: "Serve a last good fallback flagged with data as of time, exclusions, and next update time" }
+answer: [d]
+explanation:
+  correct: "Honest degradation keeps decisions moving on labelled uncertainty instead of false precision or silence."
+  wrong:
+    a: "Relabelling stale data is the original trust incident."
+    b: "Undisclosed invention is worse than labelled staleness."
+    c: "Silence leaves the meeting blind without a stated basis."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "Introduction to BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["BigQuery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

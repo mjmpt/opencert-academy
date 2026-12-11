@@ -1,0 +1,16 @@
+id: sscp-q-0125
+exam: isc2-sscp
+lang: es
+scenario: "Un programa se propaga solo por recursos compartidos de red sin clics del usuario, y después descarga herramientas adicionales."
+question: "¿Qué familia de comportamiento es más prominente?"
+options:
+  - { id: a, text: "Propagación autónoma al estilo gusano con comportamiento de cargador" }
+  - { id: b, text: "Fallo de hardware de impresora" }
+  - { id: c, text: "Utilidad de compresión de copias" }
+  - { id: d, text: "Plantilla estática de documento" }
+explanation:
+  correct: "La propagación autónoma independiente de clics distingue el comportamiento de gusano, con la entrega secundaria de cargas a continuación."
+  wrong:
+    b: "Los fallos de impresora no descargan herramientas."
+    c: "Las utilidades de compresión no se propagan ni instalan cargas."
+    d: "Las plantillas no se propagan solas por recursos sin ayuda."

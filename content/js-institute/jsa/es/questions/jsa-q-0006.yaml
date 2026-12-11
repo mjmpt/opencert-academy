@@ -1,0 +1,16 @@
+id: jsa-q-0006
+exam: jsa
+lang: es
+scenario: "Un informe lista solo los campos guardados en un registro, no los campos heredados de un objeto plantilla predeterminado."
+question: "¿Qué llamada devuelve solo las claves de cadena enumerables propias del registro?"
+options:
+  - { id: a, text: "`Object.getOwnPropertyNames(record)` incluidos los nombres no enumerables" }
+  - { id: b, text: "`Object.keys(record)`" }
+  - { id: c, text: "Un bucle `for...in` sin comprobación de propiedad propia" }
+  - { id: d, text: "`Object.values(record)`" }
+explanation:
+  correct: "`Object.keys` devuelve solo propiedades propias enumerables con claves de cadena."
+  wrong:
+    a: "Esa llamada también devuelve nombres propios no enumerables, que el informe excluye."
+    c: "Un bucle `for...in` simple también visita claves enumerables heredadas."
+    d: "Values devuelve los valores de las propiedades, no sus nombres."

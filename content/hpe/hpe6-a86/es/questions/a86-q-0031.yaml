@@ -1,0 +1,16 @@
+id: a86-q-0031
+exam: hpe6-a86
+lang: es
+scenario: "Tras un fallo del núcleo, la red converge en segundos y el switch de respaldo previsto se vuelve raíz mediante intercambios de propuesta y acuerdo en enlaces punto a punto."
+question: "¿Qué comportamiento se describe?"
+options:
+  - { id: a, text: "STP heredado que espera con temporizadores largos de escucha y aprendizaje" }
+  - { id: b, text: "Retirada de ruta estática sin intercambio de topología" }
+  - { id: c, text: "Convergencia rápida de spanning tree que sustituye transiciones lentas basadas en temporizadores" }
+  - { id: d, text: "Negociación LACP entre switches del núcleo" }
+explanation:
+  correct: "El comportamiento de la familia RSTP usa apretones de manos de propuesta y acuerdo en enlaces punto a punto para converger rápidamente tras cambios de topología."
+  wrong:
+    a: "Los retardos largos de escucha y aprendizaje describen el comportamiento STP heredado, no los intercambios rápidos del enunciado."
+    b: "La retirada de rutas es un mecanismo de capa 3, no convergencia de spanning tree."
+    d: "LACP negocia la pertenencia al agregado, no la selección de raíz tras un fallo."

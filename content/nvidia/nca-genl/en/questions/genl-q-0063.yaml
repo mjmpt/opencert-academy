@@ -1,0 +1,35 @@
+id: genl-q-0063
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team wants to know whether a larger reranker helps retrieval enough to justify its latency. Cell design is being proposed now."
+question: "What design elements should be pre-stated?"
+options:
+  - { id: a, text: "A hypothesis with effect size, one variable change against a control cell, fixed thresholds for adoption, and sample sizes set in advance" }
+  - { id: b, text: "Freedom to stop checking once results look favourable" }
+  - { id: c, text: "A plan to tune thresholds after seeing which cell wins" }
+  - { id: d, text: "Several simultaneous changes so the winning combination emerges faster" }
+answer: [a]
+explanation:
+  correct: "Pre-stated hypotheses, controls, thresholds, and stopping rules prevent peeking and post hoc justification from manufacturing wins."
+  wrong:
+    b: "Checking until significance appears is optional stopping, which fabricates false positives."
+    c: "Thresholds invented after results let any outcome be declared a victory."
+    d: "Bundled changes prevent attribution of the reranker effect the team wants to price."
+sources:
+  - url: https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html
+    title: "NVIDIA NeMo Framework Overview (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["nemo", "customization"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

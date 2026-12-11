@@ -1,0 +1,39 @@
+id: pmle-q-0029
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manufacturer needs invoice field extraction with no proprietary labelled forms, defect classification from company photos, and risk scoring every second from sensor tables."
+question: "Which assignment of build paths best fits the three tasks?"
+options:
+  - { id: a, text: "Custom train all three from scratch" }
+  - { id: b, text: "One foundation model for all three tasks" }
+  - { id: c, text: "Managed document extraction, AutoML image model on company labels, trained tabular model served for low latency scoring" }
+  - { id: d, text: "Vision API for sensor tables, clusters for invoices" }
+answer: [c]
+explanation:
+  correct: "Standard extraction fits a managed API, company labels justify AutoML, and high volume low latency tabular scoring needs a trained model on an endpoint."
+  wrong:
+    a: "Custom training everything ignores where proprietary data actually adds value."
+    b: "A single language model fits none of the image or sensor scoring shapes well."
+    d: "Vision labels do not score tabular sensors and clustering does not extract invoice fields."
+sources:
+  - url: https://docs.cloud.google.com/document-ai/docs/overview
+    title: "Document AI overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Document AI overview"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview
+    title: "AutoML training overview (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["AutoML training overview"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions
+    title: "Get online inferences from a custom trained model (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Get online inferences from a custom trained model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

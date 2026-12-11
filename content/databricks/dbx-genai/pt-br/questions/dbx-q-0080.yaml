@@ -1,0 +1,16 @@
+id: dbx-q-0080
+exam: dbx-genai
+lang: pt-br
+scenario: "Uma resposta final correta chegou por caminho de ferramenta proibido que a pontuação de texto aprovou."
+question: "Qual nível de avaliação pega respostas certas alcançadas por caminhos proibidos?"
+options:
+  - { id: a, text: "Construa o agente sem tracing e depure a partir de respostas finais depois que o ajuste terminar" }
+  - { id: b, text: "Trace execuções do agente desde o dia um, sirva atrás de um contrato de entrada e promova versões registradas" }
+  - { id: c, text: "Reescreva a lógica do agente para implantação em vez de servir o contrato de entrada testado" }
+  - { id: d, text: "Avalie apenas texto final porque traces complicam o ciclo de desenvolvimento" }
+explanation:
+  correct: "Código agêntico ramifica dinamicamente, então traces do MLflow registram etapas de modelo e ferramentas para depuração e avaliação. Um contrato de entrada serve notebooks e endpoints, e versões registradas carregam a promoção."
+  wrong:
+    a: "Texto final não pode explicar escolhas erradas de ferramentas, argumentos ruins ou etapas puladas."
+    c: "Reescrever para implantação descarta o comportamento testado e convida deriva de serviço."
+    d: "Pontuação apenas de texto perde falhas de trajetória que traces e pontuadores existem para expor."

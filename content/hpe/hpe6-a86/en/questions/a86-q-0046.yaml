@@ -1,0 +1,31 @@
+id: a86-q-0046
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A growing site adds several routed paths and expects automatic reconvergence when a link fails, with route tables learned from peers."
+question: "Which capability divider matters in the proposal comparison?"
+options:
+  - { id: a, text: "Front panel port density" }
+  - { id: b, text: "Dynamic routing protocols and larger route capacities on larger families" }
+  - { id: c, text: "Fan noise level in the closet" }
+  - { id: d, text: "Number of indicator lights per port" }
+answer: [b]
+explanation:
+  correct: "Automatic failover through learned routes requires dynamic routing depth and table scale, which grow beyond entry static routing designs."
+  wrong:
+    a: "Port density does not express routing protocol capability."
+    c: "Thermal design matters for installation but does not decide routing behaviour."
+    d: "Indicator counts carry no routing information."
+sources:
+  - url: https://support.hpe.com/hpesc/public/api/document/sd00007450en_us?page=content.json
+    title: "AOS-CX Fundamentals Guide, initial configuration using the CLI (HPE)"
+    checked: 2026-12-10
+    expect: ["Initial configuration using the CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

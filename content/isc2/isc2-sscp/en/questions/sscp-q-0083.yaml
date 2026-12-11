@@ -1,0 +1,31 @@
+id: sscp-q-0083
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A protocol supports newer ciphers but also accepts a retired suite whenever an old client asks."
+question: "Which cryptographic risk is created?"
+options:
+  - { id: a, text: "Certificates become unnecessary" }
+  - { id: b, text: "Forward secrecy is guaranteed by negotiation" }
+  - { id: c, text: "Downgrade attack can force weak protection despite modern options" }
+  - { id: d, text: "Key lengths become longer automatically" }
+answer: [c]
+explanation:
+  correct: "Negotiated agility without policy floors lets attackers or legacy paths force obsolete weak suites."
+  wrong:
+    a: "Certificate verification remains necessary for authentication."
+    b: "Negotiation alone does not guarantee forward secrecy."
+    d: "Weak legacy suites reduce effective strength."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+    title: "NIST SP 800-131A Rev. 2, Transitioning Cryptographic Algorithms (NIST)"
+    checked: 2026-12-10
+    expect: ["Transitioning the Use of Cryptographic Algorithms and Key Lengths"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

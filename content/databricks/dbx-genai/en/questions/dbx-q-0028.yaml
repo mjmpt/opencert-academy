@@ -1,0 +1,35 @@
+id: dbx-q-0028
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Several PDFs produce no text at all although page counts look normal in the file listing."
+question: "What does empty text with a normal page count most likely indicate?"
+options:
+  - { id: a, text: "Use one plain text reader for PDFs, HTML, and word files to keep code simple" }
+  - { id: b, text: "Route each format to a fitting parser and preserve headings, lists, tables, and page metadata" }
+  - { id: c, text: "Flatten all formats to raw characters and let the chunker infer structure later" }
+  - { id: d, text: "Treat empty extraction from scanned pages as an empty document with nothing to fix" }
+answer: [b]
+explanation:
+  correct: "Formats store content differently. PDF, HTML, and word processors each need extractors that preserve the structure later stages consume, with metadata exposing silent failures such as scanned pages."
+  wrong:
+    a: "A generic reader loses PDF reading order, HTML headings, and word style structure."
+    c: "Characters without structure give the chunker tables without headers and orphaned steps."
+    d: "Scanned pages have no text layer, so empty output signals a missing recognition step."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag
+    title: "Build an unstructured data pipeline for RAG (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["unstructured data pipeline for RAG"]
+  - url: https://docs.databricks.com/aws/en/delta/
+    title: "What is Delta Lake in Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Delta Lake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

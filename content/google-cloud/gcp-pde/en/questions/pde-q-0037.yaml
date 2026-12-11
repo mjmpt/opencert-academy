@@ -1,0 +1,31 @@
+id: pde-q-0037
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Regulated journal data must land with an auditable schema, and a file missing account codes currently loads with nulls into finance tables."
+question: "Which schema design prevents silent broken loads?"
+options:
+  - { id: a, text: "Explicit schema with REQUIRED mode on key and amount fields in curated tables" }
+  - { id: b, text: "Make every field nullable to maximise load success" }
+  - { id: c, text: "Infer schema from the first file each month" }
+  - { id: d, text: "Autodetect every load and accept resulting types" }
+answer: [a]
+explanation:
+  correct: "Explicit contracts with required modes reject incomplete money records instead of nulling the audit trail."
+  wrong:
+    b: "Universal nullability accepts the broken feed the stem describes."
+    c: "Monthly inference guarantees drift between months and consumers."
+    d: "Autodetect lets a stray file redefine production structure silently."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/schemas
+    title: "Specifying a schema in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["schema"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: pmle-q-0051
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "First live calls to a new endpoint return errors because a feature was renamed in the caller payload."
+question: "Which pre launch test would have caught this contract fault?"
+options:
+  - { id: a, text: "A larger machine type" }
+  - { id: b, text: "A golden request from a real held out example asserting response shape" }
+  - { id: c, text: "More training epochs" }
+  - { id: d, text: "A traffic split at ninety percent" }
+answer: [b]
+explanation:
+  correct: "Golden requests prove input and output contracts before traffic shifts, catching rename and shape faults in staging."
+  wrong:
+    a: "Compute shape does not fix payload contracts."
+    c: "Training length does not change the caller payload name."
+    d: "High traffic percentages amplify contract faults instead of detecting them safely."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions
+    title: "Get online inferences from a custom trained model (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Get online inferences from a custom trained model"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api
+    title: "Deploy a model by using the gcloud CLI (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["Deploy a model by using the gcloud CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

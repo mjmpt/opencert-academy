@@ -1,0 +1,16 @@
+id: pl300-q-0045
+exam: pl-300
+lang: zh-hans
+scenario: "冗长销售额对目标度量值重复同一个 CALCULATE 三次，评审人员拒绝编辑它。"
+question: "哪项改进在保留结果的同时便于评审？（选择一项。）"
+options:
+  - { id: a, text: "用 VAR 在单个度量值内部命名 ActualSales 和 TargetSales 等中间结果" }
+  - { id: b, text: "把计算移入计算列" }
+  - { id: c, text: "以手动嵌套取代 DIVIDE" }
+  - { id: d, text: "把度量值拆成名称更短的三个度量值" }
+explanation:
+  correct: "VAR 将中间结果命名一次，避免重复，使逻辑可审计而不改变评估。"
+  wrong:
+    b: "存储列会忽略筛选上下文并破坏比较。"
+    c: "更深嵌套使可读性问题更糟。"
+    d: "拆分可能可行，但所问的直接可读性修复是度量值内部命名变量。"

@@ -1,0 +1,16 @@
+id: jsa-q-0034
+exam: jsa
+lang: es
+scenario: "Un borrador guardado en JSON pierde un campo de función y un campo undefined sin aviso."
+question: "¿Qué hace `JSON.stringify` con esos valores en un objeto?"
+options:
+  - { id: a, text: "Los guarda como marcadores de texto legibles" }
+  - { id: b, text: "Omite propiedades con valores de función y undefined" }
+  - { id: c, text: "Lanza un error ante cualquier valor de función" }
+  - { id: d, text: "Los convierte en null en los objetos" }
+explanation:
+  correct: "En objetos, JSON.stringify salta las propiedades cuyos valores son undefined, funciones o símbolos."
+  wrong:
+    a: "Esos valores se omiten, no se escriben como marcadores."
+    c: "Serializar un objeto con tales campos no lanza error."
+    d: "En arreglos se vuelven null, pero en objetos se omiten."

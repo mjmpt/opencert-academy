@@ -1,0 +1,17 @@
+id: pl300-q-0064
+exam: pl-300
+lang: pt-br
+scenario: "Explorar o detalhe de produto força os usuários a sair da página de visão geral e eles perdem seu lugar."
+question: "Quais duas adições ajudam sem navegação? (Escolha duas.)"
+options:
+  - { id: a, text: "Uma página de dica mostrando a tendência do produto sobre o qual se passou o mouse" }
+  - { id: b, text: "Um filtro de dica configurado no campo sobre o qual se passou o mouse" }
+  - { id: c, text: "Excluir o gráfico de visão geral" }
+  - { id: d, text: "Duplicar cada visual como uma tabela" }
+  - { id: e, text: "Uma dica mais pesada com detalhe completo do pedido" }
+explanation:
+  correct: "Páginas de dica respondem à próxima pergunta ao passar o mouse, e seu filtro precisa combinar com o item sobre o qual se passou o mouse para mostrar o contexto certo."
+  wrong:
+    c: "Excluir a visão geral remove o ponto de partida de que os usuários precisam."
+    d: "Tabelas duplicadas pioram o problema de navegação."
+    e: "Dicas pesadas atrasam ao passar o mouse e derrotam o propósito."

@@ -1,0 +1,31 @@
+id: sap-q-0089
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A standby database uses asynchronous cross Region replication. The vendor summary claims zero data loss for Region failure."
+question: "How should the architect state the honest RPO?"
+options:
+  - { id: a, text: "Zero, because replication is managed" }
+  - { id: b, text: "Bounded by measured replication lag at failure time, which must be monitored against the RPO budget" }
+  - { id: c, text: "Equal to the backup retention period" }
+  - { id: d, text: "Zero during business hours and one day at night" }
+answer: [b]
+explanation:
+  correct: "Asynchronous replication can lose the in flight window at failure, so measured lag under load defines the achievable recovery point."
+  wrong:
+    a: "Managed replication does not make an asynchronous copy synchronous."
+    c: "Backup retention bounds restore based loss, not replication lag."
+    d: "Time of day invented bounds have no basis in the replication mechanism."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+    title: "Amazon Aurora (AWS)"
+    checked: 2026-12-10
+    expect: ["amazon aurora", "aurora"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

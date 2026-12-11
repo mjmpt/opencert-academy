@@ -1,0 +1,34 @@
+id: pde-q-0049
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-4.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Store managers filter dashboards by region and week. Queries scan raw order lines per click, and gross margin differs between regional reports."
+question: "Which pair of fixes addresses speed and consistency?"
+options:
+  - { id: a, text: "Prepared serving aggregates at viewing grain" }
+  - { id: b, text: "One semantic model defining gross margin centrally" }
+  - { id: c, text: "Private SQL per dashboard author" }
+  - { id: d, text: "Larger warehouse for raw line scans" }
+answer: [a, b]
+explanation:
+  correct: "Aggregated serving tables fix interactive speed, and a central semantic definition fixes metric agreement."
+  wrong:
+    c: "Private definitions preserve the inconsistency."
+    d: "Capacity pays for raw scans instead of removing them."
+sources:
+  - url: https://cloud.google.com/looker/docs/intro
+    title: "Looker introduction (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Looker"]
+  - url: https://docs.cloud.google.com/looker/docs/what-is-lookml
+    title: "Introduction to LookML (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["LookML"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

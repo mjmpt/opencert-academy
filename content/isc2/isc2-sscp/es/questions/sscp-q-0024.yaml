@@ -1,0 +1,16 @@
+id: sscp-q-0024
+exam: isc2-sscp
+lang: es
+scenario: "Se aprueba una ruta temporal para un proyecto de fin de semana, y el ticket permanece abierto meses después con la ruta aún activa."
+question: "¿Qué fallo de cierre ocurrió?"
+options:
+  - { id: a, text: "El proyecto terminó demasiado rápido" }
+  - { id: b, text: "El forzado del vencimiento y la verificación de retirada no se cerraron" }
+  - { id: c, text: "La ruta se probó en un laboratorio" }
+  - { id: d, text: "Una persona verificadora observó la implementación" }
+explanation:
+  correct: "Los cambios temporales necesitan vencimiento forzado y comprobaciones de retirada en el cierre, no la memoria de quien implementa."
+  wrong:
+    a: "La rapidez del proyecto no explica que una ruta temporal vencida persista."
+    c: "Las pruebas en laboratorio apoyan la aprobación pero no fuerzan la retirada posterior."
+    d: "La verificación en la implementación no cierra deberes de vencimiento meses después."

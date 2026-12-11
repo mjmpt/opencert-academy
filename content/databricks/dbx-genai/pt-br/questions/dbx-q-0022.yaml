@@ -1,0 +1,16 @@
+id: dbx-q-0022
+exam: dbx-genai
+lang: pt-br
+scenario: "Fragmentos grandes demais classificam mal porque seções sem relação diluem o embedding."
+question: "Qual ajuste trata melhor a diluição de classificação por fragmentos grandes demais?"
+options:
+  - { id: a, text: "Divida cada documento em uma contagem fixa de caracteres, independentemente da estrutura" }
+  - { id: b, text: "Escolha o tamanho do fragmento de um padrão de tutorial e ignore limites de título" }
+  - { id: c, text: "Mantenha documentos inteiros como fragmentos para nenhum contexto poder se perder" }
+  - { id: d, text: "Divida primeiro em títulos e unidades estruturais e depois aplique limites de tamanho medidos com metadados" }
+explanation:
+  correct: "A estrutura cria limites significativos e limites de tamanho os refinam. Metadados de título mantêm o contexto governante anexado, enquanto divisão fixa corta frases e procedimentos arbitrariamente."
+  wrong:
+    a: "Contagens fixas cortam no meio da frase e deixam títulos órfãos dos parágrafos que governam."
+    b: "Padrões de tutorial ignoram a estrutura deste corpus e as restrições de modelo em uso."
+    c: "Documentos inteiros diluem embeddings e estouram orçamentos de prompt com texto irrelevante."

@@ -1,0 +1,31 @@
+id: pde-q-0006
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Engineers keep creating exceptions by chat message, including a public bucket that an organization policy would have blocked. Access reviews happen once a year from memory."
+question: "Which pairing prevents the mistake and catches drift between reviews?"
+options:
+  - { id: a, text: "Service account keys for engineers plus quarterly password resets" }
+  - { id: b, text: "Organization policies on the regulated folder plus scheduled binding exports with change alerts" }
+  - { id: c, text: "Longer log retention plus annual access reviews" }
+  - { id: d, text: "Bigger monitoring dashboards plus chat approvals" }
+answer: [b]
+explanation:
+  correct: "Organization policies prevent risky calls at the folder level, while scheduled binding exports and alerts catch grants that drift."
+  wrong:
+    a: "Keys widen credential risk and do not address policy prevention or drift."
+    c: "Retention and annual reviews are detective and slow, so neither prevents a public bucket."
+    d: "Dashboards and chats do not constrain API calls or verify bindings."
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/organization-policy/overview
+    title: "Organization policies overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["organization policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

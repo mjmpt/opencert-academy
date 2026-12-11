@@ -1,0 +1,16 @@
+id: a86-q-0033
+exam: hpe6-a86
+lang: es
+scenario: "Un puerto de acceso recibe BPDU de un switch no gestionado recién conectado. La intención es solo endpoints de escritorio en ese puerto, y el puerto no debería participar en cambios de topología."
+question: "¿Qué configuración edge es correcta?"
+options:
+  - { id: a, text: "Configure admin edge con BPDU guard y loop protection en el puerto de usuario" }
+  - { id: b, text: "Hacer del puerto el puente raíz de la VLAN" }
+  - { id: c, text: "Bloquear el enlace ascendente al núcleo para detener las BPDU" }
+  - { id: d, text: "Elevar el coste del puerto en todos los troncales del núcleo" }
+explanation:
+  correct: "Los puertos admin edge reenvían de inmediato para endpoints, mientras BPDU guard cierra el puerto si llegan BPDU y loop protection atrapa bucles a través de dispositivos no gestionados."
+  wrong:
+    b: "Los puertos de escritorio nunca deben volverse raíz; la ubicación de la raíz pertenece al núcleo designado."
+    c: "Bloquear el enlace ascendente al núcleo daña el camino diseñado en lugar de proteger el borde."
+    d: "Los costes de troncal no protegen un puerto de escritorio frente a BPDU no autorizadas."

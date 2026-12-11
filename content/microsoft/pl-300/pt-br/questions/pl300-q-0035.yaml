@@ -1,0 +1,16 @@
+id: pl300-q-0035
+exam: pl-300
+lang: pt-br
+scenario: "O detalhamento de Ano para Trimestre para Mês exige construções manuais com vários campos em cada visual, e nomes de meses aparecem fora de ordem."
+question: "Quais recursos do modelo tratam os dois sintomas? (Escolha uma.)"
+options:
+  - { id: a, text: "Texto desnormalizado de ano e mês em cada linha fato" }
+  - { id: b, text: "Uma hierarquia de datas mais atributos de mês ordenados por número do mês em uma tabela de calendário" }
+  - { id: c, text: "Colunas de mês em texto ordenadas alfabeticamente na tabela fato" }
+  - { id: d, text: "Mais favoritos em cada página" }
+explanation:
+  correct: "Hierarquias codificam caminhos de detalhamento, e um calendário com ordenação por número do mês apresenta os meses em ordem cronológica."
+  wrong:
+    a: "Texto repetido nos fatos abandona o modelo de calendário."
+    c: "A ordenação alfabética de texto coloca Abril antes de Janeiro e vive na tabela errada."
+    d: "Favoritos armazenam visões em vez da estrutura de detalhamento."

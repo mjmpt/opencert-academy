@@ -1,0 +1,31 @@
+id: pde-q-0076
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Counts match the manifest but sums differ, and duplicates are absent. The curated table was produced by a logic change yesterday."
+question: "Which stage and repair class fit the signature?"
+options:
+  - { id: a, text: "Scheduling stage, rerun tomorrow only" }
+  - { id: b, text: "Storage class stage, cool the table" }
+  - { id: c, text: "Ingestion stage, wait for a later file" }
+  - { id: d, text: "Transform stage, fix logic with tests and backfill affected dates through validated scratch partitions" }
+answer: [d]
+explanation:
+  correct: "Matching counts with wrong sums isolates transform logic, whose repair is a tested fix plus reconciled backfill."
+  wrong:
+    a: "Scheduling does not alter arithmetic inside transforms."
+    b: "Storage class affects cost and retrieval, not calculation correctness."
+    c: "Manifest agreement clears ingestion as the source of wrong sums."
+sources:
+  - url: https://docs.cloud.google.com/dataflow/docs/guides/pipeline-best-practices
+    title: "Dataflow pipeline best practices (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["best practices"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

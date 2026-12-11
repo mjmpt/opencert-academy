@@ -1,0 +1,16 @@
+id: a86-q-0049
+exam: hpe6-a86
+lang: es
+scenario: "Un armario debe alimentar doce puntos de acceso inalámbrico que consumen 25 vatios cada uno en promedio, más margen de crecimiento. Los modelos candidatos CX 6100 llevan presupuestos PoE de 370 W y 740 W."
+question: "¿Qué cálculo de presupuesto apoya la decisión?"
+options:
+  - { id: a, text: "Doce por 25 vatios equivalen a 300 vatios, así que el modelo de 370 W encaja con margen limitado y el de 740 W añade espacio de crecimiento" }
+  - { id: b, text: "Doce dispositivos encajan en cualquier modelo porque doce puertos están libres" }
+  - { id: c, text: "Contar solo puertos y elegir el chasis más barato" }
+  - { id: d, text: "Los dispositivos de clase 4 consumen siempre exactamente 30 vatios sin importar la carga" }
+explanation:
+  correct: "La aritmética de vatios impulsa la elección: 300 vatios de carga de puntos de acceso dejan unos 70 vatios en el modelo de 370 W y un margen sustancial en el modelo de 740 W."
+  wrong:
+    b: "El conteo de puertos libres no garantiza la asignación de vatios para dispositivos alimentados."
+    c: "Contar puertos ignora el consumo por dispositivo que agota presupuestos compartidos."
+    d: "La clase define el comportamiento máximo de asignación mientras el consumo real varía según el estado y la carga del dispositivo."

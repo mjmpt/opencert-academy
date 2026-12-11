@@ -1,0 +1,31 @@
+id: sscp-q-0126
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Antivirus deletes a visible loader file, but a scheduled task recreates it after reboot and credentials were harvested."
+question: "What eradication step was missed?"
+options:
+  - { id: a, text: "Longer popup warnings" }
+  - { id: b, text: "Rechecking only the visible filename" }
+  - { id: c, text: "Persistence removal, credential rotation, entry path closure and estate hunt" }
+  - { id: d, text: "Faster file deletion" }
+answer: [c]
+explanation:
+  correct: "Malware eradication must remove persistence and exposed secrets, close entry and hunt related hosts."
+  wrong:
+    a: "Warnings do not eradicate scheduled tasks or stolen credentials."
+    b: "Filename checks miss behaviour based persistence."
+    d: "Speed of deleting one file does not affect surviving persistence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Malware Incident Prevention and Handling for Desktops and Laptops"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

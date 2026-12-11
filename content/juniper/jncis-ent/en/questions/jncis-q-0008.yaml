@@ -1,0 +1,31 @@
+id: jncis-q-0008
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer tries to create VLANs with IDs 0 and 4095 on an EX switch."
+question: "What should happen at commit?"
+options:
+  - { id: a, text: "Both IDs are accepted as normal VLANs" }
+  - { id: b, text: "ID 0 is accepted and 4095 is rejected" }
+  - { id: c, text: "ID 4095 is accepted and 0 is rejected" }
+  - { id: d, text: "Both IDs are reserved and the commit fails" }
+answer: [d]
+explanation:
+  correct: "802.1Q assignable IDs run 1 through 4094. IDs 0 and 4095 are reserved, so configuration using them fails validation."
+  wrong:
+    a: "Reserved IDs are not assignable normal VLANs."
+    b: "Neither reserved ID is a valid assignable VLAN ID."
+    c: "The reservation covers both ends of the range."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
+    title: "Bridging and VLANs (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Ethernet switching table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

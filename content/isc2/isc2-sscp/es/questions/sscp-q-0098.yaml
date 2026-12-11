@@ -1,0 +1,16 @@
+id: sscp-q-0098
+exam: isc2-sscp
+lang: es
+scenario: "El host A es 192.168.30.44 con máscara 255.255.255.0. El host B es 192.168.20.10. Una pasarela es 192.168.30.1."
+question: "¿Cómo alcanza A a B?"
+options:
+  - { id: a, text: "Por difusión porque los conmutadores aprenden direcciones MAC" }
+  - { id: b, text: "Por traducción DNS sin enrutamiento IP" }
+  - { id: c, text: "Directamente porque ambos usan direcciones privadas" }
+  - { id: d, text: "A través de su pasarela, porque B está en una red IP distinta que requiere enrutamiento" }
+explanation:
+  correct: "Las subredes distintas requieren un router, alcanzado mediante la pasarela local por defecto."
+  wrong:
+    a: "Las difusiones permanecen dentro de un dominio de difusión y no cruzan routers."
+    b: "Los nombres resuelven direcciones pero los paquetes aún necesitan entrega enrutada."
+    c: "Los rangos privados siguen separándose en subredes distintas."

@@ -1,0 +1,35 @@
+id: genl-q-0054
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An emerging technique promises lower latency in a blog post using short prompts on flagship hardware. Your service uses long documents on mid range GPUs."
+question: "What is the correct associate response?"
+options:
+  - { id: a, text: "Adopt it because published latency numbers transfer across workloads" }
+  - { id: b, text: "Reject reading about it because vendor blogs never contain useful signals" }
+  - { id: c, text: "Buy flagship hardware so the published numbers become locally true" }
+  - { id: d, text: "Treat the claim as a hypothesis and test it locally with production shaped prompts on target hardware before recommending adoption" }
+answer: [d]
+explanation:
+  correct: "Claims transfer only when workload, prompt shape, and hardware match, which local testing establishes."
+  wrong:
+    a: "Short prompt flagship results do not describe long document behaviour on smaller accelerators."
+    b: "Blog signals can justify a local test, even though they cannot replace one."
+    c: "Purchasing hardware to fit a claim reverses the evaluation order and costs before evidence."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

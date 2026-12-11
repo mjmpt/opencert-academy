@@ -1,0 +1,16 @@
+id: dbx-q-0095
+exam: dbx-genai
+lang: pt-br
+scenario: "Respostas carecem de citações embora trechos recuperados carregassem identificadores no momento da recuperação."
+question: "Qual defeito de etapa explica citações ausentes em respostas retornadas?"
+options:
+  - { id: a, text: "Adicione um runtime de agente, ferramentas e memória que os requisitos estreitos nunca mencionam" }
+  - { id: b, text: "Codifique cada requisito como uma etapa visível com validação, carregamento de citações e um ramo de recusa" }
+  - { id: c, text: "Retorne texto nu de resposta e reconstrua citações depois a partir de uma segunda busca" }
+  - { id: d, text: "Chame o modelo com evidência vazia sempre que a recuperação não encontrar trecho que cubra" }
+explanation:
+  correct: "Cadeias simples mapeiam frases de requisito para etapas. Funções simples mantêm fluxos fixos testáveis, identificadores fluem para citações e recuperação vazia toma um ramo codificado de recusa antes de qualquer chamada de modelo."
+  wrong:
+    a: "Maquinário extra de runtime não serve a nenhum requisito e esconde um fluxo de outro modo simples."
+    c: "Texto nu descarta os identificadores de que citações precisam, forçando reconstrução não confiável."
+    d: "Evidência vazia convida respostas inventadas, em vez da recusa estruturada desenhada."

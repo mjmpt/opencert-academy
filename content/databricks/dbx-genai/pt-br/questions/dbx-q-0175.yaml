@@ -1,0 +1,16 @@
+id: dbx-q-0175
+exam: dbx-genai
+lang: pt-br
+scenario: "Respostas devem citar cláusulas exatas, usar códigos de recusa aprovados e evitar endpoints aposentados."
+question: "Qual mecanismo impõe melhor requisitos exatos de citação e código?"
+options:
+  - { id: a, text: "Peça a um juiz LLM verificar identificadores exatos de citação e códigos de motivo" }
+  - { id: b, text: "Reexecute todo o agente a cada ajuste de limite de pontuador durante o desenvolvimento" }
+  - { id: c, text: "Afrouxe um pontuador personalizado silenciosamente e compare pontuações entre versões da régua" }
+  - { id: d, text: "Codifique regras locais contáveis como pontuadores de código versionados iterados sobre traces armazenados" }
+explanation:
+  correct: "Pontuadores de código personalizados impõem regras específicas da organização sobre traces de forma determinística. Traces armazenados tornam a iteração barata, juízes tratam qualidades semânticas e versões de pontuadores protegem comparabilidade."
+  wrong:
+    a: "Identificadores exatos e códigos são fatos contáveis que juízes podem contar teatralmente errado."
+    b: "Execuções novas do agente por ajuste desperdiçam computação e destroem depuração reproduzível de pontuadores."
+    c: "Mudanças silenciosas de régua fabricam melhora sem mudança na aplicação."

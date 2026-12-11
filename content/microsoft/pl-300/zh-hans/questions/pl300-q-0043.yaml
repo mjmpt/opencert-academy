@@ -1,0 +1,17 @@
+id: pl300-q-0043
+exam: pl-300
+lang: zh-hans
+scenario: "上年销售额必须尊重当前地区筛选，但日期筛选回退一年。"
+question: "需要哪两项要素？（选择两项。）"
+options:
+  - { id: a, text: "每日刷新的上年存储列" }
+  - { id: b, text: "日历上的双向筛选" }
+  - { id: c, text: "标记为日期表的连续日期表" }
+  - { id: d, text: "带 SAMEPERIODLASTYEAR 等日期移位函数的 CALCULATE" }
+  - { id: e, text: "按字母序排序的文本月份列" }
+explanation:
+  correct: "时间智能需要标记过的连续日历，CALCULATE 在度量值内部应用日期移位。"
+  wrong:
+    a: "上年存储列冻结逐行值，并忽略日期筛选上下文。"
+    b: "双向日历筛选不是上年度量值的前提。"
+    e: "文本月份不能驱动可靠日期移位。"

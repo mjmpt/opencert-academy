@@ -1,0 +1,16 @@
+id: pl300-q-0047
+exam: pl-300
+lang: it
+scenario: "Performance Analyzer mostra tempi di query DAX veloci ma un tempo di visualizzazione molto alto su una matrice densa."
+question: "Dove è concentrata la latenza? (Ne scelga uno.)"
+options:
+  - { id: a, text: "La tabella calendario non ha una segnatura" }
+  - { id: b, text: "La logica delle misure esegue la scansione della tabella dei fatti" }
+  - { id: c, text: "Il rendering e il layout di molte righe visive" }
+  - { id: d, text: "Le credenziali del gateway in scadenza" }
+explanation:
+  correct: "Un tempo di visualizzazione alto con query veloci indica il costo di rendering dell'elemento visivo, come troppe righe da impaginare."
+  wrong:
+    a: "Le segnature delle tabelle date influiscono sull'intelligenza temporale, non sulla durata di visualizzazione."
+    b: "La scansione dei fatti apparirebbe come durata alta della query DAX."
+    d: "I problemi di credenziali fanno fallire l'aggiornamento anziché rallentare il rendering."

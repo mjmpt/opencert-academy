@@ -1,0 +1,31 @@
+id: sscp-q-0095
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A code signing private key is suspected stolen. Firmware signed after the theft still validates."
+question: "Which PKI response is required?"
+options:
+  - { id: a, text: "Publish the private key so everyone can verify" }
+  - { id: b, text: "Renew the certificate with a later expiry only" }
+  - { id: c, text: "Revoke affected certificates promptly, rotate keys, audit issuance and notify relying parties as applicable" }
+  - { id: d, text: "Hide the incident until the next release" }
+answer: [c]
+explanation:
+  correct: "Compromise response contains trust through revocation and key rotation, then investigates misissuance."
+  wrong:
+    a: "Publishing private keys destroys the security of signatures."
+    b: "Later expiry extends suspect trust instead of ending it."
+    d: "Concealment leaves relying parties trusting stolen signing authority."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5280.txt
+    title: "RFC 5280, Internet X.509 PKI Certificate Profile (IETF)"
+    checked: 2026-12-10
+    expect: ["Public Key Infrastructure Certificate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

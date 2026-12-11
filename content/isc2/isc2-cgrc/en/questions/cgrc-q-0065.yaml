@@ -1,0 +1,31 @@
+id: cgrc-q-0065
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A summary labels a planned identity integration as implemented because the contract is signed. Assessors test current behavior and find nothing. What was misrepresented?"
+question: "Why is planned state labeled implemented a defect?"
+options:
+  - { id: a, text: "It claims operating effectiveness for work not yet operating" }
+  - { id: b, text: "Early completion reporting" }
+  - { id: c, text: "Optimistic program communication" }
+  - { id: d, text: "A minor wording issue" }
+answer: [a]
+explanation:
+  correct: "Planned and operating labels protect assessment honesty. Contracts and roadmaps prove intent, never current operation."
+  wrong:
+    b: "Reporting optimism misstates the assessed claim."
+    c: "Communication style does not excuse false state labels."
+    d: "Wording carries the compliance claim itself."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

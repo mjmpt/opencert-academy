@@ -1,0 +1,16 @@
+id: jsa-q-0050
+exam: jsa
+lang: es
+scenario: "Un contador closure se llama dos veces seguidas."
+question: "El código ejecuta `function make() { let n = 0; return () => ++n; } const f = make(); f(); console.log(f());` El número impreso es ____."
+options:
+  - { id: a, text: "1" }
+  - { id: b, text: "2" }
+  - { id: c, text: "0" }
+  - { id: d, text: "undefined" }
+explanation:
+  correct: "Cada llamada incrementa la misma `n` capturada. La primera llamada la pone en 1 y lo devuelve sin usar, y la segunda la pone en 2, que se imprime."
+  wrong:
+    a: "La segunda llamada incrementa de nuevo a 2 antes de imprimir."
+    c: "El contador empieza en 0 y se incrementa antes de devolver cualquier valor."
+    d: "La función flecha devuelve el número incrementado."

@@ -1,0 +1,16 @@
+id: sscp-q-0089
+exam: isc2-sscp
+lang: es
+scenario: "Las sesiones de navegador hacia un portal de pacientes, los paquetes de sucursal entre pasarelas, y las shells de administración necesitan cada una protección en capas distintas."
+question: "¿Qué mapeo de protocolos es correcto?"
+options:
+  - { id: a, text: "SSH para sesiones de navegador, TLS para paquetes de sede, IPsec para shells" }
+  - { id: b, text: "IPsec para sesiones de navegador, SSH para paquetes de sede, TLS para shells" }
+  - { id: c, text: "Protocolos en claro para todo porque el cifrado es opcional" }
+  - { id: d, text: "TLS para sesiones de navegador, IPsec para paquetes de sede, SSH para shells" }
+explanation:
+  correct: "La capa y el alcance de las partes mapean aplicaciones a TLS, paquetes de red a IPsec y administración remota a SSH."
+  wrong:
+    a: "SSH no termina sesiones TLS de navegador como se describe."
+    b: "La protección de paquetes de sede es el rol de IPsec, no solo TLS de navegador."
+    c: "Las rutas sensibles exigen protocolos seguros, no transmisión en claro."

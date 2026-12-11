@@ -1,0 +1,35 @@
+id: j25-q-0019
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A loan service keeps a per member loan count in a static field. Borrowing activity for one member changes the count shown for every other member."
+question: "What is wrong with the field declaration?"
+options:
+  - { id: a, text: "The field needs the volatile modifier to be visible across members" }
+  - { id: b, text: "Static fields cannot hold numbers, so the count resets on each read" }
+  - { id: c, text: "The count is class level state shared by all instances, so updating it through one member changes the value seen through every member" }
+  - { id: d, text: "The constructor should increment the field through the class name instead" }
+answer: [c]
+explanation:
+  correct: "A static field exists once per class and is shared across all objects. Per member state must be an instance field, with one copy inside each member object, independent of every other member."
+  wrong:
+    a: "Visibility modifiers do not change sharing. Making the field volatile would publish the shared value more reliably in threads, but every member would still read and overwrite one common counter."
+    b: "Static fields hold ordinary values including counts. The symptom in the scenario is shared overwriting between members, not resetting, and the remedy is instance state."
+    d: "Accessing a static field through the class name or an instance gives the same single shared storage. The defect is the static scope itself, not the access syntax used to reach it."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
+    title: "Class Members (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["class variables", "class methods"]
+  - url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html
+    title: "Classes (JLS SE 25)"
+    checked: 2026-12-10
+    expect: ["class declarations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

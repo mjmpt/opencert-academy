@@ -1,0 +1,17 @@
+id: pl300-q-0060
+exam: pl-300
+lang: de
+scenario: "Eine Prüf-Checkliste verbindet Fragen der Beteiligten mit Diagrammfamilien, bevor Seiten gebaut werden."
+question: "Welche zwei Entscheidungen verbinden eine Geschäftsfrage korrekt mit einer Visual-Familie? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Welche Kategorie ist am größten verlangt ein Balkendiagramm" }
+  - { id: b, text: "Wie bewegen sich Werte über die Zeit verlangt ein Liniendiagramm" }
+  - { id: c, text: "Wie hängen Preis und Volumen zusammen verlangt ein Kartenvisual" }
+  - { id: d, text: "Wie verteilen sich Werte verlangt ein Kreisdiagramm" }
+  - { id: e, text: "Welcher Auftrag wurde angeklickt verlangt eine Prognoselinie" }
+explanation:
+  correct: "Vergleich passt zu Balken und Trend passt zu Linien auf einer Zeitachse, während Beziehungs- und Verteilungsfragen ihre eigenen Familien brauchen."
+  wrong:
+    c: "Beziehungsfragen brauchen Streudiagramme, keine einzelne Karte."
+    d: "Verteilungsfragen brauchen Histogramme, keine Kreisdiagramme."
+    e: "Details zu einem angeklickten Auftrag gehören zum Drillthrough, nicht zur Prognose."

@@ -1,0 +1,16 @@
+id: dbx-q-0133
+exam: dbx-genai
+lang: pt-br
+scenario: "Um cliente quebra após uma mudança de variável de prompt sobre a qual nunca foi informado."
+question: "Como implantações devem carregar prompts para promoção não precisar de mudança de código?"
+options:
+  - { id: a, text: "Mantenha texto de prompt de produção em notebooks e decks de slides como sistema de registro" }
+  - { id: b, text: "Codifique texto de prompt e números de versão dentro do código da aplicação" }
+  - { id: c, text: "Empurre edições de prompt ao vivo quando uma demonstração lê bem a revisores" }
+  - { id: d, text: "Registre versões de prompt em um registro governado e carregue aliases de produção após portões de avaliação" }
+explanation:
+  correct: "Prompts se tornam versões governadas imutáveis com etiquetas e linhagem. Implantações carregam por alias de ambiente, promoção segue avaliação rotulada e versões substituídas aposentam para auditoria."
+  wrong:
+    a: "Texto em notebook não pode ser versionado, bloqueado, reproduzido nem revertido como artefato."
+    b: "Texto e números embutidos acoplam implantação a mudanças de código durante incidentes."
+    c: "Impressões de demonstração contornam a evidência de avaliação que a promoção exige."

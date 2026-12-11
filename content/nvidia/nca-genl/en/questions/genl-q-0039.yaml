@@ -1,0 +1,35 @@
+id: genl-q-0039
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Executives need the headline pattern, while analysts need distributions, segment sizes, and uncertainty. One chart is asked to serve the whole review pack."
+question: "How should the visualisation package be designed?"
+options:
+  - { id: a, text: "Give each audience layer what it needs: a claim carrying title and highlighted segment for the decision view, with counts, intervals, and the underlying table attached" }
+  - { id: b, text: "Use one dense dashboard screenshot for everyone and let each reader decode it" }
+  - { id: c, text: "Show averages only because distributions complicate executive discussion" }
+  - { id: d, text: "Remove titles and rely on presenters to explain charts verbally" }
+answer: [a]
+explanation:
+  correct: "Layered design serves the five second decision read and the thirty second audit read, with numbers attached for verification."
+  wrong:
+    b: "A dense screenshot forces both audiences to reverse engineer pixels and invites divergent readings."
+    c: "Averages without distributions or counts hide skew, tails, and sample size that analysts must judge."
+    d: "Untitled charts get quoted without context once the presenter leaves the room."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

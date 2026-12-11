@@ -1,0 +1,31 @@
+id: sscp-q-0139
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Workload administrators can alter or delete the only cloud logs and backups kept in their production account during ransomware."
+question: "Which separation principle was violated?"
+options:
+  - { id: a, text: "Encrypting stored data" }
+  - { id: b, text: "Using provider native logging tools" }
+  - { id: c, text: "Forward logs and backups to a separate security account administrators cannot silently alter" }
+  - { id: d, text: "Testing restores in a lab" }
+answer: [c]
+explanation:
+  correct: "Evidence and recovery copies must survive compromise of production administrators through account separation and immutability."
+  wrong:
+    a: "Encryption alone does not stop authorised deletion by compromised admins."
+    b: "Native tools are correct when destinations are protected."
+    d: "Lab tests support recovery but do not separate custody."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/146/final
+    title: "NIST SP 800-146, Cloud Computing Synopsis and Recommendations (NIST)"
+    checked: 2026-12-10
+    expect: ["Cloud Computing Synopsis and Recommendations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: encor-q-0020
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A student reads a policy fragment in order: service policy input on Gi1/1, class VOICE sets DSCP EF, class CALL-SIGNALING sets DSCP AF31 and class-default sets DSCP default. The question asks for the first structural check."
+question: "What should be checked first?"
+options:
+  - { id: a, text: "Interface and direction of the service policy, then each class action it references" }
+  - { id: b, text: "Whether EF is numerically larger than AF31 in every vendor implementation" }
+  - { id: c, text: "The WAN provider contract, because campus input policies never affect markings" }
+  - { id: d, text: "The phone model, because class actions override hardware trust settings automatically" }
+answer: [a]
+explanation:
+  correct: "Attachment interface and direction determine where the policy chain acts. Class actions only matter for traffic entering that exact application point."
+  wrong:
+    b: "Code point numbers do not define the policy structure. Attachment and actions decide behavior."
+    c: "Provider contracts govern transit rates later. The fragment describes a campus inbound marking policy."
+    d: "Hardware trust can interact with policy, but the service policy placement is the first structural fact to verify."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2474.txt
+    title: "RFC 2474, Definition of the Differentiated Services Field (IETF)"
+    checked: 2026-12-10
+    expect: ["Differentiated Services Field"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

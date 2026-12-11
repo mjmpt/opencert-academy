@@ -1,0 +1,35 @@
+id: pde-q-0039
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Month end queries filter by posting date range and then by one account code. Reports scan a petabyte because neither filter prunes effectively."
+question: "Which table design matches both filters?"
+options:
+  - { id: a, text: "No partitioning, larger slot reservations" }
+  - { id: b, text: "Partition by account code and cluster by date" }
+  - { id: c, text: "Partition by posting date and cluster by account code, with required partition filters" }
+  - { id: d, text: "Partition by journal identifier and no clustering" }
+answer: [c]
+explanation:
+  correct: "Date partitioning prunes periods and account clustering skips blocks inside them, while required filters stop accidental full scans."
+  wrong:
+    a: "Capacity pays for waste instead of removing scans."
+    b: "Account cardinality explodes partition counts and inverts the mechanisms."
+    d: "Journal identifiers are near unique and prune nothing useful."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/partitioned-tables
+    title: "Introduction to partitioned tables (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["partitioned"]
+  - url: https://docs.cloud.google.com/bigquery/docs/clustered-tables
+    title: "Introduction to clustered tables (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["cluster"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

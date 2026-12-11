@@ -1,0 +1,31 @@
+id: encor-q-0057
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A receiver joins a multicast group through IGMP. The first hop router has the group on the outgoing interface list, yet the mroute entry shows incoming interface Null and no RPF neighbor for the source."
+question: "What blocks forwarding?"
+options:
+  - { id: a, text: "The receiver used IGMPv2 instead of version 3, so source trees cannot exist" }
+  - { id: b, text: "PIM sparse mode requires every receiver to be the rendezvous point for its group" }
+  - { id: c, text: "The stream needs MSDP before any local multicast forwarding can occur" }
+  - { id: d, text: "The RPF check has no valid incoming interface toward the source in the multicast routing information" }
+answer: [d]
+explanation:
+  correct: "Multicast forwarding requires a valid reverse path toward the source. Null incoming interface and missing RPF neighbor mean packets cannot pass the RPF decision."
+  wrong:
+    a: "IGMP version affects membership signaling. The shown fault is missing RPF state, not join version alone."
+    b: "Receivers join toward an RP in sparse mode. They are not required to become the RP."
+    c: "MSDP shares source activity between domains. Local RPF correctness is still required inside the domain."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7761.txt
+    title: "RFC 7761, Protocol Independent Multicast (IETF)"
+    checked: 2026-12-10
+    expect: ["Protocol Independent Multicast"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

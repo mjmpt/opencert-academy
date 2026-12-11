@@ -1,0 +1,16 @@
+id: encor-q-0093
+exam: encor
+lang: ja
+scenario: "ゲスト パケットは Vlan90 上でサーバー VLAN へ到着します。エンジニアは Vlan90 上 outbound にゲスト フィルタを適用し、ゲストからサーバーへの試行でヒットを見ません。一方オフィス サーバー アクセスは他のインターフェイスを通じて依然として機能します。"
+question: "どの配置誤りが起きましたか。"
+options:
+  - { id: a, text: "拡張 ACL はルーター上いかなる方向でも VLAN インターフェイスに適用できません" }
+  - { id: b, text: "Logging ステートメントは outbound リスト上のヒット カウンターを抑制します" }
+  - { id: c, text: "Vlan90 inbound は到着ゲスト パケットを見ますが、Vlan90 outbound はゲストへ向かって出て行くパケットを見ます" }
+  - { id: d, text: "Permit ステートメントはルーティング インターフェイス上でヒットを数えるため、常に outbound に置かなければなりません" }
+explanation:
+  correct: "方向がパケット可視性を決めます。ゲスト パケットは Vlan90 inbound を通じてルーターに入ります。そのため inbound 適用が、フィルタが見て数えることができる場所です。"
+  wrong:
+    a: "SVI を含むルーティング インターフェイスは、プラットフォーム振る舞いを条件として inbound または outbound ACL を適用できます。"
+    b: "Logging は一致向け syslog 生成に影響します。誤った方向配置からの可視性ゼロは説明しません。"
+    d: "正しい配置はパケット到着点と出発点に従い、普遍的 outbound ルールには従いません。"

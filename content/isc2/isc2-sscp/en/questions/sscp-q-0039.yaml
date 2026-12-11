@@ -1,0 +1,31 @@
+id: sscp-q-0039
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A maintenance federation trust is proposed for finance systems because the sign in technology works well for plant tickets."
+question: "Why should that expansion be refused as stated?"
+options:
+  - { id: a, text: "Home providers cannot assert groups reliably anywhere" }
+  - { id: b, text: "Federation never works across organisations" }
+  - { id: c, text: "Trust must be scoped per service and role, and finance needs separate risk approval and mapping" }
+  - { id: d, text: "Finance users dislike portals aesthetically" }
+answer: [c]
+explanation:
+  correct: "Each relying service needs scoped claims mapping, least privilege roles and risk decisions appropriate to its data."
+  wrong:
+    a: "Assertions can be reliable when metadata and contracts are sound."
+    b: "Federation works when scoped and governed correctly."
+    d: "User preference is not the security objection here."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    title: "NIST SP 800-63B, Digital Identity Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

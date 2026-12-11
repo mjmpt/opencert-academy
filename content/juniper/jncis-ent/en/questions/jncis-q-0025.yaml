@@ -1,0 +1,35 @@
+id: jncis-q-0025
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A patch cable connects two ports of the same switch. The switch logs an event and disables the affected ports after seeing its own BPDUs return on the same interface."
+question: "Which feature fired?"
+options:
+  - { id: a, text: "Loop protection" }
+  - { id: b, text: "Root protection" }
+  - { id: c, text: "BPDU block on edge" }
+  - { id: d, text: "Port security MAC limiting" }
+answer: [a]
+explanation:
+  correct: "Loop protection detects BPDU loops by watching for the switch own BPDUs returning on the same port, the signature of a patch loop, and disables affected ports with a logged event."
+  wrong:
+    b: "Root protection triggers on superior BPDUs, not returned own BPDUs."
+    c: "Edge block triggers on any BPDU on an edge port, not on loop detection."
+    d: "MAC limiting judges learned address counts, not BPDU returns."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-configuring-rstp.html
+    title: "Configuring RSTP (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Rapid Spanning Tree Protocol"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-instances-interfaces.html
+    title: "Spanning Tree Instances and Interfaces (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Spanning Tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

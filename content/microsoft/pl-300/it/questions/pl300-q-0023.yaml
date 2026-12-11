@@ -1,0 +1,16 @@
+id: pl300-q-0023
+exam: pl-300
+lang: it
+scenario: "Un analista deve verificare le righe dei fatti che non hanno una riga di dimensione corrispondente, senza modificare la tabella dei fatti."
+question: "Quale tipo di unione elenca solo le righe dei fatti senza corrispondenza? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Unione full outer" }
+  - { id: b, text: "Unione inner" }
+  - { id: c, text: "Unione right outer" }
+  - { id: d, text: "Unione left anti" }
+explanation:
+  correct: "Un'unione left anti restituisce solo le righe della tabella di sinistra senza corrispondenza sul lato destro, che è lo schema di verifica degli orfani."
+  wrong:
+    a: "La full outer conserva righe di entrambi i lati, incluse le righe corrispondenti."
+    b: "La inner restituisce solo le corrispondenze, l'opposto della necessità di verifica."
+    c: "La right outer conserva tutte le righe di ricerca e i fatti corrispondenti, non i fatti orfani."

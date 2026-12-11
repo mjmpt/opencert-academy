@@ -1,0 +1,31 @@
+id: sap-q-0071
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A VPC design review needs the endpoint type for S3 and DynamoDB that works through route tables without hourly endpoint charges."
+question: "Which endpoint type is inserted by a route table entry and serves Amazon S3 and DynamoDB without hourly endpoint charges?"
+options:
+  - { id: a, text: "Gateway VPC endpoint" }
+  - { id: b, text: "Interface VPC endpoint" }
+  - { id: c, text: "NAT gateway" }
+  - { id: d, text: "Transit gateway attachment" }
+answer: [a]
+explanation:
+  correct: "Gateway endpoints use route table entries for S3 and DynamoDB and carry no per hour endpoint charge pattern of interface endpoints."
+  wrong:
+    b: "Interface endpoints create network interfaces with hourly and processing charges."
+    c: "NAT gateways provide egress translation, not service endpoint routing."
+    d: "Transit attachments route between networks, not gateway service paths."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints-access.html
+    title: "Controlling access to VPC endpoints (Amazon VPC)"
+    checked: 2026-12-10
+    expect: ["gateway endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

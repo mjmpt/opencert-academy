@@ -1,0 +1,31 @@
+id: sscp-q-0024
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A temporary route is approved for a project weekend, and the ticket remains open months later with the route still active."
+question: "What closure failure occurred?"
+options:
+  - { id: a, text: "The project finished too quickly" }
+  - { id: b, text: "Expiry enforcement and removal verification were not closed out" }
+  - { id: c, text: "The route was tested in a lab" }
+  - { id: d, text: "A verifier watched the implementation" }
+answer: [b]
+explanation:
+  correct: "Temporary changes need enforced expiry and removal checks at closure, not implementer memory."
+  wrong:
+    a: "Project speed does not explain an expired temporary route persisting."
+    c: "Lab testing supports approval but does not enforce later removal."
+    d: "Verification at implementation does not close expiry duties months later."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

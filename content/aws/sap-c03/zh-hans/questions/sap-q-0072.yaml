@@ -1,0 +1,16 @@
+id: sap-q-0072
+exam: sap-c03
+lang: zh-hans
+scenario: "财务收到四十账户一张混合账单。团队凭意见估份额，未标资源完全无法归因。"
+question: "哪基础使回收费可能？"
+options:
+  - { id: a, text: "Organizations 标签策略强制标签分类加成本分摊激活，CUR 行项逐资源带标签" }
+  - { id: b, text: "每月电子表格团队自报估算" }
+  - { id: c, text: "Cost Explorer 仅按服务分组账单" }
+  - { id: d, text: "一公司目标一账户无标签" }
+explanation:
+  correct: "已激活分摊强制标签经 CUR 行项携带，使每收费从数据本身归因所有者和产品。"
+  wrong:
+    b: "自报估算无法与行项对账并邀争议。"
+    c: "服务分组显示买什么而非谁拥有成本。"
+    d: "无标签账户蔓延仍使资源无法归因。"

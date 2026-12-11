@@ -1,0 +1,35 @@
+id: genl-q-0062
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A grid of experiment cells was run, but crashed and aborted cells were deleted from the shared sheet. Only completed cells remain visible."
+question: "What bias does this create?"
+options:
+  - { id: a, text: "No bias, because aborted cells contain no information worth keeping" }
+  - { id: b, text: "Selection bias in favour of honest reporting" }
+  - { id: c, text: "A need to rerun surviving cells until they also crash" }
+  - { id: d, text: "Survivorship bias, because conclusions draw only from runs that happened to complete" }
+answer: [d]
+explanation:
+  correct: "Deleting failures hides unstable configurations and overstates which approaches work, because crashes are evidence about viability."
+  wrong:
+    a: "Aborted cells reveal instability, cost, and data problems that completed cells cannot show."
+    b: "Deleting failures favours flattering subsets, the opposite of honest reporting."
+    c: "Reruns do not repair a biased record, and stable replication has a different purpose."
+sources:
+  - url: https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html
+    title: "NVIDIA NeMo Framework Overview (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["nemo", "customization"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

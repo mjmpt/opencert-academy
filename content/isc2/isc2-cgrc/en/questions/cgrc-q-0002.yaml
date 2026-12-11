@@ -1,0 +1,31 @@
+id: cgrc-q-0002
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A system owner may accept moderate residual risk for scheduling software. A proposal would expose patient records to a new external service, well above that limit. What is the correct governance action?"
+question: "What should happen when a risk decision exceeds the system owner delegation?"
+options:
+  - { id: a, text: "Accept the risk locally to protect the launch date" }
+  - { id: b, text: "Escalate the decision to the role accountable for that level of harm" }
+  - { id: c, text: "Ask the vendor to accept it in an addendum" }
+  - { id: d, text: "Record consensus in the project meeting notes" }
+answer: [b]
+explanation:
+  correct: "Decisions above delegated limits route upward to the role that owns the consequence. Procedure protect the organization when the acceptance is later challenged."
+  wrong:
+    a: "Local acceptance beyond authority is invalid even if the date is protected."
+    c: "A vendor addendum transfers tasks, not the organization risk decision."
+    d: "Meeting consensus without the accountable role is not an acceptance record."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/39/final
+    title: "SP 800-39, Managing Information Security Risk (NIST)"
+    checked: 2026-12-10
+    expect: ["managing information security risk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: encor-q-0088
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An audit finds VTY lines accepting telnet and all transports while AAA server groups are correctly defined. Operators can still log in because a local account exists, but transport security was never restricted on the lines."
+question: "Which line setting is the audit finding?"
+options:
+  - { id: a, text: "Named local accounts exist, because fallback identity is forbidden in every hardened design" }
+  - { id: b, text: "AAAs server groups are unreachable, because line transport determines server health" }
+  - { id: c, text: "VTY transport input allows insecure protocols such as telnet instead of SSH only" }
+  - { id: d, text: "Exec timeout values are present, because timeouts disable remote administration entirely" }
+answer: [c]
+explanation:
+  correct: "Line transport controls which protocols may reach login. SSH only restriction on VTY lines is the hardening requirement the audit flagged."
+  wrong:
+    a: "Named local fallback can be a deliberate survivability choice. The transport exposure is the direct finding."
+    b: "Server health is tested through authentication attempts. Transport input is the named line fault."
+    d: "Timeouts bound idle sessions. Their presence is not the transport security failure."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2865.txt
+    title: "RFC 2865, Remote Authentication Dial In User Service (IETF)"
+    checked: 2026-12-10
+    expect: ["Remote Authentication Dial In User Service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,15 @@
+id: pl300-q-0029
+exam: pl-300
+lang: zh-hant
+scenario: "為將篩選事實資料表的星形模型設計 DimProduct。"
+question: "DimProduct 應具備下列哪些兩項性質？（請選兩項。）"
+options:
+  - { id: a, text: "產品描述性屬性存放在 DimProduct 中" }
+  - { id: b, text: "訂單金額依產品列重複存放" }
+  - { id: c, text: "容許重複的產品索引鍵以保存歷史" }
+  - { id: d, text: "每產品成員一列且索引鍵唯一" }
+explanation:
+  correct: "維度存放每成員一列並附描述性屬性，事件的度量則留在事實資料表中。"
+  wrong:
+    b: "金額是事實度量值，不是維度屬性。"
+    c: "重複索引鍵會破壞每成員一列的承諾與篩選行為。"

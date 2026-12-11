@@ -1,0 +1,17 @@
+id: pl300-q-0043
+exam: pl-300
+lang: pt-br
+scenario: "As vendas do ano anterior precisam respeitar o filtro atual de região, mas deslocar o filtro de data em um ano para trás."
+question: "Quais dois elementos são necessários? (Escolha duas.)"
+options:
+  - { id: a, text: "Uma coluna armazenada de ano anterior atualizada diariamente" }
+  - { id: b, text: "Filtragem bidirecional no calendário" }
+  - { id: c, text: "Uma tabela de datas contínua marcada como a tabela de datas" }
+  - { id: d, text: "CALCULATE com uma função de deslocamento de data como SAMEPERIODLASTYEAR" }
+  - { id: e, text: "Uma coluna de mês em texto ordenada alfabeticamente" }
+explanation:
+  correct: "A inteligência de tempo precisa de um calendário contínuo marcado, e CALCULATE aplica o deslocamento de data dentro da medida."
+  wrong:
+    a: "Colunas armazenadas de ano anterior congelam valores por linha e ignoram o contexto do filtro de data."
+    b: "A filtragem bidirecional do calendário não é pré-requisito para medidas de ano anterior."
+    e: "Meses em texto não podem direcionar deslocamentos de data confiáveis."

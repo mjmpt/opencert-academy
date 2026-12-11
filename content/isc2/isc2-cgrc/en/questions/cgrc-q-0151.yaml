@@ -1,0 +1,31 @@
+id: cgrc-q-0151
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Staff are coached to recite procedures they do not follow before a regulator review. Sampled tickets contradict the script. What preparation error occurred?"
+question: "Why are scripted interview answers dangerous?"
+options:
+  - { id: a, text: "Scripts improve consistency" }
+  - { id: b, text: "Regulators expect performed procedures" }
+  - { id: c, text: "Honest retrieval and escalation preparation protects credibility" }
+  - { id: d, text: "Tickets are weaker than testimony" }
+answer: [c]
+explanation:
+  correct: "Auditors triangulate interviews against sampled work. Scripts create contradictions that convert process gaps into integrity concerns."
+  wrong:
+    a: "Consistency must come from real practice."
+    b: "Regulators test lived work, not recitation."
+    d: "Contemporaneous records outrank testimony."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

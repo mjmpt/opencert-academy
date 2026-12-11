@@ -1,0 +1,16 @@
+id: encor-q-0090
+exam: encor
+lang: ja
+scenario: "VTY ハードニング テンプレートはリモート デバイス管理を SSH に制限しなければなりません。ライン ブロックはすでに AAA ログイン メソッドと exec タイムアウトを結び付けています。完了行が 1 つ欠けています。"
+question: "トランスポートを SSH に制限する VTY ライン コマンドを入力してください。"
+options:
+  - { id: a, text: "transport input ssh" }
+  - { id: b, text: "transport input telnet ssh" }
+  - { id: c, text: "login authentication LOGIN-METHOD" }
+  - { id: d, text: "ip ssh version 2" }
+explanation:
+  correct: "VTY transport input ssh コマンドはラインを SSH セッションに制限します。同じラインに結び付けられた認証メソッドを補完します。"
+  wrong:
+    b: "Telnet を含めると問題文の SSH のみ要件と矛盾します。"
+    c: "Login authentication はアイデンティティ証明を結び付けます。許可トランスポート プロトコルは制限しません。"
+    d: "SSH バージョンはグローバルにプロトコル振る舞いを設定します。それ単独では VTY transport input は制限されません。"

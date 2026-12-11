@@ -1,0 +1,16 @@
+id: pl300-q-0073
+exam: pl-300
+lang: de
+scenario: "Um einen typischen Auftrag zu beschreiben, wenn wenige große Aufträge das Mittel verzerren, bietet DAX den Median-Iterator ____."
+question: "Vervollständigen Sie die Funktion: Median Order Value verwendet ____X über den Faktzeilen."
+options:
+  - { id: a, text: "MEDIANX" }
+  - { id: b, text: "AVERAGEX" }
+  - { id: c, text: "PERCENTILEX.INC" }
+  - { id: d, text: "MEDIAN" }
+explanation:
+  correct: "MEDIANX iteriert Zeilen, wertet einen Ausdruck aus und liefert den Median zurück, der der Verzerrung besser widersteht als ein Durchschnitt."
+  wrong:
+    b: "AVERAGEX liefert ein Mittel zurück, das gegenüber großen Aufträgen empfindlich bleibt."
+    c: "PERCENTILEX.INC liefert ein gewähltes Perzentil zurück statt des gefragten Medians."
+    d: "MEDIAN aggregiert eine einzelne Spalte; die Lückenposition fragt nach der zeilenweisen Iteratorform MEDIANX."

@@ -1,0 +1,16 @@
+id: a86-q-0043
+exam: hpe6-a86
+lang: es
+scenario: "Dos propuestas ofrecen switches de 48 puertos para un armario de sede. Una se apila como dispositivo lógico único con enlaces ascendentes rápidos, la otra es independiente con enlaces ascendentes más lentos a menor precio."
+question: "¿Qué pregunta decide entre las propuestas?"
+options:
+  - { id: a, text: "Cuántos puertos de panel frontal enumera cada modelo" }
+  - { id: b, text: "Qué modelo tiene más luces indicadoras" }
+  - { id: c, text: "Si el papel necesita stacking, velocidad de enlace ascendente y profundidad de enrutamiento más allá de 48 puertos de acceso" }
+  - { id: d, text: "Qué logotipo del fabricante es mayor en el chasis" }
+explanation:
+  correct: "El stacking, la velocidad de enlace ascendente y la profundidad de enrutamiento son diferenciadores de papel. Los conteos de puertos idénticos no hacen equivalentes a las propuestas."
+  wrong:
+    a: "El conteo de puertos es idéntico en el enunciado, así que no puede decidir la comparación."
+    b: "Los conteos de indicadores no expresan capacidad de reenvío, stacking ni enrutamiento."
+    d: "La marca no transporta información de capacidad de ingeniería."

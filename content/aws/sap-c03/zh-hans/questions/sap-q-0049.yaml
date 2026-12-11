@@ -1,0 +1,16 @@
+id: sap-q-0049
+exam: sap-c03
+lang: zh-hans
+scenario: "安全团队需为组织日常管理 Security Hub 和 GuardDuty。今每动作需管理账户根用户。"
+question: "哪 Organizations 功能启用委派日常管理？"
+options:
+  - { id: a, text: "每工作负载账户附加 FullAWSAccess SCP" }
+  - { id: b, text: "指定安全账户为那些服务委派管理员" }
+  - { id: c, text: "管理账户密码共享安全团队" }
+  - { id: d, text: "停 SCP 使安全团队每账户以根行动" }
+explanation:
+  correct: "委派管理员从成员账户为组织运行指定服务，管理账户脱离日常运维。"
+  wrong:
+    a: "完全访问 SCP 是默认上限基线，非服务管理委派机制。"
+    c: "共享根凭证毁问责控制。"
+    d: "移除 SCP 护栏获访问颠倒治理模型。"

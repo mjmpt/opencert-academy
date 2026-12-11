@@ -1,0 +1,31 @@
+id: cgrc-q-0070
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Evidence binders contain personal data beyond retention schedules, kept because audits might ask. What duty governs the evidence itself?"
+question: "What governs retention of evidence artifacts?"
+options:
+  - { id: a, text: "Keep everything indefinitely for safety" }
+  - { id: b, text: "Retention schedules, legal holds and access limits applied to evidence records" }
+  - { id: c, text: "Delete evidence after each audit" }
+  - { id: d, text: "Share binders with all requesters" }
+answer: [b]
+explanation:
+  correct: "Evidence holds sensitive data and follows retention, hold and access rules. Over retention creates privacy exposure from the proof system itself."
+  wrong:
+    a: "Indefinite keeping violates minimization and retention duties."
+    c: "Deletion ignores holds and future assessment needs."
+    d: "Wide sharing breaches need to know handling."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/122/final
+    title: "SP 800-122, Guide to Protecting the Confidentiality of Personally Identifiable Information (NIST)"
+    checked: 2026-12-10
+    expect: ["personally identifiable information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

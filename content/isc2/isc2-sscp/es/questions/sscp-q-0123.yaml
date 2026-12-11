@@ -1,0 +1,16 @@
+id: sscp-q-0123
+exam: isc2-sscp
+lang: es
+scenario: "Las cámaras empiezan a contactar destinos nuevos en el extranjero y a escanear hosts vecinos de noche, aunque no existe ventana de mantenimiento."
+question: "¿Cómo debe tratarse este comportamiento?"
+options:
+  - { id: a, text: "Motivo para eximir a las cámaras de la monitorización" }
+  - { id: b, text: "Comportamiento normal del proveedor que no requiere indagación" }
+  - { id: c, text: "Anomalía de monitorización por comportamiento desde la telemetría de red, investigada contra inventario y ventanas" }
+  - { id: d, text: "Prueba de que deben instalarse agentes de inmediato" }
+explanation:
+  correct: "Los dispositivos sin agentes de endpoint se vigilan mediante líneas base de destinos, volúmenes y horarios, con anomalías investigadas."
+  wrong:
+    a: "La exención retiraría la visibilidad compensatoria."
+    b: "El escaneo inesperado y los destinos no se presumen benignos."
+    d: "Muchos dispositivos limitados no pueden ejecutar agentes estándar."

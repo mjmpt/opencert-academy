@@ -1,0 +1,16 @@
+id: pl300-q-0082
+exam: pl-300
+lang: fr
+scenario: "Une correction a été éditée directement dans le rapport de production le vendredi. Le lundi, les logiques de test et de production ont divergé."
+question: "Quelle conception de cycle de vie prévient la divergence ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Le mode de passerelle personnel pour l'éditeur" }
+  - { id: b, text: "Des filtres bidirectionnels dans les deux copies" }
+  - { id: c, text: "Plus de signets en production" }
+  - { id: d, text: "Des pipelines de déploiement promouvant les changements testés en avant à travers les stades" }
+explanation:
+  correct: "Les pipelines remplacent les modifications en direct en production par une promotion par stades, en comparant et testant les changements avant leur arrivée en production."
+  wrong:
+    a: "Le mode de passerelle affecte les chemins de connexion, et non le contrôle de changement."
+    b: "La direction des filtres n'arrête pas la dérive d'édition."
+    c: "Les signets stockent des vues et ne gouvernent pas la promotion."

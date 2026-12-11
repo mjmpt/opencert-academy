@@ -1,0 +1,35 @@
+id: genl-q-0035
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Funnel exploration finds duplicate events, test accounts in production tables, and a step renamed during rollout. Completion rates move sharply around the rename date."
+question: "What is the correct analytical response?"
+options:
+  - { id: a, text: "Profile quality issues, log every exclusion with reasons, and treat instrumentation change as a finding that can break before and after logic" }
+  - { id: b, text: "Remove the confusing dates silently so the trend line looks clean" }
+  - { id: c, text: "Attribute the full rate movement to the new flow because the timing coincides" }
+  - { id: d, text: "Average the old and new event definitions into one combined step" }
+answer: [a]
+explanation:
+  correct: "Instrumentation changes can manufacture apparent effects, so quality profiling and reasoned exclusions must precede conclusions."
+  wrong:
+    b: "Silent deletion hides a measurement break that reviewers need to judge the comparison."
+    c: "Coincident timing after a logging change is not evidence of a flow effect until definitions are reconciled."
+    d: "Combining definitions mixes unlike measurements and produces a rate with no stable meaning."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

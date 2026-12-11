@@ -1,0 +1,16 @@
+id: sap-q-0037
+exam: sap-c03
+lang: pt-br
+scenario: "O notebook de um desenvolvedor guarda uma chave de acesso de longa duração para uma função de produção. A chave foi copiada para um arquivo de configuração compartilhado, usado por toda a equipe."
+question: "Qual mudança remove o risco da credencial permanente?"
+options:
+  - { id: a, text: "Rotacionar a chave compartilhada trimestralmente, mantendo-a no arquivo de configuração" }
+  - { id: b, text: "Dar à carga uma função do IAM com credenciais temporárias, e remover a chave compartilhada" }
+  - { id: c, text: "Criar uma chave de acesso por desenvolvedor, no mesmo arquivo" }
+  - { id: d, text: "Mover o arquivo para uma pasta criptografada no notebook" }
+explanation:
+  correct: "Funções de carga emitem credenciais temporárias rotativas, eliminando a chave compartilhada de longa duração que qualquer pessoa com o arquivo pode reutilizar."
+  wrong:
+    a: "A rotação mantém uma credencial permanente compartilhada, com atribuição fraca."
+    c: "Chaves por desenvolvedor num mesmo arquivo compartilhado ainda são credenciais permanentes compartilhadas."
+    d: "A criptografia em repouso em um notebook não corrige o compartilhamento nem a atribuição."

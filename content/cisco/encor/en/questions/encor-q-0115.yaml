@@ -1,0 +1,31 @@
+id: encor-q-0115
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A standard interfaces model covers common leaves across vendors. A platform specific queueing feature exists only in a native model with a deviation recorded for unsupported standard nodes."
+question: "Which tradeoff statement is correct?"
+options:
+  - { id: a, text: "Native models are always preferable because standard models cannot describe management data" }
+  - { id: b, text: "Standard models cover every platform feature, so deviations are never needed" }
+  - { id: c, text: "YANG modules eliminate the need to state model scope in automation design" }
+  - { id: d, text: "Standard models favor portability for common leaves, while native models add platform coverage with explicit scope limits" }
+answer: [d]
+explanation:
+  correct: "Model selection trades portability against coverage. Common functions travel in standard models, and native extensions handle platform specific scope with deviations documented."
+  wrong:
+    a: "Native specificity reduces portability for common operations that standard models already share."
+    b: "Platform features can exceed standard coverage, which is why native models and deviations exist."
+    c: "Scope still changes client behavior. Automation must state which model leaves it assumes."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7950.txt
+    title: "RFC 7950, The YANG 1.1 Data Modeling Language (IETF)"
+    checked: 2026-12-10
+    expect: ["YANG 1.1"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

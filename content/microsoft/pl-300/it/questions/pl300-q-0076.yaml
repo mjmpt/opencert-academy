@@ -1,0 +1,16 @@
+id: pl300-q-0076
+exam: pl-300
+lang: it
+scenario: "Gli utenti digitano domande come vendite per regione lo scorso trimestre e si aspettano grafici sensati, ma le risposte usano nomi di campo criptici."
+question: "Quale lavoro sul modello migliora di più Q&A? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Rinominare i campi in linguaggio utente e aggiungere sinonimi per i termini comuni" }
+  - { id: b, text: "Pubblicare più segnalibri" }
+  - { id: c, text: "Abilitare il filtraggio bidirezionale" }
+  - { id: d, text: "Aggiungere linee costanti a ogni elemento visivo" }
+explanation:
+  correct: "Q&A costruisce elementi visivi da nomi di campo e sinonimi, perciò la denominazione in linguaggio aziendale è il punto di leva."
+  wrong:
+    b: "I segnalibri presentano stati salvati e non migliorano la mappatura in linguaggio naturale."
+    c: "La direzione dei filtri non insegna il vocabolario a Q&A."
+    d: "Le linee di riferimento non influiscono sull'analisi delle domande."

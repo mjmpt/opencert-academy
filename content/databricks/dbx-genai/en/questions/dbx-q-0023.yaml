@@ -1,0 +1,35 @@
+id: dbx-q-0023
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Table chunks arrive without header rows, so numbers lose their column meaning."
+question: "How should tables be handled during chunking for this corpus?"
+options:
+  - { id: a, text: "Split every document at a fixed character count regardless of structure" }
+  - { id: b, text: "Split on headings and structural units first, then apply measured size limits with metadata" }
+  - { id: c, text: "Choose chunk size from a tutorial default and ignore heading boundaries" }
+  - { id: d, text: "Keep whole documents as chunks so no context can be lost" }
+answer: [b]
+explanation:
+  correct: "Structure creates meaningful boundaries and size limits refine them. Heading metadata keeps governing context attached, while fixed splitting severs sentences and procedures arbitrarily."
+  wrong:
+    a: "Fixed counts cut mid sentence and orphan headings from the paragraphs they govern."
+    c: "Tutorial defaults ignore this corpus structure and the model constraints in use."
+    d: "Whole documents dilute embeddings and overflow prompt budgets with irrelevant text."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag
+    title: "Build an unstructured data pipeline for RAG (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["unstructured data pipeline for RAG"]
+  - url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+    title: "RAG on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["retrieval-augmented generation", "Delta Lake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

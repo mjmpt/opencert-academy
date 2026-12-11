@@ -1,0 +1,31 @@
+id: sscp-q-0049
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A board reviews tenant record ransomware, a flooded paper archive, and an unsupported accounting package before deciding treatments."
+question: "Which first step should precede choosing controls?"
+options:
+  - { id: a, text: "Assess assets, threats, vulnerabilities, likelihood and impact to rank risks" }
+  - { id: b, text: "Accept all risks because incidents are rare" }
+  - { id: c, text: "Ask vendors which products are most popular" }
+  - { id: d, text: "Buy cyber insurance for all three" }
+answer: [a]
+explanation:
+  correct: "Risk management ranks credible threat and vulnerability combinations against appetite before treatment spending is chosen."
+  wrong:
+    b: "Blanket acceptance ignores likelihood, impact and legal duties."
+    c: "Popularity does not measure organisational risk."
+    d: "Insurance is one treatment option to select after assessment, not the assessment itself."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "NIST SP 800-37 Rev. 2, Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["Risk Management Framework for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

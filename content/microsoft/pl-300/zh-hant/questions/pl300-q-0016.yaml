@@ -1,0 +1,16 @@
+id: pl300-q-0016
+exam: pl-300
+lang: zh-hant
+scenario: "載入器必須標記 Amount 轉換失敗的列，同時不中斷整個重新整理。"
+question: "請補全 M 運算式模式：each ____ Value.Is(_, type number) otherwise false 會給出逐列有效旗標。"
+options:
+  - { id: a, text: "try" }
+  - { id: b, text: "each" }
+  - { id: c, text: "trye" }
+  - { id: d, text: "catch" }
+explanation:
+  correct: "try 運算式會評估轉換測試，並傳回 otherwise 結果，而不是引發錯誤列。"
+  wrong:
+    b: "each 已是模式中的列疊代器關鍵字，不是錯誤防護。"
+    c: "trye 不是 M 關鍵字。"
+    d: "catch 不是此模式中的 M 防護關鍵字。"

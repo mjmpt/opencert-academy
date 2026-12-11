@@ -1,0 +1,17 @@
+id: pl300-q-0057
+exam: pl-300
+lang: it
+scenario: "Una matrice è tutta rossa questo mese e tutta verde il mese scorso sebbene i valori si siano appena mossi. Le scale di colore usano limiti automatici."
+question: "Quali due pratiche di formattazione stabilizzano il significato? (Ne scelga due.)"
+options:
+  - { id: a, text: "Applicare le scale entro una colonna di misura alla volta" }
+  - { id: b, text: "Rimuovere i titoli in modo che i colori risaltino" }
+  - { id: c, text: "Allargare la tabella con più colonne" }
+  - { id: d, text: "Lasciare che i limiti fluttuino mensilmente per contrasto" }
+  - { id: e, text: "Fissare i limiti minimo e massimo per la scala di colore" }
+explanation:
+  correct: "Limiti fissi mantengono il colore confrontabile nel tempo, e scale per colonna impediscono che unità dissimili vengano confrontate per tonalità."
+  wrong:
+    b: "Rimuovere i titoli rimuove il contesto di cui i colori necessitano."
+    c: "Più colonne non stabilizzano i limiti delle scale."
+    d: "Limiti fluttuanti sono la causa dichiarata dell'oscillazione fuorviante dei colori."

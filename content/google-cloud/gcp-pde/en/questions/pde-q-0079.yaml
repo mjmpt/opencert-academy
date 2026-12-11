@@ -1,0 +1,34 @@
+id: pde-q-0079
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.5]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A processor outage starts before close. Aggressive retries exhaust quotas, nothing publishes, and raw inputs for replay were discarded."
+question: "Which mitigation design handles the outage?"
+options:
+  - { id: a, text: "Silently publish yesterday data as current" }
+  - { id: b, text: "Retry every minute without limits until close" }
+  - { id: c, text: "Bounded retries with backoff, jitter, budgets, and breaker pauses" }
+  - { id: d, text: "Retained raw inputs enabling controlled replay after recovery" }
+answer: [c, d]
+explanation:
+  correct: "Bounded retries protect shared quotas, and retained inputs make post recovery replay possible without producer rescue."
+  wrong:
+    a: "Silent stale publication recreates the trust failure."
+    b: "Unbounded retries are the quota exhaustion in the stem."
+sources:
+  - url: https://cloud.google.com/architecture/framework/reliability
+    title: "Well-Architected Framework: reliability pillar (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["reliability"]
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "Pub/Sub overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Pub/Sub"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

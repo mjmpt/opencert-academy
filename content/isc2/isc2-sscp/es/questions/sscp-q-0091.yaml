@@ -1,0 +1,16 @@
+id: sscp-q-0091
+exam: isc2-sscp
+lang: es
+scenario: "Una pasarela VPN aún acepta transformaciones obsoletas para una integración socia olvidada. Un atacante sondea vías de degradación."
+question: "¿Qué disciplina de configuración falta?"
+options:
+  - { id: a, text: "Segmentación de red de impresoras" }
+  - { id: b, text: "Más ancho de banda para el tráfico VPN" }
+  - { id: c, text: "Suelos de versión y suite con retirada de opciones obsoletas y escaneos externos" }
+  - { id: d, text: "Solo claves precompartidas más largas" }
+explanation:
+  correct: "La salud de protocolos seguros necesita mínimos forzados, fechas de retirada y comprobaciones externas de postura frente a la degradación."
+  wrong:
+    a: "Las zonas de impresoras no gobiernan los suelos de transformaciones VPN."
+    b: "El ancho de banda no retira las opciones débiles de negociación."
+    d: "La longitud de clave no corrige la aceptación de algoritmos obsoletos."

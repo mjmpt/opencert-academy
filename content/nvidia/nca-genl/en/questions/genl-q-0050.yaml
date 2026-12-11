@@ -1,0 +1,35 @@
+id: genl-q-0050
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hardware test plan proposes one short run at concurrency one on the largest available GPU, with results reported as a single pass statement."
+question: "What is wrong with this design?"
+options:
+  - { id: a, text: "Nothing, because concurrency one represents users fairly at launch" }
+  - { id: b, text: "The largest GPU result transfers directly to smaller production GPUs" }
+  - { id: c, text: "Sustained runs add no information beyond the first short run" }
+  - { id: d, text: "Capacity must be tested on the production target with stepped and sustained load, reporting percentiles, memory headroom, and errors per configuration" }
+answer: [d]
+explanation:
+  correct: "Physics votes through memory, thermals, and queueing, so target hardware under production like load is the meaningful test."
+  wrong:
+    a: "Launch load is exactly what concurrency one fails to represent."
+    b: "A pass on large hardware says nothing about memory limits on the small target."
+    c: "Short runs miss thermal throttling and fragmentation that sustained load exposes."
+sources:
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+  - url: https://docs.nvidia.com/deeplearning/tensorrt/latest/
+    title: "NVIDIA TensorRT Documentation (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["tensorrt", "inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

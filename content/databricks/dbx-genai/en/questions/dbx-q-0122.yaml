@@ -1,0 +1,35 @@
+id: dbx-q-0122
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Preferences from one interaction surface unasked in unrelated later conversations."
+question: "Which scope fault explains unwanted preference carryover across conversations?"
+options:
+  - { id: a, text: "Store session state and durable memory as keyed governed records with retention and deletion paths" }
+  - { id: b, text: "Keep intermediate state only in prompt text across restarts and retries" }
+  - { id: c, text: "Merge session transcripts and long term preferences into one undifferentiated store" }
+  - { id: d, text: "Append stage results under retry so later stages read duplicates as current" }
+answer: [a]
+explanation:
+  correct: "Sessions scope one interaction and memory persists across conversations under consent. Structured keyed stores survive restarts, support idempotent resume, and carry retention plus deletion discipline."
+  wrong:
+    b: "Prompt text is a rendering, so restarts and retries corrupt state held only there."
+    c: "Merged scopes leak working context into durable memory and lose session boundaries."
+    d: "Append under retry duplicates intermediate results that readers cannot distinguish."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents
+    title: "Agent memory and sessions (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Agent memory and sessions"]
+  - url: https://docs.databricks.com/aws/en/delta/
+    title: "What is Delta Lake in Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Delta Lake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

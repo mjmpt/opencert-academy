@@ -1,0 +1,35 @@
+id: dbx-q-0172
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-6.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Finance brings payload screenshots to a token attribution meeting."
+question: "Which evidence mismatch wastes the finance attribution review?"
+options:
+  - { id: a, text: "Answer token attribution questions from payload screenshots and anecdotes" }
+  - { id: b, text: "Use usage tables for attribution, inference tables for payloads, and rate limits per identity class" }
+  - { id: c, text: "Retain raw inference payloads indefinitely with no access or masking discipline" }
+  - { id: d, text: "Set one global limit for executives, jobs, and rogue notebooks alike" }
+answer: [b]
+explanation:
+  correct: "AI Gateway separates tracking functions. Usage tables attribute tokens, inference tables preserve governed payloads, and rate limits bound identity classes, with current forms verified in workspace documentation."
+  wrong:
+    a: "Payload anecdotes cannot total or attribute spend by service, caller, and cause."
+    c: "Unbounded payload retention creates a governed sounding secret archive."
+    d: "Global limits punish legitimate bursts while missing identity specific abuse patterns."
+sources:
+  - url: https://docs.databricks.com/aws/en/ai-gateway/overview-serving-endpoints
+    title: "AI Gateway for serving endpoints (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Guardrails", "inference tables"]
+  - url: https://docs.databricks.com/aws/en/ai-gateway/configure-ai-gateway-endpoints
+    title: "Governance for model serving endpoints (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Enable inference tables", "Rate limits"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

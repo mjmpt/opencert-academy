@@ -1,0 +1,31 @@
+id: encor-q-0017
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Access switches trust DSCP from Cisco phones, remark PC traffic to default and send voice to distribution. A new contractor laptop on a user port marks its bulk backup DSCP EF and receives excellent treatment during congestion."
+question: "Which trust boundary fault explains the result?"
+options:
+  - { id: a, text: "Expedited Forwarding can only be set by routers, so phone markings must be ignored everywhere" }
+  - { id: b, text: "CoS values prove DSCP trust is unnecessary on access ports" }
+  - { id: c, text: "User ports honor markings without remarking authority, allowing untrusted traffic to claim the voice class" }
+  - { id: d, text: "The wide area router created the backup markings after the campus queue dropped them" }
+answer: [c]
+explanation:
+  correct: "The trust boundary failed at user ports. Untrusted markings must be reset or policed so only authorized voice sources can claim expedited treatment."
+  wrong:
+    a: "Phones and other trusted endpoints can mark traffic inside a designed trust boundary. The fault is unauthorized trust, not marking location."
+    b: "Layer 2 CoS and Layer 3 DSCP decisions interact through mapping. Trust settings still govern acceptance."
+    d: "The backup host marked its own traffic EF. The downstream router honored a boundary that should have reset it."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2598.txt
+    title: "RFC 2598, An Expedited Forwarding PHB (IETF)"
+    checked: 2026-12-10
+    expect: ["Expedited Forwarding PHB"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

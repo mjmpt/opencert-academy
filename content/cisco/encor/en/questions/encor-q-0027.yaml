@@ -1,0 +1,31 @@
+id: encor-q-0027
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "One distribution router serves operations scanners on 10.10.0.0 networks and office users that also use 10.10.0.0 networks at the same site. Routes for both groups coexist without host renumbering after a change."
+question: "Which mechanism makes identical prefixes coexist on the router?"
+options:
+  - { id: a, text: "Two physical routers are mandatory whenever prefixes repeat anywhere in a site" }
+  - { id: b, text: "PAT overload on the gateway makes identical inside addresses unique by port only" }
+  - { id: c, text: "Spanning tree VLANs alone create separate IP routing tables per department" }
+  - { id: d, text: "VRF instances with separate routing tables and interfaces assigned per traffic type" }
+answer: [d]
+explanation:
+  correct: "Each VRF owns a forwarding table and attached interfaces. Identical prefixes resolve independently inside the table selected by the incoming interface."
+  wrong:
+    a: "Data path virtualization exists precisely to separate tables on shared devices where design permits."
+    b: "PAT translates flows at a boundary. It does not create per tenant routing tables for identical prefixes."
+    c: "VLANs bound broadcast domains. IP prefix separation requires Layer 3 tables such as VRFs."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4364.txt
+    title: "RFC 4364, BGP/MPLS IP Virtual Private Networks (IETF)"
+    checked: 2026-12-10
+    expect: ["BGP/MPLS IP Virtual Private Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

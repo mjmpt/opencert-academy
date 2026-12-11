@@ -1,0 +1,17 @@
+id: pl300-q-0006
+exam: pl-300
+lang: de
+scenario: "Zehn Abteilungsberichte bauen dieselben Warehouse-Tabellen mit leicht unterschiedlichen Measures neu. Die Summen driften zwischen den Berichten auseinander."
+question: "Welche zwei Entwurfsschritte verringern die Drift? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Gemeinsame Measures im semantischen Modell zentralisieren" }
+  - { id: b, text: "Measures jeden Monat von Hand zwischen Dateien kopieren" }
+  - { id: c, text: "Bidirektionale Filter in jeder Datei einschalten" }
+  - { id: d, text: "Ein verwaltetes semantisches Modell veröffentlichen und Berichte live verbinden" }
+  - { id: e, text: "In jeder Berichtdatei eine getrennte importierte Kopie behalten" }
+explanation:
+  correct: "Ein einzelnes verwaltetes Modell mit Live Connections zentralisiert Tabellen und Measures, sodass die Berichte aufhören auseinanderzudriften."
+  wrong:
+    b: "Von Hand kopierte Measures divergieren bei der nächsten Bearbeitung."
+    c: "Bidirektionale Filter zentralisieren Definitionen nicht und können Mehrdeutigkeit hinzufügen."
+    e: "Getrennte importierte Kopien pro Datei sind die Ursache der Drift."

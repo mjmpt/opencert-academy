@@ -1,0 +1,16 @@
+id: pl300-q-0009
+exam: pl-300
+lang: fr
+scenario: "Une exigence de modèle composite énonce qu'une table de faits de trois milliards de lignes doit rester en direct tandis que de petites dimensions produit devraient être importées pour la vitesse."
+question: "Quelle conception correspond à l'exigence ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Utiliser DirectQuery pour toutes les tables, y compris les petites dimensions" }
+  - { id: b, text: "Mélanger les modes de stockage par table dans un seul modèle composite" }
+  - { id: c, text: "Publier dix copies importées séparées" }
+  - { id: d, text: "Importer chaque table selon un calendrier nocturne" }
+explanation:
+  correct: "Les modèles composites permettent des modes de stockage différents par table, en gardant l'immense fait en direct tout en important les petites dimensions."
+  wrong:
+    a: "DirectQuery pour les petites dimensions perd le bénéfice de vitesse que l'exigence demande."
+    c: "Des copies séparées ne forment pas un seul modèle composite à modes mixtes."
+    d: "Importer la table de faits contredit les exigences en direct et d'échelle."

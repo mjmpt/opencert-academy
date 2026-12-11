@@ -1,0 +1,17 @@
+id: pl300-q-0051
+exam: pl-300
+lang: fr
+scenario: "Une équipe de rapport lent rédige son accord de travail sur les performances pour les tickets futurs."
+question: "Quels deux énoncés décrivent une pratique de performance saine ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Réécrire les mesures d'abord pour chaque page lente indépendamment de la cause" }
+  - { id: b, text: "Faire confiance aux corrections automatiques sans nombres de référence" }
+  - { id: c, text: "Mesurer avant de changer, puis remesurer après un changement à la fois" }
+  - { id: d, text: "Masquer les grandes colonnes pour réduire la taille du modèle" }
+  - { id: e, text: "Préférer supprimer des colonnes et réduire la cardinalité plutôt que de les masquer" }
+explanation:
+  correct: "La mesure de référence, un changement à la fois et une vraie réduction de taille sont les habitudes d'optimisation fiables."
+  wrong:
+    a: "Les réécritures de mesures viennent en dernier lorsque la structure ou le volume est la cause."
+    b: "Des changements non mesurés ne peuvent pas prouver une amélioration."
+    d: "Masquer ne réduit pas la taille du modèle importé."

@@ -1,0 +1,16 @@
+id: pl300-q-0018
+exam: pl-300
+lang: fr
+scenario: "Quelques commandes de test avec des montants de 1 se trouvent dans l'extraction de production et faussent la moyenne d'une petite catégorie."
+question: "Quel traitement est le plus défendable ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Laisser les lignes et ajouter une note de bas de page à un visuel" }
+  - { id: b, text: "Supprimer toute la catégorie du modèle" }
+  - { id: c, text: "Remplacer toutes les erreurs de montant par zéro dans chaque colonne" }
+  - { id: d, text: "Filtrer les lignes de test selon une règle énoncée et la documenter" }
+explanation:
+  correct: "Les lignes de test connues devraient être filtrées par une règle explicite et documentée afin que le périmètre reste honnête et auditable."
+  wrong:
+    a: "Une note de bas de page n'empêche pas les lignes de fausser les calculs partout."
+    b: "Supprimer une vraie catégorie retire des données d'entreprise légitimes."
+    c: "Un remplacement systématique dépasse le périmètre des lignes de test connues."

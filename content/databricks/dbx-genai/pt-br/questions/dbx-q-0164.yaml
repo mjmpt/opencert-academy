@@ -1,0 +1,16 @@
+id: dbx-q-0164
+exam: dbx-genai
+lang: pt-br
+scenario: "Um trabalho de notebook martela um endpoint fora de sua carga pretendida."
+question: "Qual alavanca contém o trabalho descontrolado sem punir a equipe?"
+options:
+  - { id: a, text: "Imponha um corte geral de tokens em todo o tráfego antes de atribuir qualquer gasto" }
+  - { id: b, text: "Atribua gasto por causa e identidade e depois aplique alavancas Databricks correspondentes com métricas de verificação" }
+  - { id: c, text: "Corte contextos às cegas até a qualidade fundamentada quebrar na avaliação" }
+  - { id: d, text: "Racione todos os usuários porque um trabalho de notebook causou o pico" }
+explanation:
+  correct: "O controle de custo começa com atribuição. Disciplina de contexto, correções de confiabilidade para tempestades de novas tentativas, escolha de modelo e limites delimitados por identidade tratam cada um uma causa atribuída distinta."
+  wrong:
+    a: "Cortes gerais punem tráfego legítimo enquanto trabalhos descontrolados e defeitos de novas tentativas continuam."
+    c: "Cortes não avaliados trocam gasto por falhas de fundamentação que usuários relatarão."
+    d: "Racionamento coletivo perde a identidade cuja permissão e limites precisam de delimitação."

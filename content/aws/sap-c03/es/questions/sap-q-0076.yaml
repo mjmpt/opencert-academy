@@ -1,0 +1,16 @@
+id: sap-q-0076
+exam: sap-c03
+lang: es
+scenario: "Siete años de objetos residen en la clase S3 Standard. Los informes de acceso muestran la mayoría de prefijos sin tocar tras noventa días, mientras un conjunto caliente pequeño se lee a diario."
+question: "¿Qué diseño de ciclo de vida sigue el patrón medido?"
+options:
+  - { id: a, text: "Transicionar objetos según el patrón probado de edad como noventa días a clases de acceso poco frecuente, mantener el conjunto caliente en Standard, y caducar solo tras terminar la retención" }
+  - { id: b, text: "Mover cada objeto a Deep Archive de inmediato" }
+  - { id: c, text: "Mantener todo en Standard porque las transiciones son arriesgadas" }
+  - { id: d, text: "Eliminar todos los objetos mayores de noventa días" }
+explanation:
+  correct: "Los patrones medidos de acceso apoyan transiciones de clase por edad para datos fríos con la retención respetada, mientras los datos calientes permanecen en la clase frecuente."
+  wrong:
+    b: "El Deep Archive inmediato rompe lecturas diarias y añade coste y latencia de recuperación."
+    c: "Los precios permanentes Standard para datos fríos desperdician gasto de almacenamiento indefinidamente."
+    d: "Eliminar a los noventa días viola necesidades de retención que el escenario implica para datos de archivo."

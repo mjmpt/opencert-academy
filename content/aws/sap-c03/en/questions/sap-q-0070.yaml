@@ -1,0 +1,31 @@
+id: sap-q-0070
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A central inspection design forces all flows through a hub firewall. AWS service traffic from private subnets now pays transit, firewall and NAT processing and performs poorly."
+question: "How should flow classes be separated?"
+options:
+  - { id: a, text: "Keep central inspection only for mandated egress classes, and place AWS service traffic on VPC endpoints local to the VPC" }
+  - { id: b, text: "Inspect every flow centrally because consistency simplifies audits" }
+  - { id: c, text: "Remove the firewall entirely to save processing cost" }
+  - { id: d, text: "Route AWS service traffic through the public internet to bypass inspection" }
+answer: [a]
+explanation:
+  correct: "Flow classification keeps required inspection for egress classes while service traffic on endpoints avoids transit tolls designed for internet paths."
+  wrong:
+    b: "Blanket inspection is the expensive accidental path the scenario describes."
+    c: "Removing mandated inspection fails the regulatory requirement."
+    d: "Public internet routing for service traffic breaks privacy and adds egress cost."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
+    title: "How AWS Transit Gateway works (Amazon VPC)"
+    checked: 2026-12-10
+    expect: ["transit gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

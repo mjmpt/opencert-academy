@@ -1,0 +1,16 @@
+id: pl300-q-0042
+exam: pl-300
+lang: fr
+scenario: "Une part de matrice est correcte à la ligne de total général mais fausse aux lignes de sous-total regroupées par année."
+question: "Quelle fonction convient le mieux à un dénominateur qui garde les filtres externes du visuel ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "VALUES sans CALCULATE" }
+  - { id: b, text: "COUNTROWS sur la table de faits" }
+  - { id: c, text: "ALL sur la dimension de région" }
+  - { id: d, text: "ALLSELECTED sur le regroupement pertinent" }
+explanation:
+  correct: "ALLSELECTED préserve les filtres externes au niveau du visuel tout en ignorant le regroupement interne, ce qui correspond au comportement de dénominateur sûr pour les sous-totaux."
+  wrong:
+    a: "VALUES liste les membres et ne calcule pas le total du dénominateur."
+    b: "Les nombres de lignes ne fournissent pas le dénominateur de ventes dont la part a besoin."
+    c: "ALL efface les filtres entièrement et brise le contexte des sous-totaux."

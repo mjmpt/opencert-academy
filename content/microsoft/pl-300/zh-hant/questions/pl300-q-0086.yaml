@@ -1,0 +1,16 @@
+id: pl300-q-0086
+exam: pl-300
+lang: zh-hant
+scenario: "動態 RLS 會自動將每位登入使用者比對至領地對應資料表。"
+question: "請補全運算式：DimUserRegion[UserEmail] 等於 ____() 會傳回登入身分。"
+options:
+  - { id: a, text: "CUSTOMDATA" }
+  - { id: b, text: "SELECTEDVALUE" }
+  - { id: c, text: "USERPRINCIPALNAME" }
+  - { id: d, text: "USERNAME" }
+explanation:
+  correct: "USERPRINCIPALNAME 會傳回用於比對對應資料表列的已驗證使用者身分，以支援動態 RLS。"
+  wrong:
+    a: "CUSTOMDATA 服務嵌入式自訂身分情境，而非標準的服務對應樣式。"
+    b: "SELECTEDVALUE 傳回單一選取成員，而非登入使用者。"
+    d: "USERNAME 可能傳回與服務 UPN 對應值不符的網域樣式身分。"

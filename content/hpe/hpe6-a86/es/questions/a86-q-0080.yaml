@@ -1,0 +1,16 @@
+id: a86-q-0080
+exam: hpe6-a86
+lang: es
+scenario: "Los errores del enlace ascendente se informan en 10.000 esta mañana y 10.400 la mañana siguiente sin ningún ticket de incidente entre medias. El equipo debate si el enlace está fallando."
+question: "¿Qué cálculo da sentido a la herramienta?"
+options:
+  - { id: a, text: "Un conteo de instantánea demuestra la tasa sin un intervalo" }
+  - { id: b, text: "Los totales de errores nunca importan, solo el estado del enlace" }
+  - { id: c, text: "El porcentaje de utilización sustituye por completo a los contadores de errores" }
+  - { id: d, text: "Un crecimiento de 400 errores en el intervalo entre lecturas es una tasa que requiere monitorización continua e investigación de la instalación" }
+explanation:
+  correct: "La evidencia de contadores se vuelve una tasa con lecturas que enmarcan un intervalo declarado. El crecimiento sostenido durante un día es un ticket de fallo de instalación aunque el enlace permanezca activo."
+  wrong:
+    a: "Un único conteo no tiene dimensión temporal y no puede expresar crecimiento."
+    b: "El estado del enlace esconde fallos marginales de instalación que los contadores exponen."
+    c: "La utilización mide la carga, mientras el crecimiento de errores mide por separado la salud del enlace."

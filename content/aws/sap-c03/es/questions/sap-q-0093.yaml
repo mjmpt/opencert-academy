@@ -1,0 +1,16 @@
+id: sap-q-0093
+exam: sap-c03
+lang: es
+scenario: "Un proveedor posterior de pagos se cuelga sin devolver errores. Los hilos de pago se acumulan, faltan tiempos de espera, y las partes sanas de la plataforma quedan sin recursos."
+question: "¿Qué protecciones del llamante evitan el fallo en cascada?"
+options:
+  - { id: a, text: "Reintentos cada segundo sin retroceso hasta que el proveedor responda" }
+  - { id: b, text: "Tiempos de espera en llamadas a dependencias, reintentos acotados con retroceso y jitter, y cortacircuitos que fallan rápido en enfriamiento" }
+  - { id: c, text: "Pools de hilos mayores sin política de tiempos de espera" }
+  - { id: d, text: "Retirar las comprobaciones de estado para que el tráfico siga fluyendo a la dependencia colgada" }
+explanation:
+  correct: "Los tiempos de espera, los reintentos acotados con retroceso y los cortacircuitos protegen los recursos del llamante y la dependencia en apuros frente a la amplificación por reintentos."
+  wrong:
+    a: "Los reintentos inmediatos amplifican la carga sobre una dependencia ya colgada."
+    c: "Los pools mayores sin tiempos de espera solo retrasan el agotamiento."
+    d: "Retirar las comprobaciones de estado envía más tráfico al fallo."

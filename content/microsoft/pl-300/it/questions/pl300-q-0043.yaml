@@ -1,0 +1,17 @@
+id: pl300-q-0043
+exam: pl-300
+lang: it
+scenario: "Le vendite dell'anno precedente devono rispettare il filtro di regione corrente ma spostare indietro di un anno il filtro sulle date."
+question: "Quali due elementi sono richiesti? (Ne scelga due.)"
+options:
+  - { id: a, text: "Una colonna archiviata dell'anno precedente aggiornata giornalmente" }
+  - { id: b, text: "Filtraggio bidirezionale sul calendario" }
+  - { id: c, text: "Una tabella date continua segnata come tabella date" }
+  - { id: d, text: "CALCULATE con una funzione di spostamento data come SAMEPERIODLASTYEAR" }
+  - { id: e, text: "Una colonna di testo dei mesi ordinata alfabeticamente" }
+explanation:
+  correct: "L'intelligenza temporale necessita di un calendario continuo segnato, e CALCULATE applica lo spostamento data entro la misura."
+  wrong:
+    a: "Le colonne archiviate dell'anno precedente congelano valori per riga e ignorano il contesto del filtro sulle date."
+    b: "Il filtraggio bidirezionale del calendario non è un prerequisito per le misure dell'anno precedente."
+    e: "I mesi di testo non possono guidare spostamenti data affidabili."

@@ -1,0 +1,16 @@
+id: pl300-q-0059
+exam: pl-300
+lang: pt-br
+scenario: "Usuários citam um gráfico como vendas em dólares únicos quando o eixo foi construído a partir de uma medida já dividida por 1000, sem unidades no título."
+question: "Qual é o melhor projeto preventivo? (Escolha uma.)"
+options:
+  - { id: a, text: "Ordenar de forma decrescente" }
+  - { id: b, text: "Adicionar mais cores ao gráfico" }
+  - { id: c, text: "Nomear a medida e o título com unidades como Sales in USD thousands" }
+  - { id: d, text: "Remover o eixo" }
+explanation:
+  correct: "Unidades integradas a nomes de medidas e títulos viajam com exportações e capturas de tela, evitando leituras erradas de escala."
+  wrong:
+    a: "Ordenar muda a ordem, não a interpretação de unidades."
+    b: "Cores não comunicam escala numérica."
+    d: "Remover o eixo remove a evidência de que os leitores precisam."

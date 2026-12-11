@@ -1,0 +1,16 @@
+id: dbx-q-0161
+exam: dbx-genai
+lang: pt-br
+scenario: "Perguntas de reclamação recuperam nenhuma evidência que cubra no total em registros de produção."
+question: "Que falha de etapa se encaixa em evidência que cobre ausente em registros ao vivo?"
+options:
+  - { id: a, text: "Inspecione registros ao vivo de inferência por identificadores recuperados, respostas, versões e tendências amostradas de pontuadores" }
+  - { id: b, text: "Diagnostique reclamações implantadas por anedotas de usuários sem examinar registros ao vivo" }
+  - { id: c, text: "Registre respostas sem identificadores recuperados, prompts ou vínculos de versão" }
+  - { id: d, text: "Faça média da qualidade de produção entre segmentos para falhas de atualização se esconderem na média" }
+explanation:
+  correct: "O registro de inferência registra pedidos, evidência e respostas ao vivo. Identificadores recuperados separam falhas de atualidade de falhas de geração, e pontuadores amostrados alinhados a eventos de mudança atribuem regressões."
+  wrong:
+    b: "Anedotas não podem estabelecer escopo, etapa ou alinhamento à mudança para falhas implantadas."
+    c: "Identificadores ausentes cegam o diagnóstico de recuperação mesmo quando respostas são registradas."
+    d: "Misturar segmentos esconde a janela de atualização em que evidência obsoleta apareceu."

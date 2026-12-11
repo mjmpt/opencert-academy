@@ -1,0 +1,16 @@
+id: pl300-q-0019
+exam: pl-300
+lang: zh-hans
+scenario: "文件夹连续 90 天每天落地一份列相同的 CSV。模型需要一张 Orders 表。"
+question: "哪项 Power Query 操作组合这些文件？（选择一项。）"
+options:
+  - { id: a, text: "通过 DAX 度量值的 Union" }
+  - { id: b, text: "按 OrderDate 合并查询" }
+  - { id: c, text: "追加查询，堆叠所有文件" }
+  - { id: d, text: "在模型中按日对行分组" }
+explanation:
+  correct: "追加将相同形状的源垂直堆叠，给出包含合并行的单张 Orders 表。"
+  wrong:
+    a: "DAX 度量值计算数值，不摄入文件。"
+    b: "合并是按键联接匹配行，而不是堆叠每日文件。"
+    d: "分组聚合行并丢失订单级明细。"

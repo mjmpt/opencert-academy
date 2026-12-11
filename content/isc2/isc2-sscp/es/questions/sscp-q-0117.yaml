@@ -1,0 +1,16 @@
+id: sscp-q-0117
+exam: isc2-sscp
+lang: es
+scenario: "Las personas invitadas y el personal de una clínica comparten una frase inalámbrica impresa, y las invitadas pueden alcanzar sistemas de citas."
+question: "¿Qué defecto inalámbrico domina?"
+options:
+  - { id: a, text: "La autenticación compartida y la alcanzabilidad plana borran la separación de confianza entre invitados y personal" }
+  - { id: b, text: "Los puntos de acceso están montados demasiado alto" }
+  - { id: c, text: "El cifrado inalámbrico es más lento que los cables" }
+  - { id: d, text: "La frase es demasiado corta para invitados" }
+explanation:
+  correct: "Un secreto colectivo más un alcance plano de red da a cualquier visitante una confianza inalámbrica equivalente a la del personal."
+  wrong:
+    b: "La altura de montaje no explica el acceso a citas."
+    c: "La comparación de rapidez no gobierna la autorización."
+    d: "La longitud sola no corrige la confianza compartida ni la alcanzabilidad interna."

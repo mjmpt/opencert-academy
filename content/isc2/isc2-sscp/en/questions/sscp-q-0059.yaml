@@ -1,0 +1,31 @@
+id: sscp-q-0059
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A vendor announces a patch is fixed, the ticket is closed, and a rescan still reports the exploitable configuration."
+question: "What must happen before closure?"
+options:
+  - { id: a, text: "Delete scanner credentials to stop reports" }
+  - { id: b, text: "Trust the vendor announcement over local evidence" }
+  - { id: c, text: "Validate with rescan or targeted test evidence and investigate the discrepancy" }
+  - { id: d, text: "Reopen pricing negotiations" }
+answer: [c]
+explanation:
+  correct: "Closure requires local verification evidence, and persistent findings need discrepancy investigation."
+  wrong:
+    a: "Removing scanner access hides risk rather than fixing it."
+    b: "Vendor assurance does not prove this estate is remediated."
+    d: "Commercial talks do not confirm technical remediation."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-12-10
+    expect: ["Technical Guide to Information Security Testing and Assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

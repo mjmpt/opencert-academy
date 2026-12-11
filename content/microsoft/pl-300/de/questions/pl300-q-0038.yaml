@@ -1,0 +1,17 @@
+id: pl300-q-0038
+exam: pl-300
+lang: de
+scenario: "Eine Berichtautorin oder ein Berichtautor muss sich zwischen einer gespeicherten Spalte und einem Measure für eine neue Summe entscheiden."
+question: "Welche zwei Aussagen trennen Measures von berechneten Spalten korrekt? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Berechnete Spalten reagieren auf jede Slicer-Änderung" }
+  - { id: b, text: "Measures speichern Ergebnisse für jede Zeile im Modell" }
+  - { id: c, text: "Berechnete Spalten sind für große Faktentabellen günstiger" }
+  - { id: d, text: "Berechnete Spalten speichern einen Wert pro Zeile zur Aktualisierung und ignorieren Slicer" }
+  - { id: e, text: "Measures berechnen zur Abfragezeit innerhalb des aktuellen Filterkontextes" }
+explanation:
+  correct: "Spalten sind gespeicherte Zeilenlogik, während Measures Logik zur Abfragezeit innerhalb des Filterkontextes ohne gespeicherte Ergebnisse sind."
+  wrong:
+    a: "Gespeicherte Spalten können auf Slicer-Änderungen nicht reagieren."
+    b: "Measures speichern keine Ergebnisse pro Zeile."
+    c: "Gespeicherte Spalten fügen auf großen Fakten Modellgröße und Aktualisierungskosten hinzu."

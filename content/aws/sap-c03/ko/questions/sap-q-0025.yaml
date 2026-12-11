@@ -1,0 +1,16 @@
+id: sap-q-0025
+exam: sap-c03
+lang: ko
+scenario: "백업 계획은 온프레미스 테이프 스타일 볼트 처리를 기대하고 보존 복사본은 채택 보존 워크플로와 함께 AWS 저비용 아카이브 스토리지로 이동합니다."
+question: "테이프 스타일 운영에 맞는 Storage Gateway 모드는 무엇입니까?"
+options:
+  - { id: a, text: "스토어드 모드 Volume Gateway" }
+  - { id: b, text: "S3 Glacier 스토리지 클래스가 뒷받침하는 가상 테이프 라이브러리를 제시하는 Tape Gateway" }
+  - { id: c, text: "NFS 공유 File Gateway" }
+  - { id: d, text: "게이트웨이 없이 백업 소프트웨어에서 S3 객체 직접 업로드" }
+explanation:
+  correct: "Tape Gateway는 호환 백업 소프트웨어 테이프 라이브러리 운영 에뮬레이트하고 AWS Glacier 클래스에 볼트 데이터 저장합니다."
+  wrong:
+    a: "스토어드 모드 볼륨은 테이프 라이브러리 의미론 아닌 클라우드 스냅샷 블록 스토리지 제시합니다."
+    c: "파일 공유는 테이프 장치 워크플로 아닌 파일 프로토콜 서비스합니다."
+    d: "직접 업로드는 기존 소프트웨어 기대 테이프 중심 인터페이스 우회합니다."

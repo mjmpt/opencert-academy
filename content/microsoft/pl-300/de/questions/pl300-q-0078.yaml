@@ -1,0 +1,17 @@
+id: pl300-q-0078
+exam: pl-300
+lang: de
+scenario: "Beteiligte zitieren Durchschnitte für jede Frage in einer Lenkungsbesprechung."
+question: "Welche zwei Zuordnungen von Statistik zu Frage sind korrekt? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Die typische Auftragsgröße unter Verzerrung verlangt eine Summe aller Aufträge" }
+  - { id: b, text: "Fragen zum künftigen Bereich verlangen nur eine konstante Linie" }
+  - { id: c, text: "Service-Level-Fragen verlangen das Mittel allein" }
+  - { id: d, text: "Die typische Auftragsgröße unter Verzerrung verlangt einen Median" }
+  - { id: e, text: "Verteilungs- und Service-Level-Fragen verlangen ein Perzentil" }
+explanation:
+  correct: "Mediane beschreiben typische Werte unter Verzerrung, und Perzentile beantworten Verteilungs- und Schwellenwertfragen, die Mittelwerte verbergen."
+  wrong:
+    a: "Eine Gesamtsumme beantwortet Fragen zur Summe, nicht zur typischen Auftragsgröße."
+    b: "Künftige Bereiche kommen aus Prognosen mit Bändern, nicht aus konstanten Linien."
+    c: "Mittelwerte verstecken das Randverhalten, von dem Service-Level abhängen."

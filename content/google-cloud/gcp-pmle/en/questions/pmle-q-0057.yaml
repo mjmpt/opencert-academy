@@ -1,0 +1,31 @@
+id: pmle-q-0057
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A monthly churn refresh depends on one analyst remembering notebook order, manual SQL and wiki deployment steps."
+question: "What pipeline design replaces this fragility first?"
+options:
+  - { id: a, text: "A larger notebook with more cells" }
+  - { id: b, text: "A second analyst shadowing the first" }
+  - { id: c, text: "Stage contracts with named artefacts, an evaluation gate and per stage failure behaviour" }
+  - { id: d, text: "Deleting the wiki page" }
+answer: [c]
+explanation:
+  correct: "End to end pipelines chain stages by artefacts with gate authority and failure rules, removing person dependent sequencing."
+  wrong:
+    a: "Bigger notebooks preserve hidden state and manual order risk."
+    b: "Shadowing doubles the fragile process instead of governing it."
+    d: "Removing documentation makes the manual process even less recoverable."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction
+    title: "Introduction to Gemini Enterprise Agent Platform Pipelines (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Gemini Enterprise Agent Platform Pipelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

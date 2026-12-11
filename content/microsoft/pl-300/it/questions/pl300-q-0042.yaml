@@ -1,0 +1,16 @@
+id: pl300-q-0042
+exam: pl-300
+lang: it
+scenario: "Una quota in matrice è corretta alla riga del totale generale ma errata alle righe di subtotale raggruppate per anno."
+question: "Quale funzione si conviene meglio a un denominatore che mantiene i filtri esterni dell'elemento visivo? (Ne scelga uno.)"
+options:
+  - { id: a, text: "VALUES senza CALCULATE" }
+  - { id: b, text: "COUNTROWS sulla tabella dei fatti" }
+  - { id: c, text: "ALL sulla dimensione regione" }
+  - { id: d, text: "ALLSELECTED sul raggruppamento pertinente" }
+explanation:
+  correct: "ALLSELECTED conserva i filtri esterni a livello di elemento visivo ignorando il raggruppamento interno, corrispondendo al comportamento sicuro per i subtotali del denominatore."
+  wrong:
+    a: "VALUES elenca i membri e non calcola il totale del denominatore."
+    b: "I conteggi delle righe non forniscono il denominatore delle vendite necessario alla quota."
+    c: "ALL cancella i filtri interamente e rompe il contesto dei subtotali."

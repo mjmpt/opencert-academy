@@ -1,0 +1,31 @@
+id: sscp-q-0106
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A switch port accepts any plugged in laptop onto the staff VLAN. Unknown devices should land in quarantine."
+question: "Which admission mechanism fits?"
+options:
+  - { id: a, text: "MAC address printed on the laptop lid" }
+  - { id: b, text: "Security by cable colour" }
+  - { id: c, text: "Longer wireless passphrase" }
+  - { id: d, text: "802.1X style device and user authentication before VLAN assignment" }
+answer: [d]
+explanation:
+  correct: "Authenticated admission places valid devices by policy and quarantines unknown endpoints before normal access."
+  wrong:
+    a: "Visible identifiers can be copied and are not authentication proof."
+    b: "Colour coding is administration aid, not admission control."
+    c: "Shared passphrases do not authenticate individual wired devices here."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines on Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

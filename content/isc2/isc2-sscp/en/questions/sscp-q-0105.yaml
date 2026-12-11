@@ -1,0 +1,31 @@
+id: sscp-q-0105
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Classroom laptops can reach a finance server on a flat network. Teaching still needs internet and learning platforms only."
+question: "Which design change limits reachability?"
+options:
+  - { id: a, text: "Segment classroom devices into a zone denied direct finance access, with filtered crossings" }
+  - { id: b, text: "Monitor the flat network more closely" }
+  - { id: c, text: "Rename the finance server to a hidden name" }
+  - { id: d, text: "Stronger classroom passwords only" }
+answer: [a]
+explanation:
+  correct: "Segmentation default deny removes paths that monitoring a flat network would merely observe."
+  wrong:
+    b: "Watching forbidden traffic is weaker than preventing the crossing."
+    c: "Obscure names do not enforce zone policy."
+    d: "Sign in strength does not remove unauthorised network paths."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines on Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

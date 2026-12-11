@@ -1,0 +1,35 @@
+id: jncis-q-0041
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A generated default uses policy term ok from route-filter 0.0.0.0/0 exact then accept, term rest then reject, and generate route 0.0.0.0/0 policy has-default discard. The exact default route is removed."
+question: "What happens to the generated default?"
+options:
+  - { id: a, text: "It stays installed permanently" }
+  - { id: b, text: "It remains because discard creates routes without conditions" }
+  - { id: c, text: "It withdraws because the policy no longer accepts" }
+  - { id: d, text: "It becomes a static route with preference 5" }
+answer: [a]
+explanation:
+  correct: "The generated route exists only while its policy accepts. Removing the exact default makes the accept term stop matching, the reject term governs, and the generated discard default withdraws."
+  wrong:
+    b: "Condition was the point of the generate statement; discard is only the next hop."
+    c: "Generated routes never convert to statics."
+    d: "Preference values are chosen at install time and do not create permanence."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config_static-routes.html
+    title: "Configuring Static Routes (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Static Routes"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config-route-aggregation.html
+    title: "Configuring Route Aggregation (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Route Aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

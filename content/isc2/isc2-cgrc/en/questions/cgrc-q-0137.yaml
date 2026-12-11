@@ -1,0 +1,31 @@
+id: cgrc-q-0137
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Configuration drift accumulates from local edits between approved changes. Baselines still claim approved state. What control catches the divergence?"
+question: "What detects divergence between approved and live state?"
+options:
+  - { id: a, text: "Drift detection comparing live configuration to baselines with correction ticketing" }
+  - { id: b, text: "Annual configuration photographs" }
+  - { id: c, text: "Change ticket counts" }
+  - { id: d, text: "Vendor default settings" }
+answer: [a]
+explanation:
+  correct: "Live comparison against approved baselines surfaces unauthorized divergence. Ticketed correction reconverges systems and evidences closure."
+  wrong:
+    b: "Photos at audits miss operating drift periods."
+    c: "Ticket volume does not compare states."
+    d: "Defaults are not the approved local baseline."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management of Information Systems (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

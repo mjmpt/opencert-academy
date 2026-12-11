@@ -1,0 +1,35 @@
+id: genl-q-0041
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Overall satisfaction rises, yet satisfaction falls slightly inside every user segment. New users, who rate generously, grew as a share of respondents."
+question: "What phenomenon does this demonstrate?"
+options:
+  - { id: a, text: "A rounding error, because segment values cannot move against the aggregate" }
+  - { id: b, text: "A mix shift producing a Simpson style reversal, where aggregate movement contradicts every segment" }
+  - { id: c, text: "Proof that the prompt change harmed all users and should be reverted immediately" }
+  - { id: d, text: "A seasonality effect, because calendar cycles explain all aggregate reversals" }
+answer: [b]
+explanation:
+  correct: "Changing audience mix can move the aggregate opposite to every segment, which segment reporting exposes immediately."
+  wrong:
+    a: "Segment and aggregate movement in opposite directions is a real compositional pattern, not an arithmetic error."
+    c: "The reversal shows composition influence, and it does not by itself prove harm to any segment."
+    d: "Calendar cycles are one rival factor, but the segment pattern here points to audience composition."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

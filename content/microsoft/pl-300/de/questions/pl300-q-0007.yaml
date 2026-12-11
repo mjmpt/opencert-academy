@@ -1,0 +1,16 @@
+id: pl300-q-0007
+exam: pl-300
+lang: de
+scenario: "Ein nächtliches Laden aus dem Warehouse kopiert Zeilen in Power BI, sodass Visuals die lokale Kopie lesen bis zur nächsten Aktualisierung."
+question: "Füllen Sie die Lücke mit dem Namen des Speichermodus aus: Der ____-Modus kopiert Daten zur Zeit der Aktualisierung in Power BI."
+options:
+  - { id: a, text: "Push dataset" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Import" }
+  - { id: d, text: "Live connection" }
+explanation:
+  correct: "Der Import-Modus kopiert Daten bei der Aktualisierung in den Spaltenspeicher von Power BI, wonach Visuals die lokale Kopie lesen."
+  wrong:
+    a: "Ein Push-Dataset ist ein Konzept der Ingest-API, nicht der Modus für das Kopieren bei der Aktualisierung."
+    b: "DirectQuery fragt die Quelle live ab und kopiert die vollständigen Daten nicht bei der Aktualisierung."
+    d: "Eine Live Connection liest ein entferntes Modell und importiert keine lokale Kopie."

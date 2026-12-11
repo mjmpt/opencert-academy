@@ -1,0 +1,16 @@
+id: pl300-q-0072
+exam: pl-300
+lang: pt-br
+scenario: "Um dia dispara muito acima do padrão em uma série diária de receita de outro modo suave, durante uma promoção conhecida."
+question: "Qual recurso sinaliza o ponto para investigação? (Escolha uma.)"
+options:
+  - { id: a, text: "Detecção de anomalias no visual de série temporal" }
+  - { id: b, text: "Uma linha constante no valor do pico" }
+  - { id: c, text: "Um gráfico de pizza de dias da semana" }
+  - { id: d, text: "Ordenar o eixo de forma decrescente" }
+explanation:
+  correct: "A detecção de anomalias destaca pontos que desviam do padrão esperado para que o analista investigue causas como a promoção."
+  wrong:
+    b: "Linhas constantes marcam metas, não desvios."
+    c: "Pizzas de dias da semana não avaliam o padrão da série temporal."
+    d: "Ordenar de forma decrescente destrói a ordem temporal de que a detecção de anomalias precisa."

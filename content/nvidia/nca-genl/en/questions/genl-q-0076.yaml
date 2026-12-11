@@ -1,0 +1,35 @@
+id: genl-q-0076
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Support transcripts were collected to resolve tickets. A team now wants to train a model on them, including names and order details."
+question: "What governs whether this reuse is permissible?"
+options:
+  - { id: a, text: "Prior possession of the transcripts, which covers any later use" }
+  - { id: b, text: "Removal of customer names only, because threaded text then cannot identify anyone" }
+  - { id: c, text: "A valid basis for the new training purpose, with minimisation, personal data handling, retention limits, and deletion propagation documented per dataset" }
+  - { id: d, text: "Customer contact with support, which implicitly permits training reuse" }
+answer: [c]
+explanation:
+  correct: "Purpose limitation separates service use from training use, and de-identification by name removal alone rarely protects threaded conversations."
+  wrong:
+    a: "Owning records does not grant unlimited purposes for them."
+    b: "Context, order details, and writing patterns re-identify people after names are stripped."
+    d: "Seeking help is not informed consent to training on the conversation."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/privacy
+    title: "Privacy Glossary Term (NIST CSRC)"
+    checked: 2026-12-10
+    expect: ["privacy"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

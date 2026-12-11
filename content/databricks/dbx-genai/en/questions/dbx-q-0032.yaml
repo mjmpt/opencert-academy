@@ -1,0 +1,35 @@
+id: dbx-q-0032
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A corrected policy replaces the old text, yet answers still surface the superseded paragraph."
+question: "Which sequence correctly refreshes one corrected document in the chunk table?"
+options:
+  - { id: a, text: "Keep chunks in notebooks and copy them to teams that need the same corpus" }
+  - { id: b, text: "Validate keyed chunks, then write them to a governed Delta table in Unity Catalog" }
+  - { id: c, text: "Append every rerun to the table without stable document and chunk keys" }
+  - { id: d, text: "Overwrite the whole catalogue without scoping what the write replaces" }
+answer: [b]
+explanation:
+  correct: "Governed persistence with stable keys makes refresh and withdrawal safe. Validation before the write and a write mode chosen from the key design prevent divergent copies and duplicated evidence."
+  wrong:
+    a: "Notebook copies diverge and cannot be governed, refreshed, or audited as one corpus."
+    c: "Append without keys duplicates chunks on every rerun, so both versions get retrieved."
+    d: "Unscoped overwrites can destroy unrelated documents sharing the same table name."
+sources:
+  - url: https://docs.databricks.com/aws/en/delta/
+    title: "What is Delta Lake in Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Delta Lake"]
+  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/
+    title: "What is Unity Catalog (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Unity Catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

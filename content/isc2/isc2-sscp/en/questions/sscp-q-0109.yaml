@@ -1,0 +1,31 @@
+id: sscp-q-0109
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Home staff receive a full office tunnel to reach email, and the same tunnel reaches the donor database."
+question: "What path design flaw exists?"
+options:
+  - { id: a, text: "Remote access grants network presence instead of scoped application reachability" }
+  - { id: b, text: "Email needs authentication" }
+  - { id: c, text: "Donor data is stored digitally" }
+  - { id: d, text: "Home staff use laptops" }
+answer: [a]
+explanation:
+  correct: "Tunnel authorisation should be scoped by user, device and application rather than granting the whole network."
+  wrong:
+    b: "Email authentication does not justify database network reach."
+    c: "Digital storage does not imply broad remote paths."
+    d: "Device choice alone is not the flaw described."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines on Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

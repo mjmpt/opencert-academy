@@ -1,0 +1,16 @@
+id: pl300-q-0090
+exam: pl-300
+lang: fr
+scenario: "Les utilisateurs font confiance à un rapport frère non certifié plutôt qu'au modèle financier gouverné, et des copies obsolètes circulent."
+question: "Quelle routine de gouvernance traite la confiance et l'actualisation ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Ajouter des filtres bidirectionnels au modèle certifié" }
+  - { id: b, text: "Publier plus de copies entre les espaces de travail" }
+  - { id: c, text: "Certifier le modèle gouverné et retirer ou recertifier les éléments obsolètes par des revues d'utilisation" }
+  - { id: d, text: "Renommer chaque rapport pour commencer par Finance" }
+explanation:
+  correct: "La certification d'approbation guide les utilisateurs vers du contenu de confiance, et le retrait basé sur l'utilisation supprime les concurrents obsolètes."
+  wrong:
+    a: "La direction des filtres ne communique pas le statut d'approbation."
+    b: "Plus de copies multiplient le problème de circulation."
+    d: "Le nommage seul ne marque pas la confiance ni ne supprime les copies obsolètes."

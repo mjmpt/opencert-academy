@@ -1,0 +1,35 @@
+id: genl-q-0025
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Users ask refund questions outside the manuals, and the assistant invents plausible policy details instead of admitting the context lacks an answer."
+question: "Which prompt change addresses the contract directly?"
+options:
+  - { id: a, text: "Instruct the model to sound more confident so users trust the answers" }
+  - { id: b, text: "Instruct the model to answer only from supplied context and to state plainly when the context does not contain the answer" }
+  - { id: c, text: "Instruct the model to use its general training knowledge when context is thin" }
+  - { id: d, text: "Add more retrieved chunks regardless of relevance to fill the context window" }
+answer: [b]
+explanation:
+  correct: "Grounding contracts must restrict answers to context and define the refusal behaviour for missing evidence."
+  wrong:
+    a: "Confidence styling makes invented details more persuasive, which worsens the failure."
+    c: "General knowledge is the source of the invented policy details the requirement aims to stop."
+    d: "Irrelevant chunks dilute grounding and still may not contain the missing policy fact."
+sources:
+  - url: https://developer.nvidia.com/blog/an-introduction-to-large-language-models-prompt-engineering-and-p-tuning/
+    title: "An Introduction to Large Language Models: Prompt Engineering and P-Tuning (NVIDIA Developer Blog)"
+    checked: 2026-12-10
+    expect: ["prompt engineering"]
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+    title: "Prompt Engineering Techniques (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["prompt engineering", "grounding context"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

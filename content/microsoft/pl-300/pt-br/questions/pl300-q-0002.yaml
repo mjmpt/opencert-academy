@@ -1,0 +1,17 @@
+id: pl300-q-0002
+exam: pl-300
+lang: pt-br
+scenario: "Uma equipe precisa atualizar relatórios a partir de um banco de dados na rede local para 40 usuários. A atualização precisa sobreviver ao patch de qualquer servidor único."
+question: "Quais duas ações sustentam uma atualização confiável? (Escolha duas.)"
+options:
+  - { id: a, text: "Armazenar as credenciais da fonte de dados nas configurações do dataset publicado" }
+  - { id: b, text: "Editar as credenciais dentro de cada arquivo de relatório antes de publicar" }
+  - { id: c, text: "Importar os dados à mão toda manhã a partir do Desktop" }
+  - { id: d, text: "Usar o modo personal de gateway no laptop do analista líder" }
+  - { id: e, text: "Instalar o gateway standard em servidores duráveis e agrupá-los em cluster" }
+explanation:
+  correct: "O modo standard de gateway atende clusters para resiliência, e as credenciais publicadas são gerenciadas nas configurações do dataset no serviço."
+  wrong:
+    b: "Arquivos de relatório não carregam o armazenamento de credenciais do serviço usado pela atualização agendada."
+    c: "Importações manuais matinais não oferecem atualização agendada confiável para 40 usuários."
+    d: "O modo personal depende de uma pessoa e de uma máquina, o que contraria o requisito de resiliência."

@@ -1,0 +1,16 @@
+id: pl300-q-0004
+exam: pl-300
+lang: fr
+scenario: "Un rapport utilise des valeurs opérationnelles quasi temps réel qui doivent refléter la source au moment où un visuel s'affiche. Le volume de données est trop important pour être importé."
+question: "Complétez le nom du mode : le rapport utilise le stockage ____ afin que chaque visuel interroge la source en direct."
+options:
+  - { id: a, text: "Import" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Live connection" }
+  - { id: d, text: "Composite based" }
+explanation:
+  correct: "DirectQuery envoie la requête du visuel à la source en direct au lieu de lire une copie importée, ce qui correspond aux exigences de fraîcheur et d'échelle."
+  wrong:
+    a: "Import lit un instantané copié de la dernière actualisation, et non des valeurs en direct."
+    c: "Une connexion directe présente un modèle sémantique distant au lieu d'interroger cette source par visuel."
+    d: "Composite n'est pas le nom du mode en direct par table demandé ici."

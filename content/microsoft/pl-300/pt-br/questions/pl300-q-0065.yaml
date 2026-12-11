@@ -1,0 +1,16 @@
+id: pl300-q-0065
+exam: pl-300
+lang: pt-br
+scenario: "Um visual precisa permitir que os usuários alternem entre Sales, Quantity e Margin a partir de um segmentador."
+question: "Complete o nome do padrão DAX: a lista de alternância construída com entradas NAMEOF é um parâmetro ____."
+options:
+  - { id: a, text: "MeasureOnly" }
+  - { id: b, text: "SwitchList" }
+  - { id: c, text: "DynamicTable" }
+  - { id: d, text: "Field" }
+explanation:
+  correct: "Um parâmetro de campo guarda referências NAMEOF a campos selecionáveis e se vincula a um visual para que um segmentador possa alterná-los."
+  wrong:
+    a: "MeasureOnly não é o nome do tipo de parâmetro de campo no Power BI."
+    b: "SwitchList não é o nome embutido do parâmetro."
+    c: "DynamicTable não é o nome do recurso de parâmetro."

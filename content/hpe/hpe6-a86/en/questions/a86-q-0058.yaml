@@ -1,0 +1,31 @@
+id: a86-q-0058
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Management addressing is debated for a switch fitted with a dedicated management port. One proposal addresses management inside the staff VLAN."
+question: "Which addressing shape is correct?"
+options:
+  - { id: a, text: "Address the switch inside the staff VLAN because staff hosts are convenient testers" }
+  - { id: b, text: "Address the mgmt interface inside its management VRF, reachable only from admin stations" }
+  - { id: c, text: "Use the factory default address on every switch" }
+  - { id: d, text: "Leave management unaddressed and rely on console only forever" }
+answer: [b]
+explanation:
+  correct: "Dedicated management interfaces sit in the mgmt VRF for administration only. Staff VLAN addressing exposes switch management to every staff host."
+  wrong:
+    a: "Convenience testers are exactly the unauthorised reachability management separation forbids."
+    c: "Identical default addresses create collisions and unmanaged ambiguity."
+    d: "Console only operation defeats remote administration by design."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4251.txt
+    title: "RFC 4251, The Secure Shell (SSH) Protocol Architecture (IETF)"
+    checked: 2026-12-10
+    expect: ["Secure Shell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

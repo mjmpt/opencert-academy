@@ -1,0 +1,31 @@
+id: jncis-q-0018
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Voice calls stall for about 30 seconds after a trunk failure on legacy STP, and MAC entries point at the dead path during the stall."
+question: "Which pair explains the stall and the stale delivery?"
+options:
+  - { id: a, text: "Hello timers and license limits" }
+  - { id: b, text: "Listening and learning timer waits, plus topology change flushing only later" }
+  - { id: c, text: "DR election and BFD intervals" }
+  - { id: d, text: "Native VLAN mismatch and aging time" }
+answer: [b]
+explanation:
+  correct: "Classic STP moves ports through listening and learning with forward delay timers, slowing reconvergence. Topology change handling eventually flushes stale MAC entries so traffic relearns on the new path."
+  wrong:
+    a: "Licenses and hello tuning do not create the classic timer waits."
+    c: "DR election is OSPF; BFD is failure detection, not STP states."
+    d: "VLAN mismatch and MAC aging are separate Layer 2 mechanisms."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-configuring-rstp.html
+    title: "Configuring RSTP (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Rapid Spanning Tree Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

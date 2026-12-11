@@ -1,0 +1,16 @@
+id: a86-q-0085
+exam: hpe6-a86
+lang: es
+scenario: "Una versión de firmware debe llegar a treinta switches. La versión es nueva en el parque y la ventana de cambio es de dos horas."
+question: "¿Qué patrón de despliegue es correcto?"
+options:
+  - { id: a, text: "Guarde puntos de control en todos los destinos, aplique por fases la versión en un switch, valide, y después despliegue al parque con la vuelta atrás lista" }
+  - { id: b, text: "Parchear los treinta a la vez y verificar después si queda tiempo" }
+  - { id: c, text: "Parchear durante las clases sin puntos de control para ahorrar tiempo" }
+  - { id: d, text: "Estandarizar en el número de versión más nuevo para cada familia sin comprobar los trenes de versiones" }
+explanation:
+  correct: "El parcheo por fases con puntos de control y validación primero en un switch demuestra la versión antes de la exposición del parque, con la vuelta atrás lista dentro de la ventana."
+  wrong:
+    b: "El cambio simultáneo en el parque convierte un defecto de la versión en una avería del parque."
+    c: "El cambio en producción sin puntos de control durante las clases elimina tanto la seguridad como la prueba."
+    d: "Los trenes de versiones difieren por familia y requieren objetivos por familia desde las notas de versión."

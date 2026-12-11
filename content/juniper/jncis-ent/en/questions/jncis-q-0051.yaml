@@ -1,0 +1,31 @@
+id: jncis-q-0051
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Verification after an OSPF change must prove neighbour, database, and route layers separately."
+question: "Which command set matches that order?"
+options:
+  - { id: a, text: "show interfaces terse, show arp, ping" }
+  - { id: b, text: "show lacp interfaces, show vrrp detail, show bfd session" }
+  - { id: c, text: "show ospf neighbor, show ospf database, show route protocol ospf" }
+  - { id: d, text: "show firewall filter, show martian, show system switchover" }
+answer: [c]
+explanation:
+  correct: "The OSPF proof chain is neighbour state first, LSDB headers second, and installed OSPF routes third. Each read isolates a layer: hello acceptance, flooding agreement, and policy or cost selection."
+  wrong:
+    a: "Interface and ARP reads are useful generally but do not prove OSPF layers."
+    b: "LACP, VRRP, and BFD are HA layers, not OSPF verification."
+    d: "Filter, martian, and switchover reads belong to other objectives."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/ospf/topics/topic-map/configuring-ospf-areas.html
+    title: "Configuring OSPF Areas (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["OSPF Areas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

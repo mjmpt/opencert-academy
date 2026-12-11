@@ -1,0 +1,16 @@
+id: encor-q-0047
+exam: encor
+lang: ja
+scenario: "ディストリビューション リンクは、ローカル インターフェイスを停止しない隣接機器障害後に BPDU の受け取りを止めます。スイッチは一時的に、ポート上で designated のように転送することを検討し、guard 状態がブロックするまでループのリスクがあります。"
+question: "どの guard が欠けた BPDU に対処しますか。"
+options:
+  - { id: a, text: "不在の期待 BPDU がポートを loop inconsistent 状態へ移動させるため、loop guard です" }
+  - { id: b, text: "欠けた BPDU はルートからの superior 主張であるため、root guard です" }
+  - { id: c, text: "欠けたすべての BPDU はホスト ポートを errdisable すべきであるため、BPDU guard です" }
+  - { id: d, text: "エッジ扱いがアップリンク上の欠けた BPDU イベントを防ぐため、portfast です" }
+explanation:
+  correct: "Loop guard は期待 BPDU 到着を監視します。BPDU がトポロジ理由なしに止まると、メッセージが再開するまで転送はブロックされます。"
+  wrong:
+    b: "Root guard は誤った方向から到着する superior BPDU に反応します。それは反対のイベントです。"
+    c: "BPDU guard はエッジ ポートに到着する BPDU に反応します。アップリンク上の欠けたメッセージには反応しません。"
+    d: "Portfast はホスト ポート転送を高速化します。スイッチ リンク上の欠けた BPDU は検出しません。"

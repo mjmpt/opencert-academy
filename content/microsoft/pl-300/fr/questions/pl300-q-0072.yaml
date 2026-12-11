@@ -1,0 +1,16 @@
+id: pl300-q-0072
+exam: pl-300
+lang: fr
+scenario: "Un jour dépasse nettement le motif dans une série de revenus journaliers par ailleurs lisse pendant une promotion connue."
+question: "Quelle fonctionnalité signale le point pour enquête ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La détection d'anomalies sur le visuel de série temporelle" }
+  - { id: b, text: "Une ligne constante à la valeur du pic" }
+  - { id: c, text: "Un camembert des jours de semaine" }
+  - { id: d, text: "Trier l'axe par ordre décroissant" }
+explanation:
+  correct: "La détection d'anomalies souligne les points qui dévient du motif attendu afin que l'analyste puisse enquêter sur des causes telles que la promotion."
+  wrong:
+    b: "Les lignes constantes marquent des objectifs, et non des écarts."
+    c: "Les camemberts des jours de semaine n'évaluent pas le motif de la série temporelle."
+    d: "Trier par ordre décroissant détruit l'ordre temporel dont la détection d'anomalies a besoin."

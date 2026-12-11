@@ -1,0 +1,31 @@
+id: cgrc-q-0006
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After a breach, a firm points to its cyber insurance payout as proof the risk was transferred. Operations still lost three weeks of orders. What is wrong with that claim?"
+question: "Why does insurance not eliminate the operational risk?"
+options:
+  - { id: a, text: "Insurance is invalid for operational systems" }
+  - { id: b, text: "Insurance shares financial consequence while operational accountability and harm remain" }
+  - { id: c, text: "Insurance only pays when controls are perfect" }
+  - { id: d, text: "Insurance transfers accountability to the insurer" }
+answer: [b]
+explanation:
+  correct: "Transfer arrangements move money, not accountability or mission harm. The firm still owns the risk decision and still suffers the operational loss."
+  wrong:
+    a: "Insurance commonly covers operational systems."
+    c: "Payout conditions vary, but that is not the core conceptual error."
+    d: "Accountability and operational impact stay with the organization."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-12-10
+    expect: ["risk assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: dbx-q-0054
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Large sections answer with context while neighbouring clauses outrank the covering one."
+question: "Which repair best matches the ranking dilution profile of large sections?"
+options:
+  - { id: a, text: "Choose the design whose chunks look tidiest in a folder listing" }
+  - { id: b, text: "Select the largest chunks available so context can never be missing" }
+  - { id: c, text: "Compare designs on labelled retrieval per miss class within embedding and prompt bounds" }
+  - { id: d, text: "Adopt one favourite strategy for every miss profile in the corpus" }
+answer: [c]
+explanation:
+  correct: "Chunking selection is empirical. Labelled retrieval metrics per miss class, hard model bounds, and repair cost decide between designs, with parent child repair fitting context starvation from small chunks."
+  wrong:
+    a: "Folder tidiness measures storage aesthetics, not ranking or context completeness."
+    b: "Oversized chunks dilute embeddings and displace evidence inside prompt budgets."
+    d: "One strategy cannot repair context starvation, ranking dilution, and boundary damage alike."
+sources:
+  - url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality
+    title: "AI Search retrieval quality guide (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Search retrieval quality guide", "metadata filtering"]
+  - url: https://docs.databricks.com/aws/en/ai-search/ai-search
+    title: "Databricks AI Search (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Databricks AI Search", "Delta Sync Index"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

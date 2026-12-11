@@ -1,0 +1,35 @@
+id: pmle-q-0043
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A training plan promises a deadline on an accelerator shape in a region where quota for that shape is already exhausted."
+question: "What planning fault occurred?"
+options:
+  - { id: a, text: "The model should have been larger" }
+  - { id: b, text: "Quota and region availability were not checked before promising dates" }
+  - { id: c, text: "Checkpoints should be disabled" }
+  - { id: d, text: "The experiment name was too long" }
+answer: [b]
+explanation:
+  correct: "Accelerator capacity is quota governed and region specific, so plans must verify quota for the shape before committing dates."
+  wrong:
+    a: "Model size does not create regional quota."
+    c: "Checkpoint policy does not affect capacity availability."
+    d: "Naming has no bearing on quota."
+sources:
+  - url: https://docs.cloud.google.com/compute/docs/gpus
+    title: "GPU machine types (Compute Engine)"
+    checked: 2026-12-10
+    expect: ["GPU machine types"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview
+    title: "Serverless training overview (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Serverless training overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

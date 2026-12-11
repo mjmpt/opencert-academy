@@ -1,0 +1,16 @@
+id: a86-q-0079
+exam: hpe6-a86
+lang: es
+scenario: "El ping desde un host a un servidor falla mientras una conexión de aplicación TCP al mismo servidor tiene éxito desde el mismo host."
+question: "¿Cuál es la interpretación correcta de la herramienta?"
+options:
+  - { id: a, text: "El fallo del ping demuestra que la aplicación no puede funcionar" }
+  - { id: b, text: "La tabla ARP del gateway del host debe estar vacía" }
+  - { id: c, text: "ICMP puede estar filtrado mientras el tráfico de servicio TCP pasa, así que el ping solo no refuta la alcanzabilidad del servicio" }
+  - { id: d, text: "El puerto del switch de acceso está inactivo" }
+explanation:
+  correct: "El ping prueba solo ICMP. La política puede denegar ICMP mientras permite el flujo de servicio TCP, así que el éxito de la aplicación porta la evidencia de servicio más fuerte."
+  wrong:
+    a: "El tráfico TCP de aplicación correcto refuta la afirmación de que el servicio no puede funcionar."
+    b: "Un fallo ARP del gateway bloquearía también el tráfico TCP enrutado."
+    d: "Un puerto de acceso inactivo bloquearía ambos tipos de prueba."

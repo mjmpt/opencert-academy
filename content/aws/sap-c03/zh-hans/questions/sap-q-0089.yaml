@@ -1,0 +1,16 @@
+id: sap-q-0089
+exam: sap-c03
+lang: zh-hans
+scenario: "待机数据库用异步跨 Region 复制。厂商摘要称 Region 故障零数据丢失。"
+question: "架构师应如何述诚实 RPO？"
+options:
+  - { id: a, text: "零，因为复制托管" }
+  - { id: b, text: "故障时实测复制滞后界定，须对 RPO 预算监控" }
+  - { id: c, text: "等备份保留期" }
+  - { id: d, text: "营业时间零、夜里一天" }
+explanation:
+  correct: "异步复制故障时可丢在途窗口，负载下实测滞后定可达恢复点。"
+  wrong:
+    a: "托管复制不使异步副本同步。"
+    c: "备份保留界基于恢复丢失而非复制滞后。"
+    d: "编造时段界在复制机制无依据。"

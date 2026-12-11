@@ -1,0 +1,35 @@
+id: genl-q-0060
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A prompt tweak improves the fixed evaluation score. The team proposes shipping it without rerunning latency, cost, or safety checks."
+question: "What must happen before adoption?"
+options:
+  - { id: a, text: "Ship immediately because the primary score improved" }
+  - { id: b, text: "Ship to a small group without measurement because small releases are safe by default" }
+  - { id: c, text: "Rerun the full yardstick including latency, unit cost, format, grounding, and refusal checks, and record the change against its failure class" }
+  - { id: d, text: "Average the old and new scores and report the midpoint as the result" }
+answer: [c]
+explanation:
+  correct: "Adoption needs the full evidence pack, since gains in one dimension can hide cost, latency, or safety regressions."
+  wrong:
+    a: "A single metric improvement does not establish that the change is safe or economical to ship."
+    b: "Small releases still need measurement, otherwise harm scales unobserved."
+    d: "Averaging scores from different configurations describes neither system accurately."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

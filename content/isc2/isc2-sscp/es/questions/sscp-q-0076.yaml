@@ -1,0 +1,16 @@
+id: sscp-q-0076
+exam: isc2-sscp
+lang: es
+scenario: "Una investigación sobre cambios de pagos está autorizada solo para una estación de trabajo y cuentas de la empresa. Los archivos personales en la nube sincronizados en la misma máquina no guardan relación."
+question: "¿Cómo deben manejar las personas examinadoras esos archivos?"
+options:
+  - { id: a, text: "Ábralos todos porque el acceso es técnicamente posible" }
+  - { id: b, text: "Mantenga el alcance, evite el material personal no relacionado y derive las cuestiones de autoridad ampliada al asesoramiento jurídico o a recursos humanos" }
+  - { id: c, text: "Copie los archivos personales a gerencias para concienciación" }
+  - { id: d, text: "Elimine los archivos personales para reducir el almacenamiento" }
+explanation:
+  correct: "Los deberes de alcance y privacidad limitan el examen al material autorizado de la empresa, con escalada ante cualquier ampliación."
+  wrong:
+    a: "El acceso técnico no es autoridad."
+    c: "Las gerencias necesitan solo hallazgos dentro del alcance, no contenidos privados no relacionados."
+    d: "Eliminar evidencia o archivos personales incumple los deberes de manejo."

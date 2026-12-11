@@ -1,0 +1,16 @@
+id: pl300-q-0014
+exam: pl-300
+lang: zh-hans
+scenario: "加载两个源系统后，切片器把 North、north 和 NORTH 显示为分开条目。"
+question: "哪组清洗顺序处理了根源？（选择一项。）"
+options:
+  - { id: a, text: "添加度量值把三种拼写求和" }
+  - { id: b, text: "在视觉对象中隐藏两个切片器条目" }
+  - { id: c, text: "按字母对切片器排序使变体分组" }
+  - { id: d, text: "在 Power Query 中 trim 并统一大小写，然后替换已知变体" }
+explanation:
+  correct: "合并后的类别需要在刷新时重复的 Power Query 步骤中创建一致的文本值，包括 trim、大小写和变体替换。"
+  wrong:
+    a: "DAX 无法修复切片器和分组的类别身份。"
+    b: "隐藏条目会隐藏那些拼写下的有效销售。"
+    c: "排序不会合并不同的文本值。"

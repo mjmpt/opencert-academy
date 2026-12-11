@@ -1,0 +1,16 @@
+id: pl300-q-0010
+exam: pl-300
+lang: fr
+scenario: "Le profilage d'une requête Orders montre que la colonne Amount compte 12 valeurs en erreur et que la colonne clé CustomerID compte 400 valeurs vides."
+question: "Quelle réponse correspond aux preuves ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Masquer les deux colonnes et publier quand même" }
+  - { id: b, text: "Supprimer la table Orders du modèle" }
+  - { id: c, text: "Remplacer chaque erreur par zéro et charger le modèle" }
+  - { id: d, text: "Corriger les clés vides avant les relations, et enquêter sur les erreurs de montant par nombre et par cause" }
+explanation:
+  correct: "Les valeurs vides dans les clés brisent les relations et les jointures, tandis qu'un petit nombre d'erreurs doit être isolé et dimensionné avant le choix d'un remède."
+  wrong:
+    a: "Masquer des colonnes ne répare ni les clés brisées ni les montants faux."
+    b: "Supprimer la table de faits retire les données que le rapport existe pour montrer."
+    c: "Un remplacement systématique par zéro masque le problème de montant et ne fait rien pour les clés vides."

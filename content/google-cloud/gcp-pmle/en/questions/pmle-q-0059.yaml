@@ -1,0 +1,31 @@
+id: pmle-q-0059
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One engineer writes a monolithic pipeline component that builds features, trains, evaluates and deploys. A failed evaluation forces a full rerun."
+question: "How should the definition be restructured?"
+options:
+  - { id: a, text: "Split into single job components with declared inputs and outputs so stages rerun independently" }
+  - { id: b, text: "Keep one component and add more retries" }
+  - { id: c, text: "Move all logic into the scheduler" }
+  - { id: d, text: "Run components manually in notebooks" }
+answer: [a]
+explanation:
+  correct: "Component boundaries at artefact stages allow independent reruns and keep inputs, outputs and metrics inspectable."
+  wrong:
+    b: "Retries restart the expensive monolith and hide stage faults."
+    c: "Schedulers trigger runs, they do not replace stage contracts."
+    d: "Manual notebook execution abandons pipeline records and gates."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction
+    title: "Introduction to Gemini Enterprise Agent Platform Pipelines (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Gemini Enterprise Agent Platform Pipelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

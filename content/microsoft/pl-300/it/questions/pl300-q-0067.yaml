@@ -1,0 +1,16 @@
+id: pl300-q-0067
+exam: pl-300
+lang: it
+scenario: "Lo slicer Region alla pagina uno cambia anche i totali della pagina tre, sorprendendo gli autori che si aspettavano un comportamento locale alla pagina."
+question: "Quale impostazione crea quella promessa tra pagine? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Un parametro di campo" }
+  - { id: b, text: "Un filtro di drillthrough" }
+  - { id: c, text: "Uno slicer sincronizzato limitato a quelle pagine" }
+  - { id: d, text: "Un segnalibro" }
+explanation:
+  correct: "Gli slicer sincronizzati pubblicano una selezione tra pagine scelte, perciò una modifica su una pagina raggiunge le altre per progettazione."
+  wrong:
+    a: "I parametri di campo cambiano campi anziché sincronizzare le selezioni dei filtri."
+    b: "I filtri di drillthrough limitano le pagine di dettaglio a un elemento cliccato."
+    d: "I segnalibri archiviano e riproducono stati salvati anziché condividere selezioni di slicer."

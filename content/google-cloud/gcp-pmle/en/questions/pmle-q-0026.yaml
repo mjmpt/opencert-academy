@@ -1,0 +1,35 @@
+id: pmle-q-0026
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two candidate runs are compared. Run A was scored on an easy older period, Run B on a harder current period. Run A leads the leaderboard."
+question: "What must happen before declaring a winner?"
+options:
+  - { id: a, text: "Promote Run A for its higher score" }
+  - { id: b, text: "Average the two scores" }
+  - { id: c, text: "Delete Run B for losing" }
+  - { id: d, text: "Rescore both candidates on the same frozen evaluation set" }
+answer: [d]
+explanation:
+  correct: "Fair comparison requires identical evaluation data, labels and operating thresholds for every candidate."
+  wrong:
+    a: "Scores from different periods are not comparable evidence."
+    b: "Averaging incomparable scores preserves the unfairness."
+    c: "Deleting the current period run discards the relevant evidence."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/intro-vertex-ai-experiments
+    title: "Introduction to Gemini platform Experiments (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Gemini platform Experiments"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction
+    title: "Model evaluation in Gemini platform (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Model evaluation in Gemini platform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

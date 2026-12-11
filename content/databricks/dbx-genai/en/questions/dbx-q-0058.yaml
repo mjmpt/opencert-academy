@@ -1,0 +1,35 @@
+id: dbx-q-0058
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The needed account field is blank while the question says my bill from last month."
+question: "What behaviour fits an unresolved account reference?"
+options:
+  - { id: a, text: "Ask the model to infer account, tier, and period from question tone" }
+  - { id: b, text: "Paste the whole submitted form and prior conversation into every prompt" }
+  - { id: c, text: "Retrieve first and resolve vague references only if answers look generic" }
+  - { id: d, text: "Resolve fields, terms, and intent in code into labelled context with entitlement filters" }
+answer: [d]
+explanation:
+  correct: "Elliptical questions need resolved referents before retrieval. Form fields, extracted terms, and detected intent become labelled prompt facts and retrieval filters, with clarification when resolution fails."
+  wrong:
+    a: "Tone carries no reliable account, region, or tier information for the model to infer."
+    b: "Raw dumps waste budget and leak context across users and conversations."
+    c: "Retrieval before resolution fetches wrong tier evidence that later prompts cannot unsee."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+    title: "RAG on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["retrieval-augmented generation", "Delta Lake"]
+  - url: https://docs.databricks.com/aws/en/large-language-models/ai-playground
+    title: "AI Playground (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Playground"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,15 @@
+id: pl300-q-0020
+exam: pl-300
+lang: de
+scenario: "Aufträge müssen jede Zeile behalten, selbst wenn die Kundensuche keine Übereinstimmung hat. Nicht übereinstimmende Aufträge brauchen Prüfung, keine Löschung."
+question: "Welche zwei Entscheidungen passen? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Inner-Verknüpfung von Orders zu Customers" }
+  - { id: b, text: "Left-Outer-Verknüpfung von Orders zu Customers" }
+  - { id: c, text: "Nur die Kundenfelder erweitern, die das Modell benötigt" }
+  - { id: d, text: "Null-Kundenzeilen nach dem Erweitern löschen" }
+explanation:
+  correct: "Eine Left-Outer-Verknüpfung bewahrt alle Auftragszeilen, und das Erweitern nur benötigter Suchfelder hält den Fakt schlank, während Nullwerte zur Prüfung sichtbar bleiben."
+  wrong:
+    a: "Eine Inner-Verknüpfung löscht Aufträge, deren Kundensuche fehlschlägt."
+    d: "Null-Zeilen zu löschen entfernt Umsatz, der geprüft werden muss."

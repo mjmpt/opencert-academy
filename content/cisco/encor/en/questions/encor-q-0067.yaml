@@ -1,0 +1,31 @@
+id: encor-q-0067
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a conditional debug window for one OSPF neighbor on a production core, processor utilization rises sharply and debug output floods console. The filter was a broad packet debug with no neighbor condition."
+question: "What is the correct immediate response?"
+options:
+  - { id: a, text: "Stop the debug with the recorded undebug command, then use a neighbor targeted conditional debug for a bounded window" }
+  - { id: b, text: "Continue collection because production processor load proves the debug is accurate" }
+  - { id: c, text: "Disable all logging on the router so debug output has room to continue" }
+  - { id: d, text: "Restart the routing process to clear debug buffers and keep the broad debug enabled" }
+answer: [a]
+explanation:
+  correct: "Unconditional debugs can harm production control planes. The safe response stops the broad debug and narrows scope with a conditional filter and time box."
+  wrong:
+    b: "High processor load is a safety warning, not evidence quality. The collection method has become an incident risk."
+    c: "Removing logging destroys complementary evidence and worsens output pressure rather than narrowing the debug."
+    d: "Restarting routing adds impact and does not fix debug scope. Stop and narrow the condition first."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5424.txt
+    title: "RFC 5424, The Syslog Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Syslog Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

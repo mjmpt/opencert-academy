@@ -1,0 +1,35 @@
+id: genl-q-0079
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A chatbot invents refund terms, then leaks internal pricing language to a user. The product lead asks which single technology prevents both failures."
+question: "What is the correct architectural answer?"
+options:
+  - { id: a, text: "No single control covers both, because grounding failures need data and retrieval controls while leaks need access filters and runtime rails" }
+  - { id: b, text: "NeMo Guardrails alone, because rails supply missing facts and enforce permissions perfectly" }
+  - { id: c, text: "A larger model alone, because capacity resolves grounding and disclosure together" }
+  - { id: d, text: "Prompt wording alone, because instructions can substitute for access control" }
+answer: [a]
+explanation:
+  correct: "Failure mapping comes first: invented terms trace to retrieval and evidence, leaks trace to permissions and input screening, each with its own layer."
+  wrong:
+    b: "Rails can block and redirect, but they cannot conjure correct policy facts that retrieval failed to supply."
+    c: "Capacity does not enforce document permissions or guarantee factual grounding."
+    d: "Prompt hopes do not enforce access boundaries the way permission filters and rails do."
+sources:
+  - url: https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview
+    title: "NVIDIA NeMo Guardrails Library Overview (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["guardrails", "safety"]
+  - url: https://www.nvidia.com/en-us/ai-trust-center/
+    title: "AI Trust Center (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["responsible ai", "ai trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

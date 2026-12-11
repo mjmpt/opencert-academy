@@ -1,0 +1,31 @@
+id: encor-q-0123
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Several calls return 401 token expired, others return 403 scope denied for writes and one inventory call returns 500 with a retry later message. The run summary labels every failure as a device outage."
+question: "Which classification improves the summary?"
+options:
+  - { id: a, text: "All failures share one cause because the same automation host generated the calls" }
+  - { id: b, text: "500 responses prove token scope was the root cause for writes" }
+  - { id: c, text: "401 and 403 are server faults requiring vendor escalation before any client action" }
+  - { id: d, text: "401 is authentication renewal, 403 is authorization scope correction and 500 is a server fault handled by state check and backoff where safe" }
+answer: [d]
+explanation:
+  correct: "Status families separate authentication expiry, authorization denial and server faults. Each family has a different owner and safe next action."
+  wrong:
+    a: "Common origin does not merge distinct HTTP failure families into one cause."
+    b: "The 500 case carries a server message. Write scope denial is a separate 403 outcome."
+    c: "401 and 403 are client family responses. Treating them as server faults misassigns the fix."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8040.txt
+    title: "RFC 8040, RESTCONF Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["RESTCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

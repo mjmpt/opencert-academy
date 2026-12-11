@@ -1,0 +1,16 @@
+id: pl300-q-0005
+exam: pl-300
+lang: de
+scenario: "Die Finanzabteilung benötigt die Zahlen zum morgendlichen Abschluss täglich um 08:00 Uhr. Die Werte müssen sich zwischen den Aktualisierungen nicht ändern, und die Seiteninteraktion muss sich augenblicklich anfühlen."
+question: "Welcher Speichermodus passt am besten zu dieser Anforderung? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Import mit geplanter Aktualisierung vor 08:00 Uhr" }
+  - { id: b, text: "Personal-Gateway-Modus von einem Analysten-Laptop" }
+  - { id: c, text: "Live Connection zu einer Tabellenkopie" }
+  - { id: d, text: "DirectQuery gegen das Warehouse für jedes Visual" }
+explanation:
+  correct: "Import speichert eine Kopie zur Zeit der Aktualisierung, sodass eine geplante morgendliche Aktualisierung schnelle Interaktionen mit stabilen Tageszahlen bietet."
+  wrong:
+    b: "Der Personal-Gateway-Modus ist ein Verbindungspfad, kein für die Teamveröffentlichung geeigneter Speichermodus."
+    c: "Eine Tabellenkopie ist weder ein verwaltetes Modell noch eine zuverlässige Quelle für den morgendlichen Abschluss."
+    d: "DirectQuery würde live antworten, macht die Interaktionsgeschwindigkeit aber von der Warehouse-Last abhängig für Werte, die nur eine tägliche Aktualität brauchen."

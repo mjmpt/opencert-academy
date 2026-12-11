@@ -1,0 +1,31 @@
+id: encor-q-0032
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two plants carry an operations segment across a provider network. Subnets exchange routed updates through a tunnel interface in the OPS VRF while the provider sees only outer IP packets between tunnel endpoints."
+question: "Which mechanism provides carriage across the provider?"
+options:
+  - { id: a, text: "GRE tunnel interfaces carrying inner packets across the underlay, with tenant routes exchanged over the tunnel" }
+  - { id: b, text: "IPsec alone selecting OSPF routes for the operations segment without encapsulation" }
+  - { id: c, text: "VRF definitions on the provider routers, because providers forward tenant tables unchanged" }
+  - { id: d, text: "Spanning tree trunks across the provider cloud to carry routed updates" }
+answer: [a]
+explanation:
+  correct: "GRE encapsulates inner traffic toward remote tunnel endpoints. Routing protocols over the tunnel interface exchange OPS prefixes while the provider routes only outer packets."
+  wrong:
+    b: "IPsec protects packets. Route exchange still needs a carriage interface and routing protocol updates."
+    c: "Local VRFs separate tables on customer routers. Provider forwarding uses underlay reachability to endpoints."
+    d: "Provider clouds are routed underlays here. Trunk spanning tree does not cross them as a customer Layer 2 domain."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2784.txt
+    title: "RFC 2784, Generic Routing Encapsulation (IETF)"
+    checked: 2026-12-10
+    expect: ["Generic Routing Encapsulation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

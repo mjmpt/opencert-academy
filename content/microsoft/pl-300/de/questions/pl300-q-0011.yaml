@@ -1,0 +1,17 @@
+id: pl300-q-0011
+exam: pl-300
+lang: de
+scenario: "Eine Verteilungsansicht zeigt einen Region-Wert, der fast jede Zeile hält, und Beträge mit einem langen Rand, der zehnmal so groß ist wie der Median."
+question: "Welche zwei Schlussfolgerungen aus der Profilierung sind angemessen? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Die Beträge mitteln und ohne Hinweis auf die Verzerrung veröffentlichen" }
+  - { id: b, text: "Die Spalte Region umbenennen, um die Verteilung zu korrigieren" }
+  - { id: c, text: "Mit der verantwortlichen Person für die Daten bestätigen, ob die dominierende Kategorie und die großen Beträge echte Geschäftsvorfälle sind" }
+  - { id: d, text: "Vor dem Prüfen alle großen Beträge als vermutete Fehler löschen" }
+  - { id: e, text: "Prüfen, ob ein Standardwert an der Quelle in die Spalte Region geschrieben wurde" }
+explanation:
+  correct: "Dominierende Kategorien und Ausreißer brauchen eine Bestätigung gegen das Verhalten an der Quelle und die geschäftliche Wirklichkeit, bevor irgendeine Bereinigungsentscheidung getroffen wird."
+  wrong:
+    a: "Das Mitteln ohne Hinweis auf die Verzerrung stellt typische Aufträge falsch dar."
+    b: "Das Umbenennen einer Spalte verändert ihre Werteverteilung nicht."
+    d: "Große Beträge ohne Prüfung zu löschen kann echte Großverkäufe entfernen."

@@ -1,0 +1,31 @@
+id: cgrc-q-0117
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Which sequence best describes a complete authorization package?"
+question: "What elements must an authorization package integrate?"
+options:
+  - { id: a, text: "Description, categorization, controls, assessment results, responses and residual risk" }
+  - { id: b, text: "Vendor contract and price schedule" }
+  - { id: c, text: "Marketing claims and logos" }
+  - { id: d, text: "Meeting minutes and org charts alone" }
+answer: [a]
+explanation:
+  correct: "The package integrates system facts, tested results, plans and residual risk into one decision record for the authorizer."
+  wrong:
+    b: "Commercial terms support context, not the risk decision core."
+    c: "Claims are not evidence."
+    d: "Minutes alone carry no assessment traceability."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

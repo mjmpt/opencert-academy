@@ -1,0 +1,16 @@
+id: pl300-q-0069
+exam: pl-300
+lang: fr
+scenario: "Une visite par signets publiés fonctionne sur la machine de l'auteur mais les boutons semblent morts pour les lecteurs."
+question: "Quelle est la cause probable ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La mise en page téléphone manque" }
+  - { id: b, text: "Les mesures ont besoin de DIVIDE" }
+  - { id: c, text: "Le calendrier a besoin d'une hiérarchie" }
+  - { id: d, text: "Les signets étaient personnels et n'ont jamais été publiés avec le rapport" }
+explanation:
+  correct: "Seuls les signets publiés voyagent avec le rapport ; les signets personnels restent sur le compte de l'auteur."
+  wrong:
+    a: "La mise en page téléphone affecte l'arrangement sur petit écran, et non la disponibilité des signets."
+    b: "DIVIDE protège les ratios et ne publie pas les signets."
+    c: "Les hiérarchies affectent la descente, et non les actions des boutons."

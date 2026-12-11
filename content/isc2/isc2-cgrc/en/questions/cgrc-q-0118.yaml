@@ -1,0 +1,31 @@
+id: cgrc-q-0118
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Traceability assembly finds a categorization worksheet predating a new sensitive data type. The baseline claims remain moderate. What repair is required?"
+question: "How should stale categorization be repaired in a package?"
+options:
+  - { id: a, text: "Date the old worksheet forward" }
+  - { id: b, text: "Reissue categorization including the new data type, then revisit baseline and scope" }
+  - { id: c, text: "Exclude the new data quietly" }
+  - { id: d, text: "Ask the authorizer to assume moderate" }
+answer: [b]
+explanation:
+  correct: "Stale foundations invalidate downstream claims. Honest repair updates impact analysis and any baseline consequences before decision."
+  wrong:
+    a: "Redating manufactures currency."
+    c: "Quiet exclusion hides scope growth."
+    d: "Assumed impacts replace analysis."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/b/final
+    title: "SP 800-53B, Control Baselines for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["baselines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

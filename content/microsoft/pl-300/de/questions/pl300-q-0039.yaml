@@ -1,0 +1,16 @@
+id: pl300-q-0039
+exam: pl-300
+lang: de
+scenario: "Ein Measure für den Anteil am Gesamtbetrag muss den Regions-Slicer in seinem Nenner ignorieren, während der Jahres-Slicer erhalten bleibt."
+question: "Vervollständigen Sie das Muster: CALCULATE(SUM(FactOrders[Amount]), ____(DimCustomer[Region]))"
+options:
+  - { id: a, text: "SELECTEDVALUE" }
+  - { id: b, text: "ALL" }
+  - { id: c, text: "VALUES" }
+  - { id: d, text: "FILTER" }
+explanation:
+  correct: "ALL auf der Regionsspalte löscht nur den Filter dieser Spalte innerhalb von CALCULATE und lässt andere Slicer wie Jahr aktiv."
+  wrong:
+    a: "SELECTEDVALUE liefert einen ausgewählten Wert zurück, statt Filter zu löschen."
+    c: "VALUES liefert sichtbare Mitglieder zurück, statt den Filter zu löschen."
+    d: "FILTER liefert eine gefilterte Tabelle zurück und ist hier nicht das Muster zum Löschen von Filtern."

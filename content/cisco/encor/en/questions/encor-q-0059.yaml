@@ -1,0 +1,31 @@
+id: encor-q-0059
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A trading floor application has many senders and many receivers on one group. Traffic should flow through a shared bidirectional tree without switching each sender to a separate source tree."
+question: "Which multicast model best fits the application shape?"
+options:
+  - { id: a, text: "SSM, because many senders can each become the single known source for all receivers" }
+  - { id: b, text: "BIDIR PIM, because designated forwarders root a shared bidirectional tree for many to many groups" }
+  - { id: c, text: "IGMPv2 flooding, because membership reports alone build bidirectional trees across routers" }
+  - { id: d, text: "MSDP SA flooding, because source active messages forward the data plane packets themselves" }
+answer: [b]
+explanation:
+  correct: "BIDIR PIM is designed for many to many applications on a shared bidirectional tree with designated forwarders and no source tree switch over."
+  wrong:
+    a: "SSM assumes receivers know one source. Many sender applications do not match that model."
+    c: "IGMP signals local membership. It does not build routed bidirectional trees between PIM routers."
+    d: "MSDP advertises active sources between domains. It does not replace the local PIM data plane tree model."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5015.txt
+    title: "RFC 5015, Bidirectional Protocol Independent Multicast (IETF)"
+    checked: 2026-12-10
+    expect: ["Bidirectional Protocol Independent Multicast"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

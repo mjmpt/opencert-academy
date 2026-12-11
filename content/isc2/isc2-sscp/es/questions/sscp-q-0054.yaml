@@ -1,0 +1,16 @@
+id: sscp-q-0054
+exam: isc2-sscp
+lang: es
+scenario: "El personal de soporte en otro país accede a registros completos de clientes incluidos tokens de pago, aunque las vistas enmascaradas bastarían para el trabajo con tickets."
+question: "¿Cuál es la mejor respuesta de control?"
+options:
+  - { id: a, text: "Prohíba al personal de soporte los tickets por completo" }
+  - { id: b, text: "Publique los registros de clientes para probar transparencia" }
+  - { id: c, text: "Mueva todos los servidores de inmediato sin revisión legal" }
+  - { id: d, text: "Aplique salvaguardas de transferencia, enmascare campos innecesarios, y escale las cuestiones de jurisdicción al asesoramiento jurídico" }
+explanation:
+  correct: "El acceso transfronterizo necesita salvaguardas y minimización de datos, con la interpretación a cargo del asesoramiento jurídico y la implementación a cargo de profesionales."
+  wrong:
+    a: "Las prohibiciones totales pueden exceder la necesidad donde un acceso limitado enmascarado puede funcionar con seguridad."
+    b: "Publicar registros compone el fallo de privacidad."
+    c: "Los traslados de servidores pueden ser pertinentes después pero no sustituyen la minimización del acceso ni la revisión legal."

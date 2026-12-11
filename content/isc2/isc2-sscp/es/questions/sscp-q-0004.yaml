@@ -1,0 +1,16 @@
+id: sscp-q-0004
+exam: isc2-sscp
+lang: es
+scenario: "Se pide a un profesional que lidere una migración de firewall pese a no haber realizado nunca una, con la ventana de cambio empezando mañana."
+question: "¿Qué acción coincide mejor con el deber de competencia?"
+options:
+  - { id: a, text: "Proceda en solitario y aprenda durante la ventana en vivo" }
+  - { id: b, text: "Rechace toda participación y deje la migración sin personal" }
+  - { id: c, text: "Declare la brecha de capacidad, pida supervisión o una revisión, y prepárese antes de la ventana" }
+  - { id: d, text: "Oculte la brecha porque la confianza impresiona a la persona patrocinadora del proyecto" }
+explanation:
+  correct: "La competencia significa trabajar dentro de la capacidad o bajo supervisión, y declarar los límites pronto para que pueda asignarse ayuda cualificada."
+  wrong:
+    a: "Aprender en solitario durante una migración en vivo arriesga daño en producción por errores evitables."
+    b: "Un rechazo total sin escalada ni preparación desperdicia vías supervisadas disponibles para completar el trabajo."
+    d: "Ocultar una brecha de capacidad rompe la honestidad e impide que la empresa empleadora gestione el riesgo."

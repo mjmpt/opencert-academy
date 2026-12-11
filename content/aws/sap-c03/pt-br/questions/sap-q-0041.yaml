@@ -1,0 +1,15 @@
+id: sap-q-0041
+exam: sap-c03
+lang: pt-br
+scenario: "Em uma revisão de seleção múltipla, a equipe deve identificar políticas que apenas limitam permissões e nunca concedem acesso por si sós. Selecione DUAS."
+question: "Quais dois tipos de política são limites em vez de concessões?"
+options:
+  - { id: a, text: "Políticas baseadas em identidade anexadas a uma função" }
+  - { id: b, text: "Políticas de controle de serviço anexadas a uma unidade organizacional" }
+  - { id: c, text: "Políticas baseadas em recurso anexadas a um bucket S3" }
+  - { id: d, text: "Limites de permissões anexados a um usuário ou função" }
+explanation:
+  correct: "SCPs limitam contas na organização, e limites de permissões limitam um principal, nenhum dos dois concede qualquer ação por si só."
+  wrong:
+    a: "Políticas baseadas em identidade concedem permissões e não são limites."
+    c: "Políticas baseadas em recurso concedem acesso de principais nomeados ao recurso."

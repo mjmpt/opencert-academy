@@ -1,0 +1,16 @@
+id: jsa-q-0022
+exam: jsa
+lang: es
+scenario: "Una clase hija sustituye un saludo y añade después el saludo del padre."
+question: "El código ejecuta `class A { hi() { return \"A\"; } } class B extends A { hi() { return super.hi() + \"B\"; } } console.log(new B().hi());` El texto impreso es ____."
+options:
+  - { id: a, text: "B" }
+  - { id: b, text: "AB" }
+  - { id: c, text: "A" }
+  - { id: d, text: "BA" }
+explanation:
+  correct: "El método de la hija llama `super.hi()` para obtener `A`, añade después `B`, y da `AB`."
+  wrong:
+    a: "`super.hi()` corre primero, así que `A` se incluye antes que `B`."
+    c: "El cuerpo de la hija añade su propio texto tras el resultado del padre."
+    d: "El orden es primero el texto del padre, después el de la hija."

@@ -1,0 +1,35 @@
+id: jncis-q-0054
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new IS-IS router has IP addressing complete and interfaces up, but forms no adjacencies. Its loopback has no family iso address configured."
+question: "What is missing for IS-IS identity?"
+options:
+  - { id: a, text: "An OSPF router ID" }
+  - { id: b, text: "A NET address with area address and system ID under family iso" }
+  - { id: c, text: "A BGP autonomous system number" }
+  - { id: d, text: "A VRRP virtual address" }
+answer: [b]
+explanation:
+  correct: "IS-IS requires a NET, network entity title, on the loopback iso family address. The NET carries the area address and system ID that name the router and permit adjacency formation."
+  wrong:
+    a: "OSPF router ID is a different protocol identity and does not enable IS-IS."
+    c: "BGP AS numbers belong to inter domain routing, not IS-IS adjacency identity."
+    d: "VRRP virtual addresses provide gateway redundancy, not IS-IS identity."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/concept/isis-configuring-understanding.html
+    title: "Understanding IS-IS Configuration (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["IS-IS"]
+  - url: https://www.rfc-editor.org/rfc/rfc1195
+    title: "RFC 1195, Use of OSI IS-IS for routing in TCP/IP and dual environments (IETF)"
+    checked: 2026-12-10
+    expect: ["IS-IS"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0032
+exam: pl-300
+lang: de
+scenario: "OrderDateID hat eine aktive Beziehung zu DimDate. ShipDateID steht ebenfalls mit DimDate in Beziehung, und beide Datums-Slicer beeinflussen jedes Measure unvorhersehbar."
+question: "Welcher Entwurf ist am diszipliniertesten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Beide Beziehungen aktivieren und bidirektionales Filtern einschalten" }
+  - { id: b, text: "Einen aktiven Datumspfad behalten und den Versanddatumspfad innerhalb bestimmter Measures mit USERELATIONSHIP aktivieren" }
+  - { id: c, text: "Die Kalendertabelle löschen" }
+  - { id: d, text: "Versanddatumsangaben über den Text des Monatsnamens verknüpfen" }
+explanation:
+  correct: "Ein aktiver Pfad vermeidet Mehrdeutigkeit, und USERELATIONSHIP innerhalb eines Measures ruft den alternativen Versanddatumspfad bewusst auf."
+  wrong:
+    a: "Zwei aktive mehrdeutige Pfade plus bidirektionales Filtern machen Ergebnisse unvorhersehbar."
+    c: "Die Kalendertabelle zu löschen entfernt die gemeinsamen Datumsattribute, die Measures benötigen."
+    d: "Die Verknüpfung über Monatsnamen verliert die Tagesgranularität und die exakte Datumsfilterung."

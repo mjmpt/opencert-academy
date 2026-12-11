@@ -1,0 +1,31 @@
+id: a86-q-0068
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A branch switch must reach a server summary network 172.16.0.0/16 through core next hop 10.10.0.2, plus the internet default through the same core."
+question: "Which static route pattern is correct?"
+options:
+  - { id: a, text: "ip route 10.10.0.2 0.0.0.0/0 with addresses reversed" }
+  - { id: b, text: "Create SVIs for 172.16.0.0/16 on every access port" }
+  - { id: c, text: "Rely on MAC learning to forward routed prefixes" }
+  - { id: d, text: "ip route 0.0.0.0/0 10.10.0.2 and ip route 172.16.0.0/16 10.10.0.2" }
+answer: [d]
+explanation:
+  correct: "CX static route syntax names the prefix first and the next hop second, for both the default /0 route and the 172.16 summary through the core neighbour."
+  wrong:
+    a: "Reversed arguments do not form the CX ip route command pattern."
+    b: "SVIs are gateways for local VLANs, not remote summary networks."
+    c: "MAC forwarding stays inside VLANs and cannot deliver routed prefixes."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

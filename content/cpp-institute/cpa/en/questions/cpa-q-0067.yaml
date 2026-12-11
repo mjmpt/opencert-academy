@@ -1,0 +1,31 @@
+id: cpa-q-0067
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A feature macro is defined and a group is guarded by its existence."
+question: "With FEATURE_ON defined earlier in the file, which group survives this structure?\n\n```cpp\n#ifdef FEATURE_ON\nint base = 10;\n#else\nint base = 99;\n#endif\n```"
+options:
+  - { id: a, text: "The else group with 99" }
+  - { id: b, text: "The ifdef group with 10" }
+  - { id: c, text: "Both groups" }
+  - { id: d, text: "Neither group" }
+answer: [b]
+explanation:
+  correct: "ifdef keeps its group when the named macro is defined, so base is declared as 10."
+  wrong:
+    a: "The else group survives only when the ifdef test fails, but the macro is defined here."
+    c: "Conditional groups are alternatives; exactly one side of the structure survives preprocessing."
+    d: "One branch of an ifdef structure always survives for a given macro state."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/preprocessor/preprocessor-directives
+    title: "Preprocessor directives (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Preprocessor directives", "#define"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

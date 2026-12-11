@@ -1,0 +1,16 @@
+id: a86-q-0075
+exam: hpe6-a86
+lang: es
+scenario: "Un host se enlaza en la VLAN correcta y su dirección MAC se aprendió en un puerto distinto de esa VLAN. La persona usuaria cambió de escritorio dos veces en una mañana reciente."
+question: "¿Qué indica la evidencia MAC?"
+options:
+  - { id: a, text: "La ruta estática del switch es incorrecta" }
+  - { id: b, text: "La dirección IP del host está duplicada en el servidor" }
+  - { id: c, text: "La entrada aprendida aún apunta al puerto anterior hasta que el host hable desde la ubicación nueva" }
+  - { id: d, text: "Spanning tree eligió el puerto de escritorio como raíz" }
+explanation:
+  correct: "El aprendizaje MAC sigue a las tramas fuente. Un host movido vuelve a aprenderse en su puerto nuevo cuando envía la siguiente vez, con una breve inundación posible hasta entonces."
+  wrong:
+    a: "Las rutas estáticas son estado de capa 3 y no gobiernan el aprendizaje MAC por puertos dentro de una VLAN."
+    b: "La evidencia de IP duplicada aparecería en conflictos de direcciones, no en un patrón de ubicación MAC de host movido."
+    d: "Los puertos de escritorio son puertos edge y no se vuelven raíces de spanning tree en este diseño."

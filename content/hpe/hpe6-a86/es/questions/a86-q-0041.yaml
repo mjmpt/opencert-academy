@@ -1,0 +1,16 @@
+id: a86-q-0041
+exam: hpe6-a86
+lang: es
+scenario: "Un teléfono conectado a través de un puerto de escritorio arranca en el rango de direcciones de la VLAN de datos y no logra registrarse, mientras el PC detrás del teléfono funciona con normalidad. LLDP no muestra detalle de vecina de teléfono para el puerto."
+question: "¿Qué área de configuración debe revisarse primero?"
+options:
+  - { id: a, text: "La asignación de VLAN de voz y el patrón de descubrimiento del teléfono para la plantilla del puerto de acceso" }
+  - { id: b, text: "La aritmética de la ruta predeterminada del núcleo" }
+  - { id: c, text: "La potencia recibida del transceptor de fibra en el enlace ascendente" }
+  - { id: d, text: "El ámbito DHCP de la VLAN de invitados" }
+explanation:
+  correct: "La asignación de VLAN de voz entrega el teléfono en su dominio etiquetado de voz mientras el tráfico del PC permanece en la VLAN de datos. La ausencia de descubrimiento del teléfono apunta a esa área de plantilla del puerto."
+  wrong:
+    b: "Un fallo de ruta predeterminada del núcleo afectaría también a los destinos enrutados de los hosts funcionales."
+    c: "La potencia recibida en el ascendente afecta al enlace del switch, que el PC funcional ya demuestra."
+    d: "Los fallos del ámbito de invitados no explican que un teléfono aterrice en el rango de datos del personal."

@@ -1,0 +1,39 @@
+id: pmle-q-0072
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Training jobs run under broad project roles, feature buckets are readable by all analysts and prediction logs hold full customer identifiers."
+question: "Which hardening order addresses the platform risks?"
+options:
+  - { id: a, text: "Dedicated least privilege identities per workload, classified access for buckets and artefacts, and minimised redacted logs with audit evidence" }
+  - { id: b, text: "Bigger endpoints and more replicas" }
+  - { id: c, text: "Hide the logs from reviewers" }
+  - { id: d, text: "Share one admin identity for convenience" }
+answer: [a]
+explanation:
+  correct: "Workload identities bound blast radius, artefact classification prevents quiet copies, and redacted logs support both diagnosis and compliance."
+  wrong:
+    b: "Capacity changes do not fix identity or data exposure."
+    c: "Hiding evidence destroys auditability and incident diagnosis."
+    d: "Shared admin identities maximise compromise impact."
+sources:
+  - url: https://docs.cloud.google.com/iam/docs/overview
+    title: "IAM overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["IAM overview"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control
+    title: "Gemini platform access control with IAM (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["access control with IAM"]
+  - url: https://docs.cloud.google.com/logging/docs/overview
+    title: "Cloud Logging overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Logging overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sscp-q-0013
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An auditor asks for the approved account lockout setting. The team can only say a technician set it years ago and servers disagree."
+question: "What is missing most directly?"
+options:
+  - { id: a, text: "A complete control record with approved value, scope, owner and evidence" }
+  - { id: b, text: "A new lockout product purchase" }
+  - { id: c, text: "A poster reminding users to choose strong passwords" }
+  - { id: d, text: "A faster help desk queue for lockout calls" }
+answer: [a]
+explanation:
+  correct: "The finding is traceability: approved setting, scope, ownership and test evidence that a successor can verify."
+  wrong:
+    b: "Buying products does not document which value was approved or applied."
+    c: "User reminders do not establish the control record the auditor requested."
+    d: "Queue speed does not prove the approved setting or catch server drift."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

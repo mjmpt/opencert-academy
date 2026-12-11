@@ -20,7 +20,7 @@ explanation:
   wrong:
     b: "AVERAGEX returns a mean, which remains sensitive to large orders."
     c: "PERCENTILEX.INC returns a chosen percentile rather than the median asked for."
-    d: "MEDIAN works on a column of values in this pattern the iterator form is asked for by the blank position."
+    d: "MEDIAN aggregates a single column; the blank position asks for the row-by-row iterator form, MEDIANX."
 sources:
   - url: https://learn.microsoft.com/en-us/dax/dax-overview
     title: "DAX overview (Microsoft Learn)"

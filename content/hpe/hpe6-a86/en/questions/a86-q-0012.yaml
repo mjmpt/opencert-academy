@@ -1,0 +1,31 @@
+id: a86-q-0012
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After splitting a flat network into staff, scanner and printer VLANs, the morning freeze disappears for staff but scanners still pause at login within their own smaller VLAN."
+question: "What does the result prove?"
+options:
+  - { id: a, text: "VLANs removed all broadcast traffic from the scanners" }
+  - { id: b, text: "Broadcast storms cannot happen inside a VLAN" }
+  - { id: c, text: "Switches no longer forward broadcast frames at all" }
+  - { id: d, text: "The split contained the fault scope to the scanner domain, which still needs source tuning" }
+answer: [d]
+explanation:
+  correct: "Segmentation limits blast radius to each domain. The scanner domain still contains its own login burst, so source tuning or storm control remains for that group."
+  wrong:
+    a: "Broadcasts such as ARP still occur inside the scanner VLAN by design."
+    b: "Storms can occur inside any broadcast domain, only their scope shrinks."
+    c: "Switches flood broadcasts within a VLAN as required for normal host discovery."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/6047/
+    title: "IEEE 802.1Q, Virtual Bridged Local Area Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Virtual Bridged Local Area Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

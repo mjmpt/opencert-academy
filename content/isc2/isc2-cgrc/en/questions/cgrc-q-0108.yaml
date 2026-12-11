@@ -1,0 +1,31 @@
+id: cgrc-q-0108
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An account review fix passes one corrected ticket today and is closed for a systemic quarterly finding. Next quarter fails again. What verification error occurred?"
+question: "Why did one ticket fail to close a systemic finding?"
+options:
+  - { id: a, text: "Tickets are strong evidence always" }
+  - { id: b, text: "Quarterly findings close quickly" }
+  - { id: c, text: "Sampling should follow owner offers" }
+  - { id: d, text: "Closure needs resampling over a new operating period matched to finding scope" }
+answer: [d]
+explanation:
+  correct: "Systemic claims need systemic retest evidence. One favorable artifact proves a ticket can be completed, not that the process now operates."
+  wrong:
+    a: "Single artifacts are weak for systemic assertions."
+    b: "Speed of closure is not a verification criterion."
+    c: "Owner offered samples invite steering."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: genl-q-0032
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regression style quality model reports explained variance below zero on fresh data, while training scores were positive. The team suspects a calculation bug."
+question: "How should the analyst treat the negative result?"
+options:
+  - { id: a, text: "Clamp negative values to zero because explained variance cannot legitimately be negative" }
+  - { id: b, text: "Delete the fresh evaluation data because it contradicts the training result" }
+  - { id: c, text: "Report it as a finding indicating the model performs worse than predicting the mean on the new data, then investigate drift or distribution change" }
+  - { id: d, text: "Replace the metric with accuracy so the negative result disappears from reports" }
+answer: [c]
+explanation:
+  correct: "Negative explained variance is a legitimate outcome meaning the mean baseline is better, and suppressing it destroys trust in the comparison."
+  wrong:
+    a: "Values below zero occur legitimately on shifting data and carry diagnostic meaning."
+    b: "Deleting unfavourable fresh data protects the training narrative instead of serving the decision."
+    d: "Switching metrics to hide the result avoids the finding rather than answering it."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

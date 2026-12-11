@@ -1,0 +1,35 @@
+id: dbx-q-0099
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Clients fail shape validation although the notebook chain ran successfully."
+question: "Which element failure explains client shape validation errors?"
+options:
+  - { id: a, text: "Log the chain with a prompt and endpoint name, leaving packaging details implicit" }
+  - { id: b, text: "Swap the embedding model alone while the retriever and index keep the old binding" }
+  - { id: c, text: "Declare flavour, embedding model, retriever, dependencies, input examples, and signature completely" }
+  - { id: d, text: "Infer the signature from one happy run and ship it without contract review" }
+answer: [c]
+explanation:
+  correct: "A RAG artefact is complete only with its six elements. Flavour and signature form the serving contract, embedding and retriever stay bound to one vector space, and dependencies plus examples make it reproducible."
+  wrong:
+    a: "Implicit packaging leaves serving to rediscover flavour, dependencies, and call shapes expensively."
+    b: "Mismatched query and index vector spaces collapse retrieval after the swap."
+    d: "One happy run bakes accidental shapes and missing optionals into the client contract."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow/models/
+    title: "Log, load, and register MLflow models (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Python MLflow models", "Unity Catalog"]
+  - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models
+    title: "Deploy custom models with Model Serving (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["pyfunc", "Unity Catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

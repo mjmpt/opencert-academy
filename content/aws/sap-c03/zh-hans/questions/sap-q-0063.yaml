@@ -1,0 +1,16 @@
+id: sap-q-0063
+exam: sap-c03
+lang: zh-hans
+scenario: "夜间批处理三小时从 40 突发到 300 实例，可从检查点重启。Web 基线绝不能中断。"
+question: "采购模型如何分两工作负载？"
+options:
+  - { id: a, text: "可检查点批突发用 Spot 多样池，Web 基线用承诺或 On-Demand 容量" }
+  - { id: b, text: "每实例包括 Web 基线用 Spot" }
+  - { id: c, text: "夜间峰值定尺寸三年承诺" }
+  - { id: d, text: "批处理 On-Demand，基线 Spot" }
+explanation:
+  correct: "容中断突发适合带检查点 Spot，不间断基线属承诺或 On-Demand 容量。"
+  wrong:
+    b: "全 Spot 把基线暴露其不能容忍回收中断。"
+    c: "承诺峰值付其余天未用小时。"
+    d: "拆分颠倒，把中断风险放禁止它的工作负载。"

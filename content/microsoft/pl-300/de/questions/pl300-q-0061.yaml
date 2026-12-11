@@ -1,0 +1,16 @@
+id: pl300-q-0061
+exam: pl-300
+lang: de
+scenario: "Eine präsentierende Person muss dieselbe Seite zuerst für alle Regionen und dann auf West gefiltert zeigen, ohne die Seite zu duplizieren."
+question: "Welche Funktion präsentiert beide Zustände von einer Seite aus? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Eine zweite Kopie jedes Visuals" }
+  - { id: b, text: "Ein Telefon-Layout" }
+  - { id: c, text: "Eine konstante Linie" }
+  - { id: d, text: "Für jeden Zustand erfasste Lesezeichen, ausgelöst durch Schaltflächen" }
+explanation:
+  correct: "Lesezeichen speichern den vollständigen Seitenzustand, sodass Schaltflächen dieselbe Seite unter verschiedenen gespeicherten Filtern präsentieren können."
+  wrong:
+    a: "Duplizierte Visuals spalten die Wartung auf und sind nicht das Lesezeichen-Muster."
+    b: "Das Telefon-Layout ordnet Visuals für kleine Bildschirme um, statt Zustände zu präsentieren."
+    c: "Konstante Linien sind Referenzhilfen der Analyse, keine gespeicherten Seitenzustände."

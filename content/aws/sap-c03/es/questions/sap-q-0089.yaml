@@ -1,0 +1,16 @@
+id: sap-q-0089
+exam: sap-c03
+lang: es
+scenario: "Una base de datos standby usa replicación asíncrona entre Regions. El resumen del proveedor afirma cero pérdida de datos ante fallo de Region."
+question: "¿Cómo debe indicar la persona arquitecta el RPO honesto?"
+options:
+  - { id: a, text: "Cero, porque la replicación es administrada" }
+  - { id: b, text: "Acotado por el retardo medido de replicación en el momento del fallo, que debe supervisarse frente al presupuesto de RPO" }
+  - { id: c, text: "Igual al periodo de retención de copias" }
+  - { id: d, text: "Cero durante horario laboral y un día de noche" }
+explanation:
+  correct: "La replicación asíncrona puede perder la ventana en tránsito en el fallo, así que el retardo medido bajo carga define el punto de recuperación alcanzable."
+  wrong:
+    a: "La replicación administrada no vuelve síncrona una copia asíncrona."
+    c: "La retención de copias acota la pérdida basada en restauración, no el retardo de replicación."
+    d: "Los límites inventados por hora del día no tienen base en el mecanismo de replicación."

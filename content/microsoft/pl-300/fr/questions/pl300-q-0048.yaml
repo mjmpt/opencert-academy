@@ -1,0 +1,17 @@
+id: pl300-q-0048
+exam: pl-300
+lang: fr
+scenario: "La taille du modèle est de 4 Go et l'actualisation expire souvent. L'analyse montre une colonne texte d'adresse postale complète sur la table de faits."
+question: "Quels deux remèdes ciblent la cause ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Déplacer le texte descriptif hors de la table de faits vers des dimensions et supprimer les colonnes inutilisées" }
+  - { id: b, text: "Masquer la colonne d'adresse dans la vue du rapport" }
+  - { id: c, text: "Réécrire une mesure avec un nom plus court" }
+  - { id: d, text: "Activer l'actualisation incrémentale pour le grand historique de faits" }
+  - { id: e, text: "Ajouter des signets pour accélérer l'actualisation" }
+explanation:
+  correct: "Réduire la cardinalité et les colonnes inutilisées réduit le modèle, et l'actualisation incrémentale limite chaque chargement aux partitions qui changent."
+  wrong:
+    b: "Masquer une colonne ne réduit pas le modèle importé."
+    c: "Renommer une mesure ne modifie ni le volume de données ni le coût d'actualisation."
+    e: "Les signets stockent des vues et n'affectent pas le traitement d'actualisation."

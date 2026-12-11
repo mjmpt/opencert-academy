@@ -1,0 +1,31 @@
+id: encor-q-0045
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A new closet switch with very low bridge priority becomes root for finance VLANs. Distribution ports facing the closet should prevent any access attached switch from winning root election."
+question: "Which guard and placement protect the intended root?"
+options:
+  - { id: a, text: "BPDU guard on distribution uplinks toward the true root, expecting superior BPDUs there" }
+  - { id: b, text: "Loop guard on host access ports, because missing BPDUs signal closet priority claims" }
+  - { id: c, text: "BPDU filter on all distribution ports, silently removing superior messages without a state" }
+  - { id: d, text: "Root guard on distribution ports facing the closet switch, blocking forwarding for VLANs when superior BPDUs arrive from that direction" }
+answer: [d]
+explanation:
+  correct: "Root guard belongs on ports facing switches that must never become root. Superior BPDUs from that direction move the port to root inconsistent state."
+  wrong:
+    a: "BPDU guard with errdisable suits host edge ports. True root ports legitimately receive superior BPDUs."
+    b: "Loop guard reacts to missing expected BPDUs, not a superior priority claim from a closet switch."
+    c: "Silent filtering can hide topology information and create loops. Root guard is the explicit protective state."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323
+    title: "IEEE 802.1Q-2022, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["802.1Q-2022"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0088
+exam: pl-300
+lang: zh-hans
+scenario: "HR 工资列对普通报告用户必须根本不存在，同时也适用区域行筛选。"
+question: "哪层隐藏整列？（选择一项。）"
+options:
+  - { id: a, text: "Row-level security" }
+  - { id: b, text: "Object-level security" }
+  - { id: c, text: "仅敏感度标签" }
+  - { id: d, text: "书签" }
+explanation:
+  correct: "对象级安全拒绝敏感表或列的访问，使未授权用户看不见它们，补充行筛选。"
+  wrong:
+    a: "RLS 筛选行，仍暴露列存在性及允许行内的值。"
+    c: "标签分类处理，不从模型视图删除列。"
+    d: "书签存储视图，不强制任何列安全。"

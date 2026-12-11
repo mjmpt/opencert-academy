@@ -1,0 +1,16 @@
+id: pl300-q-0085
+exam: pl-300
+lang: it
+scenario: "I responsabili del territorio West devono vedere solo le righe West in ogni elemento visivo, imposto dal motore."
+question: "Quale meccanismo di sicurezza si conviene? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Un segnalibro per West" }
+  - { id: b, text: "Valori predefiniti di uno slicer sincronizzato" }
+  - { id: c, text: "Nascondere le righe East in un elemento visivo tabellare" }
+  - { id: d, text: "Un ruolo statico di sicurezza a livello di riga che filtra Region su West" }
+explanation:
+  correct: "I ruoli di sicurezza a livello di riga applicano filtri DAX che restringono le righe visibili per i membri assegnati a ogni query."
+  wrong:
+    a: "I segnalibri presentano viste salvate ma non impongono la sicurezza a livello di riga."
+    b: "I valori predefiniti degli slicer sono scelte di presentazione regolabili dall'utente."
+    c: "Nascondere righe in un elemento visivo non protegge altri elementi visivi o esportazioni."

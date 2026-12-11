@@ -1,0 +1,16 @@
+id: dbx-q-0146
+exam: dbx-genai
+lang: pt-br
+scenario: "Uma wiki útil mistura etapas desatualizadas, exemplos históricos ofensivos e dados pessoais colados."
+question: "Qual recomendação preserva melhor conhecimento removendo dano sinalizado?"
+options:
+  - { id: a, text: "Classifique texto problemático e substitua, redija ou exclua por classe com donos e contagens de auditoria" }
+  - { id: b, text: "Apague a wiki valiosa inteira porque algumas páginas contêm texto sinalizado" }
+  - { id: c, text: "Ingira texto sinalizado inalterado e peça aos prompts para tratar problemas no momento da resposta" }
+  - { id: d, text: "Redija instruções desatualizadas em vez de substituí-las por texto atual do dono" }
+explanation:
+  correct: "A classe do problema determina a mitigação. Falhas de atualidade precisam de substituição, exemplos ofensivos precisam de reescrita, dados pessoais precisam de redação e fontes irrecuperáveis precisam de exclusão, tudo na preparação com trilhas de auditoria."
+  wrong:
+    b: "Exclusão de fonte inteira destrói cobertura necessária e convida invenção do modelo em vez disso."
+    c: "Tratamento no momento da resposta chega depois que embeddings, citações e prompts já absorveram o dano."
+    d: "Redação deixa instruções erradas intactas enquanto substituições atuais corrigiriam a atualidade."

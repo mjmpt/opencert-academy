@@ -1,0 +1,16 @@
+id: pl300-q-0044
+exam: pl-300
+lang: pt-br
+scenario: "Um cartão de razão de crescimento mostra um erro quando o usuário filtra para uma região sem vendas no ano anterior."
+question: "Qual mudança faz o cartão mostrar um branco honesto em vez disso? (Escolha uma.)"
+options:
+  - { id: a, text: "Substituir DIVIDE pelo operador barra" }
+  - { id: b, text: "Usar DIVIDE com BLANK como resultado alternativo para denominador ausente" }
+  - { id: c, text: "Adicionar uma linha constante em zero" }
+  - { id: d, text: "Formatar o cartão com fonte vermelha" }
+explanation:
+  correct: "DIVIDE retorna o resultado alternativo escolhido quando o denominador está em branco ou zero, então contextos vazios mostram branco em vez de erro."
+  wrong:
+    a: "A divisão simples expõe erros para denominadores zero."
+    c: "Uma linha de referência é um auxílio visual e não corrige erros de medida."
+    d: "A cor da fonte não esconde nada sobre o valor de erro subjacente."

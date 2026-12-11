@@ -1,0 +1,31 @@
+id: cgrc-q-0153
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Customer audit findings about evidence handling are filed in a commercial tracker outside corrective systems. Internal audit later repeats retrieval failures. What integration is missing?"
+question: "Where should customer audit findings be managed?"
+options:
+  - { id: a, text: "The shared corrective register with systemic root cause checks" }
+  - { id: b, text: "Commercial relationship management" }
+  - { id: c, text: "Customer success reporting" }
+  - { id: d, text: "Separate audit archives" }
+answer: [a]
+explanation:
+  correct: "Findings follow causes across forums. Shared corrective tracking spreads retrieval fixes to internal processes before repeats occur."
+  wrong:
+    b: "Relationship handling does not fix evidence processes."
+    c: "Success reporting hides operational defects."
+    d: "Archives preserve repeats without preventing them."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

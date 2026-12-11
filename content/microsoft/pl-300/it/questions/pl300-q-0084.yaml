@@ -1,0 +1,16 @@
+id: pl300-q-0084
+exam: pl-300
+lang: it
+scenario: "Un'area di lavoro che consuma grandi risorse di capacità necessita che le Sue prestazioni e funzionalità siano legate alla capacità finanziata."
+question: "Quale azione di amministrazione assegna quell'intenzione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Assegnare l'area di lavoro alla capacità Fabric intesa" }
+  - { id: b, text: "Aggiungere un segnalibro al report sulla capacità" }
+  - { id: c, text: "Rinominare l'area di lavoro" }
+  - { id: d, text: "Abilitare un layout per telefono" }
+explanation:
+  correct: "L'assegnazione di capacità sull'area di lavoro determina le risorse e le funzionalità disponibili per i Suoi elementi."
+  wrong:
+    b: "I segnalibri sono viste di report e non assegnano capacità."
+    c: "La rinominazione non cambia il supporto di capacità."
+    d: "Il layout per telefono è progettazione della presentazione in Desktop."

@@ -1,0 +1,31 @@
+id: jncis-q-0077
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-9.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An EX access switch cannot bundle its two uplinks because they land on different distribution models. The design pairs one primary trunk with a secondary trunk that takes over MAC locations on primary failure."
+question: "Which mechanism is described?"
+options:
+  - { id: a, text: "Redundant trunk group" }
+  - { id: b, text: "VRRP group" }
+  - { id: c, text: "BFD session" }
+  - { id: d, text: "GRES switchover" }
+answer: [a]
+explanation:
+  correct: "Redundant trunk groups pair primary and secondary trunks on EX switches. On primary failure the secondary takes over known MAC locations automatically, a simpler and slower recovery than LACP bundling, documented as about a minute for legacy behaviour."
+  wrong:
+    b: "VRRP provides a virtual host gateway between routers."
+    c: "BFD detects neighbour failure for protocols; it does not swap trunks."
+    d: "GRES protects Routing Engine switchover state, not trunk selection."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/redundant-trunk-groups.html
+    title: "Redundant Trunk Groups (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Redundant Trunk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

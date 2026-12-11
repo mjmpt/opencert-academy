@@ -1,0 +1,16 @@
+id: pl300-q-0012
+exam: pl-300
+lang: it
+scenario: "I totali sono gonfiati dopo il caricamento. La profilazione mostra che la chiave candidata CustomerID si ripete nell'estratto della dimensione cliente."
+question: "Che cosa dovrebbe accadere prima della modellazione? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Costruire una relazione molti a molti per assorbire i duplicati" }
+  - { id: b, text: "Rimuovere i duplicati sulla chiave candidata completa in Power Query" }
+  - { id: c, text: "Sommare i duplicati in una misura" }
+  - { id: d, text: "Nascondere la tabella delle dimensioni dalla vista del report" }
+explanation:
+  correct: "I membri duplicati delle dimensioni rompono la promessa di una riga per chiave, perciò la deduplicazione sulla chiave completa deve avvenire nella query."
+  wrong:
+    a: "La gestione molti a molti non ripara una dimensione che dovrebbe contenere una riga per membro."
+    c: "Sommare i duplicati nel DAX nasconde un difetto di caricamento."
+    d: "Nascondere la tabella lascia le chiavi duplicate nel modello."

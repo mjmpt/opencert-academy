@@ -1,0 +1,31 @@
+id: encor-q-0035
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Remote delivery to a moved workload fails for several minutes while underlay routing between sites is healthy. The ingress tunnel router still holds a cached mapping pointing to the old site locator."
+question: "Which dependency explains the symptom?"
+options:
+  - { id: a, text: "Spanning tree root priority on the old site, because mappings follow bridge IDs" }
+  - { id: b, text: "VNI exhaustion, because one moved workload consumes the segment identifier range" }
+  - { id: c, text: "IGMP querier failure, because endpoint mappings are refreshed by group reports" }
+  - { id: d, text: "Mapping cache freshness and registration update timing in the LISP mapping system" }
+answer: [d]
+explanation:
+  correct: "Cached EID to RLOC entries persist until updated or expired. A stale locator sends encapsulated traffic to the former site even with a healthy underlay."
+  wrong:
+    a: "LISP mapping does not elect spanning tree roots between sites."
+    b: "VNI scope is a VXLAN segment field. It is not the LISP mapping cache mechanism."
+    c: "IGMP manages multicast membership on local links. It does not refresh unicast locator mappings."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6830.txt
+    title: "RFC 6830, The Locator/ID Separation Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Locator/ID Separation Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

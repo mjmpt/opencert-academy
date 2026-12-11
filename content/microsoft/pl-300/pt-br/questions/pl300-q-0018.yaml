@@ -1,0 +1,16 @@
+id: pl300-q-0018
+exam: pl-300
+lang: pt-br
+scenario: "Alguns pedidos de teste com valores de 1 estão na extração de produção e distorcem a média de uma categoria pequena."
+question: "Qual tratamento é mais defensável? (Escolha uma.)"
+options:
+  - { id: a, text: "Manter as linhas e adicionar uma nota de rodapé a um visual" }
+  - { id: b, text: "Excluir a categoria inteira do modelo" }
+  - { id: c, text: "Substituir todos os erros de valor por zero em todas as colunas" }
+  - { id: d, text: "Filtrar as linhas de teste com uma regra declarada e documentá-la" }
+explanation:
+  correct: "Linhas de teste conhecidas devem ser filtradas por uma regra explícita e documentada para que o escopo permaneça honesto e auditável."
+  wrong:
+    a: "Uma nota de rodapé não impede que as linhas distorçam cálculos em toda parte."
+    b: "Excluir uma categoria real remove dados legítimos de negócio."
+    c: "A substituição geral excede o escopo das linhas de teste conhecidas."

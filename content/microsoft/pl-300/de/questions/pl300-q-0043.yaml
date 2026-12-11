@@ -1,0 +1,17 @@
+id: pl300-q-0043
+exam: pl-300
+lang: de
+scenario: "Verkäufe des Vorjahres müssen den aktuellen Regionsfilter respektieren, aber den Datumsfilter um ein Jahr zurückschieben."
+question: "Welche zwei Elemente sind erforderlich? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Eine gespeicherte Spalte für das Vorjahr, die täglich aktualisiert wird" }
+  - { id: b, text: "Bidirektionales Filtern auf dem Kalender" }
+  - { id: c, text: "Eine kontinuierliche Datumstabelle, die als Datumstabelle markiert ist" }
+  - { id: d, text: "CALCULATE mit einer datumsverschiebenden Funktion wie SAMEPERIODLASTYEAR" }
+  - { id: e, text: "Eine alphabetisch sortierte Textmonatsspalte" }
+explanation:
+  correct: "Zeitintelligenz braucht einen markierten kontinuierlichen Kalender, und CALCULATE wendet die Datumsverschiebung innerhalb des Measures an."
+  wrong:
+    a: "Gespeicherte Spalten für das Vorjahr frieren Werte pro Zeile ein und ignorieren den Kontext des Datumsfilters."
+    b: "Bidirektionales Filtern des Kalenders ist keine Voraussetzung für Vorjahres-Measures."
+    e: "Textmonate können keine zuverlässigen Datumsverschiebungen antreiben."

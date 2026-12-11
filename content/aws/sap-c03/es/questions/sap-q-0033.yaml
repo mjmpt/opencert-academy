@@ -1,0 +1,16 @@
+id: sap-q-0033
+exam: sap-c03
+lang: es
+scenario: "Veinte instancias de aplicación deben montar un único sistema compartido de archivos POSIX con bloqueo de archivos para un flujo documental. Las API de objetos completos exigirían reescribir la aplicación."
+question: "¿Qué interfaz de almacenamiento coincide con el requisito?"
+options:
+  - { id: a, text: "Objetos Amazon S3 accedidos por clave" }
+  - { id: b, text: "Un único volumen EBS adjunto a cada instancia" }
+  - { id: c, text: "Amazon EFS montado por todas las instancias mediante NFS" }
+  - { id: d, text: "Discos instance store sincronizados por un script nocturno" }
+explanation:
+  correct: "EFS ofrece semántica compartida de archivos por NFS para muchos montajes concurrentes, coincidiendo con necesidades de bloqueo y uso compartido estilo POSIX."
+  wrong:
+    a: "El almacenamiento de objetos carece de bloqueo nativo de archivos POSIX y de semántica de directorios para este flujo."
+    b: "Un volumen EBS se adjunta a una instancia cada vez y no puede compartirse así."
+    d: "La sincronización por script de discos efímeros es frágil y pierde las garantías de bloqueo."

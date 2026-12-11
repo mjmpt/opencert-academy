@@ -1,0 +1,35 @@
+id: j25-q-0006
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A template is written as a text block indented inside a method, and the closing delimiter determines how much leading whitespace survives into the runtime string."
+question: "What does the compiler do with the common leading whitespace of a text block?"
+options:
+  - { id: a, text: "It preserves every space exactly as written, including the method indentation" }
+  - { id: b, text: "It converts leading spaces to tabs before storing the string" }
+  - { id: c, text: "It trims trailing spaces from every line but keeps all leading indentation" }
+  - { id: d, text: "It strips the shared incidental indentation computed from the non blank lines and the closing delimiter line" }
+answer: [d]
+explanation:
+  correct: "The compiler finds the least indented non blank line, including the closing delimiter line, and removes that amount of leading whitespace from every line, so the runtime value starts at the intended margin."
+  wrong:
+    a: "Text blocks remove incidental leading whitespace. Preserving the code indentation would leak source layout into the runtime value, which the feature was designed to prevent."
+    b: "No space to tab conversion occurs. The rule removes a computed number of leading whitespace characters from each line and leaves the rest intact."
+    c: "Trailing whitespace handling is separate from the incidental indentation rule. The defining text block behaviour is removal of the common leading indentation from every line."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html
+    title: "Primitive Data Types (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["primitive data types"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html
+    title: "String (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["a sequence of characters", "immutable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0058
+exam: pl-300
+lang: pt-br
+scenario: "Uma pergunta pede como a composição das vendas se divide entre quatro categorias de produto dentro de cada trimestre."
+question: "Qual visual apresenta melhor a composição preservando o tamanho? (Escolha uma.)"
+options:
+  - { id: a, text: "Gráfico de dispersão de preço contra quantidade" }
+  - { id: b, text: "Cartão do total de vendas da empresa" }
+  - { id: c, text: "Barra empilhada por trimestre e categoria" }
+  - { id: d, text: "Gráfico de pizza com catorze fatias por trimestre" }
+explanation:
+  correct: "Barras empilhadas mostram composição de parte para o todo entre trimestres enquanto o comprimento da barra preserva a magnitude."
+  wrong:
+    a: "Dispersão responde a perguntas de relação, não de composição."
+    b: "Um cartão de total da empresa não mostra divisão por categoria."
+    d: "Catorze fatias por trimestre sobrecarregam uma pizza e escondem a comparação entre trimestres."

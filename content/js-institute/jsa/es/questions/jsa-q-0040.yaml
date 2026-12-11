@@ -1,0 +1,16 @@
+id: jsa-q-0040
+exam: jsa
+lang: es
+scenario: "Una limpieza de chat sustituye cada secuencia de dígitos por un marcador fijo."
+question: "¿Qué llamada comprueba o sustituye usando un patrón en una cadena en un paso?"
+options:
+  - { id: a, text: "`line.push(/\\d+/g)` como método de cadena" }
+  - { id: b, text: "`RegExp` llamado sin argumento de patrón" }
+  - { id: c, text: "`line.slice(/\\d+/)` con un patrón como índice" }
+  - { id: d, text: "`line.replace(/\\d+/g, \"#\")`" }
+explanation:
+  correct: "El replace de cadena acepta una expresión regular e intercambia cada coincidencia cuando la flag global está fijada."
+  wrong:
+    a: "Las cadenas no tienen método push para esta tarea."
+    b: "RegExp necesita un patrón."
+    c: "Slice espera posiciones numéricas, no un patrón."

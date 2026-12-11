@@ -1,0 +1,31 @@
+id: sap-q-0059
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A generative endpoint deployed for a pilot receives abusive traffic that burns token budget rapidly under one compromised client identity."
+question: "Which controls bound cost abuse at the model endpoint?"
+options:
+  - { id: a, text: "Per tenant authentication, throttling and usage alarms in the API layer, with IAM scoped model invocation rights" }
+  - { id: b, text: "Unlimited public invocation with post month bill review" }
+  - { id: c, text: "Raising the model context window to absorb abuse" }
+  - { id: d, text: "Disabling CloudTrail for invocation APIs" }
+answer: [a]
+explanation:
+  correct: "Authenticated per tenant throttles, spend alarms and scoped invocation permissions bound abuse velocity before the monthly bill arrives."
+  wrong:
+    b: "Public unlimited invocation invites exactly the burn described."
+    c: "A larger context raises per request cost and worsens abuse economics."
+    d: "Disabling audit logging removes the evidence needed to attribute abuse."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+    title: "Amazon Bedrock overview (AWS)"
+    checked: 2026-12-10
+    expect: ["bedrock"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

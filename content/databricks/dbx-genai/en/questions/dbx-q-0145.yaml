@@ -1,0 +1,35 @@
+id: dbx-q-0145
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Permission for a source expires while its passages still answer questions."
+question: "Which operational path should remove the expired source from answers?"
+options:
+  - { id: a, text: "Ingest convenient sources first and consult counsel after the corpus is built" }
+  - { id: b, text: "Treat permission to read a source as permission to display it to customers" }
+  - { id: c, text: "Keep provenance unknown when content quality looks excellent" }
+  - { id: d, text: "Admit sources by recorded rights for copying, indexing, and display, with withdrawal paths" }
+answer: [d]
+explanation:
+  correct: "Licence scope is an admission filter. Rights basis, permitted uses, approver, and expiry per source govern pipeline copying and answer display, with keyed withdrawal when permission ends."
+  wrong:
+    a: "Post hoc legal review discovers corpus scale risk after copying already happened."
+    b: "Reading rights and customer display rights are distinct permitted uses in source terms."
+    c: "Unknown provenance cannot support auditable rights for indexing and quotation."
+sources:
+  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/
+    title: "What is Unity Catalog (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Unity Catalog"]
+  - url: https://www.databricks.com/learn/certification/genai-engineer-associate
+    title: "Databricks Certified Generative AI Engineer Associate (Databricks)"
+    checked: 2026-12-10
+    expect: ["Generative AI Engineer Associate", "Model Serving"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: pmle-q-0004
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A monthly churn model is replaced with CREATE OR REPLACE MODEL before anyone evaluates the replacement. Campaign results change with no explanation."
+question: "What process failure caused the confusion?"
+options:
+  - { id: a, text: "The production model was overwritten without a gated evaluation" }
+  - { id: b, text: "The evaluation table used later rows" }
+  - { id: c, text: "OPTIONS settings were copied from a regression model" }
+  - { id: d, text: "BigQuery synonyms changed the model name" }
+answer: [a]
+explanation:
+  correct: "Replacing the model in place before evaluation means scoring behaviour changes with no tested candidate or record."
+  wrong:
+    b: "Later row evaluation is good practice, not the fault."
+    c: "Wrong options would usually fail the statement, the described fault is ungated replacement."
+    d: "Naming rules do not explain changed campaign behaviour."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create
+    title: "The CREATE MODEL statement (BigQuery)"
+    checked: 2026-12-10
+    expect: ["The CREATE MODEL statement"]
+  - url: https://docs.cloud.google.com/bigquery/docs/create-machine-learning-model
+    title: "Create a machine learning model in BigQuery ML by using SQL (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Create a machine learning model in BigQuery ML by using SQL"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

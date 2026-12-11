@@ -1,0 +1,35 @@
+id: dbx-q-0168
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-6.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Scorers mix correctness with references, relevance, safety, and citation structure checks."
+question: "Which judges can score live sampled traces without labelled references?"
+options:
+  - { id: a, text: "Classify judges by reference need, reserving expected answer judges for labelled sets" }
+  - { id: b, text: "Run expected answer correctness judges over bare live traffic with no references" }
+  - { id: c, text: "Forbid ground truth everywhere and lose deep offline correctness evidence" }
+  - { id: d, text: "Trust scores from stale references after correct corpus updates changed truth" }
+answer: [a]
+explanation:
+  correct: "Reference based judges compare outputs with known expected answers. Reference free and code based judges score intrinsic properties live, and stale ground truth can invert otherwise correct results."
+  wrong:
+    b: "No reference means no comparison target, so correctness scores become impressions."
+    c: "Refusing references everywhere surrenders the deepest pre release quality evidence."
+    d: "Stale expected answers penalise correct new behaviour after sources refresh."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/custom-scorer-dev-workflow
+    title: "Develop code-based scorers (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["custom code-based scorers", "MLflow Tracing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

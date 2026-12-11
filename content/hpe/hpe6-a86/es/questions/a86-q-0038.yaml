@@ -1,0 +1,16 @@
+id: a86-q-0038
+exam: hpe6-a86
+lang: es
+scenario: "El tráfico del personal cruza un troncal sin etiquetar y aparece en la VLAN de invitados en el switch lejano, mientras el tráfico etiquetado de la VLAN del personal funciona con normalidad. Ambos extremos del troncal los configuraron ingenieras distintas."
+question: "¿Qué fallo coincide mejor con el fallo parcial?"
+options:
+  - { id: a, text: "Dirección SVI ausente en la VLAN del personal" }
+  - { id: b, text: "Discrepancia de VLAN nativa entre ambos extremos del troncal" }
+  - { id: c, text: "Modo LACP pasivo en un extremo" }
+  - { id: d, text: "LLDP desactivado en el enlace ascendente" }
+explanation:
+  correct: "El tráfico troncal sin etiquetar aterriza en la VLAN nativa del lado receptor. Los ajustes nativos distintos en cada extremo desvían por tanto el tráfico sin etiquetar mientras las VLAN etiquetadas continúan con normalidad."
+  wrong:
+    a: "Una SVI ausente rompe el servicio enrutado de gateway para la VLAN en ambos sentidos, no solo el tráfico troncal sin etiquetar."
+    c: "El modo LACP afecta a la negociación del agregado en enlaces lag, no al comportamiento de aterrizaje de la VLAN nativa."
+    d: "LLDP afecta a la evidencia de descubrimiento de vecinas, no a la asignación de VLAN de las tramas."

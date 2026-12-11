@@ -1,0 +1,16 @@
+id: sscp-q-0142
+exam: isc2-sscp
+lang: es
+scenario: "Años de máquinas de prueba apagadas e instantáneas de producción permanecen sin dueño en almacenamiento compartido con datos sensibles de clientes."
+question: "¿Qué controles de ciclo de vida se necesitan?"
+options:
+  - { id: a, text: "Clone las instantáneas a más clientes" }
+  - { id: b, text: "Desactive el parcheo del host para preservar las instantáneas" }
+  - { id: c, text: "Conserve todas las instantáneas indefinidamente por seguridad" }
+  - { id: d, text: "Inventaríe responsabilidades, clasifique las instantáneas como copias de datos, cifre, retenga poco tiempo y elimine con evidencia" }
+explanation:
+  correct: "Los invitados y las instantáneas son activos con datos que necesitan propiedad, protección, límites de retención y eliminación verificada."
+  wrong:
+    a: "Clonar extiende copias sensibles sin autoridad."
+    b: "Saltar los parches del host aumenta el riesgo de escape."
+    c: "Las copias indefinidas multiplican la exposición y los secretos obsoletos."

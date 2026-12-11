@@ -1,0 +1,31 @@
+id: encor-q-0036
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A proposal claims LISP removes the need for reachable provider addresses between sites because endpoint identifiers move freely. The underlay between tunnel routers is then left without routes to remote locators during design review."
+question: "Which correction is required?"
+options:
+  - { id: a, text: "The underlay must still route RLOC to RLOC reachability while LISP maps EIDs to current locators" }
+  - { id: b, text: "EIDs become provider routed addresses, so tunnel routers never need locator routes" }
+  - { id: c, text: "Mapping servers forward all tenant packets, removing any underlay requirement" }
+  - { id: d, text: "VXLAN VNIs replace locators whenever a workload moves between sites" }
+answer: [a]
+explanation:
+  correct: "LISP encapsulates toward locators over an IP underlay. Identity stability does not eliminate locator reachability requirements."
+  wrong:
+    b: "EIDs are endpoint identifiers inside the overlay model. Provider routing carries locator packets."
+    c: "Mapping infrastructure resolves locations. Tunnel routers at edges encapsulate and decapsulate tenant traffic."
+    d: "VNIs belong to VXLAN segments. They are not LISP locator substitutes."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9302.txt
+    title: "RFC 9302, LISP Deployment and Use (IETF)"
+    checked: 2026-12-10
+    expect: ["Locator/ID Separation Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

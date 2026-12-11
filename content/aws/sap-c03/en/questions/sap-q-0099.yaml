@@ -1,0 +1,31 @@
+id: sap-q-0099
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A template update for a stateful database stack is about to be applied. Nobody has previewed whether it updates in place or replaces the database instance."
+question: "Which IaC operation must precede production application?"
+options:
+  - { id: a, text: "Create a change set and review per resource actions, with snapshot and replace policies decided for stateful resources" }
+  - { id: b, text: "Apply directly because template validation passed" }
+  - { id: c, text: "Delete and recreate the stack during business hours" }
+  - { id: d, text: "Disable rollback so the update commits faster" }
+answer: [a]
+explanation:
+  correct: "Change sets preview replacement behaviour before execution, and deliberate snapshot or retain policies protect stateful data during updates."
+  wrong:
+    b: "Syntax validation does not reveal resource replacement impact."
+    c: "Delete and recreate risks data pathways and downtime without review."
+    d: "Disabling rollback removes protection without addressing replacement risk."
+sources:
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+    title: "What is CloudFormation (AWS)"
+    checked: 2026-12-10
+    expect: ["cloudformation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: pmle-q-0074
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Model monitoring must distinguish skew from drift for features the fraud model weights heavily. The team sets investigator thresholds by replaying known incidents and quiet campaigns."
+question: "Which baseline pairing is correct?"
+options:
+  - { id: a, text: "Both against last week only" }
+  - { id: b, text: "Skew against future labels, drift against training accuracy" }
+  - { id: c, text: "Neither, monitoring uses traffic volume only" }
+  - { id: d, text: "Skew against training distributions, drift against past production windows" }
+answer: [d]
+explanation:
+  correct: "Skew uses the training baseline and drift uses past production, with thresholds evidenced by replayed incidents and benign periods."
+  wrong:
+    a: "Last week alone conflates skew and drift baselines."
+    b: "Future labels and training accuracy are not distribution baselines."
+    c: "Volume does not measure feature distribution movement."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview
+    title: "Introduction to Model Monitoring (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["Introduction to Model Monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

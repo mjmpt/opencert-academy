@@ -1,0 +1,31 @@
+id: cgrc-q-0048
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An approval pack presents 94 percent of controls implemented and asks for signature. Two deviations carry major residual risk with no operating compensating controls. What is wrong?"
+question: "What is wrong with approval by control percentage?"
+options:
+  - { id: a, text: "Percentages are always misleading" }
+  - { id: b, text: "Approvals should count findings only" }
+  - { id: c, text: "Deviations need vendor signatures" }
+  - { id: d, text: "Approvers must decide on residual mission risk and alternatives, not counts" }
+answer: [d]
+explanation:
+  correct: "Counts hide the deviations that carry harm. Approval weighs residual risk per deviation, present protection, mission benefit and alternatives at the proper authority."
+  wrong:
+    a: "The objection is using counts instead of risk, not arithmetic itself."
+    b: "Findings inform risk, they do not replace decision framing."
+    c: "Internal accountable roles accept risk, vendors supply controls."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

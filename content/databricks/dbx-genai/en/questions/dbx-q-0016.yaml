@@ -1,0 +1,35 @@
+id: dbx-q-0016
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Support wants cited answers from manuals, operations wants coordinated specialists, and finance wants structured fields from supplier PDFs."
+question: "Which builder assignment best fits the three requests?"
+options:
+  - { id: a, text: "Use the conversational builder for every request because chat feels familiar to users" }
+  - { id: b, text: "Match output shape to builder: cited chat answers, coordinated specialists, or schema extraction" }
+  - { id: c, text: "Build a supervisor for schema extraction so specialists can coordinate field values" }
+  - { id: d, text: "Use extraction for support chat because structured rows are easier to parse" }
+answer: [b]
+explanation:
+  correct: "Builders are selected by output shape and coordination needs. Cited conversation fits Knowledge Assistant, delegation across specialists fits a supervisor, and defined fields at volume fit Information Extraction. Schema and coordination needs outrank interface familiarity."
+  wrong:
+    a: "Chat familiarity does not turn a dataset job into a conversation or supply a schema."
+    c: "Extraction outputs tables of fields, so a supervisor adds routing without producing the dataset."
+    d: "Support users need cited answers in conversation, not rows they must assemble themselves."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/concepts
+    title: "What is Agent Bricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["What is Agent Bricks?", "MLflow Tracing"]
+  - url: https://docs.databricks.com/aws/en/agents/agent-bricks/knowledge-assistant
+    title: "Knowledge Assistant (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Knowledge Assistant"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

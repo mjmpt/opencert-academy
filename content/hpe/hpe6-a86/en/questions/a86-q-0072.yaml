@@ -1,0 +1,31 @@
+id: a86-q-0072
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fleet audit must compare trunk allowed intent on fifty switches against the VLAN registry without reading full configurations."
+question: "Which output pattern is correct?"
+options:
+  - { id: a, text: "show version on one switch extrapolated to the fleet" }
+  - { id: b, text: "Link light photographs per closet" }
+  - { id: c, text: "MAC counts from the core only" }
+  - { id: d, text: "show running-config | include vlan trunk allowed on each switch, compared with the registry" }
+answer: [d]
+explanation:
+  correct: "Filtered trunk lines expose configured intent per switch for direct registry comparison, which is the fast audit pattern for fleet drift."
+  wrong:
+    a: "One switch version output proves nothing about trunk intent on the other forty nine."
+    b: "Indicator photographs do not expose allowed VLAN configuration."
+    c: "Core MAC counts cannot prove per switch trunk allowed lists."
+sources:
+  - url: https://support.hpe.com/hpesc/public/api/document/sd00007450en_us?page=content.json
+    title: "AOS-CX Fundamentals Guide, initial configuration using the CLI (HPE)"
+    checked: 2026-12-10
+    expect: ["Initial configuration using the CLI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

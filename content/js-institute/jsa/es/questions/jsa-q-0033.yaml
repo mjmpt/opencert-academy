@@ -1,0 +1,16 @@
+id: jsa-q-0033
+exam: jsa
+lang: es
+scenario: "Una etiqueta de redondeo muestra unidades enteras por debajo del valor verdadero."
+question: "El código ejecuta `console.log(Math.floor(4.8));` El número impreso es ____."
+options:
+  - { id: a, text: "4" }
+  - { id: b, text: "5" }
+  - { id: c, text: "4.8" }
+  - { id: d, text: "8" }
+explanation:
+  correct: "`Math.floor` redondea hacia abajo al mayor entero no superior a la entrada."
+  wrong:
+    b: "Redondear al más cercano daría 5, pero floor siempre baja."
+    c: "Floor devuelve un entero, no el decimal original."
+    d: "8 es el dígito fraccionario, no el resultado con floor."

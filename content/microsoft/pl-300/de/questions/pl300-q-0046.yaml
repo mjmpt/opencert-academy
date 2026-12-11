@@ -1,0 +1,16 @@
+id: pl300-q-0046
+exam: pl-300
+lang: de
+scenario: "Eine Berichtsseite benötigt über eine Minute zum Rendern. Das Team hat seit Wochen über Korrekturen geraten."
+question: "Was ist der erste professionelle Schritt? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Weitere Measures zur Seite hinzufügen" }
+  - { id: b, text: "Am Tagesende erneut veröffentlichen" }
+  - { id: c, text: "Bidirektionales Filtern überall einschalten" }
+  - { id: d, text: "Die Seite in Performance Analyzer aufzeichnen und die Dauern pro Visual prüfen" }
+explanation:
+  correct: "Performance Analyzer reiht Visuals nach DAX-Abfragezeit und Anzeigezeit und ersetzt Raten durch Beweis."
+  wrong:
+    a: "Weitere Measures erhöhen die Seitenkosten, bevor der Schuldige bekannt ist."
+    b: "Erneutes Veröffentlichen wiederholt dieselben Abfragen, die bereits langsam sind."
+    c: "Bidirektionales Filtern verändert die Ausbreitung und fügt oft Kosten ohne Diagnose hinzu."

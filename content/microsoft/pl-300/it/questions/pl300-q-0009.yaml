@@ -1,0 +1,16 @@
+id: pl300-q-0009
+exam: pl-300
+lang: it
+scenario: "Un requisito per un modello composito afferma che una tabella dei fatti da tre miliardi di righe deve restare live mentre piccole dimensioni prodotto dovrebbero essere importate per la velocità."
+question: "Quale progettazione corrisponde al requisito? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Usare DirectQuery per tutte le tabelle, incluse le piccole dimensioni" }
+  - { id: b, text: "Mescolare le modalità di archiviazione per tabella in un unico modello composito" }
+  - { id: c, text: "Pubblicare dieci copie importate separate" }
+  - { id: d, text: "Importare ogni tabella con una pianificazione notturna" }
+explanation:
+  correct: "I modelli compositi consentono modalità di archiviazione diverse per tabella, mantenendo live il grande fatto mentre importano piccole dimensioni."
+  wrong:
+    a: "DirectQuery per le piccole dimensioni perde il beneficio di velocità richiesto dal requisito."
+    c: "Le copie separate non formano un unico modello composito con modalità miste."
+    d: "Importare la tabella dei fatti contraddice i requisiti di live e di scala."

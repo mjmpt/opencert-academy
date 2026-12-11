@@ -1,0 +1,16 @@
+id: sap-q-0023
+exam: sap-c03
+lang: es
+scenario: "Una persona productora quiere transcodificación en la nube sobre 50 TB de material nuevo. Enviar el material sin procesar a la nube para procesarlo y devolver intermedios consume la mayor parte de la capacidad semanal del enlace."
+question: "¿Qué rediseño de ubicación reduce el movimiento repetido por la WAN?"
+options:
+  - { id: a, text: "Aumentar la prioridad diurna del enlace para tráfico de transcodificación" }
+  - { id: b, text: "Guardar la copia S3 una vez en AWS y ejecutar la transcodificación junto a esa copia, devolviendo solo derivados terminados" }
+  - { id: c, text: "Transcodificar repetidamente en instalaciones locales y subir cada versión intermedia" }
+  - { id: d, text: "Comprimir intermedios con archivos de video mayores para ahorrar viajes de ida y vuelta" }
+explanation:
+  correct: "Mover el procesamiento hacia los datos evita el movimiento repetido de archivos sin procesar e intermedios, dejando solo derivados terminados para cruzar el enlace."
+  wrong:
+    a: "La programación por prioridad no elimina el volumen que debe cruzar el enlace."
+    c: "La transcodificación repetida en instalaciones locales más las subidas preserva el patrón caro de movimiento."
+    d: "Los archivos mayores aumentan el volumen de transferencia en lugar de reducir viajes."

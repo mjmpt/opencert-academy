@@ -1,0 +1,31 @@
+id: cgrc-q-0003
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A risk forum packet lists three teams as jointly accountable for residual risk acceptance, with no named approver and no expiry. An auditor asks who accepted the current exception. What defect is being described?"
+question: "What governance defect does joint accountability with no approver create?"
+options:
+  - { id: a, text: "Strong shared ownership across the program" }
+  - { id: b, text: "Efficient consensus based governance" }
+  - { id: c, text: "No single accountable owner exists for the acceptance decision" }
+  - { id: d, text: "Normal delegation to delivery teams" }
+answer: [c]
+explanation:
+  correct: "Accountability requires one named role per decision. Joint responsibility without an approver means nobody can be held to the acceptance, its conditions or its expiry."
+  wrong:
+    a: "Shared work is normal, shared acceptance authority is the defect."
+    b: "Consensus can inform a decision but cannot replace the accountable approver."
+    d: "Delivery teams implement decisions, they do not absorb enterprise accountability by default."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/39/final
+    title: "SP 800-39, Managing Information Security Risk (NIST)"
+    checked: 2026-12-10
+    expect: ["managing information security risk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

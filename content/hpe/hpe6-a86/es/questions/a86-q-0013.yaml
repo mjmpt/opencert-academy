@@ -1,0 +1,16 @@
+id: a86-q-0013
+exam: hpe6-a86
+lang: es
+scenario: "Un host detenta la dirección 192.168.20.35 con máscara 255.255.255.240. El gateway es 192.168.20.33."
+question: "¿Qué destino está en la misma subred que el host?"
+options:
+  - { id: a, text: "192.168.20.40" }
+  - { id: b, text: "192.168.20.50" }
+  - { id: c, text: "172.16.0.10" }
+  - { id: d, text: "192.168.31.35" }
+explanation:
+  correct: "La máscara 255.255.255.240 es una /28 con bloques de 16 direcciones, así que .32 a .47 forman una subred que contiene el gateway .33, el host .35 y .40."
+  wrong:
+    b: ".50 cae en el siguiente bloque /28 (.48 a .63), así que el tráfico hacia .50 debe usar el gateway."
+    c: "172.16.0.10 es una red por completo distinta y debe enrutarse."
+    d: "Un tercer octeto distinto significa una subred distinta, así que el gateway es necesario."

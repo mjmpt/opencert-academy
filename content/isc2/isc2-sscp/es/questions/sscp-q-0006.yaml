@@ -1,0 +1,16 @@
+id: sscp-q-0006
+exam: isc2-sscp
+lang: es
+scenario: "Dos sistemas ejecutan el mismo software desactualizado. Uno es un servidor de pagos orientado a Internet con datos de tarjetas, y el otro es un portátil aislado de capacitación."
+question: "¿Cómo debe juzgarse el riesgo de los dos sistemas?"
+options:
+  - { id: a, text: "Menor para el servidor de pagos porque está mejor mantenido" }
+  - { id: b, text: "Ignorado hasta que un atacante informe de una explotación con éxito" }
+  - { id: c, text: "Igual, porque la vulnerabilidad es idéntica" }
+  - { id: d, text: "Mayor para el servidor de pagos porque la exposición y el impacto son mayores" }
+explanation:
+  correct: "El riesgo combina amenaza, vulnerabilidad, exposición e impacto, por lo que el sistema expuesto de pagos lleva un riesgo mayor por el mismo defecto."
+  wrong:
+    a: "El mejor mantenimiento no consta y no borra la mayor exposición ni el impacto."
+    b: "Esperar a la explotación ignora la evaluación antes de que ocurra el daño."
+    c: "Los defectos idénticos no crean un riesgo idéntico cuando difieren la exposición y el valor del activo."

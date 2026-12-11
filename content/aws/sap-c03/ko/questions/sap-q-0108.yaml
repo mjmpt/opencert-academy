@@ -1,0 +1,16 @@
+id: sap-q-0108
+exam: sap-c03
+lang: ko
+scenario: "사고 검토가 느린 홉 찾으려고 마이크로서비스 전반 요청 수준 트레이싱이 필요합니다."
+question: "분산 트레이스 데이터를 수집하고 서비스 전반 요청 경로를 그리는 AWS 서비스는 무엇입니까?"
+options:
+  - { id: a, text: "AWS X-Ray" }
+  - { id: b, text: "Amazon Route 53" }
+  - { id: c, text: "AWS Backup" }
+  - { id: d, text: "Amazon S3 Glacier" }
+explanation:
+  correct: "X-Ray는 서비스 전반 요청을 트레이싱하여 하류 지연과 오류 세그먼트와 의존성 서비스 맵을 보여 줍니다."
+  wrong:
+    b: "Route 53은 DNS 라우팅과 상태 검사이며 트레이스 수집 아닙니다."
+    c: "AWS Backup은 데이터 복구 지점 보호하며 요청 트레이스 아닙니다."
+    d: "S3 Glacier는 트레이싱과 무관한 아카이브 객체 스토리지입니다."

@@ -1,0 +1,16 @@
+id: a86-q-0071
+exam: hpe6-a86
+lang: es
+scenario: "La salida resumida de interfaces muestra un puerto de aula habilitado, modo acceso, razón inactivo con bucle de red detectado, después de que loop protection se activara."
+question: "¿Qué demuestra la salida?"
+options:
+  - { id: a, text: "El puerto está cerrado administrativamente sin ninguna razón registrada" }
+  - { id: b, text: "El puerto reenvía con normalidad a la velocidad de diseño" }
+  - { id: c, text: "Loop protection detectó un bucle y desactivó el puerto, lo cual nombra la razón en la salida resumida" }
+  - { id: d, text: "El dispositivo lejano falló en la negociación de energía" }
+explanation:
+  correct: "La razón de puerto inactivo en el resumen nombra la detección de bucle como causa. Loop protection desactivó el puerto cuando su sonda regresó, que es la acción protectora diseñada."
+  wrong:
+    a: "El cierre administrativo es un estado distinto y no llevaría una razón de bucle detectado."
+    b: "Una razón de inactividad excluye el reenvío normal a la velocidad de diseño."
+    d: "El estado de negociación PoE no produce una razón de interfaz de bucle detectado."

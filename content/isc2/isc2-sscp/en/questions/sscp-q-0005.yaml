@@ -1,0 +1,31 @@
+id: sscp-q-0005
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Students change grades on a school server, while payroll staff cannot reach their shares during the response."
+question: "Which set of goals is harmed in that incident?"
+options:
+  - { id: a, text: "Only confidentiality, because all incidents are privacy breaches" }
+  - { id: b, text: "Only availability, because altered grades still remain available" }
+  - { id: c, text: "None, because the server stays powered on throughout" }
+  - { id: d, text: "Integrity and availability, with confidentiality not yet shown harmed" }
+answer: [d]
+explanation:
+  correct: "Altered grades harm integrity, locked out payroll harms availability, and no evidence yet shows unauthorised reading for confidentiality."
+  wrong:
+    a: "Unauthorised reading is not evidenced here, so confidentiality is not the demonstrated harm."
+    b: "Integrity fails when records change without authority, beyond mere reachability."
+    c: "Powered on equipment still fails integrity and availability goals for users."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/confidentiality
+    title: "NIST glossary, confidentiality (NIST)"
+    checked: 2026-12-10
+    expect: ["confidentiality"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

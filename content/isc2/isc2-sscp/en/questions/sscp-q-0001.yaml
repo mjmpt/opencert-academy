@@ -1,0 +1,31 @@
+id: sscp-q-0001
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A clinic manager asks a practitioner to copy patient appointment data to a personal drive for weekend billing and to keep the copy quiet."
+question: "Which response best follows professional ethics duties?"
+options:
+  - { id: a, text: "Decline the copy, offer approved remote access, and record the decision" }
+  - { id: b, text: "Make the copy but delete it after the weekend without telling anyone" }
+  - { id: c, text: "Ask a colleague to make the copy so responsibility is unclear" }
+  - { id: d, text: "Make the copy because the manager outranks privacy rules" }
+answer: [a]
+explanation:
+  correct: "Confidentiality and honesty to the client outrank convenience, and a documented compliant alternative lets legitimate billing continue."
+  wrong:
+    b: "Deleting the copy later does not undo the unauthorised disclosure or the concealment."
+    c: "Passing the task to a colleague spreads the breach and hides accountability."
+    d: "Manager authority does not override duties to protect client data and tell the truth."
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics (ISC2)"
+    checked: 2026-12-10
+    expect: ["Code of Ethics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

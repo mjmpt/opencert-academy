@@ -1,0 +1,16 @@
+id: a86-q-0012
+exam: hpe6-a86
+lang: es
+scenario: "Después de dividir una red plana en VLAN de personal, escáneres e impresoras, la congelación matutina desaparece para el personal pero los escáneres aún se detienen en el inicio de sesión dentro de su propia VLAN más pequeña."
+question: "¿Qué demuestra el resultado?"
+options:
+  - { id: a, text: "Las VLAN eliminaron todo el tráfico broadcast de los escáneres" }
+  - { id: b, text: "Las tormentas de broadcast no pueden ocurrir dentro de una VLAN" }
+  - { id: c, text: "Los switches ya no reenvían tramas broadcast en absoluto" }
+  - { id: d, text: "La división contuvo el alcance del fallo en el dominio de escáneres, que aún necesita ajuste en la fuente" }
+explanation:
+  correct: "La segmentación limita el radio de impacto a cada dominio. El dominio de escáneres aún contiene su propia ráfaga de inicios de sesión, así que sigue haciendo falta ajuste en la fuente o storm control para ese grupo."
+  wrong:
+    a: "Broadcasts como ARP siguen ocurriendo dentro de la VLAN de escáneres por diseño."
+    b: "Las tormentas pueden ocurrir dentro de cualquier dominio de broadcast, solo se reduce su alcance."
+    c: "Los switches inundan los broadcasts dentro de una VLAN como exige el descubrimiento normal de hosts."

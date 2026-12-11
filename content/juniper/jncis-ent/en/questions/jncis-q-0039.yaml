@@ -1,0 +1,35 @@
+id: jncis-q-0039
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A generated default must appear only while an exact 0.0.0.0/0 route exists. The policy accepts on that exact filter and rejects otherwise, and the generate statement references the policy with discard."
+question: "What governs the generated route lifetime?"
+options:
+  - { id: a, text: "The presence of any contributing /24 route" }
+  - { id: b, text: "Static route preference 5" }
+  - { id: c, text: "The policy condition result for the exact default route" }
+  - { id: d, text: "RIB group import from inet.0" }
+answer: [c]
+explanation:
+  correct: "Generated routes under routing-options generate exist while their policy condition accepts. An exact route-filter matches only a true default, so the generated discard default tracks real default presence."
+  wrong:
+    a: "Contributor lifetime governs aggregates, not generated routes."
+    b: "Preference decides among installed routes, not generation conditions."
+    d: "Rib-groups copy routes between instances; they do not evaluate conditions."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config_static-routes.html
+    title: "Configuring Static Routes (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Static Routes"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config-route-aggregation.html
+    title: "Configuring Route Aggregation (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Route Aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

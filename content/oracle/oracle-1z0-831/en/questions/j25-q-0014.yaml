@@ -1,0 +1,31 @@
+id: j25-q-0014
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a colon switch statement, the case for weight 100 has no statements and falls into the case for weight 200, which assigns the light band fee. A reviewer changes case 100 to carry its own assignment without a break."
+question: "What happens for a weight of exactly 100 after that edit?"
+options:
+  - { id: a, text: "Execution assigns the case 100 fee and then continues into case 200, overwriting it with the light band fee" }
+  - { id: b, text: "A compile error is raised because fall through between cases is illegal in Java" }
+  - { id: c, text: "The default branch runs instead because label 100 no longer matches" }
+  - { id: d, text: "Only the case 100 statements run, because a matching label always exits at its block end" }
+answer: [a]
+explanation:
+  correct: "Colon switch statements fall through from the matching label until a break or the end of the block. Without a break, the case 100 assignment runs and then control continues into the case 200 statements, whose assignment wins."
+  wrong:
+    b: "Fall through is legal and deliberate in colon switch statements, which is how several labels share one block of statements. The compiler does not require a break on every case."
+    c: "The label still matches exactly and selects case 100 as the entry point. Default runs only when no label matches the selector value, which is not the situation here."
+    d: "Matching a label selects the entry point, not the exit point. Execution continues downward through following labels in colon form until a break terminates the switch."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/switch.html
+    title: "The switch Statement (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["switch expression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

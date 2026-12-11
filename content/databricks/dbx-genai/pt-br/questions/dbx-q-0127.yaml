@@ -1,0 +1,16 @@
+id: dbx-q-0127
+exam: dbx-genai
+lang: pt-br
+scenario: "Um agente precisa de funções de catálogo, um serviço de origem hospedado e uma API interna artesanal de tickets."
+question: "Qual atribuição de hospedagem se encaixa melhor nas três capacidades?"
+options:
+  - { id: a, text: "Construa servidores personalizados para funções de catálogo que a plataforma já fornece gerenciadas" }
+  - { id: b, text: "Conecte um servidor externo com exposição irrestrita de dados e credenciais literais" }
+  - { id: c, text: "Exponha uma API interna artesanal como ferramenta sem validação de argumentos nem autenticação" }
+  - { id: d, text: "Combine cada capacidade com hospedagem MCP gerenciada, externa ou personalizada com identidade e ferramentas delimitadas" }
+explanation:
+  correct: "Classe de hospedagem segue propriedade de capacidade. Ferramentas gerenciadas da plataforma minimizam hospedagem, servidores externos precisam de conexões governadas e listas de permissão, e servidores personalizados ganham seu custo para capacidades genuinamente internas."
+  wrong:
+    a: "Hospedagem personalizada para capacidades comoditizadas da plataforma desperdiça esforço de propriedade e governança."
+    b: "Conexões externas irrestritas vazam dados de chamadores além das ferramentas realmente necessárias."
+    c: "Ferramentas internas não validadas executam argumentos danosos uma vez que o agente pode alcançá-las."

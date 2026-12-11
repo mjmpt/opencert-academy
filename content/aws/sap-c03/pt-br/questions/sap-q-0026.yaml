@@ -1,0 +1,16 @@
+id: sap-q-0026
+exam: sap-c03
+lang: pt-br
+scenario: "Uma instância em uma sub-rede recebe um endereço IP público, mas ainda assim não alcança a internet. A tabela de rotas da sub-rede contém apenas a rota local."
+question: "O que falta no projeto da sub-rede?"
+options:
+  - { id: a, text: "Uma regra mais específica de grupo de segurança para o tráfego de saída" }
+  - { id: b, text: "Uma rota para um internet gateway na tabela de rotas da sub-rede" }
+  - { id: c, text: "Um bloco CIDR maior para a sub-rede" }
+  - { id: d, text: "Um segundo endereço IP elástico na instância" }
+explanation:
+  correct: "O acesso público exige uma entrada na tabela de rotas para um internet gateway; um IP público, por si só, não cria alcançabilidade pela internet."
+  wrong:
+    a: "Grupos de segurança filtram o tráfego que o roteamento entrega, eles não criam um caminho."
+    c: "O tamanho da sub-rede afeta a contagem de endereços, e não o roteamento padrão."
+    d: "Outro endereço público não pode compensar uma rota de gateway ausente."

@@ -1,0 +1,31 @@
+id: encor-q-0101
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Endpoint detection on a workstation reports ransomware like behavior. Network segmentation already limits that host group, yet imaging controllers in an allowed application path remain a concern until the host is cleaned."
+question: "Which component owns host remediation after delivery?"
+options:
+  - { id: a, text: "Perimeter ACL removal, because deleting filters cleans infected operating systems" }
+  - { id: b, text: "TrustSec labels alone, because group tags remove malware processes locally" }
+  - { id: c, text: "Endpoint security tooling for detection, isolation support and host cleanup with credential reset" }
+  - { id: d, text: "NGFW signature updates alone, because perimeter inspection executes host remediation remotely" }
+answer: [c]
+explanation:
+  correct: "Endpoint controls observe and remediate host behavior. Network quarantine and segmentation contain spread while the host is cleaned and credentials are reset."
+  wrong:
+    a: "Filter changes alter reachability. They do not remove malware from an operating system."
+    b: "Labels express policy groups. They do not perform endpoint process remediation."
+    d: "Firewall updates can block known network indicators. Host cleanup remains an endpoint responsibility."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4301.txt
+    title: "RFC 4301, Security Architecture for the Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Security Architecture for the Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

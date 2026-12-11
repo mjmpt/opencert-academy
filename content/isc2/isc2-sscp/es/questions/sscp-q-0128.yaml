@@ -1,0 +1,16 @@
+id: sscp-q-0128
+exam: isc2-sscp
+lang: es
+scenario: "La caza por hash encuentra un host adicional, pero la caza por comportamiento mediante la tarea de persistencia encuentra un segundo host con un cargador mutado."
+question: "¿Qué conclusión de alcance es correcta?"
+options:
+  - { id: a, text: "Los resultados por hash definen el alcance completo" }
+  - { id: b, text: "La caza por comportamiento amplía el alcance más allá de hashes exactos y debe impulsar una erradicación adicional" }
+  - { id: c, text: "Los cargadores mutados son seguros porque los hashes difieren" }
+  - { id: d, text: "El segundo host puede esperar hasta que aparezcan síntomas" }
+explanation:
+  correct: "Los indicadores envejecen y mutan, por lo que los patrones de comportamiento corroboran el alcance más allá de huellas exactas de archivo."
+  wrong:
+    a: "Los hashes exactos pierden variantes que comparten métodos de persistencia."
+    c: "La mutación no implica código benigno ni inactivo."
+    d: "Esperar permite la cosecha y propagación continuadas."

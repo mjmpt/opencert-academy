@@ -1,0 +1,35 @@
+id: genl-q-0012
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The team switches embedding models but keeps the old corpus vectors. Query retrieval quality collapses overnight, while document text looks unchanged."
+question: "What went wrong and what is required?"
+options:
+  - { id: a, text: "Nothing needs to change because cosine similarity works across any embedding spaces" }
+  - { id: b, text: "Only the query side needs the old model while documents keep the new vectors" }
+  - { id: c, text: "Vectors from different embedding models are not comparable, so the corpus must be re-embedded with the new model and retested" }
+  - { id: d, text: "The vector database needs a restart to reinterpret old vectors under the new model" }
+answer: [c]
+explanation:
+  correct: "One embedding model must encode both corpus and queries, and changing models means rebuilding the corpus vectors and measuring recall again."
+  wrong:
+    a: "Different models produce vectors in different spaces, making cross model similarity scores meaningless."
+    b: "Mixing models between queries and documents is exactly the mismatch that broke retrieval."
+    d: "A restart does not transform vectors between incompatible spaces, so rankings remain unreliable."
+sources:
+  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
+    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["embedding model", "vectors"]
+  - url: https://docs.nvidia.com/cuvs/getting-started/introduction/vector-database
+    title: "What Is a Vector Database? NVIDIA cuVS (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["vector database", "vector search"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

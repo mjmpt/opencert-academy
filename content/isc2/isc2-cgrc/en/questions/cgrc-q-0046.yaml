@@ -1,0 +1,31 @@
+id: cgrc-q-0046
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A restoration claim rests on nightly backup job success messages. Restoration has never been tested. What does contingency require instead?"
+question: "What proves recovery capability beyond backup jobs?"
+options:
+  - { id: a, text: "Successful backup job logs alone" }
+  - { id: b, text: "Tested restoration against impact based recovery objectives" }
+  - { id: c, text: "A contingency plan document" }
+  - { id: d, text: "Higher backup frequency" }
+answer: [b]
+explanation:
+  correct: "Recovery is proven by restoring and validating service against objectives. Job success shows copying occurred, not that recovery works."
+  wrong:
+    a: "Logs are supporting evidence, not restoration proof."
+    c: "Documents state intent without demonstrating capability."
+    d: "Frequency does not test usability of recovered data."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/39/final
+    title: "SP 800-39, Managing Information Security Risk (NIST)"
+    checked: 2026-12-10
+    expect: ["managing information security risk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

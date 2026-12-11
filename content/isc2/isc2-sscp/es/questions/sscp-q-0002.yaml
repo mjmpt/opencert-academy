@@ -1,0 +1,16 @@
+id: sscp-q-0002
+exam: isc2-sscp
+lang: es
+scenario: "Durante una licitación con proveedores, un proveedor ofrece a la persona evaluadora un viaje pagado y pide una puntuación alta antes de que empiece la evaluación."
+question: "¿Qué debe hacer primero la persona evaluadora?"
+options:
+  - { id: a, text: "Declare la oferta, rechácela y apártese de la evaluación" }
+  - { id: b, text: "Informe a las competidoras sobre la oferta para advertirlas informalmente" }
+  - { id: c, text: "Evalúe con honestidad y conserve en silencio la oferta de viaje" }
+  - { id: d, text: "Acepte el viaje porque la evaluación seguirá siendo honesta" }
+explanation:
+  correct: "Un conflicto debe declararse pronto para que la empresa empleadora pueda reasignar o supervisar la evaluación, y no deben aceptarse beneficios ligados al resultado."
+  wrong:
+    b: "Las advertencias informales no crean el registro formal ni retiran a la persona evaluadora del conflicto."
+    c: "La aceptación silenciosa deja el conflicto capaz de influir en la evaluación y lo oculta a la empresa empleadora."
+    d: "Aceptar un viaje durante la evaluación crea la apariencia y el riesgo de un favor pagado."

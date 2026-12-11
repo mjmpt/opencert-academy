@@ -1,0 +1,31 @@
+id: pmle-q-0023
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A notebook instance with an expensive accelerator is left running idle for a week after analysis ends."
+question: "Which operating habit prevents this waste?"
+options:
+  - { id: a, text: "Shut down or auto stop idle instances and record environment versions" }
+  - { id: b, text: "Keep the instance warm for possible future cells" }
+  - { id: c, text: "Copy the notebook to more instances for sharing" }
+  - { id: d, text: "Increase the machine size for safety" }
+answer: [a]
+explanation:
+  correct: "Managed instances should be stopped when idle, with reproducible environments recorded for restart."
+  wrong:
+    b: "Warm idle capacity bills while producing no insight."
+    c: "More instances multiply idle cost and governance surface."
+    d: "Larger shapes raise the hourly waste."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction
+    title: "Introduction to Agent Platform Workbench (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Agent Platform Workbench"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cgrc-q-0156
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Admissions records require seven year retention, some under legal hold, while scratch systems need sanitization. What does the disposition plan decide per category?"
+question: "How should data disposition be decided at retirement?"
+options:
+  - { id: a, text: "Destroy everything at shutdown" }
+  - { id: b, text: "Keep everything powered down" }
+  - { id: c, text: "Let the successor vendor decide" }
+  - { id: d, text: "Retain, hold, return or sanitize by category with owners and verification" }
+answer: [d]
+explanation:
+  correct: "Retention, hold and privacy duties differ by record category. Planned disposition with evidence protects both records and disposal claims."
+  wrong:
+    a: "Blanket destruction violates retention and holds."
+    b: "Powered down retention abandons protection duties."
+    c: "Vendor preference cannot override legal duties."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/122/final
+    title: "SP 800-122, Guide to Protecting the Confidentiality of Personally Identifiable Information (NIST)"
+    checked: 2026-12-10
+    expect: ["personally identifiable information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

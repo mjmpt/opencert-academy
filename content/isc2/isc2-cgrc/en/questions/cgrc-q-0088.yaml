@@ -1,0 +1,31 @@
+id: cgrc-q-0088
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During factual review, owners correct a wrong site name with records and ask to renegotiate the logging criterion itself. Which request belongs in factual review?"
+question: "What belongs in owner factual review?"
+options:
+  - { id: a, text: "Renegotiation of assessment criteria" }
+  - { id: b, text: "Removal of inconvenient findings" }
+  - { id: c, text: "Severity bargaining without evidence" }
+  - { id: d, text: "Corrections of fact and missing period evidence against fixed criteria" }
+answer: [d]
+explanation:
+  correct: "Factual review fixes errors and supplies qualifying evidence. Criteria remain fixed, or adjudication loses its measuring stick."
+  wrong:
+    a: "Criterion changes belong in planning amendments, not review bargaining."
+    b: "Inconvenience is not a factual correction."
+    c: "Severity follows facts established under criteria."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

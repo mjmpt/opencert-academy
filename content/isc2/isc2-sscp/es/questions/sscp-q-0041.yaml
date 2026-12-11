@@ -1,0 +1,16 @@
+id: sscp-q-0041
+exam: isc2-sscp
+lang: es
+scenario: "Una persona recién incorporada recibe una copia de la cuenta de una predecesora con años de recursos compartidos de archivos y herramientas acumulados."
+question: "¿Qué práctica de provisión salió mal?"
+options:
+  - { id: a, text: "La copia de cuentas que hereda derechos obsoletos no relacionados con el trabajo nuevo" }
+  - { id: b, text: "La desactivación pronta de salidas desde alimentaciones autorizadas" }
+  - { id: c, text: "La recertificación de accesos con comprobaciones de dormidos" }
+  - { id: d, text: "La provisión con plantilla de rol y aprobación gerencial" }
+explanation:
+  correct: "Copiar cuentas importa derechos acumulados, mientras las plantillas conceden solo el acceso al rol vigente con aprobaciones."
+  wrong:
+    b: "La alimentación de salidas no corrige la herencia de derechos en la incorporación."
+    c: "Las revisiones pueden limpiar después pero no excusan copiar al entregar."
+    d: "Las plantillas son la alternativa correcta, no el fallo descrito."

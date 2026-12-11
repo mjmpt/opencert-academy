@@ -1,0 +1,31 @@
+id: sap-q-0002
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After an outage, investigators find no alarms on the portal, a manual change caused the fault, and the same mistake recurred because nobody reviewed the incident. The design review must assign each finding to an owner pillar."
+question: "Which Well-Architected pillar primarily covers this set of findings?"
+options:
+  - { id: a, text: "Cost Optimization, because idle servers waste money" }
+  - { id: b, text: "Sustainability, because hardware was replaced early" }
+  - { id: c, text: "Operational Excellence, because monitoring, small reversible changes and learning from failure are missing" }
+  - { id: d, text: "Performance Efficiency, because the servers were undersized for December" }
+answer: [c]
+explanation:
+  correct: "Operational Excellence covers running and monitoring systems, making small reversible changes, and learning from operational events, exactly the gaps described."
+  wrong:
+    a: "Cost waste is real but it is not the pillar for monitoring and incident learning failures."
+    b: "Hardware lifetime is a sustainability concern, not the cause of missing alarms and repeated change errors."
+    d: "Sizing for peaks is a performance topic, but it does not explain absent monitoring and repeated manual change mistakes."
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    title: "AWS Well-Architected Framework (AWS)"
+    checked: 2026-12-10
+    expect: ["well-architected framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

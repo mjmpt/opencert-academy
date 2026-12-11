@@ -1,0 +1,16 @@
+id: sap-q-0008
+exam: sap-c03
+lang: pt-br
+scenario: "Um fabricante precisa de um classificador proprietário de defeitos, treinado com as próprias fotos rotuladas de uma falha específica de produção. Rótulos genéricos de imagem não bastam, e nenhum serviço gerenciado oferece essa classificação exata."
+question: "Qual abordagem é adequada?"
+options:
+  - { id: a, text: "Enviar as fotos ao Amazon Rekognition e aceitar os rótulos genéricos dele como o classificador" }
+  - { id: b, text: "Treinar e implantar um modelo personalizado com o Amazon SageMaker, avaliá-lo em dados rotulados reservados, e monitorar a deriva após o lançamento" }
+  - { id: c, text: "Usar o Amazon Textract para extrair texto das fotos" }
+  - { id: d, text: "Usar o Comprehend para classificar os nomes de arquivo das fotos" }
+explanation:
+  correct: "Uma tarefa personalizada com dados rotulados proprietários é o caso de uso do SageMaker, com avaliação em dados reservados, e monitoramento de deriva em produção, como parte da implantação."
+  wrong:
+    a: "Rótulos genéricos não conseguem representar uma classe proprietária de defeito, definida pelos dados do fabricante."
+    c: "O Textract extrai texto e tabelas de documentos, e não a classificação visual de defeitos."
+    d: "A classificação no estilo sentimento de nomes de arquivo não inspeciona o conteúdo das fotos."

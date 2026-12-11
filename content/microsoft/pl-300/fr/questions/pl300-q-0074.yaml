@@ -1,0 +1,16 @@
+id: pl300-q-0074
+exam: pl-300
+lang: fr
+scenario: "Les influenceurs clés classent Category et Region comme les corrélats les plus forts d'une baisse des ventes. L'équipe veut annoncer la cause à la direction."
+question: "Quelle étape devrait précéder l'annonce ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Ajouter les champs comme segments et s'arrêter" }
+  - { id: b, text: "Envoyer par courriel la capture du classement sans contexte" }
+  - { id: c, text: "Publier le classement des influenceurs comme cause prouvée" }
+  - { id: d, text: "Confirmer les facteurs sur un graphique simple sous des filtres identiques et dimensionner l'effet" }
+explanation:
+  correct: "Les classements exploratoires suggèrent des hypothèses, si bien que confirmer sur un graphique simple avec des filtres concordants et des effets dimensionnés précède les conclusions."
+  wrong:
+    a: "Les segments seuls ne vérifient pas l'ampleur des facteurs."
+    b: "Une capture sans contexte invite à la lecture erronée que l'examen pénalise."
+    c: "L'association dans un visuel d'influenceurs n'est pas une causalité prouvée."

@@ -1,0 +1,16 @@
+id: pl300-q-0003
+exam: pl-300
+lang: de
+scenario: "Ein Ordner erhält pro Tag einen CSV-Export mit identischen Spalten. Der Bericht muss alle Dateien anhängen."
+question: "Welcher Verbindungsansatz passt zu dieser Quelle? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Live Connection zum Bericht der letzten Woche" }
+  - { id: b, text: "Web-Connector, der auf den Ordnerpfad zeigt" }
+  - { id: c, text: "Ordner-Connector, der die täglichen Dateien anhängt" }
+  - { id: d, text: "DirectQuery zu den CSV-Dateien" }
+explanation:
+  correct: "Ein Ordner-Connector liest Dateien aus einem stabilen Pfad und kann Exporte mit gleicher Form zu einer Tabelle anhängen."
+  wrong:
+    a: "Eine Live Connection verwendet ein semantisches Modell wieder, sie nimmt keine neuen Dateien auf."
+    b: "Ein Web-Connector ruft einen Web-Endpunkt ab, nicht einen lokalen Ordner mit Dateien."
+    d: "DirectQuery gilt für datenbankartige Quellen, nicht für das Anhängen von CSV-Dateien aus einem Ordner."

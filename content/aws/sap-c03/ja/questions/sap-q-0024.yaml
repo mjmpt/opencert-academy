@@ -1,0 +1,16 @@
+id: sap-q-0024
+exam: sap-c03
+lang: ja
+scenario: "Active Directory 統合 SMB 共有を持つ Windows ファイルサーバーを置き換えなければなりません。編集者はマネージド Windows ファイルセマンティクス、AWS ストレージへのバックアップ、自己管理ファイルサーバーなしを必要としています。"
+question: "プロトコル要件に合うマネージドサービスはどれですか？"
+options:
+  - { id: a, text: "Amazon FSx for Windows File Server" }
+  - { id: b, text: "編集者ワークステーション 1 台にマウントされた Amazon EBS ボリューム" }
+  - { id: c, text: "Windows ネットワーク共有として直接アクセスされる S3 オブジェクト" }
+  - { id: d, text: "より大きなインスタンスタイプで購入されたファイルサーバーを実行する EC2 インスタンス" }
+explanation:
+  correct: "FSx for Windows は、このプロトコル適合向けに Active Directory 統合と AWS バックアップ統合を持つマネージド SMB ファイルサービスを提供します。"
+  wrong:
+    b: "ブロックボリューム 1 つでは編集者向け共有 Windows ファイルサーバーとして対応できません。"
+    c: "S3 はオブジェクト API を持ち、ネイティブ SMB 共有セマンティクスを直接提示しません。"
+    d: "自己管理インスタンスは、要件が取り除く運用負担を保ちます。"

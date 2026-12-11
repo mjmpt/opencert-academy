@@ -1,0 +1,31 @@
+id: sscp-q-0079
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A plan promises four hour recovery, but no restore has ever been tested and dependencies such as identity order are unrecorded."
+question: "How should leadership judge the promise?"
+options:
+  - { id: a, text: "As stronger if objectives are tightened on paper" }
+  - { id: b, text: "As proven by vendor architecture diagrams" }
+  - { id: c, text: "As unproven until timed restore exercises with dependency order and owners succeed" }
+  - { id: d, text: "As acceptable because floods are rare" }
+answer: [c]
+explanation:
+  correct: "Recovery credibility requires tested restores, restore order, named declaration authority and evidence against objectives."
+  wrong:
+    a: "Tighter paper targets without capability widen the gap."
+    b: "Diagrams do not prove dependencies or timings in practice."
+    d: "Rarity does not validate an untested plan."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-12-10
+    expect: ["Contingency Planning Guide for Federal Information Systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

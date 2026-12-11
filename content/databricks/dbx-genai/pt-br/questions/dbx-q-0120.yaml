@@ -1,0 +1,16 @@
+id: dbx-q-0120
+exam: dbx-genai
+lang: pt-br
+scenario: "A equipe troca modelos de embedding e espera que vetores existentes continuem combinando com novas consultas."
+question: "O que acontece a vetores existentes quando o modelo de embedding muda?"
+options:
+  - { id: a, text: "Configure contagem, cadência de sincronização, capacidade de endpoint e direcionadores de custo juntos com trocas declaradas" }
+  - { id: b, text: "Copie uma configuração de tutorial inalterada depois que o corpus dobrar" }
+  - { id: c, text: "Prometa atualidade em tempo real sobre um padrão de sincronização noturno" }
+  - { id: d, text: "Corte filtros e colunas exigidos para reduzir a conta sem análise funcional" }
+explanation:
+  correct: "Contagem de embeddings, frequência de atualização, latência e custo interagem. Contagens vêm de volume de fragmentos e dimensão, padrões de sincronização combinam com cadência, capacidade protege orçamentos interativos e cada direcionador de custo, incluindo reconstruções, é listado."
+  wrong:
+    b: "Configurações de tutorial ignoram contagens, cadência e orçamentos atuais neste espaço de trabalho."
+    c: "Promessas de atualidade devem corresponder à janela de padrão de sincronização realmente configurada."
+    d: "Excluir função exigida não é configuração de custo, é corte de escopo."

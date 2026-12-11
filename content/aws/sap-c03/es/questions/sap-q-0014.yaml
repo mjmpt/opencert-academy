@@ -1,0 +1,16 @@
+id: sap-q-0014
+exam: sap-c03
+lang: es
+scenario: "Un equipo quiere sustituir el modelo Bedrock subyacente. Las afirmaciones comerciales sugieren mejor calidad, pero nadie ha medido el efecto en citas, rechazos ni salida dañina."
+question: "¿Cuál es el proceso correcto de promoción?"
+options:
+  - { id: a, text: "Promover de inmediato y supervisar quejas de usuarias durante una semana" }
+  - { id: b, text: "Ejecutar un conjunto fijo de evaluación que cubra casos de precisión, cita, rechazo y seguridad en staging, comparar con el actual, y conservar la configuración previa para reversión" }
+  - { id: c, text: "Preguntar al propio modelo qué versión prefiere" }
+  - { id: d, text: "Sustituir el modelo solo en el texto del prompt para que la reversión sea un cambio de documentación" }
+explanation:
+  correct: "Un conjunto fijo de evaluación vuelve medible el cambio de modelo, y conservar la configuración previa da una ruta probada de reversión."
+  wrong:
+    a: "La supervisión de quejas detecta daño después de que la clientela lo experimenta y carece de comparaciones controladas."
+    c: "La preferencia propia del modelo no es un método de evaluación."
+    d: "Cambiar el texto del prompt sin control de versiones aún carece de medición y de una reversión probada."

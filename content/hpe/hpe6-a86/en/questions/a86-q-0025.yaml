@@ -1,0 +1,31 @@
+id: a86-q-0025
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A design marks voice media with DSCP 46 and video with an assured forwarding class, while bulk backup traffic receives a scavenger class mark. The access switch must honour the scheme at its edge."
+question: "Which edge behaviour is correct?"
+options:
+  - { id: a, text: "Trust identified phone markings and remark or police PC traffic by policy at ingress" }
+  - { id: b, text: "Trust markings from every connected PC without restriction" }
+  - { id: c, text: "Mark all traffic best effort to keep the design simple" }
+  - { id: d, text: "Send voice traffic through the scavenger queue during backups" }
+answer: [a]
+explanation:
+  correct: "Edge policy trusts markings from managed phones and remarks or limits PC markings, preventing an ordinary host from claiming the voice queue."
+  wrong:
+    b: "Unrestricted trust lets any host or malware claim high priority treatment by marking its own traffic."
+    c: "Best effort treatment for every class removes the protection converged designs require."
+    d: "Voice media must avoid the scavenger class, which is intended to yield to all other traffic."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

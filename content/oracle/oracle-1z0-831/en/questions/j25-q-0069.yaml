@@ -1,0 +1,35 @@
+id: j25-q-0069
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-8.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A ReentrantLock guards a counter increment, and an exception thrown inside the guarded block leads to every later increment blocking forever."
+question: "What discipline was omitted from the lock usage?"
+options:
+  - { id: a, text: "Declaring the lock volatile so the exception path notices the held lock" }
+  - { id: b, text: "Using tryLock instead of lock for the increment itself" }
+  - { id: c, text: "Calling lock twice before incrementing, so the lock count matches nested entries" }
+  - { id: d, text: "Wrapping the guarded work in a finally block that performs the release, so the lock is freed on exception paths too" }
+answer: [d]
+explanation:
+  correct: "Explicit locks carry no automatic release on exception exit. Release in a finally block guarantees the lock is freed whether the guarded block completes, returns or throws, which prevents the permanent blockage the scenario describes."
+  wrong:
+    a: "Volatile governs visibility of the lock reference, not its hold count or release. An exception path that never releases leaves the lock held however visible the reference is."
+    b: "TryLock changes acquisition policy to non blocking attempts and would silently skip increments when contention occurs. The scenario needs guaranteed release of an acquired lock, which tryLock does not provide by itself."
+    c: "Reentrancy already permits reacquisition by the holding thread without a manual double lock rule. The defect is the missing release on the exception path, and doubling acquisition would worsen the imbalance."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html
+    title: "ReentrantLock (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["reentrant mutual exclusion lock"]
+  - url: https://docs.oracle.com/javase/tutorial/essential/concurrency/sync.html
+    title: "Synchronized Methods (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["synchronized methods"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

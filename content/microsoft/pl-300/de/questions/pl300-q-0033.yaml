@@ -1,0 +1,17 @@
+id: pl300-q-0033
+exam: pl-300
+lang: de
+scenario: "Ein langsamer Bericht zeigt Filter, die das ganze Modell durchqueren, nachdem überall bidirektionales Filtern eingeschaltet wurde, um ein Visual zu korrigieren."
+question: "Welche zwei Korrekturen sind angemessen? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Jeden verbleibenden bidirektionalen Filter für einen angegebenen Viele-zu-viele-Bedarf begründen" }
+  - { id: b, text: "Bidirektionales Filtern auf jeder Beziehung einschalten" }
+  - { id: c, text: "Dimensionstabellen durch flache Textspalten auf Fakten ersetzen" }
+  - { id: d, text: "Inaktive Beziehungen ausblenden, damit niemand sie sieht" }
+  - { id: e, text: "Beziehungen standardmäßig auf die Einzeldirektionalität von Dimension zu Fakt zurückführen" }
+explanation:
+  correct: "Einzeldirektionales Filtern ist die sichere Standardauswahl für den Stern, und bidirektionales Filtern sollte eine begründete Ausnahme statt einer pauschalen Einstellung sein."
+  wrong:
+    b: "Pauschales bidirektionales Filtern ist die Ursache der Ausbreitung über das ganze Modell."
+    c: "Textspalten auf Fakten geben die Filterpfade des Sterns auf."
+    d: "Beziehungen auszublenden verändert ihr Filterverhalten nicht."

@@ -1,0 +1,17 @@
+id: pl300-q-0038
+exam: pl-300
+lang: it
+scenario: "Un autore di report deve decidere tra una colonna archiviata e una misura per un nuovo totale."
+question: "Quali due affermazioni separano correttamente misure e colonne calcolate? (Ne scelga due.)"
+options:
+  - { id: a, text: "Le colonne calcolate rispondono a ogni cambio di slicer" }
+  - { id: b, text: "Le misure archiviano risultati per ogni riga nel modello" }
+  - { id: c, text: "Le colonne calcolate sono più economiche per grandi tabelle dei fatti" }
+  - { id: d, text: "Le colonne calcolate archiviano un valore per riga all'aggiornamento e ignorano gli slicer" }
+  - { id: e, text: "Le misure calcolano al momento della query entro il contesto di filtro corrente" }
+explanation:
+  correct: "Le colonne sono logica di riga archiviata, mentre le misure sono logica al momento della query entro il contesto di filtro senza risultati archiviati."
+  wrong:
+    a: "Le colonne archiviate non possono rispondere ai cambi di slicer."
+    b: "Le misure non archiviano risultati per riga."
+    c: "Le colonne archiviate aggiungono dimensione del modello e costo di aggiornamento su grandi fatti."

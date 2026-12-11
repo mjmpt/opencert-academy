@@ -1,0 +1,35 @@
+id: jncis-q-0001
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two PCs on the same access switch cannot reach each other, while both reach the file server. show ethernet-switching table lists the server MAC but neither PC MAC."
+question: "What does the missing PC entry most likely indicate?"
+options:
+  - { id: a, text: "The PCs frames are not being received or learned on their ingress VLAN" }
+  - { id: b, text: "The switch learned the PCs in a different forwarding domain" }
+  - { id: c, text: "The server is flooding traffic to the PCs" }
+  - { id: d, text: "The MAC table only stores destination addresses" }
+answer: [a]
+explanation:
+  correct: "The table stores source addresses learned on ingress. A missing source entry means frames from that PC are not arriving, are dropped before learning, or arrive in a different VLAN than expected."
+  wrong:
+    b: "Learning is per VLAN, and a wrong VLAN would still show the entry under that VLAN in the full table read."
+    c: "Flooding delivers to unknown destinations; the server path working does not explain missing PC sources."
+    d: "The table never learns destination entries, only sources seen on ingress."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
+    title: "Bridging and VLANs (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Ethernet switching table"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/layer-2-understanding.html
+    title: "Layer 2 Networking (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Layer 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

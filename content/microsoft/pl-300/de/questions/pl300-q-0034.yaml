@@ -1,0 +1,16 @@
+id: pl300-q-0034
+exam: pl-300
+lang: de
+scenario: "Neue Berichtautorinnen und Berichtautoren wählen immer wieder Hilfs-Schlüssespalten und Staging-Tabellen aus einem überladenen Feldbereich."
+question: "Welcher Schritt zur Modellfertigstellung hilft am meisten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Felder alphabetisch sortieren" }
+  - { id: b, text: "Die Staging-Tabellen als Berichte veröffentlichen" }
+  - { id: c, text: "Weitere Visuals hinzufügen, damit Autorinnen und Autoren auf der Seite bleiben" }
+  - { id: d, text: "Felder in Geschäftssprache umbenennen, Beschreibungen hinzufügen und Schlüssel und Helfer aus der Berichtsansicht ausblenden" }
+explanation:
+  correct: "Saubere Benennung, Beschreibungen und verborgene Interna machen den Feldbereich vertrauenswürdig und verringern die falsche Feldwahl."
+  wrong:
+    a: "Alphabetische Sortierung lässt kryptische Namen und Helfer sichtbar."
+    b: "Staging-Tabellen zu veröffentlichen exponiert Interna gegenüber Publika."
+    c: "Weitere Visuals beheben keine Fehler bei der Feldwahl."

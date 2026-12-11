@@ -1,0 +1,31 @@
+id: cpa-q-0106
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A derived class declares draw(int) while the base virtual is draw() with no parameters."
+question: "How does draw(int) relate to the base virtual draw() in derived scope?"
+options:
+  - { id: a, text: "It overrides the base function" }
+  - { id: b, text: "It hides base draw names in derived scope without overriding" }
+  - { id: c, text: "It is an overload selected by return type" }
+  - { id: d, text: "It makes the base function pure virtual" }
+answer: [b]
+explanation:
+  correct: "A same named derived declaration hides base overloads for derived lookup while not overriding the no parameter virtual signature."
+  wrong:
+    a: "An override must match the base parameter list; an added parameter makes this a different signature."
+    c: "Return type does not select overloads, and the parameter difference is what changes the declaration kind here."
+    d: "Purity is declared in the base with the pure specifier and is unaffected by a derived hiding declaration."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/virtual-functions
+    title: "Virtual Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["virtual function", "derived class"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

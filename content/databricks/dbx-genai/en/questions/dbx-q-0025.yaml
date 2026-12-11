@@ -1,0 +1,35 @@
+id: dbx-q-0025
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A candidate filter would delete a warning repeated in every procedure because each procedure needs it."
+question: "How should the filtering rule be refined to protect the repeated warning?"
+options:
+  - { id: a, text: "Instruct the model at prompt time to ignore menus, footers, and stale banners" }
+  - { id: b, text: "Delete every repeated line, including repeated safety warnings, without review" }
+  - { id: c, text: "Exclude whole documents whenever any boilerplate appears in them" }
+  - { id: d, text: "Remove corpus wide boilerplate and navigational content during preparation, with a removal log" }
+answer: [d]
+explanation:
+  correct: "Boilerplate pollutes embeddings, rankings, and citations before generation begins. Preparation filtering based on corpus wide repetition, verified by inspecting grouped removals, protects retrieval without prompt wishes."
+  wrong:
+    a: "Prompt instructions cannot undo rankings and embeddings altered by junk content."
+    b: "Blind repetition deletion removes legitimate repeated warnings along with true boilerplate."
+    c: "Whole document exclusion discards current knowledge because a footer repeats across pages."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag
+    title: "Build an unstructured data pipeline for RAG (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["unstructured data pipeline for RAG"]
+  - url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality
+    title: "AI Search retrieval quality guide (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Search retrieval quality guide", "metadata filtering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

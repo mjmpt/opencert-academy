@@ -1,0 +1,31 @@
+id: pde-q-0066
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Terraform state sits in a repository on laptops. Collaborators overwrite plans and a force destroy nearly deletes a shared bucket."
+question: "How should state be handled?"
+options:
+  - { id: a, text: "Commit encrypted looking state files to git for collaboration" }
+  - { id: b, text: "Store state remotely in Cloud Storage with locking and restricted access, and protect buckets from force destroy in shared modules" }
+  - { id: c, text: "Keep one personal state file per engineer indefinitely" }
+  - { id: d, text: "Delete state after every apply and rediscover resources" }
+answer: [b]
+explanation:
+  correct: "Remote locked, access controlled state is the shared source of truth, and destructive defaults stay off shared resources."
+  wrong:
+    a: "Repositories copy sensitive state widely and invite collisions."
+    c: "Per engineer state forks reality."
+    d: "Deleting state orphans real resources from management."
+sources:
+  - url: https://cloud.google.com/docs/terraform/terraform-overview
+    title: "Terraform on Google Cloud overview"
+    checked: 2026-12-10
+    expect: ["Terraform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0013
+exam: pl-300
+lang: zh-hans
+scenario: "金额带货币符号和千位分隔符到达，SUM 度量值返回空白。"
+question: "补全 Power Query 想法：用 M 函数 ____ 先删除符号再把文本解析为数字。"
+options:
+  - { id: a, text: "Table.RemoveColumns" }
+  - { id: b, text: "List.Remove" }
+  - { id: c, text: "Number.FromText" }
+  - { id: d, text: "Text.Remove" }
+explanation:
+  correct: "Text.Remove 剥离货币符号和分隔符，使后续数字转换得以成功。"
+  wrong:
+    a: "Table.RemoveColumns 删除整列，而不是值内的字符。"
+    b: "List.Remove 删除列表项，而不是文本中的字符。"
+    c: "Number.FromText 转换文本，但不会先删除符号。"

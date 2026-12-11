@@ -1,0 +1,31 @@
+id: sscp-q-0131
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A laptop containing client exports is stolen. It may reconnect later, and custodian notification was delayed a day."
+question: "Which response sequence is most complete?"
+options:
+  - { id: a, text: "Ask the thief network to return it" }
+  - { id: b, text: "Wait for wipe confirmation as the only action" }
+  - { id: c, text: "Notify promptly, revoke sessions and certificates, assess data class and encryption, queue lock or wipe and monitor sign ins" }
+  - { id: d, text: "Buy a replacement and close the ticket" }
+answer: [c]
+explanation:
+  correct: "Loss response combines timely revocation and exposure assessment with device commands that may depend on reconnection."
+  wrong:
+    a: "Appeals are not a containment control."
+    b: "Wipe alone ignores exposed credentials and delayed notification harm."
+    d: "Replacement does not contain account or data exposure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Malware Incident Prevention and Handling for Desktops and Laptops"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

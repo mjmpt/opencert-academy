@@ -1,0 +1,31 @@
+id: encor-q-0111
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payload parses as JSON successfully but the API rejects it because a required interface name leaf is absent. The team debates whether the syntax or the model failed."
+question: "Which classification is correct?"
+options:
+  - { id: a, text: "Syntax failed because every API rejection is a JSON grammar error" }
+  - { id: b, text: "PAT translation altered the payload because numeric fields were unquoted" }
+  - { id: c, text: "RESTCONF transport failed because HTTPS payloads cannot carry required leaves" }
+  - { id: d, text: "Syntax passed, and model validation rejected a semantically incomplete resource instance" }
+answer: [d]
+explanation:
+  correct: "Parsing success proves JSON grammar validity. Required leaf absence is a model validation fault handled after syntax acceptance."
+  wrong:
+    a: "API rejections include both syntax and model families. Parser success separates them."
+    b: "Address translation is a network path function. It does not remove modeled leaves from payloads."
+    c: "HTTPS transport carried the payload. The fault is resource completeness against the model."
+sources:
+  - url: https://docs.python.org/3/library/json.html
+    title: "Python json module documentation"
+    checked: 2026-12-10
+    expect: ["JSON"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

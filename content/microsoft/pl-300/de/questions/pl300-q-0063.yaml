@@ -1,0 +1,16 @@
+id: pl300-q-0063
+exam: pl-300
+lang: de
+scenario: "Benutzer klicken eine Kundin oder einen Kunden in einem Übersichtsdiagramm an und benötigen die Auftragspositionen nur für diese Person auf einer Detailseite."
+question: "Welche Konfiguration liefert dieses Verhalten? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Eine konstante Linie bei der Kundengesamtsumme" }
+  - { id: b, text: "Ein Lesezeichen namens Customer Detail" }
+  - { id: c, text: "Eine Drillthrough-Seite mit einem Drillthrough-Filter auf Customer" }
+  - { id: d, text: "Ein synchronisierter Slicer über alle Seiten" }
+explanation:
+  correct: "Drillthrough trägt die angeklickte Kundin oder den angeklickten Kunden als Filterkontext in die Detailseite, wo der konfigurierte Filter jedes Visual begrenzt."
+  wrong:
+    a: "Referenzlinien navigieren nicht und filtern keine Detailseiten."
+    b: "Lesezeichen spielen gespeicherte Seitenzustände ab statt des Kontexts eines angeklickten Elements."
+    d: "Synchronisierte Slicer teilen eine Auswahl, tragen aber kein angeklicktes Element in Details."

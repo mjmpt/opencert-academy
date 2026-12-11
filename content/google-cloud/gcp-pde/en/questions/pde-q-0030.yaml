@@ -1,0 +1,31 @@
+id: pde-q-0030
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Nobody can say which code version produced Tuesday numbers or redeploy it during an incident."
+question: "What deployment practice fixes traceability and rollback?"
+options:
+  - { id: a, text: "Rebuild from a developer laptop during the incident" }
+  - { id: b, text: "Version immutable artifacts in continuous integration and promote the tested artifact across environments" }
+  - { id: c, text: "Keep production edits undocumented for speed" }
+  - { id: d, text: "Store the only copy of code on the production server" }
+answer: [b]
+explanation:
+  correct: "Immutable versioned artifacts tie outputs to exact code and redeploy identically for rollback."
+  wrong:
+    a: "Laptop rebuilds are untested and may not match the tested artifact."
+    c: "Undocumented edits destroy provenance by design."
+    d: "Server only code is inaccessible, unauditable, and fragile."
+sources:
+  - url: https://cloud.google.com/build/docs/overview
+    title: "Cloud Build overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Build"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

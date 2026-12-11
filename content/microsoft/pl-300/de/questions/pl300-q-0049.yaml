@@ -1,0 +1,16 @@
+id: pl300-q-0049
+exam: pl-300
+lang: de
+scenario: "Ein DirectQuery-Bericht wird langsamer, während Benutzer neue Drillpfade erkunden. Wiederholte Abfragen verlangen Tagessummen nach Produkt."
+question: "Welche Optimierung passt zum Muster? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Weitere berechnete Spalten auf der Faktentabelle" }
+  - { id: b, text: "Personal-Gateway-Modus auf einem Laptop" }
+  - { id: c, text: "Lesezeichen für jeden Drillpfad" }
+  - { id: d, text: "Aggregationen auf der Granularität täglicher Produktsummen, sodass Abfragen aus Übersichten antworten" }
+explanation:
+  correct: "Aggregationen fassen wiederholte Abfragen auf einer gröberen Granularität vor zusammen und beantworten übliche Drillpfade, ohne jedes Mal die Details zu scannen."
+  wrong:
+    a: "Berechnete Spalten fügen gespeicherte Details hinzu und fassen DirectQuery-Abfragen nicht zusammen."
+    b: "Der Gateway-Modus verändert die Ökonomie der Abfragegranularität nicht."
+    c: "Lesezeichen präsentieren gespeicherte Zustände, statt Quellabfragen zu beschleunigen."

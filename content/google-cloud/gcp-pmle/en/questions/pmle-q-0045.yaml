@@ -1,0 +1,35 @@
+id: pmle-q-0045
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A GPU shape offers many accelerators but little host memory, and the job starves during data loading."
+question: "How should the shape choice be reviewed?"
+options:
+  - { id: a, text: "Accelerator count is the only variable that matters" }
+  - { id: b, text: "Raise the learning rate to compensate" }
+  - { id: c, text: "Remove checkpoints and retry" }
+  - { id: d, text: "Balance accelerator, host memory and input workers against the profile" }
+answer: [d]
+explanation:
+  correct: "Machine shape selection must fit the whole profile, including host resources feeding the accelerators."
+  wrong:
+    a: "Starved accelerators waste the expensive part of the shape."
+    b: "Optimisation settings do not fix memory and input imbalance."
+    c: "Retry policy does not supply host memory or input throughput."
+sources:
+  - url: https://docs.cloud.google.com/compute/docs/gpus
+    title: "GPU machine types (Compute Engine)"
+    checked: 2026-12-10
+    expect: ["GPU machine types"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training
+    title: "Distributed training (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Distributed training"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

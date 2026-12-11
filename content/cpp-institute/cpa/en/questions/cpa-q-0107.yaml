@@ -1,0 +1,31 @@
+id: cpa-q-0107
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A derived heap object is deleted through a base pointer in a polymorphic hierarchy."
+question: "Which base declaration guarantees the derived destructor part runs during that delete?"
+options:
+  - { id: a, text: "A virtual destructor in the base" }
+  - { id: b, text: "A pure virtual letter function in the base" }
+  - { id: c, text: "A const letter function in the base" }
+  - { id: d, text: "An explicit constructor in the base" }
+answer: [a]
+explanation:
+  correct: "Virtual destruction dispatches cleanup to the dynamic derived type first, then chains to the base destructor part."
+  wrong:
+    b: "Pure virtual operations affect instantiation and dispatch of that operation, not destructor chaining on delete."
+    c: "Const qualification governs read access in member bodies and does not select destructor behaviour."
+    d: "Explicitness governs conversion initialisation and has no role in destruction dispatch."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/virtual-functions
+    title: "Virtual Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["virtual function", "derived class"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

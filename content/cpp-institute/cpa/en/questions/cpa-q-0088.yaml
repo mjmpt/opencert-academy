@@ -1,0 +1,31 @@
+id: cpa-q-0088
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A counter class places its count member in the private section."
+question: "Which code outside the class can legally read the count member directly?"
+options:
+  - { id: a, text: "Any function in the same file" }
+  - { id: b, text: "A derived class member function" }
+  - { id: c, text: "Only member functions and declared friends" }
+  - { id: d, text: "Main after constructing an object" }
+answer: [c]
+explanation:
+  correct: "Private access is limited to the class own member functions and explicitly declared friends."
+  wrong:
+    a: "File proximity grants no access; only members, friends, and the public interface reach private members."
+    b: "Private base members remain inaccessible to derived classes under every inheritance specifier."
+    d: "Constructing an object does not extend access to its private section."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
+    title: "Constructors (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["member initializer list", "explicit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0003
+exam: pl-300
+lang: it
+scenario: "Una cartella riceve un'esportazione CSV al giorno con colonne identiche. Il report deve aggiungere tutti i file."
+question: "Quale approccio di connessione si conviene a questa origine? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Connessione live al report della scorsa settimana" }
+  - { id: b, text: "Connettore web puntato al percorso della cartella" }
+  - { id: c, text: "Connettore per cartelle che aggiunge i file giornalieri" }
+  - { id: d, text: "DirectQuery sui file CSV" }
+explanation:
+  correct: "Un connettore per cartelle legge i file da un percorso stabile e può aggiungere esportazioni con la stessa forma in un'unica tabella."
+  wrong:
+    a: "La connessione live riusa un modello semantico, non ingerisce nuovi file."
+    b: "Un connettore web recupera un endpoint web, non una cartella locale di file."
+    d: "DirectQuery si applica a origini in stile database, non ad aggiunte di CSV in cartella."

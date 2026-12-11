@@ -1,0 +1,16 @@
+id: jsa-q-0060
+exam: jsa
+lang: es
+scenario: "Un auxiliar asíncrono espera un título resuelto y lo imprime."
+question: "El código ejecuta `(async () => { const v = await Promise.resolve(\"ready\"); console.log(v); })();` El texto impreso es ____."
+options:
+  - { id: a, text: "undefined" }
+  - { id: b, text: "Promise" }
+  - { id: c, text: "v" }
+  - { id: d, text: "ready" }
+explanation:
+  correct: "Esperar una promesa cumplida da su valor, aquí la cadena `ready`, que se imprime después."
+  wrong:
+    a: "El valor esperado está definido, así que no es undefined."
+    b: "El texto impreso es el valor resuelto, no el nombre del constructor."
+    c: "La variable guarda el valor; imprimirla muestra el valor."

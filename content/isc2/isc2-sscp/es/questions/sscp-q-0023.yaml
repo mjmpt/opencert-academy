@@ -1,0 +1,16 @@
+id: sscp-q-0023
+exam: isc2-sscp
+lang: es
+scenario: "Un cambio se implementa y las personas usuarias dicen que todo se siente normal, pero nadie comprueba las señales acordadas de éxito ni actualiza los diagramas."
+question: "¿Cómo debe tratarse el cambio?"
+options:
+  - { id: a, text: "Repítalo de inmediato con un segundo cambio sin registrar" }
+  - { id: b, text: "Ciérrelo con éxito en la implementación" }
+  - { id: c, text: "Inacabado hasta verificar contra la intención y actualizar los registros en el cierre" }
+  - { id: d, text: "Reviertarlo automáticamente porque la verificación fue informal" }
+explanation:
+  correct: "La verificación mediante comprobaciones nombradas y las actualizaciones de cierre convierten la implementación en un cambio controlado completado."
+  wrong:
+    a: "Repetir cambios sin registrar compone la deriva y el riesgo."
+    b: "Sentirse normal no es evidencia de que se alcanzó el estado previsto y solo ese estado."
+    d: "La reversión automática desperdicia un cambio posiblemente correcto e ignora los deberes de verificación."

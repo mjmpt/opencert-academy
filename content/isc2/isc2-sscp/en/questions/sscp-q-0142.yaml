@@ -1,0 +1,31 @@
+id: sscp-q-0142
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Years of powered off test machines and production snapshots sit unowned on shared storage with sensitive client data."
+question: "Which lifecycle controls are needed?"
+options:
+  - { id: a, text: "Clone snapshots to more clients" }
+  - { id: b, text: "Disable host patching to preserve snapshots" }
+  - { id: c, text: "Keep all snapshots indefinitely for safety" }
+  - { id: d, text: "Inventory owners, classify snapshots as data copies, encrypt, retain briefly and delete with evidence" }
+answer: [d]
+explanation:
+  correct: "Guests and snapshots are data bearing assets needing ownership, protection, retention limits and verified deletion."
+  wrong:
+    a: "Cloning spreads sensitive copies without authority."
+    b: "Skipping host patches increases escape risk."
+    c: "Indefinite copies multiply exposure and stale secrets."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/125/b/final
+    title: "NIST SP 800-125B, Secure Virtual Network Configuration for VM Protection (NIST)"
+    checked: 2026-12-10
+    expect: ["Secure Virtual Network Configuration for Virtual Machine (VM) Protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

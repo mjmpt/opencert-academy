@@ -1,0 +1,31 @@
+id: sscp-q-0119
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Staff laptops auto join a lookalike network with a stronger signal, presenting credentials prompts that harvest sign in attempts."
+question: "Which client policy defence fits?"
+options:
+  - { id: a, text: "Guest network renaming only" }
+  - { id: b, text: "Shorter staff passphrases" }
+  - { id: c, text: "Refuse open and unauthenticated lookalike networks, preferring validated enterprise authentication" }
+  - { id: d, text: "Stronger car park signal blocking" }
+answer: [c]
+explanation:
+  correct: "Clients must validate the authenticated network identity instead of joining familiar names by signal strength."
+  wrong:
+    a: "Renaming guests does not stop evil twin impersonation."
+    b: "Shorter shared secrets worsen authentication."
+    d: "Blocking signal physically is impractical and not the client control."
+sources:
+  - url: https://standards.ieee.org/ieee/802.11/7028/
+    title: "IEEE 802.11, Wireless LAN (IEEE)"
+    checked: 2026-12-10
+    expect: ["802.11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

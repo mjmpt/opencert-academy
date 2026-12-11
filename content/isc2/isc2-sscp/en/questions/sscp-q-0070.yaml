@@ -1,0 +1,31 @@
+id: sscp-q-0070
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After containment, hosts are rebuilt but no entry point or persistence hunt is done. Encrypted files stop for a day, then reappear."
+question: "Which lifecycle error explains recurrence?"
+options:
+  - { id: a, text: "Backups were tested in a lab" }
+  - { id: b, text: "Severity was declared formally" }
+  - { id: c, text: "Recovery happened before eradication of cause and persistence" }
+  - { id: d, text: "Communication updates were too frequent" }
+answer: [c]
+explanation:
+  correct: "Restoring service before removing cause and persistence allows reinfection from surviving access."
+  wrong:
+    a: "Lab backup tests support recovery rather than causing reinfection."
+    b: "Declaration enables authority and does not cause recurrence."
+    d: "Update frequency does not cause malware recurrence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    title: "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)"
+    checked: 2026-12-10
+    expect: ["Computer Security Incident Handling Guide"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

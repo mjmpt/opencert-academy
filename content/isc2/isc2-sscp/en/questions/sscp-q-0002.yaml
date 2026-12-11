@@ -1,0 +1,31 @@
+id: sscp-q-0002
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a supplier tender, a vendor offers the evaluator paid travel and asks for a high score before scoring begins."
+question: "What should the evaluator do first?"
+options:
+  - { id: a, text: "Disclose the offer, decline it, and step back from scoring" }
+  - { id: b, text: "Tell competitors about the offer to warn them informally" }
+  - { id: c, text: "Score honestly and silently keep the travel offer" }
+  - { id: d, text: "Accept the travel because scoring will stay honest" }
+answer: [a]
+explanation:
+  correct: "A conflict must be disclosed early so the employer can reassign or supervise scoring, and benefits tied to the outcome must not be accepted."
+  wrong:
+    b: "Informal warnings do not create the formal record or remove the evaluator from the conflict."
+    c: "Silent acceptance leaves the conflict able to influence scoring and hides it from the employer."
+    d: "Accepting travel during scoring creates the appearance and risk of paid favour."
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics (ISC2)"
+    checked: 2026-12-10
+    expect: ["Code of Ethics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

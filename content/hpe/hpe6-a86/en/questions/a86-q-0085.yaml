@@ -1,0 +1,31 @@
+id: a86-q-0085
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A firmware release must reach thirty switches. The release is new to the estate and the change window is two hours."
+question: "Which rollout pattern is correct?"
+options:
+  - { id: a, text: "Checkpoint all targets, stage the release on one switch, validate, then roll to the fleet with rollback ready" }
+  - { id: b, text: "Patch all thirty at once and verify afterwards if time remains" }
+  - { id: c, text: "Patch during lessons without checkpoints to save time" }
+  - { id: d, text: "Standardise on the newest release number for every family without checking release trains" }
+answer: [a]
+explanation:
+  correct: "Staged patching with checkpoints and validation on one switch first proves the release before fleet exposure, with rollback ready within the window."
+  wrong:
+    b: "Simultaneous fleet change converts a release defect into an estate outage."
+    c: "Uncheckpointed production change during lessons removes both safety and proof."
+    d: "Release trains differ by family and require per family targets from release notes."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

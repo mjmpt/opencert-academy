@@ -1,0 +1,35 @@
+id: genl-q-0037
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A slide shows a two percent retrieval gap as a dramatic collapse because the bar axis starts at eighty percent. The underlying analysis is sound."
+question: "What is the visualisation fault and fix?"
+options:
+  - { id: a, text: "A missing logo, fixed by adding branding to the slide corner" }
+  - { id: b, text: "A misleading truncated bar axis, fixed by starting bars at zero with counts and the overall rate shown" }
+  - { id: c, text: "A colour choice fault, fixed by using brighter colours for the larger bar" }
+  - { id: d, text: "A line chart fault, fixed by converting the bars into a trend line" }
+answer: [b]
+explanation:
+  correct: "Bars encode length from zero, so truncated axes manufacture differences and must be rebuilt honestly."
+  wrong:
+    a: "Branding has no bearing on whether the encoded lengths misrepresent the values."
+    c: "Colour emphasis cannot repair a false length encoding."
+    d: "The data are categorical comparisons, so a trend line would misstate the claim type."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

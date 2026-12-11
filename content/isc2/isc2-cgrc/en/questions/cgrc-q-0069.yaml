@@ -1,0 +1,31 @@
+id: cgrc-q-0069
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A timed mock evidence request takes nine days and fails for three sampled controls stored with departed staff. The audit is next month. What is the correct program response?"
+question: "How should failed mock retrieval be handled?"
+options:
+  - { id: a, text: "Log misses as corrective actions fixing indexing, ownership and metadata before the audit" }
+  - { id: b, text: "Hide misses from leadership" }
+  - { id: c, text: "Ask assessors for more time preemptively" }
+  - { id: d, text: "Backfill artifacts without provenance" }
+answer: [a]
+explanation:
+  correct: "Mock misses are free findings. Corrective action on retrieval discipline prevents expanded sampling and credibility loss with customers."
+  wrong:
+    b: "Concealment converts fixable gaps into integrity risk."
+    c: "Preemptive delay requests signal unpreparedness."
+    d: "Backfilled records without provenance repeat the backdating failure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

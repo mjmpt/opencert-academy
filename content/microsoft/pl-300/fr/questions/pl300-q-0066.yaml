@@ -1,0 +1,16 @@
+id: pl300-q-0066
+exam: pl-300
+lang: fr
+scenario: "Après un renommage de mesure, un visuel piloté par paramètre échoue silencieusement. La définition du paramètre pointe toujours vers l'ancien nom de mesure."
+question: "Quelle est la cause et la correction ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "La page a besoin d'une mise en page téléphone" }
+  - { id: b, text: "Les filtres ont besoin d'une propagation bidirectionnelle" }
+  - { id: c, text: "Le segment a besoin d'être synchronisé vers plus de pages" }
+  - { id: d, text: "Les références NAMEOF dans le paramètre pointent vers la mesure renommée, si bien qu'il faut mettre à jour le DAX du paramètre" }
+explanation:
+  correct: "Les paramètres de champ référencent de vrais champs par NAMEOF, si bien que les renommages exigent la mise à jour de la définition du paramètre."
+  wrong:
+    a: "La mise en page ne corrige pas les liaisons de noms de mesures."
+    b: "La direction des filtres ne met pas à jour les références du paramètre."
+    c: "La portée de synchronisation ne répare pas les références de champs brisées."

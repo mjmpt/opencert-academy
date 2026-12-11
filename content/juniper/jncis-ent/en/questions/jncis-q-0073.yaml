@@ -1,0 +1,31 @@
+id: jncis-q-0073
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-8.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A GRE tunnel interface remains up after the far router powers off. Counters show no traffic, and no keepalives are configured on Junos."
+question: "Which configuration restores dead peer detection?"
+options:
+  - { id: a, text: "Set protocols oam gre tunnel interface with keepalive-time and hold-time, hold at least twice keepalive" }
+  - { id: b, text: "Raise the inner /30 MTU to 9000" }
+  - { id: c, text: "Add a static route through the tunnel" }
+  - { id: d, text: "Enable OSPF stub on the underlay" }
+answer: [a]
+explanation:
+  correct: "GRE tunnel interfaces stay up without peer detection. Junos keepalive configuration under protocols oam gre tunnel sends keepalives and marks the interface down when hold time expires, with hold at least twice the keepalive interval."
+  wrong:
+    b: "MTU size does not create liveness detection."
+    c: "A static route through a dead tunnel still forwards into silence."
+    d: "Stub areas concern OSPF flooding scope, not GRE peer liveness."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-encryption/topics/topic-map/configuring-gre-tunnel-interfaces.html
+    title: "Configuring GRE Tunnel Interfaces (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Configuring GRE Tunnel Interfaces"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

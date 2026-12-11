@@ -1,0 +1,16 @@
+id: sap-q-0102
+exam: sap-c03
+lang: pt-br
+scenario: "Um serviço precisa de comparação completa de ambientes antes que o tráfego se mova, com retorno instantâneo ao ambiente anterior se a validação falhar."
+question: "Qual estratégia de implantação corresponde a este requisito?"
+options:
+  - { id: a, text: "Implantação azul-verde, com troca de tráfego entre ambientes completos e reversão por troca de volta" }
+  - { id: b, text: "Implantação canário, deslocando um por cento por hora" }
+  - { id: c, text: "Substituição progressiva de instâncias atrás do balanceador de carga" }
+  - { id: d, text: "Upload no lugar ao servidor, durante uma janela de manutenção" }
+explanation:
+  correct: "O azul-verde mantém ambientes antigos e novos completos, então a validação pode compará-los, e a reversão é uma decisão de tráfego."
+  wrong:
+    b: "O canário desloca percentuais de um ambiente, em vez de comparar ambientes completos."
+    c: "A substituição progressiva mistura versões, sem um ambiente anterior ocioso para trocar de volta."
+    d: "O upload no lugar não deixa ambiente anterior, para reversão instantânea."

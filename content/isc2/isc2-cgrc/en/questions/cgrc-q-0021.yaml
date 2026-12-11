@@ -1,0 +1,31 @@
+id: cgrc-q-0021
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Sales material implies an ISO certificate for the managed hosting service covers the whole company including consulting staff. What defect is present?"
+question: "What defect does the sales claim create?"
+options:
+  - { id: a, text: "Certification is claimed beyond its stated scope" }
+  - { id: b, text: "Effective use of a company wide logo" }
+  - { id: c, text: "Stronger marketing than competitors" }
+  - { id: d, text: "Proof that scope statements are optional" }
+answer: [a]
+explanation:
+  correct: "Certificates cover their stated management system scope only. Broader claims misrepresent what was certified and create customer reliance risk."
+  wrong:
+    b: "Logo use does not expand certified scope."
+    c: "Marketing strength does not change certification truth."
+    d: "Scope statements define the reliance customers may place."
+sources:
+  - url: https://www.cisecurity.org/controls/v8
+    title: "CIS Critical Security Controls Version 8 (CIS)"
+    checked: 2026-12-10
+    expect: ["cis controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

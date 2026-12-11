@@ -1,0 +1,16 @@
+id: sap-q-0031
+exam: sap-c03
+lang: zh-hans
+scenario: "SaaS 提供商须向许多账户消费者 VPC 私有提供其应用，两端无互联网暴露，无需消费者经中心路由。"
+question: "哪机制提供私有提供者与消费者访问？"
+options:
+  - { id: a, text: "消费者 VPC 中 AWS PrivateLink 接口端点指向提供者端点服务" }
+  - { id: b, text: "SaaS 应用网关 VPC 端点" }
+  - { id: c, text: "每消费者直连提供者生产 VPC 对等连接，宽松路由" }
+  - { id: d, text: "公共 HTTPS 端点带长期 API 密钥" }
+explanation:
+  correct: "PrivateLink 在消费者 VPC 创建到提供者服务的端点网卡，经 AWS 主干，带端点策略控制，无中心路由。"
+  wrong:
+    b: "网关端点只经路由表服务 S3 和 DynamoDB，而非任意提供者服务。"
+    c: "全对等网状授远超一服务网络可达，扩展差。"
+    d: "带密钥公共端点把服务暴露需求禁止的互联网路径。"

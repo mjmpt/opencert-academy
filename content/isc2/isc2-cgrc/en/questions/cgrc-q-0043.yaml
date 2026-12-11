@@ -1,0 +1,31 @@
+id: cgrc-q-0043
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Transit drivers share depot terminals with gloves and fast turnarounds. Literal office settings would break operation and invite workarounds. What is the correct selection approach?"
+question: "How should shared terminal controls be selected?"
+options:
+  - { id: a, text: "Implement office settings literally everywhere" }
+  - { id: b, text: "Disable session controls on terminals" }
+  - { id: c, text: "Tailor baseline parameters for shared use with compensating measures recorded" }
+  - { id: d, text: "Start selection from a blank page" }
+answer: [c]
+explanation:
+  correct: "Baseline intent survives through parameter tailoring for operating context. Literal settings that operations cannot sustain produce bypass instead of security."
+  wrong:
+    a: "Literal rollout ignores context the tailoring process exists for."
+    b: "Disabling abandons accountability the baseline requires."
+    d: "Blank page selection invites baseline omissions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/b/final
+    title: "SP 800-53B, Control Baselines for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["baselines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

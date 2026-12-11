@@ -1,0 +1,31 @@
+id: cgrc-q-0094
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Owners dispute facts vigorously on two findings while accepting five, using argument to postpone ownership of the accepted items. What sequencing error appears?"
+question: "What must be separated before response planning?"
+options:
+  - { id: a, text: "Severity debate from planning" }
+  - { id: b, text: "Factual adjudication from risk response planning" }
+  - { id: c, text: "Procurement from milestones" }
+  - { id: d, text: "Reporting from verification" }
+answer: [b]
+explanation:
+  correct: "Adjudication freezes what happened. Response planning then decides corrections and residual risk for agreed facts without relitigating them."
+  wrong:
+    a: "Severity follows established facts in this sequence."
+    c: "Dependencies matter inside plans, not as delay tactics."
+    d: "Verification closes plans after responses operate."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

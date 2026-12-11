@@ -1,0 +1,16 @@
+id: dbx-q-0106
+exam: dbx-genai
+lang: pt-br
+scenario: "Consultas retornam cada coluna em profundidade ilimitada e prompts estouram."
+question: "Qual disciplina de consulta protege melhor orçamento de prompt e direitos de quem chama?"
+options:
+  - { id: a, text: "Compute similaridade na memória do notebook sobre cada fragmento em cada pergunta" }
+  - { id: b, text: "Crie um índice com chaves adivinhadas e nenhum comportamento de sincronização para mudanças na origem" }
+  - { id: c, text: "Consulte sem filtros, disciplina de colunas ou profundidade medida de resultados" }
+  - { id: d, text: "Crie um índice Delta Sync gerenciado sobre a tabela governada de fragmentos e consulte com filtros e colunas" }
+explanation:
+  correct: "AI Search, anteriormente Vector Search, serve índices gerenciados sobre tabelas governadas. Parâmetros de criação vinculam origem, chaves, embeddings e sincronização, enquanto parâmetros de consulta expressam filtros, colunas e profundidade em tempo de execução."
+  wrong:
+    a: "Matemática em notebook não tem endpoint servido, caminho de sincronização nem história de escala conforme o corpus cresce."
+    b: "Chaves adivinhadas e escolhas de sincronização produzem recuperação obsoleta e duplicada após atualizações."
+    c: "Consultas amplas sem filtro desperdiçam orçamento e podem vazar evidência fora dos direitos de quem chama."

@@ -1,0 +1,16 @@
+id: jsa-q-0058
+exam: jsa
+lang: es
+scenario: "Una cadena con fetch debe limpiar un indicador de carga tanto si la solicitud tiene éxito como si falla."
+question: "¿Qué manejador corre en ambos resultados?"
+options:
+  - { id: a, text: "`catch` solo, que también corre en éxito" }
+  - { id: b, text: "`finally`" }
+  - { id: c, text: "`then` solo, que también corre en fallo sin un manejador de rechazo" }
+  - { id: d, text: "Una sentencia `return` dentro de `then`" }
+explanation:
+  correct: "`finally` corre tras cumplimiento o rechazo y se usa para limpieza."
+  wrong:
+    a: "`catch` corre solo en rechazo."
+    c: "`then` con un manejador de cumplimiento no corre ante un rechazo salvo que el rechazo se propague."
+    d: "Devolver dentro de `then` no crea un manejador de limpieza."

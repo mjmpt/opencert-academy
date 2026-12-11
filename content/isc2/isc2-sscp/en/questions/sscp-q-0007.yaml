@@ -1,0 +1,31 @@
+id: sscp-q-0007
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An attacker gets through a misconfigured web filter, yet host permissions block database access and monitoring alerts responders within minutes."
+question: "Which concept does this layered outcome illustrate?"
+options:
+  - { id: a, text: "Risk transfer because damage stayed small" }
+  - { id: b, text: "A single control removing the need for others" }
+  - { id: c, text: "Defense in depth with independent preventive, access and detective layers" }
+  - { id: d, text: "Security through obscurity because the database stayed hidden" }
+answer: [c]
+explanation:
+  correct: "Independent layers each stopped or revealed a different stage, so one filter failure did not become full compromise."
+  wrong:
+    a: "No insurer or contract transferred the consequence in this scenario."
+    b: "No single control succeeded alone, and the remaining layers show why layering matters."
+    d: "Obscurity played no stated role, and permissions plus monitoring did the work."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/confidentiality
+    title: "NIST glossary, confidentiality (NIST)"
+    checked: 2026-12-10
+    expect: ["confidentiality"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

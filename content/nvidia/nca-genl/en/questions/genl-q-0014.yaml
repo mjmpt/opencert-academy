@@ -1,0 +1,35 @@
+id: genl-q-0014
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team tunes prompts and thresholds against its only test file for weeks, then reports the final test score as evidence of quality to a steering group."
+question: "What is wrong with this evidence?"
+options:
+  - { id: a, text: "Nothing is wrong because test scores improve as tuning continues" }
+  - { id: b, text: "The set was too large, so cross validation should have replaced it entirely" }
+  - { id: c, text: "Thresholds should have been chosen by the highest scoring model vendor" }
+  - { id: d, text: "The test set was contaminated by repeated tuning decisions, so its score describes the tuning process rather than expected performance on fresh data" }
+answer: [d]
+explanation:
+  correct: "Using the test set for choices turns it into training data, leaving no untouched estimate for the steering group."
+  wrong:
+    a: "Score improvement under repeated peeking is expected and does not prove generalisation to fresh cases."
+    b: "Set size is not the defect, and cross validation on the same contaminated choices would not restore honesty."
+    c: "Vendor preference does not repair contaminated evaluation, and thresholds belong to the error cost analysis."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

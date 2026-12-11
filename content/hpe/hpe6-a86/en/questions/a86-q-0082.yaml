@@ -1,0 +1,31 @@
+id: a86-q-0082
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a switch reboot, local evidence needed for the outage timeline is gone. The monitoring collector across the site retained the same period from forwarded logs."
+question: "Which practice would have preserved switch evidence by design?"
+options:
+  - { id: a, text: "Logging only to the local buffer with short retention" }
+  - { id: b, text: "Forwarding logs off the device to a collector with synchronised time" }
+  - { id: c, text: "Disabling logs during business hours" }
+  - { id: d, text: "Manually copying clocks from memory at installation" }
+answer: [b]
+explanation:
+  correct: "Forwarded logs with common NTP time survive reboots and correlate across devices, preserving the timeline evidence that local buffers lose."
+  wrong:
+    a: "Local only buffers evaporate on reboot exactly when the timeline is needed."
+    c: "Disabling logs removes evidence by policy."
+    d: "Manual clock setting drifts and still keeps evidence hostage to device survival."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1035.txt
+    title: "RFC 1035, Domain Names (IETF)"
+    checked: 2026-12-10
+    expect: ["Domain names"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

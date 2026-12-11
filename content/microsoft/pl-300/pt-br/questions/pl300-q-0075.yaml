@@ -1,0 +1,17 @@
+id: pl300-q-0075
+exam: pl-300
+lang: pt-br
+scenario: "Um gerente clica dentro de uma árvore de decomposição do total da empresa para uma região, depois categoria, depois um produto que explica a maior parte de uma queda."
+question: "Quais dois hábitos de leitura importam? (Escolha duas.)"
+options:
+  - { id: a, text: "Mudar filtros no meio do percurso e comparar nós entre contextos" }
+  - { id: b, text: "Tratar a ordem do primeiro nível como prova de causalidade" }
+  - { id: c, text: "Ler cada nó como participação de seu pai antes de detalhar mais" }
+  - { id: d, text: "Confirmar um percentual de ramo minúsculo antes de tratá-lo como material" }
+  - { id: e, text: "Ignorar valores de nós e ler apenas cores" }
+explanation:
+  correct: "Participações no pai mostram a materialidade durante o percurso, e ramos minúsculos precisam de confirmação antes que seus percentuais direcionem decisões."
+  wrong:
+    a: "Mudar filtros no meio do percurso quebra a cadeia de participações no pai."
+    b: "A ordem dos níveis enquadra a exploração e não prova causa."
+    e: "Valores e participações dos nós carregam a evidência, não a cor sozinha."

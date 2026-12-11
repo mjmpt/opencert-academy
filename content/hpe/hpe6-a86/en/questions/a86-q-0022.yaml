@@ -1,0 +1,31 @@
+id: a86-q-0022
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security review finds Telnet and FTP management services enabled on new access switches beside SSH and HTTPS."
+question: "What is the correct remediation?"
+options:
+  - { id: a, text: "Leave them enabled because users may need them for convenience" }
+  - { id: b, text: "Disable Telnet and FTP and keep encrypted SSH management with restricted reachability" }
+  - { id: c, text: "Replace SSH with Telnet on the management VLAN" }
+  - { id: d, text: "Move FTP to a user VLAN so it is easier to reach" }
+answer: [b]
+explanation:
+  correct: "Clear text management services expose credentials and sessions. Encrypted SSH kept reachable only from admin stations replaces them."
+  wrong:
+    a: "Convenience does not justify clear text credentials on production management services."
+    c: "SSH is the protected alternative, so replacing it with Telnet reverses the required direction."
+    d: "User VLANs are reachable by ordinary hosts and are the wrong place for management services."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411
+    title: "RFC 3411, An Architecture for Describing Simple Network Management Protocol Management Frameworks (IETF)"
+    checked: 2026-12-10
+    expect: ["SNMP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

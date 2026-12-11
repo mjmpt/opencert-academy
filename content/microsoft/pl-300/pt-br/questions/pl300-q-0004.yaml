@@ -1,0 +1,16 @@
+id: pl300-q-0004
+exam: pl-300
+lang: pt-br
+scenario: "Um relatório usa valores operacionais em tempo quase real que precisam refletir a fonte no momento em que um visual é renderizado. O volume de dados é grande demais para importar."
+question: "Complete o nome do modo: o relatório usa armazenamento ____ para que cada visual consulte a fonte ao vivo."
+options:
+  - { id: a, text: "Import" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Live connection" }
+  - { id: d, text: "Composite based" }
+explanation:
+  correct: "DirectQuery envia a consulta do visual à fonte ao vivo em vez de ler uma cópia importada, o que combina com os requisitos de atualidade e escala."
+  wrong:
+    a: "Import lê uma cópia instantânea copiada da última atualização, não valores ao vivo."
+    c: "Uma live connection apresenta um modelo semântico remoto em vez de consultar esta fonte por visual."
+    d: "Composite não é o nome do modo ao vivo por tabela pedido aqui."

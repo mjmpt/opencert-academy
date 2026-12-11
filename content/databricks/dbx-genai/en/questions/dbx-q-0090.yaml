@@ -1,0 +1,35 @@
+id: dbx-q-0090
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Optional context fields are guessed by the model instead of resolved before the call."
+question: "Where should deterministic context resolution live in the artefact?"
+options:
+  - { id: a, text: "Serve notebook cells directly and let the endpoint reconstruct chain state from memory" }
+  - { id: b, text: "Return raw model text from predict with no validation or output shaping stage" }
+  - { id: c, text: "Package the chain as a pyfunc model with pre processing, post processing, signature, and dependencies" }
+  - { id: d, text: "Leave context resolution to prompt prose inside the model call" }
+answer: [c]
+explanation:
+  correct: "A pyfunc artefact carries deterministic stages in code. Pre processing resolves context, post processing validates output, and signature plus dependencies make serving reproducible outside the author notebook."
+  wrong:
+    a: "Endpoint kernels hold no notebook state, so direct cell serving cannot reconstruct the chain."
+    b: "Raw generation breaks client contracts unless post processing validates and shapes it."
+    d: "Prompt prose guesses at fields that pre processing code should resolve deterministically."
+sources:
+  - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models
+    title: "Deploy custom models with Model Serving (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["pyfunc", "Unity Catalog"]
+  - url: https://docs.databricks.com/aws/en/mlflow/models/
+    title: "Log, load, and register MLflow models (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Python MLflow models", "Unity Catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

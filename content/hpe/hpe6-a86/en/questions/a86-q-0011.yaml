@@ -1,0 +1,31 @@
+id: a86-q-0011
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A training room with 400 seats shares one VLAN. Broadcast counters climb sharply every morning and one faulty laptop appears to worsen the load."
+question: "What is the best first containment action?"
+options:
+  - { id: a, text: "Replace the core switch with a faster model" }
+  - { id: b, text: "Disable routing between VLANs for the morning" }
+  - { id: c, text: "Identify the noisy port from interface counters and the MAC table, then quarantine that port" }
+  - { id: d, text: "Move all printers to the user VLAN to balance load" }
+answer: [c]
+explanation:
+  correct: "Counters identify the source port, the MAC table names the source address, and quarantining one port ends the storm impact while investigation continues."
+  wrong:
+    a: "Faster hardware does not fix a faulty source device flooding a broadcast domain."
+    b: "Routing boundaries contain domains by design and disabling them worsens scope."
+    d: "Adding printers to an overloaded user VLAN increases the broadcast domain load."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

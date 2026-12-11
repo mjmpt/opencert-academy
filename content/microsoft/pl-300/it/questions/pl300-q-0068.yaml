@@ -1,0 +1,17 @@
+id: pl300-q-0068
+exam: pl-300
+lang: it
+scenario: "Una revisione del rilascio di un report copre accessibilità e visualizzazione su telefono per i dirigenti."
+question: "Quali due scelte progettuali supportano report accessibili e adatti al telefono? (Ne scelga due.)"
+options:
+  - { id: a, text: "Recare il significato con etichette di testo oltre che con il colore" }
+  - { id: b, text: "Progettare un layout verticale per telefono che inizi con le schede chiave" }
+  - { id: c, text: "Codificare il significato solo nel colore" }
+  - { id: d, text: "Pubblicare la tela desktop ampia invariata sui telefoni" }
+  - { id: e, text: "Ordinare gli elementi visivi in modo che la sequenza di tabulazione scombini la storia" }
+explanation:
+  correct: "La codifica testuale ridondante serve i lettori daltonici, e un layout per telefono progettato pone i valori chiave per primi in un flusso verticale."
+  wrong:
+    c: "Il solo colore esclude i lettori che non riescono a distinguere le tonalità."
+    d: "Le tele ampie invariate costringono a scorrere sui telefoni."
+    e: "L'ordine scombinato rompe la navigazione da tastiera e da lettore di schermo."

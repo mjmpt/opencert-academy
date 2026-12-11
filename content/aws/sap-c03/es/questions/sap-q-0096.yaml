@@ -1,0 +1,16 @@
+id: sap-q-0096
+exam: sap-c03
+lang: es
+scenario: "Producción se parcheó a mano durante un incidente. Staging ahora difiere de producción en formas que nadie puede enumerar, y reconstruir producción no es posible desde registros."
+question: "¿Qué práctica IaC evita esta clase de deriva?"
+options:
+  - { id: a, text: "Documentar cambios en consola en una wiki tras cada incidente" }
+  - { id: b, text: "Gestionar recursos mediante plantillas parametrizadas revisadas en control de versiones, con detección programada de deriva" }
+  - { id: c, text: "Hacer snapshot mensualmente de servidores de producción como método de reconstrucción" }
+  - { id: d, text: "Congelar permanentemente los cambios en producción" }
+explanation:
+  correct: "Las plantillas bajo revisión con entornos parametrizados vuelven reproducible la producción, y la detección de deriva expone los parches manuales como defectos a corregir."
+  wrong:
+    a: "La documentación en wiki escrita después pierde cambios no registrados y no puede reconstruir con fiabilidad."
+    c: "Los snapshots de servidor preservan copos en lugar de infraestructura declarada y derivan en silencio."
+    d: "Congelar cambios no elimina la deriva existente ni habilita la reconstrucción."

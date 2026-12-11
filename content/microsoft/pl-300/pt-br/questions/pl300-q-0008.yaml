@@ -1,0 +1,16 @@
+id: pl300-q-0008
+exam: pl-300
+lang: pt-br
+scenario: "Um arquivo do Desktop atualiza dados de um caminho local sem erros. Após a publicação, o mesmo relatório mostra valores desatualizados e o histórico de atualização mostra erros de caminho."
+question: "Qual é o melhor diagnóstico? (Escolha uma.)"
+options:
+  - { id: a, text: "As medidas estão erradas, então os totais ficam desatualizados" }
+  - { id: b, text: "O Desktop alcança caminhos que o serviço não alcança, então o caminho de atualização publicado está quebrado" }
+  - { id: c, text: "A tela precisa de um layout de telefone antes que a atualização funcione" }
+  - { id: d, text: "O relatório precisa de mais favoritos para atualizar" }
+explanation:
+  correct: "O sucesso local no Desktop não prova a acessibilidade no serviço; a atualização publicada precisa de um caminho ou gateway que o serviço realmente consiga usar."
+  wrong:
+    a: "A lógica das medidas não causa erros de caminho de arquivo no histórico de atualização."
+    c: "O layout de telefone afeta a apresentação, não a execução da atualização."
+    d: "Favoritos armazenam visões e não afetam a acessibilidade à fonte."

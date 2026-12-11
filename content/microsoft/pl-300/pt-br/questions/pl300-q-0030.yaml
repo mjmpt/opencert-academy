@@ -1,0 +1,16 @@
+id: pl300-q-0030
+exam: pl-300
+lang: pt-br
+scenario: "Filtrar Categoria do Produto para Bikes muda o visual de tabela, mas um total de cartão fica de toda a empresa. A medida do cartão soma uma coluna armazenada da extração plana."
+question: "Que erro de camada explica o cartão? (Escolha uma.)"
+options:
+  - { id: a, text: "Os nomes dos meses precisam de uma coluna de ordenação" }
+  - { id: b, text: "A página precisa de um favorito" }
+  - { id: c, text: "O visual do cartão é pequeno demais" }
+  - { id: d, text: "Uma coluna armazenada não pode responder a filtros de segmentador; o total pertence a uma medida sobre linhas fato alcançadas por relações" }
+explanation:
+  correct: "Colunas armazenadas ignoram o contexto de filtro, enquanto medidas sobre o fato respondem a filtros de dimensão que chegam por relações."
+  wrong:
+    a: "A ordenação de meses não explica um filtro de categoria sendo ignorado."
+    b: "Favoritos apresentam estados salvos e não calculam totais."
+    c: "O tamanho do visual não controla o comportamento de filtro da medida."

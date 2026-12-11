@@ -1,0 +1,31 @@
+id: encor-q-0024
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data center consolidates production virtual routers onto two hosts. A running guest must move to the second host for maintenance without changing its IP identity or dropping established sessions longer than a brief migration pause."
+question: "Which platform capability and hypervisor pattern fit the requirement?"
+options:
+  - { id: a, text: "Type 1 server hypervisor with live migration of the VM between hosts" }
+  - { id: b, text: "Type 2 laptop hypervisor with manual guest file copies during business hours" }
+  - { id: c, text: "Snapshot creation alone, because snapshots migrate running guests automatically" }
+  - { id: d, text: "Virtual switch port shutdown, because identity moves when a port group is disabled" }
+answer: [a]
+explanation:
+  correct: "Bare metal server hypervisors support live migration features that move running VMs between hosts while preserving guest identity and presenting the same virtual network attachment."
+  wrong:
+    b: "Hosted laptop hypervisors are designed for local lab use, not coordinated production live migration between server hosts."
+    c: "Snapshots capture recovery points. Migration is a separate host clustering capability."
+    d: "Changing port state affects attachment. It does not move a running guest between hosts."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/hyper-v-overview
+    title: "Hyper-V virtualization in Windows Server and Windows (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["type-1 hypervisor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

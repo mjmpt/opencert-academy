@@ -1,0 +1,15 @@
+id: sap-q-0105
+exam: sap-c03
+lang: es
+scenario: "Seleccione DOS propiedades de despliegue que apoyen una reversión segura. Seleccione dos."
+question: "¿Qué dos afirmaciones son correctas?"
+options:
+  - { id: a, text: "La reversión blue green puede redirigir tráfico al entorno previo inactivo" }
+  - { id: b, text: "Los desplazamientos de peso de alias Lambda pueden devolver rápido el tráfico a la versión previa" }
+  - { id: c, text: "Reconstruir un artefacto distinto por entorno mejora la certeza de la reversión" }
+  - { id: d, text: "Los temporizadores solos prueban que una versión canary está sana" }
+explanation:
+  correct: "Blue green retiene un entorno previo para el regreso del tráfico, y los pesos de alias desplazan al instante el tráfico de función entre versiones."
+  wrong:
+    c: "Reconstruir por entorno significa que producción puede ejecutar bits no probados que la reversión no puede reproducir."
+    d: "Los temporizadores de promoción no observan ninguna señal de salud y no pueden probar la seguridad canary."

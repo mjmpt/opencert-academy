@@ -1,0 +1,17 @@
+id: pl300-q-0057
+exam: pl-300
+lang: de
+scenario: "Eine Matrix ist diesen Monat ganz rot und letzten Monat ganz grün, obwohl sich die Werte kaum bewegt haben. Farbskalen verwenden automatische Grenzen."
+question: "Welche zwei Formatierungspraktiken stabilisieren die Bedeutung? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Skalen jeweils innerhalb einer Measure-Spalte anwenden" }
+  - { id: b, text: "Titel entfernen, damit die Farben hervorstechen" }
+  - { id: c, text: "Die Tabelle mit weiteren Spalten verbreitern" }
+  - { id: d, text: "Grenzen monatlich für Kontrast schwimmen lassen" }
+  - { id: e, text: "Minimum- und Maximumgrenzen für die Farbskala fixieren" }
+explanation:
+  correct: "Feste Grenzen halten Farbe über die Zeit hinweg vergleichbar, und Skalen pro Spalte verhindern, dass ungleiche Einheiten nach Farbton verglichen werden."
+  wrong:
+    b: "Titel zu entfernen entfernt den Kontext, den Farben brauchen."
+    c: "Weitere Spalten stabilisieren die Skalengrenzen nicht."
+    d: "Schwimmende Grenzen sind die angegebene Ursache für den irreführenden Farbsprung."

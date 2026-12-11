@@ -1,0 +1,31 @@
+id: cgrc-q-0037
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Logging appears inherited from the cloud platform, but forwarding rules and review duties sit with the product team. A finding results. What mapping was missing?"
+question: "What mapping prevents this inheritance failure?"
+options:
+  - { id: a, text: "A responsibility matrix splitting provider and consumer duties per hybrid control" }
+  - { id: b, text: "A larger provider marketing package" }
+  - { id: c, text: "A single owner for all controls" }
+  - { id: d, text: "Removal of logging from the baseline" }
+answer: [a]
+explanation:
+  correct: "Hybrid controls need split duties. Provider operation plus consumer forwarding, retention and review must each have an owner and evidence."
+  wrong:
+    b: "Marketing does not allocate duties."
+    c: "Single ownership claims hide the consumer half of hybrids."
+    d: "Removing duties changes the compliance claim improperly."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

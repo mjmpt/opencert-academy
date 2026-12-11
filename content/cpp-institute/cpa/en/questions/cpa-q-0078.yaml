@@ -1,0 +1,31 @@
+id: cpa-q-0078
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-4.2]
+type: fill
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A helper tries to hand back the address of its local variable to the caller."
+question: "Type the term for the returned pointer state after the local lifetime ends."
+options:
+  - { id: a, text: "Owned" }
+  - { id: b, text: "Dangling" }
+  - { id: c, text: "Null" }
+  - { id: d, text: "Static" }
+answer: [b]
+explanation:
+  correct: "The pointee lifetime ended at return while the handle lives on, so the pointer is dangling."
+  wrong:
+    a: "Owned describes a live allocation with a responsible owner, not a handle to a dead local."
+    c: "The returned address value is not null; it designates storage whose object lifetime has ended."
+    d: "Static storage duration would keep the object alive; a block local does not have it."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: "Pointers (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["pointer is a variable that stores the memory address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

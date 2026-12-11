@@ -1,0 +1,31 @@
+id: cgrc-q-0053
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A pilot on one system line shows high false positives and operator overload. Leadership reports installation complete as success. What measure is missing?"
+question: "What effectiveness evidence should replace installation counts?"
+options:
+  - { id: a, text: "Production operation metrics from pilot feedback, including workload and defect rates" }
+  - { id: b, text: "Number of licenses purchased" }
+  - { id: c, text: "Vendor delivery confirmations" }
+  - { id: d, text: "Training attendance alone" }
+answer: [a]
+explanation:
+  correct: "Effectiveness measures whether controls operate in production under real workload. Pilots generate that evidence before wider rollout multiplies defects."
+  wrong:
+    b: "Purchases measure spending, not operation."
+    c: "Delivery confirms receipt, not effectiveness."
+    d: "Attendance without work sampling proves little."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/137/final
+    title: "SP 800-137, Information Security Continuous Monitoring (NIST)"
+    checked: 2026-12-10
+    expect: ["continuous monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

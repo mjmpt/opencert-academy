@@ -1,0 +1,35 @@
+id: dbx-q-0165
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-6.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Product, operations, and compliance all need continuous oversight of one live endpoint."
+question: "Which stack best tracks the live endpoint for all three stakeholders?"
+options:
+  - { id: a, text: "Enable payload logs with no monitoring interpretation, sampling, or alert owner" }
+  - { id: b, text: "Judge every live response with expensive scorers regardless of economics" }
+  - { id: c, text: "Combine inference tables for governed records with Agent Monitoring sampled signals and alert ownership" }
+  - { id: d, text: "Track live quality through user complaints arriving after incidents" }
+answer: [c]
+explanation:
+  correct: "Inference tables supply durable governed payload records. Agent Monitoring interprets sampled traffic into quality and operational trends, sliced by version against change events with owned alerts."
+  wrong:
+    a: "Raw logs without interpretation leave incidents to ad hoc queries and memory."
+    b: "Exhaustive judging makes monitoring uneconomic and collapses under traffic growth."
+    d: "Complaints arrive after harm and cannot trend, slice, or attribute changes systematically."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring
+    title: "Set up production monitoring (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["production monitoring"]
+  - url: https://docs.databricks.com/aws/en/ai-gateway/configure-ai-gateway-endpoints
+    title: "Governance for model serving endpoints (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Enable inference tables", "Rate limits"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

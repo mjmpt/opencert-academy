@@ -1,0 +1,31 @@
+id: sscp-q-0037
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Contractors sign in to a plant portal with home company accounts, and portal roles are assigned by the plant based on asserted groups."
+question: "Which model is this?"
+options:
+  - { id: a, text: "Federation, where the home provider authenticates and the portal authorises" }
+  - { id: b, text: "Password sharing managed by couriers" }
+  - { id: c, text: "A biometric only system with no provider" }
+  - { id: d, text: "Local accounts repeated on the portal" }
+answer: [a]
+explanation:
+  correct: "Federation separates home authentication assertions from relying service authorisation decisions."
+  wrong:
+    b: "No shared password is issued to contractors."
+    c: "Biometrics are not the described mechanism."
+    d: "Portal does not repeat local password accounts in this design."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    title: "NIST SP 800-63B, Digital Identity Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

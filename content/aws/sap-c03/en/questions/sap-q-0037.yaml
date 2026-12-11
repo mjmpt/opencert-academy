@@ -1,0 +1,31 @@
+id: sap-q-0037
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer laptop holds a long lived access key for a production role. The key was copied into a shared configuration file used by the whole team."
+question: "Which change removes the standing credential risk?"
+options:
+  - { id: a, text: "Rotate the shared key quarterly and keep it in the configuration file" }
+  - { id: b, text: "Give the workload an IAM role with temporary credentials and remove the shared key" }
+  - { id: c, text: "Create one access key per developer in the same file" }
+  - { id: d, text: "Move the file to an encrypted folder on the laptop" }
+answer: [b]
+explanation:
+  correct: "Workload roles issue temporary rotating credentials, eliminating the shared long lived key that anyone with the file can reuse."
+  wrong:
+    a: "Rotation keeps a shared standing credential with weak attribution."
+    c: "Per developer keys in one shared file are still shared standing credentials."
+    d: "Encryption at rest on one laptop does not fix sharing or attribution."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+    title: "IAM roles (AWS)"
+    checked: 2026-12-10
+    expect: ["iam roles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

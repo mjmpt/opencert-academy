@@ -1,0 +1,31 @@
+id: sscp-q-0137
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A booking system moves to infrastructure cloud services. The provider secures hosts and facilities, while the tenant sets guest passwords and firewall rules."
+question: "Which duty remains with the tenant?"
+options:
+  - { id: a, text: "Guest systems, identities, network rules and data configuration" }
+  - { id: b, text: "Physical data centre locks" }
+  - { id: c, text: "Hypervisor patching by the tenant" }
+  - { id: d, text: "None, because renting means provider ownership" }
+answer: [a]
+explanation:
+  correct: "Infrastructure models leave tenant configuration and data duties with the customer."
+  wrong:
+    b: "Facility locks are provider responsibilities."
+    c: "Tenants do not patch the provider hypervisor in this model."
+    d: "Tenant duties persist despite provider platform controls."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/146/final
+    title: "NIST SP 800-146, Cloud Computing Synopsis and Recommendations (NIST)"
+    checked: 2026-12-10
+    expect: ["Cloud Computing Synopsis and Recommendations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

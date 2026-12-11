@@ -1,0 +1,34 @@
+id: pde-q-0029
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A test run overwrites the production curated table because it uses production credentials and hardcoded dataset names."
+question: "Which deployment changes prevent the accident?"
+options:
+  - { id: a, text: "Separate environments with identities that cannot write production datasets" }
+  - { id: b, text: "External configuration injected per environment with secrets by reference" }
+  - { id: c, text: "Developer discipline to double check before running" }
+  - { id: d, text: "Production bucket constants inside transform code" }
+answer: [a, b]
+explanation:
+  correct: "Environment boundaries fail closed for test identities, and injected configuration removes production constants from code."
+  wrong:
+    c: "Care does not scale against credential reach, which is the stated mechanism."
+    d: "Hardcoded production constants are the cause of the accident."
+sources:
+  - url: https://cloud.google.com/build/docs/overview
+    title: "Cloud Build overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Build"]
+  - url: https://cloud.google.com/deploy/docs/overview
+    title: "Cloud Deploy overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Deploy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0001
+exam: pl-300
+lang: de
+scenario: "Ein Dashboard-Ticket besagt, der veröffentlichte Bericht funktioniere auf dem Laptop der Analystin beziehungsweise des Analysten, aber die geplante Aktualisierung schlage jede Nacht fehl. Die Quelle ist ein SQL Server im Firmennetzwerk."
+question: "Was ist das wahrscheinlich fehlende Stück im Aktualisierungspfad? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ein On-Premises Data Gateway, das auf einem erreichbaren Server innerhalb des Firmennetzwerks installiert ist" }
+  - { id: b, text: "Eine Live Connection zur Berichtdatei auf dem Laptop der Analystin beziehungsweise des Analysten" }
+  - { id: c, text: "Eine größere Seitenabmessung auf der Berichtsarbeitsfläche" }
+  - { id: d, text: "Eine geplante Aktualisierungszeit, die zu den Bürozeiten in der Zeitzone der Quelle passt" }
+explanation:
+  correct: "Der Power BI-Dienst kann einen On-Premises SQL Server nicht direkt erreichen, sodass ein Gateway innerhalb des Netzwerks den Aktualisierungsdatenverkehr an die Quelle weiterleiten muss."
+  wrong:
+    b: "Eine Live Connection zielt auf ein semantisches Modell, nicht auf eine Berichtdatei auf einem Laptop."
+    c: "Die Größe der Arbeitsfläche beeinflusst das Layout, nicht ob der Dienst die Quelle erreichen kann."
+    d: "Der Aktualisierungszeitpunkt schafft keine Netzwerk-Erreichbarkeit zu einer Quelle im lokalen Netzwerk."

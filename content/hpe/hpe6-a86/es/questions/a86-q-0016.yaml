@@ -1,0 +1,16 @@
+id: a86-q-0016
+exam: hpe6-a86
+lang: es
+scenario: "Dos subredes de sitio se documentan como 192.168.20.0/24 para el personal y 192.168.20.128/25 para impresoras en la misma oficina."
+question: "¿Qué está mal en este plan de direcciones?"
+options:
+  - { id: a, text: "Las impresoras deben usar siempre una subred /24" }
+  - { id: b, text: "El rango del personal debe renumerarse a un rango público" }
+  - { id: c, text: "Una /25 es demasiado pequeña para cualquier grupo de impresoras" }
+  - { id: d, text: "El rango /25 de impresoras se encuentra dentro del rango /24 del personal, así que las subredes se solapan" }
+explanation:
+  correct: "El bloque /25 de impresoras está contenido dentro del bloque /24 del personal, así que las dos subredes documentadas se solapan y el comportamiento de enrutamiento y gateway se vuelve ambiguo."
+  wrong:
+    a: "Los grupos de impresoras pueden usar subredes más pequeñas cuando el plan las asigna fuera de otros rangos."
+    b: "Los rangos privados RFC 1918 son normales para subredes de sitio y no necesitan renumeración pública."
+    c: "El tamaño solo no es el fallo del plan aquí; el defecto es la contención dentro de otra subred."

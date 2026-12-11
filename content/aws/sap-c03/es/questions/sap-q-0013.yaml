@@ -1,0 +1,16 @@
+id: sap-q-0013
+exam: sap-c03
+lang: es
+scenario: "Los costes de chat se duplicaron tras un cambio que metió manuales completos en cada prompt. Las respuestas no mejoraron, y la latencia subió notablemente para usuarias."
+question: "¿Qué corrección sigue la práctica de diseño de recuperación?"
+options:
+  - { id: a, text: "Aumentar la ventana de contexto para que quepan manuales aún mayores" }
+  - { id: b, text: "Recuperar solo los fragmentos más coincidentes por pregunta y mantener el contexto limitado a la consulta" }
+  - { id: c, text: "Cambiar cada pregunta al modelo disponible más grande" }
+  - { id: d, text: "Anteponer el historial completo de conversación a cada solicitud sin atender la relevancia" }
+explanation:
+  correct: "La recuperación limitada envía solo pasajes relevantes, recortando el coste en tokens y la latencia mientras mantiene el contexto útil cerca de la pregunta."
+  wrong:
+    a: "Una ventana mayor eleva el techo del desperdicio en lugar de eliminar tokens irrelevantes."
+    c: "El modelo más grande eleva el coste por token y la latencia sin corregir la relevancia del contexto."
+    d: "El historial completo repite contenido irrelevante en cada turno y agrava el problema de coste."

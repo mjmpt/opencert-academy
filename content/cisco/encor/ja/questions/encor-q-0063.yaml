@@ -1,0 +1,16 @@
+id: encor-q-0063
+exam: encor
+lang: ja
+scenario: "レガシー アプリケーションはセカンダリ次ホップから離れなければなりません。一方同じ宛先への他のトラフィックはルーティング テーブルに従います。ルート マップはすでにアプリケーション ACL に一致しています。完了行で明示的次ホップを設定しなければなりません。"
+question: "次ホップ 10.70.0.2 向けルート マップ set 節を入力してください。"
+options:
+  - { id: a, text: "set ip next-hop 10.70.0.2" }
+  - { id: b, text: "set ip default next-hop 10.70.0.2" }
+  - { id: c, text: "match ip next-hop 10.70.0.2" }
+  - { id: d, text: "set routing-table next-hop 10.70.0.2" }
+explanation:
+  correct: "ポリシーベース ルーティングは、match 節の後に set ip next-hop アクションを使います。そのアクションは、ルート マップが選んだパケット向けに宛先ベース転送を上書きします。"
+  wrong:
+    b: "Default next-hop の言葉は他の文脈でのデフォルト隣接機器振る舞いに適用され、ここで必要な明示的 PBR 次ホップ節には適用されません。"
+    c: "Match 節はパケットを選びます。転送次ホップは選びません。"
+    d: "Routing-table の表現は、この節向け IOS XE PBR set アクション構文ではありません。"

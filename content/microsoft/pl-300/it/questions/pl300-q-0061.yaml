@@ -1,0 +1,16 @@
+id: pl300-q-0061
+exam: pl-300
+lang: it
+scenario: "Un presentatore deve mostrare la stessa pagina prima per tutte le regioni e quindi filtrata su West, senza duplicare la pagina."
+question: "Quale funzionalità presenta entrambi gli stati da una pagina? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Una seconda copia di ogni elemento visivo" }
+  - { id: b, text: "Un layout per telefono" }
+  - { id: c, text: "Una linea costante" }
+  - { id: d, text: "Segnalibri catturati per ciascuno stato, attivati da pulsanti" }
+explanation:
+  correct: "I segnalibri archiviano lo stato completo della pagina, perciò i pulsanti possono presentare la stessa pagina sotto filtri salvati diversi."
+  wrong:
+    a: "Gli elementi visivi duplicati biforcano la manutenzione e non sono lo schema dei segnalibri."
+    b: "Il layout per telefono riorganizza gli elementi visivi per schermi piccoli anziché presentare stati."
+    c: "Le linee costanti sono ausili di riferimento di analisi, non stati salvati della pagina."

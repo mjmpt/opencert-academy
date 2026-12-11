@@ -1,0 +1,35 @@
+id: pmle-q-0003
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team must forecast daily order volume per depot for the next 30 days from BigQuery history."
+question: "Which BigQuery ML approach matches this output?"
+options:
+  - { id: a, text: "A forecasting model called with ML.FORECAST for the horizon" }
+  - { id: b, text: "Logistic classification of each day as high or low" }
+  - { id: c, text: "Clustering depots without labels" }
+  - { id: d, text: "Linear regression on depot names alone" }
+answer: [a]
+explanation:
+  correct: "Forecasting over time per depot matches a time series task, and ML.FORECAST returns horizon predictions per series."
+  wrong:
+    b: "Binary high or low labels discard the actual volume values needed."
+    c: "Clustering groups depots, it does not forecast future volumes."
+    d: "Depot names alone carry no historical volume signal for a forecast."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/model-overview
+    title: "Model creation workflow in BigQuery ML (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Model creation workflow"]
+  - url: https://docs.cloud.google.com/bigquery/docs/bqml-introduction
+    title: "Introduction to ML in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to ML in BigQuery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

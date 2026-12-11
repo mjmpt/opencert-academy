@@ -1,0 +1,16 @@
+id: sscp-q-0119
+exam: isc2-sscp
+lang: es
+scenario: "Los portátiles del personal se unen automáticamente a una red similar con señal más fuerte, que presenta peticiones de credenciales que cosechan intentos de inicio."
+question: "¿Qué defensa de política de cliente encaja?"
+options:
+  - { id: a, text: "Solo cambiar el nombre de la red de invitados" }
+  - { id: b, text: "Frases del personal más cortas" }
+  - { id: c, text: "Rechace redes abiertas y similares no autenticadas, prefiriendo la autenticación empresarial validada" }
+  - { id: d, text: "Bloquear físicamente la señal del aparcamiento con más fuerza" }
+explanation:
+  correct: "Los clientes deben validar la identidad autenticada de la red en lugar de unirse a nombres familiares por fuerza de señal."
+  wrong:
+    a: "Cambiar el nombre de invitados no detiene la suplantación de gemelo malicioso."
+    b: "Los secretos compartidos más cortos empeoran la autenticación."
+    d: "Bloquear físicamente la señal es impracticable y no es el control del cliente."

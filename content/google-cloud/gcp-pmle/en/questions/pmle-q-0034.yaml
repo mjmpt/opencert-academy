@@ -1,0 +1,35 @@
+id: pmle-q-0034
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A design meets quality and latency bars in two variants. One adds a bespoke serving stack, the other uses managed training and serving."
+question: "Which recommendation is most defensible?"
+options:
+  - { id: a, text: "Choose the bespoke stack for maximum control" }
+  - { id: b, text: "Choose based on which team speaks first" }
+  - { id: c, text: "Postpone the decision until after launch" }
+  - { id: d, text: "Choose the managed design and record what evidence would revive the bespoke option" }
+answer: [d]
+explanation:
+  correct: "When constraints are met, the simpler managed design carries lower operating burden, and the rejected option can be revived on new evidence."
+  wrong:
+    a: "Control without a measured quality need buys recurring operational cost."
+    b: "Decision order is not evidence."
+    c: "Launching without a design decision transfers the risk to production operations."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview
+    title: "Serverless training overview (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Serverless training overview"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute
+    title: "Configure compute resources for inference (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Configure compute resources for inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

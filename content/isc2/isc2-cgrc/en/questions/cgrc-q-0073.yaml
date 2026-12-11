@@ -1,0 +1,31 @@
+id: cgrc-q-0073
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Owners offer the largest department as the sample for quarterly reviews across four systems and twelve months. Privileged accounts and exceptions are excluded. What is wrong?"
+question: "Why is the offered sample indefensible?"
+options:
+  - { id: a, text: "It ignores periods, systems, privileged strata and exceptions in the claim" }
+  - { id: b, text: "Samples should always be largest units" }
+  - { id: c, text: "Owners should select favorable cases" }
+  - { id: d, text: "Privileged accounts need no coverage" }
+answer: [a]
+explanation:
+  correct: "Sampling follows the claim and risk. Stratified coverage across periods and privileged populations with random elements prevents steering."
+  wrong:
+    b: "Size alone does not represent the claimed population."
+    c: "Owner selection bias is what sampling design prevents."
+    d: "Privileged access is the highest risk stratum."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

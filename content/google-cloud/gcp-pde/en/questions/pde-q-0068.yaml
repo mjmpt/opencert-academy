@@ -1,0 +1,31 @@
+id: pde-q-0068
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Twenty DAGs have inconsistent owners, retries, and sensors. Reviews rediscover basics on every change and failures page nobody."
+question: "What standardisation helps most?"
+options:
+  - { id: a, text: "Standardise only file naming" }
+  - { id: b, text: "Remove alerts to reduce noise" }
+  - { id: c, text: "Let each author choose conventions freely" }
+  - { id: d, text: "A shared DAG template and defaults for owners, retries, sensors, alerts, and runbook links" }
+answer: [d]
+explanation:
+  correct: "Templates encode operational defaults so new DAGs start correct and reviewable at fleet scale."
+  wrong:
+    a: "Naming alone does not govern behaviour or ownership."
+    b: "Removing alerts hides failures rather than organising them."
+    c: "Free choice is the inconsistency described."
+sources:
+  - url: https://cloud.google.com/composer/docs/composer-3/composer-overview
+    title: "Cloud Composer overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Composer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

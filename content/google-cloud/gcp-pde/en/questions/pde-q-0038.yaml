@@ -1,0 +1,35 @@
+id: pde-q-0038
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A large daily journal file must load before the close meeting. A separate click tap needs near instant appends in modest volume."
+question: "Which load methods fit each feed?"
+options:
+  - { id: a, text: "One streaming pipeline for all volumes regardless of cost" }
+  - { id: b, text: "Load jobs from files for the journal and streaming writes for the click tap" }
+  - { id: c, text: "Streaming inserts for the journal file and monthly load jobs for clicks" }
+  - { id: d, text: "Manual table creation for both feeds nightly" }
+answer: [b]
+explanation:
+  correct: "Bulk file loads suit large scheduled drops, while streaming suits low latency modest volume appends."
+  wrong:
+    a: "One method ignores the cost and quota shape of bulk files."
+    c: "The methods are reversed against volume and latency needs."
+    d: "Manual creation does not scale to nightly operations."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "Introduction to BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["BigQuery"]
+  - url: https://cloud.google.com/bigquery/docs/write-api
+    title: "BigQuery Storage Write API (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Write API"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

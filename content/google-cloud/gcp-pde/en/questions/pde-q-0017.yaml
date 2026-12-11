@@ -1,0 +1,30 @@
+id: pde-q-0017
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Cutover night reaches 02:00. Replication lag has drained but one reference table count differs, application smoke tests are pending, and stores open at 06:00."
+question: "What should happen next under a sound migration plan?"
+options:
+  - { id: a, text: "Run reconciliation checks against predefined thresholds" }
+  - { id: b, text: "Apply rollback criteria if checks fail before the decision deadline" }
+  - { id: c, text: "Accept new writes on the target to save time" }
+  - { id: d, text: "Switch readers immediately because lag is zero" }
+answer: [a, b]
+explanation:
+  correct: "Reconciliation against thresholds decides the switch, and written rollback criteria keep the source authoritative if checks fail by the deadline."
+  wrong:
+    c: "Accepting target writes before checks pass destroys the clean rollback path."
+    d: "Lag alone does not prove table contents agree, as the differing count shows."
+sources:
+  - url: https://cloud.google.com/datastream/docs/overview
+    title: "Datastream overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Datastream"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

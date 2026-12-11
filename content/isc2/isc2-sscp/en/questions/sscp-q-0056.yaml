@@ -1,0 +1,31 @@
+id: sscp-q-0056
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A practitioner is asked by a manager to declare a disputed cross border transfer clearly lawful in the ticket, acting as legal adviser."
+question: "Which boundary is correct?"
+options:
+  - { id: a, text: "Give a confident legal conclusion to close the ticket" }
+  - { id: b, text: "Implement specified safeguards, preserve facts and evidence, and escalate interpretation to authorised counsel" }
+  - { id: c, text: "Ignore jurisdiction because servers are encrypted" }
+  - { id: d, text: "Delete records that create legal questions" }
+answer: [b]
+explanation:
+  correct: "Practitioners implement and evidence controls, while legal interpretation belongs to authorised advisers."
+  wrong:
+    a: "Confident amateur legal conclusions create risk and exceed role competence."
+    c: "Encryption helps protection but does not settle jurisdiction or lawful basis."
+    d: "Deletion to evade questions can breach retention and evidence duties."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

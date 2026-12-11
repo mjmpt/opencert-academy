@@ -1,0 +1,16 @@
+id: dbx-q-0016
+exam: dbx-genai
+lang: pt-br
+scenario: "O suporte quer respostas citadas de manuais, operações quer especialistas coordenados e o financeiro quer campos estruturados de PDFs de fornecedores."
+question: "Qual atribuição de construtores se encaixa melhor nos três pedidos?"
+options:
+  - { id: a, text: "Use o construtor conversacional para todos os pedidos porque chat parece familiar aos usuários" }
+  - { id: b, text: "Combine formato da saída com o construtor: respostas de chat citadas, especialistas coordenados ou extração por esquema" }
+  - { id: c, text: "Construa um supervisor para extração por esquema para que especialistas coordenem valores de campos" }
+  - { id: d, text: "Use extração para o chat de suporte porque linhas estruturadas são mais fáceis de analisar" }
+explanation:
+  correct: "Construtores são selecionados pelo formato da saída e pelas necessidades de coordenação. Conversa citada serve a Knowledge Assistant, delegação entre especialistas serve a um supervisor e campos definidos em volume servem a Information Extraction. Necessidades de esquema e coordenação prevalecem sobre familiaridade com a interface."
+  wrong:
+    a: "Familiaridade com chat não transforma trabalho de conjunto de dados em conversa nem fornece um esquema."
+    c: "Saídas de extração são tabelas de campos, então um supervisor adiciona roteamento sem produzir o conjunto de dados."
+    d: "Usuários de suporte precisam de respostas citadas em conversa, e não de linhas que devem montar sozinhos."

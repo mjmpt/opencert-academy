@@ -1,0 +1,16 @@
+id: pl300-q-0010
+exam: pl-300
+lang: it
+scenario: "La profilazione di una query Orders mostra che la colonna Amount presenta 12 valori in errore e la colonna chiave CustomerID presenta 400 valori vuoti."
+question: "Quale risposta corrisponde alle prove? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Nascondere entrambe le colonne e pubblicare comunque" }
+  - { id: b, text: "Eliminare la tabella Orders dal modello" }
+  - { id: c, text: "Sostituire ogni errore con zero e caricare il modello" }
+  - { id: d, text: "Correggere le chiavi vuote prima delle relazioni, e indagare gli errori sugli importi per conteggio e causa" }
+explanation:
+  correct: "I valori chiave vuoti interrompono relazioni e unioni, mentre un piccolo conteggio di errori dovrebbe essere isolato e dimensionato prima di scegliere un rimedio."
+  wrong:
+    a: "Nascondere le colonne non ripara chiavi rotte o importi errati."
+    b: "Eliminare la tabella dei fatti rimuove i dati che il report esiste per mostrare."
+    c: "La sostituzione generalizzata con zero nasconde il problema sugli importi e non fa nulla per le chiavi vuote."

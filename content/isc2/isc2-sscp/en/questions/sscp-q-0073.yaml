@@ -1,0 +1,31 @@
+id: sscp-q-0073
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A suspect workstation is seized. The first examiner wants to reboot it to install an imaging tool."
+question: "What is wrong with rebooting first?"
+options:
+  - { id: a, text: "Live memory, connections and running processes are lost on reboot, following order of volatility" }
+  - { id: b, text: "Disk images cannot be made after reboots" }
+  - { id: c, text: "Screens cannot be photographed after shutdown" }
+  - { id: d, text: "Reboots improve volatile evidence quality" }
+answer: [a]
+explanation:
+  correct: "Volatile evidence must be captured live when lawful and safe before shutdown destroys it."
+  wrong:
+    b: "Disk imaging remains possible but later and without live state."
+    c: "Photography is possible but live process context is lost."
+    d: "Rebooting clears the most fragile evidence layer."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Integrating Forensic Techniques into Incident Response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

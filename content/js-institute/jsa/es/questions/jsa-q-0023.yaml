@@ -1,0 +1,16 @@
+id: jsa-q-0023
+exam: jsa
+lang: es
+scenario: "Una jerarquía de vehículos reutiliza el método start del padre y añade una comprobación antes."
+question: "¿Cómo reutiliza la hija el método del padre con el mismo nombre?"
+options:
+  - { id: a, text: "Llamando solo `this.start()`, lo que recursa" }
+  - { id: b, text: "Copiando el código del padre en la hija" }
+  - { id: c, text: "Llamando `super.start()`" }
+  - { id: d, text: "Eliminando el método de la hija y perdiendo la comprobación" }
+explanation:
+  correct: "`super.method()` invoca la versión del padre desde el método de la hija."
+  wrong:
+    a: "`this.start()` alcanzaría de nuevo el método de la hija y recursaría."
+    b: "Copiar duplica lógica y pierde el vínculo de herencia."
+    d: "Eliminar el método también elimina la comprobación de la hija."

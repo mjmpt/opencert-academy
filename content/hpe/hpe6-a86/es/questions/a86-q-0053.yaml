@@ -1,0 +1,16 @@
+id: a86-q-0053
+exam: hpe6-a86
+lang: es
+scenario: "Una corrección de plantilla debe aterrizar idéntica en cuarenta switches. Una ingeniera júnior propone escribir la CLI a mano en cada switch."
+question: "¿Qué patrón de herramientas es correcto para el trabajo?"
+options:
+  - { id: a, text: "Plantillas por grupos Central o automatización revisada con salida de conformidad por switch recogida después" }
+  - { id: b, text: "Ediciones manuales por CLI en los cuarenta switches en una visita" }
+  - { id: c, text: "Solo descripciones de puerto por GUI web local en cada switch" }
+  - { id: d, text: "Ninguna verificación, porque las mismas pulsaciones garantizan resultados idénticos" }
+explanation:
+  correct: "El cambio idéntico en un parque necesita plantillas o automatización revisada más prueba de conformidad recogida de cada switch destino."
+  wrong:
+    b: "La repetición manual en cuarenta dispositivos invita a la deriva y no puede demostrar la cobertura después."
+    c: "Las ediciones por GUI siguen repitiéndose por dispositivo y no suministran evidencia de conformidad del parque."
+    d: "La intención por pulsaciones sin salida del dispositivo no puede demostrar el estado aplicado."

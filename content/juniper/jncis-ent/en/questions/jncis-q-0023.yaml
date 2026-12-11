@@ -1,0 +1,35 @@
+id: jncis-q-0023
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A designated port facing access switches has root-protection enabled. A downstream switch with a lower bridge ID sends a superior BPDU on that port."
+question: "What is the expected reaction?"
+options:
+  - { id: a, text: "The access switch becomes root through that port" }
+  - { id: b, text: "All edge ports in the VLAN disable" }
+  - { id: c, text: "The port moves to a root prevented state and passes only BPDUs" }
+  - { id: d, text: "The cost resets to default" }
+answer: [c]
+explanation:
+  correct: "Root protection guards designated ports against superior BPDU takeover. The protected port enters a prevented state and discards traffic except BPDUs, preserving the elected root downstream."
+  wrong:
+    a: "Protection exists precisely to stop that takeover on the designated side."
+    b: "Edge BPDU blocking is a different feature on host ports."
+    d: "Cost is unchanged; the state word changes."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-configuring-rstp.html
+    title: "Configuring RSTP (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Rapid Spanning Tree Protocol"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-instances-interfaces.html
+    title: "Spanning Tree Instances and Interfaces (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Spanning Tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

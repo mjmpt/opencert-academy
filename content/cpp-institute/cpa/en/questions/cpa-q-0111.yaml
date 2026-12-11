@@ -1,0 +1,31 @@
+id: cpa-q-0111
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two vendor namespaces each define load with different integer results."
+question: "Which call selects the beta load unambiguously without any using directive?"
+options:
+  - { id: a, text: "load()" }
+  - { id: b, text: "vendor_beta::load()" }
+  - { id: c, text: "using vendor_alpha::load; load()" }
+  - { id: d, text: "load::vendor_beta()" }
+answer: [b]
+explanation:
+  correct: "Qualified lookup with the scope resolution operator names the beta member directly."
+  wrong:
+    a: "An unqualified call with no import does not find either vendor member from ordinary scope."
+    c: "That imports the alpha member, selecting alpha rather than beta."
+    d: "Qualification writes the namespace first and the member after ::, not the reverse order."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/namespaces-cpp
+    title: "Namespaces (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["prevent name collisions", "anonymous namespace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

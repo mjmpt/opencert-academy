@@ -1,0 +1,31 @@
+id: a86-q-0003
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Ping to a server succeeds from a host, but the application login to that server fails with a timeout. The server is in another subnet."
+question: "What does this evidence pattern indicate?"
+options:
+  - { id: a, text: "A missing default route on the access switch" }
+  - { id: b, text: "A dead access port on the host switch" }
+  - { id: c, text: "A problem at Layer 4 or above, such as a blocked service port" }
+  - { id: d, text: "A Layer 3 fault at the first router hop" }
+answer: [c]
+explanation:
+  correct: "Successful routed ping proves Layer 3 delivery, so a failed login points to transport ports, name resolution or the application itself."
+  wrong:
+    a: "Ping crossed subnets successfully, so basic routing to the server works."
+    b: "The host clearly has link and Layer 2 forwarding for the ping to leave and return."
+    d: "Layer 3 already delivered packets both ways for the ping exchange."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

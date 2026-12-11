@@ -1,0 +1,16 @@
+id: pl300-q-0052
+exam: pl-300
+lang: de
+scenario: "Beteiligte fragen, welche Region in den letzten achtzehn Monaten am schnellsten gewachsen ist."
+question: "Welche Visual-Familie passt zur Trendfrage? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Kreisdiagramm zur Regionszusammensetzung" }
+  - { id: b, text: "Liniendiagramm mit Zeit auf der Achse" }
+  - { id: c, text: "Karte, die nur die Gesamtsumme des letzten Monats zeigt" }
+  - { id: d, text: "Tabelle mit jeder Auftragsposition" }
+explanation:
+  correct: "Ein Trend über die Zeit gehört auf eine Zeitachse, die ein Liniendiagramm zum Vergleich regionaler Bewegung bietet."
+  wrong:
+    a: "Ein Kreis zeigt die Zusammensetzung zu einem Zeitpunkt statt der Veränderung über die Zeit."
+    c: "Eine einzelne Karte versteckt die Bewegung über achtzehn Monate."
+    d: "Details auf Auftragsebene vergraben den regionalen Trend, nach dem die Frage verlangt."

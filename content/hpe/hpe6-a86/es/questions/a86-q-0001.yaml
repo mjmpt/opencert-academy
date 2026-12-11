@@ -1,0 +1,16 @@
+id: a86-q-0001
+exam: hpe6-a86
+lang: es
+scenario: "Una persona usuaria imprime en una impresora de la misma VLAN pero no puede llegar a un servidor de archivos de otra subred. Las luces de enlace y la pertenencia a la VLAN parecen correctas en ambos hosts."
+question: "¿Qué capa debe probar primero la persona ingeniera para el fallo del servidor?"
+options:
+  - { id: a, text: "Alcanzabilidad de gateway y ruta de capa 3" }
+  - { id: b, text: "Continuidad del cable de capa 1 entre la impresora y la persona usuaria" }
+  - { id: c, text: "Credenciales de inicio de sesión de la aplicación de capa 7" }
+  - { id: d, text: "Ajustes de negociación de sesión de capa 5" }
+explanation:
+  correct: "La entrega entre subredes necesita una ruta de gateway, así que el direccionamiento y el enrutamiento de capa 3 son los primeros sospechosos una vez que el estado del enlace y de la VLAN pasa."
+  wrong:
+    b: "La impresora funciona, así que el enlace local y el camino del cable ya demuestran la capa 1 para ese host."
+    c: "Las credenciales se prueban solo después de demostrar la alcanzabilidad de red hacia la subred del servidor."
+    d: "Los ajustes de sesión se sitúan por encima del transporte y no pueden explicar un fallo de frontera de subred."

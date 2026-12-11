@@ -1,0 +1,35 @@
+id: dbx-q-0107
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A small assistant needs a capable chat model now without operating inference infrastructure."
+question: "Which serving path fits the immediate managed chat need?"
+options:
+  - { id: a, text: "Build and operate model serving infrastructure for a standard managed chat task" }
+  - { id: b, text: "Route managed models through Foundation Model API endpoints and owned artefacts through custom serving" }
+  - { id: c, text: "Call external providers from notebooks with literal keys for every experiment" }
+  - { id: d, text: "Assume any accessible foundation endpoint is interchangeable without probes" }
+answer: [b]
+explanation:
+  correct: "Ownership decides the serving path. Managed foundation capability is consumed through governed endpoints, team artefacts serve as custom endpoints, and probes still select which managed model fronts the service."
+  wrong:
+    a: "Operating serving for a managed task spends effort the platform already provides."
+    c: "Literal keys bypass endpoint permissions, usage attribution, and workspace governance."
+    d: "Managed models differ on formats, languages, tools, latency, and cost per request."
+sources:
+  - url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis
+    title: "Databricks Foundation Model APIs (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Foundation Model APIs"]
+  - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
+    title: "Model Serving (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Model Serving"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

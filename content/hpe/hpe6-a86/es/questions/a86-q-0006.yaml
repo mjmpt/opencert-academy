@@ -1,0 +1,16 @@
+id: a86-q-0006
+exam: hpe6-a86
+lang: es
+scenario: "Un switch PoE de 24 puertos ya alimenta siete puntos de acceso inalámbrico y una cámara con consumo completo de clase 4. Se conecta un octavo punto de acceso, su enlace se activa para datos, y la energía PoE se deniega."
+question: "¿Cuál es la causa más probable?"
+options:
+  - { id: a, text: "El switch tiene muy pocos puertos libres para ocho dispositivos" }
+  - { id: b, text: "El presupuesto PoE total en vatios está agotado" }
+  - { id: c, text: "El punto de acceso necesita una dirección IP estática" }
+  - { id: d, text: "El hash del LAG ascendente descarta la negociación de energía" }
+explanation:
+  correct: "El PoE se presupuesta en vatios en todo el switch. Los dispositivos alimentados ya asignados consumen el presupuesto, así que el siguiente dispositivo recibe la denegación de energía mientras su enlace de datos aún puede activarse."
+  wrong:
+    a: "Existen puertos libres en el escenario, y la denegación PoE es un resultado de asignación de vatios en lugar de un resultado de conteo de puertos."
+    c: "Una dirección IP afecta a la identidad de red tras la alimentación, no a si se suministra energía en corriente continua."
+    d: "El hash de agregación de enlaces no tiene ningún papel en la negociación de clase PoE."

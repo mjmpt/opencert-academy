@@ -1,0 +1,16 @@
+id: pl300-q-0090
+exam: pl-300
+lang: pt-br
+scenario: "Usuários confiam em um relatório irmão não certificado em vez do modelo financeiro governado, e cópias desatualizadas circulam."
+question: "Qual rotina de governança trata confiança e atualidade? (Escolha uma.)"
+options:
+  - { id: a, text: "Adicionar filtros bidirecionais ao modelo certificado" }
+  - { id: b, text: "Publicar mais cópias entre áreas de trabalho" }
+  - { id: c, text: "Certificar o modelo governado e aposentar ou recertificar itens desatualizados por revisões de uso" }
+  - { id: d, text: "Renomear cada relatório para começar com Finance" }
+explanation:
+  correct: "A certificação de endosso guia usuários ao conteúdo confiável, e a aposentadoria baseada em uso remove concorrentes desatualizados."
+  wrong:
+    a: "A direção de filtro não comunica o status de endosso."
+    b: "Mais cópias multiplicam o problema de circulação."
+    d: "Nomear sozinho não marca confiança nem remove cópias desatualizadas."

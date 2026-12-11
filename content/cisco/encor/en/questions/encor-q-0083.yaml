@@ -1,0 +1,31 @@
+id: encor-q-0083
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-4.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A NETCONF edit returns an error reply naming an invalid leaf in the candidate. Running configuration remains unchanged and the automation job stops before commit."
+question: "What does the result demonstrate?"
+options:
+  - { id: a, text: "CLI screen scraping would have applied the invalid leaf before validation could run" }
+  - { id: b, text: "RESTCONF status codes replace NETCONF error tags in every transaction" }
+  - { id: c, text: "The candidate datastore automatically becomes running after any error-free addressing check" }
+  - { id: d, text: "Model validation and datastore separation prevented invalid intent from changing live state" }
+answer: [d]
+explanation:
+  correct: "Candidate validation against the model can reject invalid data before commit. Running state protection is a core NETCONF transaction property."
+  wrong:
+    a: "Terminal scraping can send invalid commands. The scenario demonstrates the NETCONF safeguard rather than that risk as the outcome."
+    b: "RESTCONF uses HTTP codes while NETCONF uses RPC errors. The protocols are siblings with different encodings."
+    c: "Errors prevent automatic promotion. Candidate state does not silently become running after a validation failure."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6241.txt
+    title: "RFC 6241, Network Configuration Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Network Configuration Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

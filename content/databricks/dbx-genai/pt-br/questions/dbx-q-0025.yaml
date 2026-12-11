@@ -1,0 +1,16 @@
+id: dbx-q-0025
+exam: dbx-genai
+lang: pt-br
+scenario: "Um filtro candidato apagaria um aviso repetido em cada procedimento porque cada procedimento precisa dele."
+question: "Como a regra de filtragem deve ser refinada para proteger o aviso repetido?"
+options:
+  - { id: a, text: "Instrua o modelo no momento do prompt a ignorar menus, rodapés e avisos obsoletos" }
+  - { id: b, text: "Apague cada linha repetida, inclusive avisos repetidos de segurança, sem revisão" }
+  - { id: c, text: "Exclua documentos inteiros sempre que qualquer boilerplate aparecer neles" }
+  - { id: d, text: "Remova boilerplate de todo o corpus e conteúdo navegacional durante a preparação, com registro de remoção" }
+explanation:
+  correct: "Boilerplate polui embeddings, classificações e citações antes do início da geração. Filtragem na preparação baseada em repetição em todo o corpus, verificada inspecionando remoções agrupadas, protege a recuperação sem desejos de prompt."
+  wrong:
+    a: "Instruções de prompt não desfazem classificações e embeddings alterados por conteúdo lixo."
+    b: "Exclusão cega por repetição remove avisos repetidos legítimos junto com boilerplate verdadeiro."
+    c: "Exclusão de documento inteiro descarta conhecimento atual porque um rodapé se repete nas páginas."

@@ -1,0 +1,16 @@
+id: dbx-q-0072
+exam: dbx-genai
+lang: pt-br
+scenario: "Entradas de hub diferem em licença, limites de entrada, idiomas e status de manutenção para classificação."
+question: "Qual primeiro filtro remove a entrada ilícita?"
+options:
+  - { id: a, text: "Filtre entradas de hub por licença, limites, idiomas e escopo de tarefa de cartões antes da avaliação" }
+  - { id: b, text: "Classifique entradas por precisão de manchete e leia termos de licença depois da seleção" }
+  - { id: c, text: "Presuma suporte multilíngue a partir de uma resposta plausível de demonstração em um idioma" }
+  - { id: d, text: "Escolha a entrada mais baixada mesmo quando seu cartão mostra uma versão substituída" }
+explanation:
+  correct: "Cartões de modelo fornecem filtros rígidos. Licença, limites de entrada, idiomas, tarefas pretendidas, versão e proveniência eliminam entradas antes de orçamento de avaliação ser gasto em sobreviventes."
+  wrong:
+    b: "Precisão não pode curar uma licença que proíbe a implantação comercial pretendida."
+    c: "Plausibilidade de demonstração não estabelece suporte documentado de idioma para a aplicação."
+    d: "Contagens de download não atualizam uma entrada substituída nem suas correções ausentes."

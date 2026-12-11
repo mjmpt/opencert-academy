@@ -1,0 +1,16 @@
+id: sap-q-0052
+exam: sap-c03
+lang: pt-br
+scenario: "Um regulador exige evidência de atividade de API retida por um ano, num bucket que administradores de carga não possam alterar, inclusive depois de um comprometimento de conta."
+question: "Qual projeto de logging satisfaz ao requisito de evidência?"
+options:
+  - { id: a, text: "Uma trilha em cada conta de carga, entregando para um bucket na mesma conta" }
+  - { id: b, text: "Uma trilha organizacional a partir da conta delegada de arquivo de logs para o S3, com validação de logs, negações de SCP à adulteração, e retenção com Object Lock" }
+  - { id: c, text: "Apenas CloudWatch Logs em servidores de aplicativo, que o Auto Scaling substitui" }
+  - { id: d, text: "Capturas de tela do console exportadas mensalmente por e-mail" }
+explanation:
+  correct: "O logging central delegado, com validação de integridade, negações à adulteração e retenção imutável, preserva a evidência fora do alcance das contas monitoradas."
+  wrong:
+    a: "Trilhas na mesma conta podem ser paradas ou alteradas por administradores da conta, sob investigação."
+    c: "Logs de servidor são registros de aplicativo, e não a trilha de auditoria de API, e desaparecem com as instâncias."
+    d: "Capturas de tela não são evidência completa nem à prova de adulteração."

@@ -1,0 +1,16 @@
+id: dbx-q-0159
+exam: dbx-genai
+lang: pt-br
+scenario: "Usuários relatam respostas desatualizadas após uma atualização de corpus embora a avaliação tivesse passado."
+question: "Qual evidência separa melhor uma falha de sincronização de uma falha de geração ao vivo?"
+options:
+  - { id: a, text: "Diagnostique reclamações implantadas por anedotas de usuários sem examinar registros ao vivo" }
+  - { id: b, text: "Registre respostas sem identificadores recuperados, prompts ou vínculos de versão" }
+  - { id: c, text: "Inspecione registros ao vivo de inferência por identificadores recuperados, respostas, versões e tendências amostradas de pontuadores" }
+  - { id: d, text: "Faça média da qualidade de produção entre segmentos para falhas de atualização se esconderem na média" }
+explanation:
+  correct: "O registro de inferência registra pedidos, evidência e respostas ao vivo. Identificadores recuperados separam falhas de atualidade de falhas de geração, e pontuadores amostrados alinhados a eventos de mudança atribuem regressões."
+  wrong:
+    a: "Anedotas não podem estabelecer escopo, etapa ou alinhamento à mudança para falhas implantadas."
+    b: "Identificadores ausentes cegam o diagnóstico de recuperação mesmo quando respostas são registradas."
+    d: "Misturar segmentos esconde a janela de atualização em que evidência obsoleta apareceu."

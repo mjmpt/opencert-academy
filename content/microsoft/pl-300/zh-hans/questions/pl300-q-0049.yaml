@@ -1,0 +1,16 @@
+id: pl300-q-0049
+exam: pl-300
+lang: zh-hans
+scenario: "DirectQuery 报告随用户探索新的下钻路径变慢。重复查询要求每日产品合计。"
+question: "哪项优化与该模式相符？（选择一项。）"
+options:
+  - { id: a, text: "事实表上更多计算列" }
+  - { id: b, text: "笔记本电脑上的个人网关模式" }
+  - { id: c, text: "每条下钻路径一个书签" }
+  - { id: d, text: "每日产品粒度上的聚合，使查询从汇总应答" }
+explanation:
+  correct: "聚合在较粗粒度预汇总重复查询，无需每次扫描明细便回答常见下钻路径。"
+  wrong:
+    a: "计算列增加存储明细，不汇总 DirectQuery 查询。"
+    b: "网关模式不改变查询粒度经济学。"
+    c: "书签呈现已保存状态，不加速源查询。"

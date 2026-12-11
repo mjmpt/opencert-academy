@@ -1,0 +1,16 @@
+id: sscp-q-0094
+exam: isc2-sscp
+lang: es
+scenario: "Un servidor presenta solo su certificado hoja. Los clientes no pueden construir una cadena hasta una raíz confiable aunque la firma hoja sea válida aisladamente."
+question: "¿Qué falta operativamente?"
+options:
+  - { id: a, text: "Un segundo nombre de host en el certificado" }
+  - { id: b, text: "Rotación diaria de contraseñas" }
+  - { id: c, text: "Una clave privada más larga" }
+  - { id: d, text: "Los certificados intermedios necesarios para completar la cadena hasta una raíz confiable" }
+explanation:
+  correct: "Los clientes necesitan los intermedios presentados que enlazan la cadena de firma hoja con raíces confiables."
+  wrong:
+    a: "Los nombres adicionales no crean enlaces de cadena emisora."
+    b: "La rotación no corrige una presentación incompleta."
+    c: "La longitud de clave no aporta los enlaces ausentes de la cadena."

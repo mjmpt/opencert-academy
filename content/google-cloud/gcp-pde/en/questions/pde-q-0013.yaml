@@ -1,0 +1,31 @@
+id: pde-q-0013
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A portable pipeline must be proven before touching client data on a new runner. The team has deterministic sample files including duplicates and late records."
+question: "How should the logic be tested?"
+options:
+  - { id: a, text: "Run shared local and fixture tests over the deterministic samples on every runner" }
+  - { id: b, text: "Test only the happy path with one clean file" }
+  - { id: c, text: "Compare screenshots of console output between runners" }
+  - { id: d, text: "Run it in production and watch the outputs" }
+answer: [a]
+explanation:
+  correct: "Shared deterministic fixtures travel with the logic and prove awkward cases identically on each runner."
+  wrong:
+    b: "Happy path tests certify only the easy half of the contract."
+    c: "Screenshots are not executable regression tests."
+    d: "Production trials risk real records to learn what fixtures teach safely."
+sources:
+  - url: https://docs.cloud.google.com/dataflow/model/programming-model
+    title: "Dataflow programming model (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["programming model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

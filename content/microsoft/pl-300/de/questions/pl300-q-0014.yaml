@@ -1,0 +1,16 @@
+id: pl300-q-0014
+exam: pl-300
+lang: de
+scenario: "Ein Slicer zeigt North, north und NORTH als getrennte Einträge, nachdem beide Quellsysteme geladen wurden."
+question: "Welche Bereinigungssequenz adressiert die Ursache? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Ein Measure hinzufügen, das die drei Schreibweisen summiert" }
+  - { id: b, text: "Zwei der Slicer-Einträge im Visual ausblenden" }
+  - { id: c, text: "Den Slicer alphabetisch sortieren, damit Varianten zusammenkommen" }
+  - { id: d, text: "In Power Query trimmen und die Schreibweise standardisieren und dann bekannte Varianten ersetzen" }
+explanation:
+  correct: "Gruppierte Kategorien brauchen konsistente Textwerte, die in Power Query-Schritten mit Trimmen, Schreibweise und Variantenersetzung erzeugt werden und sich bei jeder Aktualisierung wiederholen."
+  wrong:
+    a: "DAX kann die Kategorieidentität für Slicer und Gruppierung nicht reparieren."
+    b: "Das Ausblenden von Einträgen versteckt gültige Verkäufe unter diesen Schreibweisen."
+    c: "Sortieren führt verschiedene Textwerte nicht zusammen."

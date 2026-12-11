@@ -1,0 +1,35 @@
+id: genl-q-0075
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "As an associate, you find discharge summaries omit medication changes more often for one ward. The project plan reports only overall accuracy."
+question: "What is the correct associate contribution?"
+options:
+  - { id: a, text: "Add disaggregated checks by ward, document the limit with counts, keep a decision log, and escalate the gap with evidence to the senior owner" }
+  - { id: b, text: "Wait for budget approval to hire an ethics team before mentioning it" }
+  - { id: c, text: "Adjust summaries manually for that ward without recording the change" }
+  - { id: d, text: "Raise overall accuracy targets until the ward gap averages away" }
+answer: [a]
+explanation:
+  correct: "Associates contribute measurement, documentation, and evidenced escalation, while deployment decisions stay with accountable owners."
+  wrong:
+    b: "Known harm patterns should be surfaced immediately with evidence, not deferred behind staffing plans."
+    c: "Silent manual fixes hide the defect, break reproducibility, and create unauditable behaviour."
+    d: "Higher averages can conceal widening group gaps, which is the failure already observed."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+  - url: https://www.nvidia.com/en-us/ai-trust-center/
+    title: "AI Trust Center (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["responsible ai", "ai trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

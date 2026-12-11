@@ -1,0 +1,31 @@
+id: sscp-q-0053
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retailer holds a marketing list for 26 months although its notice promised one year, and delivery addresses are reused for unrelated offers."
+question: "Which duties are principally implicated?"
+options:
+  - { id: a, text: "Server cooling and warranty duties" }
+  - { id: b, text: "Trademark registration for the list" }
+  - { id: c, text: "Staff holiday scheduling" }
+  - { id: d, text: "Purpose limitation, lawful basis and retention minimisation" }
+answer: [d]
+explanation:
+  correct: "Personal data must be used for its stated purpose under a lawful basis and kept no longer than necessary."
+  wrong:
+    a: "Infrastructure duties do not govern reuse and overholding of personal data."
+    b: "List branding law does not authorise the stated processing problems."
+    c: "Scheduling is unrelated to personal data principles."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

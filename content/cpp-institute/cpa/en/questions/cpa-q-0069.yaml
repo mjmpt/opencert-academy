@@ -1,0 +1,31 @@
+id: cpa-q-0069
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A disabled branch contains an unfinished declaration inside conditional groups."
+question: "What happens to that unfinished declaration when its group is discarded by preprocessing?"
+options:
+  - { id: a, text: "It fails compilation as a syntax error" }
+  - { id: b, text: "It is kept because preprocessing only removes directives" }
+  - { id: c, text: "It produces a warning but compiles" }
+  - { id: d, text: "It is removed before parsing and cannot fail the build" }
+answer: [d]
+explanation:
+  correct: "Skipped groups are discarded during preprocessing, before compilation proper parses the kept stream."
+  wrong:
+    a: "Discarded groups never reach the compiler proper, so their token errors are invisible."
+    b: "Conditional preprocessing discards whole groups, not only directive lines."
+    c: "No warning arises from discarded text because it is not tokenised into the program."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/preprocessor/preprocessor-directives
+    title: "Preprocessor directives (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Preprocessor directives", "#define"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

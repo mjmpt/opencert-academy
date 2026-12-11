@@ -1,0 +1,17 @@
+id: pl300-q-0055
+exam: pl-300
+lang: de
+scenario: "Ein Visual ignoriert die Regionsgeschichte der Seite, während Schwester-Visuals ihr gehorchen. Der Filterbereich zeigt einen verborgenen Filter auf Visual-Ebene bei diesem Diagramm."
+question: "Welche zwei Aktionen folgen? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Die Seite für das Diagramm duplizieren" }
+  - { id: b, text: "Bidirektionales Filtern einschalten" }
+  - { id: c, text: "Den Filterumfang im Filterbereich für dieses Visual prüfen" }
+  - { id: d, text: "Den verborgenen Filter auf Visual-Ebene entfernen oder auf die Seitenabsicht ausrichten" }
+  - { id: e, text: "Jedes Measure auf der Seite umschreiben" }
+explanation:
+  correct: "Schichten des Filterumfangs erklären widersprechende Visuals, und das Entfernen des verborgenen Filters stellt den beabsichtigten Seitenkontext wieder her."
+  wrong:
+    a: "Seiten zu duplizieren verewigt den uneinheitlichen Fall."
+    b: "Bidirektionales Filtern repariert keinen verborgenen Visual-Filter."
+    e: "Measure-Umschreibungen sind unnötig, wenn die Filterplatzierung die Ursache ist."

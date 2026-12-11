@@ -1,0 +1,31 @@
+id: encor-q-0113
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An interface list contains entries identified by the name leaf. A RESTCONF request addresses one entry by inserting that name value into the URI path segment for the list."
+question: "Which YANG concept defines the addressing leaf?"
+options:
+  - { id: a, text: "Identity base, because list entries are addressed by identity hierarchies only" }
+  - { id: b, text: "Grouping, because reusable leaf sets name each instance in a list" }
+  - { id: c, text: "List key leaf, because the key value identifies one entry in the modeled list" }
+  - { id: d, text: "Deviation statement, because unsupported leaves become list keys automatically" }
+answer: [c]
+explanation:
+  correct: "A key leaf identifies list entries. URI addressing and instance selection depend on that key value."
+  wrong:
+    a: "Identities provide extensible typed values. They do not replace list key addressing."
+    b: "Groupings reuse definitions across models. Instance identity comes from the key leaf."
+    d: "Deviations record implementation variations. They do not create addressing keys."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7950.txt
+    title: "RFC 7950, The YANG 1.1 Data Modeling Language (IETF)"
+    checked: 2026-12-10
+    expect: ["YANG 1.1"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cgrc-q-0154
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulator asks for obligation mapped results. The team offers a customer marketing summary instead. What mismatch is present?"
+question: "What evidence mismatch fails regulatory audits?"
+options:
+  - { id: a, text: "Too little marketing polish" }
+  - { id: b, text: "Audience marketing material offered where mapped regulatory evidence is required" }
+  - { id: c, text: "Wrong meeting attendees" }
+  - { id: d, text: "Insufficient executive sponsorship" }
+answer: [b]
+explanation:
+  correct: "Regulators test duties against criteria and evidence references. Marketing prose cannot carry obligation mapping, however polished."
+  wrong:
+    a: "Polish does not create evidence mappings."
+    c: "Attendance does not substitute records."
+    d: "Sponsorship does not prove compliance."
+sources:
+  - url: https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline
+    title: "CGRC certification exam outline (ISC2)"
+    checked: 2026-12-10
+    expect: ["governance, risk and compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

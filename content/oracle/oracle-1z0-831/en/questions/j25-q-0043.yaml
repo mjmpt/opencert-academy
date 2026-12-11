@@ -1,0 +1,35 @@
+id: j25-q-0043
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A parse helper catches NumberFormatException | ArrayIndexOutOfBoundsException in one combined handler to log the offending row and continue."
+question: "Why is this multi-catch legal while combining a type with its subclass is not?"
+options:
+  - { id: a, text: "Multi-catch combines handlers whose variables have identical declared types" }
+  - { id: b, text: "The combination is legal because both types are unchecked exceptions" }
+  - { id: c, text: "Any exception types may be combined when the handler bodies would be identical" }
+  - { id: d, text: "Multi-catch alternatives must be unrelated types, and these two array and number failures share no inheritance relation" }
+answer: [d]
+explanation:
+  correct: "A multi-catch may combine alternatives only when none is a subtype of another, because a subtype alternative would be redundant beside its supertype. NumberFormatException and ArrayIndexOutOfBoundsException are unrelated RuntimeException branches, so the combination compiles."
+  wrong:
+    a: "The handler variable type is the least upper bound of the alternatives, here RuntimeException, not an identical declared type. Relatedness, not identity of the two listed types, decides legality."
+    b: "Checked status does not govern multi-catch legality. Two related checked exceptions combined in one handler are rejected for the same redundancy reason as related unchecked ones."
+    c: "Identical bodies do not make related alternatives legal. A subclass listed beside its superclass remains a compile error because that alternative can never be the discriminating reason the handler was chosen."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html
+    title: "Exceptions (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["the catch or specify requirement", "the try block"]
+  - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
+    title: "The try-with-resources Statement (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["try-with-resources", "autocloseable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

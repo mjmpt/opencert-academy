@@ -1,0 +1,16 @@
+id: jsa-q-0017
+exam: jsa
+lang: es
+scenario: "Una persona que aprende inicia una declaración de clase para un registro de ticket."
+question: "En el código `____ Ticket { constructor(id) { this.id = id; } }`, la palabra clave que falta es ____."
+options:
+  - { id: a, text: "class" }
+  - { id: b, text: "Class" }
+  - { id: c, text: "ticket" }
+  - { id: d, text: "object" }
+explanation:
+  correct: "Una declaración de clase empieza con la palabra clave `class` en minúscula, seguida del nombre de la clase."
+  wrong:
+    b: "Las palabras clave de JavaScript distinguen mayúsculas, así que la forma con mayúscula no es la palabra clave."
+    c: "El nombre sigue a la palabra clave; no la sustituye."
+    d: "Las clases se declaran con `class`, no con la palabra clave `object`."

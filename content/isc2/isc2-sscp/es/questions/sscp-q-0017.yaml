@@ -1,0 +1,16 @@
+id: sscp-q-0017
+exam: isc2-sscp
+lang: es
+scenario: "Los registros de finanzas muestran portátiles comprados, los escaneos de red muestran menos dispositivos, y una jaula de almacenamiento guarda unidades sin etiquetar."
+question: "¿Qué debe hacer a continuación el proceso de activos?"
+options:
+  - { id: a, text: "Concilie compras, descubrimiento y conteos físicos en un registro único con responsable" }
+  - { id: b, text: "Elimine el contenido de la jaula sin preguntas sobre etiquetas" }
+  - { id: c, text: "Pregunte a las personas usuarias qué portátiles recuerdan haber visto" }
+  - { id: d, text: "Confíe en los totales de finanzas como inventario completo" }
+explanation:
+  correct: "La conciliación entre las visiones de finanzas, descubrimiento y física encuentra activos desconocidos y ausentes que cualquier fuente única pasa por alto."
+  wrong:
+    b: "Las unidades sin etiquetar pueden guardar datos regulados y necesitan clasificación antes de la eliminación."
+    c: "Las comprobaciones de memoria son sustitutos incompletos de una conciliación sistemática."
+    d: "Los registros de compra solos pierden llegadas, préstamos, pérdidas y dispositivos no registrados."

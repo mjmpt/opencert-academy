@@ -1,0 +1,15 @@
+id: pl300-q-0029
+exam: pl-300
+lang: ko
+scenario: "팩트 테이블을 필터링할 스타 모델용 DimProduct를 설계합니다."
+question: "DimProduct에 성립해야 할 속성 두 가지는 무엇입니까? (두 개를 선택하십시오.)"
+options:
+  - { id: a, text: "DimProduct에 저장된 제품 설명 속성" }
+  - { id: b, text: "제품 행마다 반복되는 주문 금액" }
+  - { id: c, text: "이력을 위해 허용되는 중복 제품 키" }
+  - { id: d, text: "고유 키를 갖춘 제품 구성원당 한 행" }
+explanation:
+  correct: "차원은 설명 속성과 함께 구성원당 한 행을 담고 사건 측정값은 팩트 테이블에 남습니다."
+  wrong:
+    b: "금액은 차원 속성이 아니라 팩트 측정값입니다."
+    c: "중복 키는 구성원당 한 행 약속과 필터 동작을 깨뜨립니다."

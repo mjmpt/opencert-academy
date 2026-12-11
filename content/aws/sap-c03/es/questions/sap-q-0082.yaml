@@ -1,0 +1,16 @@
+id: sap-q-0082
+exam: sap-c03
+lang: es
+scenario: "La evaluación halla doce herramientas redundantes de informes que sirven a las mismas cinco usuarias, sin función única de negocio."
+question: "¿Qué patrón de migración aplica a estos sistemas?"
+options:
+  - { id: a, text: "Refactorizar cada herramienta en un microservicio sin servidor" }
+  - { id: b, text: "Retirar las herramientas redundantes y consolidar la necesidad superviviente" }
+  - { id: c, text: "Rehostear las doce sin cambios para preservar cada función" }
+  - { id: d, text: "Reubicar las herramientas a un rack nuevo de centro de datos" }
+explanation:
+  correct: "El retiro elimina sistemas redundantes descubiertos en la evaluación, reduciendo olas y coste corriente sin gasto de migración."
+  wrong:
+    a: "Refactorizar herramientas redundantes invierte en sistemas que el negocio no necesita."
+    c: "Rehostear las doce preserva el desperdicio en el entorno en la nube."
+    d: "Reubicar racks no aborda el objetivo del programa de salida."

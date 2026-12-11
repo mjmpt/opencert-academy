@@ -1,0 +1,31 @@
+id: cgrc-q-0103
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The final report is filed and open items have no owners in monitoring or corrective tracking. What lifecycle step was missed?"
+question: "Where do final report open items belong next?"
+options:
+  - { id: a, text: "Archival storage only" }
+  - { id: b, text: "Marketing summaries for customers" }
+  - { id: c, text: "Response tracking and continuous monitoring with owners and dates" }
+  - { id: d, text: "The next assessment planning meeting alone" }
+answer: [c]
+explanation:
+  correct: "Assessment feeds operations. Open items hand off to tracked remediation and monitoring so authorization conditions stay alive after issuance."
+  wrong:
+    a: "Archives preserve history without managing risk."
+    b: "Summaries communicate, they do not remediate."
+    d: "Future planning is too distant for current conditions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

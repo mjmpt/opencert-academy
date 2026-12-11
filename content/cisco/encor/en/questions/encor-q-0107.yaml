@@ -1,0 +1,31 @@
+id: encor-q-0107
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A junior script defines a helper function, never calls it, loops over devices printing names and then asks why no device state output appears in the log."
+question: "What is the structural cause?"
+options:
+  - { id: a, text: "The loop variable overwrites the function name after definition" }
+  - { id: b, text: "Indentation places the function definition after the print loop" }
+  - { id: c, text: "A defined function does not execute until a call site invokes it with arguments" }
+  - { id: d, text: "Dictionaries require imports before any function can be defined" }
+answer: [c]
+explanation:
+  correct: "Definition creates the function object. Device collection happens only when code calls it during execution."
+  wrong:
+    a: "No loop variable assignment to the function name is described."
+    b: "Placement can matter in variants, but the stated cause is absence of a call site."
+    d: "Basic dictionaries are built in structures and do not require an import to define or call functions."
+sources:
+  - url: https://docs.python.org/3/tutorial/introduction.html
+    title: "An Informal Introduction to Python (Python documentation)"
+    checked: 2026-12-10
+    expect: ["Python"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

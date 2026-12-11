@@ -1,0 +1,16 @@
+id: pl300-q-0079
+exam: pl-300
+lang: pt-br
+scenario: "Consumidores puros de relatório precisam de relatórios financeiros prontos. Eles não devem entrar na área de trabalho de desenvolvimento nem ver itens rascunho."
+question: "Qual mecanismo de distribuição combina? (Escolha uma.)"
+options:
+  - { id: a, text: "Papel Admin compartilhado por conveniência" }
+  - { id: b, text: "Papel Viewer de área de trabalho para cada consumidor" }
+  - { id: c, text: "Um aplicativo publicando os itens prontos para o público" }
+  - { id: d, text: "Um link de pasta para a área de trabalho" }
+explanation:
+  correct: "Aplicativos empacotam itens publicados curados para um público sem conceder entrada na área de trabalho nem visibilidade de rascunhos."
+  wrong:
+    a: "Direitos de Admin excedem em muito as necessidades e riscos do consumidor."
+    b: "Viewer de área de trabalho vê tudo no contêiner, incluindo rascunhos."
+    d: "Links de pasta expõem o conteúdo da área de trabalho usado no padrão do incidente de compartilhamento."

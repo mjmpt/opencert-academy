@@ -1,0 +1,16 @@
+id: sscp-q-0038
+exam: isc2-sscp
+lang: es
+scenario: "Una persona empleada contratista es despedida a las 09:00. La sesión del portal continúa toda la tarde porque las afirmaciones permanecen en caché."
+question: "¿Qué elemento del diseño de confianza es demasiado débil?"
+options:
+  - { id: a, text: "La identidad visual del portal de planta" }
+  - { id: b, text: "La longitud de la contraseña del contratista en origen" }
+  - { id: c, text: "La autenticación en origen por la contratista" }
+  - { id: d, text: "Los límites de vida de sesión y propagación de la revocación" }
+explanation:
+  correct: "La rapidez de revocación depende de la vida de la afirmación, las comprobaciones de sesión y los deberes de notificación al socio acordados de antemano."
+  wrong:
+    a: "La identidad visual no afecta a la revocación."
+    b: "La longitud de la contraseña en origen no termina las sesiones dependientes."
+    c: "La calidad del inicio en origen no acorta las sesiones obsoletas del portal."

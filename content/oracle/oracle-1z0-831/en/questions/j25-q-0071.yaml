@@ -1,0 +1,35 @@
+id: j25-q-0071
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-8.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A parallel log analyser updates counts with map.put(name, map.get(name) + 1) on a plain HashMap from many threads, and counts come back wrong nondeterministically."
+question: "Which concurrent operation replaces the get increment put sequence?"
+options:
+  - { id: a, text: "CopyOnWriteArrayList with manual index arithmetic per service name" }
+  - { id: b, text: "Parallel stream forEach into a TreeMap sorted after each update" }
+  - { id: c, text: "ConcurrentHashMap.merge(name, 1, Integer::sum), which performs the per key update atomically" }
+  - { id: d, text: "hashMap.merge in place is not available, so the sequence must stay under a global synchronized block" }
+answer: [c]
+explanation:
+  correct: "Merge computes the new value from the current mapping inside the map atomic operation, supplying one for a new key and summing for an existing key. Parallel stages therefore accumulate exact counts with no lost updates and no corruption."
+  wrong:
+    a: "A copy on write list optimises read heavy iteration by copying on every write, the opposite cost profile from update heavy counting. It also offers no per key atomic accumulation operation."
+    b: "TreeMap is not thread safe, and re-sorting after each update neither makes updates atomic nor sorts a concurrent structure safely. Ordered display belongs after the parallel count completes, by copying the concurrent result."
+    d: "ConcurrentHashMap provides a single atomic merge operation that performs the read modify remap write as one step per key. Keeping a plain HashMap under one global lock would be correct but serialises the parallel stages the analyser exists to exploit."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html
+    title: "ConcurrentHashMap (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["class ConcurrentHashMap"]
+  - url: https://docs.oracle.com/javase/tutorial/essential/concurrency/collections.html
+    title: "Concurrent Collections (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["concurrent collections"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

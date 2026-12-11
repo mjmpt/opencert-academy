@@ -1,0 +1,16 @@
+id: dbx-q-0134
+exam: dbx-genai
+lang: pt-br
+scenario: "Executivos trabalham em chat de equipe, equipe de campo precisa de páginas web gerenciadas e desenvolvedores precisam de uma interface chamável."
+question: "Qual plano de interface se encaixa melhor nos três públicos?"
+options:
+  - { id: a, text: "Combine Databricks Apps, integrações de chat e APIs conversacionais a habitats de públicos atrás de um único backend" }
+  - { id: b, text: "Force executivos, equipe de campo e desenvolvedores por uma única interface de notebook" }
+  - { id: c, text: "Ofereça APIs conversacionais brutas a executivos que trabalham dentro de chat de equipe" }
+  - { id: d, text: "Construa backends de agente separados por superfície, em vez de governar um único backend" }
+explanation:
+  correct: "Interfaces seguem habitat do usuário. Apps hospedam superfícies governadas da equipe, integrações de chat encontram trabalho colaborativo com mapeamento de identidade e APIs servem chamadores programáticos, tudo sobre um único backend governado de agente."
+  wrong:
+    b: "Interfaces de notebook são superfícies de desenvolvimento sem disciplina de produção de identidade nem hospedagem."
+    c: "APIs brutas forçam públicos humanos a construir sua própria renderização e tratamento de conversas."
+    d: "Backends duplicados fragmentam prompts, guardrails, avaliação e permissões por superfície."

@@ -1,0 +1,31 @@
+id: jncis-q-0006
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A classroom wall port must serve a PC in VLAN staff and a phone whose voice frames must stay in VLAN voice. The phone tags its voice frames and passes PC data untagged."
+question: "How should the switch port be configured?"
+options:
+  - { id: a, text: "Trunk with native VLAN voice and no access VLAN" }
+  - { id: b, text: "Access port for staff with a voice VLAN for the phone" }
+  - { id: c, text: "Access port for voice with the PC tagged by the switch" }
+  - { id: d, text: "Trunk carrying only staff" }
+answer: [b]
+explanation:
+  correct: "An access port assigned to the staff VLAN carries untagged PC data, and the voice VLAN feature lets the phone tag its own voice frames into a separate domain on the same physical port."
+  wrong:
+    a: "A trunk to an end device phone and PC pair is not the access design described."
+    c: "The PC stays untagged in the data VLAN; the phone does the voice tagging."
+    d: "A trunk only would not give the PC its untagged access behaviour."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
+    title: "Bridging and VLANs (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Ethernet switching table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

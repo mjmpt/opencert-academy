@@ -1,0 +1,31 @@
+id: cgrc-q-0063
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Emergency fixes drift a server from its approved baseline. Drift detection reports exist but nobody tickets corrections. What completes the routine?"
+question: "What turns drift reports into control operation?"
+options:
+  - { id: a, text: "More frequent baseline documents" }
+  - { id: b, text: "Acceptance of drift as local tailoring" }
+  - { id: c, text: "Ticketed correction to baseline with owner and evidence, including post emergency reconciliation" }
+  - { id: d, text: "Manual comparison at annual audit" }
+answer: [c]
+explanation:
+  correct: "Detection without correction is storage. Drift control tickets divergence back to approved state and evidences closure."
+  wrong:
+    a: "Documents do not reconverge live systems."
+    b: "Silent drift is non compliance, not tailoring."
+    d: "Annual discovery is too late for operating control."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management of Information Systems (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

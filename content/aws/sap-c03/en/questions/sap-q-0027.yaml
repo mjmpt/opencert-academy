@@ -1,0 +1,31 @@
+id: sap-q-0027
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "All private subnets in three zones share one NAT gateway in zone A. A zone A failure removes outbound internet for the whole VPC, and cross zone transfer charges rise."
+question: "Which redesign corrects both problems?"
+options:
+  - { id: a, text: "Add a second elastic IP to the single NAT gateway" }
+  - { id: b, text: "Place one NAT gateway in the public subnet of each zone and point each private route table at its zonal NAT" }
+  - { id: c, text: "Move all application instances into the public subnets" }
+  - { id: d, text: "Remove NAT gateways and assign public IPs to every instance" }
+answer: [b]
+explanation:
+  correct: "NAT gateways are zonal, so one per zone gives zone local egress, removes the single failure point, and avoids cross zone hairpinning."
+  wrong:
+    a: "A second address on one gateway does not change its zonal placement."
+    c: "Public placement exposes application instances and abandons the tier design."
+    d: "Removing NAT and exposing instances trades cost for a major security regression."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+    title: "NAT gateways (Amazon VPC)"
+    checked: 2026-12-10
+    expect: ["nat gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

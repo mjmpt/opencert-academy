@@ -1,0 +1,16 @@
+id: pl300-q-0062
+exam: pl-300
+lang: pt-br
+scenario: "Um botão que leva uma página de relatório a uma visão salva usa qual tipo de ação no Power BI Desktop?"
+question: "Complete a frase: a ação do botão é uma ação ____."
+options:
+  - { id: a, text: "Tooltip" }
+  - { id: b, text: "Q and A" }
+  - { id: c, text: "Bookmark" }
+  - { id: d, text: "Drillthrough" }
+explanation:
+  correct: "Ações de favorito em botões navegam para estados salvos de favorito para apresentação guiada."
+  wrong:
+    a: "Páginas de dica surgem ao passar o mouse, não por navegação de botão."
+    b: "O Q&A constrói visuais a partir de perguntas digitadas, não de estados de botão."
+    d: "Ações de detalhamento carregam um item clicado para uma página de detalhe."

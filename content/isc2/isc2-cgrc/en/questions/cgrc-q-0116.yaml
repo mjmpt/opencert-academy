@@ -1,0 +1,31 @@
+id: cgrc-q-0116
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mock authorizer read through finds expired inheritance references and a summary posture the findings contradict. What is the value of the exercise?"
+question: "What does a mock authorizer review accomplish?"
+options:
+  - { id: a, text: "It replaces formal authorizer review" }
+  - { id: b, text: "It guarantees approval" }
+  - { id: c, text: "It transfers submission ownership" }
+  - { id: d, text: "It exposes contradictions while fixes remain internal and cheap" }
+answer: [d]
+explanation:
+  correct: "Hostile internal review simulates the decision forum. Defects found there cost edits, defects found by authorizers cost credibility and schedule."
+  wrong:
+    a: "Mock review prepares, it does not decide."
+    b: "Approval remains the authorizer decision on evidence."
+    c: "Programs retain ownership of their packages."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sap-q-0021
+exam: sap-c03
+lang: pt-br
+scenario: "Editores de estúdio editam grandes projetos de vídeo no local e precisam de velocidade local, enquanto o financeiro exige que os mesmos arquivos estejam protegidos em armazenamento em nuvem. Os projetos mudam diariamente, e downloads a partir do armazenamento em nuvem parecem lentos."
+question: "Qual padrão híbrido de armazenamento se encaixa?"
+options:
+  - { id: a, text: "Mover toda a edição para compartilhamentos montados na nuvem, sem cache local" }
+  - { id: b, text: "AWS File Gateway, com um cache local dimensionado para os projetos ativos e upload assíncrono para o S3" }
+  - { id: c, text: "Copiar os projetos para o S3 todas as noites e editar a partir de cópias enviadas por e-mail" }
+  - { id: d, text: "Substituir as máquinas de edição apenas por discos locais maiores" }
+explanation:
+  correct: "O File Gateway apresenta compartilhamentos locais de arquivos sustentados pelo S3, guardando os dados de trabalho em cache localmente para velocidade, enquanto o conteúdo novo é enviado de forma assíncrona para durabilidade."
+  wrong:
+    a: "Um projeto sem cache faz toda operação atravessar a WAN até a cópia em nuvem."
+    c: "Cópias noturnas quebram a colaboração e perdem o trabalho do mesmo dia da cópia protegida."
+    d: "Discos locais maiores, por si sós, não oferecem proteção fora do local."

@@ -1,0 +1,16 @@
+id: jsa-q-0039
+exam: jsa
+lang: es
+scenario: "Una etiqueta debe intercambiarse en una frase y la parte encontrada reutilizarse en el reemplazo."
+question: "¿Qué patrón de reemplazo inserta el primer grupo capturado?"
+options:
+  - { id: a, text: "Usar `{1}` en la cadena de reemplazo" }
+  - { id: b, text: "Usar `%1` en la cadena de reemplazo" }
+  - { id: c, text: "Usar `$1` en la cadena de reemplazo" }
+  - { id: d, text: "Usar una variable escrita como `group1` sin marcador" }
+explanation:
+  correct: "En una cadena de reemplazo, `$1` a `$9` insertan grupos capturados."
+  wrong:
+    a: "Las llaves son texto literal en el reemplazo, no una referencia de grupo."
+    b: "Los signos de porcentaje son literales en la cadena de reemplazo."
+    d: "Un nombre simple es texto literal, salvo que sea un valor devuelto por función usado por replace."

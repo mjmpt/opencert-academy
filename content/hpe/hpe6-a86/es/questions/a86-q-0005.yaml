@@ -1,0 +1,16 @@
+id: a86-q-0005
+exam: hpe6-a86
+lang: es
+scenario: "Un enlace ascendente de fibra entre edificios usa cable monomodo con ópticas multimodo instaladas en un extremo. El enlace cae repetidamente con tiempo cálido."
+question: "¿Qué acción aborda la causa raíz?"
+options:
+  - { id: a, text: "Adapte el tipo de fibra y el tipo de transceptor en ambos extremos" }
+  - { id: b, text: "Fuerce el puerto a dúplex medio en ambos extremos" }
+  - { id: c, text: "Eleve el presupuesto PoE en el switch de acceso" }
+  - { id: d, text: "Aumente la prioridad de spanning tree en el núcleo" }
+explanation:
+  correct: "Las ópticas multimodo en fibra monomodo, o al revés, crean un enlace óptico marginal, así que se requieren fibra y ópticas adaptadas en ambos extremos."
+  wrong:
+    b: "Este es un enlace de fibra enrutado o conmutado, y forzar el dúplex no arregla una discrepancia de tipo óptico."
+    c: "La energía PoE no guarda relación con un enlace ascendente óptico entre edificios."
+    d: "La prioridad de spanning tree cambia los papeles de topología, no la transmisión de luz en la fibra."

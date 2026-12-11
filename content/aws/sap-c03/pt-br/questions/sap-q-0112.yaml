@@ -1,0 +1,16 @@
+id: sap-q-0112
+exam: sap-c03
+lang: pt-br
+scenario: "Um consumidor de fila trava durante uma interrupção do provedor. Os pedidos devem se acumular com segurança, a entrada deve continuar, e o processamento deve retomar sem efeitos colaterais duplicados depois."
+question: "Qual padrão resiliente se encaixa no comportamento durante a interrupção?"
+options:
+  - { id: a, text: "Rejeitar pedidos na entrada, até o provedor retornar" }
+  - { id: b, text: "Enfileirar pedidos, com consumidores idempotentes, escalar consumidores dentro de limites delimitados, e rotear falhas repetidas para uma dead letter queue, para inspeção" }
+  - { id: c, text: "Processar pedidos de forma síncrona no caminho da requisição, sem tempo limite" }
+  - { id: d, text: "Excluir pedidos enfileirados diariamente, para manter as filas curtas" }
+explanation:
+  correct: "O enfileiramento preserva a entrada durante a interrupção posterior, consumidores idempotentes tornam seguro o processamento retomado, e o tratamento de dead letter isola o trabalho venenoso."
+  wrong:
+    a: "Rejeitar a entrada perde pedidos que o projeto deveria preservar durante a interrupção."
+    c: "O processamento síncrono, sem tempos limite, cascateia o travamento do provedor para o checkout."
+    d: "Excluir pedidos enfileirados destrói trabalho de negócio, para satisfazer uma métrica cosmética."

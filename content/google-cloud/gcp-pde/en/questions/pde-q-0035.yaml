@@ -1,0 +1,35 @@
+id: pde-q-0035
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Seller payouts must never double pay across nine countries, while catalogue reads may lag several minutes. One global strongly consistent database is proposed for both."
+question: "Which trade off analysis is correct?"
+options:
+  - { id: a, text: "Buy global strong consistency for catalogue browsing because users dislike staleness" }
+  - { id: b, text: "Run payout invariants in a key value store with client side checks" }
+  - { id: c, text: "Use strong transactional consistency for payouts and accept eventual or cached reads for the catalogue" }
+  - { id: d, text: "Use eventual consistency everywhere to minimise cost deliberately" }
+answer: [c]
+explanation:
+  correct: "Consistency spending should follow correctness risk: strong for money movement, relaxed where staleness is acceptable and priced accordingly."
+  wrong:
+    a: "Global strong consistency for tolerable catalogue lag wastes premium cost."
+    b: "Client side checks cannot enforce payout invariants safely."
+    d: "Eventual consistency for payouts risks the double payment the stem forbids."
+sources:
+  - url: https://cloud.google.com/spanner/docs/overview
+    title: "Spanner overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Spanner"]
+  - url: https://cloud.google.com/sql/docs/postgres/introduction
+    title: "Cloud SQL for PostgreSQL introduction (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud SQL"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0032
+exam: pl-300
+lang: fr
+scenario: "OrderDateID a une relation active vers DimDate. ShipDateID se relie aussi à DimDate, et les deux segments de date affectent chaque mesure de façon imprévisible."
+question: "Quelle conception est la plus disciplinée ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Activer les deux relations et activer le filtrage bidirectionnel" }
+  - { id: b, text: "Garder un seul chemin de date actif et activer le chemin de date d'expédition dans des mesures spécifiques avec USERELATIONSHIP" }
+  - { id: c, text: "Supprimer la table calendrier" }
+  - { id: d, text: "Joindre les dates d'expédition sur le texte du nom de mois" }
+explanation:
+  correct: "Un seul chemin actif évite l'ambiguïté, et USERELATIONSHIP dans une mesure invoque délibérément le chemin alternatif de date d'expédition."
+  wrong:
+    a: "Deux chemins actifs ambigus plus un filtrage bidirectionnel rendent les résultats imprévisibles."
+    c: "Supprimer le calendrier retire les attributs de date partagés dont les mesures ont besoin."
+    d: "Joindre sur les noms de mois perd le grain journalier et le filtrage exact des dates."

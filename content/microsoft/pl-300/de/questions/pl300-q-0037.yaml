@@ -1,0 +1,16 @@
+id: pl300-q-0037
+exam: pl-300
+lang: de
+scenario: "Eine als Total Sales bezeichnete berechnete Spalte wurde bei der Aktualisierung pro Zeile vorab berechnet. Der Regions-Slicer verändert die Karte, die sie verwendet, nicht."
+question: "Welche Korrektur ist richtig? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Spaltensumme durch ein Measure ersetzen, damit sie innerhalb des Filterkontextes ausgewertet wird" }
+  - { id: b, text: "Die Spalte zu weiteren Visuals hinzufügen" }
+  - { id: c, text: "Bidirektionales Filtern einschalten" }
+  - { id: d, text: "Die Spalte behalten und die Karte sortieren" }
+explanation:
+  correct: "Summen, die Slicer respektieren müssen, gehören in Measures, die im Filterkontext ausgewertet werden, nicht in pro Zeile gespeicherte Spalten."
+  wrong:
+    b: "Die Spalte wiederzuverwenden verbreitet dasselbe Kontextproblem auf weitere Visuals."
+    c: "Bidirektionales Filtern kann gespeicherte Werte nicht pro Slice neu berechnen lassen."
+    d: "Sortieren lässt eine gespeicherte Spalte nicht auf Filter reagieren."

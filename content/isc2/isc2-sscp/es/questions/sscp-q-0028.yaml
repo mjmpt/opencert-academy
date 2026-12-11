@@ -1,0 +1,16 @@
+id: sscp-q-0028
+exam: isc2-sscp
+lang: es
+scenario: "Una persona nueva de finanzas empieza el lunes y el miércoles aprobará cambios bancarios de proveedores."
+question: "¿Qué momento de capacitación es defendible?"
+options:
+  - { id: a, text: "El curso genérico anual el próximo trimestre" }
+  - { id: b, text: "Práctica por rol de validación de pagos antes de manejar cambios bancarios" }
+  - { id: c, text: "Carteles en la oficina de finanzas solamente" }
+  - { id: d, text: "Capacitación solo tras el primer incidente de fraude" }
+explanation:
+  correct: "La capacitación específica por rol debe preceder a las funciones con riesgo de fraude, apoyada por concienciación básica para todo el personal."
+  wrong:
+    a: "Esperar un trimestre deja sin capacitación las funciones de mayor riesgo."
+    c: "Los carteles son ayudas de concienciación, no habilidad practicada para pasos de validación."
+    d: "Capacitar tras la pérdida acepta el daño prevenible como disparador."

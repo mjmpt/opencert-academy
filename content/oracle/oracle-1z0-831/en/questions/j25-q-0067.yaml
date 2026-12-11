@@ -1,0 +1,35 @@
+id: j25-q-0067
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-8.1]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer wants to create and start a virtual thread in one call from a runnable lambda, using the Thread factory form."
+question: "Complete the call: Thread.____(handler); starts a virtual thread running handler."
+options:
+  - { id: a, text: "newVirtualThread" }
+  - { id: b, text: "ofPlatform" }
+  - { id: c, text: "runVirtual" }
+  - { id: d, text: "startVirtualThread" }
+answer: [d]
+explanation:
+  correct: "startVirtualThread is the Thread factory that creates, starts and returns a virtual thread for the supplied runnable in one call. The ofVirtual builder form reaches the same kind of thread through its own start methods."
+  wrong:
+    a: "There is no newVirtualThread constructor style factory. Virtual threads are obtained through the startVirtualThread convenience, the ofVirtual builder, or an executor, never through a public constructor named for the kind."
+    b: "ofPlatform builds a platform thread builder backed by an operating system thread. That is the expensive one to one form the virtual thread question asks to avoid, and it does not start anything by itself in this shape."
+    c: "No runVirtual factory exists on Thread. The real forms are startVirtualThread, the ofVirtual builder, and the virtual thread per task executor."
+sources:
+  - url: https://openjdk.org/jeps/444
+    title: "JEP 444: Virtual Threads (OpenJDK)"
+    checked: 2026-12-10
+    expect: ["virtual threads"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html
+    title: "Thread (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["class Thread", "getstate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

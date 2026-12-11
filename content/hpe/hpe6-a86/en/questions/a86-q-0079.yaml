@@ -1,0 +1,31 @@
+id: a86-q-0079
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Ping from a host to a server fails while a TCP application connection to the same server succeeds from the same host."
+question: "What is the correct tool interpretation?"
+options:
+  - { id: a, text: "Ping failure proves the application cannot work" }
+  - { id: b, text: "The host gateway ARP table must be empty" }
+  - { id: c, text: "ICMP may be filtered while TCP service traffic passes, so ping alone does not disprove service reachability" }
+  - { id: d, text: "The access switch port is down" }
+answer: [c]
+explanation:
+  correct: "Ping tests ICMP only. Policy can deny ICMP while permitting the TCP service flow, so the application success carries the stronger service evidence."
+  wrong:
+    a: "Successful TCP application traffic disproves the claim that the service cannot work."
+    b: "Gateway ARP failure would block routed TCP traffic as well."
+    d: "A down access port would block both test types."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792.txt
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

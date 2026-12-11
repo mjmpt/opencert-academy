@@ -1,0 +1,16 @@
+id: pl300-q-0059
+exam: pl-300
+lang: de
+scenario: "Benutzer zitieren ein Diagramm als Verkäufe in einzelnen Dollars, obwohl die Achse aus einem Measure gebaut wurde, das bereits durch 1000 geteilt war, ohne Einheiten im Titel."
+question: "Bester vorbeugender Entwurf? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Absteigend sortieren" }
+  - { id: b, text: "Weitere Farben zum Diagramm hinzufügen" }
+  - { id: c, text: "Measure und Titel mit Einheiten wie Sales in USD thousands benennen" }
+  - { id: d, text: "Die Achse entfernen" }
+explanation:
+  correct: "In Measure-Namen und Titel eingebackene Einheiten reisen mit Exporten und Screenshots und verhindern Fehllektüren der Skala."
+  wrong:
+    a: "Sortieren verändert die Reihenfolge, nicht die Deutung der Einheiten."
+    b: "Farben kommunizieren keine numerische Skala."
+    d: "Die Achse zu entfernen entfernt den Beweis, den Lesende benötigen."

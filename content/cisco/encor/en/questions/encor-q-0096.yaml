@@ -1,0 +1,31 @@
+id: encor-q-0096
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A dashboard API script sends a bearer token and interface payload over plain HTTP to a branch router. The review finds base64 basic credentials in another script described as encrypted."
+question: "Which transport correction is required first?"
+options:
+  - { id: a, text: "Validated HTTPS with server certificate checking, because tokens and credentials need encrypted authenticated transport" }
+  - { id: b, text: "Longer API keys, because plain HTTP becomes safe when secrets exceed a length" }
+  - { id: c, text: "Base64 with a trailing equals sign, because encoding is equivalent to TLS encryption" }
+  - { id: d, text: "HTTP redirects to a login page, because browsers upgrade API clients automatically" }
+answer: [a]
+explanation:
+  correct: "TLS over HTTPS protects credentials and payloads and authenticates the server when certificates are validated. Base64 encoding alone provides no confidentiality."
+  wrong:
+    b: "Secret length does not protect readable transport from observation or modification risks."
+    c: "Base64 is a reversible encoding, not encryption. The equals sign does not change its security property."
+    d: "Redirect behavior is not a reliable API transport security control for programmed clients."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    title: "RFC 8446, The Transport Layer Security Protocol Version 1.3 (IETF)"
+    checked: 2026-12-10
+    expect: ["Transport Layer Security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

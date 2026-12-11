@@ -1,0 +1,35 @@
+id: jncis-q-0049
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Area 0.0.0.2 has interfaces only to area 0.0.0.1 routers and no path to backbone 0.0.0.0. Its routers show full adjacencies inside the area and no inter area routes."
+question: "What is the design fault?"
+options:
+  - { id: a, text: "The area is not contiguous with area 0 and has no virtual or direct backbone path" }
+  - { id: b, text: "DR priority is zero on the segment" }
+  - { id: c, text: "Stub summarisation hides type 1 LSAs" }
+  - { id: d, text: "Router IDs collide with loopback addresses" }
+answer: [a]
+explanation:
+  correct: "Every non backbone area must connect directly to area 0 or through a virtual link across a transit area. Full intra area adjacencies with zero inter area routes is the signature of a disconnected area."
+  wrong:
+    b: "Priority zero affects DR eligibility, not backbone contiguity."
+    c: "Stub summarisation affects external and summary types, not basic backbone connection."
+    d: "Duplicate router IDs corrupt identity, a different signature."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/ospf/topics/topic-map/configuring-ospf-areas.html
+    title: "Configuring OSPF Areas (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["OSPF Areas"]
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-12-10
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

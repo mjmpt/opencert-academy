@@ -1,0 +1,31 @@
+id: encor-q-0126
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An applet that changes a route on interface down also generates the same down event through its actions. It fires repeatedly until run time limits stop it and leaves the route state uncertain."
+question: "Which construction safeguards were missing?"
+options:
+  - { id: a, text: "More syslog actions, because logging each firing breaks event recursion reliably" }
+  - { id: b, text: "Controller approval per firing, because local applets cannot have state guards" }
+  - { id: c, text: "Event narrowing, ordered actions, failure and run limits, plus a tested recovery path for the triggered state" }
+  - { id: d, text: "A second applet with the same trigger, because duplicate events cancel each other" }
+answer: [c]
+explanation:
+  correct: "Safe applets need precise triggers, bounded execution, failure handling and recovery actions. Recursive triggers must be designed against rather than logged repeatedly."
+  wrong:
+    a: "Logging records the loop. It does not prevent recursive event generation."
+    b: "Local guards and limits are device configurations. Per firing central approval defeats survivability purpose."
+    d: "Duplicate triggers increase firing paths. They do not cancel recursion."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6241.txt
+    title: "RFC 6241, Network Configuration Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Network Configuration Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

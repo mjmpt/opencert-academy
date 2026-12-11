@@ -1,0 +1,31 @@
+id: cgrc-q-0050
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A mayor announces a launch date before any implementation plan exists. Fare hardware, identity foundations and staffing are unsequenced. What should the program manager produce?"
+question: "What converts the announced date into a credible plan?"
+options:
+  - { id: a, text: "Accept the date and staff problems later" }
+  - { id: b, text: "A dependency sequenced strategy with priced date options and sustainment costs" }
+  - { id: c, text: "Buy tooling immediately to show progress" }
+  - { id: d, text: "Ask vendors for their rollout dates" }
+answer: [b]
+explanation:
+  correct: "Dependency and funding analysis turns announcements into options leadership can choose among with visible risk and cost."
+  wrong:
+    a: "Acceptance without analysis guarantees the surprises being planned for."
+    c: "Early purchases before foundations waste budget on dependent tools."
+    d: "Vendor dates omit internal staffing and integration dependencies."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

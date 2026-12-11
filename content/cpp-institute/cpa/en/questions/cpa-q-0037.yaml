@@ -1,0 +1,31 @@
+id: cpa-q-0037
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A dispatch switch omits the break after the first group during an edit."
+question: "What final code results when action is p and the break after code = 1 is missing, while the later groups keep their breaks?\n\n```cpp\nswitch (action) {\ncase 'p':\n    code = 1;\ncase 's':\n    code = 2;\n    break;\ndefault:\n    code = 9;\n    break;\n}\n```"
+options:
+  - { id: a, text: "1" }
+  - { id: b, text: "2" }
+  - { id: c, text: "9" }
+  - { id: d, text: "No value is stored" }
+answer: [b]
+explanation:
+  correct: "Fallthrough passes from the p group into the s group, stores 2, and then its break exits."
+  wrong:
+    a: "1 is stored first but then overwritten by fallthrough into the s group."
+    c: "9 is in default after a break in the s group, so fallthrough stops before default runs."
+    d: "The p group runs and stores 1 before falling through, so code does receive values."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

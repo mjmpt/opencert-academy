@@ -1,0 +1,35 @@
+id: pmle-q-0025
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A training script uses a supported framework and the team wants parameters captured with minimal code changes."
+question: "Which logging approach fits first?"
+options:
+  - { id: a, text: "Manual logging of every framework parameter by hand" }
+  - { id: b, text: "Automatic logging for supported frameworks, plus manual logs for business metrics" }
+  - { id: c, text: "Logging only after promotion from memory" }
+  - { id: d, text: "No logging until the model reaches production" }
+answer: [b]
+explanation:
+  correct: "Autologging covers supported frameworks, while manual logging adds held out business metrics the framework does not know."
+  wrong:
+    a: "Hand logging framework internals is wasteful where autologging exists."
+    c: "Retrospective logging from memory loses data identifiers and settings."
+    d: "Unlogged runs cannot be compared or promoted defensibly."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/run-training-job-experiments
+    title: "Run training job with experiment tracking (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Run training job with experiment tracking"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/intro-vertex-ai-experiments
+    title: "Introduction to Gemini platform Experiments (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to Gemini platform Experiments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: sscp-q-0104
+exam: isc2-sscp
+lang: es
+scenario: "Los intentos de conexión a medio abrir agotan una tabla de conexiones de un servidor mientras personas usuarias legítimas no pueden conectar. El ancho de banda permanece en su mayor parte libre."
+question: "¿Qué patrón de denegación y defensa coinciden?"
+options:
+  - { id: a, text: "Inundación volumétrica del enlace que necesita más ancho de banda" }
+  - { id: b, text: "Agotamiento de protocolo que necesita protecciones SYN, tiempos de espera y límites de conexión" }
+  - { id: c, text: "Fallo de impresora de aplicación que necesita tóner" }
+  - { id: d, text: "Caché DNS que necesita nombres más largos" }
+explanation:
+  correct: "El agotamiento del estado de conexión en la capa de protocolo necesita defensas de protocolo, no solo capacidad de enlace."
+  wrong:
+    a: "El ancho de banda del enlace no es el recurso agotado."
+    c: "El tóner no gobierna las tablas de conexión TCP."
+    d: "La longitud de nombres no restaura la capacidad de conexiones a medio abrir."

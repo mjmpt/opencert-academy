@@ -1,0 +1,31 @@
+id: jncis-q-0060
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Static routes exported into IS-IS flood backbone wide with default metrics. The export policy has one unconditional accept term."
+question: "What policy change matches the ticket requirement to bound redistribution?"
+options:
+  - { id: a, text: "Make the backbone interface passive" }
+  - { id: b, text: "Disable Level 1 on the ASBR" }
+  - { id: c, text: "Raise DIS priority on the border router" }
+  - { id: d, text: "Restrict export terms by protocol and prefix and set deliberate metrics, with a final reject" }
+answer: [d]
+explanation:
+  correct: "Redistribution control lives in export policy terms. Matching protocol and route filters with assigned metrics and a terminal reject bounds what enters each IS-IS level, instead of flooding every static prefix."
+  wrong:
+    a: "Passive suppresses hellos on a circuit and does not filter exported routes."
+    b: "Level disable changes adjacency levels, not export contents for Level 2."
+    c: "DIS priority affects broadcast pseudonode election only."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/concept/isis-configuring-understanding.html
+    title: "Understanding IS-IS Configuration (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["IS-IS"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

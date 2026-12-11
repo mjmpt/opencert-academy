@@ -1,0 +1,16 @@
+id: pl300-q-0079
+exam: pl-300
+lang: fr
+scenario: "De purs consommateurs de rapports ont besoin des rapports financiers finis. Ils ne doivent ni entrer dans l'espace de travail de développement ni voir les éléments brouillons."
+question: "Quel mécanisme de distribution convient ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Un rôle Admin partagé par commodité" }
+  - { id: b, text: "Un rôle Viewer d'espace de travail pour chaque consommateur" }
+  - { id: c, text: "Une application publiant les éléments finis vers le public" }
+  - { id: d, text: "Un lien de dossier vers l'espace de travail" }
+explanation:
+  correct: "Les applications emballent des éléments sélectionnés et publiés pour un public sans accorder l'entrée dans l'espace de travail ni la visibilité des brouillons."
+  wrong:
+    a: "Les droits Admin dépassent largement les besoins et les risques des consommateurs."
+    b: "Viewer d'espace de travail voit tout le conteneur, y compris les brouillons."
+    d: "Les liens de dossier exposent le contenu de l'espace de travail utilisé dans le motif de l'incident de partage."

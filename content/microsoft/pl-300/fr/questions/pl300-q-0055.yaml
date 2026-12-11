@@ -1,0 +1,17 @@
+id: pl300-q-0055
+exam: pl-300
+lang: fr
+scenario: "Un visuel ignore le récit Region de la page pendant que les visuels frères y obéissent. Le volet des filtres montre un filtre caché au niveau du visuel sur ce graphique."
+question: "Quelles deux actions suivent ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Dupliquer la page pour le graphique" }
+  - { id: b, text: "Activer le filtrage bidirectionnel" }
+  - { id: c, text: "Inspecter la portée des filtres dans le volet des filtres pour ce visuel" }
+  - { id: d, text: "Supprimer ou aligner le filtre caché au niveau du visuel avec l'intention de la page" }
+  - { id: e, text: "Réécrire chaque mesure de la page" }
+explanation:
+  correct: "Les couches de portée des filtres expliquent les visuels en désaccord, et supprimer le filtre caché restaure le contexte de page prévu."
+  wrong:
+    a: "Dupliquer des pages perpétue le filtre incohérent."
+    b: "Le filtrage bidirectionnel ne répare pas un filtre caché au niveau du visuel."
+    e: "Les réécritures de mesures sont inutiles lorsque le placement des filtres est la cause."

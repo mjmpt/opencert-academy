@@ -1,0 +1,16 @@
+id: sscp-q-0058
+exam: isc2-sscp
+lang: es
+scenario: "Un controlador de puerta no puede parchearse. Permanece en servicio con aislamiento documentado, una persona responsable, y una revisión a 90 días."
+question: "¿Cómo se maneja correctamente este hallazgo?"
+options:
+  - { id: a, text: "Ignorado porque los controladores son poco importantes" }
+  - { id: b, text: "Expuesto por completo hasta que mejore el soporte del proveedor" }
+  - { id: c, text: "Cerrado como corregido aunque nada cambió" }
+  - { id: d, text: "Registrado como excepción con aislamiento compensatorio y aceptación fechada del riesgo residual" }
+explanation:
+  correct: "Las excepciones necesitan controles compensatorios, aceptación autorizada del riesgo residual, una persona responsable y una fecha de revisión."
+  wrong:
+    a: "Los controladores de puerta pueden aportar rutas de acceso físico e importan para el riesgo."
+    b: "La exposición completa continuada ignora las mitigaciones disponibles de aislamiento."
+    c: "No ocurrió corrección alguna, de modo que afirmar el cierre falsea el registro."

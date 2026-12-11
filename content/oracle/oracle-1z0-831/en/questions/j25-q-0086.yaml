@@ -1,0 +1,35 @@
+id: j25-q-0086
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-10.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Bundles exist named messages, messages_fr, messages_fr_CA and messages_en_US. The default locale is en_US and a guest requests fr_CA, with messages_fr_CA missing the rooms key that messages_fr defines."
+question: "Which bundle supplies the rooms key?"
+options:
+  - { id: a, text: "The base messages bundle, because specific bundles never inherit from less specific siblings" }
+  - { id: b, text: "messages_fr, because parents supply keys the specific fr_CA bundle omits in the fallback chain" }
+  - { id: c, text: "messages_en_US, because the default locale outranks generic guest language forms" }
+  - { id: d, text: "No bundle, because a missing key in the most specific candidate ends the search" }
+answer: [b]
+explanation:
+  correct: "Resolution for fr_CA tries fr_CA first, then the progressively general fr form, then the default locale en_US progression, then the base. The rooms key absent in fr_CA but present in fr therefore resolves from the generic French parent."
+  wrong:
+    a: "Candidate resolution chains less specific forms as parents of more specific ones. The generic French bundle sits in the fr_CA chain before the default locale forms, so its rooms key is reached before any base bundle value."
+    c: "Default locale candidates enter the chain only after the guest locale progression is exhausted. Since messages_fr supplies the key during the guest progression, the en_US default is never consulted for this key."
+    d: "Missing keys continue down the parent chain by design, which is how partially translated locales work safely. Search ends with MissingResourceException only after the base bundle also lacks the key."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ResourceBundle.html
+    title: "ResourceBundle (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["resource bundle", "getbundle"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html
+    title: "Locale (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["resource bundle", "immutable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

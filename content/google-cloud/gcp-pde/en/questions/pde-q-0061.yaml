@@ -1,0 +1,34 @@
+id: pde-q-0061
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Spark cluster runs all weekend at production size for a Monday burst, while development environments match production shapes."
+question: "Which optimisation respects the morning peak?"
+options:
+  - { id: a, text: "Scale batch capacity down between runs and rightsize development" }
+  - { id: b, text: "Schedule deferrable work into off peak windows" }
+  - { id: c, text: "Delete the Monday capacity to force savings" }
+  - { id: d, text: "Run all environments at maximum size for safety" }
+answer: [a, b]
+explanation:
+  correct: "Rhythm based sizing removes idle cost around peaks, and off peak scheduling moves deferrable work without touching deadline capacity."
+  wrong:
+    c: "Removing needed Monday capacity trades savings for missed business deadlines."
+    d: "Permanent maximum sizing is the waste described in the stem."
+sources:
+  - url: https://cloud.google.com/dataproc/docs/concepts
+    title: "Managed Service for Apache Spark concepts (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Apache Spark"]
+  - url: https://cloud.google.com/scheduler/docs/overview
+    title: "Cloud Scheduler overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Scheduler"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

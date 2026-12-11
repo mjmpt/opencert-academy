@@ -1,0 +1,31 @@
+id: jncis-q-0058
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "show isis adjacency shows Level 2 up to a backbone neighbour and no Level 1 adjacency on the same interface. The design requires this router to be Level 2 only."
+question: "Which configuration result explains the output?"
+options:
+  - { id: a, text: "Passive loopback suppressing transit hellos" }
+  - { id: b, text: "Level 1 disabled at protocol or interface level, so only Level 2 hellos form adjacencies" }
+  - { id: c, text: "Metric 10 preventing Level 1 routes" }
+  - { id: d, text: "Export policy rejecting Level 1 LSAs" }
+answer: [b]
+explanation:
+  correct: "Level disable statements shape which hellos are sent and which adjacencies form. A Level 2 only design intentionally produces exactly this adjacency picture, and the Level 1 database staying empty is expected."
+  wrong:
+    a: "Passive affects the loopback circuit, not transit interface levels."
+    c: "Metrics sum paths after adjacencies form; they do not select levels."
+    d: "Export policy gates redistribution, not hello level negotiation."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/example/isis-multi-level.html
+    title: "Example: Configuring a Multi-Level IS-IS Topology (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Level 1"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

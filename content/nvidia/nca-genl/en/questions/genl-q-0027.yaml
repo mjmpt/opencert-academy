@@ -1,0 +1,35 @@
+id: genl-q-0027
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.9]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An extraction prompt gives contradictory format wishes and free form examples. Outputs alternate between JSON shaped text, tables, and prose paragraphs."
+question: "What prompt engineering remedy fits best?"
+options:
+  - { id: a, text: "Separate stable system instructions from user content, specify one output schema, and provide consistent examples of that schema" }
+  - { id: b, text: "Add more adjectives such as precise and professional to the instruction" }
+  - { id: c, text: "Ask the model to choose the format that feels most natural per record" }
+  - { id: d, text: "Raise the sampling temperature so formats diversify across records" }
+answer: [a]
+explanation:
+  correct: "Contradictions and inconsistent examples cause format drift, remedied by one schema, separated instructions, and consistent demonstrations."
+  wrong:
+    b: "Adjectives do not resolve contradictory format requirements or define a schema."
+    c: "Letting the model choose per record guarantees the inconsistency the downstream consumer cannot accept."
+    d: "Higher temperature increases variation, which is the opposite of format discipline."
+sources:
+  - url: https://developer.nvidia.com/blog/an-introduction-to-large-language-models-prompt-engineering-and-p-tuning/
+    title: "An Introduction to Large Language Models: Prompt Engineering and P-Tuning (NVIDIA Developer Blog)"
+    checked: 2026-12-10
+    expect: ["prompt engineering"]
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+    title: "Prompt Engineering Techniques (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["prompt engineering", "grounding context"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0039
+exam: pl-300
+lang: pt-br
+scenario: "Uma medida de participação no total precisa ignorar o segmentador de Região em seu denominador mantendo o segmentador de Ano."
+question: "Complete o padrão: CALCULATE(SUM(FactOrders[Amount]), ____(DimCustomer[Region]))"
+options:
+  - { id: a, text: "SELECTEDVALUE" }
+  - { id: b, text: "ALL" }
+  - { id: c, text: "VALUES" }
+  - { id: d, text: "FILTER" }
+explanation:
+  correct: "ALL na coluna Region limpa apenas o filtro dessa coluna dentro de CALCULATE, deixando outros segmentadores como Ano ativos."
+  wrong:
+    a: "SELECTEDVALUE retorna um valor selecionado em vez de limpar filtros."
+    c: "VALUES retorna membros visíveis em vez de limpar o filtro."
+    d: "FILTER retorna uma tabela filtrada e não é o padrão de limpar filtro aqui."

@@ -1,0 +1,31 @@
+id: encor-q-0098
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A long lived administrator password is embedded in automation scripts for a multi client API. Tokens are never issued, scopes cannot differ by client and revocation requires changing every script copy."
+question: "Which redesign best fits token based API security principles?"
+options:
+  - { id: a, text: "Copy the password into a vault note and keep sending it on every request for audit consistency" }
+  - { id: b, text: "Issue short lived scoped bearer tokens through an authorization flow, with runtime retrieval, rotation and per client audit" }
+  - { id: c, text: "Replace the password with a longer shared API key embedded in the same scripts" }
+  - { id: d, text: "Disable TLS after token issuance because bearer tokens make transport security unnecessary" }
+answer: [b]
+explanation:
+  correct: "Scoped short lived tokens limit exposure, support per client authorization and can be renewed or revoked without distributing a master password through scripts."
+  wrong:
+    a: "Vault notes do not change credential repetition, scope or revocation problems in script copies."
+    c: "A longer shared key remains a static secret with the same distribution and scope limits."
+    d: "Bearer tokens require protected transport. Removing TLS exposes them directly."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6749.txt
+    title: "RFC 6749, The OAuth 2.0 Authorization Framework (IETF)"
+    checked: 2026-12-10
+    expect: ["OAuth 2.0 Authorization Framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

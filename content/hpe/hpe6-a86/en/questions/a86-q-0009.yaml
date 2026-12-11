@@ -1,0 +1,31 @@
+id: a86-q-0009
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two hosts have perfect links and correct switch ports but sit in different VLANs with no gateway route configured anywhere."
+question: "What is the expected result?"
+options:
+  - { id: a, text: "They cannot communicate until a Layer 3 gateway and route exist" }
+  - { id: b, text: "They communicate because the switch forwards by MAC address" }
+  - { id: c, text: "They communicate because both links show up and full duplex" }
+  - { id: d, text: "They communicate through broadcast flooding between VLANs" }
+answer: [a]
+explanation:
+  correct: "A switch forwards only inside a VLAN. Inter VLAN delivery requires a router or Layer 3 switch interface acting as gateway with a route."
+  wrong:
+    b: "MAC forwarding stays inside one VLAN and never crosses the boundary alone."
+    c: "Link state and duplex prove Layer 1 only, not routed delivery."
+    d: "Broadcasts are contained by VLAN boundaries and do not cross routers."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

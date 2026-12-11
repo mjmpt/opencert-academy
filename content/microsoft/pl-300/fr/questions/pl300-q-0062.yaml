@@ -1,0 +1,16 @@
+id: pl300-q-0062
+exam: pl-300
+lang: fr
+scenario: "Un bouton qui fait passer une page du rapport à une vue enregistrée utilise quel type d'action dans Power BI Desktop ?"
+question: "Complétez la phrase : l'action du bouton est une action ____."
+options:
+  - { id: a, text: "Tooltip" }
+  - { id: b, text: "Q and A" }
+  - { id: c, text: "Bookmark" }
+  - { id: d, text: "Drillthrough" }
+explanation:
+  correct: "Les actions de signet sur des boutons naviguent vers des états de signets enregistrés pour une présentation guidée."
+  wrong:
+    a: "Les pages d'info-bulle apparaissent au survol plutôt qu'à une navigation par bouton."
+    b: "Q&A construit des visuels à partir de questions tapées, et non d'états de boutons."
+    d: "Les actions d'exploration portent un élément cliqué vers une page de détail."

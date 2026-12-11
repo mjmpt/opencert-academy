@@ -1,0 +1,31 @@
+id: sap-q-0012
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The assistant can check order status by calling an internal API. A tester prompts it to issue a refund by crafting tool arguments in chat text."
+question: "How should tool calling be secured?"
+options:
+  - { id: a, text: "Let the model call the internal API directly with an administrator key given in the prompt" }
+  - { id: b, text: "Validate tool arguments and caller permission in application code, execute tools under a scoped service role, and require explicit confirmation for mutating tools" }
+  - { id: c, text: "Block all tool calls and answer order questions from model memory" }
+  - { id: d, text: "Trust tool arguments that arrive already formatted as JSON" }
+answer: [b]
+explanation:
+  correct: "The model proposes and the application disposes: schema and permission validation in code, scoped execution roles, and confirmation for mutating actions stop prompt driven abuse."
+  wrong:
+    a: "Model supplied credentials and direct calls remove every enforcement point."
+    c: "Blocking tools entirely abandons the required capability instead of securing it."
+    d: "JSON formatting says nothing about caller permission or argument safety."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+    title: "Amazon Bedrock Guardrails (AWS)"
+    checked: 2026-12-10
+    expect: ["guardrails"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

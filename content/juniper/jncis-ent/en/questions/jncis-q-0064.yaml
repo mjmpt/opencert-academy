@@ -1,0 +1,31 @@
+id: jncis-q-0064
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-7.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An EBGP session to a provider at 198.51.100.2 fails because the local group expects peer-as 65000 while the provider advertises AS 64500 in OPEN."
+question: "What is the fault?"
+options:
+  - { id: a, text: "Local preference is non transitive" }
+  - { id: b, text: "MED compares across ASs" }
+  - { id: c, text: "Hold time negotiated to zero" }
+  - { id: d, text: "Peer AS mismatch in the OPEN exchange" }
+answer: [d]
+explanation:
+  correct: "EBGP requires the configured peer-as to match the neighbour AS in OPEN. A mismatch closes or prevents the session with notification evidence, before capabilities or attributes matter."
+  wrong:
+    a: "Local pref transitivity affects selection after sessions establish."
+    b: "MED comparison scope affects selection, not OPEN acceptance."
+    c: "A zero hold value disables hold timers by proposal; here the stated fault is AS mismatch."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/bgp/topics/topic-map/bgp-peering-sessions.html
+    title: "BGP Peering Sessions (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["BGP Peering Sessions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

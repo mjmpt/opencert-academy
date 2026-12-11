@@ -1,0 +1,31 @@
+id: sscp-q-0019
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Retired servers are sold after finance writes them off, while drives inside were never sanitised or recorded."
+question: "What is the principal lifecycle failure?"
+options:
+  - { id: a, text: "The servers should have stayed in the cage forever" }
+  - { id: b, text: "Servers were retired too slowly for warranty" }
+  - { id: c, text: "Disposal lacked data classification, sanitisation evidence and register closure" }
+  - { id: d, text: "Finance failed to inflate the asset value" }
+answer: [c]
+explanation:
+  correct: "Retirement needs classification matched sanitisation, licence and account closure, and evidence closing each register row."
+  wrong:
+    a: "Indefinite storage creates risk and cost without closing the lifecycle."
+    b: "Warranty timing is secondary to protecting data left on disposed drives."
+    d: "Write off values do not address data remaining on storage media."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

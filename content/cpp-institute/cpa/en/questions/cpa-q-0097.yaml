@@ -1,0 +1,31 @@
+id: cpa-q-0097
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Addition of two measurements is traced to check operand purity."
+question: "A member operator+ returns Measurement(units + other.units) by value. What happens to the operand values after total = first + second?"
+options:
+  - { id: a, text: "first and second are unchanged, total holds the sum" }
+  - { id: b, text: "first holds the sum and total aliases first" }
+  - { id: c, text: "Both operands are zeroed by the addition" }
+  - { id: d, text: "total holds a reference to a local result" }
+answer: [a]
+explanation:
+  correct: "Returning a fresh object by value computes the combination without modifying either operand object."
+  wrong:
+    b: "A by value return creates the result object stored in total; it does not alias or assign into first."
+    c: "The body reads units from both operands and constructs a new measurement; no operand write occurs."
+    d: "The result is returned by value into total ownership, not as a reference to the temporary inside the body."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

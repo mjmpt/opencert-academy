@@ -1,0 +1,31 @@
+id: cgrc-q-0058
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Secrets are embedded in configuration files committed to a repository during build. What built in remedy applies?"
+question: "How should build secrets be handled?"
+options:
+  - { id: a, text: "Longer passwords in the same files" }
+  - { id: b, text: "Vault issued credentials with rotation and repository scanning at the gate" }
+  - { id: c, text: "Access limited to senior engineers" }
+  - { id: d, text: "Rotation after the first incident" }
+answer: [b]
+explanation:
+  correct: "Managed issuance and rotation keep secrets out of code history. Scanning prevents commits carrying secrets into lasting exposure."
+  wrong:
+    a: "Longer embedded secrets remain embedded."
+    c: "Seniority does not protect repository exposure."
+    d: "Waiting for incidents accepts preventable compromise."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

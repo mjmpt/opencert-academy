@@ -1,0 +1,16 @@
+id: pl300-q-0042
+exam: pl-300
+lang: ko
+scenario: "행렬 점유율이 총계 행에서는 맞지만 연도별 소계 행에서는 틀립니다."
+question: "외부 시각 자료 필터를 유지하는 분모에 가장 잘 맞는 함수는 무엇입니까? (하나를 선택하십시오.)"
+options:
+  - { id: a, text: "CALCULATE 없는 VALUES" }
+  - { id: b, text: "팩트 테이블에 COUNTROWS" }
+  - { id: c, text: "지역 차원에 ALL" }
+  - { id: d, text: "관련 그룹화에 ALLSELECTED" }
+explanation:
+  correct: "ALLSELECTED는 내부 그룹화를 무시하면서 외부 시각 자료 수준 필터를 보존하는데, 이는 소계 안전한 분모 동작과 일치합니다."
+  wrong:
+    a: "VALUES는 구성원을 나열하며 분모 합계를 계산하지 않습니다."
+    b: "행 수는 점유율이 필요로 하는 매출 분모를 제공하지 않습니다."
+    c: "ALL은 필터를 완전히 지워 소계 컨텍스트를 깨뜨립니다."

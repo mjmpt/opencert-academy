@@ -1,0 +1,31 @@
+id: pde-q-0053
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A churn model scores perfectly offline, then fails live. A feature records cancellation reason, available only after the customer cancels."
+question: "What defect explains the divergence?"
+options:
+  - { id: a, text: "Target leakage from features unavailable at prediction time" }
+  - { id: b, text: "Too much training data in the warehouse" }
+  - { id: c, text: "Time based validation splits" }
+  - { id: d, text: "Feature values stored with effective dates" }
+answer: [a]
+explanation:
+  correct: "Post outcome information manufactures offline accuracy that cannot exist at scoring time, so eligibility at the prediction moment must be enforced."
+  wrong:
+    b: "More data does not create leakage by itself."
+    c: "Time splits prevent future leakage and are part of the remedy."
+    d: "Effective dated history enables point in time correctness."
+sources:
+  - url: https://cloud.google.com/vertex-ai/docs/pipelines/introduction
+    title: "Introduction to Vertex AI Pipelines (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["pipelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

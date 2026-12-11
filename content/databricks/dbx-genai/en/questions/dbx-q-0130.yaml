@@ -1,0 +1,35 @@
+id: dbx-q-0130
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-4.13]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An external server goes down mid run and the agent behaviour is anyone guess."
+question: "What failure behaviour should the integration design state per server?"
+options:
+  - { id: a, text: "Build custom servers for catalog functions the platform already provides managed" }
+  - { id: b, text: "Connect an external server with unrestricted data exposure and literal credentials" }
+  - { id: c, text: "Expose a bespoke internal API as a tool with no argument validation or auth" }
+  - { id: d, text: "Match each capability to managed, external, or custom MCP hosting with scoped identity and tools" }
+answer: [d]
+explanation:
+  correct: "Hosting class follows capability ownership. Managed platform tools minimise hosting, external servers need governed connections and allow lists, and custom servers earn their cost for genuinely internal capabilities."
+  wrong:
+    a: "Custom hosting for commodity platform capabilities wastes ownership and governance effort."
+    b: "Unrestricted external connections leak caller data beyond the tools actually needed."
+    c: "Unvalidated internal tools execute harmful arguments once the agent can reach them."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/mcp-tools
+    title: "MCP servers for agents (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Model Context Protocol", "MCP"]
+  - url: https://docs.databricks.com/aws/en/agents/
+    title: "Develop agents on Databricks (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Agent Bricks", "MLflow Tracing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

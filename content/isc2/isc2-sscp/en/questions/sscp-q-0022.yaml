@@ -1,0 +1,31 @@
+id: sscp-q-0022
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Routine password resets following policy are preapproved, a core router replacement needs individual approval, and closing a port during active exploitation cannot wait."
+question: "How should these be classified?"
+options:
+  - { id: a, text: "All standard because changes happen often" }
+  - { id: b, text: "All normal because paperwork is uniform" }
+  - { id: c, text: "All emergency because staff are busy" }
+  - { id: d, text: "Standard, normal and emergency changes respectively" }
+answer: [d]
+explanation:
+  correct: "Classification follows risk and urgency: repeatable low risk, individually assessed, and urgent harm paths differ."
+  wrong:
+    a: "Frequency does not make core replacement low risk or preapproved."
+    b: "Uniform paperwork ignores the tailored approval each risk level requires."
+    c: "Busyness alone does not make every change an emergency."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

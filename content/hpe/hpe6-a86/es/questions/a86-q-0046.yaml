@@ -1,0 +1,16 @@
+id: a86-q-0046
+exam: hpe6-a86
+lang: es
+scenario: "Un sitio en crecimiento añade varios caminos enrutados y espera reconvergencia automática cuando falla un enlace, con tablas de rutas aprendidas desde pares."
+question: "¿Qué divisor de capacidad importa en la comparación de propuestas?"
+options:
+  - { id: a, text: "Densidad de puertos del panel frontal" }
+  - { id: b, text: "Protocolos de enrutamiento dinámico y capacidades mayores de rutas en familias mayores" }
+  - { id: c, text: "Nivel de ruido del ventilador en el armario" }
+  - { id: d, text: "Número de luces indicadoras por puerto" }
+explanation:
+  correct: "La conmutación automática mediante rutas aprendidas requiere profundidad de enrutamiento dinámico y escala de tablas, que crecen más allá de los diseños de entrada con rutas estáticas."
+  wrong:
+    a: "La densidad de puertos no expresa la capacidad de protocolos de enrutamiento."
+    c: "El diseño térmico importa para la instalación, pero no decide el comportamiento de enrutamiento."
+    d: "Los conteos de indicadores no transportan información de enrutamiento."

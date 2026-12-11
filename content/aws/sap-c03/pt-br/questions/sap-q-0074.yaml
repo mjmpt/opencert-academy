@@ -1,0 +1,16 @@
+id: sap-q-0074
+exam: sap-c03
+lang: pt-br
+scenario: "NAT gateways e balanceadores de carga compartilhados atendem cinco produtos. Financeiro e engenharia disputam todo mês, porque as divisões de alocação são decididas ad hoc."
+question: "O que resolve a disputa de forma durável?"
+options:
+  - { id: a, text: "Alocar os custos compartilhados por um fator de uso documentado, como GBs processados ou contagens de requisições, registrado no acordo de arquitetura e de financeiro" }
+  - { id: b, text: "Alocar todo o custo compartilhado ao maior produto, por opinião sobre receita" }
+  - { id: c, text: "Excluir permanentemente o custo compartilhado de rede do rateio" }
+  - { id: d, text: "Permitir que cada equipe relate a própria estimativa da divisão compartilhada" }
+explanation:
+  correct: "Um fator documentado, atrelado ao uso mensurável, torna a alocação compartilhada reproduzível e elimina a renegociação mensal."
+  wrong:
+    b: "A opinião sobre receita não é um fator de uso, e desloca custos injustamente entre produtos."
+    c: "Excluir o custo compartilhado oculta um medidor importante e quebra a reconciliação com a fatura."
+    d: "Autoestimativas recriam a disputa que o sistema de alocação existe para encerrar."

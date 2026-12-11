@@ -1,0 +1,35 @@
+id: genl-q-0056
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Rater agreement on a new rubric is persistently low, concentrated on cases involving partial answers. Trainers blame careless raters."
+question: "What is the more likely first diagnosis?"
+options:
+  - { id: a, text: "Individual rater dishonesty across the whole pool at once" }
+  - { id: b, text: "A need to collect replacement raters from a different country" }
+  - { id: c, text: "Rubric ambiguity on partial answers, to be tested with worked examples and revised guidance before blaming raters" }
+  - { id: d, text: "Evidence that preference training should be abandoned entirely" }
+answer: [c]
+explanation:
+  correct: "Persistent disagreement on a defined case type usually signals unclear instructions, which examples and calibration can repair."
+  wrong:
+    a: "Simultaneous dishonesty across a pool is implausible compared with a shared ambiguous rule."
+    b: "Changing rater geography does not clarify what a partial answer should score."
+    d: "Low agreement is a reason to fix the instrument, not automatically to abandon the method."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+  - url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    title: "OWASP Top 10 for Large Language Model Applications (OWASP)"
+    checked: 2026-12-10
+    expect: ["large language model applications"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

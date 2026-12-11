@@ -1,0 +1,31 @@
+id: encor-q-0041
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Output for VLAN 30 shows the root port toward the intended core, access ports forwarding with designated roles and one redundant uplink discarding. Users report no outage after the redundant uplink was disconnected for testing."
+question: "How should the discarding uplink be interpreted?"
+options:
+  - { id: a, text: "As a failed port that must be forced forwarding to restore VLAN 30" }
+  - { id: b, text: "As a native VLAN mismatch that blocks all tagged traffic on the trunk" }
+  - { id: c, text: "As proof the root bridge election failed because discarding ports cannot be valid" }
+  - { id: d, text: "As intended RSTP loop prevention, because the redundant path is held in reserve while the root path forwards" }
+answer: [d]
+explanation:
+  correct: "RSTP discarding state on a redundant port is normal loop prevention. The forwarding root path carries traffic and the backup becomes useful after failures."
+  wrong:
+    a: "Forcing a blocking redundant link forwarding creates a Layer 2 loop in a physically redundant topology."
+    b: "Native VLAN state and RSTP discarding are separate output facts. Discarding alone does not diagnose tagging."
+    c: "Root election is proven by root port and bridge priority output. A discarding backup role is expected."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323
+    title: "IEEE 802.1Q-2022, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["802.1Q-2022"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

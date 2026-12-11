@@ -1,0 +1,35 @@
+id: dbx-q-0146
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A useful wiki mixes outdated steps, offensive historical examples, and pasted personal data."
+question: "Which recommendation best preserves knowledge while removing flagged harm?"
+options:
+  - { id: a, text: "Classify problematic text and replace, redact, or exclude per class with owners and audit counts" }
+  - { id: b, text: "Delete the entire valuable wiki because some pages contain flagged text" }
+  - { id: c, text: "Ingest flagged text unchanged and ask prompts to handle problems at answer time" }
+  - { id: d, text: "Redact outdated instructions instead of replacing them with current owner text" }
+answer: [a]
+explanation:
+  correct: "Problem class determines mitigation. Currency faults need replacement, offensive examples need rewrites, personal data needs redaction, and unsalvageable sources need exclusion, all in preparation with audit trails."
+  wrong:
+    b: "Whole source deletion destroys needed coverage and invites model invention instead."
+    c: "Answer time handling arrives after embeddings, citations, and prompts already absorbed harm."
+    d: "Redaction leaves wrong instructions intact while current replacements would fix currency."
+sources:
+  - url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag
+    title: "Build an unstructured data pipeline for RAG (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["unstructured data pipeline for RAG"]
+  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies
+    title: "Guardrails for AI services (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Guardrails for AI services"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

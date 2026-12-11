@@ -1,0 +1,31 @@
+id: cpa-q-0021
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A traversal tries to raise every stored reading through its loop variable."
+question: "What value is stored in readings[0] after this loop when readings starts as {1, 2}?\n\n```cpp\nfor (int value : readings) {\n    value += 10;\n}\n```"
+options:
+  - { id: a, text: "11" }
+  - { id: b, text: "1" }
+  - { id: c, text: "12" }
+  - { id: d, text: "The loop does not compile" }
+answer: [b]
+explanation:
+  correct: "Without a reference the loop variable is a copy, so adding 10 changes only the copies and readings[0] stays 1."
+  wrong:
+    a: "11 would require modifying the stored element, but the loop variable copies each element by value here."
+    c: "12 adds 10 twice to the first element, which no single traversal step does."
+    d: "A range loop over a vector of int with an int loop variable is well formed."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: "Pointers (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["pointer is a variable that stores the memory address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

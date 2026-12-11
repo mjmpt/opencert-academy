@@ -1,0 +1,31 @@
+id: jncis-q-0082
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-9.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "show vrrp detail shows a router as master with the virtual MAC, but its tracked uplink interface is down and hosts lose off subnet access while local gateway ARP still answers."
+question: "What VRRP design element is missing or misapplied?"
+options:
+  - { id: a, text: "LACP active mode on the uplink" }
+  - { id: b, text: "Interface tracking with priority-cost, so an impaired master yields mastership" }
+  - { id: c, text: "BFD authentication on the LAN" }
+  - { id: d, text: "NSB on the access switch" }
+answer: [b]
+explanation:
+  correct: "A master that answers gateway ARP but cannot forward beyond a down uplink traps hosts. VRRP tracking lowers effective priority when tracked interfaces fail, allowing a healthy backup to take mastership. Without effective tracking, gateway ownership and forwarding health diverge."
+  wrong:
+    a: "LACP bundles links; it does not demote a VRRP master for a failed tracked interface by itself."
+    c: "BFD authentication protects sessions and does not change gateway mastership logic."
+    d: "NSB protects Layer 2 protocol state across Routing Engine switchover, not VRRP tracking."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/vrrp-understanding.html
+    title: "Understanding VRRP (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Virtual Router Redundancy Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: a86-q-0023
+exam: hpe6-a86
+lang: es
+scenario: "Un diseño de monitorización debe recoger contadores de interfaz cada cinco minutos y también avisar rápido cuando falla un enlace ascendente. El equipo debate polling y traps."
+question: "¿Qué afirmación sobre el comportamiento SNMP es correcta?"
+options:
+  - { id: a, text: "Las traps reciben confirmación y por tanto sustituyen por completo al polling" }
+  - { id: b, text: "Las cadenas de comunidad SNMPv2c están cifradas como contraseñas" }
+  - { id: c, text: "El polling recoge contadores bajo petición, mientras las traps avisan sin confirmación y deberían disparar una confirmación por polling" }
+  - { id: d, text: "El polling SNMP usa el puerto TCP 443 por defecto" }
+explanation:
+  correct: "El polling es recogida de solicitud y respuesta. Las traps son alertas únicas sin confirmación, así que una acción impulsada por una trap se confirma con un polling de seguimiento."
+  wrong:
+    a: "Las traps no llevan mecanismo de confirmación, así que el polling sigue siendo necesario para una recogida fiable."
+    b: "Las cadenas de comunidad viajan en texto claro en SNMPv1 y v2c, por lo cual se prefieren los usuarios v3."
+    d: "El polling SNMP suele usar UDP puerto 161, y las traps se envían al puerto UDP 162."

@@ -1,0 +1,35 @@
+id: pmle-q-0078
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A partition change starves one feature source. Null rates spike for that feature while endpoint health remains green."
+question: "Which fault family and remedy fit?"
+options:
+  - { id: a, text: "Data pipeline fault, fix the source landing and validate freshness before training" }
+  - { id: b, text: "Model architecture fault, retrain with a larger model" }
+  - { id: c, text: "Caller retry fault, increase backoff" }
+  - { id: d, text: "Evaluation fault, refresh the gold set only" }
+answer: [a]
+explanation:
+  correct: "Source specific null spikes with healthy serving point to the data path, whose fix and validation restore honest inputs."
+  wrong:
+    b: "Architecture does not repair a starved feature source."
+    c: "Retries do not populate missing features."
+    d: "Evaluation refresh measures the fault but does not fix the source."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview
+    title: "Introduction to Model Monitoring (Gemini Enterprise Agent Platform)"
+    checked: 2026-12-10
+    expect: ["Introduction to Model Monitoring"]
+  - url: https://docs.cloud.google.com/logging/docs/overview
+    title: "Cloud Logging overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Cloud Logging overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

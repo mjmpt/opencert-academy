@@ -1,0 +1,16 @@
+id: sscp-q-0079
+exam: isc2-sscp
+lang: es
+scenario: "Un plan promete una recuperación en cuatro horas, pero ninguna restauración se ha probado nunca y dependencias como el orden de identidad están sin registrar."
+question: "¿Cómo debe juzgar la dirección la promesa?"
+options:
+  - { id: a, text: "Como más fuerte si los objetivos se endurecen en el papel" }
+  - { id: b, text: "Como probada por diagramas de arquitectura del proveedor" }
+  - { id: c, text: "Como no probada hasta que ejercicios cronometrados de restauración con orden de dependencias y responsables tengan éxito" }
+  - { id: d, text: "Como aceptable porque las inundaciones son raras" }
+explanation:
+  correct: "La credibilidad de la recuperación exige restauraciones probadas, orden de restauración, autoridad nombrada de declaración y evidencia frente a objetivos."
+  wrong:
+    a: "Los objetivos en papel más estrictos sin capacidad amplían la brecha."
+    b: "Los diagramas no prueban dependencias ni tiempos en la práctica."
+    d: "La rareza no valida un plan no probado."

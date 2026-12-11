@@ -1,0 +1,31 @@
+id: cgrc-q-0010
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In month eight of a three year authorization, the hosting provider changes regions and a major feature ships. Monitoring shows two controls failing repeatedly. The team plans to wait for the annual review. What should happen now?"
+question: "What action fits material change plus repeated control failure?"
+options:
+  - { id: a, text: "Wait for the annual review date" }
+  - { id: b, text: "Impact review, authorizer briefing and scoped reassessment of changed areas" }
+  - { id: c, text: "Close monitoring until the review" }
+  - { id: d, text: "Treat the authorization as permanent" }
+answer: [b]
+explanation:
+  correct: "Authorization rests on facts that material change and failing controls have moved. Prompt review protects the decision basis instead of the calendar."
+  wrong:
+    a: "Waiting lets known risk grow under a stale decision."
+    c: "Closing monitoring removes the signal that duties are failing."
+    d: "Authorizations carry conditions and periods, not permanence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

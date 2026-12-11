@@ -1,0 +1,31 @@
+id: a86-q-0032
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.9]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A wiring closet must survive loss of its lead switch without renumbering every access port. The design uses several CX switches managed as one logical device with conductor and standby roles."
+question: "Which technology matches the requirement?"
+options:
+  - { id: a, text: "Independent switches with manual configuration per box" }
+  - { id: b, text: "Half duplex hub behaviour between closets" }
+  - { id: c, text: "Static routes between access switches only" }
+  - { id: d, text: "VSF stacking presenting one logical switch with conductor and standby members" }
+answer: [d]
+explanation:
+  correct: "VSF forms one logical switch from several members. A conductor manages the stack and a standby is ready to assume that role, with ports addressed across members as one device."
+  wrong:
+    a: "Per box manual operation is the management burden the requirement seeks to remove."
+    b: "Hubs share collision behaviour and cannot present a managed logical switch."
+    c: "Static routes address routed reachability, not single logical device operation."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

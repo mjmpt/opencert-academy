@@ -1,0 +1,16 @@
+id: sscp-q-0086
+exam: isc2-sscp
+lang: es
+scenario: "Una base robada de usuarios contiene hashes rápidos sin sal de contraseñas copiados entre cuentas. Los atacantes prueban conjeturas sin conexión con rapidez."
+question: "¿Qué error de almacenamiento permitió la recuperación?"
+options:
+  - { id: a, text: "Las copias de la base de datos estaban cifradas" }
+  - { id: b, text: "Las personas usuarias eligieron frases de contraseña" }
+  - { id: c, text: "La sal era única por contraseña" }
+  - { id: d, text: "Las contraseñas usaron un hash general rápido sin sal por contraseña ni lentitud deliberada" }
+explanation:
+  correct: "Las bóvedas de contraseñas necesitan funciones adaptativas lentas con sal para resistir el adivinaje sin conexión tras el robo."
+  wrong:
+    a: "Cifrar las copias no protege los hashes de contraseñas divulgados."
+    b: "Las frases de contraseña pueden ser fuertes cuando el almacenamiento está bien diseñado."
+    c: "Las sales únicas son una propiedad correcta, no el fallo aquí."

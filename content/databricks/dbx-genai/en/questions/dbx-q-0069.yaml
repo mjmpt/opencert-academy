@@ -1,0 +1,35 @@
+id: dbx-q-0069
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-3.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Short notices embed well while contract clauses rank poorly inside oversized chunks."
+question: "Which selection best fits the notice and contract corpus with short queries?"
+options:
+  - { id: a, text: "Embed the largest context available for every chunk regardless of documents or queries" }
+  - { id: b, text: "Hard code one model context limit into pipelines that may later swap embedding models" }
+  - { id: c, text: "Bound embedded chunks by the embedding model, match granularity to queries, and verify by ranking" }
+  - { id: d, text: "Split contracts into sentence fragments even for broad synthesis questions" }
+answer: [c]
+explanation:
+  correct: "Embedding context is a model specific bound joined to document structure and query granularity. Labelled ranking measurement confirms the choice, and optimisation strategy changes which bound is affordable."
+  wrong:
+    a: "Maximum context dilutes short factual chunks and wastes representation on irrelevant text."
+    b: "Hard coded limits from a previous model silently misrepresent chunks after a swap."
+    d: "Fragments starve synthesis questions of the governing context they need to answer."
+sources:
+  - url: https://docs.databricks.com/aws/en/ai-search/ai-search
+    title: "Databricks AI Search (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Databricks AI Search", "Delta Sync Index"]
+  - url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality
+    title: "AI Search retrieval quality guide (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["AI Search retrieval quality guide", "metadata filtering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

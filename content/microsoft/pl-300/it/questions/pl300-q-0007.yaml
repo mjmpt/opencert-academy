@@ -1,0 +1,16 @@
+id: pl300-q-0007
+exam: pl-300
+lang: it
+scenario: "Un caricamento notturno del warehouse copia le righe in Power BI in modo che gli elementi visivi leggano la copia locale fino all'aggiornamento successivo."
+question: "Inserisca il nome della modalità di archiviazione nello spazio vuoto: la modalità ____ copia i dati in Power BI al momento dell'aggiornamento."
+options:
+  - { id: a, text: "Push dataset" }
+  - { id: b, text: "DirectQuery" }
+  - { id: c, text: "Import" }
+  - { id: d, text: "Live connection" }
+explanation:
+  correct: "La modalità Import copia i dati nell'archivio colonnare di Power BI al momento dell'aggiornamento, dopodiché gli elementi visivi leggono la copia locale."
+  wrong:
+    a: "Un push dataset è un concetto di API di ingestione, non la modalità di copia all'aggiornamento."
+    b: "DirectQuery interroga l'origine in tempo reale e non copia tutti i dati all'aggiornamento."
+    d: "La connessione live legge un modello remoto e non importa una copia locale."

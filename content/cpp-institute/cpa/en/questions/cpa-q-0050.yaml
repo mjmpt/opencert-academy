@@ -1,0 +1,31 @@
+id: cpa-q-0050
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A helper declared to take int receives a double argument at a call."
+question: "What argument value does the callee parameter hold for this call?\n\n```cpp\nint scaledSum(int a, int b);\nscaledSum(9.9, 1);\n```"
+options:
+  - { id: a, text: "9.9 as a double parameter" }
+  - { id: b, text: "9 as an int parameter" }
+  - { id: c, text: "10 by rounding" }
+  - { id: d, text: "A compile error in every case" }
+answer: [b]
+explanation:
+  correct: "Argument conversion to the declared int parameter type truncates 9.9 toward zero to 9."
+  wrong:
+    a: "The parameter type is int, so the argument converts before the callee body begins."
+    c: "Conversion to an integer type truncates toward zero and does not round."
+    d: "A double to int argument conversion is a standard conversion and the call is well formed."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

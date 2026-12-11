@@ -1,0 +1,16 @@
+id: pl300-q-0013
+exam: pl-300
+lang: fr
+scenario: "Les montants arrivent avec des symboles monétaires et des séparateurs de milliers, si bien que la mesure SUM renvoie des vides."
+question: "Complétez l'idée Power Query : analysez le texte en nombre en supprimant d'abord les symboles avec la fonction M ____."
+options:
+  - { id: a, text: "Table.RemoveColumns" }
+  - { id: b, text: "List.Remove" }
+  - { id: c, text: "Number.FromText" }
+  - { id: d, text: "Text.Remove" }
+explanation:
+  correct: "Text.Remove supprime les symboles monétaires et les séparateurs afin que la conversion en nombre qui suit puisse réussir."
+  wrong:
+    a: "Table.RemoveColumns supprime des colonnes entières plutôt que des caractères dans les valeurs."
+    b: "List.Remove supprime des éléments de liste, et non des caractères du texte."
+    c: "Number.FromText convertit le texte mais ne supprime pas d'abord les symboles."

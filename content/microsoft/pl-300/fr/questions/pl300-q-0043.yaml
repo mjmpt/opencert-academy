@@ -1,0 +1,17 @@
+id: pl300-q-0043
+exam: pl-300
+lang: fr
+scenario: "Les ventes de l'année précédente doivent respecter le filtre de région actuel mais décaler le filtre de date d'un an en arrière."
+question: "Quels deux éléments sont requis ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Une colonne stockée de l'année précédente actualisée chaque jour" }
+  - { id: b, text: "Un filtrage bidirectionnel sur le calendrier" }
+  - { id: c, text: "Une table de dates continue marquée comme table de dates" }
+  - { id: d, text: "CALCULATE avec une fonction de décalage de date telle que SAMEPERIODLASTYEAR" }
+  - { id: e, text: "Une colonne de mois texte triée alphabétiquement" }
+explanation:
+  correct: "L'intelligence temporelle a besoin d'un calendrier continu marqué, et CALCULATE applique le décalage de date dans la mesure."
+  wrong:
+    a: "Les colonnes stockées de l'année précédente figent les valeurs par ligne et ignorent le contexte du filtre de date."
+    b: "Le filtrage bidirectionnel sur le calendrier n'est pas un prérequis des mesures de l'année précédente."
+    e: "Les mois texte ne peuvent pas piloter des décalages de date fiables."

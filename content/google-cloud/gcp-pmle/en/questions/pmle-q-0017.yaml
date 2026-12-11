@@ -1,0 +1,31 @@
+id: pmle-q-0017
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A category with four unordered values is passed to a linear model as integers one to four."
+question: "What preprocessing concern arises?"
+options:
+  - { id: a, text: "Integers cannot be stored in BigQuery" }
+  - { id: b, text: "Shuffle the rows before training" }
+  - { id: c, text: "Drop the label column" }
+  - { id: d, text: "Integers imply an order the categories may not have" }
+answer: [d]
+explanation:
+  correct: "Ordinal encoding suits ordered categories, unordered categories need encoding that does not imply a false order."
+  wrong:
+    a: "BigQuery stores integers normally."
+    b: "Row order does not fix false category ordering."
+    c: "The label remains necessary for supervised training."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore
+    title: "Introduction to feature management in Gemini platform (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to feature management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

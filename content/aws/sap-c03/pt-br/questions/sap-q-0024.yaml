@@ -1,0 +1,16 @@
+id: sap-q-0024
+exam: sap-c03
+lang: pt-br
+scenario: "Um servidor de arquivos Windows, com compartilhamentos SMB integrados ao Active Directory, deve ser substituído. Os editores precisam de semântica gerenciada de arquivos Windows, backup para armazenamento da AWS, e nenhum servidor de arquivos autogerenciado."
+question: "Qual serviço gerenciado se encaixa no requisito de protocolo?"
+options:
+  - { id: a, text: "Amazon FSx para Windows File Server" }
+  - { id: b, text: "Um volume Amazon EBS montado em uma estação de trabalho de editor" }
+  - { id: c, text: "Objetos do S3 acessados diretamente como um compartilhamento de rede Windows" }
+  - { id: d, text: "Uma instância EC2 rodando um servidor de arquivos, comprada com um tipo maior de instância" }
+explanation:
+  correct: "O FSx para Windows oferece serviço gerenciado de arquivos SMB, com integração ao Active Directory e integração de backup na AWS, para este encaixe de protocolo."
+  wrong:
+    b: "Um único volume em bloco não pode servir como servidor de arquivos Windows compartilhado para editores."
+    c: "O S3 tem uma API de objetos e não apresenta diretamente semântica nativa de compartilhamento SMB."
+    d: "Uma instância autogerenciada preserva o fardo operacional que o requisito remove."

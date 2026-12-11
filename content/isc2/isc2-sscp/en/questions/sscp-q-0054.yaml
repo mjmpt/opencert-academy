@@ -1,0 +1,31 @@
+id: sscp-q-0054
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Support staff in another country access full customer records including payment tokens, although masked views would suffice for ticket work."
+question: "What is the best control response?"
+options:
+  - { id: a, text: "Ban support staff from tickets entirely" }
+  - { id: b, text: "Publish customer records to prove transparency" }
+  - { id: c, text: "Move all servers immediately without legal review" }
+  - { id: d, text: "Apply transfer safeguards, mask unneeded fields, and escalate jurisdiction questions to counsel" }
+answer: [d]
+explanation:
+  correct: "Cross border access needs safeguards and data minimisation, with interpretation owned by counsel and implementation by practitioners."
+  wrong:
+    a: "Total bans may exceed need where masked scoped access can work safely."
+    b: "Publishing records compounds the privacy failure."
+    c: "Server moves may be relevant later but do not substitute for access minimisation and legal review."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

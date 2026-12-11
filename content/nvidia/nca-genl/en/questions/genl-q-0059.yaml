@@ -1,0 +1,35 @@
+id: genl-q-0059
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Failure sampling shows retrieval misses cause most wrong answers, while executives keep discussing model tone from two vivid examples."
+question: "What should the refinement backlog prioritise?"
+options:
+  - { id: a, text: "The measured retrieval failure class using traffic proportions, with tone addressed through its own smaller tracked class" }
+  - { id: b, text: "The vivid examples because leadership attention defines importance" }
+  - { id: c, text: "Model replacement because retrieval failures implicate the model" }
+  - { id: d, text: "No backlog, because sampled failures cannot be quantified" }
+answer: [a]
+explanation:
+  correct: "Backlog order should follow measured failure size in traffic, not anecdote vividness."
+  wrong:
+    b: "Vivid examples are useful regression cases but poor estimates of overall loss."
+    c: "Retrieval misses are fixed in corpus, chunking, and ranking, not by swapping the generator blindly."
+    d: "Sampling with classification quantifies classes precisely enough to sequence work."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

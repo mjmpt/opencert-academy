@@ -1,0 +1,35 @@
+id: jncis-q-0038
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "With the 198.51.100.0/22 discard aggregate active, a packet for 198.51.100.9 arrives and no specific /24 route exists beyond a contributor in another range. The packet is dropped silently."
+question: "Which two facts explain the drop?"
+options:
+  - { id: a, text: "Reject sent ICMP unreachable messages" }
+  - { id: b, text: "Longest match selected the aggregate, and discard is silent" }
+  - { id: c, text: "Martian handling matched the destination" }
+  - { id: d, text: "OSPF stub summarisation blocked it" }
+answer: [b]
+explanation:
+  correct: "More specific routes win by longest match. With none present, the aggregate matches and its discard next hop drops the packet without ICMP feedback, unlike a reject next hop."
+  wrong:
+    a: "Discard sends no ICMP unreachable; reject does."
+    c: "Martian drops apply to reserved ranges, not ordinary summary space."
+    d: "Area summarisation is an OSPF ABR behaviour, not this routing-options aggregate."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config-route-aggregation.html
+    title: "Configuring Route Aggregation (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Route Aggregation"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config_static-routes.html
+    title: "Configuring Static Routes (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Static Routes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

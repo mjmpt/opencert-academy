@@ -1,0 +1,31 @@
+id: encor-q-0049
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An EIGRP router loses its successor next hop. A feasible successor exists because the neighbor reported distance is lower than the current feasible distance. The backup path activates almost immediately."
+question: "Which DUAL concept explains the fast local switchover?"
+options:
+  - { id: a, text: "OSPF area border summarization, because summaries install backup routes instantly" }
+  - { id: b, text: "BGP communities, because provider attributes mark feasible next hops" }
+  - { id: c, text: "Loop guard state, because spanning tree precomputes Layer 3 backups" }
+  - { id: d, text: "Feasibility condition satisfied by the feasible successor, avoiding a network query" }
+answer: [d]
+explanation:
+  correct: "DUAL can switch to a feasible successor locally when its reported distance is below the feasible distance. No active query is needed in that condition."
+  wrong:
+    a: "OSPF mechanisms do not name EIGRP successors or feasible distances."
+    b: "BGP attributes control inter domain policy. They do not govern DUAL backup selection."
+    c: "Spanning tree guards protect Layer 2 ports. They do not compute EIGRP feasible successors."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7868.txt
+    title: "RFC 7868, Cisco EIGRP (IETF)"
+    checked: 2026-12-10
+    expect: ["Enhanced Interior Gateway Routing Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: pl300-q-0031
+exam: pl-300
+lang: zh-hant
+scenario: "在 DAX 中，加總事實金額資料行的度量值以函式 ____ 撰寫。"
+question: "請補全度量值：Total Sales 等於使用加總函式名稱 SUM 的 ____(FactOrders[Amount])。"
+options:
+  - { id: a, text: "CountRows" }
+  - { id: b, text: "SUM" }
+  - { id: c, text: "TOTAL" }
+  - { id: d, text: "AGGREGATE" }
+explanation:
+  correct: "SUM 會在目前篩選內容內彙總 Amount 資料行以得出總計。"
+  wrong:
+    a: "COUNTROWS 計算列數，而非加總金額。"
+    c: "TOTAL 不是資料行加總的 DAX 彙總函式。"
+    d: "AGGREGATE 不是此度量值樣式使用的函式名稱。"

@@ -1,0 +1,31 @@
+id: cgrc-q-0036
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A product team cites a platform slide deck as proof its own tenancy identity settings are secure. The assessor asks for configuration evidence. What is wrong?"
+question: "Why does the platform deck fail as system evidence?"
+options:
+  - { id: a, text: "Slide decks are always invalid" }
+  - { id: b, text: "Platform teams cannot provide evidence" }
+  - { id: c, text: "Assessors should accept summaries" }
+  - { id: d, text: "Provider scope does not cover consumer tenancy configuration duties" }
+answer: [d]
+explanation:
+  correct: "Inherited evidence covers provider scope and period only. Consumer configuration remains local duty requiring local evidence."
+  wrong:
+    a: "Scoped provider assessments are valid within their scope."
+    b: "Provider evidence is useful when scope matches the claim."
+    c: "Summaries without scope and dates cannot carry conclusions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

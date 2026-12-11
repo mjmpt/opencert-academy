@@ -1,0 +1,35 @@
+id: dbx-q-0149
+exam: dbx-genai
+exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+objective_ids: [gai-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A large model leads quality narrowly while a mid size model meets thresholds at lower cost."
+question: "Which selection follows from thresholds applied to the full panel?"
+options:
+  - { id: a, text: "Eliminate on safety, format, and latency thresholds, then rank quality and cost among survivors" }
+  - { id: b, text: "Select the largest model on its narrow quality lead alone" }
+  - { id: c, text: "Choose the smallest cheapest model despite repeated safety failures" }
+  - { id: d, text: "Pay for long context architecture the workload prompts never exercise" }
+answer: [a]
+explanation:
+  correct: "Size selection is threshold filtering over a quantitative panel. Hard contracts eliminate first, architecture probes confirm workload fit, and deciding metrics are recorded for later revisiting."
+  wrong:
+    b: "A narrow quality lead cannot override latency or cost thresholds the panel also shows."
+    c: "Safety failures eliminate the cheapest candidate regardless of speed and price."
+    d: "Unused architecture features charge rent without improving application outcomes."
+sources:
+  - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+    title: "Evaluate and improve agents with MLflow (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["scorers", "Evaluation"]
+  - url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis
+    title: "Databricks Foundation Model APIs (Databricks docs)"
+    checked: 2026-12-10
+    expect: ["Foundation Model APIs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

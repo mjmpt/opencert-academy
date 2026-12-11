@@ -1,0 +1,16 @@
+id: pl300-q-0026
+exam: pl-300
+lang: pt-br
+scenario: "Um modelo mostra muitas tabelas auxiliares de staging no painel de campos. Consultas posteriores dependem desses auxiliares."
+question: "Qual configuração de consulta limpa o painel sem quebrar dependências? (Escolha uma.)"
+options:
+  - { id: a, text: "Ocultar as tabelas apenas na visão do modelo" }
+  - { id: b, text: "Renomear os auxiliares com um sublinhado inicial" }
+  - { id: c, text: "Excluir cada consulta de staging" }
+  - { id: d, text: "Desativar a carga das consultas de staging mantendo as referências" }
+explanation:
+  correct: "Desativar a carga mantém as consultas de staging fora do modelo enquanto consultas de referência subsequentes continuam a usá-las."
+  wrong:
+    a: "Ocultar afeta a apresentação, mas auxiliares carregados ainda ocupam o modelo."
+    b: "Renomear não muda o comportamento de carga."
+    c: "Excluir auxiliares quebra as consultas que os referenciam."

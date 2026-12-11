@@ -1,0 +1,16 @@
+id: pmle-q-0008
+exam: gcp-pmle
+lang: ja
+scenario: "録音サポート通話には発信者言語での文字起こしが必要であり、その後入居者向け返信の翻訳が必要です。"
+question: "合う管理型能力の組み合わせはどれですか。"
+options:
+  - { id: a, text: "音声向け Speech to Text、次に返信向け Cloud Translation" }
+  - { id: b, text: "音声向け Natural Language 感情、テキスト向け Vision" }
+  - { id: c, text: "通話向け Document AI、翻訳向け Dialogflow" }
+  - { id: d, text: "いかなる文字起こしテスト前のカスタム音声学習" }
+explanation:
+  correct: "Speech to Text は音声をテキストに変換し、Cloud Translation は言語間でテキストを変換します。"
+  wrong:
+    b: "感情と Vision は音声を文字起こしせず、返信を翻訳しません。"
+    c: "文書抽出と会話エージェントはこのペアを提供しません。"
+    d: "カスタム音声に投資する前に管理型文字起こしを測ってください。"

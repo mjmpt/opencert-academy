@@ -1,0 +1,31 @@
+id: sscp-q-0033
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A sign in uses a password plus a mother maiden name question, and a manager calls it two factor authentication."
+question: "How many factor types are present?"
+options:
+  - { id: a, text: "One knowledge factor, because both answers are things known" }
+  - { id: b, text: "Three, because each prompt is a factor" }
+  - { id: c, text: "None, because passwords are obsolete" }
+  - { id: d, text: "Two, because two prompts appeared" }
+answer: [a]
+explanation:
+  correct: "Factor type counts categories, and password plus a knowledge question remain one knowledge factor."
+  wrong:
+    b: "Each prompt is not a separate factor type."
+    c: "Passwords remain a knowledge factor despite weaknesses."
+    d: "Prompt count is not factor type count."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    title: "NIST SP 800-63B, Digital Identity Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

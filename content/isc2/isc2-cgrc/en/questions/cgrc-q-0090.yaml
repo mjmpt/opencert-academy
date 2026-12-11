@@ -1,0 +1,31 @@
+id: cgrc-q-0090
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Review delays stall authorization while owners slowly assemble responses without deadlines. The initial report basis keeps changing. What discipline is missing?"
+question: "What discipline keeps factual review moving?"
+options:
+  - { id: a, text: "Open ended review until consensus" }
+  - { id: b, text: "Response deadlines with adjudication and a frozen final basis plus change notes" }
+  - { id: c, text: "Daily report reissues" }
+  - { id: d, text: "Assessor silence during delays" }
+answer: [b]
+explanation:
+  correct: "Bounded factual review with adjudication freezes what final judgments rest on. Change notes preserve the trail when corrections land."
+  wrong:
+    a: "Consensus is not required for factual adjudication."
+    c: "Reissues without freeze destroy reliance."
+    d: "Silence lets momentum and memory decay."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+    title: "SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["assessing security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

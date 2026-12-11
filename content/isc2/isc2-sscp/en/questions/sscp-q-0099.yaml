@@ -1,0 +1,31 @@
+id: sscp-q-0099
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A switch forwards frames by learned MAC addresses inside one VLAN. A router forwards packets by IP addresses between networks."
+question: "Which forwarding keys are correct?"
+options:
+  - { id: a, text: "Both forward by application port only" }
+  - { id: b, text: "Both forward by hostname" }
+  - { id: c, text: "Switch by MAC within broadcast domain, router by IP between networks" }
+  - { id: d, text: "Switch by IP, router by MAC" }
+answer: [c]
+explanation:
+  correct: "Layer 2 switching uses MAC addresses locally, and layer 3 routing uses IP network destinations."
+  wrong:
+    a: "Ports identify services after delivery, not the primary forwarding decision here."
+    b: "Hostnames are resolved by services, not forwarding keys."
+    d: "The address types are swapped in this option."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791.txt
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

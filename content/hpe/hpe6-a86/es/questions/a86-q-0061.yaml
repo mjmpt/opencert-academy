@@ -1,0 +1,16 @@
+id: a86-q-0061
+exam: hpe6-a86
+lang: es
+scenario: "La configuración básica está completa: nombre de host, dirección de gestión, usuarios y SSH. La instaladora se prepara para cerrar el ticket."
+question: "¿Qué acción final de configuración básica pertenece antes de habilitar los puertos de usuario?"
+options:
+  - { id: a, text: "Copie la configuración en ejecución a un punto de control con nombre y regístrelo como base" }
+  - { id: b, text: "Borrar el punto de control para mantener limpio el switch" }
+  - { id: c, text: "Elevar al máximo todas las velocidades de puertos de acceso" }
+  - { id: d, text: "Desactivar el registro hasta el primer incidente" }
+explanation:
+  correct: "Un punto de control con nombre de la base terminada es la referencia de vuelta atrás para cambios posteriores y pertenece al registro de puesta en servicio."
+  wrong:
+    b: "Borrar el estado de vuelta atrás elimina el punto de recuperación recién creado."
+    c: "Forzar la velocidad de los puertos crea riesgo de discrepancia de dúplex y no guarda relación con las bases."
+    d: "Desactivar los registros destruye la evidencia de incidentes desde el día uno."

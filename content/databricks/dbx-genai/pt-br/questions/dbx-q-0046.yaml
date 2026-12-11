@@ -1,0 +1,16 @@
+id: dbx-q-0046
+exam: dbx-genai
+lang: pt-br
+scenario: "Desenvolvedores debatem LangChain, chamadas escritas à mão e uma framework completa de agentes para um fluxo simples de recuperação."
+question: "Qual processo de seleção se encaixa melhor no inventário de componentes e na plataforma?"
+options:
+  - { id: a, text: "Escolha o framework com a maior comunidade, independentemente das necessidades de componentes" }
+  - { id: b, text: "Adote um runtime de agente para um fluxo fixo recuperar e depois responder" }
+  - { id: c, text: "Escreva à mão cada chamada para um agente crescente baseado em ferramentas com muitas integrações" }
+  - { id: d, text: "Faça inventário de componentes exigidos e depois combine framework, formato de runtime e suporte a tracing do Databricks" }
+explanation:
+  correct: "A seleção de framework segue o inventário de componentes. Fluxos fixos precisam de componentes de cadeia, escolha dinâmica de ferramentas precisa de um runtime de agente e integração de endpoint Databricks mais tracing MLflow pertence à comparação."
+  wrong:
+    a: "Popularidade não fornece por si só contrato de prompt, recuperador, parser ou tracing."
+    b: "Maquinário de agente adiciona imprevisibilidade dinâmica que um fluxo fixo nunca pediu."
+    c: "Cola repetida escrita à mão multiplica manutenção em uma superfície crescente de ferramentas."

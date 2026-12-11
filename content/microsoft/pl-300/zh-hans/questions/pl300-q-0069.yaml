@@ -1,0 +1,16 @@
+id: pl300-q-0069
+exam: pl-300
+lang: zh-hans
+scenario: "已发布书签巡游在作者机器上可用，但按钮对读者作用如死一般。"
+question: "可能原因是什么？（选择一项。）"
+options:
+  - { id: a, text: "缺少手机布局" }
+  - { id: b, text: "度量值需要 DIVIDE" }
+  - { id: c, text: "日历需要层次结构" }
+  - { id: d, text: "书签是个人书签，未随报告发布" }
+explanation:
+  correct: "只有已发布书签随报告传递；个人书签留在作者账户。"
+  wrong:
+    a: "手机布局影响小屏排列，不影响书签可用性。"
+    b: "DIVIDE 保护比率，不发布书签。"
+    c: "层次结构影响下钻，不影响按钮行动。"

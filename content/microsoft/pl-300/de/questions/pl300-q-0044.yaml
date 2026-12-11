@@ -1,0 +1,16 @@
+id: pl300-q-0044
+exam: pl-300
+lang: de
+scenario: "Eine Karte für ein Wachstumsverhältnis zeigt einen Fehler, wenn der Benutzer auf eine Region ohne Verkäufe im Vorjahr filtert."
+question: "Welche Änderung lässt die Karte stattdessen einen ehrlichen Leerwert zeigen? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "DIVIDE durch den Schrägstrich-Operator ersetzen" }
+  - { id: b, text: "DIVIDE mit BLANK als Alternativresultat für einen fehlenden Nenner verwenden" }
+  - { id: c, text: "Eine konstante Linie bei Null hinzufügen" }
+  - { id: d, text: "Die Karte mit roter Schrift formatieren" }
+explanation:
+  correct: "DIVIDE liefert das gewählte Alternativresultat zurück, wenn der Nenner leer oder Null ist, sodass leere Kontexte leer statt mit Fehler erscheinen."
+  wrong:
+    a: "Gewöhnliche Division bringt Fehler für Null-Nenner zum Vorschein."
+    c: "Eine Referenzlinie ist eine visuelle Hilfe und korrigiert keine Measure-Fehler."
+    d: "Die Schriftfarbe versteckt nichts über den zugrunde liegenden Fehlerwert."

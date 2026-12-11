@@ -1,0 +1,31 @@
+id: a86-q-0041
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.11]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A phone connected through a desk port boots into the data VLAN address range and fails registration, while the PC behind the phone works normally. LLDP shows no phone neighbour detail for the port."
+question: "Which configuration area should be checked first?"
+options:
+  - { id: a, text: "The voice VLAN assignment and phone discovery pattern for the access port template" }
+  - { id: b, text: "The core default route arithmetic" }
+  - { id: c, text: "The fiber transceiver receive power on the uplink" }
+  - { id: d, text: "The DHCP scope on the guest VLAN" }
+answer: [a]
+explanation:
+  correct: "Voice VLAN assignment delivers the phone into its tagged voice domain while PC traffic stays in the data VLAN. Absent phone discovery points at that port template area."
+  wrong:
+    b: "A core default route fault would affect routed destinations for working hosts as well."
+    c: "Uplink receive power affects the switch link, which the working PC already proves."
+    d: "Guest scope faults do not explain a phone landing in the staff data range."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

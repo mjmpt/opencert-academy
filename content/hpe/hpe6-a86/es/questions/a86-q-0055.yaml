@@ -1,0 +1,16 @@
+id: a86-q-0055
+exam: hpe6-a86
+lang: es
+scenario: "Un script cambiará los ajustes SNMP en todo el parque. La autora del script propone ejecutarlo en todas partes a la vez desde un portátil."
+question: "¿Qué guardas deben añadirse antes del despliegue?"
+options:
+  - { id: a, text: "Ejecución más rápida para que los errores se propaguen antes de que nadie los note" }
+  - { id: b, text: "Credenciales compartidas incrustadas en el script por comodidad" }
+  - { id: c, text: "Piloto por fases en un switch, punto de control antes del cambio, salida de verificación recogida y un camino de vuelta atrás probado" }
+  - { id: d, text: "Ninguna recogida de salida, porque el código de salida del script es prueba suficiente" }
+explanation:
+  correct: "La automatización de parque necesita fases piloto, puntos de control, salidas de verificación y vuelta atrás ensayada para que un defecto afecte primero a un switch y pueda revertirse."
+  wrong:
+    a: "La rapidez de propagación empeora el radio de impacto cuando no existen fases ni prueba."
+    b: "Las credenciales compartidas incrustadas crean un hallazgo de seguridad dentro de la propia automatización."
+    d: "Un código de salida no demuestra el estado de los dispositivos en todo el parque."

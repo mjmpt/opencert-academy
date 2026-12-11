@@ -1,0 +1,31 @@
+id: cpa-q-0072
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A macro definition line is written with a space between its name and opening parenthesis."
+question: "How is #define TWICE (x) classified under the whitespace rule at definition?"
+options:
+  - { id: a, text: "A function-like macro with one parameter" }
+  - { id: b, text: "An object-like macro whose replacement starts with (x)" }
+  - { id: c, text: "An ill formed definition in every case" }
+  - { id: d, text: "A class-like macro for later overloading" }
+answer: [b]
+explanation:
+  correct: "Function-like definitions require no whitespace between the name and the parameter list parenthesis."
+  wrong:
+    a: "Whitespace before the parenthesis makes the definition object-like with replacement text starting at the parenthesis."
+    c: "The spelling is a valid object-like definition with a parenthesised replacement."
+    d: "Macros have no class or overload mechanism; the classification is object-like versus function-like."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/preprocessor/preprocessor-directives
+    title: "Preprocessor directives (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Preprocessor directives", "#define"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

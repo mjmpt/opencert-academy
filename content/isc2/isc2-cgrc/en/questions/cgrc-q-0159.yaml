@@ -1,0 +1,31 @@
+id: cgrc-q-0159
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-7.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Media containing sensitive records is sent for disposal after a verbal wipe statement with no log. What evidence does sanitization require?"
+question: "What evidence proves media sanitization?"
+options:
+  - { id: a, text: "Verbal operator assurance" }
+  - { id: b, text: "Disposal vendor invoices alone" }
+  - { id: c, text: "Method appropriate to sensitivity with signed verification logs" }
+  - { id: d, text: "Powered off chain of custody forms" }
+answer: [c]
+explanation:
+  correct: "Sanitization claims need method records matched to sensitivity and verified outcomes. Invoices and assurance do not prove data was rendered inaccessible."
+  wrong:
+    a: "Assurance without logs cannot be sampled."
+    b: "Payment proves disposal service, not sanitization result."
+    d: "Custody forms track movement, not data destruction."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
+    title: "SP 800-88 Rev. 2, Guidelines for Media Sanitization (NIST)"
+    checked: 2026-12-10
+    expect: ["media sanitization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

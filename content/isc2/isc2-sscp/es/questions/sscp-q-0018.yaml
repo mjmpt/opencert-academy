@@ -1,0 +1,16 @@
+id: sscp-q-0018
+exam: isc2-sscp
+lang: es
+scenario: "Una persona que se marcha conserva un portátil durante seis meses porque devolver el equipo no pertenece a ningún paso de lista de comprobación."
+question: "¿Qué puerta de control del ciclo de vida ha fallado?"
+options:
+  - { id: a, text: "Las actualizaciones mensuales de firmas antivirus" }
+  - { id: b, text: "La impresión de credenciales de visita en recepción" }
+  - { id: c, text: "El precio de adquisición de portátiles de sustitución" }
+  - { id: d, text: "La recogida ligada al proceso de salida con traspaso de custodia registrado" }
+explanation:
+  correct: "Los traspasos de entrega y recogida necesitan puertas ligadas a eventos de salida para que los dispositivos vuelvan o se reasignen formalmente."
+  wrong:
+    a: "Las actualizaciones no establecen la custodia ni la devolución del dispositivo físico."
+    b: "Las credenciales de recepción no siguen la custodia de portátiles tras terminar el empleo."
+    c: "El precio de compra no gobierna la recogida de equipos al marcharse."

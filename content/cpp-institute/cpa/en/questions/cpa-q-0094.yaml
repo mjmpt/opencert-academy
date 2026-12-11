@@ -1,0 +1,31 @@
+id: cpa-q-0094
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An owning buffer class holds a heap array pointer and relies on the generated copy constructor for a second handle."
+question: "What ownership defect results when both handles later run delete[] in their destructors?"
+options:
+  - { id: a, text: "A safe deep copy with two allocations" }
+  - { id: b, text: "A double release of one allocation" }
+  - { id: c, text: "A leak of the second allocation" }
+  - { id: d, text: "A compile error at the copy" }
+answer: [b]
+explanation:
+  correct: "Shallow copying aliases the owned pointer, and two destructors releasing it delete the same storage twice."
+  wrong:
+    a: "The generated copy duplicates the pointer value only, so both objects designate one allocation rather than two."
+    c: "No second allocation exists under the generated shallow copy; the defect is double release, not leakage."
+    d: "Generated copy construction from an owning pointer member compiles; the failure is a run time ownership defect."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
+    title: "Constructors (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["member initializer list", "explicit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

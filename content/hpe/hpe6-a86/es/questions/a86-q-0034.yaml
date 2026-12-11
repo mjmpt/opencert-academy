@@ -1,0 +1,16 @@
+id: a86-q-0034
+exam: hpe6-a86
+lang: es
+scenario: "Dos switches deben unir cuatro enlaces ascendentes en un troncal lógico que sobreviva al fallo de un miembro. Ambos extremos soportan un protocolo de negociación automática para la identidad del agregado."
+question: "¿Qué configuración coincide con el requisito?"
+options:
+  - { id: a, text: "Grupos estáticos configurados manualmente sin negociación en ningún extremo" }
+  - { id: b, text: "Modo LACP activo en la interfaz lag con puertos miembro añadidos en ambos extremos" }
+  - { id: c, text: "Cuatro puertos enrutados independientes con gateways separados" }
+  - { id: d, text: "Enlaces en dúplex medio con spanning tree bloqueado en todos menos uno" }
+explanation:
+  correct: "LACP activo permite que ambos extremos anuncien la identidad de actor y de partner y sincronicen la pertenencia al grupo, tras lo cual el lag transporta la política troncal como un enlace lógico."
+  wrong:
+    a: "Los grupos estáticos pueden funcionar por acuerdo manual, pero el enunciado describe intercambio automático de identidad mediante negociación."
+    c: "Los puertos enrutados separados no forman un troncal lógico que sobreviva como agregado."
+    d: "El dúplex medio y los caminos bloqueados desperdician tres enlaces en lugar de agregarlos."

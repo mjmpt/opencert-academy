@@ -1,0 +1,31 @@
+id: sscp-q-0107
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A broad permit rule sits above deny rules on a zone firewall. Tests show forbidden traffic still passes."
+question: "What rule property causes the failure?"
+options:
+  - { id: a, text: "The firewall has a management interface" }
+  - { id: b, text: "Rule logging is enabled" }
+  - { id: c, text: "First match order lets the broad permit decide before denies are reached" }
+  - { id: d, text: "Stateful inspection is active" }
+answer: [c]
+explanation:
+  correct: "ACL evaluation usually stops at first match, so order and breadth decide outcomes before later denies."
+  wrong:
+    a: "Management interfaces do not cause the packet match."
+    b: "Logging records decisions but does not reorder matches."
+    d: "State tracking does not cure an overbroad early permit."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines on Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

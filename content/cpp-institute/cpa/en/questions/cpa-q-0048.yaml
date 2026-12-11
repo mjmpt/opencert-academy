@@ -1,0 +1,31 @@
+id: cpa-q-0048
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A main file calls a helper whose definition sits below main in the same file."
+question: "What makes the call in main compile?"
+options:
+  - { id: a, text: "The later definition alone licenses the earlier call" }
+  - { id: b, text: "A prototype for the helper visible before main" }
+  - { id: c, text: "The linker declaration at build time" }
+  - { id: d, text: "The return statement inside the helper" }
+answer: [b]
+explanation:
+  correct: "The declaration states return type and parameter types, licensing the call while the single definition can appear later."
+  wrong:
+    a: "A call needs a visible declaration before it in the translation unit; a later definition does not help an earlier call."
+    c: "Linking resolves definitions after compilation; the compiler still needs a visible declaration to check the call."
+    d: "Return statements belong to the definition body and do not declare the function to earlier callers."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

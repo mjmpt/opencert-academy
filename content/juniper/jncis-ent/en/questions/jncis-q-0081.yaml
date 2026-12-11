@@ -1,0 +1,35 @@
+id: jncis-q-0081
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-9.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "show lacp interfaces reports one ae0 member suspended while the other is synchronized. Both members have the same speed, but administrative keys differ between ends."
+question: "What is the bundle fault?"
+options:
+  - { id: a, text: "LACP key mismatch prevents bundle formation for that member" }
+  - { id: b, text: "VRRP priority is too low" }
+  - { id: c, text: "BFD intervals differ" }
+  - { id: d, text: "GRES is disabled" }
+answer: [a]
+explanation:
+  correct: "LACP requires matching administrative key, speed, and related parameters on both ends. A suspended member with a synchronized peer points at key or parameter mismatch for that member, fixed at bundle negotiation layer before routing claims."
+  wrong:
+    b: "VRRP priority governs gateway mastership, not LACP membership."
+    c: "BFD interval mismatch affects detection sessions, not bundle state."
+    d: "GRES governs Routing Engine switchover, not member negotiation."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/interfaces-ethernet-switches/topics/topic-map/switches-interface-aggregated.html
+    title: "Aggregated Ethernet Interfaces Overview (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Link Aggregation Group"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/virtual-chassis/index.html
+    title: "Virtual Chassis User Guide for Switches (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Virtual Chassis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

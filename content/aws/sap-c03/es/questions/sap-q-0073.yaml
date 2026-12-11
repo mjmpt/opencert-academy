@@ -1,0 +1,16 @@
+id: sap-q-0073
+exam: sap-c03
+lang: es
+scenario: "Un balanceador sandbox corre inactivo durante semanas, profundizando el gasto antes de la revisión mensual. Finanzas quiere corrección dentro del mes en que ocurre."
+question: "¿Qué combinación logra control dentro del mes?"
+options:
+  - { id: a, text: "AWS Budgets por cuenta y etiqueta con alertas de umbral más monitores de detección de anomalías enrutados a responsables" }
+  - { id: b, text: "Un solo presupuesto organizativo revisado a fin de mes" }
+  - { id: c, text: "Reuniones trimestrales de conciliación de factura" }
+  - { id: d, text: "Desactivar permanentemente balanceadores en cuentas sandbox" }
+explanation:
+  correct: "Los presupuestos limitados con umbrales de previsión y detección de anomalías afloran desbocados a responsables mientras la remediación dentro del periodo aún es posible."
+  wrong:
+    b: "Una sola revisión a fin de mes descubre el desperdicio después de gastarse el dinero."
+    c: "Las reuniones trimestrales son más lentas que el propio ciclo de facturación."
+    d: "Desactivar balanceadores sandbox rompe pruebas legítimas y castiga el comportamiento equivocado."

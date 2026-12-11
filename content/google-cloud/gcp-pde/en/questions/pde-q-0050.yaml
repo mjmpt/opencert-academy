@@ -1,0 +1,31 @@
+id: pde-q-0050
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A monthly report sums a distinct customer count across days, double counting customers active on multiple days, while managers trust the total."
+question: "What modelling error caused the wrong total?"
+options:
+  - { id: a, text: "Freshness labels on the dashboard" }
+  - { id: b, text: "Non additive measures summed across grains without regard to definitions" }
+  - { id: c, text: "Partition pruning on the date column" }
+  - { id: d, text: "LookML measure definitions in general" }
+answer: [b]
+explanation:
+  correct: "Distinct counts do not add across days or stores, so grain and additivity rules in the semantic model must prevent the invalid sum."
+  wrong:
+    a: "Labels communicate freshness and do not change aggregation math."
+    c: "Pruning affects cost, not measure arithmetic."
+    d: "Central definitions are the remedy, not the cause."
+sources:
+  - url: https://docs.cloud.google.com/looker/docs/what-is-lookml
+    title: "Introduction to LookML (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["LookML"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

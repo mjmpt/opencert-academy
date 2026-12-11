@@ -1,0 +1,16 @@
+id: pl300-q-0003
+exam: pl-300
+lang: zh-hant
+scenario: "某個資料夾每天收到一份資料行相同的 CSV 匯出檔。報表必須附加所有檔案。"
+question: "下列哪種連線方式適合此來源？（請選一項。）"
+options:
+  - { id: a, text: "到上週報表的即時連線" }
+  - { id: b, text: "指向該資料夾路徑的 Web 連接器" }
+  - { id: c, text: "能附加每日檔案的資料夾連接器" }
+  - { id: d, text: "對 CSV 檔案使用 DirectQuery" }
+explanation:
+  correct: "資料夾連接器能由穩定的路徑讀取檔案，並能將相同形態的匯出附加成一張資料表。"
+  wrong:
+    a: "即時連線再利用語意模型，不會攝入新檔案。"
+    b: "Web 連接器擷取的是 Web 端點，不是本機檔案資料夾。"
+    d: "DirectQuery 適用於資料庫型來源，不適用於資料夾 CSV 附加。"

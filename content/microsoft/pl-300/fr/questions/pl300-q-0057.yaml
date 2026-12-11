@@ -1,0 +1,17 @@
+id: pl300-q-0057
+exam: pl-300
+lang: fr
+scenario: "Une matrice est toute rouge ce mois-ci et toute verte le mois dernier alors que les valeurs ont à peine bougé. Les échelles de couleurs utilisent des bornes automatiques."
+question: "Quelles deux pratiques de formatage stabilisent le sens ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Appliquer les échelles dans une seule colonne de mesure à la fois" }
+  - { id: b, text: "Supprimer les titres afin que les couleurs ressortent" }
+  - { id: c, text: "Élargir la table avec plus de colonnes" }
+  - { id: d, text: "Laisser les bornes flotter chaque mois pour le contraste" }
+  - { id: e, text: "Fixer les bornes minimum et maximum de l'échelle de couleurs" }
+explanation:
+  correct: "Des bornes fixes gardent la couleur comparable dans le temps, et des échelles par colonne empêchent que des unités dissemblables soient comparées par la teinte."
+  wrong:
+    b: "Supprimer les titres retire le contexte dont les couleurs ont besoin."
+    c: "Plus de colonnes ne stabilisent pas les bornes de l'échelle."
+    d: "Des bornes flottantes sont la cause énoncée du basculement trompeur des couleurs."

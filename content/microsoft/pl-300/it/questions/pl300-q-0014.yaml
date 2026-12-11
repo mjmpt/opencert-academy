@@ -1,0 +1,16 @@
+id: pl300-q-0014
+exam: pl-300
+lang: it
+scenario: "Uno slicer mostra North, north e NORTH come voci separate dopo il caricamento di entrambi i sistemi di origine."
+question: "Quale sequenza di pulizia affronta la causa? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Aggiungere una misura che somma le tre ortografie" }
+  - { id: b, text: "Nascondere due delle voci dello slicer nell'elemento visivo" }
+  - { id: c, text: "Ordinare alfabeticamente lo slicer in modo che le varianti si raggruppino" }
+  - { id: d, text: "Eseguire trim e standardizzare le maiuscole/minuscole in Power Query, quindi sostituire le varianti note" }
+explanation:
+  correct: "Le categorie raggruppate necessitano di valori di testo coerenti creati in passaggi di Power Query che si ripetono all'aggiornamento, con trim, maiuscole/minuscole e sostituzione delle varianti."
+  wrong:
+    a: "Il DAX non può riparare l'identità delle categorie per slicer e raggruppamento."
+    b: "Nascondere le voci nasconde vendite valide sotto quelle ortografie."
+    c: "L'ordinamento non unisce valori di testo distinti."

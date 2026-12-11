@@ -1,0 +1,31 @@
+id: encor-q-0103
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Global office and trading groups use the same wiring closets. Policy must follow group identity across ports, sensitive uplinks need link protection and exits to data center zones need application inspection."
+question: "Which component assignment is correct?"
+options:
+  - { id: a, text: "SGTs encrypt links, MACsec labels groups and NGFW tags access ports as the sole label source" }
+  - { id: b, text: "VLAN IDs replace SGTs, while NGFW inspection becomes unnecessary between zones" }
+  - { id: c, text: "Endpoint agents carry SGTs across switches without participating infrastructure support" }
+  - { id: d, text: "TrustSec SGTs carry group policy, MACsec protects participating links and NGFW inspects zone exits" }
+answer: [d]
+explanation:
+  correct: "TrustSec labels and matrix policy govern group communication. MACsec authenticates and encrypts links. NGFW inspection governs application flows at zone boundaries."
+  wrong:
+    a: "The mechanism jobs are swapped. Tags label groups, MACsec protects wires and NGFW inspects exits."
+    b: "VLANs are broadcast domains, not group labels, and zone inspection remains a separate job."
+    c: "Tag propagation requires participating infrastructure behavior. Endpoint agents alone do not carry labels across switches."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AE/7154
+    title: "IEEE 802.1AE-2018, Media Access Control Security (IEEE)"
+    checked: 2026-12-10
+    expect: ["MACsec"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dbx-q-0171
+exam: dbx-genai
+lang: pt-br
+scenario: "A liderança não consegue dizer quem gastou tokens, o que um incidente conteve ou qual serviço violou tetos."
+question: "Quais funções de gateway respondem às três perguntas de acompanhamento da liderança?"
+options:
+  - { id: a, text: "Responda perguntas de atribuição de tokens a partir de capturas de payload e anedotas" }
+  - { id: b, text: "Retenha payloads brutos de inferência indefinidamente sem disciplina de acesso ou mascaramento" }
+  - { id: c, text: "Use tabelas de uso para atribuição, tabelas de inferência para payloads e limites de taxa por classe de identidade" }
+  - { id: d, text: "Defina um limite global único para executivos, trabalhos e notebooks descontrolados igualmente" }
+explanation:
+  correct: "O AI Gateway separa funções de acompanhamento. Tabelas de uso atribuem tokens, tabelas de inferência preservam payloads governados e limites de taxa limitam classes de identidade, com formas atuais verificadas na documentação do espaço de trabalho."
+  wrong:
+    a: "Anedotas de payload não podem totalizar nem atribuir gasto por serviço, chamador e causa."
+    b: "Retenção ilimitada de payload cria um arquivo de segredos com aparência governada."
+    d: "Limites globais punem explosões legítimas perdendo padrões de abuso específicos de identidade."

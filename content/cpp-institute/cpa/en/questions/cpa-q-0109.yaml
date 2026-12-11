@@ -1,0 +1,31 @@
+id: cpa-q-0109
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A friend function calls a non friend helper to read a private member on its behalf."
+question: "What happens when the helper body names the private member?"
+options:
+  - { id: a, text: "It compiles because the friend called it" }
+  - { id: b, text: "It is ill formed in the helper body" }
+  - { id: c, text: "It compiles if the helper is also free" }
+  - { id: d, text: "It becomes a member by being called" }
+answer: [b]
+explanation:
+  correct: "Only the granted friend function may name the private member; its helper has no grant of its own."
+  wrong:
+    a: "Friendship is not transitive; access is judged for the function body naming the member itself."
+    c: "Being a free function is the failing category here; friendship must name the helper itself to grant access."
+    d: "Calls do not change function kind or access rights."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
+    title: "Constructors (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["member initializer list", "explicit"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sap-q-0009
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The company holds a backlog of 20,000 call recordings. Transcripts are needed within a day for quality sampling, nobody is waiting interactively, and per minute cost at this volume matters."
+question: "Which processing pattern should be selected?"
+options:
+  - { id: a, text: "Synchronous Transcribe calls from an analyst laptop, one recording at a time" }
+  - { id: b, text: "Batch Transcribe jobs over the recordings in S3 with results stored beside the audio" }
+  - { id: c, text: "Realtime streaming transcription for every recording through a chat interface" }
+  - { id: d, text: "Manual transcription by the quality team over several weeks" }
+answer: [b]
+explanation:
+  correct: "Batch processing matches a backlog with relaxed latency, runs at scale in S3, and stores transcripts for downstream sampling without interactive cost patterns."
+  wrong:
+    a: "One by one synchronous laptop calls do not scale to the backlog or its timeline."
+    c: "Realtime streaming is designed for live audio, not offline backlog conversion."
+    d: "Manual transcription defeats the automation requirement and timeline."
+sources:
+  - url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+    title: "What is Amazon Transcribe (AWS)"
+    checked: 2026-12-10
+    expect: ["transcribe"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

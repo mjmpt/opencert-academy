@@ -1,0 +1,35 @@
+id: jncis-q-0055
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Level 1 router has full Level 1 adjacencies and a learned default toward its Level 1-2 neighbours. No Level 2 routes exist in its Level 1 LSDB."
+question: "How should that database view be judged?"
+options:
+  - { id: a, text: "As a flooding failure at Level 1" }
+  - { id: b, text: "As proof metrics exceed 63" }
+  - { id: c, text: "As correct: Level 1 holds area scope and reaches other areas through Level 1-2 routers" }
+  - { id: d, text: "As a DIS election fault" }
+answer: [c]
+explanation:
+  correct: "IS-IS maintains separate Level 1 and Level 2 LSDBs. Level 1 routers hold area topology plus advertising toward Level 1-2 border routers, which summarise and leak reachability between levels. Absent Level 2 routes inside Level 1 is the design."
+  wrong:
+    a: "Flooding within the area works, as adjacencies and the default prove."
+    b: "Wide metric limits affect path sums, not level database scope."
+    d: "DIS election concerns broadcast pseudonodes, not level separation."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/concept/isis-configuring-understanding.html
+    title: "Understanding IS-IS Configuration (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["IS-IS"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/example/isis-multi-level.html
+    title: "Example: Configuring a Multi-Level IS-IS Topology (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Level 1"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

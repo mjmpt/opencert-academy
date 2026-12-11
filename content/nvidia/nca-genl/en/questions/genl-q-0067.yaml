@@ -1,0 +1,35 @@
+id: genl-q-0067
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A nightly collection job silently drops a field. The morning report looks plausible, but downstream indexing is missing content for hours before anyone notices."
+question: "Which monitoring signal catches this failure mode?"
+options:
+  - { id: a, text: "Schema validation at ingest plus volume versus baseline and staleness checks on the last successful run" }
+  - { id: b, text: "The chatbot latency dashboard, which reflects live service health only" }
+  - { id: c, text: "A monthly review of report formatting by the product team" }
+  - { id: d, text: "GPU utilisation on the training cluster" }
+answer: [a]
+explanation:
+  correct: "Ingest schema checks and freshness signals detect silent collection faults that live service dashboards never see."
+  wrong:
+    b: "Service latency can remain perfect while collection quietly loses data upstream."
+    c: "A formatting review weeks later does not detect missing fields on the night they drop."
+    d: "Training utilisation belongs to experiment health, not pipeline correctness."
+sources:
+  - url: https://docs.nvidia.com/nim/large-language-models/latest/
+    title: "NVIDIA NIM for Large Language Models (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["large language models", "inference microservice"]
+  - url: https://docs.python.org/3/library/index.html
+    title: "Python Standard Library (Python.org)"
+    checked: 2026-12-10
+    expect: ["python standard library"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

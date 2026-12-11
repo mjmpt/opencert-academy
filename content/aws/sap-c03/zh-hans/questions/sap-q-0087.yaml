@@ -1,0 +1,16 @@
+id: sap-q-0087
+exam: sap-c03
+lang: zh-hans
+scenario: "支付服务要求四小时内恢复、数据丢失至多十五分钟。当前每夜备份恢复要九小时且未测。"
+question: "哪设计满足所述目标？"
+options:
+  - { id: a, text: "继续每夜备份并记录更快意图" }
+  - { id: b, text: "恢复 Region warm standby 持续数据复制滞后在十五分钟内告警，模板应用层，计时故障转移演练" }
+  - { id: c, text: "Pilot light 每周复制备份" }
+  - { id: d, text: "主 Region 更长备份保留" }
+explanation:
+  correct: "模板部署 warm standby 带实测复制滞后和演练提升，可证四小时恢复十五分钟丢失。"
+  wrong:
+    a: "意图不改变九小时未测恢复结果。"
+    c: "每周 Pilot light 副本无法界十五分钟丢失。"
+    d: "主 Region 保留长不创造恢复 Region 能力。"

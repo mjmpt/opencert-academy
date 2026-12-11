@@ -1,0 +1,16 @@
+id: dbx-q-0143
+exam: dbx-genai
+lang: pt-br
+scenario: "Fontes parceiras, obtidas por scraping e licenciadas são propostas para um corpus voltado ao cliente."
+question: "Qual evidência de admissão deve decidir as três propostas de fonte?"
+options:
+  - { id: a, text: "Ingira fontes convenientes primeiro e consulte o jurídico depois de o corpus construído" }
+  - { id: b, text: "Admita fontes por direitos registrados de cópia, indexação e exibição, com caminhos de retirada" }
+  - { id: c, text: "Trate permissão de leitura de uma fonte como permissão para exibi-la a clientes" }
+  - { id: d, text: "Mantenha proveniência desconhecida quando a qualidade do conteúdo parecer excelente" }
+explanation:
+  correct: "O escopo da licença é um filtro de admissão. Base de direitos, usos permitidos, aprovador e expiração por fonte governam cópia no pipeline e exibição em respostas, com retirada com chave quando a permissão termina."
+  wrong:
+    a: "Revisão legal posterior descobre risco em escala de corpus depois que a cópia já aconteceu."
+    c: "Direitos de leitura e direitos de exibição ao cliente são usos permitidos distintos nos termos da fonte."
+    d: "Proveniência desconhecida não pode apoiar direitos auditáveis de indexação e citação."

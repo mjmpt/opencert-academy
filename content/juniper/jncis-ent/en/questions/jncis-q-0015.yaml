@@ -1,0 +1,35 @@
+id: jncis-q-0015
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "After a wiring change, broadcasts multiply until one link is blocked by spanning tree."
+question: "Why does Ethernet need spanning tree despite redundant links?"
+options:
+  - { id: a, text: "Frames carry a TTL that loops exhaust" }
+  - { id: b, text: "Switches cannot flood unknown unicasts" }
+  - { id: c, text: "Layer 2 frames have no TTL, so looped broadcasts circulate and multiply" }
+  - { id: d, text: "Root election requires blocked ports" }
+answer: [c]
+explanation:
+  correct: "Ethernet has no hop count limit in the frame. A looped broadcast or unknown unicast circulates indefinitely, so spanning tree keeps redundant links available but inactive, forming one active path per instance."
+  wrong:
+    a: "TTL is an IP header field; Layer 2 frames have none."
+    b: "Flooding unknown unicasts is normal inside one domain and dangerous only in loops."
+    d: "Election chooses roles; blocking is the loop prevention result."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-configuring-rstp.html
+    title: "Configuring RSTP (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Rapid Spanning Tree Protocol"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-instances-interfaces.html
+    title: "Spanning Tree Instances and Interfaces (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Spanning Tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

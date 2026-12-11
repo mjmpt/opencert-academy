@@ -1,0 +1,16 @@
+id: sscp-q-0029
+exam: isc2-sscp
+lang: es
+scenario: "Una credencial de limpieza vencida el mes pasado aún abre una sala de servidores, e instalaciones supuso que TI la había retirado mientras TI supuso que instalaciones era dueña del vencimiento de credenciales."
+question: "¿Qué rutina conjunta corrige la brecha?"
+options:
+  - { id: a, text: "Conciliación mensual de titulares de credenciales con listas de personal y contratos, con responsabilidad en ambos equipos" }
+  - { id: b, text: "Retire la cerradura de la puerta hasta aclarar la responsabilidad" }
+  - { id: c, text: "Diga a las personas de limpieza que eviten educadamente la sala de servidores" }
+  - { id: d, text: "TI emita una nota culpando a instalaciones" }
+explanation:
+  correct: "La conciliación compartida del ciclo de vida cierra las brechas de traspaso entre instalaciones, contratos y sistemas de TI."
+  wrong:
+    b: "Retirar cerraduras empeora la protección física."
+    c: "La evitación informal deja en su sitio el riesgo de la credencial activa."
+    d: "La culpa no repara la disciplina de provisión ni revisión."

@@ -1,0 +1,31 @@
+id: sap-q-0094
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a catalogue database event, the business decides stale product data is acceptable for hours, while checkout must fail safely without stale payment state."
+question: "How is graceful degradation expressed in design?"
+options:
+  - { id: a, text: "Serve every feature stale indefinitely during any dependency event" }
+  - { id: b, text: "Predefine per feature degradation: stale cache serving for catalogue within an accepted staleness bound, and safe failure or queueing for payments" }
+  - { id: c, text: "Disable the whole platform during catalogue events" }
+  - { id: d, text: "Let each on call engineer improvise feature priorities per incident" }
+answer: [b]
+explanation:
+  correct: "Graceful degradation is a predefined per feature matrix with accepted staleness and safe failure modes decided before incidents occur."
+  wrong:
+    a: "Indefinite stale serving violates freshness needs for transactional features."
+    c: "Whole platform shutdown discards degradable capacity the business approved to serve."
+    d: "Improvised priorities produce arbitrary customer impact under pressure."
+sources:
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+    title: "Choosing a routing policy (Amazon Route 53)"
+    checked: 2026-12-10
+    expect: ["routing policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

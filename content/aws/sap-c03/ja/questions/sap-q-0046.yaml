@@ -1,0 +1,16 @@
+id: sap-q-0046
+exam: sap-c03
+lang: ja
+scenario: "あるポータルは、自動更新付きでパブリック信頼 TLS 証明書をロードバランサー上に必要とし、サーバーごと証明書ファイルは不要です。"
+question: "AWS ロードバランサー向けマネージド証明書を提供するサービスはどれですか？"
+options:
+  - { id: a, text: "AWS Certificate Manager" }
+  - { id: b, text: "AWS Secrets Manager" }
+  - { id: c, text: "AWS CloudHSM" }
+  - { id: d, text: "Amazon Route 53 Resolver" }
+explanation:
+  correct: "ACM はドメイン検証後にロードバランサーとディストリビューション向け証明書をプロビジョニングし更新します。手作業ファイル処理を取り除きます。"
+  wrong:
+    b: "Secrets Manager はシークレット値を保存し認証情報をローテーションします。リスナー向け TLS 証明書を発行しません。"
+    c: "CloudHSM は専用ハードウェアキー保管を提供しますが、マネージドパブリック TLS 発行は提供しません。"
+    d: "Route 53 Resolver は DNS 解決を扱いますが、証明書ライフサイクルは扱いません。"

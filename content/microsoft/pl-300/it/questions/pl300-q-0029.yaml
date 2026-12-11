@@ -1,0 +1,15 @@
+id: pl300-q-0029
+exam: pl-300
+lang: it
+scenario: "Progettazione di DimProduct per un modello a stella che filtrerà una tabella dei fatti."
+question: "Quali due proprietà dovrebbero valere per DimProduct? (Ne scelga due.)"
+options:
+  - { id: a, text: "Attributi descrittivi del prodotto archiviati su DimProduct" }
+  - { id: b, text: "Importi degli ordini ripetuti per riga di prodotto" }
+  - { id: c, text: "Chiavi prodotto duplicate tollerate per la cronologia" }
+  - { id: d, text: "Una riga per membro prodotto con una chiave univoca" }
+explanation:
+  correct: "Le dimensioni contengono una riga per membro con attributi descrittivi, mentre le misure degli eventi restano sulla tabella dei fatti."
+  wrong:
+    b: "Gli importi sono misure dei fatti, non attributi delle dimensioni."
+    c: "Le chiavi duplicate rompono la promessa di una riga per membro e il comportamento dei filtri."

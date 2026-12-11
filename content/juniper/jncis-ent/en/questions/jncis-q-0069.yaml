@@ -1,0 +1,31 @@
+id: jncis-q-0069
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-7.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An IBGP session uses interface locals on both routers. A link change renumbers one local address and the session drops, while EBGP border sessions stay up."
+question: "What configuration change stabilises IBGP locals?"
+options:
+  - { id: a, text: "Set local-address to a stable loopback on the IBGP group" }
+  - { id: b, text: "Raise MED on imported routes" }
+  - { id: c, text: "Enable deterministic med on EBGP groups" }
+  - { id: d, text: "Prepend the local AS on export" }
+answer: [a]
+explanation:
+  correct: "IBGP sessions between loopback locals survive interface changes and give stable TCP endpoints. Interface locals tie the session and next hop identity to renumberable addresses, which is the fault reproduced here."
+  wrong:
+    b: "MED affects selection among received paths, not session endpoint stability."
+    c: "Deterministic comparison stabilises MED ordering, not TCP locals."
+    d: "Prepending shapes inbound selection at neighbours, not IBGP session survival."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/bgp/topics/topic-map/bgp-peering-sessions.html
+    title: "BGP Peering Sessions (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["BGP Peering Sessions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

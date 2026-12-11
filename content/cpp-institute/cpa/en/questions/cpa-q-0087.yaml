@@ -1,0 +1,31 @@
+id: cpa-q-0087
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A design description emphasises that callers depend only on a promised operation set while variant representations stay hidden."
+question: "Which principle does that emphasis name?"
+options:
+  - { id: a, text: "Encapsulation of one object field" }
+  - { id: b, text: "Inheritance by itself" }
+  - { id: c, text: "Abstraction through an interface contract" }
+  - { id: d, text: "Static overload resolution" }
+answer: [c]
+explanation:
+  correct: "Depending on promised operations while representations vary behind the interface is abstraction."
+  wrong:
+    a: "Field encapsulation guards one object state, which is narrower than publishing a family contract."
+    b: "Inheritance is the family mechanism, while the description emphasises contract dependence and hidden representation."
+    d: "Overload selection by argument types at compile time is a naming mechanism, not the described contract."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/virtual-functions
+    title: "Virtual Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["virtual function", "derived class"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

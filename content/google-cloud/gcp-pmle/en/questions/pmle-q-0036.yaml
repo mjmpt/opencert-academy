@@ -1,0 +1,39 @@
+id: pmle-q-0036
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "CustomJob.from_local_script is configured in a review. The staging_bucket value is missing and the run identity needs experiment linkage."
+question: "Why do both settings matter?"
+options:
+  - { id: a, text: "Both are cosmetic labels" }
+  - { id: b, text: "Staging is only for notebooks, experiments are optional after promotion" }
+  - { id: c, text: "The job will deploy automatically once both are set" }
+  - { id: d, text: "Staging holds code and outputs, experiment linkage preserves the run record for comparison" }
+answer: [d]
+explanation:
+  correct: "The staging location carries packaged code and artefacts, and experiment linkage records parameters and metrics for the managed job."
+  wrong:
+    a: "These settings control real locations and audit records, not labels."
+    b: "Staging buckets serve job artefacts and run tracking is required for defensible promotion."
+    c: "Custom jobs produce artefacts for registration, they do not auto deploy."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview
+    title: "Serverless training overview (Gemini platform)"
+    checked: 2026-12-10
+    expect: ["Serverless training overview"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/run-training-job-experiments
+    title: "Run training job with experiment tracking (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Run training job with experiment tracking"]
+  - url: https://docs.cloud.google.com/storage/docs/buckets
+    title: "About Cloud Storage buckets (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["About Cloud Storage buckets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

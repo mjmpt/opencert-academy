@@ -1,0 +1,31 @@
+id: encor-q-0030
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Local guest wireless works, but guest internet access fails. The GUEST VRF table contains local routes only. The global table has a default route through the edge firewall."
+question: "What is missing?"
+options:
+  - { id: a, text: "A route distinguisher change, because local routes work only when distinguishers match" }
+  - { id: b, text: "HSRP on the wireless controller, because defaults never belong in tenant VRF tables" }
+  - { id: c, text: "A default route inside the GUEST VRF pointing through its intended egress interface" }
+  - { id: d, text: "A larger guest VLAN, because internet traffic requires more Layer 2 identifiers" }
+answer: [c]
+explanation:
+  correct: "Each VRF forwards from its own table. Guest internet access requires a GUEST VRF default route through the selected guest egress path."
+  wrong:
+    a: "Distinguishers make VPN prefixes unique across providers. Local default absence explains the symptom."
+    b: "Gateway redundancy protects local first hop behavior. It does not supply a missing tenant default route."
+    d: "VLAN scale does not create Layer 3 exits. The GUEST table simply has no internet route."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4364.txt
+    title: "RFC 4364, BGP/MPLS IP Virtual Private Networks (IETF)"
+    checked: 2026-12-10
+    expect: ["BGP/MPLS IP Virtual Private Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

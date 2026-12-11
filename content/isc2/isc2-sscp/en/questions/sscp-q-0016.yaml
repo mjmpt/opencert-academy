@@ -1,0 +1,31 @@
+id: sscp-q-0016
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vendor receives a verbal exception to bypass multi factor sign in for a support account, with no expiry recorded."
+question: "What makes this exception defective?"
+options:
+  - { id: a, text: "Verbal style alone, because written lies are stronger" }
+  - { id: b, text: "No owner, compensating measure, risk acceptance or expiry date" }
+  - { id: c, text: "The vendor is external, which always forbids exceptions" }
+  - { id: d, text: "Multi factor sign in is not a real control" }
+answer: [b]
+explanation:
+  correct: "Exceptions need accountable ownership, recorded risk acceptance, compensating limits and an expiry or review date."
+  wrong:
+    a: "Writing alone does not fix missing ownership, limits and expiry in the exception."
+    c: "External support can sometimes receive scoped exceptions under strict conditions."
+    d: "Multi factor authentication is a recognised technical control for sign in risk."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

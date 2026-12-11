@@ -1,0 +1,35 @@
+id: pmle-q-0022
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team starts a pricing model with a complex architecture and no baseline. Reviewers ask what the model buys over the current price book."
+question: "What is missing from the prototype plan?"
+options:
+  - { id: a, text: "More tuning trials before any evaluation" }
+  - { id: b, text: "A baseline scored on identical evaluation rows in business units" }
+  - { id: c, text: "A larger notebook instance" }
+  - { id: d, text: "A second model family for comparison later" }
+answer: [b]
+explanation:
+  correct: "A baseline on identical held out rows converts modelling claims into measured improvement over current practice."
+  wrong:
+    a: "Tuning without a baseline still cannot state the improvement."
+    c: "Compute size does not supply the missing comparison."
+    d: "Family comparison later does not replace the current practice baseline."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction
+    title: "Model evaluation in Gemini platform (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Model evaluation in Gemini platform"]
+  - url: https://docs.cloud.google.com/bigquery/docs/model-overview
+    title: "Model creation workflow in BigQuery ML (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Model creation workflow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

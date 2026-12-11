@@ -1,0 +1,31 @@
+id: jncis-q-0036
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A branch installs a default static route 0.0.0.0/0 next-hop 192.0.2.2 under routing-options static."
+question: "Which Junos hierarchy and command created that route?"
+options:
+  - { id: a, text: "protocols ospf area with a passive interface" }
+  - { id: b, text: "routing-options aggregate with discard" }
+  - { id: c, text: "policy-options condition with reject" }
+  - { id: d, text: "routing-options static route with next-hop" }
+answer: [d]
+explanation:
+  correct: "Static routes live under routing-options static route, with next-hop, discard, reject, or next-table values. The show route read then proves preference and active state."
+  wrong:
+    a: "OSPF area statements enable a protocol; they do not create a static default."
+    b: "Aggregates summarise contributing routes under a different hierarchy."
+    c: "Policy conditions support generated routes, not plain statics."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/static-routing/topics/topic-map/config_static-routes.html
+    title: "Configuring Static Routes (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Static Routes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

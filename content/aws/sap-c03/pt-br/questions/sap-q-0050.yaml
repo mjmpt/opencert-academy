@@ -1,0 +1,16 @@
+id: sap-q-0050
+exam: sap-c03
+lang: pt-br
+scenario: "O financeiro não consegue alocar os custos compartilhados de NAT gateway e transit gateway, porque não existe padrão de tags e cada equipe inventou chaves."
+question: "Qual mecanismo de governança impõe uma taxonomia comum de tags?"
+options:
+  - { id: a, text: "Uma política de tags do Organizations restringindo chaves e valores permitidos, aplicada com linhas de base de provisão de contas" }
+  - { id: b, text: "Um lembrete mensal por e-mail, com exemplos de tags" }
+  - { id: c, text: "Agrupamento apenas por serviço no Cost Explorer" }
+  - { id: d, text: "Renomear contas pelo maior recurso delas" }
+explanation:
+  correct: "Políticas de tags no Organizations restringem chaves e valores em toda a organização, e a provisão as aplica antes que recursos sem tag se acumulem."
+  wrong:
+    b: "Lembretes sem imposição produzem marcações inconsistentes, como visto."
+    c: "O agrupamento por serviço não consegue alocar custos compartilhados às equipes donas."
+    d: "Nomes de conta não marcam recursos individuais para alocação no CUR."

@@ -1,0 +1,35 @@
+id: genl-q-0026
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A prompt that fixed formatting last month now fails after a model upgrade. Nobody recorded which prompt version produced the good outputs."
+question: "What maintenance practice was missing?"
+options:
+  - { id: a, text: "Longer prompts written to cover every wording users might try" }
+  - { id: b, text: "Manual spot checks by whoever notices a problem first" }
+  - { id: c, text: "One permanent prompt that never changes after launch" }
+  - { id: d, text: "Versioned prompts with a regression set of representative inputs run after model, prompt, or retrieval changes" }
+answer: [d]
+explanation:
+  correct: "Prompts behave as code, so versioning and regression tests are required to attribute and prevent behaviour changes."
+  wrong:
+    a: "Length alone does not provide history, attribution, or repeatable checks after upgrades."
+    b: "Spot checks are demos without coverage, and they miss regressions nobody happened to notice."
+    c: "Freezing prompts forever prevents fixes and still leaves behaviour exposed to model upgrades."
+sources:
+  - url: https://developer.nvidia.com/blog/an-introduction-to-large-language-models-prompt-engineering-and-p-tuning/
+    title: "An Introduction to Large Language Models: Prompt Engineering and P-Tuning (NVIDIA Developer Blog)"
+    checked: 2026-12-10
+    expect: ["prompt engineering"]
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+    title: "Prompt Engineering Techniques (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["prompt engineering", "grounding context"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

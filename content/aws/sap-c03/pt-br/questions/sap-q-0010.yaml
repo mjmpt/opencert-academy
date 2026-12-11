@@ -1,0 +1,16 @@
+id: sap-q-0010
+exam: sap-c03
+lang: pt-br
+scenario: "Fotos de danos em encomendas são rotuladas automaticamente na chegada. Reivindicações de danos com rótulos errados estão aumentando, porque fotos borradas são rotuladas com baixa confiança e aceitas sem verificações."
+question: "Qual mudança de projeto melhora a qualidade sem parar o fluxo?"
+options:
+  - { id: a, text: "Elevar o limite de rótulos do Rekognition e rotear para uma fila de revisão humana as fotos abaixo do limite, com a imagem de origem anexada" }
+  - { id: b, text: "Remover as pontuações de confiança do armazenamento, para simplificar o processo de reivindicações" }
+  - { id: c, text: "Armazenar apenas os nomes dos rótulos e excluir as fotos originais depois da rotulagem" }
+  - { id: d, text: "Chamar a API de rotulagem repetidamente, até aparecer um rótulo de alta confiança" }
+explanation:
+  correct: "Limites de confiança, com um caminho de revisão humana para itens incertos, protegem a qualidade das reivindicações, ao manter a automação para casos claros, e reter as fotos de origem permite auditoria."
+  wrong:
+    b: "Excluir os dados de confiança remove o sinal de qualidade necessário para rotear casos incertos."
+    c: "Excluir os originais impede revisão, apelação e reprocessamento quando rótulos são contestados."
+    d: "Chamadas idênticas repetidas não melhoram uma entrada borrada e adicionam custo, sem nova informação."

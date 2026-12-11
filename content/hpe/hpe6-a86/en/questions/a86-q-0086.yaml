@@ -1,0 +1,31 @@
+id: a86-q-0086
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Monthly review shows one closet at sustained high PoE allocation and a core uplink saturating every morning login period."
+question: "Which administrative action matches written thresholds?"
+options:
+  - { id: a, text: "Wait for denial tickets before budgeting any change" }
+  - { id: b, text: "Ticket capacity projects for PoE budget and uplink upgrade with measured peak evidence" }
+  - { id: c, text: "Raise thresholds in the report until the review passes" }
+  - { id: d, text: "Count free ports and declare headroom sufficient" }
+answer: [b]
+explanation:
+  correct: "Threshold based administration tickets capacity work from measured allocation and peak utilisation, before denials and saturation become user outages."
+  wrong:
+    a: "Denial driven planning guarantees user impact precedes investment."
+    c: "Editing thresholds without changing capacity hides the risk on paper only."
+    d: "Free ports do not measure watts or morning peak throughput."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-12-10
+    expect: ["patch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

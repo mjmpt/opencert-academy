@@ -1,0 +1,16 @@
+id: a86-q-0069
+exam: hpe6-a86
+lang: es
+scenario: "Los hosts de una VLAN nueva detentan puertos de switch correctos y una SVI de gateway correcta, pero no reciben ninguna oferta DHCP. El ámbito del servidor DHCP aún ofrece el rango de subred anterior."
+question: "¿Dónde vive el fallo?"
+options:
+  - { id: a, text: "En la configuración del servicio DHCP coincidente con la subred SVI" }
+  - { id: b, text: "En el estado del enlace de capa 2 del host" }
+  - { id: c, text: "En el switching entre acceso y núcleo" }
+  - { id: d, text: "En la ubicación de la raíz de spanning tree" }
+explanation:
+  correct: "El servicio de direccionamiento debe coincidir con la subred SVI. Un ámbito que ofrece el rango antiguo envía a los hosts a la subred equivocada o a ninguna parte, a pesar del switching correcto y del direccionamiento correcto del gateway."
+  wrong:
+    b: "Los hosts no reciben ninguna oferta en el enunciado, así que la evidencia local de enlace y switching no es el diferenciador."
+    c: "El enlace ascendente demuestra que transporta la VLAN según el patrón de gateway en el diseño."
+    d: "La ubicación de la raíz no cambia el contenido del ámbito DHCP."

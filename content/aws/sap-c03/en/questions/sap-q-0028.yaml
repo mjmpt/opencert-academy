@@ -1,0 +1,31 @@
+id: sap-q-0028
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A database accepts connections from any security group in the VPC after a copied tutorial rule. The tier design intends only application servers to connect on the database port."
+question: "Which security group rule expresses the intended segmentation?"
+options:
+  - { id: a, text: "Allow the database port from 0.0.0.0/0 on the database security group" }
+  - { id: b, text: "Allow the database port only from the application tier security group on the database security group" }
+  - { id: c, text: "Allow all ports from the VPC CIDR on every security group" }
+  - { id: d, text: "Disable the database security group and rely on subnet placement" }
+answer: [b]
+explanation:
+  correct: "Referencing the application security group scopes database access to exactly the intended tier, following least privilege segmentation."
+  wrong:
+    a: "Open internet access contradicts the private data tier design."
+    c: "All ports from the VPC CIDR recreates flat networking inside the VPC."
+    d: "Removing the group removes the stateful tier firewall entirely."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+    title: "What is Amazon VPC (AWS)"
+    checked: 2026-12-10
+    expect: ["virtual private cloud", "amazon vpc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: a86-q-0007
+exam: hpe6-a86
+lang: es
+scenario: "Todos los escáneres de mano de una planta de almacén se detienen a la vez al inicio del turno. Los PC cableados se detienen en el mismo momento, y la congelación se despeja en segundos."
+question: "¿Qué explicación coincide con el patrón de síntomas?"
+options:
+  - { id: a, text: "Interferencia de radio individual en cada escáner" }
+  - { id: b, text: "Itinerancia Wi-Fi entre puntos de acceso" }
+  - { id: c, text: "Un dominio de broadcast grande que procesa una ráfaga de inicios de sesión a la vez" }
+  - { id: d, text: "Agotamiento del presupuesto PoE en el switch de acceso" }
+explanation:
+  correct: "Que cada dispositivo se detenga a la vez en el momento del inicio de sesión es la forma de un único dominio de broadcast grande que gestiona una ráfaga de tráfico broadcast como ARP y descubrimiento al inicio del turno."
+  wrong:
+    a: "Los clientes cableados también se congelan, lo cual descarta una causa solo de radio."
+    b: "La itinerancia afecta a los clientes inalámbricos individualmente al moverse, no a los PC cableados en los escritorios."
+    d: "El agotamiento PoE denegaría energía a los dispositivos alimentados en lugar de detener brevemente el tráfico cableado."

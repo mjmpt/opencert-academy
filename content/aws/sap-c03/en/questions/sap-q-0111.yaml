@@ -1,0 +1,31 @@
+id: sap-q-0111
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An alarm triggered automation restarts a service repeatedly. The underlying deployment is defective, and restart loops churn capacity while errors persist."
+question: "Which safeguards must bound this self healing path?"
+options:
+  - { id: a, text: "Unlimited restarts until the signal clears" }
+  - { id: b, text: "Attempt limits with backoff, concurrency caps, escalation to humans, and deployment rollback signals that stop churn when the defect is a release" }
+  - { id: c, text: "Broader administrator rights for the automation role" }
+  - { id: d, text: "Removing the alarm so operators stop seeing the loop" }
+answer: [b]
+explanation:
+  correct: "Bounded attempts, escalation and rollback pairing distinguish recoverable failures from defective releases that healing must not mask."
+  wrong:
+    a: "Unlimited loops amplify the outage and burn capacity."
+    c: "Broader rights increase blast radius of a malfunctioning automation."
+    d: "Suppressing the alarm removes the detection signal operators need."
+sources:
+  - url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+    title: "What is Amazon EventBridge (AWS)"
+    checked: 2026-12-10
+    expect: ["eventbridge"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

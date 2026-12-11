@@ -1,0 +1,35 @@
+id: pde-q-0058
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Three teams need one customer table, but only safe aggregate columns may leave the publisher project. Identifiers must never be granted."
+question: "Which sharing shape fits?"
+options:
+  - { id: a, text: "Publisher credentials lent to team leads" }
+  - { id: b, text: "Authorised view selecting aggregate columns, shared through a listing with owner permissions" }
+  - { id: c, text: "Full table subscription to all three teams" }
+  - { id: d, text: "Separate extracts filtered by hand per team" }
+answer: [b]
+explanation:
+  correct: "An authorised view exposes exactly the safe shape while consumers lack base table access."
+  wrong:
+    a: "Credential sharing destroys identity accountability."
+    c: "Full access exposes identifiers the stem forbids sharing."
+    d: "Hand filtered extracts are stale and uncontrolled copies."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/views-intro
+    title: "Introduction to views in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["views"]
+  - url: https://docs.cloud.google.com/bigquery/docs/analytics-hub-introduction
+    title: "Introduction to BigQuery sharing (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["sharing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

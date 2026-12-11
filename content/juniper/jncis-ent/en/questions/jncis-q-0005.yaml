@@ -1,0 +1,31 @@
+id: jncis-q-0005
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A ticket notes each full duplex switch port has no collisions, yet broadcasts still reach every host in the VLAN."
+question: "Which statement explains both facts?"
+options:
+  - { id: a, text: "Switches remove collisions per port; the VLAN remains one broadcast domain" }
+  - { id: b, text: "Switches remove broadcasts per port; collisions remain" }
+  - { id: c, text: "Hub behaviour creates both domains" }
+  - { id: d, text: "Routers flood broadcasts inside a VLAN" }
+answer: [a]
+explanation:
+  correct: "Each full duplex port is its own collision domain, so hosts do not collide. Broadcast traffic is flooded throughout the VLAN, which stays one broadcast domain until a router or IRB boundary intervenes."
+  wrong:
+    b: "Broadcasts are flooded by switches within a VLAN, not removed."
+    c: "Hubs share collisions and broadcasts; switches change collision behaviour only."
+    d: "Routers stop broadcasts between domains; they do not flood them inside a VLAN."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
+    title: "Bridging and VLANs (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Ethernet switching table"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

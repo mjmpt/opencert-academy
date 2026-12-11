@@ -1,0 +1,31 @@
+id: sscp-q-0102
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "At peak, checkout database lock waits rise while rotating addresses probe closed administration ports with no successful sign in."
+question: "What conclusion matches flow evidence?"
+options:
+  - { id: a, text: "Buy flood mitigation and ignore the database" }
+  - { id: b, text: "Close the portal to stop scanning" }
+  - { id: c, text: "All slowness is a distributed denial attack" }
+  - { id: d, text: "Capacity and query faults explain slowness, while separate scan noise needs exposure checks" }
+answer: [d]
+explanation:
+  correct: "Evidence separates legitimate peak load and database waits from distinct hostile probing of closed ports."
+  wrong:
+    a: "Mitigation alone leaves the query fault harming customers."
+    b: "Closing the business portal is disproportionate to closed port probes."
+    c: "Synchronised database wait evidence contradicts a flood only explanation."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Intrusion Detection and Prevention Systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

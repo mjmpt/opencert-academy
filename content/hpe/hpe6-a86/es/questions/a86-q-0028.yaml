@@ -1,0 +1,16 @@
+id: a86-q-0028
+exam: hpe6-a86
+lang: es
+scenario: "Una revisión de protección enumera Telnet habilitado, gestión HTTP habilitada, puertos de pared sin uso vivos, y una contraseña compartida de administrador usada por tres instaladoras."
+question: "¿Qué conjunto de acciones pertenece a la remediación?"
+options:
+  - { id: a, text: "Renombrar el switch y aumentar la velocidad del enlace ascendente" }
+  - { id: b, text: "Mover todos los puertos de pared a la VLAN de invitados para aislar" }
+  - { id: c, text: "Publicar la contraseña compartida en la nota de entrega" }
+  - { id: d, text: "Habilite la gestión solo SSH desde estaciones de administración, desactive los puertos y servicios sin uso, y emita cuentas con nombre de menor privilegio" }
+explanation:
+  correct: "La remediación restringe la gestión al acceso cifrado desde estaciones de administración, cierra la superficie sin uso y sustituye las credenciales compartidas por cuentas basadas en papeles con nombre."
+  wrong:
+    a: "La identidad y la velocidad del enlace ascendente no cierran la exposición de gestión."
+    b: "Situar los puertos en la VLAN de invitados aún los deja vivos y alcanzables por invitadas."
+    c: "Compartir la credencial más ampliamente expande el hallazgo de auditoría en lugar de cerrarlo."

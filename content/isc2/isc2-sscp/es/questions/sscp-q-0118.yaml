@@ -1,0 +1,16 @@
+id: sscp-q-0118
+exam: isc2-sscp
+lang: es
+scenario: "Aparece en el aparcamiento una red desconocida de la clínica más fuerte, y el cableado rastreado conduce a un puerto de pared en la sala de espera."
+question: "¿Qué problema inalámbrico se indica?"
+options:
+  - { id: a, text: "La imagen de marca del portal de invitados" }
+  - { id: b, text: "El roaming normal entre puntos autorizados" }
+  - { id: c, text: "La autenticación empresarial funcionando correctamente" }
+  - { id: d, text: "Un punto de acceso fraudulento en un enlace ascendente cableado que imita el nombre de la clínica" }
+explanation:
+  correct: "Las radios no autorizadas en puertos vivos pueden imitar nombres confiables y tender un puente de atacantes hacia redes internas."
+  wrong:
+    a: "La marca del portal no explica un enlace ascendente físico."
+    b: "El roaming autorizado usa puntos de acceso inventariados."
+    c: "Una autenticación empresarial correcta no crea hardware fraudulento desconocido rastreado."

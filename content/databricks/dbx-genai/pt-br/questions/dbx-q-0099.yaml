@@ -1,0 +1,16 @@
+id: dbx-q-0099
+exam: dbx-genai
+lang: pt-br
+scenario: "Clientes falham na validação de formato, embora a cadeia em notebook tenha executado com sucesso."
+question: "Qual falha de elemento explica erros de validação de formato de clientes?"
+options:
+  - { id: a, text: "Registre a cadeia com um prompt e nome de endpoint, deixando detalhes de empacotamento implícitos" }
+  - { id: b, text: "Troque o modelo de embedding sozinho enquanto recuperador e índice mantêm o vínculo antigo" }
+  - { id: c, text: "Declare flavour, modelo de embedding, recuperador, dependências, exemplos de entrada e assinatura completamente" }
+  - { id: d, text: "Infira a assinatura de uma única execução feliz e envie sem revisão de contrato" }
+explanation:
+  correct: "Um artefato RAG está completo apenas com seus seis elementos. Flavour e assinatura formam o contrato de serviço, embedding e recuperador permanecem vinculados a um único espaço vetorial, e dependências mais exemplos o tornam reproduzível."
+  wrong:
+    a: "Empacotamento implícito deixa o serviço redescobrir flavour, dependências e formatos de chamada de forma cara."
+    b: "Espaços vetoriais descompassados de consulta e índice colapsam a recuperação após a troca."
+    d: "Uma única execução feliz consagra formatos acidentais e opcionais ausentes no contrato do cliente."

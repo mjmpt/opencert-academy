@@ -1,0 +1,16 @@
+id: dbx-q-0142
+exam: dbx-genai
+lang: pt-br
+scenario: "Prompts elegantes extraem dados que quem pede não tem direito de ver."
+question: "Que falha habilita primariamente extração de dados inacessíveis de clientes?"
+options:
+  - { id: a, text: "Implante um único filtro de entrada e declare ataques vindos de documentos cobertos por ele" }
+  - { id: b, text: "Confie em uma instrução de prompt para ignorar comandos ocultos em documentos recuperados" }
+  - { id: c, text: "Trie apenas redação enquanto a recuperação executa com direitos mais amplos que os de quem chama" }
+  - { id: d, text: "Combine técnicas com limites de ataque: triagem de entrada, defesa da fonte, validação de ferramentas, direitos de quem chama" }
+explanation:
+  correct: "Entrada maliciosa entra em limites distintos. Texto do usuário precisa de triagem, texto recuperado deve ser tratado como dado com validação de ferramentas e ataques de extração são falhas de permissão com verificações de saída como reserva."
+  wrong:
+    a: "A triagem de entrada não pode governar instruções que chegam dentro de evidência recuperada."
+    b: "Desejos de prompt não validam argumentos de ferramentas antes de execução danosa."
+    c: "Filtros educados de redação ainda vazam dados proibidos recuperados sob direitos excessivos."

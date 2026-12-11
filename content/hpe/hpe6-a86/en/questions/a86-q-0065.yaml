@@ -1,0 +1,31 @@
+id: a86-q-0065
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After recabling two closets, configuration review passes but users in one closet reach the wrong building core. Patch records disagree with reality."
+question: "Which verification output settles the physical truth?"
+options:
+  - { id: a, text: "show lldp neighbor-info identifying the far end chassis and port for each uplink" }
+  - { id: b, text: "show ip route alphabetical sorting" }
+  - { id: c, text: "show version release scrolling" }
+  - { id: d, text: "show running-config hostname only" }
+answer: [a]
+explanation:
+  correct: "LLDP neighbour information reports directly connected chassis and port identity, exposing swapped uplinks that configuration review cannot see."
+  wrong:
+    b: "Route display order does not identify physical cabling at Layer 2."
+    c: "Release output proves software state, not which cable lands where."
+    d: "Hostname config proves intent, not the connected far end."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB, Station and Media Access Control Connectivity Discovery (LLDP) (IEEE)"
+    checked: 2026-12-10
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

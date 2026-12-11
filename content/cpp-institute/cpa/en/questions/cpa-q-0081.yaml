@@ -1,0 +1,31 @@
+id: cpa-q-0081
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A walk loop tests its walker against the end pointer before each dereference."
+question: "Why must the loop never dereference walker when walker equals the end pointer?"
+options:
+  - { id: a, text: "The sentinel designates no element, so dereference is undefined behaviour" }
+  - { id: b, text: "The sentinel holds the element count as a value" }
+  - { id: c, text: "Dereference is allowed but prints zero" }
+  - { id: d, text: "The test is only a style preference" }
+answer: [a]
+explanation:
+  correct: "The one past end pointer may be formed and compared but designates no object element to read."
+  wrong:
+    b: "The sentinel is a position past the last element, not a stored count object inside the array."
+    c: "Reading the sentinel position reads outside the array object and is undefined, not a defined zero."
+    d: "The equality guard is the safety mechanism that keeps every dereference inside the array object."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+    title: "Pointers (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["pointer is a variable that stores the memory address"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

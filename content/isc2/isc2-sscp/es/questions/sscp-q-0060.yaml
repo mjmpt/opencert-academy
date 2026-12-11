@@ -1,0 +1,16 @@
+id: sscp-q-0060
+exam: isc2-sscp
+lang: es
+scenario: "Parchear todas las estaciones de trabajo a la vez rompe una aplicación de aula durante una semana, aunque una clase piloto podría haber informado primero del fallo."
+question: "¿Qué práctica de despliegue faltaba?"
+options:
+  - { id: a, text: "Puntuación de gravedad" }
+  - { id: b, text: "Anillos de parches empezando con un grupo piloto y expandiéndose bajo control de cambios" }
+  - { id: c, text: "Informes más largos del escáner" }
+  - { id: d, text: "Validación de impresoras" }
+explanation:
+  correct: "El despliegue por anillos limita el radio de explosión de la ruptura y reúne evidencia antes del despliegue amplio."
+  wrong:
+    a: "Las puntuaciones priorizan defectos pero no escalonan el despliegue con seguridad."
+    c: "La longitud del informe no evita el impacto de un parche defectuoso."
+    d: "Las comprobaciones de impresoras no gobiernan las oleadas de parches de estaciones de trabajo."

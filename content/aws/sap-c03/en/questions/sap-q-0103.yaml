@@ -1,0 +1,31 @@
+id: sap-q-0103
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A canary rollout progresses on a fixed timer. Errors rise in the canary version, yet promotion continues to full traffic before the incident is noticed."
+question: "How should canary progression be governed?"
+options:
+  - { id: a, text: "Shorten the timer so bad versions reach full traffic faster for quicker feedback" }
+  - { id: b, text: "Gate progression on error rate and latency alarms for the canary version, with automatic halt and rollback when thresholds breach" }
+  - { id: c, text: "Remove alarms during releases to reduce noise" }
+  - { id: d, text: "Promote canaries only on Fridays when traffic is lowest" }
+answer: [b]
+explanation:
+  correct: "Alarm gated progression turns canary observations into promotion evidence, and automatic rollback bounds exposure when the new version misbehaves."
+  wrong:
+    a: "Timer promotion ignores measured canary health entirely."
+    c: "Removing alarms during release blinds the highest risk operation."
+    d: "Calendar timing does not substitute for version health signals."
+sources:
+  - url: https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html
+    title: "What is CodeDeploy (AWS)"
+    checked: 2026-12-10
+    expect: ["codedeploy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sscp-q-0089
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Browser sessions to a patient portal, branch packets between gateways, and administrator shells each need protection at different layers."
+question: "Which protocol mapping is correct?"
+options:
+  - { id: a, text: "SSH for browser sessions, TLS for site packets, IPsec for shells" }
+  - { id: b, text: "IPsec for browser sessions, SSH for site packets, TLS for shells" }
+  - { id: c, text: "Plain protocols for all because encryption is optional" }
+  - { id: d, text: "TLS for browser sessions, IPsec for site packets, SSH for shells" }
+answer: [d]
+explanation:
+  correct: "Layer and party scope map applications to TLS, network packets to IPsec and remote administration to SSH."
+  wrong:
+    a: "SSH does not terminate browser TLS sessions as described."
+    b: "Site packet protection is the IPsec role, not browser TLS alone."
+    c: "Sensitive paths require secure protocols, not plain transmission."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+    title: "NIST SP 800-52 Rev. 2, TLS Implementation Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines for the Selection, Configuration, and Use of Transport Layer Security (TLS) Implementations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

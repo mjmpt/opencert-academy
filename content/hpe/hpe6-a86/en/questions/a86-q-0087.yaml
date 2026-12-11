@@ -1,0 +1,31 @@
+id: a86-q-0087
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An incident root cause is found: a template variable placed one row in the guest VLAN. The ticket closes with the ports fixed."
+question: "Which follow up updates belong in best practice closure?"
+options:
+  - { id: a, text: "Close immediately because users are working again" }
+  - { id: b, text: "Replace all patch leads in the building as a precaution" }
+  - { id: c, text: "Update the device record, correct the template guardrail, and amend the runbook validation step that missed membership proof" }
+  - { id: d, text: "Remove LLDP from uplinks so neighbours stop causing confusion" }
+answer: [c]
+explanation:
+  correct: "Incident closure feeds the record, the template and the runbook so the fault class is prevented and detected earlier next time."
+  wrong:
+    a: "Working users alone leave the template fault armed for the next rollout."
+    b: "Wholesale lead replacement spends effort unrelated to the proven variable fault."
+    d: "Removing neighbour discovery deletes physical evidence tooling."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "SP 800-128, Guide for Security-Focused Configuration Management (NIST)"
+    checked: 2026-12-10
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

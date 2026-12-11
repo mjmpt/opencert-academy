@@ -1,0 +1,16 @@
+id: jsa-q-0020
+exam: jsa
+lang: es
+scenario: "Un campo de saldo debe ocultarse para que el código externo no pueda leerlo directamente."
+question: "¿Qué declaración mantiene el campo privado de la clase?"
+options:
+  - { id: a, text: "`balance = 0;` declarado como campo público" }
+  - { id: b, text: "Una propiedad llamada `privateBalance` sin marcador" }
+  - { id: c, text: "Un getter sin campo de respaldo alguno" }
+  - { id: d, text: "`#balance = 0;` declarado en la clase" }
+explanation:
+  correct: "El prefijo `#` declara un campo privado verdadero al que solo accede el cuerpo de la clase."
+  wrong:
+    a: "Sin `#` el campo es público y legible desde fuera."
+    b: "Una convención de nombres no impone privacidad."
+    c: "Un getter por sí solo expone un valor calculado y no guarda nada por sí mismo."

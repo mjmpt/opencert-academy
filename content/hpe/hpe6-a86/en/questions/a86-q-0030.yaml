@@ -1,0 +1,31 @@
+id: a86-q-0030
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two access switches are linked by two parallel cables for redundancy. Users report intermittent broadcast storms and MAC addresses flapping between paths."
+question: "Which technology prevents this loop behaviour by design?"
+options:
+  - { id: a, text: "Link aggregation on the access ports only" }
+  - { id: b, text: "Spanning tree control that blocks one redundant path per topology" }
+  - { id: c, text: "Raising the switch forwarding rate" }
+  - { id: d, text: "Disabling LLDP on the uplinks" }
+answer: [b]
+explanation:
+  correct: "Redundant Layer 2 paths loop without spanning tree. RSTP or MSTP elects a root and blocks redundant ports so one active path remains per topology."
+  wrong:
+    a: "Aggregation bundles links into one logical link and is a valid design, but the stem fault is an uncontrolled loop between separate paths without loop control."
+    c: "Faster forwarding worsens storm impact rather than preventing loops."
+    d: "LLDP neighbour discovery does not create forwarding loops and disabling it hides evidence."
+sources:
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks (IEEE)"
+    checked: 2026-12-10
+    expect: ["Bridges and Bridged Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

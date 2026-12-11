@@ -1,0 +1,31 @@
+id: sap-q-0083
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A revenue system must leave the data centre by a fixed lease date. Its code is stable, scaling pain is moderate, and a managed database move is well understood."
+question: "Which pattern selection is most defensible?"
+options:
+  - { id: a, text: "Refactor the application into microservices before the lease date regardless of readiness" }
+  - { id: b, text: "Rehost with a planned replatform of the database to a managed service, recording optimisation backlog items" }
+  - { id: c, text: "Repurchase a SaaS product with no fit gap analysis" }
+  - { id: d, text: "Retain indefinitely in the closing data centre" }
+answer: [b]
+explanation:
+  correct: "Rehost meeting the deadline with a targeted database replatform balances exit certainty against clear managed service value, deferring deeper refactor explicitly."
+  wrong:
+    a: "A forced refactor before a hard lease date risks missing the exit entirely."
+    c: "Repurchase without fit analysis can fail business requirements."
+    d: "Indefinite retention conflicts with the data centre exit constraint."
+sources:
+  - url: https://aws.amazon.com/migration-acceleration-program/
+    title: "AWS Migration Acceleration Program (AWS)"
+    checked: 2026-12-10
+    expect: ["migration acceleration program"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

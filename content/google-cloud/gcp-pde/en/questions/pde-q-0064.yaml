@@ -1,0 +1,34 @@
+id: pde-q-0064
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-5.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "One scheduled query scans full journal history hourly for a trailing day report, and lake intermediates sit hot for a year."
+question: "Which fixes target the actual spend drivers?"
+options:
+  - { id: a, text: "Lifecycle rules cooling or expiring intermediates by age" }
+  - { id: b, text: "Purchase larger reservations first" }
+  - { id: c, text: "Refresh the wide table more frequently" }
+  - { id: d, text: "Bound the query by partition and serve it from an aggregate" }
+answer: [d, a]
+explanation:
+  correct: "Partition bounds and aggregates remove repeat scan bytes, and lifecycle rules stop storage accumulation."
+  wrong:
+    b: "Capacity purchases before fixes institutionalise waste."
+    c: "More frequent refresh adds cost without reducing scan scope."
+sources:
+  - url: https://cloud.google.com/bigquery/docs/best-practices-costs
+    title: "Estimate and control costs in BigQuery (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["cost"]
+  - url: https://cloud.google.com/storage/docs/lifecycle
+    title: "Object lifecycle management (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: a86-q-0026
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-1.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer configures a strict priority queue for voice without a policer. A misbehaving device begins marking bulk traffic as voice at line rate."
+question: "What failure follows?"
+options:
+  - { id: a, text: "Voice quality improves because more traffic receives priority" }
+  - { id: b, text: "The strict priority class can starve lower classes because it is always served first when nonempty" }
+  - { id: c, text: "Queues disappear because priority bypasses congestion entirely" }
+  - { id: d, text: "DSCP values stop mattering after the first hop" }
+answer: [b]
+explanation:
+  correct: "Strict priority serves the top queue whenever it has packets. Unpoliced abuse of that class starves every lower class, so policers and edge trust rules are required."
+  wrong:
+    a: "Priority treatment helps genuine voice only while the class stays small and policed."
+    c: "Priority changes scheduling order and does not remove the need for capacity during overload."
+    d: "Markings remain the input to queue policy at every hop by design."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2474.txt
+    title: "RFC 2474, Definition of the Differentiated Services Field (IETF)"
+    checked: 2026-12-10
+    expect: ["Differentiated Services"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

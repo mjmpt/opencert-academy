@@ -1,0 +1,17 @@
+id: pl300-q-0002
+exam: pl-300
+lang: de
+scenario: "Ein Team muss Berichte aus einer Datenbank im lokalen Netzwerk für 40 Benutzer aktualisieren. Die Aktualisierung muss das Patchen eines beliebigen einzelnen Servers überstehen."
+question: "Welche zwei Aktionen unterstützen eine zuverlässige Aktualisierung? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Die Anmeldeinformationen der Datenquelle in den Einstellungen des veröffentlichten Datasets speichern" }
+  - { id: b, text: "Anmeldeinformationen in jeder Berichtdatei vor dem Veröffentlichen bearbeiten" }
+  - { id: c, text: "Die Daten jeden Morgen von Hand aus Desktop importieren" }
+  - { id: d, text: "Den Personal-Gateway-Modus auf dem Laptop der leitenden Analystin beziehungsweise des leitenden Analysten verwenden" }
+  - { id: e, text: "Das Standard-Gateway auf dauerhaften Servern installieren und sie zu einem Cluster zusammenfassen" }
+explanation:
+  correct: "Der Standard-Gateway-Modus unterstützt Cluster zur Widerstandsfähigkeit, und veröffentlichte Anmeldeinformationen werden in den Dataset-Einstellungen im Dienst verwaltet."
+  wrong:
+    b: "Berichtdateien tragen nicht den Anmeldeinformations-Speicher des Dienstes, den die geplante Aktualisierung verwendet."
+    c: "Manuelle Importe am Morgen bieten keine zuverlässige geplante Aktualisierung für 40 Benutzer."
+    d: "Der Personal-Modus hängt an einer Person und einem Computer, was der Anforderung an Widerstandsfähigkeit widerspricht."

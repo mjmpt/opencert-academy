@@ -1,0 +1,16 @@
+id: a86-q-0022
+exam: hpe6-a86
+lang: es
+scenario: "Una revisión de seguridad encuentra servicios de gestión Telnet y FTP habilitados en switches de acceso nuevos junto a SSH y HTTPS."
+question: "¿Cuál es la remediación correcta?"
+options:
+  - { id: a, text: "Dejarlos habilitados porque las personas usuarias pueden necesitarlos por comodidad" }
+  - { id: b, text: "Desactive Telnet y FTP y conserve la gestión SSH cifrada con alcanzabilidad restringida" }
+  - { id: c, text: "Sustituir SSH por Telnet en la VLAN de gestión" }
+  - { id: d, text: "Mover FTP a una VLAN de usuarios para que sea más fácil alcanzarlo" }
+explanation:
+  correct: "Los servicios de gestión en texto claro exponen credenciales y sesiones. La SSH cifrada conservada alcanzable solo desde estaciones de administración los sustituye."
+  wrong:
+    a: "La comodidad no justifica credenciales en texto claro en servicios de gestión de producción."
+    c: "SSH es la alternativa protegida, así que sustituirla por Telnet invierte la dirección necesaria."
+    d: "Las VLAN de usuarios son alcanzables por hosts ordinarios y son el lugar equivocado para servicios de gestión."

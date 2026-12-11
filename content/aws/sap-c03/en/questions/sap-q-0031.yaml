@@ -1,0 +1,31 @@
+id: sap-q-0031
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SaaS provider must offer its application privately to consumer VPCs in many accounts without internet exposure for either side, and without routing consumers through a central hub."
+question: "Which mechanism provides private provider consumer access?"
+options:
+  - { id: a, text: "AWS PrivateLink interface endpoints in consumer VPCs targeting the provider endpoint service" }
+  - { id: b, text: "A gateway VPC endpoint for the SaaS application" }
+  - { id: c, text: "VPC peering from every consumer directly to the provider production VPC with permissive routes" }
+  - { id: d, text: "Public HTTPS endpoints with long lived API keys" }
+answer: [a]
+explanation:
+  correct: "PrivateLink creates endpoint network interfaces in consumer VPCs to the provider service over the AWS backbone, with endpoint policy control and no hub routing."
+  wrong:
+    b: "Gateway endpoints serve only S3 and DynamoDB through route tables, not arbitrary provider services."
+    c: "Full peering mesh grants network reachability far beyond one service and scales poorly."
+    d: "Public endpoints with keys expose the service to internet paths the requirement forbids."
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+    title: "AWS PrivateLink concepts (Amazon VPC)"
+    checked: 2026-12-10
+    expect: ["privatelink"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

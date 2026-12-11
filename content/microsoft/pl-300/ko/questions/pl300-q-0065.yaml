@@ -1,0 +1,16 @@
+id: pl300-q-0065
+exam: pl-300
+lang: ko
+scenario: "시각 자료 하나가 사용자가 슬라이서에서 Sales, Quantity 및 Margin 사이를 전환하게 해야 합니다."
+question: "DAX 패턴 이름을 완성하십시오. NAMEOF 항목으로 구축한 전환 목록은 ____ 매개 변수입니다."
+options:
+  - { id: a, text: "MeasureOnly" }
+  - { id: b, text: "SwitchList" }
+  - { id: c, text: "DynamicTable" }
+  - { id: d, text: "Field" }
+explanation:
+  correct: "필드 매개 변수는 선택 가능한 필드에 대한 NAMEOF 참조를 담고 시각 자료에 바인딩되어 슬라이서가 전환할 수 있게 합니다."
+  wrong:
+    a: "MeasureOnly는 Power BI의 필드 매개 변수 유형 이름이 아닙니다."
+    b: "SwitchList는 기본 제공 매개 변수 이름이 아닙니다."
+    c: "DynamicTable은 매개 변수 기능 이름이 아닙니다."

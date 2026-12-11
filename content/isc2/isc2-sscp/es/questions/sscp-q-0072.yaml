@@ -1,0 +1,16 @@
+id: sscp-q-0072
+exam: isc2-sscp
+lang: es
+scenario: "El servicio se restaura desde la copia más nueva, tomada después de que empezó el cifrado, y los archivos restaurados ya están cifrados."
+question: "¿Qué regla de recuperación se incumplió?"
+options:
+  - { id: a, text: "Las copias deben verificarse limpias y anteriores al compromiso antes de restaurar" }
+  - { id: b, text: "Las copias más nuevas son siempre las más seguras" }
+  - { id: c, text: "La recuperación debe saltar la monitorización posterior" }
+  - { id: d, text: "Las lecciones aprendidas deben preceder a la contención" }
+explanation:
+  correct: "La recuperación necesita copias limpias verificadas de antes del compromiso, restauración por etapas y monitorización reforzada."
+  wrong:
+    b: "Las copias más nuevas pueden contener estado malicioso o cifrado."
+    c: "La monitorización tras la restauración detecta reinfección y daño."
+    d: "Las lecciones siguen a la respuesta en lugar de preceder a la contención urgente."

@@ -1,0 +1,35 @@
+id: genl-q-0019
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A vendor claims a new retrieval method halves errors. The senior engineer asks for a decision note before any pilot is approved."
+question: "What should the note contain first?"
+options:
+  - { id: a, text: "The claim in one sentence, the task and datasets behind it, the baselines compared, and the conditions under which results were obtained" }
+  - { id: b, text: "A screenshot of the vendor benchmark chart with the claim repeated underneath" }
+  - { id: c, text: "A list of social media reactions to the announcement" }
+  - { id: d, text: "An adoption recommendation based on the seniority of the publishing laboratory" }
+answer: [a]
+explanation:
+  correct: "Decision notes start from claim, evidence conditions, and baselines, which let the team judge relevance and plan a local test."
+  wrong:
+    b: "A chart without conditions or baselines cannot support an adoption decision."
+    c: "Reactions measure attention, not evidence quality or transfer to local tasks."
+    d: "Author reputation is a weak proxy that does not replace examining methods, baselines, and limits."
+sources:
+  - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+    title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["generative ai llm", "core machine learning and ai knowledge"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

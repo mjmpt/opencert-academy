@@ -1,0 +1,31 @@
+id: encor-q-0116
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A reporting integration lists Catalyst Center devices, reads compliance summaries and refreshes its token before expiry. No template deployment rights are granted to the reporting identity."
+question: "Which API pattern is described?"
+options:
+  - { id: a, text: "Token authenticated HTTPS resource reads with least privilege reporting scope and renewal before expiry" }
+  - { id: b, text: "Hardcoded administrator token with template rights for convenience in scheduled reports" }
+  - { id: c, text: "Direct device RESTCONF YANG paths copied into controller inventory queries without resource distinction" }
+  - { id: d, text: "Unpaginated collection reads assumed complete regardless of estate size" }
+answer: [a]
+explanation:
+  correct: "Controller integrations use token authenticated HTTPS resources, least privilege roles and lifecycle renewal. Reporting scope remains separate from deployment authority."
+  wrong:
+    b: "Hardcoded powerful tokens violate secret handling and least privilege for a read purpose."
+    c: "Controller resources and device YANG paths are related management surfaces but not interchangeable resource families."
+    d: "Large collections require pagination discipline to avoid silent truncation."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8040.txt
+    title: "RFC 8040, RESTCONF Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["RESTCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

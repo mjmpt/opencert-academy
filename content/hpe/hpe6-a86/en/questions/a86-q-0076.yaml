@@ -1,0 +1,31 @@
+id: a86-q-0076
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a core refresh, access traffic takes an unexpected path through a closet switch that was never intended as root. Uplinks still forward."
+question: "Which output proves the topology fault?"
+options:
+  - { id: a, text: "show version release number alone" }
+  - { id: b, text: "show ip route default entry only" }
+  - { id: c, text: "show power-over-ethernet brief allocation" }
+  - { id: d, text: "show spanning-tree confirming the unexpected root identity and port roles" }
+answer: [d]
+explanation:
+  correct: "Root identity and port roles in spanning tree output prove whether the designed topology formed or an unintended switch became root."
+  wrong:
+    a: "Release state does not reveal topology election results."
+    b: "A default route proves Layer 3 intent, not Layer 2 root placement."
+    c: "PoE allocation does not identify spanning tree roles."
+sources:
+  - url: https://standards.ieee.org/ieee/802.3/6047/
+    title: "IEEE 802.3, Ethernet (IEEE)"
+    checked: 2026-12-10
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

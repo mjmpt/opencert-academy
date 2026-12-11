@@ -1,0 +1,16 @@
+id: a86-q-0087
+exam: hpe6-a86
+lang: es
+scenario: "Se encuentra la causa raíz de un incidente: una variable de plantilla colocó una fila en la VLAN de invitados. El ticket se cierra con los puertos arreglados."
+question: "¿Qué actualizaciones de seguimiento pertenecen al cierre de buenas prácticas?"
+options:
+  - { id: a, text: "Cerrar de inmediato porque las personas usuarias ya trabajan otra vez" }
+  - { id: b, text: "Sustituir todos los cables de conexión del edificio como precaución" }
+  - { id: c, text: "Actualice el registro del dispositivo, corrija la guarda de la plantilla, y enmiende el paso de validación del runbook que perdió la prueba de pertenencia" }
+  - { id: d, text: "Retirar LLDP de los enlaces ascendentes para que las vecinas dejen de causar confusión" }
+explanation:
+  correct: "El cierre del incidente alimenta el registro, la plantilla y el runbook para que la clase de fallo se prevenga y se detecte antes la próxima vez."
+  wrong:
+    a: "Las usuarias que trabajan solas dejan el fallo de plantilla armado para el siguiente despliegue."
+    b: "La sustitución completa de cables gasta esfuerzo sin relación con el fallo demostrado de la variable."
+    d: "Retirar el descubrimiento de vecinas borra las herramientas de evidencia física."

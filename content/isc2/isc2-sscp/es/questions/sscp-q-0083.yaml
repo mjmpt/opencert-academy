@@ -1,0 +1,16 @@
+id: sscp-q-0083
+exam: isc2-sscp
+lang: es
+scenario: "Un protocolo apoya cifradores más nuevos pero también acepta una suite retirada siempre que la pide un cliente viejo."
+question: "¿Qué riesgo criptográfico se crea?"
+options:
+  - { id: a, text: "Los certificados se vuelven innecesarios" }
+  - { id: b, text: "La negociación garantiza el secreto hacia adelante" }
+  - { id: c, text: "Un ataque de degradación puede forzar una protección débil pese a opciones modernas" }
+  - { id: d, text: "Las longitudes de clave se vuelven automáticamente mayores" }
+explanation:
+  correct: "La agilidad negociada sin suelos de política permite que atacantes o rutas heredadas fuercen suites obsoletas débiles."
+  wrong:
+    a: "La verificación de certificados sigue siendo necesaria para la autenticación."
+    b: "La negociación por sí sola no garantiza el secreto hacia adelante."
+    d: "Las suites heredadas débiles reducen la fortaleza efectiva."

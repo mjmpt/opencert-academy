@@ -1,0 +1,16 @@
+id: pl300-q-0015
+exam: pl-300
+lang: it
+scenario: "Un merge su RegionName restituisce null per righe che esistono evidentemente in entrambe le tabelle. Un lato reca spazi finali nella chiave."
+question: "Qual è la correzione più probabile? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Aggiungere una colonna calcolata che conta i null" }
+  - { id: b, text: "Passare il merge a un'unione inner" }
+  - { id: c, text: "Pulire la chiave di unione su entrambi i lati con passaggi trim prima dell'unione" }
+  - { id: d, text: "Espandere più colonne dalla ricerca" }
+explanation:
+  correct: "Le chiavi di testo devono corrispondere esattamente, perciò sottoporre a trim entrambi i lati dell'unione rimuove la mancata corrispondenza invisibile che causa i null."
+  wrong:
+    a: "Contare i null misura il danno senza correggere la chiave di unione."
+    b: "Un'unione inner eliminerebbe le righe senza corrispondenza anziché riparare la chiave."
+    d: "Espandere più campi non corregge la disuguaglianza delle chiavi."

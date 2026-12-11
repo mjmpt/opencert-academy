@@ -1,0 +1,16 @@
+id: jsa-q-0005
+exam: jsa
+lang: es
+scenario: "Un panel cuenta los campos guardados de un pequeño objeto de preferencias."
+question: "El código ejecuta `console.log(Object.keys({ theme: \"dark\", lang: \"en\" }).length);` El número impreso es ____."
+options:
+  - { id: a, text: "2" }
+  - { id: b, text: "3" }
+  - { id: c, text: "0" }
+  - { id: d, text: "theme,lang" }
+explanation:
+  correct: "`Object.keys` devuelve una entrada por cada clave de cadena enumerable propia, y hay dos claves."
+  wrong:
+    b: "Hay dos claves en el literal de objeto, no tres."
+    c: "El objeto tiene claves, así que el conteo no es cero."
+    d: "El resultado es el número de longitud, no la lista de nombres de clave."

@@ -1,0 +1,31 @@
+id: encor-q-0125
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-6.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a WAN outage that also isolates a branch from the central controller, the branch router must prefer a prepared backup route locally. Central template pushes cannot reach the device during the event."
+question: "Which automation placement fits the shared fate failure?"
+options:
+  - { id: a, text: "A scoped EEM applet on the branch device reacting to the primary interface event, with tested actions and rollback" }
+  - { id: b, text: "A controller only workflow with no local reaction, because central polling repairs isolated branches first" }
+  - { id: c, text: "A manual login expected after the outage, because local events cannot trigger device actions" }
+  - { id: d, text: "SPAN export to the controller, because mirrored frames change routes automatically" }
+answer: [a]
+explanation:
+  correct: "EEM executes on the device when a local event occurs, so it can react during controller isolation if the applet was prepared and tested in advance."
+  wrong:
+    b: "Central workflows cannot push changes through the failed path they are meant to repair."
+    c: "Manual response is the old process the scenario seeks to improve for this bounded event."
+    d: "SPAN copies traffic for analysis. It does not execute routing actions."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3411.txt
+    title: "RFC 3411, An Architecture for Describing SNMP Management Frameworks (IETF)"
+    checked: 2026-12-10
+    expect: ["Simple Network Management Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: a86-q-0024
+exam: hpe6-a86
+lang: es
+scenario: "Las llamadas de voz desarrollan jitter durante la tarea matutina de copia de seguridad aunque la utilización media del enlace ascendente permanece cerca del 40 por ciento. Las transferencias masivas dominan las colas de ráfaga en el enlace ascendente."
+question: "¿Qué interpretación QoS explica el síntoma?"
+options:
+  - { id: a, text: "La utilización media demuestra que las colas nunca se forman, así que el fallo debe estar en los teléfonos" }
+  - { id: b, text: "QoS crea ancho de banda extra durante las ventanas de copia de seguridad" }
+  - { id: c, text: "Las marcas DSCP se ignoran cuando las tramas entran en el enlace ascendente" }
+  - { id: d, text: "Las ráfagas encolan la voz detrás del tráfico masivo, y gastan presupuestos de jitter y retardo incluso con carga media modesta" }
+explanation:
+  correct: "Las colas se forman en ráfagas. El tráfico masivo por delante de los paquetes de voz en las colas de salida añade variación de retardo que el buffer de jitter del teléfono no puede absorber."
+  wrong:
+    a: "La carga media oculta el comportamiento en ráfagas, y la correlación con la copia de seguridad es evidencia significativa."
+    b: "QoS planifica el ancho de banda existente por clase en lugar de crear capacidad nueva."
+    c: "El marcado coherente y la política de colas están diseñados para sobrevivir a cada salto."

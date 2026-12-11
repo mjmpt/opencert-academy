@@ -1,0 +1,31 @@
+id: encor-q-0011
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A campus pilot labels fabric edge, border and control nodes in inventory. A new engineer must state which node answers the question of where an endpoint is currently attached."
+question: "Which role maintains endpoint location mapping?"
+options:
+  - { id: a, text: "Border node, because borders forward all intra fabric frames between edge switches" }
+  - { id: b, text: "Edge node access ports, because the first switch always knows every remote endpoint location" }
+  - { id: c, text: "Control plane node, because it maintains mappings between endpoints and their current locators" }
+  - { id: d, text: "Catalyst Center templates, because templates store live endpoint locations for every frame" }
+answer: [c]
+explanation:
+  correct: "The control plane maintains identity to location mappings. Edge nodes attach endpoints, borders connect external networks and templates express intent rather than live location state."
+  wrong:
+    a: "Borders connect the fabric to outside networks. Intra fabric delivery uses edge and control functions."
+    b: "An edge knows its local attachments, not the estate wide current location for every endpoint."
+    d: "Templates provision configuration. Live location mapping is a control plane database function."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7348.txt
+    title: "RFC 7348, VXLAN (IETF)"
+    checked: 2026-12-10
+    expect: ["Virtual eXtensible Local Area Network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sscp-q-0076
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An investigation into payment changes is authorised for a company workstation and accounts only. Personal cloud files synchronised to the same machine are unrelated."
+question: "How should examiners handle those files?"
+options:
+  - { id: a, text: "Open everything because access is technically possible" }
+  - { id: b, text: "Hold scope, avoid unrelated personal material and route expanded authority questions to counsel or HR" }
+  - { id: c, text: "Copy personal files to managers for awareness" }
+  - { id: d, text: "Delete personal files to reduce storage" }
+answer: [b]
+explanation:
+  correct: "Scope and privacy duties limit examination to authorised company material, with escalation for any expansion."
+  wrong:
+    a: "Technical access is not authority."
+    c: "Managers need only scoped findings, not unrelated private contents."
+    d: "Deleting evidence or personal files breaches handling duties."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Integrating Forensic Techniques into Incident Response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

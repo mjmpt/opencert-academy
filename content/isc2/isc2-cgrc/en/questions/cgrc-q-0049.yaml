@@ -1,0 +1,31 @@
+id: cgrc-q-0049
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Legacy instruments cannot support multifactor authentication this year. The pack lists a purchase planned next year as current compensation. What should the authorizer require?"
+question: "What protects risk while a compensating control is still a purchase plan?"
+options:
+  - { id: a, text: "Operating interim authentication discipline with evidence, plus dated milestones and conditions" }
+  - { id: b, text: "The purchase order as protection" }
+  - { id: c, text: "Acceptance by the project board alone" }
+  - { id: d, text: "A vendor roadmap presentation" }
+answer: [a]
+explanation:
+  correct: "Future purchases support milestones, not present protection. Approval during the gap needs controls operating today with owners and conditions."
+  wrong:
+    b: "Orders are procurement state, not operating protection."
+    c: "Boards below delegation cannot accept the harm."
+    d: "Roadmaps describe intent without current effect."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

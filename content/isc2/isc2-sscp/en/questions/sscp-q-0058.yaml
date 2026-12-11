@@ -1,0 +1,31 @@
+id: sscp-q-0058
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A door controller cannot be patched. It remains in service with documented isolation, an owner, and a 90 day review."
+question: "How is this finding handled correctly?"
+options:
+  - { id: a, text: "Ignored because controllers are unimportant" }
+  - { id: b, text: "Exposed fully until vendor support improves" }
+  - { id: c, text: "Closed as fixed although nothing changed" }
+  - { id: d, text: "Recorded as an exception with compensating isolation and dated residual acceptance" }
+answer: [d]
+explanation:
+  correct: "Exceptions need compensating controls, authorised residual acceptance, an owner and a review date."
+  wrong:
+    a: "Door controllers can provide physical access paths and matter to risk."
+    b: "Continued full exposure ignores available isolation mitigations."
+    c: "No fix occurred, so claiming closure falsifies the record."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-12-10
+    expect: ["Technical Guide to Information Security Testing and Assessment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

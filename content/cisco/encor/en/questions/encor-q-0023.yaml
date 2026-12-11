@@ -1,0 +1,31 @@
+id: encor-q-0023
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A training lab runs student routers as guests on instructor laptops. Each guest runs inside a workstation operating system and can be copied between laptops for class setup."
+question: "Which hypervisor type is described?"
+options:
+  - { id: a, text: "Type 1 bare metal hypervisor running directly on server hardware" }
+  - { id: b, text: "Network virtualization overlay using VXLAN segments between hosts" }
+  - { id: c, text: "Device virtualization through VRF routing tables on one router" }
+  - { id: d, text: "Type 2 hosted hypervisor running as an application on a host operating system" }
+answer: [d]
+explanation:
+  correct: "A hypervisor installed inside a general purpose host operating system is type 2. Guests run as workloads under that host application."
+  wrong:
+    a: "Bare metal type 1 hypervisors run directly on hardware without a general purpose host operating system layer."
+    b: "VXLAN overlays carry tenant frames between endpoints. They do not host laptop guest operating systems."
+    c: "VRFs separate routing tables inside a router. They do not run guest operating systems on laptops."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/hyper-v-overview
+    title: "Hyper-V virtualization in Windows Server and Windows (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["type-1 hypervisor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

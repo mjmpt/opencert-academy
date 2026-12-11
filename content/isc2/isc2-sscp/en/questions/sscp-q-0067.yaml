@@ -1,0 +1,31 @@
+id: sscp-q-0067
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-3.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An analyst hypothesises attackers abuse signed administrative tools for persistence and queries process, command and network telemetry for that footprint."
+question: "Which activity is described?"
+options:
+  - { id: a, text: "Access recertification" }
+  - { id: b, text: "Alert triage of a single queue item" }
+  - { id: c, text: "Hypothesis driven threat hunting with benign explanations checked" }
+  - { id: d, text: "Backup restoration testing" }
+answer: [c]
+explanation:
+  correct: "Hunting starts from behaviour hypotheses and tests them across telemetry with stopping rules and dispositions."
+  wrong:
+    a: "Recertification reviews entitlements, not telemetry hypotheses."
+    b: "Single alert queue work is triage, not proactive hypothesis testing."
+    d: "Restore testing proves recovery, not attacker footprints."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "NIST SP 800-92, Guide to Computer Security Log Management (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Computer Security Log Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

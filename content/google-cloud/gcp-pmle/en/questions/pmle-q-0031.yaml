@@ -1,0 +1,35 @@
+id: pmle-q-0031
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A backfill must score forty million stored rows overnight for a campaign consumed the next morning. There is no interactive caller."
+question: "Which serving and modelling emphasis fits best?"
+options:
+  - { id: a, text: "Size always on online replicas for the backfill peak" }
+  - { id: b, text: "Use batch scoring over stored data with versioned outputs and completion checks" }
+  - { id: c, text: "Deploy the largest model regardless of cost per row" }
+  - { id: d, text: "Skip output quality checks to finish sooner" }
+answer: [b]
+explanation:
+  correct: "Stored data scoring with a later consumer fits batch prediction, versioned outputs and count and distribution checks."
+  wrong:
+    a: "Always on replicas for a bursty backfill waste capacity outside the job window."
+    c: "Model size without unit cost and quality evidence risks the campaign economics."
+    d: "Unchecked partial outputs can silently miss customers."
+sources:
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-batch-predictions
+    title: "Get batch inferences from a custom trained model (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Get batch inferences from a custom trained model"]
+  - url: https://docs.cloud.google.com/bigquery/docs/create-machine-learning-model
+    title: "Create a machine learning model in BigQuery ML by using SQL (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Create a machine learning model in BigQuery ML by using SQL"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

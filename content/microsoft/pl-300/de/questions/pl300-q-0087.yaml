@@ -1,0 +1,16 @@
+id: pl300-q-0087
+exam: pl-300
+lang: de
+scenario: "Ein Benutzer gehört zu einer Rolle Workers, die Payroll-Zeilen verweigert, und zu einer Rolle Managers, die alle Payroll-Zeilen erlaubt. Der Benutzer sieht alle Payroll-Zeilen."
+question: "Warum? (Wählen Sie eines aus.)"
+options:
+  - { id: a, text: "Die Sicherheit auf Objektebene überschreibt Zeilenrollen automatisch" }
+  - { id: b, text: "Die Sicherheit auf Zeilenebene ist fehlgeschlagen und muss neu aufgebaut werden" }
+  - { id: c, text: "Mehrere Rollenfilter kombinieren sich additiv als Vereinigung, sodass die Erlaubnis-Rolle das Vereinigungsergebnis regiert" }
+  - { id: d, text: "Die Payroll-Tabelle benötigt ein Lesezeichen" }
+explanation:
+  correct: "RLS-Filter vereinigen sich über zugewiesene Rollen statt sich zu schneiden, sodass die Mitgliedschaft in einer Alles-Erlauben-Rolle die Zeilen exponiert."
+  wrong:
+    a: "OLS ist eine separate Spaltenschicht und definiert keine Mathematik der Rollenvereinigung."
+    b: "Das Vereinigungsverhalten ist entworfene RLS-Semantik, kein Engine-Fehler."
+    d: "Lesezeichen verändern die Kombination von Rollenfiltern nicht."

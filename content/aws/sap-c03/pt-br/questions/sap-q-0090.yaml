@@ -1,0 +1,16 @@
+id: sap-q-0090
+exam: sap-c03
+lang: pt-br
+scenario: "Conteúdo estático de produtos já é atendido com sucesso a partir de duas Regions, por meio de buckets replicados e uma CDN. Uma proposta adiciona uma nova camada de aplicativo standby morno para ele."
+question: "Qual é a melhor avaliação de DR?"
+options:
+  - { id: a, text: "O serviço existente de conteúdo replicado já pode atender aos objetivos dele, então valide o comportamento de recuperação antes de comprar camadas duplicadas" }
+  - { id: b, text: "Cada carga precisa de um standby morno, independentemente da postura atual" }
+  - { id: c, text: "O cache da CDN elimina a necessidade de testar a recuperação de conteúdo" }
+  - { id: d, text: "A replicação de objetos remove a necessidade do projeto de failover de DNS" }
+explanation:
+  correct: "A replicação existente de conteúdo multi-Region deve primeiro ser medida em relação ao RTO e ao RPO dela, evitando o gasto com camadas duplicadas onde os objetivos já estão atendidos."
+  wrong:
+    b: "O standby morno geral ignora cargas cujo projeto atual já satisfaz aos objetivos."
+    c: "O cache não substitui exercitar a recuperação da origem e o atraso da replicação."
+    d: "O direcionamento por DNS e endpoint permanece parte da recuperação voltada ao usuário, mesmo com objetos replicados."

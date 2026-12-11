@@ -1,0 +1,16 @@
+id: sap-q-0102
+exam: sap-c03
+lang: es
+scenario: "Un servicio necesita comparación completa de entornos antes de que se mueva el tráfico, con regreso instantáneo al entorno previo si la validación falla."
+question: "¿Qué estrategia de despliegue coincide con este requisito?"
+options:
+  - { id: a, text: "Despliegue blue green con intercambio de tráfico entre entornos completos y reversión intercambiando de vuelta" }
+  - { id: b, text: "Despliegue canary que desplaza un uno por ciento por hora" }
+  - { id: c, text: "Sustitución rodante de instancias tras el balanceador" }
+  - { id: d, text: "Carga en sitio del servidor durante una ventana de mantenimiento" }
+explanation:
+  correct: "Blue green mantiene entornos completos viejos y nuevos, así que la validación puede compararlos y la reversión es una decisión de tráfico."
+  wrong:
+    b: "Canary desplaza porcentajes de un entorno en lugar de comparar entornos completos."
+    c: "La sustitución rodante mezcla versiones sin un entorno previo inactivo al que intercambiar de vuelta."
+    d: "La carga en sitio no deja ningún entorno previo para una reversión instantánea."

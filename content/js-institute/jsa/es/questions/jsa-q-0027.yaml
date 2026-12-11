@@ -1,0 +1,16 @@
+id: jsa-q-0027
+exam: jsa
+lang: es
+scenario: "Una revisión compara una función constructora antigua con una clase nueva de la misma forma."
+question: "¿Qué afirmación sobre las clases es correcta?"
+options:
+  - { id: a, text: "Una clase elimina por completo el prototype de las instancias" }
+  - { id: b, text: "Una instancia de clase no tiene cadena de prototype" }
+  - { id: c, text: "Una clase es una manera tipada de declarar una función constructora y sus métodos en el prototype" }
+  - { id: d, text: "Una clase puede llamarse sin `new` como una función simple" }
+explanation:
+  correct: "Las clases se construyen sobre funciones constructoras y prototypes con reglas de declaración más estrictas."
+  wrong:
+    a: "Las instancias aún usan prototypes para la búsqueda de métodos."
+    b: "La cadena de prototype permanece intacta."
+    d: "Los constructores de clase lanzan error cuando se llaman sin `new`."

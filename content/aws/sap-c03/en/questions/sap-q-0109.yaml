@@ -1,0 +1,31 @@
+id: sap-q-0109
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Teams page on host utilisation breaches while monthly customer objectives pass unnoticed. Releases ship until the error budget is exhausted without a governing signal."
+question: "Which alerting model aligns operations with user outcomes?"
+options:
+  - { id: a, text: "Page on every infrastructure threshold crossing" }
+  - { id: b, text: "Define SLOs per service, alarm on multi window error budget burn routed to owners with runbooks, and gate releases on remaining budget" }
+  - { id: c, text: "Review uptime quarterly and page on trends" }
+  - { id: d, text: "Raise thresholds until pages stop" }
+answer: [b]
+explanation:
+  correct: "SLO burn rate alerting measures user experience against budget, routes actionable signals to owners, and makes reliability a release governor."
+  wrong:
+    a: "Infrastructure pages fire without customer impact context and create noise."
+    c: "Quarterly review cannot govern release decisions inside the budget window."
+    d: "Raising thresholds to silence pages hides user harm instead of measuring it."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+    title: "What is Amazon CloudWatch (AWS)"
+    checked: 2026-12-10
+    expect: ["cloudwatch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

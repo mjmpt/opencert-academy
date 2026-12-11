@@ -1,0 +1,16 @@
+id: sap-q-0015
+exam: sap-c03
+lang: pt-br
+scenario: "Equipes diferentes precisam trocar modelos de base sem reconstruir o aplicativo, registrar qual modelo produziu cada resposta, e rotear perguntas simples de forma barata."
+question: "Qual padrão de projeto do Bedrock fornece isso?"
+options:
+  - { id: a, text: "Codificar um identificador de modelo em cada função Lambda e prompt" }
+  - { id: b, text: "Referenciar modelos por configuração, registrar a versão do modelo e da barreira por resposta, e rotear pela classe da pergunta" }
+  - { id: c, text: "Bifurcar a base de código por provedor de modelo" }
+  - { id: d, text: "Guardar a escolha do modelo apenas numa página wiki, para os operadores" }
+explanation:
+  correct: "Modelos referenciados por configuração, com registro de versão por resposta e roteamento baseado em classe, dão portabilidade, auditabilidade e controle de custo."
+  wrong:
+    a: "Identificadores codificados espalham a mudança pelas funções e quebram a disciplina de registro de versões."
+    c: "Bifurcações por provedor duplicam o aplicativo para uma decisão no nível de configuração."
+    d: "Um registro em wiki não consegue rotear tráfego nem provar qual modelo respondeu a uma dada requisição."

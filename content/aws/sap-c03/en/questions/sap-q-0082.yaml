@@ -1,0 +1,31 @@
+id: sap-q-0082
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Assessment finds twelve redundant reporting tools serving the same five users, with no unique business function."
+question: "Which migration pattern applies to these systems?"
+options:
+  - { id: a, text: "Refactor each tool into a serverless microservice" }
+  - { id: b, text: "Retire the redundant tools and consolidate the surviving need" }
+  - { id: c, text: "Rehost all twelve unchanged to preserve every feature" }
+  - { id: d, text: "Relocate the tools to a new data centre rack" }
+answer: [b]
+explanation:
+  correct: "Retirement removes redundant systems discovered in assessment, shrinking waves and run cost without migration spend."
+  wrong:
+    a: "Refactoring redundant tools invests in systems the business does not need."
+    c: "Rehosting all twelve preserves waste into the cloud estate."
+    d: "Relocating racks does not address the exit programme goal."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+    title: "AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)"
+    checked: 2026-12-10
+    expect: ["aws certified solutions architect", "sap-c03"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

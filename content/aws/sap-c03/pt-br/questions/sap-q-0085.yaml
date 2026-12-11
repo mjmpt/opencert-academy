@@ -1,0 +1,16 @@
+id: sap-q-0085
+exam: sap-c03
+lang: pt-br
+scenario: "A liderança quer um grande programa de refactor, financiado antecipadamente para todo o ambiente. O líder de migração propõe, em vez disso, financiamento liberado contra marcos de piloto e de ondas."
+question: "Por que a mobilização financiada por marcos reduz o risco do programa?"
+options:
+  - { id: a, text: "Ela prova a landing zone, as ferramentas, a reversão e as operações numa onda piloto, antes que as ondas de produção escalem o investimento" }
+  - { id: b, text: "Ela atrasa todo o gasto até a migração terminar" }
+  - { id: c, text: "Ela remove a necessidade da descoberta de dependências" }
+  - { id: d, text: "Ela garante que todo aplicativo será refatorado" }
+explanation:
+  correct: "O maquinário provado no piloto e o financiamento de ondas com portões limitam a exposição a padrões não comprovados, e liberam investimento conforme a evidência de execução se acumula."
+  wrong:
+    b: "O financiamento por marcos participa durante a mobilização e os pilotos, ele não espera até a conclusão."
+    c: "A descoberta continua exigida para planejar as ondas, sob qualquer modelo de financiamento."
+    d: "Portões de financiamento não predeterminam a seleção de padrão por aplicativo."

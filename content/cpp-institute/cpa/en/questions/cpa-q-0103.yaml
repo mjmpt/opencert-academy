@@ -1,0 +1,31 @@
+id: cpa-q-0103
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.6]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A base pointer holding a WeeklyReport is dynamically cast to DailyReport* and the result is guarded."
+question: "Type the guard result stored when the cast pointer is compared with nullptr for the mismatched target: enter 1 for equal to nullptr or 0 for not equal."
+options:
+  - { id: a, text: "0" }
+  - { id: b, text: "1" }
+  - { id: c, text: "-1" }
+  - { id: d, text: "It throws instead" }
+answer: [b]
+explanation:
+  correct: "A failed pointer dynamic_cast yields nullptr, so comparison with nullptr is true and stores 1."
+  wrong:
+    a: "0 would mean the cast produced a non null DailyReport pointer, but the dynamic object is a WeeklyReport."
+    c: "-1 is a sentinel a program might assign in a guarded branch, not the boolean comparison result asked for."
+    d: "Pointer dynamic_cast failures yield null; bad_cast belongs to the reference form."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator
+    title: "dynamic_cast Operator (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["dynamic_cast", "downcast"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: j25-q-0039
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-3.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enum declares an abstract method fee(), and each constant supplies its own body. A new constant is added to the declaration without a fee body."
+question: "How does the compiler respond to the new constant?"
+options:
+  - { id: a, text: "It compiles because enum constants inherit methods from the first declared constant" }
+  - { id: b, text: "It supplies a default zero fee from the enum type" }
+  - { id: c, text: "Compilation fails because every constant must implement the abstract enum method" }
+  - { id: d, text: "It compiles and fee calls dispatch to the STANDARD constant body" }
+answer: [c]
+explanation:
+  correct: "Abstract methods in an enum obligate each constant to provide a body in its constant class body, exactly as concrete subclasses must. The new constant without a fee body leaves the obligation unmet and fails compilation."
+  wrong:
+    a: "Constants inherit from the enum type, not from each other. The first constant body is a sibling implementation, and sibling bodies are never inherited by later constants."
+    b: "An abstract enum method has no default body in the enum type. Every constant must implement it, so a constant without a body is an incomplete type the compiler rejects."
+    d: "Dispatch runs on the receiver constant, which has no body to dispatch to. There is no fallback to another constant behaviour, which is why the declaration is rejected before any call can occur."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html
+    title: "Enum Types (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["enum type"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html
+    title: "Enum (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["class Enum"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

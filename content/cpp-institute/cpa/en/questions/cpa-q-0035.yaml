@@ -1,0 +1,31 @@
+id: cpa-q-0035
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A search loop uses break at a match and a for loop uses continue to skip a zero reading."
+question: "What total and visited count result from this code?\n\n```cpp\nint values[4] = {4, 0, 5, 6};\nint total = 0;\nint visited = 0;\nfor (int i = 0; i < 4; ++i) {\n    ++visited;\n    if (values[i] == 0) {\n        continue;\n    }\n    total += values[i];\n}\n```"
+options:
+  - { id: a, text: "Total 15, visited 4" }
+  - { id: b, text: "Total 15, visited 3" }
+  - { id: c, text: "Total 11, visited 4" }
+  - { id: d, text: "Total 4, visited 2" }
+answer: [a]
+explanation:
+  correct: "visited increments on every iteration including the zero, continue skips only the addition, and 4 plus 5 plus 6 gives 15."
+  wrong:
+    b: "visited increments before the continue test, so the zero iteration is counted as visited."
+    c: "11 stops after the zero or misses a later value; continue skips only the zero addition, not later iterations."
+    d: "That trace would break out of the loop at the zero instead of continuing to later elements."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/expressions-cpp
+    title: "Expressions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["Expressions", "precedence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

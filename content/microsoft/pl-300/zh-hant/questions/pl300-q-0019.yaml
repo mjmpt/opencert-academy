@@ -1,0 +1,16 @@
+id: pl300-q-0019
+exam: pl-300
+lang: zh-hant
+scenario: "某資料夾連續 90 天每天抵達一份資料行相同的 CSV。模型需要一張 Orders 資料表。"
+question: "下列哪項 Power Query 操作能結合這些檔案？（請選一項。）"
+options:
+  - { id: a, text: "經由 DAX 度量值的 Union" }
+  - { id: b, text: "依 OrderDate 合併查詢" }
+  - { id: c, text: "堆疊所有檔案的附加查詢" }
+  - { id: d, text: "在模型中依日分組列" }
+explanation:
+  correct: "附加會將相同形態的來源垂直堆疊，得到一張包含合併列數的 Orders 資料表。"
+  wrong:
+    a: "DAX 度量值計算數值，不會攝入檔案。"
+    b: "合併會依相符索引鍵加入，而非堆疊每日檔案。"
+    d: "分組會彙總列並遺失訂單層級明細。"

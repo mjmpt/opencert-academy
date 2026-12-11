@@ -1,0 +1,17 @@
+id: pl300-q-0068
+exam: pl-300
+lang: de
+scenario: "Eine Prüfung einer Berichtsfreigabe deckt Zugänglichkeit und die Telefonansicht für Führungskräfte ab."
+question: "Welche zwei Entwurfswahlen unterstützen zugängliche, telefonfreundliche Berichte? (Wählen Sie zwei aus.)"
+options:
+  - { id: a, text: "Bedeutung mit Textbeschriftungen ebenso wie mit Farbe tragen" }
+  - { id: b, text: "Ein vertikales Telefon-Layout entwerfen, das mit Schlagzeilenkarten beginnt" }
+  - { id: c, text: "Bedeutung nur in Farbe kodieren" }
+  - { id: d, text: "Die breite Desktop-Arbeitsfläche unverändert auf Telefonen veröffentlichen" }
+  - { id: e, text: "Visuals so ordnen, dass die Tab-Sequenz die Geschichte durcheinanderbringt" }
+explanation:
+  correct: "Redundante Textkodierung dient farbenblinden Lesenden, und ein entworfenes Telefon-Layout stellt Schlagzeilenwerte zuerst in einen vertikalen Strom."
+  wrong:
+    c: "Farbe allein schließt Lesende aus, die die Farbtöne nicht unterscheiden können."
+    d: "Unveränderte breite Arbeitsflächen zwingen zum Pannen auf Telefonen."
+    e: "Durcheinandergebrachte Reihenfolge bricht die Navigation per Tastatur und Screenreader."

@@ -1,0 +1,35 @@
+id: genl-q-0074
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team promises maximum transparency, maximum privacy, and maximum fairness simultaneously, with no trade offs recorded or owners named."
+question: "What is wrong with this position?"
+options:
+  - { id: a, text: "Nothing, because selecting all principles at full strength is an engineering choice" }
+  - { id: b, text: "The promise lacks a larger model, which would resolve the conflicts" }
+  - { id: c, text: "Trade offs exist only in regulated industries" }
+  - { id: d, text: "Principles trade off in real systems, so balances must be named, quantified where possible, and owned by accountable roles" }
+answer: [d]
+explanation:
+  correct: "Transparency can expose private records, fairness metrics conflict, and oversight can decay into rubber stamping, so recorded balances are required."
+  wrong:
+    a: "Full strength on every principle is mutually impossible in the cases that matter."
+    b: "Capacity does not reconcile conflicting fairness metrics or privacy exposure in explanations."
+    c: "Trade offs arise wherever data, groups, and oversight interact, regulated sector or not."
+sources:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+  - url: https://www.nvidia.com/en-us/ai-trust-center/
+    title: "AI Trust Center (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["responsible ai", "ai trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

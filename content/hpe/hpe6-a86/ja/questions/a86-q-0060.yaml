@@ -1,0 +1,16 @@
+id: a86-q-0060
+exam: hpe6-a86
+lang: ja
+scenario: "エンジニアは基本設定を終え、平文サービスなしに管理VRF上で暗号化リモート管理を必要としています。"
+question: "AOS-CXで必要なサービスを有効にするコマンドパターンはどれですか。"
+options:
+  - { id: a, text: "すべてのユーザーVLANでのtelnet server enable" }
+  - { id: b, text: "user netops role administrators password" }
+  - { id: c, text: "copy running-config checkpoint baseline" }
+  - { id: d, text: "ssh server vrf mgmt" }
+explanation:
+  correct: "ssh serverコマンドはAOS-CXでVRFごとにSSHサーバーを有効化します。ここではmgmt VRF上です。管理者パスワードが設定された後に動作します。"
+  wrong:
+    a: "Telnetの有効化は平文露出を追加し、要件と矛盾します。"
+    b: "userコマンドはCXでグループ構文によりアカウントを作成します。オプションの文言はここで誤ったキーワードパターンを使います。"
+    c: "チェックポイントは状態を保存しますが、管理サービスを有効化しません。"

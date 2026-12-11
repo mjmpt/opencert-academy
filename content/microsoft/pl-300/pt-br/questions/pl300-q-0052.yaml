@@ -1,0 +1,16 @@
+id: pl300-q-0052
+exam: pl-300
+lang: pt-br
+scenario: "As partes interessadas perguntam qual região cresceu mais rápido nos últimos dezoito meses."
+question: "Qual família visual combina com a pergunta de tendência? (Escolha uma.)"
+options:
+  - { id: a, text: "Gráfico de pizza da participação regional" }
+  - { id: b, text: "Gráfico de linha com tempo no eixo" }
+  - { id: c, text: "Cartão mostrando apenas o total do mês mais recente" }
+  - { id: d, text: "Tabela de cada linha de pedido" }
+explanation:
+  correct: "Uma tendência no tempo pertence a um eixo temporal, que um gráfico de linha oferece para comparar o movimento regional."
+  wrong:
+    a: "Uma pizza mostra composição em um ponto em vez de mudança no tempo."
+    c: "Um único cartão esconde o movimento de dezoito meses."
+    d: "O detalhe em nível de pedido enterra a tendência regional sobre a qual a pergunta trata."

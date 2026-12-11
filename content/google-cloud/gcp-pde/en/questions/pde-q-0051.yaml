@@ -1,0 +1,31 @@
+id: pde-q-0051
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two hundred managers open identical dashboard tiles at 09:00. Tiles time out despite prepared marts, then run acceptably later."
+question: "Which serving control best absorbs the synchronized open?"
+options:
+  - { id: a, text: "Ask managers to stagger their opens" }
+  - { id: b, text: "Buy permanent peak capacity for fifteen minutes weekly" }
+  - { id: c, text: "Result caching aligned with the mart refresh cadence" }
+  - { id: d, text: "Remove caching so every query stays live" }
+answer: [c]
+explanation:
+  correct: "Cache hits for identical tiles at open remove the spike cost while lifetime aligned to refresh keeps values honest."
+  wrong:
+    a: "Behaviour requests do not fix a serving design flaw."
+    b: "Permanent peak capacity is the expensive interpretation of a brief spike."
+    d: "Disabling cache maximises repeated live computation."
+sources:
+  - url: https://cloud.google.com/looker/docs/intro
+    title: "Looker introduction (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Looker"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

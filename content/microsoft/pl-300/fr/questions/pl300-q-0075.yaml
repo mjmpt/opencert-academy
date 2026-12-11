@@ -1,0 +1,17 @@
+id: pl300-q-0075
+exam: pl-300
+lang: fr
+scenario: "Un responsable clique dans un arbre de décomposition du total de l'entreprise vers une région, puis une catégorie, puis un produit qui explique l'essentiel d'une baisse."
+question: "Quelles deux habitudes de lecture comptent ? (Choisissez deux réponses.)"
+options:
+  - { id: a, text: "Changer les filtres en pleine descente et comparer des nœuds entre contextes" }
+  - { id: b, text: "Traiter l'ordre du premier niveau comme une preuve de causalité" }
+  - { id: c, text: "Lire chaque nœud comme une part de son parent avant de descendre plus loin" }
+  - { id: d, text: "Confirmer un pourcentage de minuscule branche avant de le traiter comme matériel" }
+  - { id: e, text: "Ignorer les valeurs des nœuds et lire uniquement les couleurs" }
+explanation:
+  correct: "Les parts du parent montrent l'importance pendant la descente, et les minuscules branches exigent une confirmation avant que leurs pourcentages pilotent les décisions."
+  wrong:
+    a: "Changer les filtres en pleine descente brise la chaîne des parts du parent."
+    b: "L'ordre des niveaux cadre l'exploration et ne prouve pas la cause."
+    e: "Les valeurs et parts des nœuds portent la preuve, et non la couleur seule."

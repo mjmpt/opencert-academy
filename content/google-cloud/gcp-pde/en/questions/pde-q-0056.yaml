@@ -1,0 +1,31 @@
+id: pde-q-0056
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Support outcomes could improve the model as new labels, but nobody trusts raw ticket text entering training, and current labels never update."
+question: "How should feedback enter the next dataset?"
+options:
+  - { id: a, text: "Ignore production outcomes indefinitely" }
+  - { id: b, text: "Let the model retrain itself on its own predictions" }
+  - { id: c, text: "Append raw tickets directly as labels nightly" }
+  - { id: d, text: "Capture outcomes with provenance and reviewer identity, deduplicate, audit sample, then publish a versioned dataset" }
+answer: [d]
+explanation:
+  correct: "Governed feedback with provenance and audit turns operational outcomes into trustworthy new labels."
+  wrong:
+    a: "Ignoring outcomes guarantees drift from changing reality."
+    b: "Self training on predictions amplifies existing errors."
+    c: "Raw unreviewed feedback can poison labels with bias and errors."
+sources:
+  - url: https://cloud.google.com/vertex-ai/docs/pipelines/introduction
+    title: "Introduction to Vertex AI Pipelines (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["pipelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

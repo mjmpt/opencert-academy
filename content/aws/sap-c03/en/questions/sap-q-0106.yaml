@@ -1,0 +1,31 @@
+id: sap-q-0106
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Checkout degraded for forty minutes while host CPU dashboards stayed green. The slow downstream dependency was invisible until customers reported it."
+question: "Which observability combination would have located the fault?"
+options:
+  - { id: a, text: "More CPU alarms on every instance" }
+  - { id: b, text: "User symptom metrics and SLO alarms, central structured logs, and distributed traces showing the slow downstream hop" }
+  - { id: c, text: "Longer instance log retention on local disks only" }
+  - { id: d, text: "Weekly manual server inspections" }
+answer: [b]
+explanation:
+  correct: "Symptom metrics detect user impact, central logs preserve evidence across fleets, and traces attribute latency to the specific downstream hop."
+  wrong:
+    a: "CPU vitals stayed green in the scenario and cannot locate dependency latency."
+    c: "Local disk logs vanish when instances are replaced during the incident."
+    d: "Weekly inspection cannot detect a forty minute degradation."
+sources:
+  - url: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
+    title: "What is AWS X-Ray (AWS)"
+    checked: 2026-12-10
+    expect: ["x-ray"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

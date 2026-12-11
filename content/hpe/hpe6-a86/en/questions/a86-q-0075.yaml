@@ -1,0 +1,31 @@
+id: a86-q-0075
+exam: hpe6-a86
+exam_version: "Exam Preparation Guide Revision 4, December 2024"
+objective_ids: [a86-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A host links up in the correct VLAN and its MAC address is learned on a different port in that VLAN. The user recently moved desks twice in one morning."
+question: "What does the MAC evidence indicate?"
+options:
+  - { id: a, text: "The switch static route is wrong" }
+  - { id: b, text: "The host IP address is duplicated on the server" }
+  - { id: c, text: "The learned entry still points at the earlier port until the host speaks from the new location" }
+  - { id: d, text: "Spanning tree has elected the desk port as root" }
+answer: [c]
+explanation:
+  correct: "MAC learning follows source frames. A moved host relearns on its new port when it next sends, with brief flooding possible until then."
+  wrong:
+    a: "Static routes are Layer 3 state and do not govern MAC port learning inside a VLAN."
+    b: "Duplicate IP evidence would appear in address conflicts, not a moved host MAC location pattern."
+    d: "Desk ports are edge ports and do not become spanning tree roots in this design."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc792.txt
+    title: "RFC 792, Internet Control Message Protocol (IETF)"
+    checked: 2026-12-10
+    expect: ["Internet Control Message Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

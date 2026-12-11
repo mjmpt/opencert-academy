@@ -1,0 +1,35 @@
+id: jncis-q-0017
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "On a non root switch, show spanning-tree interface shows a port toward the root with role root and state forwarding, and another port toward the root with role alternate and state discarding."
+question: "How should the alternate port be described?"
+options:
+  - { id: a, text: "It is a backup path held in discarding state until needed" }
+  - { id: b, text: "It is disabled and cannot forward after a failure" }
+  - { id: c, text: "It is the designated port for its segment" }
+  - { id: d, text: "It is learning host MAC addresses" }
+answer: [a]
+explanation:
+  correct: "An alternate port is a ready path toward the root held in discarding state. On failure it can become the root port and forward quickly under RSTP, especially with the proposal agreement handshake on point to point links."
+  wrong:
+    b: "Discarding alternate ports are the standard RSTP backup, not disabled ports."
+    c: "Designated ports forward away from the root on a segment."
+    d: "Learning is a distinct state on active ports, not the alternate discarding state."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-configuring-rstp.html
+    title: "Configuring RSTP (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Rapid Spanning Tree Protocol"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-instances-interfaces.html
+    title: "Spanning Tree Instances and Interfaces (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Spanning Tree"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

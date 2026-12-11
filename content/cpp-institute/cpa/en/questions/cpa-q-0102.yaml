@@ -1,0 +1,31 @@
+id: cpa-q-0102
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-5.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A derived report object is stored through a base pointer under public inheritance."
+question: "Which assignment is valid without any cast spelling?"
+options:
+  - { id: a, text: "DailyReport* held = basePointer;" }
+  - { id: b, text: "Report* held = &dailyReport;" }
+  - { id: c, text: "int held = dailyReport;" }
+  - { id: d, text: "void* held = &dailyReport then dereference as Report" }
+answer: [b]
+explanation:
+  correct: "Public inheritance gives an implicit derived to base upcast for pointers at the storage site."
+  wrong:
+    a: "A base handle converting down to a derived handle is never implicit."
+    c: "No conversion from a report object to int is declared here."
+    d: "Dereference through a void pointer needs a cast back first, so that path is not cast free."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator
+    title: "dynamic_cast Operator (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["dynamic_cast", "downcast"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

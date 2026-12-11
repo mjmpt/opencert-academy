@@ -1,0 +1,31 @@
+id: encor-q-0028
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A router has OPS and GUEST VRFs. The OPS route table contains the scanner server, the GUEST table does not and guest interfaces join the GUEST VRF. A guest client cannot reach the scanner server, which the security policy requires."
+question: "What is the correct conclusion?"
+options:
+  - { id: a, text: "Isolation is working as designed because guest traffic has no route to the OPS server in its VRF" }
+  - { id: b, text: "The guest VRF needs the OPS default route imported wholesale to restore service" }
+  - { id: c, text: "Interface Vlan110 must join both VRFs so the router can choose a table per packet" }
+  - { id: d, text: "The scanner server address must be renumbered because VRFs cannot use private IP space" }
+answer: [a]
+explanation:
+  correct: "Separate tables and interface assignment produce deliberate non reachability. Access would require an explicit, scoped leak approved by policy."
+  wrong:
+    b: "Importing a whole default or table would destroy the required isolation boundary."
+    c: "An interface belongs to one VRF table. Per packet table choice is not the VRF model."
+    d: "Private addressing coexists across VRFs. Renumbering is not required by the mechanism."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4364.txt
+    title: "RFC 4364, BGP/MPLS IP Virtual Private Networks (IETF)"
+    checked: 2026-12-10
+    expect: ["BGP/MPLS IP Virtual Private Networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

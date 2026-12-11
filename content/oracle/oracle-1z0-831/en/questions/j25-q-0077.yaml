@@ -1,0 +1,35 @@
+id: j25-q-0077
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-9.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A diagnostic message is printed to standard output in a tool whose output a downstream parser consumes as data records. The parser begins failing on the diagnostic lines mixed into its input."
+question: "Which stream should carry diagnostics so data consumers never ingest them?"
+options:
+  - { id: a, text: "Comments inside the output records using the parser comment character" }
+  - { id: b, text: "A log file opened without closing, because files never mix with parsed output" }
+  - { id: c, text: "Standard output with a DIAG prefix the parser can filter out" }
+  - { id: d, text: "Standard error, because diagnostics belong on the error stream separate from data output" }
+answer: [d]
+explanation:
+  correct: "System.err is the designated channel for diagnostics and progress messages, while System.out carries the tool data product. Routing diagnostics there keeps parsers consuming clean records and lets operators redirect the two streams independently."
+  wrong:
+    a: "Comment conventions are parser specific and again push producer responsibility onto consumers. A parser without comment support, or configured differently, still ingests the diagnostics as corrupt data."
+    b: "File destination alone does not fix the mixing defect if the content model stays wrong, and an unclosed file reintroduces the flush loss defect. Channel separation is the mechanism, with file logging as an additional choice rather than the repair."
+    c: "Prefix filtering asks every consumer to defend against a producer defect. The platform already provides a separate diagnostics channel, and using it keeps the data stream clean by construction for the current and future parsers."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/essential/io/index.html
+    title: "Basic I/O (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["byte streams", "character streams"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Console.html
+    title: "Console (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["character-based console device"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

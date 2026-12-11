@@ -1,0 +1,35 @@
+id: j25-q-0062
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-7.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A multi file source program has an entry file with a public class and two helper source files beside it. The engineer wants to run it without a separate javac step."
+question: "Which single command form runs the program from the entry file?"
+options:
+  - { id: a, text: "java Entry.java, because source file mode compiles the entry file and resolves sibling sources from the same tree" }
+  - { id: b, text: "java Entry, because compiled class naming also resolves uncompiled sibling sources" }
+  - { id: c, text: "javac Entry.java followed by java Entry.java, because the second command recompiles in source mode" }
+  - { id: d, text: "java -jar Entry.java, because source files act as jar archives in single file mode" }
+answer: [a]
+explanation:
+  correct: "The launcher source mode compiles the named entry file in memory and finds the helper sources it needs in the same source tree. Naming only the entry file is the defined invocation for multi file source programs in this mode."
+  wrong:
+    b: "Class name launch runs bytecode that must already exist from a prior compilation. Without javac having produced class files, the launcher reports the class as not found rather than compiling sources on demand in this mode."
+    c: "The second naming still passes a .java file where class name mode expects a class, and the sequence does not describe source mode. One source mode invocation naming the entry file performs the whole job."
+    d: "Source file mode is invoked by naming the file to the plain java launcher, not through the jar archive switch. The -jar form expects a manifest inside an archive, which a source directory does not provide."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html
+    title: "java (Java SE 25 Tools)"
+    checked: 2026-12-10
+    expect: ["source-file mode"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html
+    title: "javac (Java SE 25 Tools)"
+    checked: 2026-12-10
+    expect: ["standard options"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: cgrc-q-0031
+exam: isc2-cgrc
+exam_version: "exam outline effective June 15, 2024"
+objective_ids: [cgrc-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Data residency rules differ across the three countries the startup serves, but one baseline is applied to every flow. A regulator inquiry exposes the mismatch. What went wrong?"
+question: "What scoping error caused the residency mismatch?"
+options:
+  - { id: a, text: "Categorization was too high" }
+  - { id: b, text: "Controls were implemented too well" }
+  - { id: c, text: "Obligations were not scoped per flow, data type and region" }
+  - { id: d, text: "Processor contracts were missing" }
+answer: [c]
+explanation:
+  correct: "Flow level derivation attaches region duties to the flows they govern. One baseline everywhere cannot satisfy differing jurisdictional requirements."
+  wrong:
+    a: "The error is applicability scoping, not impact level."
+    b: "Strong implementation of the wrong duties still misses residency."
+    d: "Processor terms do not replace startup derivation."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/b/final
+    title: "SP 800-53B, Control Baselines for Information Systems and Organizations (NIST)"
+    checked: 2026-12-10
+    expect: ["baselines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

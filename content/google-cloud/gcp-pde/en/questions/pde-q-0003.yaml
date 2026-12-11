@@ -1,0 +1,31 @@
+id: pde-q-0003
+exam: gcp-pde
+exam_version: "standard exam guide v4.2 (version taken from the PDF title; no date printed)"
+objective_ids: [pde-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Call transcripts will be shared with a sentiment vendor. Names and card references appear inside free text, while the sentiment signal in the remaining words must stay intact."
+question: "Which design best prepares the transcripts for sharing?"
+options:
+  - { id: a, text: "Grant the vendor read access to the raw transcript bucket" }
+  - { id: b, text: "Share raw transcripts because the bucket is encrypted" }
+  - { id: c, text: "Inspect with Sensitive Data Protection, then mask or tokenize identified spans before sharing" }
+  - { id: d, text: "Delete all free text fields so no risk remains" }
+answer: [c]
+explanation:
+  correct: "Inspection classifies the risky spans, and masking or tokenization removes them while preserving the words the sentiment model needs."
+  wrong:
+    a: "Direct raw access exposes identifiers and bypasses transformation entirely."
+    b: "Encryption at rest does not stop an authorized vendor reading identifiers in plaintext."
+    d: "Removing all text destroys the sentiment signal the vendor is hired to measure."
+sources:
+  - url: https://docs.cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview
+    title: "Sensitive Data Protection overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Sensitive Data Protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: genl-q-0015
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fraud detector flags a rare class. Always predicting the common legitimate class scores 97 percent accuracy while catching almost no fraud."
+question: "Which metric response is correct?"
+options:
+  - { id: a, text: "Report precision, recall, and confusion counts so false alarm cost and missed fraud cost are visible separately" }
+  - { id: b, text: "Keep accuracy as the headline because 97 percent proves the detector works" }
+  - { id: c, text: "Balance precision and recall into one number and omit the underlying counts" }
+  - { id: d, text: "Collect a smaller test set so the majority class shortcut becomes harder to detect" }
+answer: [a]
+explanation:
+  correct: "Imbalanced problems require error specific metrics, since accuracy rewards majority class shortcuts that catch nothing."
+  wrong:
+    b: "A high accuracy from always predicting the majority class is precisely the shortcut that must be exposed."
+    c: "F1 can help, but hiding counts removes the information needed to price each error type."
+    d: "Shrinking the test set worsens measurement and does not change the shortcut problem."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

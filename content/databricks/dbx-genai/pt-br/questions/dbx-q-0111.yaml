@@ -1,0 +1,16 @@
+id: dbx-q-0111
+exam: dbx-genai
+lang: pt-br
+scenario: "Consultas ficam lentas sob carga, embora conteúdo e atualidade do índice pareçam corretos."
+question: "Qual componente é dono do sintoma de latência interativa sob carga?"
+options:
+  - { id: a, text: "Trate Vector Search e AI Search como produtos separados precisando de desenhos separados" }
+  - { id: b, text: "Escalone o endpoint de busca para corrigir trechos obsoletos após atualizações na origem" }
+  - { id: c, text: "Separe capacidade de endpoint, conteúdo de índice, propriedade de embedding e governança de origem como componentes" }
+  - { id: d, text: "Reconstrua índices para corrigir latência de consulta causada por capacidade insuficiente de endpoint" }
+explanation:
+  correct: "Endpoints servem consultas, índices guardam vetores e colunas sincronizadas, modelos de embedding definem espaço vetorial e tabelas de origem são donas do conteúdo governado. AI Search foi anteriormente Vector Search dentro do mesmo modelo de componentes."
+  wrong:
+    a: "Os nomes são gerações de documentação para uma família, e não dois modelos concorrentes de componentes."
+    b: "Capacidade de endpoint não pode atualizar conteúdo de índice cuja sincronização ou origem está obsoleta."
+    d: "Reconstruções de índice mudam estruturas de conteúdo, e não a capacidade de serviço que responde consultas."

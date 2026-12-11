@@ -1,0 +1,16 @@
+id: sscp-q-0133
+exam: isc2-sscp
+lang: es
+scenario: "Personas asesoras usan teléfonos personales para el correo con clientes, mientras la empresa no puede separar fotos privadas de documentos de clientes."
+question: "¿Qué modelo móvil se requiere?"
+options:
+  - { id: a, text: "Contenedor de trabajo gestionado para datos de la empresa en dispositivos personales, con dispositivos corporativos totalmente gestionados donde se entreguen" }
+  - { id: b, text: "Prohíba todos los teléfonos sin alternativas para el trabajo con clientes" }
+  - { id: c, text: "Confíe solo en códigos para la separación" }
+  - { id: d, text: "Gestione totalmente teléfonos privados sin límites" }
+explanation:
+  correct: "Los modelos de propiedad definen los deberes del contenedor en dispositivos personales y un control más fuerte solo en hardware propiedad de la empresa."
+  wrong:
+    b: "Las prohibiciones totales sin alternativas organizadas empujan al uso en la sombra."
+    c: "Los códigos protegen un dispositivo pero no separan datos ni aplicaciones."
+    d: "La propiedad privada limita una gestión completa lícita y práctica."

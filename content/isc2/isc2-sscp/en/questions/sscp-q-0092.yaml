@@ -1,0 +1,31 @@
+id: sscp-q-0092
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "SSH administration allows password sign in from the internet with unlimited attempts, while key sign in is available."
+question: "Which hardening fits the shell path?"
+options:
+  - { id: a, text: "Disable host key checks to speed sign in" }
+  - { id: b, text: "Require key based user authentication, verify host keys and throttle failures" }
+  - { id: c, text: "Replace SSH with telnet for simplicity" }
+  - { id: d, text: "Publish administrator passwords in the runbook" }
+answer: [b]
+explanation:
+  correct: "SSH protection needs authenticated host identity, strong user authentication and failure controls."
+  wrong:
+    a: "Skipping host verification invites impersonation."
+    c: "Telnet sends credentials and commands without SSH protection."
+    d: "Published passwords destroy authentication."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+    title: "NIST SP 800-52 Rev. 2, TLS Implementation Guidelines (NIST)"
+    checked: 2026-12-10
+    expect: ["Guidelines for the Selection, Configuration, and Use of Transport Layer Security (TLS) Implementations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

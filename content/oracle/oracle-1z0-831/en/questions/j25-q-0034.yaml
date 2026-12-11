@@ -1,0 +1,35 @@
+id: j25-q-0034
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-3.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A partner class implements two interfaces that each declare a default method with the identical signature and body. The class declares no method of its own for that signature."
+question: "What happens when the inherited default method is called on the partner?"
+options:
+  - { id: a, text: "Both default bodies run in sequence for a single call" }
+  - { id: b, text: "Compilation fails from the ambiguous inherited defaults until the class overrides the method" }
+  - { id: c, text: "The call compiles and the runtime picks the first interface in the implements list" }
+  - { id: d, text: "The superclass Object default method wins over both interface defaults" }
+answer: [b]
+explanation:
+  correct: "A class inheriting the same default method from two interfaces must override it to resolve the conflict, choosing one parent behaviour or combining both explicitly. The compiler rejects the class while the ambiguity stands unresolved."
+  wrong:
+    a: "One method call dispatches to one body. Running two inherited defaults combines their effects only when an explicit override in the class delegates to both parents deliberately."
+    c: "Inheriting two conflicting defaults with no override is an ambiguity error at compile time. Implements list order does not break the tie, so no first winner is chosen automatically."
+    d: "Object declares no such discount default, and superclass methods would win over interface defaults only for methods the superclass actually provides. The conflict here is between the two interfaces themselves."
+sources:
+  - url: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+    title: "Lambda Expressions (Oracle Java Tutorials)"
+    checked: 2026-12-10
+    expect: ["functional interface", "target type"]
+  - url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html
+    title: "Classes (JLS SE 25)"
+    checked: 2026-12-10
+    expect: ["class declarations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

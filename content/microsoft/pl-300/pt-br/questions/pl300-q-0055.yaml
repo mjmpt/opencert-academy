@@ -1,0 +1,17 @@
+id: pl300-q-0055
+exam: pl-300
+lang: pt-br
+scenario: "Um visual ignora a história de Região da página enquanto visuais irmãos a obedecem. O painel de filtros mostra um filtro oculto em nível de visual naquele gráfico."
+question: "Quais duas ações se seguem? (Escolha duas.)"
+options:
+  - { id: a, text: "Duplicar a página para o gráfico" }
+  - { id: b, text: "Habilitar a filtragem bidirecional" }
+  - { id: c, text: "Inspecionar o escopo de filtro no painel de filtros daquele visual" }
+  - { id: d, text: "Remover ou alinhar o filtro oculto em nível de visual com a intenção da página" }
+  - { id: e, text: "Reescrever cada medida da página" }
+explanation:
+  correct: "As camadas de escopo de filtro explicam visuais discordantes, e remover o filtro oculto restaura o contexto pretendido da página."
+  wrong:
+    a: "Duplicar páginas perpetua o filtro inconsistente."
+    b: "A filtragem bidirecional não repara um filtro visual oculto."
+    e: "Reescritas de medidas são desnecessárias quando a alocação do filtro é a causa."

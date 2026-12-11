@@ -1,0 +1,31 @@
+id: sap-q-0016
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A factory site needs steady high volume connectivity to AWS for replication, plus a backup path that can be established quickly at branch sites. The primary link must not depend on public internet performance."
+question: "Which connectivity combination fits?"
+options:
+  - { id: a, text: "Site-to-Site VPN as the only link for all sites" }
+  - { id: b, text: "Direct Connect as the steady primary path with Site-to-Site VPN as backup for suitable sites" }
+  - { id: c, text: "Public internet file transfer tools with no VPN encryption" }
+  - { id: d, text: "A single VPN tunnel shared by every site through one office router" }
+answer: [b]
+explanation:
+  correct: "Direct Connect provides predictable private bandwidth for steady volume, while VPN gives a fast to establish encrypted backup path over the internet."
+  wrong:
+    a: "VPN alone ties steady high volume performance to internet path conditions."
+    c: "Unencrypted public transfer fails confidentiality requirements for replication traffic."
+    d: "One shared tunnel concentrates failure and does not scale to branch sites."
+sources:
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+    title: "What is Direct Connect (AWS)"
+    checked: 2026-12-10
+    expect: ["direct connect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

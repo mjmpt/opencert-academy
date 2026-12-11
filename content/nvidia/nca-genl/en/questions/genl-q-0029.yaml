@@ -1,0 +1,35 @@
+id: genl-q-0029
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A churn model is trained on randomised rows from three years of telemetry, then deployed to predict next month. Performance collapses in the first live week."
+question: "What split discipline was missing?"
+options:
+  - { id: a, text: "A larger random test set drawn from the same three years" }
+  - { id: b, text: "A temporal split that trains on earlier periods and validates on later periods, matching how the model will be used" }
+  - { id: c, text: "A model with more layers trained for more epochs on the same rows" }
+  - { id: d, text: "Scaling fitted on training data only, with no other change" }
+answer: [b]
+explanation:
+  correct: "Deployed predictions face future data, so random splits that mix past and future leak patterns and overstate performance."
+  wrong:
+    a: "More rows from the same mixed period preserve the leakage between training and evaluation."
+    c: "Capacity increases memorisation of mixed period patterns and does not repair the split design."
+    d: "Scaler scope matters, but the collapse signature points to random splitting across time."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

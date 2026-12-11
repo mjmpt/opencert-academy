@@ -1,0 +1,16 @@
+id: sscp-q-0021
+exam: isc2-sscp
+lang: es
+scenario: "Una administración abre un puerto de base de datos de un socio para el fin de semana sin registro, vencimiento ni nota de reversión."
+question: "¿Qué práctica de cambios falta de forma más crítica?"
+options:
+  - { id: a, text: "Un teclado más rápido para introducir reglas" }
+  - { id: b, text: "Un almuerzo con el proveedor tras la apertura" }
+  - { id: c, text: "Un monitor mayor para la consola de firewall" }
+  - { id: d, text: "Evaluación, aprobación limitada, pruebas y vencimiento con reversión" }
+explanation:
+  correct: "Las aperturas de red necesitan alcance evaluado, aprobación acorde con el riesgo, pruebas, vencimiento, reversión y registros."
+  wrong:
+    a: "La rapidez de entrada no acota la exposición ni presta recuperación ante una apertura defectuosa."
+    b: "La hospitalidad no controla el riesgo técnico ni procedimental del cambio."
+    c: "El tamaño de pantalla no presta disciplina de aprobación, pruebas ni reversión."

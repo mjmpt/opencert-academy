@@ -1,0 +1,35 @@
+id: genl-q-0028
+exam: nca-genl
+exam_version: "not stated on the page"
+objective_ids: [genl-1.10]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A notebook scales features with statistics computed over the full dataset before splitting into train and test parts. Test scores look excellent."
+question: "What methodological fault is present?"
+options:
+  - { id: a, text: "Temporal leakage, because the split ignored time ordering entirely" }
+  - { id: b, text: "Class imbalance, because scaling changed the majority class proportion" }
+  - { id: c, text: "Preprocessing leakage, because scaling parameters learned from test records contaminate the evaluation" }
+  - { id: d, text: "Overfitting from cross validation, because folds rotated the validation role" }
+answer: [c]
+explanation:
+  correct: "Fitting transforms on all records before splitting leaks test information into training preparation and inflates scores."
+  wrong:
+    a: "The described fault is transform fitting scope, and no statement about temporal ordering is needed to identify it."
+    b: "Scaling shifts feature ranges without changing class proportions in the data."
+    d: "Cross validation is not reported as used here, and rotating folds does not fit scalers on test data by itself."
+sources:
+  - url: https://docs.nvidia.com/deeplearning/frameworks/
+    title: "NVIDIA Deep Learning Frameworks (NVIDIA)"
+    checked: 2026-12-10
+    expect: ["pytorch", "tensorflow"]
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2026-12-10
+    expect: ["ai risk management framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

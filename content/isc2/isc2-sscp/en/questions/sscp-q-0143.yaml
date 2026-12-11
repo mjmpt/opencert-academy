@@ -1,0 +1,31 @@
+id: sscp-q-0143
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-7.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Container builds pull public base images daily, run as root, mount host directories and bake database secrets into layers."
+question: "Which container failures combine here?"
+options:
+  - { id: a, text: "Container naming conventions" }
+  - { id: b, text: "Only the database is too small" }
+  - { id: c, text: "Untrusted image provenance, excessive runtime privilege, dangerous mounts and secrets in images" }
+  - { id: d, text: "Registry availability at night" }
+answer: [c]
+explanation:
+  correct: "Container security must govern supply chain provenance, runtime least privilege, mounts and secret handling together."
+  wrong:
+    a: "Names do not grant or limit runtime authority."
+    b: "Size does not explain privilege or provenance failures."
+    d: "Availability timing is secondary to trust in pulled code."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/125/b/final
+    title: "NIST SP 800-125B, Secure Virtual Network Configuration for VM Protection (NIST)"
+    checked: 2026-12-10
+    expect: ["Secure Virtual Network Configuration for Virtual Machine (VM) Protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sscp-q-0046
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Auditors may export patron lists only during an audit window, from managed devices, while librarians edit home branch records by role."
+question: "Which design best fits?"
+options:
+  - { id: a, text: "Mandatory labels with no role system" }
+  - { id: b, text: "One shared account for all library staff" }
+  - { id: c, text: "Discretionary sharing by each librarian" }
+  - { id: d, text: "Role based core with attribute conditions for window, device and branch" }
+answer: [d]
+explanation:
+  correct: "Stable job rights suit roles, while time, device and branch conditions suit attribute based additions."
+  wrong:
+    a: "Labels alone do not express the stated role and context combination."
+    b: "Shared accounts destroy attribution and least privilege."
+    c: "Owner sharing cannot reliably enforce audit windows and device conditions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/162/final
+    title: "NIST SP 800-162, Guide to Attribute Based Access Control (NIST)"
+    checked: 2026-12-10
+    expect: ["Guide to Attribute Based Access Control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

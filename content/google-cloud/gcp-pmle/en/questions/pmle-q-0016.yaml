@@ -1,0 +1,35 @@
+id: pmle-q-0016
+exam: gcp-pmle
+exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+objective_ids: [pmle-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A feature counts support tickets in the month after the prediction date and improves validation sharply."
+question: "How should this feature be handled?"
+options:
+  - { id: a, text: "Keep it, validation proves its value" }
+  - { id: b, text: "Rebuild it as of the prediction moment using only earlier events" }
+  - { id: c, text: "Replace it with the ticket text field" }
+  - { id: d, text: "Move it to the evaluation set only" }
+answer: [b]
+explanation:
+  correct: "Window features must end at the prediction moment, using only events known then, or the feature leaks the future."
+  wrong:
+    a: "Sharp validation gains from future data are the leakage signature."
+    c: "Ticket text after the event has the same timing problem."
+    d: "Evaluation only use still leaks into measured quality."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["BigQuery overview"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore
+    title: "Introduction to feature management in Gemini platform (Google Cloud)"
+    checked: 2026-12-10
+    expect: ["Introduction to feature management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

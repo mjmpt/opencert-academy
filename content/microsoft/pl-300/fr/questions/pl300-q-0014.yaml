@@ -1,0 +1,16 @@
+id: pl300-q-0014
+exam: pl-300
+lang: fr
+scenario: "Un segment montre North, north et NORTH comme des entrées séparées après le chargement des deux systèmes sources."
+question: "Quelle séquence de nettoyage traite la cause ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Ajouter une mesure qui additionne les trois orthographes" }
+  - { id: b, text: "Masquer deux des entrées du segment dans le visuel" }
+  - { id: c, text: "Trier le segment par ordre alphabétique afin que les variantes se regroupent" }
+  - { id: d, text: "Appliquer le trim et normaliser la casse dans Power Query, puis remplacer les variantes connues" }
+explanation:
+  correct: "Les catégories regroupées exigent des valeurs texte cohérentes créées par des étapes Power Query qui se répètent à l'actualisation, avec trim, casse et remplacement de variantes."
+  wrong:
+    a: "DAX ne peut pas réparer l'identité des catégories pour les segments et les regroupements."
+    b: "Masquer des entrées masque des ventes valides sous ces orthographes."
+    c: "Le tri ne fusionne pas des valeurs texte distinctes."

@@ -1,0 +1,31 @@
+id: sap-q-0048
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "New accounts are created by four teams with different logging, tagging and IAM baselines. Remediation after creation consumes the platform team."
+question: "Which landing zone pattern makes accounts born compliant?"
+options:
+  - { id: a, text: "A spreadsheet template each team must follow when creating accounts" }
+  - { id: b, text: "Control Tower enrolment with mandatory guardrails and an account factory applying logging, identity, Config packs and tag policies at vending" }
+  - { id: c, text: "Retroactive audits that tag accounts by risk colour" }
+  - { id: d, text: "One shared account for all new teams to avoid proliferation" }
+answer: [b]
+explanation:
+  correct: "Control Tower guardrails and account factory vending apply the baseline automatically when an account is created or enrolled."
+  wrong:
+    a: "Manual templates drift as soon as teams interpret them differently."
+    c: "Retroactive colour labels report inconsistency without preventing it."
+    d: "One shared account collapses isolation and chargeback boundaries."
+sources:
+  - url: https://docs.aws.amazon.com/controltower/latest/userguide/welcome.html
+    title: "AWS Control Tower (AWS)"
+    checked: 2026-12-10
+    expect: ["control tower"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

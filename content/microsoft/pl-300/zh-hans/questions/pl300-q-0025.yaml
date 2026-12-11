@@ -1,0 +1,16 @@
+id: pl300-q-0025
+exam: pl-300
+lang: zh-hans
+scenario: "增量刷新需要两个带保留名称的 Power Query 日期参数。"
+question: "精确键入第一参数名称：____Start"
+options:
+  - { id: a, text: "Window" }
+  - { id: b, text: "Refresh" }
+  - { id: c, text: "Slice" }
+  - { id: d, text: "Range" }
+explanation:
+  correct: "RangeStart 是增量刷新策略要求的两个保留的、区分大小写的参数名称之一。"
+  wrong:
+    a: "WindowStart 不是保留的参数名称。"
+    b: "RefreshStart 不是保留的参数名称。"
+    c: "SliceStart 不是保留的参数名称。"

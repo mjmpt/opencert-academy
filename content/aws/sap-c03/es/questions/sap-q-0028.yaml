@@ -1,0 +1,16 @@
+id: sap-q-0028
+exam: sap-c03
+lang: es
+scenario: "Una base de datos acepta conexiones desde cualquier security group en la VPC tras una regla copiada de un tutorial. El diseño por niveles pretende que solo los servidores de aplicación conecten en el puerto de la base de datos."
+question: "¿Qué regla de security group expresa la segmentación prevista?"
+options:
+  - { id: a, text: "Permitir el puerto de la base de datos desde 0.0.0.0/0 en el security group de la base de datos" }
+  - { id: b, text: "Permitir el puerto de la base de datos solo desde el security group del nivel de aplicación en el security group de la base de datos" }
+  - { id: c, text: "Permitir todos los puertos desde el CIDR de la VPC en cada security group" }
+  - { id: d, text: "Desactivar el security group de la base de datos y confiar en la colocación por subred" }
+explanation:
+  correct: "Referenciar el security group de aplicación limita el acceso a la base de datos exactamente al nivel previsto, siguiendo la segmentación de mínimo privilegio."
+  wrong:
+    a: "El acceso abierto a internet contradice el diseño del nivel privado de datos."
+    c: "Todos los puertos desde el CIDR de la VPC recrea redes planas dentro de la VPC."
+    d: "Retirar el grupo elimina por completo el cortafuegos con estado del nivel."

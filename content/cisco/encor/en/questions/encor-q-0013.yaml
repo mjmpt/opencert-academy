@@ -1,0 +1,31 @@
+id: encor-q-0013
+exam: encor
+exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')"
+objective_ids: [encor-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A traditional finance server VLAN must remain reachable during SD-Access migration. The server sits behind distribution switches that are not yet fabric edges, while new library endpoints already join through fabric edges."
+question: "Which interoperation mechanism connects the legacy VLAN to fabric endpoints?"
+options:
+  - { id: a, text: "A border node handoff that maps the traditional network into the fabric virtual network with routed reachability" }
+  - { id: b, text: "Stretching the finance VLAN through spanning tree across every fabric edge without a border" }
+  - { id: c, text: "Replacing the finance server address with an SGT so routing becomes unnecessary" }
+  - { id: d, text: "Letting the wireless controller flood finance broadcasts to every fabric edge port" }
+answer: [a]
+explanation:
+  correct: "Border nodes provide the routed meeting point between traditional networks and fabric virtual networks during staged migration."
+  wrong:
+    b: "Uncontrolled VLAN stretching recreates the broadcast and spanning tree scope the fabric migration is meant to leave behind."
+    c: "A group label expresses policy identity. It does not replace addressing or routed reachability to the server."
+    d: "Flooding legacy broadcasts across edges expands fault scope and does not create a controlled border handoff."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7348.txt
+    title: "RFC 7348, VXLAN (IETF)"
+    checked: 2026-12-10
+    expect: ["Virtual eXtensible Local Area Network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

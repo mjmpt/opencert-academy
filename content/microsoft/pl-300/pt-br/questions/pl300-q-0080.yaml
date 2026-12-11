@@ -1,0 +1,17 @@
+id: pl300-q-0080
+exam: pl-300
+lang: pt-br
+scenario: "Um contratado abriu conteúdo financeiro após o envio de um link de pasta para revisão rápida. A limpeza está começando."
+question: "Quais duas primeiras ações pertencem à limpeza? (Escolha duas.)"
+options:
+  - { id: a, text: "Revogar o link de pasta exposto" }
+  - { id: b, text: "Revisar papéis da área de trabalho e compartilhamentos de itens em busca de acesso não intencional" }
+  - { id: c, text: "Renomear o título do relatório" }
+  - { id: d, text: "Adicionar mais favoritos para o contratado" }
+  - { id: e, text: "Reescrever medidas para ocultar valores financeiros" }
+explanation:
+  correct: "Parar o caminho de exposição e auditar quem mais detém acesso não intencional vêm antes de mudanças cosméticas ou de medidas."
+  wrong:
+    c: "Renomear não muda quem pode alcançar o conteúdo."
+    d: "Favoritos não controlam o acesso do público."
+    e: "Reescritas de medidas não reparam caminhos de compartilhamento."

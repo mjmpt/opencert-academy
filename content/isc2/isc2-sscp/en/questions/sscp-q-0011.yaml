@@ -1,0 +1,31 @@
+id: sscp-q-0011
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Staff keep sharing passwords. One option buys advanced web filtering, another combines training and coaching with technical blocks on credential sharing paths and manager follow up."
+question: "Which selection best matches the failure mode?"
+options:
+  - { id: a, text: "Physical locks on the server room only" }
+  - { id: b, text: "Filtering alone, because tools fix people problems reliably" }
+  - { id: c, text: "People and process controls plus technical guardrails fitted to password sharing" }
+  - { id: d, text: "A policy statement with no training, tooling or follow up" }
+answer: [c]
+explanation:
+  correct: "Password sharing is a human and process failure reinforced by account design, so administrative controls plus technical guardrails fit best."
+  wrong:
+    a: "Server room locks do not address staff sharing account credentials."
+    b: "Filtering does not teach or prevent credential sharing inside legitimate systems."
+    d: "Policy alone rarely changes behaviour without training, guardrails and follow up."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

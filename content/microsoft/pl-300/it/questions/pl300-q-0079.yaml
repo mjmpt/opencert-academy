@@ -1,0 +1,16 @@
+id: pl300-q-0079
+exam: pl-300
+lang: it
+scenario: "I puri consumatori di report necessitano di report finanziari finiti. Non devono entrare nell'area di lavoro di sviluppo né vedere elementi in bozza."
+question: "Quale meccanismo di distribuzione si conviene? (Ne scelga uno.)"
+options:
+  - { id: a, text: "Ruolo Admin condiviso per comodità" }
+  - { id: b, text: "Ruolo Viewer di area di lavoro per ogni consumatore" }
+  - { id: c, text: "Un'app che pubblica gli elementi finiti al pubblico" }
+  - { id: d, text: "Un collegamento a cartella all'area di lavoro" }
+explanation:
+  correct: "Le app impacchettano elementi pubblicati curati per un pubblico senza concedere ingresso nell'area di lavoro né visibilità delle bozze."
+  wrong:
+    a: "I diritti Admin superano di molto le esigenze e i rischi dei consumatori."
+    b: "Viewer di area di lavoro vede tutto nel contenitore, incluse le bozze."
+    d: "I collegamenti a cartella espongono i contenuti dell'area di lavoro usati nello schema dell'incidente di condivisione."

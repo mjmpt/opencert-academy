@@ -1,0 +1,16 @@
+id: pl300-q-0059
+exam: pl-300
+lang: fr
+scenario: "Les utilisateurs citent un graphique comme des ventes en dollars unitaires alors que l'axe a été bâti à partir d'une mesure déjà divisée par 1000, sans unités dans le titre."
+question: "Quelle conception préventive est la meilleure ? (Choisissez une réponse.)"
+options:
+  - { id: a, text: "Trier par ordre décroissant" }
+  - { id: b, text: "Ajouter plus de couleurs au graphique" }
+  - { id: c, text: "Nommer la mesure et le titre avec des unités telles que Ventes en milliers d'USD" }
+  - { id: d, text: "Supprimer l'axe" }
+explanation:
+  correct: "Des unités intégrées aux noms de mesures et aux titres voyagent avec les exportations et les captures, en prévenant les lectures erronées d'échelle."
+  wrong:
+    a: "Le tri modifie l'ordre, et non l'interprétation des unités."
+    b: "Les couleurs ne communiquent pas l'échelle numérique."
+    d: "Supprimer l'axe retire la preuve dont les lecteurs ont besoin."

@@ -1,0 +1,35 @@
+id: j25-q-0005
+exam: oracle-1z0-831
+exam_version: "Java SE 25 (version/date of objectives not stated on the page)"
+objective_ids: [j25-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A report builder creates a page by repeatedly concatenating strings inside a loop over warning lines, and profiling shows most time spent copying the growing page."
+question: "Which change removes the repeated copying while producing identical text?"
+options:
+  - { id: a, text: "Store the page in a text block so concatenation happens at compile time" }
+  - { id: b, text: "Replace the == comparison with equals inside the loop" }
+  - { id: c, text: "Mark the page variable final so the compiler reuses one buffer" }
+  - { id: d, text: "Accumulate the lines in a StringBuilder inside the loop and call toString once after it" }
+answer: [d]
+explanation:
+  correct: "StringBuilder mutates one internal buffer through append operations, so the loop avoids creating a new String and copying all previous characters on every iteration. One final toString produces the finished page."
+  wrong:
+    a: "A text block is a String literal form for one fixed multi line value. Warning lines known only at runtime cannot be placed in it, and it does not change loop concatenation cost."
+    b: "The comparison operator choice affects correctness of tests, not the allocation cost of building the page. The copying comes from creating a new String on every concatenation."
+    c: "A final String variable still receives a brand new String object from every concatenation. Immutability means each plus expression allocates, regardless of the variable modifier."
+sources:
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html
+    title: "String (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["a sequence of characters", "immutable"]
+  - url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/StringBuilder.html
+    title: "StringBuilder (Java SE 25 API)"
+    checked: 2026-12-10
+    expect: ["mutable sequence of characters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

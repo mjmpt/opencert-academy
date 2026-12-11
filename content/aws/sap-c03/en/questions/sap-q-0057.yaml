@@ -1,0 +1,31 @@
+id: sap-q-0057
+exam: sap-c03
+exam_version: "exam guide for SAP-C03 (no version number or date shown on the guide pages read)"
+objective_ids: [sap-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A banking assistant must refuse investment advice it is not approved to give, redact personal identifiers in prompts and outputs, and ground answers in approved documents."
+question: "Which Bedrock capability enforces these policies outside the prompt?"
+options:
+  - { id: a, text: "Amazon Bedrock Guardrails with denied topics, sensitive information filters, content filters and a grounding checker" }
+  - { id: b, text: "A longer system prompt asking the model to behave" }
+  - { id: c, text: "Higher temperature settings on the model" }
+  - { id: d, text: "Storing prompts in a private S3 bucket" }
+answer: [a]
+explanation:
+  correct: "Guardrails apply denied topic, sensitive data, content and grounding policies as invocation controls, independent of prompt persuasion."
+  wrong:
+    b: "Prompt instructions alone can be talked around by user input."
+    c: "Temperature changes randomness, not policy enforcement."
+    d: "Private prompt storage does not filter input or output content."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+    title: "Amazon Bedrock Guardrails (AWS)"
+    checked: 2026-12-10
+    expect: ["guardrails"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

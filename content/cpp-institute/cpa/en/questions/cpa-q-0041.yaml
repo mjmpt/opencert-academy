@@ -1,0 +1,31 @@
+id: cpa-q-0041
+exam: cpa
+exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+objective_ids: [cpa-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A typed helper has a loop that may run zero times before its closing brace."
+question: "What is the defect in a non void function whose only return sits inside that possibly zero-trip loop?"
+options:
+  - { id: a, text: "No defect, the return type supplies a default" }
+  - { id: b, text: "Control can fall off the end without returning, which is undefined behaviour when the caller uses the result" }
+  - { id: c, text: "The loop runs at least once by rule" }
+  - { id: d, text: "The caller receives zero from the return type" }
+answer: [b]
+explanation:
+  correct: "A zero-trip path reaches the closing brace with no return, breaking the typed function contract."
+  wrong:
+    a: "A declared return type promises a delivered value on every completing path; it does not supply one automatically, apart from main."
+    c: "While and for loops may run zero times when the first test is false."
+    d: "Zero delivery at fall through is the special main rule, not a general typed function rule."
+sources:
+  - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
+    title: "Functions (Microsoft Learn)"
+    checked: 2026-12-10
+    expect: ["A function is a block of code", "parameter list"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

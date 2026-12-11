@@ -1,0 +1,31 @@
+id: sscp-q-0026
+exam: isc2-sscp
+exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)"
+objective_ids: [sscp-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A phishing simulation is introduced. Managers propose publishing the names of every employee who clicks."
+question: "Which approach best improves reporting over time?"
+options:
+  - { id: a, text: "Stop simulations because any click is shameful" }
+  - { id: b, text: "Count only course logins as the success metric" }
+  - { id: c, text: "Publish clicker names to create pressure" }
+  - { id: d, text: "Coach privately, praise fast reporters, and use anonymised local examples" }
+answer: [d]
+explanation:
+  correct: "Private coaching plus recognition for reporting builds reporting behaviour, while public shame teaches concealment."
+  wrong:
+    a: "Simulations with fair handling provide useful behavioural evidence."
+    b: "Logins measure exposure, not reporting speed or repeat behaviour."
+    c: "Public naming discourages honest reporting and hides future clicks."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)"
+    checked: 2026-12-10
+    expect: ["Security and Privacy Controls for Information Systems and Organizations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

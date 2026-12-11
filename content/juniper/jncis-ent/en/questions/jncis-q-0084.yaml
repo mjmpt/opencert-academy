@@ -1,0 +1,39 @@
+id: jncis-q-0084
+exam: jncis-ent
+exam_version: "Junos 23.1 (software version listed on the page); news list shows a JNCIS-ENT exam update on 2026-04-13"
+objective_ids: [ent-9.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A design enables graceful restart for OSPF and also configures nonstop-routing for the same protocol. Junos refuses the commit."
+question: "Why does Junos reject the combination?"
+options:
+  - { id: a, text: "Both features need different license tiers" }
+  - { id: b, text: "NSR requires a Virtual Chassis and OSPF forbids it" }
+  - { id: c, text: "Commit check only allows one protocol per router" }
+  - { id: d, text: "Graceful restart requires helpers, while NSR expects no protocol restart; the models conflict per protocol" }
+answer: [d]
+explanation:
+  correct: "Graceful restart restarts the protocol process with neighbour helper resend. NSR keeps rpd running on both Routing Engines with synchronised adjacencies and no restart. Junos treats them as mutually exclusive for a protocol and rejects the conflicting commit."
+  wrong:
+    a: "The rejection is a model conflict in configuration logic, not a licensing statement."
+    b: "NSR support varies by platform, but the stated refusal follows the restart model conflict."
+    c: "Routers run many protocols together; the ban is per protocol model overlap."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/gres-understanding.html
+    title: "Understanding Graceful Routing Switchover (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Graceful Routing Switchover"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/nonstop-active-routing-understanding.html
+    title: "Understanding Nonstop Active Routing (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Nonstop Active Routing"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/concept/high-availability-features-in-junos-introducing.html
+    title: "Understanding High Availability Features on Juniper Networks Routers (Juniper Networks)"
+    checked: 2026-12-10
+    expect: ["Graceful restart"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
