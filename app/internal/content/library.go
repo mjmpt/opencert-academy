@@ -365,7 +365,7 @@ func loadLesson(path string, md goldmark.Markdown) (*Lesson, error) {
 	if err := md.Convert(body, &buf); err != nil {
 		return nil, err
 	}
-	l.HTML = template.HTML(buf.String()) // #nosec G203 -- goldmark output in safe mode, see above
+	l.HTML = template.HTML(calloutSections(buf.String())) // #nosec G203 -- goldmark output in safe mode, see above
 	l.Minutes = readingMinutes(string(body))
 	return l, nil
 }
@@ -453,6 +453,57 @@ func leadingNum(s string) (int, string) {
 		i++
 	}
 	return n, s[i:]
+}
+
+// calloutSections wraps the first lesson section (the scenario) and the
+// fifth (the exam focus) in a callout div, so the two parts a reader scans
+// for stand apart from the prose. Sections are counted by h2 headings, not
+// matched by text, because the headings are translated. The depth standard
+// fixes the order: Scenario, What you need to know, How it works in
+// practice, Common pitfalls, Exam focus, Summary. HTML without five h2
+// headings is returned unchanged.
+func calloutSections(html string) string {
+	var starts []int
+	for i := 0; i < len(html); {
+		j := strings.Index(html[i:], "<h2")
+		if j < 0 {
+			break
+		}
+		at := i + j
+		// A heading tag continues with a space, ">" or a newline after "<h2".
+		if at+3 < len(html) {
+			c := html[at+3]
+			if c == ' ' || c == '>' || c == '\n' || c == '\t' {
+				starts = append(starts, at)
+				i = at + 3
+				continue
+			}
+		}
+		i = at + 3
+	}
+	if len(starts) < 5 {
+		return html
+	}
+	wrap := func(at int, class string) {
+		end := len(html)
+		for _, s := range starts {
+			if s > at {
+				end = s
+				break
+			}
+		}
+		html = html[:at] + `<div class="` + class + `">` + html[at:end] + "</div>" + html[end:]
+		// Starts after the wrapped section shift by the added markup length.
+		delta := len(class) + len(`<div class=""></div>`)
+		for k, s := range starts {
+			if s > at {
+				starts[k] = s + delta
+			}
+		}
+	}
+	wrap(starts[4], "callout-exam")
+	wrap(starts[0], "callout-scenario")
+	return html
 }
 
 // Markdown returns the renderer for lessons and intros. Table alignment

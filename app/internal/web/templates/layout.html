@@ -32,7 +32,7 @@
       {{if or .User .Static}}<a href="{{.L "/my/"}}">{{.T "nav.my"}}</a>{{else}}<a href="{{.L "/about/"}}">{{.T "footer.about"}}</a>{{end}}
       <a class="nav-search" href="{{if .Repo}}{{.Repo}}{{else}}https://github.com/mjmpt/opencert-academy{{end}}" rel="noopener noreferrer" target="_blank" aria-label="GitHub" title="GitHub">{{template "icon" "github"}}<span class="nav-search-l">GitHub</span></a>
       {{if .Support}}<a class="nav-donate" href="{{.L "/support/"}}" aria-label="{{.T "nav.donate"}}" title="{{.T "nav.donate"}}">{{template "icon" "coffee"}}<span>{{.T "nav.donate"}}</span></a>{{end}}
-      <a class="nav-search" href="{{.L "/search/"}}" aria-label="{{.T "nav.search"}}" title="{{.T "nav.search"}}">{{template "icon" "search"}}<span class="nav-search-l">{{.T "nav.search"}}</span></a>
+      <a class="nav-search" href="{{.L "/search/"}}" aria-label="{{.T "nav.search"}}" title="{{.T "nav.search"}}">{{template "icon" "search"}}<span class="nav-search-l">{{.T "nav.search"}}</span><span class="navkbd" aria-hidden="true"><span class="kbd">/</span><span class="kbd">Ctrl K</span></span></a>
       {{if not (or .Local .Static)}}<a href="{{.L "/contact/"}}">{{.T "nav.contact"}}</a>{{end}}
       <span class="nav-sep"></span>
       {{if .Static}}
@@ -116,6 +116,20 @@
     <button type="button" class="btn ghost small" data-support-later>{{.T "support.later"}}</button>
   </div>
 </aside>
+{{end}}
+{{if .Palette}}<div class="palette" data-palette hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="{{.T "palette.label"}}">
+    <form method="get" action="{{.L "/search/"}}" role="search" data-palette-form>
+      {{template "icon" "search"}}
+      <label class="sr-only" for="palette-input">{{.T "palette.label"}}</label>
+      <input class="palette-input" id="palette-input" type="search" name="q" maxlength="80" placeholder="{{.T "palette.placeholder"}}" autocomplete="off" data-palette-input>
+      <span class="kbd" aria-hidden="true">esc</span>
+    </form>
+    <ul class="palette-results" data-palette-results>{{range .Palette}}<li><button type="button" data-pal-item data-href="{{$.L (print "/exams/" .ID "/")}}" data-pal-text="{{lower .Code}} {{lower .Name}} {{lower .Vendor}}" aria-selected="false"><span class="pc-code">{{.Code}}</span><span class="pc-name">{{.Name}}</span><span class="pc-vendor">{{.Vendor}}</span></button></li>{{end}}</ul>
+    <p class="palette-empty" data-palette-empty hidden>{{.T "palette.empty"}}</p>
+    <div class="palette-foot"><span><span class="kbd" aria-hidden="true">&#8593;&#8595;</span> {{.T "palette.move"}}</span><span><span class="kbd" aria-hidden="true">Enter</span> {{.T "palette.open"}}</span><span><span class="kbd" aria-hidden="true">/</span> <span class="kbd" aria-hidden="true">Ctrl K</span> {{.T "palette.anywhere"}}</span></div>
+  </div>
+</div>
 {{end}}
 {{if .Static}}<template id="tpl-icons"><span data-i="check">{{template "icon" "check"}}</span><span data-i="play">{{template "icon" "play"}}</span><span data-i="timer">{{template "icon" "timer"}}</span><span data-i="target">{{template "icon" "target"}}</span><span data-i="back">{{template "icon" "back"}}</span><span data-i="arrow">{{template "icon" "arrow"}}</span></template>{{end}}
 </body>

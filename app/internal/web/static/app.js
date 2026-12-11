@@ -216,6 +216,26 @@
       if (doneOut) doneOut.textContent = n + " / " + items.length;
     };
 
+    // Small celebration on a correct answer: colored dots burst from the
+    // question box. Skipped under reduced motion. Pure DOM, no assets.
+    var burst = function (host) {
+      if (!host || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var colors = ["#1d4ed8", "#0284c7", "#0d9488", "#15803d"];
+      for (var bi = 0; bi < 14; bi++) {
+        var bit = document.createElement("span");
+        bit.className = "burst-bit";
+        bit.setAttribute("aria-hidden", "true");
+        var ang = (Math.PI * 2 * bi) / 14, dist = 42 + Math.random() * 40;
+        bit.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+        bit.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+        bit.style.background = colors[bi % colors.length];
+        bit.style.left = "55%";
+        bit.style.top = "42%";
+        host.appendChild(bit);
+        window.setTimeout(function (el) { el.remove(); }, 800, bit);
+      }
+    };
+
     var reveal = function (k) {
       var it = items[k], d = it.querySelector("[data-reveal]");
       shown[ids[k]] = 1;
@@ -230,6 +250,7 @@
         line.textContent = v ? tRight : tWrong;
         line.className = "verdict-line " + (v ? "ok" : "bad");
       }
+      if (v === true) burst(it);
       if (k === cur) go(k, false);
       paint();
       save();
@@ -513,9 +534,12 @@
   if (vgroups) {
     var groups = Array.prototype.slice.call(vgroups.querySelectorAll(".vgroup"));
     var activeVendor = "all";
+    var activeLevel = "all";
+    var showingEl = document.querySelector("[data-showing]");
     var filterCatalog = function () {
       var q = catInput ? catInput.value.trim().toLowerCase() : "";
       var terms = q ? q.split(/\s+/) : [];
+      var totalShown = 0;
       groups.forEach(function (g) {
         var slug = g.getAttribute("data-vendor") || g.id;
         if (activeVendor !== "all" && slug !== activeVendor) {
@@ -526,16 +550,22 @@
         var shown = 0;
         for (var i = 0; i < rows.length; i++) {
           var row = rows[i];
+          var band = row.getAttribute("data-level") || "intermediate";
           var hay = (row.textContent || "").toLowerCase();
-          var ok = true;
-          for (var j = 0; j < terms.length; j++) {
+          var ok = activeLevel === "all" || band === activeLevel;
+          for (var j = 0; ok && j < terms.length; j++) {
             if (hay.indexOf(terms[j]) < 0) { ok = false; break; }
           }
           row.hidden = !ok;
           if (ok) shown++;
         }
-        g.hidden = terms.length > 0 && shown === 0;
+        totalShown += shown;
+        g.hidden = shown === 0;
       });
+      if (showingEl) {
+        var tpl = showingEl.getAttribute("data-t-showing") || "%d";
+        showingEl.textContent = fmt(tpl, totalShown);
+      }
     };
     if (catInput) {
       catInput.addEventListener("input", filterCatalog);
@@ -556,6 +586,18 @@
           filterCatalog();
         });
       });
+      var ltabs = Array.prototype.slice.call(document.querySelectorAll("[data-lfilter]"));
+      ltabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activeLevel = tab.getAttribute("data-lfilter") || "all";
+          ltabs.forEach(function (t) {
+            var on = t === tab;
+            t.classList.toggle("is-active", on);
+            t.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          filterCatalog();
+        });
+      });
     }
   }
 
@@ -566,6 +608,8 @@
       var t = ev.target;
       if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
       ev.preventDefault();
+      var pal = document.querySelector("[data-palette]");
+      if (pal && pal._ocaOpen) { pal._ocaOpen(); return; }
       searchBox.focus();
       searchBox.select();
     });
@@ -602,5 +646,179 @@
         wrap.appendChild(btn);
       })(pres[pi]);
     }
+  }
+})();
+
+/* ---------- enhancement layer (2026-12-11): reveals, count-up,
+   spotlight, hero try-it question, search palette ----------
+   Progressive enhancement only: with this file gone, every page still
+   works. Reveal classes are added to below-fold elements only, so the
+   first screen never flashes and print stays readable. */
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var doc = document;
+
+  /* Scroll reveals: tag below-fold targets, reveal once on entry. */
+  var revealSel = ".section-head, .startcard, .pillar, .steps4 li, .card-grid > li, .faq details, [data-segbar], .pathline, .curr li, .kcbox, .callout-scenario, .callout-exam, .learn-box, .intro-box, .vgroup, .box, .trust .wrap > div";
+  var revealEls = Array.prototype.slice.call(doc.querySelectorAll(revealSel));
+  var vh = window.innerHeight || 800;
+  var below = revealEls.filter(function (el) { return el.getBoundingClientRect().top > vh * 0.92; });
+  below.forEach(function (el, i) {
+    el.classList.add("will-reveal");
+    el.style.setProperty("--d", (i % 4) * 70 + "ms");
+  });
+  if ("IntersectionObserver" in window && !reduced && below.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in-view"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    below.forEach(function (el) { io.observe(el); });
+  } else {
+    below.forEach(function (el) { el.classList.add("in-view"); });
+  }
+
+  /* Count-up for hero statistics. */
+  var counters = doc.querySelectorAll("[data-count]");
+  function countUp(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    var loc = doc.documentElement.lang || "en";
+    if (reduced) { el.textContent = target.toLocaleString(loc); return; }
+    var t0 = null, dur = 1100;
+    function tick(t) {
+      if (!t0) { t0 = t; }
+      var p = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString(loc);
+      if (p < 1) { requestAnimationFrame(tick); }
+    }
+    requestAnimationFrame(tick);
+  }
+  if (counters.length) {
+    if ("IntersectionObserver" in window) {
+      var co = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { countUp(en.target); co.unobserve(en.target); } });
+      }, { threshold: 0.4 });
+      counters.forEach(function (el) { co.observe(el); });
+    } else {
+      counters.forEach(countUp);
+    }
+  }
+
+  /* Spotlight glow follows the pointer on cards (fine pointers only). */
+  if (!reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    doc.querySelectorAll(".startcard, .pillar, .card-grid > li, .steps4 li").forEach(function (card) {
+      card.classList.add("spot");
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+        card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+      }, { passive: true });
+    });
+  }
+
+  /* Hero try-it question: instant feedback, same pattern as the sample. */
+  doc.querySelectorAll("[data-tryquiz]").forEach(function (box) {
+    var fb = box.querySelector("[data-tryfb]");
+    var tRight = box.getAttribute("data-t-right") || "";
+    var tWrong = box.getAttribute("data-t-wrong") || "";
+    box.querySelectorAll("[data-tryopt]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var right = btn.getAttribute("data-correct") === "1";
+        box.querySelectorAll("[data-tryopt]").forEach(function (b) {
+          b.disabled = true;
+          if (b.getAttribute("data-correct") === "1") { b.classList.add("is-right"); }
+        });
+        if (!right) { btn.classList.add("is-wrong"); }
+        if (fb) {
+          fb.textContent = right ? tRight : tWrong;
+          fb.className = "try-fb show " + (right ? "ok" : "no");
+        }
+      });
+    });
+  });
+
+  /* Search palette: items are server-rendered in layout.html, this code
+     only filters and navigates. "/" opens it (handled in the main script
+     above through _ocaOpen), Ctrl/Cmd+K toggles it anywhere. */
+  var pal = doc.querySelector("[data-palette]");
+  if (pal) {
+    var input = pal.querySelector("[data-palette-input]");
+    var form = pal.querySelector("[data-palette-form]");
+    var empty = pal.querySelector("[data-palette-empty]");
+    var items = Array.prototype.slice.call(pal.querySelectorAll("[data-pal-item]"));
+    var rows = items.map(function (b) { return b.closest("li"); });
+    var active = -1, lastFocus = null;
+    function visibleItems() {
+      return items.filter(function (b, i) { return rows[i] && !rows[i].hidden; });
+    }
+    function setActive(i) {
+      var vis = visibleItems();
+      if (!vis.length) { active = -1; return; }
+      active = Math.max(0, Math.min(vis.length - 1, i));
+      items.forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+      vis[active].setAttribute("aria-selected", "true");
+      vis[active].scrollIntoView({ block: "nearest" });
+    }
+    function applyFilter() {
+      var q = (input.value || "").trim().toLowerCase();
+      var terms = q ? q.split(/\s+/) : [];
+      var any = false;
+      items.forEach(function (b, i) {
+        var hay = b.getAttribute("data-pal-text") || "";
+        var ok = true;
+        terms.forEach(function (t) { if (hay.indexOf(t) < 0) { ok = false; } });
+        rows[i].hidden = !ok;
+        if (ok) { any = true; }
+      });
+      if (empty) { empty.hidden = any; }
+      setActive(0);
+    }
+    function go(btn) {
+      var href = btn.getAttribute("data-href");
+      if (href) { window.location.href = href; }
+    }
+    function openPal() {
+      lastFocus = doc.activeElement;
+      pal.hidden = false;
+      pal.classList.add("open");
+      input.value = "";
+      applyFilter();
+      input.focus();
+      input.select();
+    }
+    function closePal() {
+      pal.classList.remove("open");
+      pal.hidden = true;
+      if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+    }
+    pal._ocaOpen = openPal;
+    items.forEach(function (b) {
+      b.addEventListener("click", function () { go(b); });
+      b.addEventListener("pointermove", function () {
+        var vis = visibleItems();
+        var i = vis.indexOf(b);
+        if (i >= 0) { setActive(i); }
+      }, { passive: true });
+    });
+    if (input) { input.addEventListener("input", applyFilter); }
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        var vis = visibleItems();
+        if (vis.length && active >= 0) { e.preventDefault(); go(vis[active]); }
+      });
+    }
+    pal.addEventListener("click", function (e) { if (e.target === pal) { closePal(); } });
+    doc.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+        e.preventDefault();
+        if (pal.classList.contains("open")) { closePal(); } else { openPal(); }
+        return;
+      }
+      if (!pal.classList.contains("open")) { return; }
+      if (e.key === "Escape") { e.preventDefault(); closePal(); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+    });
   }
 })();

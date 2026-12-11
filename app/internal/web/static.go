@@ -111,6 +111,7 @@ var staticKeys = []string{
 	"static.offline_save", "static.offline_busy", "static.offline_done", "static.offline_fail",
 	"course.done_of", "course.continue", "course.start", "course.continue_with", "course.start_with",
 	"course.all_done", "course.all_done_p", "search.none", "theme.label",
+	"course.week_label", "course.week_goal", "home.card_pct",
 }
 
 // StaticI18n is the JSON of staticKeys for this page's language.

@@ -62,23 +62,20 @@ func TestLessonFallbackInRTL(t *testing.T) {
 	}
 }
 
-// The catalog and the course page list the languages a course is written in as
+// The catalog shows each course's languages as a compact pill (the full
+// list stays in the title attribute), and the course page lists them as
 // clickable switcher links.
 func TestCourseLanguagesShown(t *testing.T) {
 	e := newEnv(t, false)
 	c := e.client()
-	cases := []struct {
-		url  string
-		want string
-	}{
-		{"/fr/", `href="/setlang?to=en&amp;next=%2f" lang="en" dir="ltr">English</a>`},
-		{"/fr/exams/az-900/", `href="/setlang?to=en&amp;next=%2fexams%2faz-900%2f" lang="en" dir="ltr">English</a>`},
+	_, home := c.get("/fr/")
+	if !strings.Contains(home, `class="langpill"`) || !strings.Contains(home, `title="`) {
+		t.Error("/fr/: catalog language pill missing")
 	}
-	for _, tc := range cases {
-		_, body := c.get(tc.url)
-		if !strings.Contains(body, `class="clangs"`) || !strings.Contains(body, tc.want) {
-			t.Errorf("%s: clickable course language switcher missing %q", tc.url, tc.want)
-		}
+	_, body := c.get("/fr/exams/az-900/")
+	want := `href="/setlang?to=en&amp;next=%2fexams%2faz-900%2f" lang="en" dir="ltr">English</a>`
+	if !strings.Contains(body, `class="clangs"`) || !strings.Contains(body, want) {
+		t.Errorf("/fr/exams/az-900/: clickable course language switcher missing %q", want)
 	}
 	c.c.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 	resp, _ := c.get("/setlang?to=en&next=%2fexams%2faz-900%2f")
