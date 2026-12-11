@@ -10,18 +10,18 @@ lang: en
 scenario: "You initialize a C++17 structure partially using a braced initializer list when the structure has default member initializers."
 question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n\nstruct Config {\n    int port = 8080;\n    int retries = 3;\n    bool tls = true;\n};\n\nint main() {\n    Config cfg{9000};\n    std::cout << cfg.port << \" \" << cfg.retries << \" \" << cfg.tls << \"\\n\";\n    return 0;\n}\n```"
 options:
-  - { id: a, text: "9000 3 1" }
-  - { id: b, text: "9000 0 0" }
-  - { id: c, text: "8080 3 1" }
-  - { id: d, text: "Compilation error because fewer than three initializers were provided" }
+  - { id: a, text: "9000 0 0" }
+  - { id: b, text: "8080 3 1" }
+  - { id: c, text: "Compilation error because fewer than three initializers were provided" }
+  - { id: d, text: "9000 3 1" }
 answer:
-  - a
+  - d
 explanation:
   correct: "In C++17 aggregate initialization, 9000 overrides port, while retries and tls retain their default member initializers (3 and true, printed as 1)."
   wrong:
-    b: "Omitted trailing members are zero-initialized only when they have no default member initializers; here retries and tls have explicit defaults."
-    c: "9000 overrides the default member initializer of port (8080)."
-    d: "Providing fewer initializers than members is valid in aggregate initialization; only providing more initializers than members is an error."
+    a: "Omitted trailing members are zero-initialized only when they have no default member initializers; here retries and tls have explicit defaults."
+    b: "9000 overrides the default member initializer of port (8080)."
+    c: "Providing fewer initializers than members is valid in aggregate initialization; only providing more initializers than members is an error."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
     title: "struct (C++) | Microsoft Learn"

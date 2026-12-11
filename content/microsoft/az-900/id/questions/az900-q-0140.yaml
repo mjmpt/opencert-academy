@@ -4,13 +4,13 @@ lang: id
 scenario: "Sebuah perusahaan menjalankan beban kerja di Azure, AWS, dan datacenter sendiri serta menginginkan satu tampilan postur keamanan."
 question: "Manakah pernyataan yang benar tentang Defender for Cloud?"
 options:
-  - { id: a, text: "Layanan ini hanya bekerja di Azure" }
-  - { id: b, text: "Layanan ini dapat mencakup mesin Azure, AWS, Google Cloud, dan on-premises" }
-  - { id: c, text: "Layanan ini mengharuskan pemindahan semua beban kerja ke Azure" }
-  - { id: d, text: "Layanan ini hanya memantau biaya" }
+  - { id: a, text: "Layanan ini mengharuskan pemindahan semua beban kerja ke Azure" }
+  - { id: b, text: "Layanan ini hanya memantau biaya" }
+  - { id: c, text: "Layanan ini hanya bekerja di Azure" }
+  - { id: d, text: "Layanan ini dapat mencakup mesin Azure, AWS, Google Cloud, dan on-premises" }
 explanation:
   correct: "Defender for Cloud mendukung sumber daya multicloud dan hibrid, termasuk melalui Azure Arc."
   wrong:
-    a: "Layanan ini juga terhubung ke cloud lain."
-    c: "Tidak."
-    d: "Ini adalah layanan keamanan."
+    a: "Tidak."
+    b: "Ini adalah layanan keamanan."
+    c: "Layanan ini juga terhubung ke cloud lain."

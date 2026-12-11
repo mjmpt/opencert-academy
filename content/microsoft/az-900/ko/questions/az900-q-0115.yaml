@@ -6,11 +6,11 @@ question: "어떤 옵션이 적합합니까?"
 options:
   - { id: a, text: "LRS" }
   - { id: b, text: "ZRS" }
-  - { id: c, text: "GRS" }
-  - { id: d, text: "RA-GRS 또는 RA-GZRS" }
+  - { id: c, text: "RA-GRS 또는 RA-GZRS" }
+  - { id: d, text: "GRS" }
 explanation:
   correct: "읽기 액세스 지역 중복 옵션을 사용하면 언제든지 보조 리전에서 읽을 수 있습니다."
   wrong:
     a: "단일 데이터센터입니다."
     b: "단일 리전입니다."
-    c: "장애 조치 전에는 보조 리전에서 읽을 수 없습니다."
+    d: "장애 조치 전에는 보조 리전에서 읽을 수 없습니다."

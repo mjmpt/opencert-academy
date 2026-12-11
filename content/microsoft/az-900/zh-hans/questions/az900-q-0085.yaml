@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "团队使用 Azure SQL Database。"
 question: "哪项任务仍由团队负责？"
 options:
-  - { id: a, text: "安装数据库引擎更新" }
-  - { id: b, text: "更换故障磁盘" }
-  - { id: c, text: "修补服务器操作系统" }
-  - { id: d, text: "设计架构并控制谁可以访问数据" }
+  - { id: a, text: "设计架构并控制谁可以访问数据" }
+  - { id: b, text: "修补服务器操作系统" }
+  - { id: c, text: "更换故障磁盘" }
+  - { id: d, text: "安装数据库引擎更新" }
 explanation:
   correct: "在 PaaS 中，客户仍然拥有数据、访问权限和应用程序设计。"
   wrong:
-    a: "在 PaaS 中由 Azure 管理。"
     b: "提供商的工作。"
     c: "提供商的工作。"
+    d: "在 PaaS 中由 Azure 管理。"

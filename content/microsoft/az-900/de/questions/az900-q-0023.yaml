@@ -5,12 +5,12 @@ scenario: "Ein Administrator listet die Möglichkeiten auf, wie das Team mit Azu
 question: "Welchen Cloud-Vorteil veranschaulichen diese Tools?"
 options:
   - { id: a, text: "Verwaltung in der Cloud (Management in the cloud)" }
-  - { id: b, text: "Verwaltung der Cloud (Management of the cloud)" }
+  - { id: b, text: "Geoverteilung" }
   - { id: c, text: "Elastizität" }
-  - { id: d, text: "Geoverteilung" }
+  - { id: d, text: "Verwaltung der Cloud (Management of the cloud)" }
 explanation:
   correct: "Verwaltung in der Cloud (Management in the cloud) bezieht sich darauf, wie Sie mit Ihren Cloud-Ressourcen arbeiten: das Webportal, die Befehlszeile, APIs und PowerShell."
   wrong:
-    b: Verwaltung der Cloud (Management of the cloud) betrifft die Verwaltung der Ressourcen selbst, wie etwa Autoscaling, Vorlagen und Integritätsüberwachung.
+    b: Geoverteilung betrifft die Bereitstellung in mehreren Regionen, nicht die verwendeten Tools.
     c: Elastizität ist die automatische Skalierung bei Nachfrage, kein Satz von Verwaltungstools.
-    d: Geoverteilung betrifft die Bereitstellung in mehreren Regionen, nicht die verwendeten Tools.
+    d: Verwaltung der Cloud (Management of the cloud) betrifft die Verwaltung der Ressourcen selbst, wie etwa Autoscaling, Vorlagen und Integritätsüberwachung.

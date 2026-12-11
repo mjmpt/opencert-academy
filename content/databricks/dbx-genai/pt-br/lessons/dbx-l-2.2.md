@@ -3,7 +3,7 @@ id: dbx-l-2.2
 exam: dbx-genai
 lang: pt-br
 title: "Filtrar conteúdo irrelevante que degrada a qualidade do RAG"
-summary: "['Boilerplate polui embeddings, classificações, prompts e citações.', 'A repetição em todo o corpus identifica com segurança a maior parte das linhas removíveis.', 'Regras de admissão e filtros dentro do documento são camadas diferentes.', 'Registre padrões removidos e revise-os antes de confiar no filtro.', 'A redação do prompt não desfaz uma preparação que admitiu lixo.']"
+summary: "Boilerplate polui embeddings, classificações, prompts e citações. A repetição em todo o corpus identifica com segurança a maior parte das linhas removíveis. Regras de admissão e filtros dentro do documento são camadas diferentes. Registre padrões removidos e revise-os antes de confiar no filtro. A redação do prompt não desfaz uma preparação que admitiu lixo."
 ---
 ## Cenário
 

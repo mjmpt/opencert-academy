@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-7.4]
 lang: en
 title: "Central requisites and AP communication"
-summary: "['Cloud managed APs initiate outbound management sessions.', 'Address, gateway and DNS precede platform contact.', 'Time and certificates gate secure check in.', 'Claiming binds identity; site assignment applies policy.', 'Local SSID success does not prove manageability.']"
+summary: "Cloud managed APs initiate outbound management sessions. Address, gateway and DNS precede platform contact. Time and certificates gate secure check in. Claiming binds identity; site assignment applies policy. Local SSID success does not prove manageability."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc1035.txt

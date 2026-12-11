@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-6.5]
 lang: en
 title: "Network security appliances and services: firewall, IDS, IPS and proxies"
-summary: "['Firewalls enforce path policy, intrusion systems detect or block hostile patterns.', 'Proxies terminate and inspect application traffic at controlled points.', 'Appliances fail only safely when placement, bypass behaviour and updates are designed.', 'Rule sets need testing, tuning and ownership like software under change control.', 'Logging from appliances feeds monitoring but never replaces segmentation and patching.']"
+summary: "Firewalls enforce path policy, intrusion systems detect or block hostile patterns. Proxies terminate and inspect application traffic at controlled points. Appliances fail only safely when placement, bypass behaviour and updates are designed. Rule sets need testing, tuning and ownership like software under change control. Logging from appliances feeds monitoring but never replaces segmentation and patching."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final

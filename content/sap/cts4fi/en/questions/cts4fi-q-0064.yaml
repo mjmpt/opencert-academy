@@ -11,16 +11,16 @@ scenario: "A consultant reviews payment programme configuration scope before go 
 question: "Which area is NOT part of main payment programme configuration?"
 options:
   - { id: a, text: "Company code settings" }
-  - { id: b, text: "Payment methods and bank selection" }
-  - { id: c, text: "Depreciation areas and keys" }
-  - { id: d, text: "Forms for payment media per paying code" }
-answer: [c]
+  - { id: b, text: "Forms for payment media per paying code" }
+  - { id: c, text: "Payment methods and bank selection" }
+  - { id: d, text: "Depreciation areas and keys" }
+answer: [d]
 explanation:
   correct: "Depreciation configuration belongs to asset accounting, while payment areas cover codes, methods, banks, and forms."
   wrong:
     a: "Company code settings are a core payment configuration area."
-    b: "Methods and bank selection drive proposal generation."
-    d: "Payment forms define media output per paying code."
+    b: "Payment forms define media output per paying code."
+    c: "Methods and bank selection drive proposal generation."
 sources:
   - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
     title: "Configuring the Payment Program (SAP Learning)"

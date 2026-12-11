@@ -6,11 +6,11 @@ question: "¿Qué interpretación es correcta?"
 options:
   - { id: a, text: "La asociación tuvo éxito pero DHCP no asignó una dirección utilizable" }
   - { id: b, text: "Se ha demostrado que DNS está fallando" }
-  - { id: c, text: "La contraseña inalámbrica es incorrecta" }
-  - { id: d, text: "El certificado del servidor expiró" }
+  - { id: c, text: "El certificado del servidor expiró" }
+  - { id: d, text: "La contraseña inalámbrica es incorrecta" }
 explanation:
   correct: "Una dirección de respaldo 169.254 aparece después de la asociación Wi-Fi cuando falla la obtención de una concesión DHCP."
   wrong:
     b: "DNS no puede evaluarse hasta que exista una dirección real y una puerta de enlace."
-    c: "Una contraseña incorrecta normalmente bloquearía la asociación antes del direccionamiento de respaldo."
-    d: "El estado del certificado depende de que primero exista direccionamiento básico."
+    c: "El estado del certificado depende de que primero exista direccionamiento básico."
+    d: "Una contraseña incorrecta normalmente bloquearía la asociación antes del direccionamiento de respaldo."

@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une école a besoin d'une révocation sans fil par élève lorsqu'un élève quitte l'établissement. Une phrase secrète partagée obligerait à reconfigurer chaque appareil."
 question: "Quel mode répond à cette exigence ?"
 options:
-  - { id: a, text: "Le mode Enterprise avec authentification 802.1X par utilisateur" }
-  - { id: b, text: "WPA3 Personal avec phrase secrète partagée" }
-  - { id: c, text: "Réseau invité ouvert pour les élèves" }
-  - { id: d, text: "Ancien WPA avec phrase secrète partagée" }
+  - { id: a, text: "Réseau invité ouvert pour les élèves" }
+  - { id: b, text: "Ancien WPA avec phrase secrète partagée" }
+  - { id: c, text: "WPA3 Personal avec phrase secrète partagée" }
+  - { id: d, text: "Le mode Enterprise avec authentification 802.1X par utilisateur" }
 explanation:
   correct: "Les comptes 802.1X par utilisateur peuvent être révoqués individuellement sans renouveler un secret à l'échelle du réseau."
   wrong:
-    b: "Les modes à phrase secrète partagée révoquent tout le monde en même temps lorsque le secret change."
-    c: "Les réseaux ouverts n'offrent aucune authentification par utilisateur ni chiffrement de l'appartenance."
-    d: "Les anciens modes partagés posent le même problème de révocation avec une protection plus faible."
+    a: "Les réseaux ouverts n'offrent aucune authentification par utilisateur ni chiffrement de l'appartenance."
+    b: "Les anciens modes partagés posent le même problème de révocation avec une protection plus faible."
+    c: "Les modes à phrase secrète partagée révoquent tout le monde en même temps lorsque le secret change."

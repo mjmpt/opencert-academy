@@ -9,15 +9,15 @@ question: >
   Qual ferramenta a analista deve usar para escrever essa consulta?
 options:
   - { id: a, text: "Log Analytics, com uma consulta em Kusto Query Language (KQL)" }
-  - { id: b, text: "A calculadora de preços do Azure" }
+  - { id: b, text: "Azure Storage Explorer" }
   - { id: c, text: "Azure Service Health" }
-  - { id: d, text: "Azure Storage Explorer" }
+  - { id: d, text: "A calculadora de preços do Azure" }
 explanation:
   correct: >
     O Log Analytics é a ferramenta do portal do Azure para editar e executar
     consultas de log sobre os dados do Azure Monitor Logs. As consultas são escritas
     em KQL.
   wrong:
-    b: "A calculadora de preços estima custos. Ela não consulta logs."
+    b: "O Storage Explorer navega por contas de armazenamento. Ele não executa consultas de log."
     c: "O Service Health mostra incidentes do Azure, não os seus próprios eventos de entrada."
-    d: "O Storage Explorer navega por contas de armazenamento. Ele não executa consultas de log."
+    d: "A calculadora de preços estima custos. Ela não consulta logs."

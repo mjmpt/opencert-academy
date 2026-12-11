@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um caso de benefícios pressupunha 30 por cento de economia no tempo de tratamento. Nenhuma linha de base foi registrada no início do projeto, então a revisão pós-projeto não pode testar a afirmação."
 question: "Qual lição do ciclo de vida deve ser capturada? (Escolha uma.)"
 options:
-  - { id: a, text: "Linhas de base pertencem apenas a auditorias financeiras" }
-  - { id: b, text: "Projetos devem registrar linhas de base de resultados do serviço no início para que a operação ITIL e a melhoria contínua possam provar benefícios após a transferência" }
-  - { id: c, text: "Benefícios são presumidos, nunca medidos" }
+  - { id: a, text: "Projetos devem registrar linhas de base de resultados do serviço no início para que a operação ITIL e a melhoria contínua possam provar benefícios após a transferência" }
+  - { id: b, text: "Benefícios são presumidos, nunca medidos" }
+  - { id: c, text: "Linhas de base pertencem apenas a auditorias financeiras" }
   - { id: d, text: "O encerramento PRINCE2 substitui a revisão de benefícios" }
 explanation:
   correct: "A prova de benefícios precisa de uma linha de base anterior levada para a operação do serviço. Sem ela, opiniões de encerramento não podem se tornar evidência."
   wrong:
-    a: "Linhas de base são evidência de resultado para decisões contínuas de serviço, e não apenas artefatos de auditoria."
-    c: "Benefícios presumidos são como casos fracos sobrevivem. Medição é o corretivo."
+    b: "Benefícios presumidos são como casos fracos sobrevivem. Medição é o corretivo."
+    c: "Linhas de base são evidência de resultado para decisões contínuas de serviço, e não apenas artefatos de auditoria."
     d: "Encerramento transfere propriedade. A revisão de benefícios depois testa o caso."

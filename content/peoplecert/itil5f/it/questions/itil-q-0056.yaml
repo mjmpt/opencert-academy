@@ -4,13 +4,13 @@ lang: it
 scenario: "Una guida alle pratiche è adottata da una banca. I team locali vogliono un unico riferimento coerente per scopo, input, output, metriche e attività, allineato alla struttura ufficiale della guida."
 question: "Cosa fornisce la struttura della guida alle pratiche?"
 options:
-  - { id: a, text: "Un esame di certificazione" }
+  - { id: a, text: "Un sostituto della governance" }
   - { id: b, text: "Una definizione coerente della pratica: scopo, concetti chiave, input e output, ruoli, metriche e attività che l'adozione locale può adattare" }
-  - { id: c, text: "Un contratto con un fornitore" }
-  - { id: d, text: "Un sostituto della governance" }
+  - { id: c, text: "Un esame di certificazione" }
+  - { id: d, text: "Un contratto con un fornitore" }
 explanation:
   correct: "Le guide alle pratiche ITIL condividono una struttura così le organizzazioni possono adottare le pratiche in modo coerente e adattarle al contesto senza perdere le definizioni centrali."
   wrong:
-    a: "Le guide supportano apprendimento e adozione. Non sono esami (la certificazione è separata)."
-    c: "I contratti sono governati attraverso la gestione dei fornitori. Le guide definiscono la pratica stessa."
-    d: "La governance indirizza le pratiche. Le guide le descrivono."
+    a: "La governance indirizza le pratiche. Le guide le descrivono."
+    c: "Le guide supportano apprendimento e adozione. Non sono esami (la certificazione è separata)."
+    d: "I contratti sono governati attraverso la gestione dei fornitori. Le guide definiscono la pratica stessa."

@@ -3,7 +3,7 @@ id: sap-l-2.5b
 exam: sap-c03
 lang: pt-br
 title: "Governança de IA responsável: avaliação, monitoramento e supervisão humana para sistemas de ML"
-summary: "['Métricas de equidade pertencem ao lado das métricas de precisão na aprovação.', 'O monitoramento de deriva detecta mudanças do mundo que verificações de integridade perdem.', 'Superações são sinal de treinamento e evidência de governança, e não defeitos.', 'A pontuação em sombra prova um modelo candidato antes que ele decida.', 'A reprodutibilidade de decisões passadas exige modelos e dados versionados.']"
+summary: "Métricas de equidade pertencem ao lado das métricas de precisão na aprovação. O monitoramento de deriva detecta mudanças do mundo que verificações de integridade perdem. Superações são sinal de treinamento e evidência de governança, e não defeitos. A pontuação em sombra prova um modelo candidato antes que ele decida. A reprodutibilidade de decisões passadas exige modelos e dados versionados."
 ---
 
 ## Cenário

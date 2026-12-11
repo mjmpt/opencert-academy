@@ -9,16 +9,16 @@ lang: en
 scenario: "Payment services require recovery within four hours and data loss of at most fifteen minutes. The current nightly backup restore takes nine hours and is untested."
 question: "Which design meets the stated objectives?"
 options:
-  - { id: a, text: "Continue nightly backups and document faster intent" }
+  - { id: a, text: "Pilot light with backups copied weekly" }
   - { id: b, text: "Warm standby in the recovery Region with continuous data replication lag alarmed inside fifteen minutes, templated application tiers, and timed failover exercises" }
-  - { id: c, text: "Pilot light with backups copied weekly" }
+  - { id: c, text: "Continue nightly backups and document faster intent" }
   - { id: d, text: "Longer backup retention in the primary Region" }
 answer: [b]
 explanation:
   correct: "Warm standby deployed from templates with measured replication lag and exercised promotion can evidence a four hour recovery with fifteen minute data loss."
   wrong:
-    a: "Intent does not change a nine hour untested restore outcome."
-    c: "Weekly pilot light copies cannot bound data loss to fifteen minutes."
+    a: "Weekly pilot light copies cannot bound data loss to fifteen minutes."
+    c: "Intent does not change a nine hour untested restore outcome."
     d: "Retention length in the primary Region does not create recovery Region capability."
 sources:
   - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html

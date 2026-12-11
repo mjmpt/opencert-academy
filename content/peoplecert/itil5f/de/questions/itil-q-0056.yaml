@@ -4,13 +4,13 @@ lang: de
 scenario: "Eine Bank übernimmt einen Practice Guide. Lokale Teams wünschen eine konsistente Referenz für Zweck, Inputs, Outputs, Kennzahlen und Aktivitäten, ausgerichtet an der offiziellen Guide Struktur."
 question: "Was bietet die Struktur des Practice Guide?"
 options:
-  - { id: a, text: "Eine Zertifizierungsprüfung" }
+  - { id: a, text: "Einen Ersatz für Governance" }
   - { id: b, text: "Eine konsistente Definition der Practice: Zweck, Schlüsselkonzepte, Inputs und Outputs, Rollen, Kennzahlen und Aktivitäten, die die lokale Einführung anpassen kann" }
-  - { id: c, text: "Einen Lieferantenvertrag" }
-  - { id: d, text: "Einen Ersatz für Governance" }
+  - { id: c, text: "Eine Zertifizierungsprüfung" }
+  - { id: d, text: "Einen Lieferantenvertrag" }
 explanation:
   correct: "ITIL Practice Guides teilen eine Struktur, sodass Organisationen Practices konsistent einführen und an den Kontext anpassen können, ohne die Kerndefinitionen zu verlieren."
   wrong:
-    a: "Guides unterstützen Lernen und Einführung. Sie sind keine Prüfungen (Zertifizierung ist getrennt)."
-    c: "Verträge werden über das Lieferantenmanagement gesteuert. Guides definieren die Practice selbst."
-    d: "Governance steuert Practices. Guides beschreiben sie."
+    a: "Governance steuert Practices. Guides beschreiben sie."
+    c: "Guides unterstützen Lernen und Einführung. Sie sind keine Prüfungen (Zertifizierung ist getrennt)."
+    d: "Verträge werden über das Lieferantenmanagement gesteuert. Guides definieren die Practice selbst."

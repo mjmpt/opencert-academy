@@ -10,16 +10,16 @@ scenario: "A team adds network security groups to limit traffic between subnets.
 question: "Which defense-in-depth layer is this?"
 options:
   - { id: a, text: "Network" }
-  - { id: b, text: "Physical security" }
-  - { id: c, text: "Data" }
-  - { id: d, text: "Application" }
+  - { id: b, text: "Data" }
+  - { id: c, text: "Application" }
+  - { id: d, text: "Physical security" }
 answer: [a]
 explanation:
   correct: "The network layer limits communication between resources."
   wrong:
-    b: "Datacenter buildings."
-    c: "Protects the data itself."
-    d: "Secure code."
+    b: "Protects the data itself."
+    c: "Secure code."
+    d: "Datacenter buildings."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/
     title: "Describe Azure identity, access, and security (Microsoft Learn training module)"

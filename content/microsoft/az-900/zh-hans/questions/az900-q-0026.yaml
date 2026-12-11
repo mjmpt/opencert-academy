@@ -7,15 +7,15 @@ scenario: >
 question: >
   哪个选项可以在不使用链路的情况下以最短时间移动数据？
 options:
-  - { id: a, text: "通过互联网链路使用 AzCopy" }
-  - { id: b, text: "Azure Data Box" }
-  - { id: c, text: "Azure File Sync" }
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "通过互联网链路使用 AzCopy" }
+  - { id: c, text: "Azure Data Box" }
   - { id: d, text: "Azure Storage Explorer" }
 explanation:
   correct: >
     Azure Data Box 是运送给您的物理设备。您在本地复制数据并将其寄回，
     然后 Microsoft 将其加载到您的存储帐户中。它专为网络太慢时的大型数据集而设计。
   wrong:
-    a: AzCopy 是一个很好的工具，但在 100 Mbps 链路上，120 TB 需要几个月的时间并会占满线路。
-    c: Azure File Sync 保持文件服务器与 Azure Files 同步；它仍然通过网络发送数据。
+    a: Azure File Sync 保持文件服务器与 Azure Files 同步；它仍然通过网络发送数据。
+    b: AzCopy 是一个很好的工具，但在 100 Mbps 链路上，120 TB 需要几个月的时间并会占满线路。
     d: Storage Explorer 是一个图形工具，传输时也使用网络。

@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-1.10]
 lang: en
 title: "Traditional machine learning analyses in Python"
-summary: "['Traditional models learn from engineered features; tool choice follows data shape and question.', 'Text becomes features through spaCy annotations assembled and scaled with NumPy.', 'Leakage control governs features, splits, and preprocessing order.', 'Temporal splits and naive baselines keep performance claims honest.', 'The deliverable is an auditable notebook summary tied to an operational decision.']"
+summary: "Traditional models learn from engineered features; tool choice follows data shape and question. Text becomes features through spaCy annotations assembled and scaled with NumPy. Leakage control governs features, splits, and preprocessing order. Temporal splits and naive baselines keep performance claims honest. The deliverable is an auditable notebook summary tied to an operational decision."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/deeplearning/frameworks/

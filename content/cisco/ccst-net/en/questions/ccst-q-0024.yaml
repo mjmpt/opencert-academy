@@ -9,15 +9,15 @@ lang: en
 scenario: "A dual stack laptop must reach its IPv6 default gateway on the LAN and a remote IPv6 server."
 question: "Which two statements are correct? (Choose two.)"
 options:
-  - { id: a, text: "Next hop on the LAN is often a fe80 link local address resolved by neighbor discovery" }
-  - { id: b, text: "IPv6 uses broadcast for neighbor solicitation" }
+  - { id: a, text: "IPv6 uses broadcast for neighbor solicitation" }
+  - { id: b, text: "Router advertisements can supply prefixes for SLAAC" }
   - { id: c, text: "The loopback address is fe80::1" }
-  - { id: d, text: "Router advertisements can supply prefixes for SLAAC" }
-answer: [a, d]
+  - { id: d, text: "Next hop on the LAN is often a fe80 link local address resolved by neighbor discovery" }
+answer: [b, d]
 explanation:
   correct: "Link local next hops with neighbor discovery and router advertisement prefixes for SLAAC are both normal IPv6 behaviour."
   wrong:
-    b: "Neighbor discovery uses multicast groups, and IPv6 has no broadcast function."
+    a: "Neighbor discovery uses multicast groups, and IPv6 has no broadcast function."
     c: "Loopback in IPv6 is ::1, while fe80 addresses are link local."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc4861.txt

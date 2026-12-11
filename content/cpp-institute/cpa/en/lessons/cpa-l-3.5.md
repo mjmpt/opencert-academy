@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-3.5]
 lang: en
 title: "Implementing recursion with base cases and call stacks"
-summary: "['A recursive function calls itself with a smaller argument toward a base case.', 'Each call owns fresh parameters and locals on the call stack.', 'The base case stops the descent and returns without another recursive call.', 'Work after the recursive call runs during stack unwinding in reverse order.', 'Unbounded recursion exhausts the stack and must be prevented by input guarantees.']"
+summary: "A recursive function calls itself with a smaller argument toward a base case. Each call owns fresh parameters and locals on the call stack. The base case stops the descent and returns without another recursive call. Work after the recursive call runs during stack unwinding in reverse order. Unbounded recursion exhausts the stack and must be prevented by input guarantees."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

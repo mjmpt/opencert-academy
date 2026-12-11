@@ -10,16 +10,16 @@ lang: en
 scenario: "A digital product vendor sells a platform to a company. The company then offers that platform, staffed by its own people, to thousands of end customers as its service."
 question: "Which statement best separates provider and vendor here?"
 options:
-  - { id: a, text: "Vendor and provider are interchangeable terms" }
-  - { id: b, text: "The vendor supplies a product. The company becomes a service provider to its customers by combining that product with its own resources and capabilities" }
-  - { id: c, text: "The end customers are the service providers" }
+  - { id: a, text: "The end customers are the service providers" }
+  - { id: b, text: "Vendor and provider are interchangeable terms" }
+  - { id: c, text: "The vendor supplies a product. The company becomes a service provider to its customers by combining that product with its own resources and capabilities" }
   - { id: d, text: "The company is only a consumer, so it cannot provide services" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "A product vendor sells resources that support services. An organisation that combines products with its capabilities to serve consumers acts as the service provider."
   wrong:
-    a: "The terms name different positions in a relationship. One organisation can be consumer in one relationship and provider in another."
-    c: "End customers consume the service. They do not provide it."
+    a: "End customers consume the service. They do not provide it."
+    b: "The terms name different positions in a relationship. One organisation can be consumer in one relationship and provider in another."
     d: "Consumers of a vendor product routinely become providers to their own customers. That layering is normal."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154

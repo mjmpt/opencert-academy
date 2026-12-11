@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.10]
 lang: en
 title: "Measuring Vector Search configuration trade-offs in a working session"
-summary: "['Configuration debates end with controlled measurement sessions.', 'One variable at a time keeps effects attributable.', 'Quality, latency, and payload are reported together per setting.', 'Workload classes receive separate budgets and percentile figures.', 'Decisions carry metrics and revisit triggers for changing facts.']"
+summary: "Configuration debates end with controlled measurement sessions. One variable at a time keeps effects attributable. Quality, latency, and payload are reported together per setting. Workload classes receive separate budgets and percentile figures. Decisions carry metrics and revisit triggers for changing facts."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality

@@ -5,13 +5,13 @@ lang: fr
 scenario: "La direction propose de retirer l'amélioration continue du schéma du système de valeur pour gagner de la place, en arguant que les projets traitent déjà l'apprentissage."
 question: "Pourquoi le retrait est-il faux ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Les schémas ne peuvent jamais changer" }
+  - { id: a, text: "Le système de valeur est seulement la chaîne de valeur renommée" }
   - { id: b, text: "L'amélioration continue est une composante permanente qui renvoie l'apprentissage vers la gouvernance, les activités de la chaîne et les pratiques. Les projets seuls ne peuvent pas porter cette boucle" }
-  - { id: c, text: "L'amélioration est seulement une responsabilité des fournisseurs" }
-  - { id: d, text: "Le système de valeur est seulement la chaîne de valeur renommée" }
+  - { id: c, text: "Les schémas ne peuvent jamais changer" }
+  - { id: d, text: "L'amélioration est seulement une responsabilité des fournisseurs" }
 explanation:
   correct: "L'amélioration continue garde chaque composante en apprentissage à partir de la preuve, y compris après la clôture des projets. La retirer brise l'apprentissage organisationnel."
   wrong:
-    a: "L'enjeu est la fonction, et non la conservation graphique. Une boucle d'apprentissage permanente a besoin d'un domicile permanent."
-    c: "L'amélioration est l'affaire de tout le monde à l'intérieur du système du fournisseur, coordonnée par des responsables."
-    d: "La chaîne de valeur est une composante parmi cinq. Le système est plus large."
+    a: "La chaîne de valeur est une composante parmi cinq. Le système est plus large."
+    c: "L'enjeu est la fonction, et non la conservation graphique. Une boucle d'apprentissage permanente a besoin d'un domicile permanent."
+    d: "L'amélioration est l'affaire de tout le monde à l'intérieur du système du fournisseur, coordonnée par des responsables."

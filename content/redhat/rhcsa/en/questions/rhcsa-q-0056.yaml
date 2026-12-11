@@ -10,16 +10,16 @@ lang: en
 scenario: "A post-maintenance boot must prove persistent mounts."
 question: "Which two verifications best prove boot persistence? (Select two.)"
 options:
-  - { id: a, text: "findmnt --verify syntax checking before reboot" }
-  - { id: b, text: "A real reboot followed by findmnt and swapon --show inspection" }
-  - { id: c, text: "mount -a success in the current session alone" }
-  - { id: d, text: "Reading the old fstab from memory" }
-answer: [a, b]
+  - { id: a, text: "mount -a success in the current session alone" }
+  - { id: b, text: "Reading the old fstab from memory" }
+  - { id: c, text: "findmnt --verify syntax checking before reboot" }
+  - { id: d, text: "A real reboot followed by findmnt and swapon --show inspection" }
+answer: [c, d]
 explanation:
   correct: "Pre-boot verification plus post-reboot runtime proof is the persistence discipline. Current-session mounts prove runtime only."
   wrong:
-    c: "mount -a proves syntax and runtime. Boot ordering remains unproven."
-    d: "Memory is not a verification source."
+    a: "mount -a proves syntax and runtime. Boot ordering remains unproven."
+    b: "Memory is not a verification source."
 sources:
   - url: https://man7.org/linux/man-pages/man5/fstab.5.html
     title: "fstab manual page (man7.org)"

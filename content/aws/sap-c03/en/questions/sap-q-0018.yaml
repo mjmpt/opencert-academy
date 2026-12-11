@@ -10,16 +10,16 @@ scenario: "Plant operators and office staff need one sign in with MFA for AWS ac
 question: "Which identity design is correct?"
 options:
   - { id: a, text: "Create one IAM user per person per account with keys stored on the factory server" }
-  - { id: b, text: "Federate people through IAM Identity Center connected to the corporate provider, and give the factory application an IAM role with temporary credentials" }
-  - { id: c, text: "Share the account root credentials with plant operators" }
-  - { id: d, text: "Disable MFA for factory accounts because the network is private" }
-answer: [b]
+  - { id: b, text: "Disable MFA for factory accounts because the network is private" }
+  - { id: c, text: "Federate people through IAM Identity Center connected to the corporate provider, and give the factory application an IAM role with temporary credentials" }
+  - { id: d, text: "Share the account root credentials with plant operators" }
+answer: [c]
 explanation:
   correct: "Identity Center federation gives central MFA backed human access, and workload roles provide temporary credentials without long lived keys on premises."
   wrong:
     a: "Per account keys multiply credential sprawl and leak risk."
-    c: "Root sharing destroys accountability and grants unrestricted access."
-    d: "Private networks do not replace MFA for human access."
+    b: "Private networks do not replace MFA for human access."
+    d: "Root sharing destroys accountability and grants unrestricted access."
 sources:
   - url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
     title: "What is IAM Identity Center (AWS)"

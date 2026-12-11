@@ -5,12 +5,12 @@ scenario: "Las facturas llegan como imágenes escaneadas. El personal de contabi
 question: "¿Qué servicio administrado y patrón encajan en este requisito?"
 options:
   - { id: a, text: "Amazon Comprehend para detectar sentimiento en los archivos de imagen escaneados" }
-  - { id: b, text: "Un endpoint personalizado de SageMaker entrenado desde cero con imágenes de facturas por el equipo financiero" }
-  - { id: c, text: "Amazon Textract analyze-document con funciones FORMS y TABLES, guardando salidas y enrutando campos de baja confianza a revisión" }
-  - { id: d, text: "Amazon Rekognition para detectar rostros en los escaneos de facturas" }
+  - { id: b, text: "Amazon Rekognition para detectar rostros en los escaneos de facturas" }
+  - { id: c, text: "Un endpoint personalizado de SageMaker entrenado desde cero con imágenes de facturas por el equipo financiero" }
+  - { id: d, text: "Amazon Textract analyze-document con funciones FORMS y TABLES, guardando salidas y enrutando campos de baja confianza a revisión" }
 explanation:
   correct: "Textract extrae pares clave valor y tablas de documentos, y una cola de revisión enrutada por confianza gestiona los campos inciertos sin construir un modelo."
   wrong:
     a: "Comprehend analiza sentimiento y entidades en texto, no la extracción de formatos de documentos escaneados."
-    b: "Entrenar un modelo personalizado es innecesario cuando un servicio administrado de extracción de documentos coincide con la tarea."
-    d: "Rekognition analiza imágenes y escenas de video, no campos de formularios ni tablas de facturas."
+    b: "Rekognition analiza imágenes y escenas de video, no campos de formularios ni tablas de facturas."
+    c: "Entrenar un modelo personalizado es innecesario cuando un servicio administrado de extracción de documentos coincide con la tarea."

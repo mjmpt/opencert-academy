@@ -12,15 +12,15 @@ question: "Why did value fall while features and levels rose?"
 options:
   - { id: a, text: "Value always rises with features and levels" }
   - { id: b, text: "Value is co-created as experienced. Poor experience and weak warranty (remember outages) reduce value even when utility grows" }
-  - { id: c, text: "Users who avoid a service still co-create full value" }
-  - { id: d, text: "Trust and experience are marketing concerns outside value" }
+  - { id: c, text: "Trust and experience are marketing concerns outside value" }
+  - { id: d, text: "Users who avoid a service still co-create full value" }
 answer: [b]
 explanation:
   correct: "Value co-creation depends on experienced outcomes, utility, warranty, experience, and trust. Confusing design and outages can outweigh added features."
   wrong:
     a: "More features can even reduce value when they complicate the outcome consumers want."
-    c: "Avoidance signals that co-creation has broken down. Consumers vote with their behaviour."
-    d: "Experience and trust are core value components in ITIL (Version 5), not decoration."
+    c: "Experience and trust are core value components in ITIL (Version 5), not decoration."
+    d: "Avoidance signals that co-creation has broken down. Consumers vote with their behaviour."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

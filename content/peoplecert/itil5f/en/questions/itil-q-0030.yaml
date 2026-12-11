@@ -11,16 +11,16 @@ scenario: "Discovery produces a rich insight report, but design starts from a ve
 question: "Which lifecycle discipline was broken?"
 options:
   - { id: a, text: "Discover outputs must inform design. Skipping that link solves assumed problems instead of discovered outcomes" }
-  - { id: b, text: "Build should always precede discover" }
-  - { id: c, text: "Design quality is independent of discovery findings" }
-  - { id: d, text: "User reports are irrelevant to lifecycle activities" }
+  - { id: b, text: "Design quality is independent of discovery findings" }
+  - { id: c, text: "User reports are irrelevant to lifecycle activities" }
+  - { id: d, text: "Build should always precede discover" }
 answer: [a]
 explanation:
   correct: "Discover feeds design. When the link breaks, effort targets invented problems and outcomes disappoint."
   wrong:
-    b: "Building before understanding demand inverts the lifecycle logic."
-    c: "Design depends on discovered evidence, even though activities iterate."
-    d: "User evidence is central input to discovery and design."
+    b: "Design depends on discovered evidence, even though activities iterate."
+    c: "User evidence is central input to discovery and design."
+    d: "Building before understanding demand inverts the lifecycle logic."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

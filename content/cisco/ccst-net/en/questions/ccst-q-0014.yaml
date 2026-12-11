@@ -9,16 +9,16 @@ lang: en
 scenario: "A firewall permits port 443 and blocks port 80. A user reports that an internal plain web page times out while the secure portal works."
 question: "Which protocol pairing explains the symptom?"
 options:
-  - { id: a, text: "HTTP on port 80 is blocked while HTTPS on port 443 is permitted" }
-  - { id: b, text: "HTTPS uses UDP port 69" }
-  - { id: c, text: "HTTP encrypts with certificates by default" }
+  - { id: a, text: "HTTPS uses UDP port 69" }
+  - { id: b, text: "HTTP encrypts with certificates by default" }
+  - { id: c, text: "HTTP on port 80 is blocked while HTTPS on port 443 is permitted" }
   - { id: d, text: "Port 443 is the NTP service" }
-answer: [a]
+answer: [c]
 explanation:
   correct: "Plain HTTP uses TCP port 80 and HTTPS uses TCP port 443 with TLS, matching the permit and block pattern."
   wrong:
-    b: "HTTPS runs over TCP, and UDP port 69 belongs to TFTP."
-    c: "Plain HTTP carries no TLS certificate encryption."
+    a: "HTTPS runs over TCP, and UDP port 69 belongs to TFTP."
+    b: "Plain HTTP carries no TLS certificate encryption."
     d: "NTP uses UDP port 123."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc9110.txt

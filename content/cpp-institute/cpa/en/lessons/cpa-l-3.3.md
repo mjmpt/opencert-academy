@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-3.3]
 lang: en
 title: "Function overloading and default parameter values"
-summary: "['Overloaded functions share a name and differ by parameter type list.', 'Overload resolution uses argument count and conversions, never the return type alone.', 'Default arguments fill omitted trailing parameters at the call site.', 'Defaults are written once in a visible declaration and never repeated in the definition.', 'Ambiguous calls with no best match are compile errors.']"
+summary: "Overloaded functions share a name and differ by parameter type list. Overload resolution uses argument count and conversions, never the return type alone. Default arguments fill omitted trailing parameters at the call site. Defaults are written once in a visible declaration and never repeated in the definition. Ambiguous calls with no best match are compile errors."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

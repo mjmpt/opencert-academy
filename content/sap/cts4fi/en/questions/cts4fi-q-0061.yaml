@@ -11,15 +11,15 @@ scenario: "Payments keep selecting a closed bank account."
 question: "Which configuration layer ranks live accounts first?"
 options:
   - { id: a, text: "Vendor master payment terms" }
-  - { id: b, text: "Bank determination per company code, payment method, and currency" }
-  - { id: c, text: "Asset class account determination" }
+  - { id: b, text: "Asset class account determination" }
+  - { id: c, text: "Bank determination per company code, payment method, and currency" }
   - { id: d, text: "Value adjustment key assignment" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Bank determination ranks house bank accounts so proposals choose active origins by method and currency."
   wrong:
     a: "Terms govern due dates and discounts."
-    c: "Asset determination routes capitalisation postings."
+    b: "Asset determination routes capitalisation postings."
     d: "Valuation keys enrol receivable adjustments."
 sources:
   - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program

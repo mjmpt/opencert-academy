@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-3.1]
 lang: en
 title: "Designing around AWS pricing models for compute: On-Demand, Reserved, Savings Plans and Spot"
-summary: "['On-Demand buys flexibility, commitments buy discounted baselines.', 'Spot is only safe where interruption is designed for.', 'Savings Plans commit dollars of compute, Reserved Instances commit shapes.', 'Rightsizing must precede commitment or discounts lock in waste.', 'Coverage and waste are recurring governance metrics.']"
+summary: "On-Demand buys flexibility, commitments buy discounted baselines. Spot is only safe where interruption is designed for. Savings Plans commit dollars of compute, Reserved Instances commit shapes. Rightsizing must precede commitment or discounts lock in waste. Coverage and waste are recurring governance metrics."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html

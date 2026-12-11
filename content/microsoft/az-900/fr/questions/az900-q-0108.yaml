@@ -3,14 +3,14 @@ exam: az-900
 lang: fr
 scenario: "Une machine virtuelle a été supprimée, mais les coûts continuent d'apparaître sur la facture."
 options:
-  - { id: a, text: "Les machines virtuelles supprimées continuent d'être facturées pendant 30 jours" }
-  - { id: b, text: "La région facture des frais" }
-  - { id: c, text: "Les ressources associées telles que les disques gérés ou l'adresse IP publique n'ont pas été supprimées" }
-  - { id: d, text: "L'abonnement a été mis à niveau" }
+  - { id: a, text: "La région facture des frais" }
+  - { id: b, text: "Les machines virtuelles supprimées continuent d'être facturées pendant 30 jours" }
+  - { id: c, text: "L'abonnement a été mis à niveau" }
+  - { id: d, text: "Les ressources associées telles que les disques gérés ou l'adresse IP publique n'ont pas été supprimées" }
 question: "Quelle est la cause la plus probable ?"
 explanation:
   correct: "Les disques, les adresses IP et d'autres ressources de machine virtuelle sont distincts et continuent d'être facturés tant qu'ils ne sont pas supprimés."
   wrong:
-    a: "Ce n'est pas ainsi que fonctionne la facturation des machines virtuelle."
-    b: "Cela n'existe pas."
-    d: "Sans rapport."
+    a: "Cela n'existe pas."
+    b: "Ce n'est pas ainsi que fonctionne la facturation des machines virtuelle."
+    c: "Sans rapport."

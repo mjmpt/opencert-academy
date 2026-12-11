@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-3.1]
 lang: en
 title: "Risk management: assessment, treatment and acceptance"
-summary: "['Risk management identifies threats and vulnerabilities, then ranks them by likelihood and impact.', 'Treatment options are mitigation, transfer, avoidance and acceptance, chosen per risk.', 'Qualitative ranking suits judgement calls, while quantitative estimates support cost decisions.', 'Residual risk after treatment needs a named owner and periodic review.', 'Risk registers keep threats, controls, owners and review dates in one living record.']"
+summary: "Risk management identifies threats and vulnerabilities, then ranks them by likelihood and impact. Treatment options are mitigation, transfer, avoidance and acceptance, chosen per risk. Qualitative ranking suits judgement calls, while quantitative estimates support cost decisions. Residual risk after treatment needs a named owner and periodic review. Risk registers keep threats, controls, owners and review dates in one living record."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final

@@ -10,15 +10,15 @@ scenario: "A cleanup sequence releases a scalar and an array block, resets both 
 question: "What do the two null tests print after delete single; single = nullptr; delete[] block; block = nullptr;?"
 options:
   - { id: a, text: "0 and 0" }
-  - { id: b, text: "1 and 1" }
-  - { id: c, text: "A compile error for deleting then testing" }
+  - { id: b, text: "A compile error for deleting then testing" }
+  - { id: c, text: "1 and 1" }
   - { id: d, text: "Dangling values are printed" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Each reset assigns the null value after its matching release, so single == nullptr and block == nullptr both print 1."
   wrong:
     a: "Both handles were reset to nullptr after release, so both equality tests with nullptr are true, not false."
-    c: "Assignment of nullptr to a pointer variable after delete is well formed and is the standard reset discipline."
+    b: "Assignment of nullptr to a pointer variable after delete is well formed and is the standard reset discipline."
     d: "No address value is printed, and the reset handle no longer holds the dangling address."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp

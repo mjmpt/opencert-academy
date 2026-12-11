@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-2.3]
 lang: en
 title: "VXLAN overlays: segments, flood and learn and control planes"
-summary: "['VXLAN carries tenant Ethernet frames inside UDP over an IP underlay.', 'The 24 bit VNI separates tenant segments beyond VLAN scale.', 'Flood and learn discovers endpoints from data plane traffic.', 'EVPN advertises MAC and IP reachability through BGP routes.', 'MTU and underlay reachability remain design prerequisites.']"
+summary: "VXLAN carries tenant Ethernet frames inside UDP over an IP underlay. The 24 bit VNI separates tenant segments beyond VLAN scale. Flood and learn discovers endpoints from data plane traffic. EVPN advertises MAC and IP reachability through BGP routes. MTU and underlay reachability remain design prerequisites."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc7348.txt

@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "开发人员希望部署 Web 代码，而无需管理操作系统补丁或 Web 服务器软件。"
 question: "哪种服务类型合适？"
 options:
-  - { id: a, text: "PaaS" }
-  - { id: b, text: "IaaS" }
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "PaaS" }
   - { id: c, text: "本地部署" }
   - { id: d, text: "SaaS" }
 explanation:
   correct: "PaaS 提供了一个托管平台，您可以在其中部署代码，而提供商则运行操作系统和中间件。"
   wrong:
-    b: "他们将需要管理操作系统。"
+    a: "他们将需要管理操作系统。"
     c: "他们将需要管理所有内容。"
     d: "这是一个现成的应用程序，而不是用于部署代码的平台。"

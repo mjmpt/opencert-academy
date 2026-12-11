@@ -3,7 +3,7 @@ id: dbx-l-4.14
 exam: dbx-genai
 lang: pt-br
 title: "Aplicar controle de versão de prompts e gerenciar o ciclo de vida de prompts"
-summary: "['Prompts se tornam artefatos versionados em um registro governado.', 'Aliases de ambiente apontam para versões avaliadas para implantação.', 'Avaliação bloqueia promoção exatamente como bloqueia lançamentos de modelo.', 'Linhagem liga versões de prompt a comportamento da aplicação e incidentes.', 'Versões substituídas aposentam para auditoria, em vez de desaparecer.']"
+summary: "Prompts se tornam artefatos versionados em um registro governado. Aliases de ambiente apontam para versões avaliadas para implantação. Avaliação bloqueia promoção exatamente como bloqueia lançamentos de modelo. Linhagem liga versões de prompt a comportamento da aplicação e incidentes. Versões substituídas aposentam para auditoria, em vez de desaparecer."
 ---
 ## Cenário
 

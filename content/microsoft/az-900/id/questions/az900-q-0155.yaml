@@ -4,13 +4,13 @@ lang: id
 scenario: "Perusahaan ingin menerapkan Azure Policy dan Azure Monitor ke server fisik di kantor cabang mereka."
 question: "Layanan manakah yang memungkinkan hal ini?"
 options:
-  - { id: a, text: "Azure Migrate" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
   - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Azure Arc memproyeksikan server di luar Azure ke dalam Azure untuk keperluan manajemen."
   wrong:
-    a: "Memindahkan server ke Azure."
-    c: "Desktop."
+    a: "Desktop."
+    c: "Memindahkan server ke Azure."
     d: "Transfer data."

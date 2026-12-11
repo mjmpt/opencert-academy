@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-1.8]
 lang: en
 title: "Type conversion, casting, promotion and sizeof"
-summary: "['Usual arithmetic conversions bring binary operands to a common type before the operation.', 'Integral promotion widens small integer types toward int or unsigned int before promotion rules apply.', 'Floating to integer conversion truncates toward zero and out of range results are undefined.', 'Explicit casts with static_cast state the intended conversion in the source text.', 'sizeof yields a size_t byte count and does not evaluate its operand expression.']"
+summary: "Usual arithmetic conversions bring binary operands to a common type before the operation. Integral promotion widens small integer types toward int or unsigned int before promotion rules apply. Floating to integer conversion truncates toward zero and out of range results are undefined. Explicit casts with static_cast state the intended conversion in the source text. sizeof yields a size_t byte count and does not evaluate its operand expression."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

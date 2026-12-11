@@ -6,8 +6,8 @@ type: multi
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "placeholder scenario"
-question: "placeholder? (Choose two.)"
+scenario: "A new node type is being accepted into the cluster. The acceptance review needs evidence that it sustains real training work, not just that hardware arrived."
+question: "Which two forms of evidence should the acceptance review require? (Choose two.)"
 options:
   - { id: a, text: "Sustained utilisation on a representative job with the planned dataset" }
   - { id: b, text: "Device count from the purchase order alone" }
@@ -15,7 +15,7 @@ options:
   - { id: d, text: "A photograph of the installed rack" }
 answer: [a, c]
 explanation:
-  correct: "placeholder correct"
+  correct: "Sustained utilisation on a representative job with the planned dataset and checkpoint write behaviour under the planned checkpoint pattern show the integrated node doing real work. Device counts and rack photographs prove presence only."
   wrong:
     b: "Purchase counts do not prove the integrated node sustains a real job."
     d: "A photograph proves presence, not performance under representative load."

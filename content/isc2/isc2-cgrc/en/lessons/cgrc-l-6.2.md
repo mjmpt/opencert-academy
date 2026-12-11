@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-6.2]
 lang: en
 title: "Determining system risk posture from findings, responses and mission context"
-summary: "['Posture expresses residual risk in mission terms, with trajectory.', 'Only operating protection reduces exposure in the statement.', 'Mission benefit and delay harm frame acceptability.', 'Aging and expiry move posture between authorizations.', 'Dated statements with triggers keep posture living.']"
+summary: "Posture expresses residual risk in mission terms, with trajectory. Only operating protection reduces exposure in the statement. Mission benefit and delay harm frame acceptability. Aging and expiry move posture between authorizations. Dated statements with triggers keep posture living."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final

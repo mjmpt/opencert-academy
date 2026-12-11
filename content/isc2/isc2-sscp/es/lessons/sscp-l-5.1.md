@@ -3,7 +3,7 @@ id: sscp-l-5.1
 exam: isc2-sscp
 lang: es
 title: "Por qué se exige criptografía y qué debe lograr"
-summary: "['La criptografía protege la confidencialidad, la integridad, la autenticidad y el no repudio de datos y sesiones.', 'Los deberes legales, contractuales y de riesgo suelen imponer el cifrado para información sensible.', 'Las elecciones de algoritmo y clave deben resistir los costos actuales de ataque y retirar primitivas débiles.', 'Los fallos criptográficos suelen venir de la gestión de claves y la implementación, no de matemáticas rotas.', 'Los requisitos declaran propósito, clases de datos, vidas útiles y algoritmos aprobados antes de elegir herramientas.']"
+summary: "La criptografía protege la confidencialidad, la integridad, la autenticidad y el no repudio de datos y sesiones. Los deberes legales, contractuales y de riesgo suelen imponer el cifrado para información sensible. Las elecciones de algoritmo y clave deben resistir los costos actuales de ataque y retirar primitivas débiles. Los fallos criptográficos suelen venir de la gestión de claves y la implementación, no de matemáticas rotas. Los requisitos declaran propósito, clases de datos, vidas útiles y algoritmos aprobados antes de elegir herramientas."
 ---
 
 ## Escenario

@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "來自合作夥伴公司的外包人員需要使用他們自己的公司帳戶來存取一個 SharePoint 網站。"
 question: "應使用下列哪一項？"
 options:
-  - { id: a, text: "共用的通用帳戶" }
-  - { id: b, text: "建立新的完整員工帳戶" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "具有客體使用者的 B2B 協同合作" }
+  - { id: a, text: "具有客體使用者的 B2B 協同合作" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "建立新的完整員工帳戶" }
+  - { id: d, text: "共用的通用帳戶" }
 explanation:
   correct: "外部身分識別 B2B 協同合作可讓合作夥伴使用他們自己的認證登入。"
   wrong:
-    a: "不安全且無法追蹤。"
-    b: "造成不必要的額外管理負擔。"
-    c: "用於伺服器管理。"
+    b: "用於伺服器管理。"
+    c: "造成不必要的額外管理負擔。"
+    d: "不安全且無法追蹤。"

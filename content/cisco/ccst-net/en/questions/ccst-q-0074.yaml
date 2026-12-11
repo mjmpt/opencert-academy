@@ -9,17 +9,17 @@ lang: en
 scenario: "A school needs per student wireless revocation when one pupil leaves. A shared passphrase would require touching every device."
 question: "Which mode fits the requirement?"
 options:
-  - { id: a, text: "Enterprise mode with 802.1X authentication per user" }
-  - { id: b, text: "WPA3 Personal shared passphrase" }
-  - { id: c, text: "Open guest network for students" }
-  - { id: d, text: "Legacy WPA shared passphrase" }
-answer: [a]
+  - { id: a, text: "Open guest network for students" }
+  - { id: b, text: "Legacy WPA shared passphrase" }
+  - { id: c, text: "WPA3 Personal shared passphrase" }
+  - { id: d, text: "Enterprise mode with 802.1X authentication per user" }
+answer: [d]
 explanation:
   correct: "Per user 802.1X accounts can be revoked individually without rotating a network wide secret."
   wrong:
-    b: "Shared passphrase modes revoke everyone together when the secret changes."
-    c: "Open networks provide no per user authentication or encryption of membership."
-    d: "Legacy shared modes have the same revocation problem with weaker protection."
+    a: "Open networks provide no per user authentication or encryption of membership."
+    b: "Legacy shared modes have the same revocation problem with weaker protection."
+    c: "Shared passphrase modes revoke everyone together when the secret changes."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8446.txt
     title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"

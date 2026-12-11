@@ -4,12 +4,12 @@ lang: es
 scenario: "Una computadora portátil de doble pila debe alcanzar su puerta de enlace predeterminada IPv6 en la LAN y un servidor IPv6 remoto."
 question: "¿Qué dos afirmaciones son correctas? (Elija dos.)"
 options:
-  - { id: a, text: "El siguiente salto en la LAN suele ser una dirección link-local fe80 resuelta mediante Neighbor Discovery" }
-  - { id: b, text: "IPv6 utiliza broadcast para la solicitud de vecinos (Neighbor Solicitation)" }
+  - { id: a, text: "IPv6 utiliza broadcast para la solicitud de vecinos (Neighbor Solicitation)" }
+  - { id: b, text: "Los anuncios de enrutador (Router Advertisements) pueden proporcionar prefijos para SLAAC" }
   - { id: c, text: "La dirección loopback es fe80::1" }
-  - { id: d, text: "Los anuncios de enrutador (Router Advertisements) pueden proporcionar prefijos para SLAAC" }
+  - { id: d, text: "El siguiente salto en la LAN suele ser una dirección link-local fe80 resuelta mediante Neighbor Discovery" }
 explanation:
   correct: "Los siguientes saltos link-local con Neighbor Discovery y los prefijos de anuncios de enrutador para SLAAC son comportamientos normales en IPv6."
   wrong:
-    b: "Neighbor Discovery utiliza grupos multicast, e IPv6 no tiene función de broadcast."
+    a: "Neighbor Discovery utiliza grupos multicast, e IPv6 no tiene función de broadcast."
     c: "La dirección loopback en IPv6 es ::1, mientras que las direcciones fe80 son link-local."

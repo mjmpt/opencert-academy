@@ -4,13 +4,13 @@ lang: it
 scenario: "Una revisione del servizio distingue ciò che il provider ha prodotto (report emessi) da ciò che l'organizzazione ha guadagnato (decisioni più rapide). Il secondo elemento deve essere nominato nel modello."
 question: "Scriva il termine per il risultato che il consumatore guadagna dal servizio: ____"
 options:
-  - { id: a, text: "Output" }
-  - { id: b, text: "Warranty" }
-  - { id: c, text: "Outcome" }
+  - { id: a, text: "Outcome" }
+  - { id: b, text: "Output" }
+  - { id: c, text: "Warranty" }
   - { id: d, text: "Utility" }
 explanation:
   correct: "Un esito (outcome) è il risultato o l'effetto vissuto dal consumatore, distinto dagli output prodotti lungo il percorso."
   wrong:
-    a: "Gli output sono deliverable dell'attività, come i report emessi. Il risultato guadagnato è l'esito."
-    b: "La warranty è assicurazione delle prestazioni. Non nomina il risultato del consumatore."
+    b: "Gli output sono deliverable dell'attività, come i report emessi. Il risultato guadagnato è l'esito."
+    c: "La warranty è assicurazione delle prestazioni. Non nomina il risultato del consumatore."
     d: "L'utility descrive l'idoneità allo scopo. Il termine per il risultato vissuto è esito."

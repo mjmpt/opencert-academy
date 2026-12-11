@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-5.4]
 lang: en
 title: "TrustSec, MACsec and next generation firewall roles in security design"
-summary: "['TrustSec SGTs label endpoints and devices by security group.', 'Matrix policy permits or denies communication between groups.', 'MACsec authenticates and encrypts participating Ethernet links.', 'NGFW inspection still governs application flows between zones.', 'Coverage limits appear wherever devices do not participate.']"
+summary: "TrustSec SGTs label endpoints and devices by security group. Matrix policy permits or denies communication between groups. MACsec authenticates and encrypts participating Ethernet links. NGFW inspection still governs application flows between zones. Coverage limits appear wherever devices do not participate."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.1AE/7154

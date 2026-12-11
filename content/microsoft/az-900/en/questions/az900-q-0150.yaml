@@ -9,17 +9,17 @@ lang: en
 scenario: "An Owner tries to delete a resource group that has a CanNotDelete lock."
 question: "What happens?"
 options:
-  - { id: a, text: "Owners bypass locks" }
-  - { id: b, text: "The group is deleted after 7 days" }
-  - { id: c, text: "Only the resources without tags are deleted" }
-  - { id: d, text: "The delete fails until someone with permission removes the lock" }
-answer: [d]
+  - { id: a, text: "Only the resources without tags are deleted" }
+  - { id: b, text: "The delete fails until someone with permission removes the lock" }
+  - { id: c, text: "The group is deleted after 7 days" }
+  - { id: d, text: "Owners bypass locks" }
+answer: [b]
 explanation:
   correct: "Locks apply to all users, including Owners, and must be removed first."
   wrong:
-    a: "Locks apply to everyone."
-    b: "No such delay."
-    c: "Not how locks work."
+    a: "Not how locks work."
+    c: "No such delay."
+    d: "Locks apply to everyone."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources
     title: "Lock your resources to protect your infrastructure (Microsoft Learn)"

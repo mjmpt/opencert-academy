@@ -3,7 +3,7 @@ id: sap-l-3.2b
 exam: sap-c03
 lang: es
 title: "Patrones de arquitectura de costes de red: egress centralizado, inspección y ubicación de endpoints"
-summary: "['La centralización general cobra a cada flujo por una inspección que pocos necesitan.', 'Los gateway endpoints son la ruta correcta y barata para S3 y DynamoDB.', 'Los endpoints de interfaz cuestan por hora por zona más procesamiento.', 'La clasificación de flujos es la habilidad central de arquitectura de costes de red.', 'La atribución de costes prueba si las reglas de diseño sobrevivieron al contacto con el uso.']"
+summary: "La centralización general cobra a cada flujo por una inspección que pocos necesitan. Los gateway endpoints son la ruta correcta y barata para S3 y DynamoDB. Los endpoints de interfaz cuestan por hora por zona más procesamiento. La clasificación de flujos es la habilidad central de arquitectura de costes de red. La atribución de costes prueba si las reglas de diseño sobrevivieron al contacto con el uso."
 ---
 
 ## Escenario

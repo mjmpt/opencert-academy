@@ -4,12 +4,12 @@ lang: zh-hans
 scenario: "技术人员想要诊所与分公司之间的定向证据。浏览器测速只给出了一个混合结果。"
 question: "哪两项操作能提供受控的定向吞吐量证据？（选两项。）"
 options:
-  - { id: a, text: "向分公司对端运行 Iperf" }
-  - { id: b, text: "反向运行 Iperf 并作比较" }
-  - { id: c, text: "在测试期间更换分公司服务器" }
-  - { id: d, text: "把一次 ping 用作吞吐量测量" }
+  - { id: a, text: "在测试期间更换分公司服务器" }
+  - { id: b, text: "把一次 ping 用作吞吐量测量" }
+  - { id: c, text: "反向运行 Iperf 并作比较" }
+  - { id: d, text: "向分公司对端运行 Iperf" }
 explanation:
   correct: "在指定对端之间双向运行 Iperf，可以提供受控的定向吞吐量证据。"
   wrong:
-    c: "测试中途更换对端会破坏结果的可比性。"
-    d: "ping 测量回显时序和丢包，不测量实际传输速率。"
+    a: "测试中途更换对端会破坏结果的可比性。"
+    b: "ping 测量回显时序和丢包，不测量实际传输速率。"

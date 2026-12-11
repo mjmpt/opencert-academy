@@ -3,7 +3,7 @@ id: dbx-l-1.3
 exam: dbx-genai
 lang: pt-br
 title: "Selecionar componentes de cadeia para entradas e saídas desejadas"
-summary: "['Uma cadeia é uma sequência de etapas, cada uma com um formato de entrada e um formato de saída.', 'Trabalhe para trás a partir da saída final desejada para encontrar as etapas que devem existir.', 'A recuperação deve preceder a construção do prompt quando a evidência pertence ao prompt.', 'Validação e análise após a chamada ao modelo são etapas da cadeia, e não pensamentos posteriores.', 'Diagnostique testando uma etapa com uma entrada fixa de cada vez.']"
+summary: "Uma cadeia é uma sequência de etapas, cada uma com um formato de entrada e um formato de saída. Trabalhe para trás a partir da saída final desejada para encontrar as etapas que devem existir. A recuperação deve preceder a construção do prompt quando a evidência pertence ao prompt. Validação e análise após a chamada ao modelo são etapas da cadeia, e não pensamentos posteriores. Diagnostique testando uma etapa com uma entrada fixa de cada vez."
 ---
 ## Cenário
 

@@ -6,11 +6,11 @@ question: "Quel type de dépenses le modèle basé sur la consommation du cloud 
 options:
   - { id: a, text: "Dépenses d'investissement (CapEx)" }
   - { id: b, text: "Amortissement du matériel possédé" }
-  - { id: c, text: "Dépenses d'exploitation (OpEx)" }
-  - { id: d, text: "Maintenance différée" }
+  - { id: c, text: "Maintenance différée" }
+  - { id: d, text: "Dépenses d'exploitation (OpEx)" }
 explanation:
   correct: "Les services cloud basés sur la consommation constituent des dépenses d'exploitation, payées au fur et à mesure de leur utilisation."
   wrong:
     a: "Dépenses initiales en actifs physiques."
     b: "S'applique aux actifs achetés."
-    d: "Ce n'est pas un modèle de dépenses."
+    c: "Ce n'est pas un modèle de dépenses."

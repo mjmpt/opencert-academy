@@ -8,16 +8,16 @@ scenario: >
 question: >
   Quale strumento rappresenta la scelta più naturale?
 options:
-  - { id: a, text: "Azure CLI, con comandi che iniziano con az" }
-  - { id: b, text: "Il portale di Azure" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: a, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Il portale di Azure" }
+  - { id: d, text: "Azure CLI, con comandi che iniziano con az" }
 explanation:
   correct: >
     Azure CLI è uno strumento da riga di comando multipiattaforma. I suoi comandi
     az si integrano direttamente negli script Bash. Azure PowerShell può svolgere
     gli stessi compiti, ma la CLI rappresenta la scelta naturale per un team Bash.
   wrong:
-    b: Il portale è una console Web grafica, non uno strumento di scripting.
-    c: Azure Arc porta i server esterni ad Azure sotto la gestione di Azure. Non è uno strumento da riga di comando.
-    d: Purview gestisce la governance dei dati. Non viene utilizzato per lo scripting della gestione delle risorse.
+    a: Purview gestisce la governance dei dati. Non viene utilizzato per lo scripting della gestione delle risorse.
+    b: Azure Arc porta i server esterni ad Azure sotto la gestione di Azure. Non è uno strumento da riga di comando.
+    c: Il portale è una console Web grafica, non uno strumento di scripting.

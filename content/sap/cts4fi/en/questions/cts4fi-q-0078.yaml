@@ -11,16 +11,16 @@ scenario: "A second hand vehicle is bought externally without purchasing integra
 question: "Which acquisition route fits this purchase?"
 options:
   - { id: a, text: "Integrated acquisition proposed from a purchase order always" }
-  - { id: b, text: "In-house production capitalization through production settlement" }
-  - { id: c, text: "Assets under construction settlement from an investment order only" }
-  - { id: d, text: "Direct non-integrated acquisition posting in asset accounting" }
-answer: [d]
+  - { id: b, text: "Direct non-integrated acquisition posting in asset accounting" }
+  - { id: c, text: "In-house production capitalization through production settlement" }
+  - { id: d, text: "Assets under construction settlement from an investment order only" }
+answer: [b]
 explanation:
   correct: "Non-integrated acquisitions post directly in asset accounting for external purchases handled outside purchasing flows, with all fields owned by the accountant."
   wrong:
     a: "Integrated routes require purchasing flows, which this purchase bypasses."
-    b: "In-house production applies to assets built by the enterprise itself."
-    c: "AuC settlement applies to long projects collected before final capitalisation."
+    c: "In-house production applies to assets built by the enterprise itself."
+    d: "AuC settlement applies to long projects collected before final capitalisation."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
     title: "Processing Acquisitions (SAP Learning)"

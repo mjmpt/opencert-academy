@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Terceirizados de uma empresa parceira precisam acessar um site do SharePoint usando as contas da própria empresa deles."
 question: "O que deve ser usado?"
 options:
-  - { id: a, text: "Uma conta genérica compartilhada" }
-  - { id: b, text: "Novas contas completas de funcionário" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Colaboração B2B com usuários convidados" }
+  - { id: a, text: "Colaboração B2B com usuários convidados" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Novas contas completas de funcionário" }
+  - { id: d, text: "Uma conta genérica compartilhada" }
 explanation:
   correct: "A colaboração B2B das identidades externas permite que os parceiros entrem com as próprias credenciais."
   wrong:
-    a: "Inseguro e impossível de rastrear."
-    b: "Trabalho desnecessário."
-    c: "É para servidores."
+    b: "É para servidores."
+    c: "Trabalho desnecessário."
+    d: "Inseguro e impossível de rastrear."

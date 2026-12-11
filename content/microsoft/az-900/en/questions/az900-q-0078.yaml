@@ -9,17 +9,17 @@ lang: en
 scenario: "A company must make sure every new resource meets corporate standards and regulatory rules automatically."
 question: "Which cloud benefit is this?"
 options:
-  - { id: a, text: "Scalability" }
-  - { id: b, text: "High availability" }
-  - { id: c, text: "Governance" }
-  - { id: d, text: "Elasticity" }
-answer: [c]
+  - { id: a, text: "High availability" }
+  - { id: b, text: "Elasticity" }
+  - { id: c, text: "Scalability" }
+  - { id: d, text: "Governance" }
+answer: [d]
 explanation:
   correct: "Cloud governance features, such as templates and policies, help deployments meet standards and compliance rules."
   wrong:
-    a: "About capacity."
-    b: "About uptime."
-    d: "About automatic capacity change."
+    a: "About uptime."
+    b: "About automatic capacity change."
+    c: "About capacity."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/
     title: "Describe the benefits of using cloud services (Microsoft Learn training module)"

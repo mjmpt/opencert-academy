@@ -10,17 +10,17 @@ lang: en
 scenario: "A university finds students abandoning enrolment because course information is scattered. A team is chartered to understand demand, pain points, and possible offers before any design work."
 question: "Which lifecycle activity are they performing?"
 options:
-  - { id: a, text: "Build" }
-  - { id: b, text: "Discover" }
-  - { id: c, text: "Transition" }
-  - { id: d, text: "Support" }
-answer: [b]
+  - { id: a, text: "Support" }
+  - { id: b, text: "Transition" }
+  - { id: c, text: "Discover" }
+  - { id: d, text: "Build" }
+answer: [c]
 explanation:
   correct: "Discover identifies demand, problems, and opportunities, and shapes early propositions before design commits resources."
   wrong:
-    a: "Nothing is built yet. The team is investigating demand and outcomes."
-    c: "Transition moves tested offerings into live use. No offering exists yet."
-    d: "Support helps consumers use live services. The enrolment problem is pre design discovery."
+    a: "Support helps consumers use live services. The enrolment problem is pre design discovery."
+    b: "Transition moves tested offerings into live use. No offering exists yet."
+    d: "Nothing is built yet. The team is investigating demand and outcomes."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

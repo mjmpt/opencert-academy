@@ -6,14 +6,14 @@ scenario: >
 question: >
   어떤 연결 유형이 적합합니까?
 options:
-  - { id: a, text: "Azure VPN Gateway를 통한 지점간(point-to-site) VPN" }
-  - { id: b, text: "Azure VPN Gateway를 통한 사이트간(site-to-site) VPN" }
-  - { id: c, text: "Azure ExpressRoute" }
-  - { id: d, text: "가상 네트워크 피어링" }
+  - { id: a, text: "Azure ExpressRoute" }
+  - { id: b, text: "가상 네트워크 피어링" }
+  - { id: c, text: "Azure VPN Gateway를 통한 지점간(point-to-site) VPN" }
+  - { id: d, text: "Azure VPN Gateway를 통한 사이트간(site-to-site) VPN" }
 explanation:
   correct: >
     지점간 VPN은 단일 장치에서 Azure 가상 네트워크로의 암호화된 터널을 생성합니다. 개별 원격 사용자에게 적합하며 온프레미스 VPN 장치가 필요하지 않습니다.
   wrong:
-    b: 사이트간은 사무실 방화벽과 같은 온프레미스 VPN 장치를 통해 전체 네트워크를 연결합니다.
-    c: ExpressRoute는 연결 공급자를 통한 전용 회선으로, 노트북 한 대에 필요한 것보다 훨씬 큽니다.
-    d: 피어링은 Azure 가상 네트워크를 서로 연결하는 것이지 노트북을 Azure에 연결하는 것이 아닙니다.
+    a: ExpressRoute는 연결 공급자를 통한 전용 회선으로, 노트북 한 대에 필요한 것보다 훨씬 큽니다.
+    b: 피어링은 Azure 가상 네트워크를 서로 연결하는 것이지 노트북을 Azure에 연결하는 것이 아닙니다.
+    d: 사이트간은 사무실 방화벽과 같은 온프레미스 VPN 장치를 통해 전체 네트워크를 연결합니다.

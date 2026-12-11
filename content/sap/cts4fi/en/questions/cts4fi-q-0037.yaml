@@ -10,16 +10,16 @@ lang: en
 scenario: "Finance wants allowances from overdue ages instead of per customer opinions."
 question: "Which method calculates flat-rate individual value adjustments?"
 options:
-  - { id: a, text: "Manual percent per invoice by estimator vote" }
-  - { id: b, text: "Age band percentages in valuation keys applied by valuation runs" }
-  - { id: c, text: "Payment terms discount scales inverted" }
+  - { id: a, text: "Age band percentages in valuation keys applied by valuation runs" }
+  - { id: b, text: "Payment terms discount scales inverted" }
+  - { id: c, text: "Manual percent per invoice by estimator vote" }
   - { id: d, text: "Dunning levels converted directly to reserves" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Flat-rate individual adjustments apply key percentages by overdue age through periodic valuation runs."
   wrong:
-    a: "Opinions lack reproducible calculation evidence."
-    c: "Discount scales reward early payment, not credit loss estimation."
+    b: "Discount scales reward early payment, not credit loss estimation."
+    c: "Opinions lack reproducible calculation evidence."
     d: "Dunning communications signal age but do not calculate allowances."
 sources:
   - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments

@@ -4,12 +4,12 @@ lang: es
 scenario: "Durante una interrupción de la banda ancha, los teléfonos siguen leyendo el correo alojado mediante datos celulares mientras el servidor de registros de la oficina sigue funcionando localmente. El personal en casa pierde el acceso VPN a los registros."
 question: "¿Qué dos explicaciones coinciden con el alcance de la implementación? (Elija dos.)"
 options:
-  - { id: a, text: "Los teléfonos celulares omiten la ruta de banda ancha caída hacia el proveedor SaaS" }
+  - { id: a, text: "Los datos celulares demuestran que la LAN de la oficina está en buen estado" }
   - { id: b, text: "El servidor local de registros funciona sobre la LAN operativa mientras que la VPN doméstica necesita banda ancha" }
   - { id: c, text: "La LAN está caída porque el correo alojado es inaccesible en la oficina" }
-  - { id: d, text: "Los datos celulares demuestran que la LAN de la oficina está en buen estado" }
+  - { id: d, text: "Los teléfonos celulares omiten la ruta de banda ancha caída hacia el proveedor SaaS" }
 explanation:
   correct: "Las rutas difieren según la implementación. La red celular llega directamente al SaaS, el tráfico LAN local permanece local y la VPN doméstica atraviesa la línea de banda ancha caída."
   wrong:
+    a: "El funcionamiento de los datos celulares no indica nada sobre el estado de la LAN de la oficina."
     c: "El fallo del correo alojado en la oficina refleja la ruta de banda ancha, mientras que el funcionamiento del servidor local demuestra que parte de la LAN funciona."
-    d: "El funcionamiento de los datos celulares no indica nada sobre el estado de la LAN de la oficina."

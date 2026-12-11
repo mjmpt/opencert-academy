@@ -5,12 +5,12 @@ scenario: "Ein Softwareunternehmen muss alle seine Azure-Ressourcen in EU-Region
 question: "Welcher Dienst sollte dies durchsetzen?"
 options:
   - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Rollenbasierte Zugriffssteuerung in Azure" }
+  - { id: b, text: "Azure Service Health" }
   - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: d, text: "Rollenbasierte Zugriffssteuerung in Azure" }
 explanation:
   correct: "Azure Policy bewertet Ressourcen anhand von Regeln. Eine Standortrichtlinie mit dem Ablehnungseffekt (Deny) weist Erstellungsanfragen in nicht zulässigen Regionen zurück, und die Compliance-Ansicht listet vorhandene Ressourcen auf, die gegen die Regel verstoßen."
   wrong:
-    b: Die rollenbasierte Zugriffssteuerung steuert, wer Aktionen für Ressourcen ausführen kann, nicht welche Regionen Ressourcen verwenden dürfen.
+    b: Service Health meldet Azure-Vorfälle und Wartungsarbeiten. Es setzt nichts durch.
     c: Defender for Cloud bewertet den Sicherheitsstatus und Bedrohungen. Es ist nicht das Tool für Regionsregeln.
-    d: Service Health meldet Azure-Vorfälle und Wartungsarbeiten. Es setzt nichts durch.
+    d: Die rollenbasierte Zugriffssteuerung steuert, wer Aktionen für Ressourcen ausführen kann, nicht welche Regionen Ressourcen verwenden dürfen.

@@ -10,17 +10,17 @@ lang: en
 scenario: "A hard NFS mount hangs every process touching the share when the server dies. Scratch data tolerates errors instead."
 question: "Which mount character fits each share type?"
 options:
-  - { id: a, text: "Hard for scratch, soft for critical data" }
+  - { id: a, text: "NTFS behaviour decides automatically" }
   - { id: b, text: "Soft for scratch work where errors are tolerable, hard where integrity matters and hangs are preferable to corruption" }
-  - { id: c, text: "Both must always be hard" }
-  - { id: d, text: "NTFS behaviour decides automatically" }
+  - { id: c, text: "Hard for scratch, soft for critical data" }
+  - { id: d, text: "Both must always be hard" }
 answer: [b]
 explanation:
   correct: "Hard mounts retry indefinitely protecting data at responsiveness cost. Soft mounts error out, suiting expendable scratch shares."
   wrong:
-    a: "The pairing is reversed."
-    c: "Uniform policy ignores criticality differences the task states."
-    d: "NTFS is unrelated to NFS mount flavour."
+    a: "NTFS is unrelated to NFS mount flavour."
+    c: "The pairing is reversed."
+    d: "Uniform policy ignores criticality differences the task states."
 sources:
   - url: https://man7.org/linux/man-pages/man8/mount.8.html
     title: "mount manual page (man7.org)"

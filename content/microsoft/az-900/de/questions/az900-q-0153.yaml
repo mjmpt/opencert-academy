@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Administrator an einem geliehenen Laptop benötigt eine Befehlszeile mit bereits angemeldetem Azure CLI, ohne etwas installieren zu müssen."
 question: "Was sollte verwendet werden?"
 options:
-  - { id: a, text: "Azure Cloud Shell" }
-  - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "Azure Data Box" }
+  - { id: b, text: "Storage Explorer" }
+  - { id: c, text: "Azure Cloud Shell" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "Cloud Shell ist eine Browser-Shell mit vorbereiteten Tools wie Bash oder PowerShell, die bereits authentifiziert sind."
   wrong:
-    b: "Hybride Verwaltung."
-    c: "Offline-Übertragung."
-    d: "Zu installierende Desktop-App."
+    a: "Offline-Übertragung."
+    b: "Zu installierende Desktop-App."
+    d: "Hybride Verwaltung."

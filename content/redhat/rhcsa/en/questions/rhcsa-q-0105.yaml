@@ -11,16 +11,16 @@ scenario: "Editing /etc/sudoers directly produces a syntax error at next sudo in
 question: "Which tool prevents this class of failure?"
 options:
   - { id: a, text: "Plain text editor with manual saving" }
-  - { id: b, text: "visudo, which validates syntax before saving" }
+  - { id: b, text: "usermod into wheel as a workaround" }
   - { id: c, text: "chmod 666 on sudoers for easier editing" }
-  - { id: d, text: "usermod into wheel as a workaround" }
-answer: [b]
+  - { id: d, text: "visudo, which validates syntax before saving" }
+answer: [d]
 explanation:
   correct: "visudo parses the file before writing, blocking syntax errors that would lock privilege paths."
   wrong:
     a: "Unvalidated editing is the failure mode itself."
+    b: "Wheel membership does not repair malformed sudoers."
     c: "World writable sudoers is a critical security hole, not a remedy."
-    d: "Wheel membership does not repair malformed sudoers."
 sources:
   - url: https://man7.org/linux/man-pages/man8/sudo.8.html
     title: "sudo manual page (man7.org)"

@@ -5,12 +5,12 @@ scenario: "Una pipeline ricostruisce, testa e promuove un cambiamento paghe ogni
 question: "Quali termini descrivono questo modello?"
 options:
   - { id: a, text: "Rilascio manuale e test trimestrale" }
-  - { id: b, text: "Pratiche di continuous integration, continuous delivery e continuous deployment" }
-  - { id: c, text: "Solo disaster recovery" }
-  - { id: d, text: "Progettazione del modello operativo" }
+  - { id: b, text: "Progettazione del modello operativo" }
+  - { id: c, text: "Pratiche di continuous integration, continuous delivery e continuous deployment" }
+  - { id: d, text: "Solo disaster recovery" }
 explanation:
   correct: "CI, CD e automazione delle distribuzioni descrivono il movimento frequente, evidenziato e automatizzato dalla costruzione agli ambienti reali."
   wrong:
     a: "Le pipeline automatizzate giornaliere sono l'opposto delle cerimonie trimestrali manuali."
-    c: "Il disaster recovery riguarda il ripristino dopo interruzioni maggiori, non la cadenza di erogazione di routine."
-    d: "La progettazione del modello operativo è un tema di governance. Non nomina il modello della pipeline."
+    b: "La progettazione del modello operativo è un tema di governance. Non nomina il modello della pipeline."
+    d: "Il disaster recovery riguarda il ripristino dopo interruzioni maggiori, non la cadenza di erogazione di routine."

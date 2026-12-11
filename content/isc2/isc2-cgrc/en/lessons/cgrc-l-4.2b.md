@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-4.2]
 lang: en
 title: "Implementation in operations: patching, access administration and change discipline"
-summary: "['Implemented controls decay without operating routines.', 'Patching needs prioritization, emergency paths and verification.', 'Account lifecycle must be timely and approved.', 'Drift detection keeps live settings at baseline.', 'Operating metrics expose erosion before audits do.']"
+summary: "Implemented controls decay without operating routines. Patching needs prioritization, emergency paths and verification. Account lifecycle must be timely and approved. Drift detection keeps live settings at baseline. Operating metrics expose erosion before audits do."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final

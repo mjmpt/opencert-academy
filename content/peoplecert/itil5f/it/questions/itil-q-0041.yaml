@@ -4,13 +4,13 @@ lang: it
 scenario: "Uno sponsor chiede quale componente decide se un caso d'uso AI rischioso procede in un servizio regolamentato."
 question: "Quale risposta si adatta al sistema di valore?"
 options:
-  - { id: a, text: "I soli principi guida decidono, la governance è commento" }
-  - { id: b, text: "La governance fissa politiche, soglie ed escalation per tali decisioni, informata da principi ed evidenze da pratiche e miglioramento" }
+  - { id: a, text: "Le pratiche di gestione fissano l'appetito organizzativo per il rischio" }
+  - { id: b, text: "I soli principi guida decidono, la governance è commento" }
   - { id: c, text: "La value chain decide la politica a maggioranza" }
-  - { id: d, text: "Le pratiche di gestione fissano l'appetito organizzativo per il rischio" }
+  - { id: d, text: "La governance fissa politiche, soglie ed escalation per tali decisioni, informata da principi ed evidenze da pratiche e miglioramento" }
 explanation:
   correct: "La governance indirizza e controlla attraverso politiche e soglie. I principi informano il giudizio, le pratiche forniscono evidenze e il miglioramento impara dai risultati."
   wrong:
-    a: "I principi guidano ma non autorizzano. Autorizzazione e soglie sono lavoro di governance."
+    a: "L'appetito per il rischio è una decisione di governance. Le pratiche operano dentro di esso."
+    b: "I principi guidano ma non autorizzano. Autorizzazione e soglie sono lavoro di governance."
     c: "Le attività della chain erogano e supportano. Non fissano la politica."
-    d: "L'appetito per il rischio è una decisione di governance. Le pratiche operano dentro di esso."

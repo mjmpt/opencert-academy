@@ -5,12 +5,12 @@ scenario: "Dois trabalhadores consultam uma tabela de pedidos a cada minuto. Os 
 question: "Qual redesenho remove o processamento duplicado e absorve a rajada?"
 options:
   - { id: a, text: "Aumentar a frequência de consulta e adicionar uma coluna de bloqueio no banco de dados, verificada pelos dois trabalhadores" }
-  - { id: b, text: "Publicar cada pedido uma vez em uma fila FIFO, com um identificador de pedido estável, e tornar os consumidores idempotentes, com uma dead letter queue" }
-  - { id: c, text: "Mover a tabela para uma instância maior, para a consulta terminar mais rápido" }
-  - { id: d, text: "Fazer cada trabalhador consultar uma partição diferente da tabela, por horário do dia" }
+  - { id: b, text: "Fazer cada trabalhador consultar uma partição diferente da tabela, por horário do dia" }
+  - { id: c, text: "Publicar cada pedido uma vez em uma fila FIFO, com um identificador de pedido estável, e tornar os consumidores idempotentes, com uma dead letter queue" }
+  - { id: d, text: "Mover a tabela para uma instância maior, para a consulta terminar mais rápido" }
 explanation:
   correct: "Uma fila desacopla a entrada do processamento, o identificador torna a reentrega segura por consumidores idempotentes, e uma dead letter queue isola falhas repetidas."
   wrong:
     a: "Consultar mais rápido piora a contenção e ainda permite que dois trabalhadores leiam a mesma linha."
-    c: "Uma instância maior não corrige leituras duplicadas nem o acoplamento síncrono entre etapas."
-    d: "Particionar por horário mantém um pedido visível a um único consultor apenas por sorte, e se quebra nas fronteiras."
+    b: "Particionar por horário mantém um pedido visível a um único consultor apenas por sorte, e se quebra nas fronteiras."
+    d: "Uma instância maior não corrige leituras duplicadas nem o acoplamento síncrono entre etapas."

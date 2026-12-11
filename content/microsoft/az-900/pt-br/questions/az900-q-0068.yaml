@@ -5,12 +5,12 @@ scenario: "Um fornecedor da área de defesa precisa manter cargas classificadas 
 question: "Qual modelo de nuvem se encaixa melhor?"
 options:
   - { id: a, text: "Nuvem pública" }
-  - { id: b, text: "Nuvem privada" }
+  - { id: b, text: "Nuvem pública serverless" }
   - { id: c, text: "Só SaaS" }
-  - { id: d, text: "Nuvem pública serverless" }
+  - { id: d, text: "Nuvem privada" }
 explanation:
   correct: "Uma nuvem privada é usada por uma única organização e dá o maior controle sobre o hardware."
   wrong:
     a: "O hardware é compartilhado e operado pelo provedor."
+    b: "Continua sendo hardware compartilhado do provedor."
     c: "É um tipo de entrega, não um modelo de implantação, e é operado pelo provedor."
-    d: "Continua sendo hardware compartilhado do provedor."

@@ -10,19 +10,19 @@ lang: en
 scenario: "A script accepts a disk threshold percentage as its first argument and must not crash when the argument is missing."
 question: "Type the parameter expansion that defaults $1 to 85 when unset: ____"
 options:
-  - { id: a, text: "$1:-85" }
-  - { id: b, text: "${1:-85}" }
-  - { id: c, text: "$1=85" }
-  - { id: d, text: "${1=85}" }
-answer: [b]
+  - { id: a, text: "$1=85" }
+  - { id: b, text: "${1=85}" }
+  - { id: c, text: "${1:-85}" }
+  - { id: d, text: "$1:-85" }
+answer: [c]
 accept:
   - "${1:-85}"
 explanation:
   correct: "Brace expansion ${1:-85} supplies 85 when the positional parameter is unset or null."
   wrong:
-    a: "Without braces the shell parses $1 plus literal :-85 text."
-    c: "$1=85 is assignment syntax attempted as expansion. Invalid here."
-    d: "${1=85} assigns only when unset in different semantics and is not the standard default idiom requested."
+    a: "$1=85 is assignment syntax attempted as expansion. Invalid here."
+    b: "${1=85} assigns only when unset in different semantics and is not the standard default idiom requested."
+    d: "Without braces the shell parses $1 plus literal :-85 text."
 sources:
   - url: https://man7.org/linux/man-pages/man1/bash.1.html
     title: "bash manual page (man7.org)"

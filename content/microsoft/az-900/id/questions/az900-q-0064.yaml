@@ -5,12 +5,12 @@ scenario: "Sebuah perusahaan rintisan membutuhkan 50 server untuk uji peluncuran
 question: "Karakteristik awan mana yang paling membantu?"
 options:
   - { id: a, text: "Sewa perangkat keras tetap tiga tahun" }
-  - { id: b, text: "Penyediaan dan pelepasan sumber daya secara cepat sesuai permintaan" }
-  - { id: c, text: "Akses fisik wajib ke pusat data" }
+  - { id: b, text: "Akses fisik wajib ke pusat data" }
+  - { id: c, text: "Penyediaan dan pelepasan sumber daya secara cepat sesuai permintaan" }
   - { id: d, text: "Perencanaan kapasitas manual setahun sebelumnya" }
 explanation:
   correct: "Awan memungkinkan Anda menyediakan sumber daya dalam hitungan menit dan melepaskannya saat tidak lagi diperlukan."
   wrong:
     a: "Kebalikan dari penggunaan jangka pendek."
-    c: "Bukan karakteristik awan."
+    b: "Bukan karakteristik awan."
     d: "Dibutuhkan secara lokal, bukan di awan."

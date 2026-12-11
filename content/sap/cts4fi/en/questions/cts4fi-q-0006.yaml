@@ -10,17 +10,17 @@ lang: en
 scenario: "Group accounting reports parallel currency translation surprises from a new code."
 question: "Which establishment lookahead was skipped?"
 options:
-  - { id: a, text: "Document type number range design" }
+  - { id: a, text: "Asset class screen layout choices" }
   - { id: b, text: "Ledger and parallel currency expectations aligned with group reporting" }
-  - { id: c, text: "Vendor master bank details cleanup" }
-  - { id: d, text: "Asset class screen layout choices" }
+  - { id: c, text: "Document type number range design" }
+  - { id: d, text: "Vendor master bank details cleanup" }
 answer: [b]
 explanation:
   correct: "Ledger and currency alignment must be confirmed at establishment because later fixes cannot revalue history easily."
   wrong:
-    a: "Number ranges affect document identity, not translation."
-    c: "Bank masters affect payment execution paths."
-    d: "Screen layouts affect entry presentation only."
+    a: "Screen layouts affect entry presentation only."
+    c: "Number ranges affect document identity, not translation."
+    d: "Bank masters affect payment execution paths."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
     title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"

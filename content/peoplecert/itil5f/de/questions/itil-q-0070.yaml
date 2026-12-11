@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Anbieter kauft ein stärkeres Modell und erklärt seine KI Reife für hoch. Mitarbeitenden fehlen weiterhin Datenregeln, Prüfgewohnheiten oder Qualitätskennzahlen für KI Ausgaben."
 question: "Warum ist die Reifebehauptung falsch?"
 options:
-  - { id: a, text: "Reife wird am Modellpreis gemessen" }
-  - { id: b, text: "KI Reife betrifft gesteuerte, gemessene, routinemäßige organisationale Nutzung. Werkzeuge allein begründen sie nicht" }
-  - { id: c, text: "Reife gilt nur für Lieferanten" }
-  - { id: d, text: "Routinemäßige Nutzung senkt die Reife" }
+  - { id: a, text: "Routinemäßige Nutzung senkt die Reife" }
+  - { id: b, text: "Reife wird am Modellpreis gemessen" }
+  - { id: c, text: "KI Reife betrifft gesteuerte, gemessene, routinemäßige organisationale Nutzung. Werkzeuge allein begründen sie nicht" }
+  - { id: d, text: "Reife gilt nur für Lieferanten" }
 explanation:
   correct: "Reife beschreibt organisationale Fähigkeit: Standards, Fähigkeiten, Kennzahlen und Verantwortung rund um den KI Einsatz. Ein Modellkauf verändert davon allein nichts."
   wrong:
-    a: "Ausgaben messen Beschaffung und keine Fähigkeitsreife."
-    c: "Anbieter und Konsumenten zeigen beide Reife in der Art, wie sie KI nutzen."
-    d: "Gesteuerte routinemäßige Nutzung ist die Substanz höherer Reife."
+    a: "Gesteuerte routinemäßige Nutzung ist die Substanz höherer Reife."
+    b: "Ausgaben messen Beschaffung und keine Fähigkeitsreife."
+    d: "Anbieter und Konsumenten zeigen beide Reife in der Art, wie sie KI nutzen."

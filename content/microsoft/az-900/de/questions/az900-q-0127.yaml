@@ -5,13 +5,13 @@ scenario: "Eine aeltere App, die auf eine Azure-VM verschoben wurde, benoetigt D
 question: "Was sollten sie verwenden?"
 options:
   - { id: a, text: "Bedingter Zugriff" }
-  - { id: b, text: "Entra B2B" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure RBAC" }
-answer: [c]
+  - { id: b, text: "Azure RBAC" }
+  - { id: c, text: "Entra B2B" }
+  - { id: d, text: "Microsoft Entra Domain Services" }
+answer: [d]
 explanation:
   correct: "Entra Domain Services stellt eine verwaltete Domaene mit klassischen AD-Funktionen bereit."
   wrong:
     a: "Anmelderichtlinien."
-    b: "Externe Benutzer."
-    d: "Ressourcenberechtigungen."
+    b: "Ressourcenberechtigungen."
+    c: "Externe Benutzer."

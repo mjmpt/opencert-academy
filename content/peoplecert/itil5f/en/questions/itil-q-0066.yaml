@@ -10,17 +10,17 @@ lang: en
 scenario: "A wall chart shows twelve steps in a discharge process but records no times, queues, owners, or failure counts. Leaders debate priorities from opinions."
 question: "What is the chart missing?"
 options:
-  - { id: a, text: "Colour coding only" }
-  - { id: b, text: "The elements of a value stream map: steps with owners, work and wait times, queues, hand-offs, rework, and outcome measures" }
+  - { id: a, text: "More steps" }
+  - { id: b, text: "Colour coding only" }
   - { id: c, text: "A certification logo" }
-  - { id: d, text: "More steps" }
-answer: [b]
+  - { id: d, text: "The elements of a value stream map: steps with owners, work and wait times, queues, hand-offs, rework, and outcome measures" }
+answer: [d]
 explanation:
   correct: "A useful map measures flow. Steps alone cannot show where time accumulates or which constraint to fix."
   wrong:
-    a: "Presentation does not create decision quality. Measured elements do."
+    a: "More boxes without measures deepen confusion."
+    b: "Presentation does not create decision quality. Measured elements do."
     c: "Logos confer no analytical value."
-    d: "More boxes without measures deepen confusion."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

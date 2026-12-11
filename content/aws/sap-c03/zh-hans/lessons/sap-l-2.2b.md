@@ -3,7 +3,7 @@ id: sap-l-2.2b
 exam: sap-c03
 lang: zh-hans
 title: "证书、机密与传输中加密：ACM、Secrets Manager 与 TLS"
-summary: "['ACM 免除 AWS 资源上手工证书续期。', 'Secrets Manager 轮换凭证，应用运行时获取它们。', '轮换只有客户端可靠刷新凭证时才有效。', '传输中加密须覆盖内部段而非仅边缘。', 'Parameter Store 适合配置，Secrets Manager 适合轮换凭证。']"
+summary: "ACM 免除 AWS 资源上手工证书续期。 Secrets Manager 轮换凭证，应用运行时获取它们。 轮换只有客户端可靠刷新凭证时才有效。 传输中加密须覆盖内部段而非仅边缘。 Parameter Store 适合配置，Secrets Manager 适合轮换凭证。"
 ---
 
 ## 场景

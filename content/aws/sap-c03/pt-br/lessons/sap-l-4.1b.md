@@ -3,7 +3,7 @@ id: sap-l-4.1b
 exam: sap-c03
 lang: pt-br
 title: "Execução de migração: ferramentas de replicação, migração de dados e planejamento de virada"
-summary: "['Viradas de teste são a migração, a virada de produção é a repetição do desempenho.', 'O DMS mantém os destinos atuais por replicação de mudanças após a carga completa.', 'O agendamento do DataSync protege links restritos.', 'A fonte da verdade se move exatamente uma vez, na virada.', 'A reversão permanece disponível até a aceitação ser registrada.']"
+summary: "Viradas de teste são a migração, a virada de produção é a repetição do desempenho. O DMS mantém os destinos atuais por replicação de mudanças após a carga completa. O agendamento do DataSync protege links restritos. A fonte da verdade se move exatamente uma vez, na virada. A reversão permanece disponível até a aceitação ser registrada."
 ---
 
 ## Cenário

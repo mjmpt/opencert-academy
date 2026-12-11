@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-1.1]
 lang: en
 title: "Designing architectures built for the cloud: principles and the Well-Architected Framework"
-summary: "['Cloud design replaces fixed peak capacity with elastic capacity that follows demand.', 'Stateless tiers, health checks and multiple Availability Zones make component failure survivable.', 'The Well-Architected pillars structure review across operations, security, reliability, performance, cost and sustainability.', 'Backups only count when a restore has been tested and timed.', 'Infrastructure as code makes a second Region rebuild a procedure rather than a project.']"
+summary: "Cloud design replaces fixed peak capacity with elastic capacity that follows demand. Stateless tiers, health checks and multiple Availability Zones make component failure survivable. The Well-Architected pillars structure review across operations, security, reliability, performance, cost and sustainability. Backups only count when a restore has been tested and timed. Infrastructure as code makes a second Region rebuild a procedure rather than a project."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html

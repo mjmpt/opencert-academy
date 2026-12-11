@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.6]
 lang: en
 title: "Creating and querying a Vector Search index"
-summary: "['AI Search, formerly Vector Search, serves managed indexes over source tables.', 'Creation parameters bind source, keys, embeddings, and sync behaviour.', 'Delta Sync keeps indexes aligned with governed chunk tables.', 'Query parameters express filters, columns, and measured depth at runtime.', 'Indexes are versioned application dependencies, not background structures.']"
+summary: "AI Search, formerly Vector Search, serves managed indexes over source tables. Creation parameters bind source, keys, embeddings, and sync behaviour. Delta Sync keeps indexes aligned with governed chunk tables. Query parameters express filters, columns, and measured depth at runtime. Indexes are versioned application dependencies, not background structures."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/ai-search/create-ai-search

@@ -4,13 +4,13 @@ lang: ja
 scenario: "企業が、低速なインターネット回線を持つサイトから70 TBをAzureに移行する必要があります。"
 question: "最善のオプションは何ですか。"
 options:
-  - { id: a, text: "既存の回線経由でのAzCopy" }
-  - { id: b, text: "Storage Explorerによるアップロード" }
-  - { id: c, text: "Azure File Sync" }
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "既存の回線経由でのAzCopy" }
+  - { id: c, text: "Storage Explorerによるアップロード" }
   - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Data Boxは、物理デバイスを発送して大量のデータをオフラインで移動させます。"
   wrong:
-    a: "数週間以上かかります。"
-    b: "同じ回線を使用するため遅いです。"
-    c: "ネットワークを使用します。"
+    a: "ネットワークを使用します。"
+    b: "数週間以上かかります。"
+    c: "同じ回線を使用するため遅いです。"

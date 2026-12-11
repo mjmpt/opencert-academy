@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-6.4]
 lang: en
 title: "Roaming, frames and the 802.11 header"
-summary: "['Clients reassociate from AP to AP as conditions change.', 'Management frames run discovery and membership.', 'Control frames reserve airtime and acknowledge delivery.', '802.11 headers carry up to four addresses by direction.', 'Fast handoff timing decides voice roaming quality.']"
+summary: "Clients reassociate from AP to AP as conditions change. Management frames run discovery and membership. Control frames reserve airtime and acknowledge delivery. 802.11 headers carry up to four addresses by direction. Fast handoff timing decides voice roaming quality."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.11/7028/

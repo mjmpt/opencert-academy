@@ -4,13 +4,13 @@ lang: it
 scenario: "Un formatore descrive il blocco di costruzione fisico più piccolo di Azure."
 question: "Di cosa si tratta?"
 options:
-  - { id: a, text: "Una coppia di aree geografiche" }
-  - { id: b, text: "Una geografia" }
-  - { id: c, text: "Un gruppo di gestione" }
+  - { id: a, text: "Un gruppo di gestione" }
+  - { id: b, text: "Una coppia di aree geografiche" }
+  - { id: c, text: "Una geografia" }
   - { id: d, text: "Un datacenter con rack di server, alimentazione, raffreddamento e reti" }
 explanation:
   correct: "Azure è costituito da datacenter, che vengono raggruppati in zone di disponibilità e aree geografiche."
   wrong:
-    a: "Costituito da due aree geografiche."
-    b: "Contiene aree geografiche."
-    c: "Un contenitore logico."
+    a: "Un contenitore logico."
+    b: "Costituito da due aree geografiche."
+    c: "Contiene aree geografiche."

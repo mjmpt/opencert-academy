@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-3.7]
 lang: en
 title: "Running experiments on models and pipelines"
-summary: "['Experiments test pre-stated hypotheses against control baselines under frozen conditions.', 'One variable per cell attributes effects; factorial designs are deliberate exceptions.', 'Stage metrics separate retrieval failures from generation failures inside pipelines.', 'Replication on fresh samples guards against benchmark overfitting.', 'Verdicts are recorded with evidence so decisions stay reversible and teachable.']"
+summary: "Experiments test pre-stated hypotheses against control baselines under frozen conditions. One variable per cell attributes effects; factorial designs are deliberate exceptions. Stage metrics separate retrieval failures from generation failures inside pipelines. Replication on fresh samples guards against benchmark overfitting. Verdicts are recorded with evidence so decisions stay reversible and teachable."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html

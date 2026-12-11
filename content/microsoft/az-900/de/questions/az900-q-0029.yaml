@@ -5,12 +5,12 @@ scenario: "Ein CISO wünscht sich einen einheitlichen Sicherheitswert (Secure Sc
 question: "Welcher Dienst bietet dies?"
 options:
   - { id: a, text: "Microsoft Defender for Cloud" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Azure Service Health" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Microsoft Purview" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "Defender for Cloud bewertet den Sicherheitsstatus, gibt einen Sicherheitswert mit Empfehlungen aus und schützt Workloads in Azure, vor Ort und in anderen Clouds wie AWS und Google Cloud."
   wrong:
-    b: Advisor gibt Empfehlungen ab, darunter einige zur Sicherheit, deckt jedoch Azure-Ressourcen ab und bietet keinen multicloudübergreifenden Sicherheitswert.
-    c: Service Health meldet Azure-Vorfälle und Wartungsarbeiten, nicht Ihren Sicherheitsstatus.
-    d: Purview regelt und schützt Daten wie Klassifizierung und Verhinderung von Datenverlusten, nicht den Sicherheitsstatus von Workloads.
+    b: Purview regelt und schützt Daten wie Klassifizierung und Verhinderung von Datenverlusten, nicht den Sicherheitsstatus von Workloads.
+    c: Advisor gibt Empfehlungen ab, darunter einige zur Sicherheit, deckt jedoch Azure-Ressourcen ab und bietet keinen multicloudübergreifenden Sicherheitswert.
+    d: Service Health meldet Azure-Vorfälle und Wartungsarbeiten, nicht Ihren Sicherheitsstatus.

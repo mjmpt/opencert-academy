@@ -11,16 +11,16 @@ scenario: "After renice, the administrator wants proof the new niceness applied 
 question: "Which verification reads applied priority?"
 options:
   - { id: a, text: "top header alone" }
-  - { id: b, text: "ps -o pid,ni,comm -p 4211 showing the NI column" }
+  - { id: b, text: "dmesg priority lines" }
   - { id: c, text: "uptime load average" }
-  - { id: d, text: "dmesg priority lines" }
-answer: [b]
+  - { id: d, text: "ps -o pid,ni,comm -p 4211 showing the NI column" }
+answer: [d]
 explanation:
   correct: "The NI column in ps output is the applied nice value for the process."
   wrong:
     a: "Top header does not show per-process niceness directly in this form."
+    b: "Kernel log lines do not report renice application per process here."
     c: "Load average shows pressure, not per-process priority."
-    d: "Kernel log lines do not report renice application per process here."
 sources:
   - url: https://man7.org/linux/man-pages/man1/ps.1.html
     title: "ps manual page (man7.org)"

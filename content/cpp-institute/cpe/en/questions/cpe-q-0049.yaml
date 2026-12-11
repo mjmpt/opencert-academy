@@ -16,18 +16,18 @@ question: >
       return n + sumTo(____);
   }
 options:
-  - { id: a, text: "n-1" }
-  - { id: b, text: "n--" }
-  - { id: c, text: "n + 1" }
-  - { id: d, text: "n" }
-answer: [a]
+  - { id: a, text: "n--" }
+  - { id: b, text: "n" }
+  - { id: c, text: "n-1" }
+  - { id: d, text: "n + 1" }
+answer: [c]
 explanation:
   correct: >
     Passing n-1 reduces the argument by 1 on each call so recursion reaches the base case n <= 0 and unwinds cleanly.
   wrong:
-    b: Post-decrement (n--) passes the un-decremented value of n into the recursive call, causing infinite recursion and a stack overflow.
-    c: n + 1 moves away from the base case n <= 0, causing infinite recursion.
-    d: Passing n unchanged never reaches the base case.
+    a: Post-decrement (n--) passes the un-decremented value of n into the recursive call, causing infinite recursion and a stack overflow.
+    b: Passing n unchanged never reaches the base case.
+    d: n + 1 moves away from the base case n <= 0, causing infinite recursion.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp

@@ -4,13 +4,13 @@ lang: ja
 scenario: "データ保護オフィサーが、Azure SQLデータベース、ストレージアカウント、オンプレミスのSQL Server、Amazon S3バケットなど、顧客の税金IDを保存しているすべての場所のリストを求めています。"
 question: "これらすべてのソース内のデータをスキャンして分類できるサービスはどれですか。"
 options:
-  - { id: a, text: "Microsoft Purview" }
+  - { id: a, text: "Azure Monitor" }
   - { id: b, text: "Azure Policy" }
   - { id: c, text: "リソースロック" }
-  - { id: d, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
 explanation:
   correct: "Microsoft Purviewは、Azure、オンプレミス、その他のクラウド内のソースをスキャンしてデータマップを構築し、国民IDなどの機密データを分類します。"
   wrong:
+    a: "Azure Monitorは、パフォーマンスやヘルスに関するメトリックやログを収集するものであり、データ分類を行うものではありません。"
     b: "Azure Policyは、許可されたリージョンやSKUなどのリソース設定をチェックします。データの中身を調査するものではありません。"
     c: "リソースロックはリソースの削除や変更を防止するものであり、データを検出するものではありません。"
-    d: "Azure Monitorは、パフォーマンスやヘルスに関するメトリックやログを収集するものであり、データ分類を行うものではありません。"

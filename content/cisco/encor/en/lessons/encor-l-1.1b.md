@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-1.1]
 lang: en
 title: "High availability: redundancy, first hop protocols and SSO"
-summary: "['Redundancy must sit at the exact point of failure named in the stem.', 'HSRP and VRRP keep one virtual gateway address across two routers.', 'SSO checkpoints supervisor state so routing survives a switchover.', 'Preempt decides whether a recovered router retakes the active role.', 'Availability needs power, links, Layer 2 and Layer 3 chains tested together.']"
+summary: "Redundancy must sit at the exact point of failure named in the stem. HSRP and VRRP keep one virtual gateway address across two routers. SSO checkpoints supervisor state so routing survives a switchover. Preempt decides whether a recovered router retakes the active role. Availability needs power, links, Layer 2 and Layer 3 chains tested together."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc5798.txt

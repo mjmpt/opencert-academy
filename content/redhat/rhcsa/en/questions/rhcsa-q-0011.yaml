@@ -10,16 +10,16 @@ lang: en
 scenario: "Two services on different filesystems must share one configuration file, and the target path may change next quarter."
 question: "Which link type fits best?"
 options:
-  - { id: a, text: "Hard link across filesystems" }
-  - { id: b, text: "Symbolic link, accepting that the target path must stay valid or links be updated" }
-  - { id: c, text: "Copy the file and synchronise manually forever" }
+  - { id: a, text: "Copy the file and synchronise manually forever" }
+  - { id: b, text: "Hard link across filesystems" }
+  - { id: c, text: "Symbolic link, accepting that the target path must stay valid or links be updated" }
   - { id: d, text: "Bind mount without root cooperation" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Cross-filesystem sharing with acceptable path management is the symbolic link case. Hard links cannot span filesystems."
   wrong:
-    a: "Hard links across devices fail at creation."
-    c: "Manual copies drift. One shared source intended by the task needs a link."
+    a: "Manual copies drift. One shared source intended by the task needs a link."
+    b: "Hard links across devices fail at creation."
     d: "Bind mounts need root setup and are not the portable answer asked."
 sources:
   - url: https://man7.org/linux/man-pages/man1/tar.1.html

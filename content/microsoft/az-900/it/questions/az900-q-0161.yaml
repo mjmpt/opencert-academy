@@ -5,12 +5,12 @@ scenario: "Advisor raccomanda di arrestare una VM che ha registrato una CPU medi
 question: "A quale categoria di Advisor appartiene questa raccomandazione?"
 options:
   - { id: a, text: "Costi (Cost)" }
-  - { id: b, text: "Affidabilità" }
-  - { id: c, text: "Sicurezza" }
-  - { id: d, text: "Eccellenza operativa" }
+  - { id: b, text: "Sicurezza" }
+  - { id: c, text: "Eccellenza operativa" }
+  - { id: d, text: "Affidabilità" }
 explanation:
   correct: "Il dimensionamento corretto o l'arresto di risorse sottoutilizzate rientra nelle raccomandazioni sui costi."
   wrong:
-    b: "Riguarda la continuità."
-    c: "Riguarda le minacce."
-    d: "Riguarda l'efficienza dei processi."
+    b: "Riguarda le minacce."
+    c: "Riguarda l'efficienza dei processi."
+    d: "Riguarda la continuità."

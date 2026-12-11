@@ -10,17 +10,17 @@ lang: en
 scenario: "A new data law raises the cost of storing customer records abroad. A service review must classify this influence on the four dimensions."
 question: "How is this influence classified?"
 options:
-  - { id: a, text: "An internal factor inside information and technology only" }
-  - { id: b, text: "An external political and legal factor that can influence several dimensions, including partners, technology, and processes" }
-  - { id: c, text: "A personal preference of the compliance team" }
-  - { id: d, text: "An irrelevant factor because suppliers handle the law" }
-answer: [b]
+  - { id: a, text: "An irrelevant factor because suppliers handle the law" }
+  - { id: b, text: "A personal preference of the compliance team" }
+  - { id: c, text: "An internal factor inside information and technology only" }
+  - { id: d, text: "An external political and legal factor that can influence several dimensions, including partners, technology, and processes" }
+answer: [d]
 explanation:
   correct: "PESTLE factors are external influences: political, economic, social, technological, legal, and environmental. A data law is legal and it ripples across dimensions."
   wrong:
-    a: "External factors originate outside the organisation. They do not sit inside one dimension."
-    c: "Laws bind the organisation and constrain suppliers and designs alike."
-    d: "Supplier handling does not remove the organisation accountability for legal compliance."
+    a: "Supplier handling does not remove the organisation accountability for legal compliance."
+    b: "Laws bind the organisation and constrain suppliers and designs alike."
+    c: "External factors originate outside the organisation. They do not sit inside one dimension."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

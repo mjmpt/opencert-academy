@@ -5,12 +5,12 @@ scenario: "يرتبط حاسوب محمول بسماعة رأس Bluetooth، وي
 question: "أي ربط صحيح لكل من Bluetooth وWi-Fi في هذه القصة؟"
 options:
   - { id: a, text: "Bluetooth هو PAN وWi-Fi هو WLAN" }
-  - { id: b, text: "Bluetooth هو WAN وWi-Fi هو MAN" }
+  - { id: b, text: "كلاهما رابطا CAN" }
   - { id: c, text: "Bluetooth هو WLAN وWi-Fi هو PAN" }
-  - { id: d, text: "كلاهما رابطا CAN" }
+  - { id: d, text: "Bluetooth هو WAN وWi-Fi هو MAN" }
 explanation:
   correct: "تغطي Bluetooth النطاق الشخصي حول المستخدم، وتوفر Wi-Fi وصول شبكة LAN لاسلكية داخل الموقع."
   wrong:
-    b: "لا تطابق أي من التقنيتين في هذا الربط تعريف نطاقها."
+    b: "تربط CAN عدة مبان في حرم واحد ولا تصف هذه الروابط المحلية."
     c: "تم تبديل النطاقين الخاصين بالتقنيتين."
-    d: "تربط CAN عدة مبان في حرم واحد ولا تصف هذه الروابط المحلية."
+    d: "لا تطابق أي من التقنيتين في هذا الربط تعريف نطاقها."

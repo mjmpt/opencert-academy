@@ -14,9 +14,9 @@ scenario: >
 question: >
   Which redundancy option meets both needs?
 options:
-  - { id: a, text: "Locally redundant storage (LRS)" }
-  - { id: b, text: "Zone-redundant storage (ZRS)" }
-  - { id: c, text: "Geo-redundant storage (GRS)" }
+  - { id: a, text: "Geo-redundant storage (GRS)" }
+  - { id: b, text: "Locally redundant storage (LRS)" }
+  - { id: c, text: "Zone-redundant storage (ZRS)" }
   - { id: d, text: "Read-access geo-redundant storage (RA-GRS)" }
 answer: [d]
 explanation:
@@ -24,9 +24,9 @@ explanation:
     RA-GRS copies data to a secondary region, so it survives a regional outage, and
     allows reads from the secondary region at any time.
   wrong:
-    a: LRS keeps all copies in one datacenter, so a regional outage takes them all.
-    b: ZRS spreads copies across zones of one region only.
-    c: GRS replicates to a secondary region, but the secondary can be read only after a failover.
+    a: GRS replicates to a secondary region, but the secondary can be read only after a failover.
+    b: LRS keeps all copies in one datacenter, so a regional outage takes them all.
+    c: ZRS spreads copies across zones of one region only.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy

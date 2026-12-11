@@ -8,8 +8,8 @@ scenario: >
 question: >
   O que a equipe deve usar?
 options:
-  - { id: a, text: "Modelos do ARM ou arquivos Bicep (infraestrutura como código)" }
-  - { id: b, text: "Bloqueios de recursos" }
+  - { id: a, text: "Bloqueios de recursos" }
+  - { id: b, text: "Modelos do ARM ou arquivos Bicep (infraestrutura como código)" }
   - { id: c, text: "Recomendações do Azure Advisor" }
   - { id: d, text: "Marcas em cada recurso" }
 explanation:
@@ -17,6 +17,6 @@ explanation:
     Modelos do ARM e Bicep declaram em um arquivo os recursos que você quer. O Azure
     Resource Manager os implanta de forma consistente e repetível.
   wrong:
-    b: "Bloqueios impedem exclusão ou alteração. Eles não montam ambientes."
+    a: "Bloqueios impedem exclusão ou alteração. Eles não montam ambientes."
     c: "O Advisor sugere melhorias para recursos existentes; ele não implanta nada."
     d: "Marcas rotulam recursos para custo e organização. Elas não descrevem nem implantam infraestrutura."

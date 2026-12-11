@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "开发人员必须在一个资源组中创建和管理资源，但不能向其他人授予访问权限。"
 question: "该资源组中哪个内置角色符合要求？"
 options:
-  - { id: a, text: "Contributor" }
-  - { id: b, text: "Owner" }
-  - { id: c, text: "Reader" }
-  - { id: d, text: "User Access Administrator" }
+  - { id: a, text: "User Access Administrator" }
+  - { id: b, text: "Reader" }
+  - { id: c, text: "Owner" }
+  - { id: d, text: "Contributor" }
 explanation:
   correct: "Contributor 可以管理资源，但不能分配角色。"
   wrong:
-    b: "可以授予访问权限。"
-    c: "无法更改资源。"
-    d: "仅管理访问权限。"
+    a: "仅管理访问权限。"
+    b: "无法更改资源。"
+    c: "可以授予访问权限。"

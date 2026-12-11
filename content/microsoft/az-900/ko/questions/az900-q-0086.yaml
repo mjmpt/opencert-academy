@@ -4,13 +4,13 @@ lang: ko
 scenario: "기업이 이메일과 문서를 위해 Microsoft 365를 구독합니다."
 question: "어떤 서비스 유형입니까?"
 options:
-  - { id: a, text: "IaaS" }
+  - { id: a, text: "프라이빗 클라우드" }
   - { id: b, text: "PaaS" }
-  - { id: c, text: "SaaS" }
-  - { id: d, text: "프라이빗 클라우드" }
+  - { id: c, text: "IaaS" }
+  - { id: d, text: "SaaS" }
 explanation:
   correct: "SaaS는 제공업체가 관리하는 완전한 애플리케이션을 제공합니다."
   wrong:
-    a: "관리할 가상 머신이 없습니다."
+    a: "배포 모델입니다."
     b: "코드 플랫폼이 아닙니다."
-    d: "배포 모델입니다."
+    c: "관리할 가상 머신이 없습니다."

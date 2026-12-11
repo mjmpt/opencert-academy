@@ -10,17 +10,17 @@ lang: en
 scenario: "After formatting, mounting fails because the mountpoint directory does not exist."
 question: "Which sequence corrects it?"
 options:
-  - { id: a, text: "Mount with -o force to create the path implicitly" }
-  - { id: b, text: "Create the mountpoint directory, then mount and verify with findmnt" }
-  - { id: c, text: "Format again with the mountpoint as label" }
-  - { id: d, text: "Mount to / and move files later" }
-answer: [b]
+  - { id: a, text: "Format again with the mountpoint as label" }
+  - { id: b, text: "Mount to / and move files later" }
+  - { id: c, text: "Create the mountpoint directory, then mount and verify with findmnt" }
+  - { id: d, text: "Mount with -o force to create the path implicitly" }
+answer: [c]
 explanation:
   correct: "Mountpoints must exist before mounting. Creating the directory, mounting, and verifying with findmnt is the correct sequence."
   wrong:
-    a: "mount does not implicitly create mountpoint directories."
-    c: "Reformatting does not create directories."
-    d: "Mounting at / puts files in the root filesystem path, not the intended mount."
+    a: "Reformatting does not create directories."
+    b: "Mounting at / puts files in the root filesystem path, not the intended mount."
+    d: "mount does not implicitly create mountpoint directories."
 sources:
   - url: https://man7.org/linux/man-pages/man8/mount.8.html
     title: "mount manual page (man7.org)"

@@ -3,7 +3,7 @@ id: dbx-l-3.2
 exam: dbx-genai
 lang: pt-br
 title: "Avaliar respostas qualitativamente quanto a qualidade e segurança"
-summary: "['Fluência não passa em uma revisão qualitativa pontuada por requisitos.', 'Classes de defeito mapeiam para componentes donos e, portanto, para correções diferentes.', 'Revisão de segurança precisa de entradas adversariais e bloqueia lançamento em divulgação.', 'Amostras rotuladas com donos transformam revisão em plano de trabalho.', 'Uma única média de satisfação esconde cada classe de defeito que importa.']"
+summary: "Fluência não passa em uma revisão qualitativa pontuada por requisitos. Classes de defeito mapeiam para componentes donos e, portanto, para correções diferentes. Revisão de segurança precisa de entradas adversariais e bloqueia lançamento em divulgação. Amostras rotuladas com donos transformam revisão em plano de trabalho. Uma única média de satisfação esconde cada classe de defeito que importa."
 ---
 ## Cenário
 

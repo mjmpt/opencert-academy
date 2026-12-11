@@ -10,16 +10,16 @@ lang: en
 scenario: "Parallel ledgers show different opening balances after carryforward ran for the leading ledger only."
 question: "What went wrong with the carryforward scope?"
 options:
-  - { id: a, text: "Leading ledger verification is sufficient for every ledger" }
-  - { id: b, text: "Customer balances are excluded from central carryforward programmes" }
+  - { id: a, text: "Customer balances are excluded from central carryforward programmes" }
+  - { id: b, text: "Leading ledger verification is sufficient for every ledger" }
   - { id: c, text: "Copying leading balances to other ledgers without checking is correct" }
   - { id: d, text: "Each parallel ledger must carry forward per ledger, including customer balances in scope" }
 answer: [d]
 explanation:
   correct: "All ledgers carry forward consistently per ledger, and the central programme forwards customer balances as well when executed across ledgers."
   wrong:
-    a: "Principle views diverge when only one ledger is verified and rolled."
-    b: "Customer balances belong to the central programme scope described for carryforward."
+    a: "Customer balances belong to the central programme scope described for carryforward."
+    b: "Principle views diverge when only one ledger is verified and rolled."
     c: "Assumed equality hides per ledger posting differences from day one."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents

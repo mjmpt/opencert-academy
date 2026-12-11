@@ -6,11 +6,11 @@ question: "哪个选项符合要求？"
 options:
   - { id: a, text: "LRS" }
   - { id: b, text: "ZRS" }
-  - { id: c, text: "GRS" }
-  - { id: d, text: "RA-GRS 或 RA-GZRS" }
+  - { id: c, text: "RA-GRS 或 RA-GZRS" }
+  - { id: d, text: "GRS" }
 explanation:
   correct: "具备读取访问权限的地缘冗余选项允许随时从次要区域进行读取。"
   wrong:
     a: "单个数据中心。"
     b: "单个区域。"
-    c: "在发生故障转移之前，次要区域不可读。"
+    d: "在发生故障转移之前，次要区域不可读。"

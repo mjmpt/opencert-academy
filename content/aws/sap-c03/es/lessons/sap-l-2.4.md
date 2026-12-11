@@ -3,7 +3,7 @@ id: sap-l-2.4
 exam: sap-c03
 lang: es
 title: "Diseño de arquitecturas para cumplir requisitos de cumplimiento: registro, residencia y evidencia"
-summary: "['Los trails centrales sobreviven al compromiso de una cuenta de carga.', 'Prevención, detección y evidencia son tres capas separadas.', 'La residencia incluye cada copia de los datos, no solo la principal.', 'Los eventos de datos se limitan a almacenes sensibles para controlar coste.', 'La retención debe cubrir la ventana de auditoría o la evidencia desaparece.']"
+summary: "Los trails centrales sobreviven al compromiso de una cuenta de carga. Prevención, detección y evidencia son tres capas separadas. La residencia incluye cada copia de los datos, no solo la principal. Los eventos de datos se limitan a almacenes sensibles para controlar coste. La retención debe cubrir la ventana de auditoría o la evidencia desaparece."
 ---
 
 ## Escenario

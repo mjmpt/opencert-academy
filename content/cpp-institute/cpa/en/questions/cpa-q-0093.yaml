@@ -10,16 +10,16 @@ scenario: "Two block scope reports construct in order first and second, each des
 question: "In what order do their destructors run at block exit?"
 options:
   - { id: a, text: "first then second" }
-  - { id: b, text: "second then first" }
+  - { id: b, text: "Only second is destroyed automatically" }
   - { id: c, text: "Simultaneously at block exit" }
-  - { id: d, text: "Only second is destroyed automatically" }
-answer: [b]
+  - { id: d, text: "second then first" }
+answer: [d]
 explanation:
   correct: "Block scope objects are destroyed in reverse construction order, so second ends before first."
   wrong:
     a: "Construction order is not destruction order for automatic objects; lifetimes unwind in reverse."
+    b: "Both automatic objects are destroyed at scope exit unless their lifetime is transferred out of the block."
     c: "Destruction is sequenced one object at a time in reverse construction order."
-    d: "Both automatic objects are destroyed at scope exit unless their lifetime is transferred out of the block."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
     title: "Constructors (Microsoft Learn)"

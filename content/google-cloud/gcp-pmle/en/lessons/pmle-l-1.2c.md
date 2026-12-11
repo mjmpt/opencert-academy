@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-1.2]
 lang: en
 title: "Building production solutions on foundational models: grounding, evaluation and controls"
-summary: "['Grounding quality is a property of the full system.', 'Citations must be verified against retrieved passages.', 'Evaluation sets guard every promotion and change.', 'Safety and refusal paths protect high impact answers.', 'Logs connect incidents to retrieval and model versions.']"
+summary: "Grounding quality is a property of the full system. Citations must be verified against retrieved passages. Evaluation sets guard every promotion and change. Safety and refusal paths protect high impact answers. Logs connect incidents to retrieval and model versions."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference

@@ -4,13 +4,13 @@ lang: es
 scenario: "Las migraciones de esquema de bases de datos se envían con el código de aplicación. Los equipos quieren que la reversión de código siga siendo una ruta viable de seguridad tras una liberación mala."
 question: "¿Qué práctica de esquemas apoya la reversión?"
 options:
-  - { id: a, text: "Cambios destructivos de esquema en la misma liberación que elimina de inmediato columnas viejas" }
+  - { id: a, text: "Acoplar la reversión a una restauración completa de la base de datos en cada liberación" }
   - { id: b, text: "Migraciones compatibles hacia atrás de expandir y contraer para que el código previo pueda correr contra el esquema intermedio durante ventanas de reversión" }
   - { id: c, text: "Ediciones manuales del esquema de producción durante el incidente" }
-  - { id: d, text: "Acoplar la reversión a una restauración completa de la base de datos en cada liberación" }
+  - { id: d, text: "Cambios destructivos de esquema en la misma liberación que elimina de inmediato columnas viejas" }
 explanation:
   correct: "Los cambios de expandir y contraer mantienen compatibles código viejo y nuevo durante el despliegue, así que la reversión de tráfico no deja varado el código contra un esquema incompatible."
   wrong:
-    a: "La destrucción inmediata de estructuras viejas hace fallar al código previo tras la reversión."
+    a: "La reversión basada en restauración impone pérdida de datos y tiempo de inactividad desproporcionados frente a la reversión de código."
     c: "La edición manual durante incidentes elude revisión y repetibilidad."
-    d: "La reversión basada en restauración impone pérdida de datos y tiempo de inactividad desproporcionados frente a la reversión de código."
+    d: "La destrucción inmediata de estructuras viejas hace fallar al código previo tras la reversión."

@@ -9,17 +9,17 @@ lang: en
 scenario: "A pointer is bound to a stored int at declaration."
 question: "What prints from dereferencing the pointer?\n\n```cpp\nint stored = 8;\nint* ptr = &stored;\nstd::cout << *ptr;\n```"
 options:
-  - { id: a, text: "The address of stored" }
-  - { id: b, text: "8" }
-  - { id: c, text: "A compile error" }
-  - { id: d, text: "An indeterminate value" }
-answer: [b]
+  - { id: a, text: "An indeterminate value" }
+  - { id: b, text: "A compile error" }
+  - { id: c, text: "The address of stored" }
+  - { id: d, text: "8" }
+answer: [d]
 explanation:
   correct: "ptr designates stored, so dereference yields the int object holding 8."
   wrong:
-    a: "Printing *ptr dereferences the handle and prints the pointee value, not the address stored in the handle."
-    c: "Address-of initialisation and dereference of a valid pointer are well formed."
-    d: "ptr is initialised from a live object address, so its pointee value is determinate here."
+    a: "ptr is initialised from a live object address, so its pointee value is determinate here."
+    b: "Address-of initialisation and dereference of a valid pointer are well formed."
+    c: "Printing *ptr dereferences the handle and prints the pointee value, not the address stored in the handle."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"

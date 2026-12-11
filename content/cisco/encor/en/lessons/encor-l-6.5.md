@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-6.5]
 lang: en
 title: "Interpreting REST API response codes and payloads"
-summary: "['Status families separate success, client faults and server faults at a glance.', 'Verb plus code determines whether creation evidence is complete.', 'Error payloads name the model path and cause for client failures.', 'Token expiry recovers by renewal while invalid payloads need correction.', 'Read back state governs safe retries after ambiguous mutating outcomes.']"
+summary: "Status families separate success, client faults and server faults at a glance. Verb plus code determines whether creation evidence is complete. Error payloads name the model path and cause for client failures. Token expiry recovers by renewal while invalid payloads need correction. Read back state governs safe retries after ambiguous mutating outcomes."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8040.txt

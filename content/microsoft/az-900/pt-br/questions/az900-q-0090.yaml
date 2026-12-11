@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um órgão federal dos EUA precisa de um ambiente Azure operado por pessoal americano verificado e isolado da nuvem pública."
 question: "O que ele deve usar?"
 options:
-  - { id: a, text: "Um par de regiões nos EUA" }
-  - { id: b, text: "Uma zona de disponibilidade" }
+  - { id: a, text: "O Azure Government" }
+  - { id: b, text: "Um par de regiões nos EUA" }
   - { id: c, text: "O Azure operado pela 21Vianet" }
-  - { id: d, text: "O Azure Government" }
+  - { id: d, text: "Uma zona de disponibilidade" }
 explanation:
   correct: "O Azure Government é uma nuvem soberana para órgãos do governo dos EUA e seus parceiros."
   wrong:
-    a: "Continua sendo o Azure público."
-    b: "Fica dentro de uma região pública."
+    b: "Continua sendo o Azure público."
     c: "É para a China."
+    d: "Fica dentro de uma região pública."

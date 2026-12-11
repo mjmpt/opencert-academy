@@ -5,13 +5,13 @@ lang: fr
 scenario: "Le vieillissement démographique rend le personnel expérimenté du service desk rare, tandis que des éditeurs d'automatisation promettent de combler le vide. La planification de la main-d'œuvre doit répondre."
 question: "Quelle analyse est correcte ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "La démographie est un facteur technologique, donc achetez plus d'automatisation" }
-  - { id: b, text: "Le changement social et démographique est un facteur externe qui affecte les organisations et les personnes, et la réponse peut combiner recrutement, formation, automatisation et décisions de fournisseurs" }
-  - { id: c, text: "Les facteurs externes n'affectent jamais la dotation interne" }
-  - { id: d, text: "L'automatisation supprime la dimension des personnes de la planification" }
+  - { id: a, text: "Les facteurs externes n'affectent jamais la dotation interne" }
+  - { id: b, text: "L'automatisation supprime la dimension des personnes de la planification" }
+  - { id: c, text: "La démographie est un facteur technologique, donc achetez plus d'automatisation" }
+  - { id: d, text: "Le changement social et démographique est un facteur externe qui affecte les organisations et les personnes, et la réponse peut combiner recrutement, formation, automatisation et décisions de fournisseurs" }
 explanation:
   correct: "La démographie est un facteur social externe. Elle presse la dimension des personnes et peut recevoir une réponse par plusieurs leviers entre les dimensions."
   wrong:
-    a: "Acheter des outils sans compétences, rôles et changement de processus répète l'erreur classique centrée seulement sur la technologie."
-    c: "Les évolutions externes remodelent couramment la planification interne des capacités."
-    d: "L'automatisation change le travail des personnes. Elle ne supprime pas le besoin de le planifier."
+    a: "Les évolutions externes remodelent couramment la planification interne des capacités."
+    b: "L'automatisation change le travail des personnes. Elle ne supprime pas le besoin de le planifier."
+    c: "Acheter des outils sans compétences, rôles et changement de processus répète l'erreur classique centrée seulement sur la technologie."

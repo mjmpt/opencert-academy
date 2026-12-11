@@ -10,18 +10,18 @@ lang: en
 scenario: "A bad values upgrade must be reverted to revision one."
 question: "Type the helm rollback command form for release node-exporter to revision 1: ____"
 options:
-  - { id: a, text: "helm rollback node-exporter 1" }
-  - { id: b, text: "helm undo node-exporter 1" }
-  - { id: c, text: "helm upgrade --rollback node-exporter" }
+  - { id: a, text: "helm undo node-exporter 1" }
+  - { id: b, text: "helm upgrade --rollback node-exporter" }
+  - { id: c, text: "helm rollback node-exporter 1" }
   - { id: d, text: "helm revert 1 node-exporter" }
-answer: [a]
+answer: [c]
 accept:
   - "helm rollback node-exporter 1"
 explanation:
   correct: "helm rollback release revision reapplies the recorded manifests of the target revision."
   wrong:
-    b: "helm undo is not the Helm rollback command form."
-    c: "Upgrade flags do not express returning to a recorded revision by number here."
+    a: "helm undo is not the Helm rollback command form."
+    b: "Upgrade flags do not express returning to a recorded revision by number here."
     d: "helm revert is not a Helm command in this form."
 sources:
   - url: https://helm.sh/docs/intro/using_helm/

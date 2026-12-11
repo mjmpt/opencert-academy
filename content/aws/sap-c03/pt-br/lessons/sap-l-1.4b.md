@@ -3,7 +3,7 @@ id: sap-l-1.4b
 exam: sap-c03
 lang: pt-br
 title: "Projeto de rede segura: segmentação, balanceamento de carga e DNS"
-summary: "['Grupos de segurança referenciam grupos, NACLs filtram sub-redes em ordem.', 'O ALB roteia HTTP de forma inteligente, o NLB encaminha TCP e UDP em escala.', 'Caminhos de teste de carga e de verificação de integridade devem refletir a condição real de prontidão do aplicativo.', 'O roteamento de failover só ajuda quando os valores de TTL permitem que os clientes se movam rapidamente.', 'A administração pertence atrás de acesso a sessão gerenciada, e não de portas abertas.']"
+summary: "Grupos de segurança referenciam grupos, NACLs filtram sub-redes em ordem. O ALB roteia HTTP de forma inteligente, o NLB encaminha TCP e UDP em escala. Caminhos de teste de carga e de verificação de integridade devem refletir a condição real de prontidão do aplicativo. O roteamento de failover só ajuda quando os valores de TTL permitem que os clientes se movam rapidamente. A administração pertence atrás de acesso a sessão gerenciada, e não de portas abertas."
 ---
 
 ## Cenário

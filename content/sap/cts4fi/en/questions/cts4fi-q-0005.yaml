@@ -10,17 +10,17 @@ lang: en
 scenario: "A controlling area assignment is missing and cost object postings behave inconsistently."
 question: "Which assignment links FI postings to CO structures?"
 options:
-  - { id: a, text: "Credit control area assignment" }
-  - { id: b, text: "Company code assignment to a controlling area" }
+  - { id: a, text: "Company code assignment to a controlling area" }
+  - { id: b, text: "Posting period variant assignment" }
   - { id: c, text: "Chart of depreciation assignment" }
-  - { id: d, text: "Posting period variant assignment" }
-answer: [b]
+  - { id: d, text: "Credit control area assignment" }
+answer: [a]
 explanation:
   correct: "Assigning the company code to a controlling area integrates FI account postings with CO allocations."
   wrong:
-    a: "Credit areas evaluate customer risk outside CO integration."
+    b: "Period variants govern posting dates."
     c: "Depreciation charts structure asset areas."
-    d: "Period variants govern posting dates."
+    d: "Credit areas evaluate customer risk outside CO integration."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
     title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"

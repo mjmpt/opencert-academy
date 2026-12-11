@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um workshop lista o sistema de valor como princípios orientadores, governança, cadeia de valor, práticas de gerenciamento e melhoria contínua. Um participante pergunta o que os mantém juntos."
 question: "Qual afirmação descreve o Sistema de Valor ITIL? (Escolha uma.)"
 options:
-  - { id: a, text: "É uma ferramenta de software que automatiza o gerenciamento de serviços" }
-  - { id: b, text: "Mostra como os cinco componentes trabalham juntos para responder a oportunidade e demanda e criar valor" }
-  - { id: c, text: "Substitui totalmente o ciclo de vida" }
-  - { id: d, text: "Aplica-se apenas a fornecedores" }
+  - { id: a, text: "Mostra como os cinco componentes trabalham juntos para responder a oportunidade e demanda e criar valor" }
+  - { id: b, text: "Aplica-se apenas a fornecedores" }
+  - { id: c, text: "É uma ferramenta de software que automatiza o gerenciamento de serviços" }
+  - { id: d, text: "Substitui totalmente o ciclo de vida" }
 explanation:
   correct: "O Sistema de Valor ITIL integra princípios orientadores, governança, atividades da cadeia de valor, práticas de gerenciamento e melhoria contínua para transformar oportunidade e demanda em valor."
   wrong:
-    a: "O sistema de valor é um modelo de como os componentes interagem. Ferramentas o apoiam, mas não o constituem."
-    c: "O ciclo de vida acompanha uma oferta ao longo do tempo. O sistema de valor é o modelo operacional mais amplo ao redor de todas as ofertas."
-    d: "Provedores, consumidores e parceiros operam todos dentro do sistema."
+    b: "Provedores, consumidores e parceiros operam todos dentro do sistema."
+    c: "O sistema de valor é um modelo de como os componentes interagem. Ferramentas o apoiam, mas não o constituem."
+    d: "O ciclo de vida acompanha uma oferta ao longo do tempo. O sistema de valor é o modelo operacional mais amplo ao redor de todas as ofertas."

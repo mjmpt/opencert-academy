@@ -9,17 +9,17 @@ lang: en
 scenario: "Handlers for a base type and a derived type are listed in the wrong order for a derived throw."
 question: "A std::out_of_range is thrown. Handlers are listed catch (const std::exception&) first and catch (const std::out_of_range&) second. Which handler runs?"
 options:
-  - { id: a, text: "The out_of_range handler, as the most specific" }
-  - { id: b, text: "The std::exception handler" }
-  - { id: c, text: "The catch-all handler" }
-  - { id: d, text: "Neither, the program terminates" }
-answer: [b]
+  - { id: a, text: "Neither, the program terminates" }
+  - { id: b, text: "The catch-all handler" }
+  - { id: c, text: "The std::exception handler" }
+  - { id: d, text: "The out_of_range handler, as the most specific" }
+answer: [c]
 explanation:
   correct: "out_of_range derives from std::exception, handlers test in written order, and the first match wins."
   wrong:
-    a: "Specificity does not reorder handlers; written order decides, and the base handler matches first."
-    c: "No catch-all is listed in this handler set, and a matching earlier handler stops the search."
-    d: "A matching handler exists first in the list, so no propagation to termination occurs."
+    a: "A matching handler exists first in the list, so no propagation to termination occurs."
+    b: "No catch-all is listed in this handler set, and a matching earlier handler stops the search."
+    d: "Specificity does not reorder handlers; written order decides, and the base handler matches first."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/try-throw-and-catch-statements-cpp
     title: "try, throw, and catch Statements (Microsoft Learn)"

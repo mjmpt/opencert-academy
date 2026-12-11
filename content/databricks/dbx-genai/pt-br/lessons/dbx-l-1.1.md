@@ -3,7 +3,7 @@ id: dbx-l-1.1
 exam: dbx-genai
 lang: pt-br
 title: "Projetar prompts para um formato de saída específico"
-summary: "['Um prompt formatado é um contrato com o sistema que consome a próxima saída.', 'Mostre um exemplo concreto e enumere os valores permitidos para campos codificados.', 'Estabeleça o comportamento para informação ausente em vez de deixar o modelo inventá-la.', 'Valide a resposta em código antes de qualquer sistema posterior usá-la.', 'Pontue a conformidade de formato separadamente da correção do conteúdo nos testes.']"
+summary: "Um prompt formatado é um contrato com o sistema que consome a próxima saída. Mostre um exemplo concreto e enumere os valores permitidos para campos codificados. Estabeleça o comportamento para informação ausente em vez de deixar o modelo inventá-la. Valide a resposta em código antes de qualquer sistema posterior usá-la. Pontue a conformidade de formato separadamente da correção do conteúdo nos testes."
 ---
 ## Cenário
 

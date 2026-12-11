@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-4.1]
 lang: en
 title: "Migration execution: replication tools, data migration and cutover planning"
-summary: "['Test cutovers are the migration, production cutover is the repeat performance.', 'DMS keeps targets current through change replication after the full load.', 'DataSync scheduling protects constrained links.', 'Source of truth moves exactly once at cutover.', 'Rollback stays available until acceptance is recorded.']"
+summary: "Test cutovers are the migration, production cutover is the repeat performance. DMS keeps targets current through change replication after the full load. DataSync scheduling protects constrained links. Source of truth moves exactly once at cutover. Rollback stays available until acceptance is recorded."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/mgn/latest/ug/getting-started.html

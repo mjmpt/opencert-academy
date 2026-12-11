@@ -5,12 +5,12 @@ scenario: "توصي خدمة Advisor بإيقاف تشغيل جهاز ظاهري
 question: "ما هي فئة Advisor التي تنتمي إليها هذه التوصية؟"
 options:
   - { id: a, text: "التكلفة (Cost)" }
-  - { id: b, text: "الموثوقية (Reliability)" }
-  - { id: c, text: "الأمان (Security)" }
-  - { id: d, text: "التميز التشغيلي (Operational excellence)" }
+  - { id: b, text: "الأمان (Security)" }
+  - { id: c, text: "التميز التشغيلي (Operational excellence)" }
+  - { id: d, text: "الموثوقية (Reliability)" }
 explanation:
   correct: "ضبط الحجم المناسب أو إيقاف الموارد ضعيفة الاستخدام تعتبر توصية تخص التكلفة."
   wrong:
-    b: "تتعلق بالاستمرارية."
-    c: "تتعلق بالتهديدات."
-    d: "تتعلق بكفاءة العمليات."
+    b: "تتعلق بالتهديدات."
+    c: "تتعلق بكفاءة العمليات."
+    d: "تتعلق بالاستمرارية."

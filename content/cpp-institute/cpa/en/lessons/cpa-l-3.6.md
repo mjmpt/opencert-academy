@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-3.6]
 lang: en
 title: "Conventions for the main function"
-summary: "['Every executable program has exactly one main function as its entry point.', 'The standard forms return int and take no parameters or the argc and argv pair.', 'Reaching the closing brace of main returns zero in modern C++.', 'main cannot be overloaded, static, inline, or called by the program.', 'argc counts the program name plus arguments, and argv holds null terminated strings.']"
+summary: "Every executable program has exactly one main function as its entry point. The standard forms return int and take no parameters or the argc and argv pair. Reaching the closing brace of main returns zero in modern C++. main cannot be overloaded, static, inline, or called by the program. argc counts the program name plus arguments, and argv holds null terminated strings."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

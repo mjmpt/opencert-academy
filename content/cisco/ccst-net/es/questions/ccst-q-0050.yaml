@@ -4,13 +4,13 @@ lang: es
 scenario: "Una PC se traslada a una nueva toma de pared en la misma VLAN. Minutos después, el tráfico funciona sin cambios del administrador."
 question: "¿Qué mecanismo probablemente restableció el reenvío?"
 options:
-  - { id: a, text: "La siguiente trama saliente volvió a aprender la MAC en el nuevo puerto" }
-  - { id: b, text: "El switch se reinició automáticamente" }
-  - { id: c, text: "Se creó un enlace troncal VLAN" }
-  - { id: d, text: "DHCP cambió la subred" }
+  - { id: a, text: "DHCP cambió la subred" }
+  - { id: b, text: "La siguiente trama saliente volvió a aprender la MAC en el nuevo puerto" }
+  - { id: c, text: "El switch se reinició automáticamente" }
+  - { id: d, text: "Se creó un enlace troncal VLAN" }
 explanation:
   correct: "El aprendizaje de origen actualiza el puerto de un dispositivo trasladado en su siguiente trama transmitida."
   wrong:
-    b: "No se necesita ningún reinicio para el comportamiento normal de reaprendizaje."
-    c: "Los traslados dentro de la misma VLAN no requieren cambios de enlace troncal."
-    d: "Un cambio de subred interrumpiría el direccionamiento en lugar de restablecerlo de forma silenciosa."
+    a: "Un cambio de subred interrumpiría el direccionamiento en lugar de restablecerlo de forma silenciosa."
+    c: "No se necesita ningún reinicio para el comportamiento normal de reaprendizaje."
+    d: "Los traslados dentro de la misma VLAN no requieren cambios de enlace troncal."

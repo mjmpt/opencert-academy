@@ -5,12 +5,12 @@ scenario: "Una empresa quiere alojar una app web .NET con autoescalado integrado
 question: "¿Qué opción de alojamiento encaja?"
 options:
   - { id: a, text: "Una VM con IIS" }
-  - { id: b, text: "Azure App Service" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Azure Data Box" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure App Service" }
 explanation:
   correct: "App Service es una plataforma PaaS administrada para apps web y APIs."
   wrong:
     a: "El cliente aplica los parches al sistema operativo."
-    c: "Escritorios."
-    d: "Transferencia de datos."
+    b: "Escritorios."
+    c: "Transferencia de datos."

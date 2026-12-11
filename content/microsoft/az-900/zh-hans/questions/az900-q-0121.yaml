@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "管理员希望使用免费的桌面应用通过图形界面浏览 Blob 容器并上传文件夹。"
 question: "哪种工具符合要求？"
 options:
-  - { id: a, text: "AzCopy" }
-  - { id: b, text: "Azure 文件同步 (File Sync)" }
-  - { id: c, text: "Azure 存储资源管理器 (Storage Explorer)" }
-  - { id: d, text: "Azure Migrate" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure 存储资源管理器 (Storage Explorer)" }
+  - { id: c, text: "AzCopy" }
+  - { id: d, text: "Azure 文件同步 (File Sync)" }
 explanation:
   correct: "存储资源管理器是用于管理存储数据的图形化工具。"
   wrong:
-    a: "命令行工具。"
-    b: "服务器同步工具。"
-    d: "工作负载迁移工具。"
+    a: "工作负载迁移工具。"
+    c: "命令行工具。"
+    d: "服务器同步工具。"

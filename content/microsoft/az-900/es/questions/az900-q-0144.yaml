@@ -4,13 +4,13 @@ lang: es
 scenario: "Finanzas quiere dividir la factura de Azure por departamento."
 question: "¿Qué debe aplicarse a los recursos?"
 options:
-  - { id: a, text: "Bloqueos de recursos" }
-  - { id: b, text: "Etiquetas como Department=Sales" }
+  - { id: a, text: "Etiquetas como Department=Sales" }
+  - { id: b, text: "Bloqueos de recursos" }
   - { id: c, text: "Zonas de disponibilidad" }
   - { id: d, text: "Private endpoints" }
 explanation:
   correct: "Las etiquetas son pares de nombre y valor por los que el análisis de costos puede agrupar."
   wrong:
-    a: "No afectan los informes."
+    b: "No afectan los informes."
     c: "Resiliencia."
     d: "Redes."

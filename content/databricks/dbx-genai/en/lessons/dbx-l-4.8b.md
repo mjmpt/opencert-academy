@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.8]
 lang: en
 title: "AI Search index types and synchronisation in depth"
-summary: "['Platform computed Delta Sync fits governed text that changes over time.', 'Self managed vectors shift embedding ownership to the team pipeline.', 'Direct access makes the caller responsible for index maintenance.', 'Vector space alignment between queries and stored vectors is mandatory.', 'Freshness failures follow from unowned sync and delete duties.']"
+summary: "Platform computed Delta Sync fits governed text that changes over time. Self managed vectors shift embedding ownership to the team pipeline. Direct access makes the caller responsible for index maintenance. Vector space alignment between queries and stored vectors is mandatory. Freshness failures follow from unowned sync and delete duties."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/ai-search/ai-search

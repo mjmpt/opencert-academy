@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quelle option répond à ces exigences ?
 options:
-  - { id: a, text: "Azure Government, un cloud souverain" }
-  - { id: b, text: "N'importe quelle région Azure publique aux États-Unis" }
-  - { id: c, text: "Deux zones de disponibilité dans East US" }
-  - { id: d, text: "Un abonnement dédié dans le cloud commercial" }
+  - { id: a, text: "Deux zones de disponibilité dans East US" }
+  - { id: b, text: "Un abonnement dédié dans le cloud commercial" }
+  - { id: c, text: "Azure Government, un cloud souverain" }
+  - { id: d, text: "N'importe quelle région Azure publique aux États-Unis" }
 explanation:
   correct: >
     Les régions souveraines sont des instances distinctes d'Azure répondant à des besoins de conformité spécifiques. Azure Government est isolé d'Azure commercial et dessert les agences gouvernementales américaines et leurs partenaires.
   wrong:
-    b: Les régions américaines commerciales ne sont pas séparées physiquement du reste d'Azure mondial.
-    c: Les zones de disponibilité améliorent la résilience à l'intérieur d'une région commerciale. Il ne s'agit pas d'un cloud séparé.
-    d: Un abonnement est une limite de facturation et d'accès, et non un environnement cloud isolé.
+    a: Les zones de disponibilité améliorent la résilience à l'intérieur d'une région commerciale. Il ne s'agit pas d'un cloud séparé.
+    b: Un abonnement est une limite de facturation et d'accès, et non un environnement cloud isolé.
+    d: Les régions américaines commerciales ne sont pas séparées physiquement du reste d'Azure mondial.

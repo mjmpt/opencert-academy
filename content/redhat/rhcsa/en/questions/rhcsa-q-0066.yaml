@@ -11,18 +11,18 @@ scenario: "Free pool space must be consumed entirely by extending /dev/vgdata/lv
 question: "Type the lvextend form consuming all free space for lvdb: ____"
 options:
   - { id: a, text: "lvextend -L 100%FREE /dev/vgdata/lvdata" }
-  - { id: b, text: "lvextend -l +100%FREE /dev/vgdata/lvdata" }
-  - { id: c, text: "lvextend --all /dev/vgdata/lvdb" }
-  - { id: d, text: "lvresize -a y /dev/vgdata/lvdb" }
-answer: [b]
+  - { id: b, text: "lvresize -a y /dev/vgdata/lvdb" }
+  - { id: c, text: "lvextend -l +100%FREE /dev/vgdata/lvdata" }
+  - { id: d, text: "lvextend --all /dev/vgdata/lvdb" }
+answer: [c]
 accept:
   - "lvextend -l +100%FREE /dev/vgdata/lvdb"
 explanation:
   correct: "The -l extent form with +100%FREE adds all remaining free extents to the logical volume."
   wrong:
     a: "-L takes absolute sizes, not percent-free extent syntax in this form."
-    c: "--all is not the lvextend consume-free option here."
-    d: "lvresize activation flags do not express consume-all-free sizing."
+    b: "lvresize activation flags do not express consume-all-free sizing."
+    d: "--all is not the lvextend consume-free option here."
 sources:
   - url: https://man7.org/linux/man-pages/man8/lvm.8.html
     title: "lvm manual page (man7.org)"

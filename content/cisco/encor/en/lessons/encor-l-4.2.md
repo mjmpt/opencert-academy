@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-4.2]
 lang: en
 title: "Flexible NetFlow configuration and verification"
-summary: "['Flexible NetFlow chains exporter, record and monitor before interface application.', 'Key fields aggregate conversations and non key fields add measurements.', 'Active timeout splits long flows and inactive timeout expires idle ones.', 'Cache growth with collector silence points at the exporter path.', 'Top talker records must match the saturated interface, direction and window.']"
+summary: "Flexible NetFlow chains exporter, record and monitor before interface application. Key fields aggregate conversations and non key fields add measurements. Active timeout splits long flows and inactive timeout expires idle ones. Cache growth with collector silence points at the exporter path. Top talker records must match the saturated interface, direction and window."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc3954.txt

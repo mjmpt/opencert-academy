@@ -4,13 +4,13 @@ lang: id
 scenario: "Di bawah IaaS, sistem operasi VM memerlukan tambalan keamanan."
 question: "Siapa yang menerapkannya?"
 options:
-  - { id: a, text: "Microsoft" }
+  - { id: a, text: "Pelanggan" }
   - { id: b, text: "Vendor perangkat keras" }
-  - { id: c, text: "Pelanggan" }
-  - { id: d, text: "Tidak ada, tambalan bersifat otomatis untuk semua VM" }
+  - { id: c, text: "Tidak ada, tambalan bersifat otomatis untuk semua VM" }
+  - { id: d, text: "Microsoft" }
 explanation:
   correct: "Dalam IaaS, pelanggan bertanggung jawab atas sistem operasi tamu."
   wrong:
-    a: "Microsoft mengelola perangkat keras, bukan OS tamu, dalam IaaS."
     b: "Tidak terlibat."
-    d: "Tidak secara default dalam IaaS."
+    c: "Tidak secara default dalam IaaS."
+    d: "Microsoft mengelola perangkat keras, bukan OS tamu, dalam IaaS."

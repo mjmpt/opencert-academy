@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "財務團隊想要預測明年的雲端支出並獲得一致的應用程式效能。"
 question: "哪一項雲端好處涵蓋了成本與效能預測？"
 options:
-  - { id: a, text: "可預測性 (Predictability)" }
-  - { id: b, text: "靈活性 (Agility)" }
-  - { id: c, text: "地理分佈 (Geo-distribution)" }
-  - { id: d, text: "容錯能力 (Fault tolerance)" }
+  - { id: a, text: "容錯能力 (Fault tolerance)" }
+  - { id: b, text: "可預測性 (Predictability)" }
+  - { id: c, text: "靈活性 (Agility)" }
+  - { id: d, text: "地理分佈 (Geo-distribution)" }
 explanation:
   correct: "可預測性涵蓋了可預測的效能以及可預測的成本。"
   wrong:
-    b: "關於變更的速度。"
-    c: "關於位置。"
-    d: "關於承受故障。"
+    a: "關於承受故障。"
+    c: "關於變更的速度。"
+    d: "關於位置。"

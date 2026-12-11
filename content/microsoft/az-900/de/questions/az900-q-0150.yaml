@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Besitzer (Owner) versucht, eine Ressourcengruppe zu löschen, die über eine CanNotDelete-Sperre verfügt."
 question: "Was passiert?"
 options:
-  - { id: a, text: "Besitzer umgehen Sperren" }
-  - { id: b, text: "Die Gruppe wird nach 7 Tagen gelöscht" }
-  - { id: c, text: "Nur Ressourcen ohne Tags werden gelöscht" }
-  - { id: d, text: "Der Löschvorgang schlägt fehl, bis jemand mit Berechtigung die Sperre entfernt" }
+  - { id: a, text: "Nur Ressourcen ohne Tags werden gelöscht" }
+  - { id: b, text: "Der Löschvorgang schlägt fehl, bis jemand mit Berechtigung die Sperre entfernt" }
+  - { id: c, text: "Die Gruppe wird nach 7 Tagen gelöscht" }
+  - { id: d, text: "Besitzer umgehen Sperren" }
 explanation:
   correct: "Sperren gelten für alle Benutzer, einschliesslich Besitzer, und müssen zuerst entfernt werden."
   wrong:
-    a: "Sperren gelten für jeden."
-    b: "Keine solche Verzögerung."
-    c: "So funktionieren Sperren nicht."
+    a: "So funktionieren Sperren nicht."
+    c: "Keine solche Verzögerung."
+    d: "Sperren gelten für jeden."

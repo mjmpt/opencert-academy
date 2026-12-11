@@ -4,13 +4,13 @@ lang: "ar"
 scenario: "يستبدل WPA3 Personal مصافحة المفتاح المشترك بطريقة تبادل مصادق بكلمة مرور."
 question: "املأ الفراغ باسم تبادل WPA3 Personal المكون من ثلاثة أحرف: ____"
 options:
-  - { id: a, text: "SAE" }
-  - { id: b, text: "PSK" }
-  - { id: c, text: "WEP" }
-  - { id: d, text: "CTS" }
+  - { id: a, text: "PSK" }
+  - { id: b, text: "WEP" }
+  - { id: c, text: "CTS" }
+  - { id: d, text: "SAE" }
 explanation:
   correct: "SAE، أي Simultaneous Authentication of Equals، هو تصميم تبادل المفاتيح في WPA3 Personal."
   wrong:
-    b: "PSK هو نموذج المفتاح المشترك في WPA2 Personal."
-    c: "WEP هو تصميم التشفير اللاسلكي القديم المكسور."
-    d: "CTS هو اسم إطار تحكم لاسلكي، وليس تبادل WPA3."
+    a: "PSK هو نموذج المفتاح المشترك في WPA2 Personal."
+    b: "WEP هو تصميم التشفير اللاسلكي القديم المكسور."
+    c: "CTS هو اسم إطار تحكم لاسلكي، وليس تبادل WPA3."

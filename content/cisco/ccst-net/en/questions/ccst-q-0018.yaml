@@ -9,16 +9,16 @@ lang: en
 scenario: "Two branch sites both use 192.168.1.0/24 and must reach each other over VPN tunnels."
 question: "Which two consequences follow from the overlapping private ranges? (Choose two.)"
 options:
-  - { id: a, text: "Routed traffic cannot distinguish the two identical subnets" }
-  - { id: b, text: "One site needs renumbering to a unique range" }
-  - { id: c, text: "Local traffic inside each site also fails because of the overlap" }
-  - { id: d, text: "Firewalls can solve overlap without address changes in normal routed VPN design" }
-answer: [a, b]
+  - { id: a, text: "Local traffic inside each site also fails because of the overlap" }
+  - { id: b, text: "Firewalls can solve overlap without address changes in normal routed VPN design" }
+  - { id: c, text: "One site needs renumbering to a unique range" }
+  - { id: d, text: "Routed traffic cannot distinguish the two identical subnets" }
+answer: [c, d]
 explanation:
   correct: "Identical subnets at two routed sites are ambiguous, so unique numbering is required while local delivery inside each site still works."
   wrong:
-    c: "Local delivery still works inside each site because each site sees only its own broadcast domain, so local failure is not a consequence of overlap."
-    d: "Ordinary routed VPN design cannot distinguish identical destination subnets by firewall rules alone."
+    a: "Local delivery still works inside each site because each site sees only its own broadcast domain, so local failure is not a consequence of overlap."
+    b: "Ordinary routed VPN design cannot distinguish identical destination subnets by firewall rules alone."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc1918.txt
     title: "Address Allocation for Private Internets (RFC 1918)"

@@ -3,7 +3,7 @@ id: sap-l-1.4c
 exam: sap-c03
 lang: zh-hans
 title: "规模连接：Transit Gateway、PrivateLink 与中心辐射设计"
-summary: "['Transit Gateway 是带分段路由表的中心路由器。', '对等连接只连配对，永不传递路由。', 'PrivateLink 经端点提供私有提供者与消费者访问。', '网关端点经路由表服务 S3 和 DynamoDB。', '中心网络中路由表设计决定谁能到达谁。']"
+summary: "Transit Gateway 是带分段路由表的中心路由器。 对等连接只连配对，永不传递路由。 PrivateLink 经端点提供私有提供者与消费者访问。 网关端点经路由表服务 S3 和 DynamoDB。 中心网络中路由表设计决定谁能到达谁。"
 ---
 
 ## 场景

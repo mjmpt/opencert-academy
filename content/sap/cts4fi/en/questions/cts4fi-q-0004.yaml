@@ -10,17 +10,17 @@ lang: en
 scenario: "Company code global settings show a wrong local currency after creation."
 question: "Why does this field matter beyond display?"
 options:
-  - { id: a, text: "It only formats report headings" }
-  - { id: b, text: "Posted documents inherit currency defaults from company code settings silently" }
-  - { id: c, text: "It determines the fiscal year variant automatically" }
-  - { id: d, text: "It restricts document types available to the code" }
-answer: [b]
+  - { id: a, text: "It determines the fiscal year variant automatically" }
+  - { id: b, text: "It restricts document types available to the code" }
+  - { id: c, text: "Posted documents inherit currency defaults from company code settings silently" }
+  - { id: d, text: "It only formats report headings" }
+answer: [c]
 explanation:
   correct: "Local currency in global settings defaults document currencies, so errors propagate into live postings."
   wrong:
-    a: "Currency is a posting default with valuation consequences, not cosmetic formatting."
-    c: "Fiscal variants are assigned independently of currency fields."
-    d: "Document types are client level definitions."
+    a: "Fiscal variants are assigned independently of currency fields."
+    b: "Document types are client level definitions."
+    d: "Currency is a posting default with valuation consequences, not cosmetic formatting."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
     title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"

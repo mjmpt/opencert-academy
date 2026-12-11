@@ -9,17 +9,17 @@ lang: en
 scenario: "A helper tries to hand back the address of its local variable to the caller."
 question: "Type the term for the returned pointer state after the local lifetime ends."
 options:
-  - { id: a, text: "Owned" }
-  - { id: b, text: "Dangling" }
-  - { id: c, text: "Null" }
-  - { id: d, text: "Static" }
-answer: [b]
+  - { id: a, text: "Null" }
+  - { id: b, text: "Static" }
+  - { id: c, text: "Owned" }
+  - { id: d, text: "Dangling" }
+answer: [d]
 explanation:
   correct: "The pointee lifetime ended at return while the handle lives on, so the pointer is dangling."
   wrong:
-    a: "Owned describes a live allocation with a responsible owner, not a handle to a dead local."
-    c: "The returned address value is not null; it designates storage whose object lifetime has ended."
-    d: "Static storage duration would keep the object alive; a block local does not have it."
+    a: "The returned address value is not null; it designates storage whose object lifetime has ended."
+    b: "Static storage duration would keep the object alive; a block local does not have it."
+    c: "Owned describes a live allocation with a responsible owner, not a handle to a dead local."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"

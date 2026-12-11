@@ -9,15 +9,15 @@ lang: en
 scenario: "A canary rollout progresses on a fixed timer. Errors rise in the canary version, yet promotion continues to full traffic before the incident is noticed."
 question: "How should canary progression be governed?"
 options:
-  - { id: a, text: "Shorten the timer so bad versions reach full traffic faster for quicker feedback" }
-  - { id: b, text: "Gate progression on error rate and latency alarms for the canary version, with automatic halt and rollback when thresholds breach" }
+  - { id: a, text: "Gate progression on error rate and latency alarms for the canary version, with automatic halt and rollback when thresholds breach" }
+  - { id: b, text: "Shorten the timer so bad versions reach full traffic faster for quicker feedback" }
   - { id: c, text: "Remove alarms during releases to reduce noise" }
   - { id: d, text: "Promote canaries only on Fridays when traffic is lowest" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Alarm gated progression turns canary observations into promotion evidence, and automatic rollback bounds exposure when the new version misbehaves."
   wrong:
-    a: "Timer promotion ignores measured canary health entirely."
+    b: "Timer promotion ignores measured canary health entirely."
     c: "Removing alarms during release blinds the highest risk operation."
     d: "Calendar timing does not substitute for version health signals."
 sources:

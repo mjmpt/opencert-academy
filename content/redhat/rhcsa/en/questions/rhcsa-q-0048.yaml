@@ -10,17 +10,17 @@ lang: en
 scenario: "A new partition was created with parted, but lsblk does not yet show its device node."
 question: "Which step resolves kernel visibility?"
 options:
-  - { id: a, text: "Reboot is the only option" }
-  - { id: b, text: "partprobe or reread the table, then confirm the node with lsblk" }
-  - { id: c, text: "Delete and recreate the partition smaller" }
-  - { id: d, text: "Format the parent disk directly" }
-answer: [b]
+  - { id: a, text: "partprobe or reread the table, then confirm the node with lsblk" }
+  - { id: b, text: "Format the parent disk directly" }
+  - { id: c, text: "Reboot is the only option" }
+  - { id: d, text: "Delete and recreate the partition smaller" }
+answer: [a]
 explanation:
   correct: "Kernel partition reread via partprobe exposes new nodes without reboot in normal cases."
   wrong:
-    a: "Reboot works but is rarely required for partition visibility."
-    c: "Size is unrelated to node visibility timing."
-    d: "Formatting the parent disk destroys the table just built."
+    b: "Formatting the parent disk destroys the table just built."
+    c: "Reboot works but is rarely required for partition visibility."
+    d: "Size is unrelated to node visibility timing."
 sources:
   - url: https://man7.org/linux/man-pages/man8/lsblk.8.html
     title: "lsblk manual page (man7.org)"

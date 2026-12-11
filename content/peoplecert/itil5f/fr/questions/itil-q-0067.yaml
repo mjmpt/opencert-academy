@@ -5,13 +5,13 @@ lang: fr
 scenario: "Une équipe cartographie superbement le flux des patients en janvier. En juin, la contrainte a migré vers la pharmacie, mais les fonds d'amélioration ciblent toujours l'ancien goulot."
 question: "Quelle discipline manquante explique cela ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "La cartographie était inutile" }
-  - { id: b, text: "La gestion des flux de valeur : une revue continue des métriques de flux et un ajustement à mesure que les contraintes migrent" }
-  - { id: c, text: "Les cartes ne doivent être redessinées que tous les cinq ans" }
-  - { id: d, text: "Les contraintes ne bougent jamais" }
+  - { id: a, text: "Les contraintes ne bougent jamais" }
+  - { id: b, text: "Les cartes ne doivent être redessinées que tous les cinq ans" }
+  - { id: c, text: "La gestion des flux de valeur : une revue continue des métriques de flux et un ajustement à mesure que les contraintes migrent" }
+  - { id: d, text: "La cartographie était inutile" }
 explanation:
   correct: "La gestion garde le flux revu et rééquilibré. La cartographie seule devient périmée à mesure que la demande et la capacité évoluent."
   wrong:
-    a: "La carte de janvier était précieuse. Son mauvais usage a été l'absence de gestion à partir d'elle."
-    c: "La cadence de revue doit correspondre à la vitesse de changement du flux, en général bien plus souvent que par années."
-    d: "Des contraintes qui bougent sont normales. La gestion existe exactement pour cela."
+    a: "Des contraintes qui bougent sont normales. La gestion existe exactement pour cela."
+    b: "La cadence de revue doit correspondre à la vitesse de changement du flux, en général bien plus souvent que par années."
+    d: "La carte de janvier était précieuse. Son mauvais usage a été l'absence de gestion à partir d'elle."

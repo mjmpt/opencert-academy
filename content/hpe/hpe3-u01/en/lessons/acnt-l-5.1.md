@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-5.1]
 lang: en
 title: "IPv4 addressing and subnetting"
-summary: "['IPv4 addresses pair with a mask that splits network and host bits.', 'Network and broadcast addresses are reserved in every subnet.', 'Borrowed bits create subnets at power of two step sizes.', 'RFC 1918 ranges cover private LAN addressing.', 'Plan tables prevent assignment errors before configuration starts.']"
+summary: "IPv4 addresses pair with a mask that splits network and host bits. Network and broadcast addresses are reserved in every subnet. Borrowed bits create subnets at power of two step sizes. RFC 1918 ranges cover private LAN addressing. Plan tables prevent assignment errors before configuration starts."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc791.txt

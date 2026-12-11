@@ -5,12 +5,12 @@ scenario: "Ein Verteidigungsauftragnehmer muss klassifizierte Workloads auf voll
 question: "Welches Cloud-Modell passt am besten?"
 options:
   - { id: a, text: "Public Cloud" }
-  - { id: b, text: "Private Cloud" }
+  - { id: b, text: "Serverless Public Cloud" }
   - { id: c, text: "Nur SaaS" }
-  - { id: d, text: "Serverless Public Cloud" }
+  - { id: d, text: "Private Cloud" }
 explanation:
   correct: "Eine Private Cloud wird von einer einzigen Organisation genutzt und bietet die größte Kontrolle über die Hardware."
   wrong:
     a: "Die Hardware wird gemeinsam genutzt und vom Anbieter betrieben."
+    b: "Weiterhin gemeinsam genutzte Anbieter-Hardware."
     c: "Bereitstellungsart, kein Bereitstellungsmodell, und vom Anbieter betrieben."
-    d: "Weiterhin gemeinsam genutzte Anbieter-Hardware."

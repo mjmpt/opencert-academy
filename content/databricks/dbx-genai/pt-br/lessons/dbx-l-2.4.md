@@ -3,7 +3,7 @@ id: dbx-l-2.4
 exam: dbx-genai
 lang: pt-br
 title: "Escrever texto fragmentado em tabelas Delta Lake no Unity Catalog"
-summary: "['Tabelas de fragmentos no Unity Catalog substituem cópias divergentes de notebooks.', 'Chaves estáveis tornam atualização e retirada de documentos operações seguras.', 'A validação pertence antes da escrita, e não depois de reclamações de consumidores.', 'O modo de escrita é consequência do desenho de chaves e do escopo do trabalho.', 'Fragmentos herdam a sensibilidade de seus documentos de origem.']"
+summary: "Tabelas de fragmentos no Unity Catalog substituem cópias divergentes de notebooks. Chaves estáveis tornam atualização e retirada de documentos operações seguras. A validação pertence antes da escrita, e não depois de reclamações de consumidores. O modo de escrita é consequência do desenho de chaves e do escopo do trabalho. Fragmentos herdam a sensibilidade de seus documentos de origem."
 ---
 ## Cenário
 

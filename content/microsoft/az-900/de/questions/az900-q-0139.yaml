@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein CISO wünscht sich eine Bewertung des Azure-Sicherheitsstatus mit priorisierten Empfehlungen."
 question: "Welcher Dienst bietet dies?"
 options:
-  - { id: a, text: "Azure Service Health" }
-  - { id: b, text: "Azure Monitor-Warnungen" }
-  - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Migrate" }
+  - { id: a, text: "Azure Monitor-Warnungen" }
+  - { id: b, text: "Microsoft Defender for Cloud" }
+  - { id: c, text: "Azure Migrate" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "Defender for Cloud zeigt einen Sicherheitsfaktor (Secure Score) und Sicherheitsempfehlungen."
   wrong:
-    a: "Plattformgesundheit."
-    b: "Metrik- und Protokollwarnungen."
-    d: "Migration."
+    a: "Metrik- und Protokollwarnungen."
+    c: "Migration."
+    d: "Plattformgesundheit."

@@ -10,17 +10,17 @@ lang: en
 scenario: "Vendor bank details in masters are stale before a live run."
 question: "Expected proposal outcome for affected items follows."
 options:
-  - { id: a, text: "Payments execute successfully to old details" }
-  - { id: b, text: "Media creation exceptions surface for items lacking valid bank data" }
-  - { id: c, text: "House banks auto correct recipient masters" }
-  - { id: d, text: "Items clear without payment documents" }
-answer: [b]
+  - { id: a, text: "Items clear without payment documents" }
+  - { id: b, text: "House banks auto correct recipient masters" }
+  - { id: c, text: "Payments execute successfully to old details" }
+  - { id: d, text: "Media creation exceptions surface for items lacking valid bank data" }
+answer: [d]
 explanation:
   correct: "Proposal generation validates recipient bank requirements and exceptions items that cannot pay correctly."
   wrong:
-    a: "Stale destinations fail or misdirect payment execution."
-    c: "Configuration does not rewrite partner master cleansing silently."
-    d: "Clearing requires posted payment documents."
+    a: "Clearing requires posted payment documents."
+    b: "Configuration does not rewrite partner master cleansing silently."
+    c: "Stale destinations fail or misdirect payment execution."
 sources:
   - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
     title: "Configuring the Payment Program (SAP Learning)"

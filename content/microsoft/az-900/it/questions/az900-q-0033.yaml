@@ -4,13 +4,13 @@ lang: it
 scenario: "Un team crea un ambiente di test manualmente ogni trimestre e ogni copia risulta leggermente diversa dalla produzione. Vogliono descrivere l'ambiente in un file conservato nel controllo versione e distribuirlo allo stesso modo ogni volta."
 question: "Cosa dovrebbero usare?"
 options:
-  - { id: a, text: "ARM templates o Bicep files (infrastructure as code)" }
-  - { id: b, text: "Resource locks" }
+  - { id: a, text: "Resource locks" }
+  - { id: b, text: "ARM templates o Bicep files (infrastructure as code)" }
   - { id: c, text: "Azure Advisor recommendations" }
   - { id: d, text: "Tags su ciascuna risorsa" }
 explanation:
   correct: "I modelli ARM e Bicep dichiarano le risorse desiderate in un file. Azure Resource Manager le distribuisce in modo coerente e ripetibile."
   wrong:
-    b: I blocchi impediscono l'eliminazione o le modifiche. Non costruiscono ambienti.
+    a: I blocchi impediscono l'eliminazione o le modifiche. Non costruiscono ambienti.
     c: Advisor suggerisce miglioramenti alle risorse esistenti; non distribuisce nulla.
     d: I tag etichettano le risorse per i costi e l'organizzazione. Non descrivono né distribuiscono infrastrutture.

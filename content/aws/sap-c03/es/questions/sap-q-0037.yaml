@@ -4,13 +4,13 @@ lang: es
 scenario: "Un portátil de desarrollo guarda una clave de acceso de larga duración para un rol de producción. La clave se copió a un archivo compartido de configuración usado por todo el equipo."
 question: "¿Qué cambio elimina el riesgo de credencial permanente?"
 options:
-  - { id: a, text: "Rotar la clave compartida trimestralmente y mantenerla en el archivo de configuración" }
-  - { id: b, text: "Dar a la carga un rol de IAM con credenciales temporales y retirar la clave compartida" }
+  - { id: a, text: "Dar a la carga un rol de IAM con credenciales temporales y retirar la clave compartida" }
+  - { id: b, text: "Mover el archivo a una carpeta cifrada en el portátil" }
   - { id: c, text: "Crear una clave de acceso por persona desarrolladora en el mismo archivo" }
-  - { id: d, text: "Mover el archivo a una carpeta cifrada en el portátil" }
+  - { id: d, text: "Rotar la clave compartida trimestralmente y mantenerla en el archivo de configuración" }
 explanation:
   correct: "Los roles de carga emiten credenciales temporales rotativas, eliminando la clave compartida de larga duración que cualquiera con el archivo puede reutilizar."
   wrong:
-    a: "La rotación mantiene una credencial permanente compartida con atribución débil."
+    b: "El cifrado en reposo en un portátil no corrige el uso compartido ni la atribución."
     c: "Las claves por desarrolladora en un archivo compartido siguen siendo credenciales permanentes compartidas."
-    d: "El cifrado en reposo en un portátil no corrige el uso compartido ni la atribución."
+    d: "La rotación mantiene una credencial permanente compartida con atribución débil."

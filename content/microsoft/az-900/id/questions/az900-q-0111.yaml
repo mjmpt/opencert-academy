@@ -5,12 +5,12 @@ scenario: "Seorang trainer membandingkan public dan private endpoint."
 question: "Pernyataan manakah yang benar?"
 options:
   - { id: a, text: "Public endpoint dapat diakses melalui internet; private endpoint menggunakan IP privat di dalam virtual network" }
-  - { id: b, text: "Keduanya hanya dapat diakses dari internet" }
-  - { id: c, text: "Private endpoint hanya untuk VM" }
+  - { id: b, text: "Private endpoint hanya untuk VM" }
+  - { id: c, text: "Keduanya hanya dapat diakses dari internet" }
   - { id: d, text: "Public endpoint tidak dapat menggunakan HTTPS" }
 explanation:
   correct: "Private endpoint membawa layanan PaaS ke dalam virtual network Anda dengan alamat IP privat."
   wrong:
-    b: "Private endpoint tidak demikian."
-    c: "Mereka juga untuk layanan PaaS."
+    b: "Mereka juga untuk layanan PaaS."
+    c: "Private endpoint tidak demikian."
     d: "Mereka dapat menggunakannya."

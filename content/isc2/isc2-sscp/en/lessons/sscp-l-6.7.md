@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-6.7]
 lang: en
 title: "Securing and monitoring Internet of Things devices"
-summary: "['IoT inventory identifies devices, owners, data flows and update paths before controls are set.', 'Weak defaults, unpatchable firmware and cloud dependencies create the main IoT risks.', 'Segmentation confines limited devices to narrow paths with no general network reach.', 'Monitoring watches device behaviour because many IoT endpoints cannot run agents.', 'Lifecycle ownership covers procurement checks, credential changes, updates and disposal.']"
+summary: "IoT inventory identifies devices, owners, data flows and update paths before controls are set. Weak defaults, unpatchable firmware and cloud dependencies create the main IoT risks. Segmentation confines limited devices to narrow paths with no general network reach. Monitoring watches device behaviour because many IoT endpoints cannot run agents. Lifecycle ownership covers procurement checks, credential changes, updates and disposal."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/213/final

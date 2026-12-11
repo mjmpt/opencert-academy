@@ -12,10 +12,10 @@ scenario: >
 question: >
   Which TWO controlling expression types are valid in a C++ switch statement?
 options:
-  - { id: a, text: "char" }
+  - { id: a, text: "enum class Status" }
   - { id: b, text: "std::string" }
   - { id: c, text: "double" }
-  - { id: d, text: "enum class Status" }
+  - { id: d, text: "char" }
 answer: [a, d]
 explanation:
   correct: >

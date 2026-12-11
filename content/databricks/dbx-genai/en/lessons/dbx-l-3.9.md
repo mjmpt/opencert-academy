@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.9]
 lang: en
 title: "Selecting models from a hub or marketplace using metadata and model cards"
-summary: "['Model cards supply licence, limits, language, and task facts for filtering.', 'Rights failures eliminate entries before accuracy is considered.', 'Limits and intended tasks must match the application job.', 'Version and provenance are selection risk inputs to record.', 'Evaluation budget is spent only on card survivors.']"
+summary: "Model cards supply licence, limits, language, and task facts for filtering. Rights failures eliminate entries before accuracy is considered. Limits and intended tasks must match the application job. Version and provenance are selection risk inputs to record. Evaluation budget is spent only on card survivors."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis

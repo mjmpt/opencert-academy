@@ -14,18 +14,18 @@ question: >
   Which cloud benefit do these tools illustrate?
 options:
   - { id: a, text: "Management in the cloud" }
-  - { id: b, text: "Management of the cloud" }
+  - { id: b, text: "Geo-distribution" }
   - { id: c, text: "Elasticity" }
-  - { id: d, text: "Geo-distribution" }
+  - { id: d, text: "Management of the cloud" }
 answer: [a]
 explanation:
   correct: >
     Management in the cloud is about how you work with your cloud resources:
     the web portal, the command line, APIs and PowerShell.
   wrong:
-    b: Management of the cloud is about managing the resources themselves, such as autoscaling, templates and health monitoring.
+    b: Geo-distribution is about deploying to several regions, not about the tools used.
     c: Elasticity is automatic scaling with demand, not a set of management tools.
-    d: Geo-distribution is about deploying to several regions, not about the tools used.
+    d: Management of the cloud is about managing the resources themselves, such as autoscaling, templates and health monitoring.
 
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/

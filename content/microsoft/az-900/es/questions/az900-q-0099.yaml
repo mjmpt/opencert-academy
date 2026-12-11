@@ -4,13 +4,13 @@ lang: es
 scenario: "Los desarrolladores nunca deben poder tocar los recursos de producción."
 question: "¿Qué límite ayuda a separar el acceso de forma más clara?"
 options:
-  - { id: a, text: "Una etiqueta Environment=Prod" }
-  - { id: b, text: "Una VM más grande" }
-  - { id: c, text: "Una sola suscripción compartida" }
-  - { id: d, text: "Suscripciones separadas para producción y desarrollo, con asignaciones de roles distintas" }
+  - { id: a, text: "Una VM más grande" }
+  - { id: b, text: "Una sola suscripción compartida" }
+  - { id: c, text: "Suscripciones separadas para producción y desarrollo, con asignaciones de roles distintas" }
+  - { id: d, text: "Una etiqueta Environment=Prod" }
 explanation:
   correct: "Las suscripciones son un límite de control de acceso además de un límite de facturación."
   wrong:
-    a: "Las etiquetas no restringen el acceso."
-    b: "No tiene relación."
-    c: "Mezcla ambos."
+    a: "No tiene relación."
+    b: "Mezcla ambos."
+    d: "Las etiquetas no restringen el acceso."

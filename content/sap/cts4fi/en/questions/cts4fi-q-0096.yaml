@@ -10,17 +10,17 @@ lang: en
 scenario: "A capitalisation error is discovered after the acquisition document posted to the wrong asset."
 question: "How should the correction be made?"
 options:
-  - { id: a, text: "Edit the asset master silently so history shows no error" }
-  - { id: b, text: "Delete the original document without a trail" }
+  - { id: a, text: "Delete the original document without a trail" }
+  - { id: b, text: "Reverse and repost through correction documents preserving the audit trail" }
   - { id: c, text: "Change the useful life to absorb the wrong amount" }
-  - { id: d, text: "Reverse and repost through correction documents preserving the audit trail" }
-answer: [d]
+  - { id: d, text: "Edit the asset master silently so history shows no error" }
+answer: [b]
 explanation:
   correct: "Analyzing and correcting capitalized assets handles errors through reversal and reposting patterns rather than master edits that hide history."
   wrong:
-    a: "Silent master edits break audit trails that corrections must preserve."
-    b: "Deletion destroys evidence auditors and finance rely on."
+    a: "Deletion destroys evidence auditors and finance rely on."
     c: "Life changes distort future depreciation instead of fixing capitalisation."
+    d: "Silent master edits break audit trails that corrections must preserve."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
     title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"

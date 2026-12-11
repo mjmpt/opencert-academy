@@ -4,13 +4,13 @@ lang: es
 scenario: "Durante un evento de la base de datos del catálogo, el negocio decide que los datos obsoletos de productos son aceptables durante horas, mientras el pago debe fallar con seguridad sin estado obsoleto de pagos."
 question: "¿Cómo se expresa la degradación elegante en el diseño?"
 options:
-  - { id: a, text: "Servir cada función obsoleta indefinidamente durante cualquier evento de dependencia" }
-  - { id: b, text: "Predefinir la degradación por función: servicio de caché obsoleta para el catálogo dentro de un límite aceptado de obsolescencia, y fallo seguro o encolado para pagos" }
-  - { id: c, text: "Desactivar toda la plataforma durante eventos del catálogo" }
+  - { id: a, text: "Predefinir la degradación por función: servicio de caché obsoleta para el catálogo dentro de un límite aceptado de obsolescencia, y fallo seguro o encolado para pagos" }
+  - { id: b, text: "Desactivar toda la plataforma durante eventos del catálogo" }
+  - { id: c, text: "Servir cada función obsoleta indefinidamente durante cualquier evento de dependencia" }
   - { id: d, text: "Permitir que cada persona de guardia improvise prioridades por función en cada incidente" }
 explanation:
   correct: "La degradación elegante es una matriz predefinida por función con obsolescencia aceptada y modos seguros de fallo decididos antes de que ocurran los incidentes."
   wrong:
-    a: "Servir obsoleto indefinidamente viola las necesidades de frescura de funciones transaccionales."
-    c: "Apagar toda la plataforma descarta capacidad degradable que el negocio aprobó servir."
+    b: "Apagar toda la plataforma descarta capacidad degradable que el negocio aprobó servir."
+    c: "Servir obsoleto indefinidamente viola las necesidades de frescura de funciones transaccionales."
     d: "Las prioridades improvisadas producen impacto arbitrario en clientes bajo presión."

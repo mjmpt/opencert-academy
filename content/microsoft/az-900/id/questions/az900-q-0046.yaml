@@ -6,14 +6,14 @@ scenario: >
 question: >
   Apa yang harus dikonfigurasi oleh perusahaan?
 options:
-  - { id: a, text: "Global virtual network peering antara kedua VNet" }
-  - { id: b, text: "Azure DNS zones di kedua region" }
-  - { id: c, text: "Alamat IP publik pada setiap VM database" }
-  - { id: d, text: "Management group yang berisi kedua VNet" }
+  - { id: a, text: "Alamat IP publik pada setiap VM database" }
+  - { id: b, text: "Management group yang berisi kedua VNet" }
+  - { id: c, text: "Global virtual network peering antara kedua VNet" }
+  - { id: d, text: "Azure DNS zones di kedua region" }
 explanation:
   correct: >
     Virtual network peering menghubungkan dua VNet sehingga sumber daya mereka berkomunikasi melalui IP privat. Peering antar-region disebut global peering, dan lalu lintas berjalan melalui jaringan backbone Microsoft.
   wrong:
-    b: Azure DNS menyelesaikan nama. Ini tidak menghubungkan dua jaringan.
-    c: Alamat IP publik akan mengirimkan lalu lintas melalui internet, yang merupakan hal yang ingin dihindari oleh perusahaan.
-    d: Management groups menampung langganan untuk tata kelola. Kelompok ini tidak menghubungkan jaringan.
+    a: Alamat IP publik akan mengirimkan lalu lintas melalui internet, yang merupakan hal yang ingin dihindari oleh perusahaan.
+    b: Management groups menampung langganan untuk tata kelola. Kelompok ini tidak menghubungkan jaringan.
+    d: Azure DNS menyelesaikan nama. Ini tidak menghubungkan dua jaringan.

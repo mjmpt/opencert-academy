@@ -4,13 +4,13 @@ lang: ar
 scenario: "يريد مسؤول أمن معلومات الحصول على تقييم لمدى الأمان في Azure مع توصيات مرتبة حسب الأولوية."
 question: "ما هي الخدمة التي توفر ذلك؟"
 options:
-  - { id: a, text: "Azure Service Health" }
-  - { id: b, text: "تنبيهات Azure Monitor" }
-  - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Migrate" }
+  - { id: a, text: "تنبيهات Azure Monitor" }
+  - { id: b, text: "Microsoft Defender for Cloud" }
+  - { id: c, text: "Azure Migrate" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "تعرض خدمة Defender for Cloud درجة الأمان وتوصيات أمنية."
   wrong:
-    a: "حالة النظام الأساسي."
-    b: "تنبيهات المقاييس والسجلات."
-    d: "الترحيل."
+    a: "تنبيهات المقاييس والسجلات."
+    c: "الترحيل."
+    d: "حالة النظام الأساسي."

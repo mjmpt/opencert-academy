@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-3.1]
 lang: en
 title: "Selecting storage systems: access patterns decide the store"
-summary: "['Access pattern verbs decide the storage family.', 'Relational stores serve transactions, key value stores serve lookups.', 'BigQuery serves scans, Cloud Storage serves files, Filestore serves shared files.', 'Consistency and latency budgets prune the options quickly.', 'The smallest system meeting the budget wins, not the largest available.']"
+summary: "Access pattern verbs decide the storage family. Relational stores serve transactions, key value stores serve lookups. BigQuery serves scans, Cloud Storage serves files, Filestore serves shared files. Consistency and latency budgets prune the options quickly. The smallest system meeting the budget wins, not the largest available."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/bigtable/docs/overview

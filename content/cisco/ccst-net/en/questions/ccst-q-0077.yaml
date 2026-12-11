@@ -11,17 +11,17 @@ lang: en
 scenario: "A Cisco switch port summary is needed quickly: address, state, and protocol per interface."
 question: "Fill the blank with the Cisco IOS command name: ____"
 options:
-  - { id: a, text: "show ip interface brief" }
-  - { id: b, text: "show version" }
-  - { id: c, text: "show cdp neighbors" }
-  - { id: d, text: "show ip route" }
-answer: [a]
+  - { id: a, text: "show version" }
+  - { id: b, text: "show ip route" }
+  - { id: c, text: "show ip interface brief" }
+  - { id: d, text: "show cdp neighbors" }
+answer: [c]
 explanation:
   correct: "show ip interface brief gives the one line per interface operational summary."
   wrong:
-    b: "show version reports identity, software, and uptime."
-    c: "show cdp neighbors lists discovered adjacent devices."
-    d: "show ip route prints forwarding table entries."
+    a: "show version reports identity, software, and uptime."
+    b: "show ip route prints forwarding table entries."
+    d: "show cdp neighbors lists discovered adjacent devices."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

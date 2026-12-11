@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-3.3]
 lang: en
 title: "Designing hardware and software tests for LLM applications"
-summary: "['LLM tests span hardware capacity, software behaviour, integration, and data quality.', 'Hardware tests run on the production target with production like load and recorded conditions.', 'Software tests assert properties and score distributions, not exact sampled text.', 'Failure classification by dimension routes fixes to the right owner.', 'The test matrix converts acceptance surprises into scheduled engineering.']"
+summary: "LLM tests span hardware capacity, software behaviour, integration, and data quality. Hardware tests run on the production target with production like load and recorded conditions. Software tests assert properties and score distributions, not exact sampled text. Failure classification by dimension routes fixes to the right owner. The test matrix converts acceptance surprises into scheduled engineering."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/nim/large-language-models/latest/

@@ -3,7 +3,7 @@ id: sap-l-2.5
 exam: sap-c03
 lang: pt-br
 title: "Controles de segurança e de IA responsável: barreiras, proteção de dados e acesso a modelos"
-summary: "['Barreiras impõem política fora do prompt.', 'Filtros de dados sensíveis mascaram identificadores nas duas direções.', 'O isolamento entre tenants deve se manter na recuperação, no cache e nos logs.', 'O logging de invocação é um armazenamento sensível que precisa de projeto de retenção.', 'O acesso a modelos exige a mesma disciplina de IAM de qualquer API privilegiada.']"
+summary: "Barreiras impõem política fora do prompt. Filtros de dados sensíveis mascaram identificadores nas duas direções. O isolamento entre tenants deve se manter na recuperação, no cache e nos logs. O logging de invocação é um armazenamento sensível que precisa de projeto de retenção. O acesso a modelos exige a mesma disciplina de IAM de qualquer API privilegiada."
 ---
 
 ## Cenário

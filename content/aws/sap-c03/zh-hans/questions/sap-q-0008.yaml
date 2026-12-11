@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "制造商需要用自有标注照片训练专有缺陷分类器，针对特定生产故障。通用图像标签不足，无托管服务提供此确切分类。"
 question: "哪种方法合适？"
 options:
-  - { id: a, text: "照片送 Amazon Rekognition，接受其通用标签作分类器" }
+  - { id: a, text: "用 Amazon Textract 从照片提取文本" }
   - { id: b, text: "Amazon SageMaker 训练部署自定义模型，留出标注数据评估，上线后监控漂移" }
-  - { id: c, text: "用 Amazon Textract 从照片提取文本" }
-  - { id: d, text: "用 Comprehend 分类照片文件名" }
+  - { id: c, text: "用 Comprehend 分类照片文件名" }
+  - { id: d, text: "照片送 Amazon Rekognition，接受其通用标签作分类器" }
 explanation:
   correct: "专有标注数据自定义任务是 SageMaker 情形，留出评估和生产漂移监控是部署一部分。"
   wrong:
-    a: "通用标签无法代表制造商数据定义的专有缺陷类。"
-    c: "Textract 提取文档文本和表，不是视觉缺陷分类。"
-    d: "文件名情感式分类不检查照片内容。"
+    a: "Textract 提取文档文本和表，不是视觉缺陷分类。"
+    c: "文件名情感式分类不检查照片内容。"
+    d: "通用标签无法代表制造商数据定义的专有缺陷类。"

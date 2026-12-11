@@ -9,17 +9,17 @@ lang: en
 scenario: "An admin on a borrowed laptop needs a command line with Azure CLI already signed in, without installing anything."
 question: "What should they use?"
 options:
-  - { id: a, text: "Azure Cloud Shell" }
-  - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
-answer: [a]
+  - { id: a, text: "Azure Data Box" }
+  - { id: b, text: "Storage Explorer" }
+  - { id: c, text: "Azure Cloud Shell" }
+  - { id: d, text: "Azure Arc" }
+answer: [c]
 explanation:
   correct: "Cloud Shell is a browser shell with Bash or PowerShell and tools ready, already authenticated."
   wrong:
-    b: "Hybrid management."
-    c: "Offline transfer."
-    d: "Desktop app to install."
+    a: "Offline transfer."
+    b: "Desktop app to install."
+    d: "Hybrid management."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/cloud-shell/overview
     title: "What is Azure Cloud Shell? (Microsoft Learn)"

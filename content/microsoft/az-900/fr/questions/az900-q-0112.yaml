@@ -4,13 +4,13 @@ lang: fr
 scenario: "Les PC d'ingénierie doivent mapper un lecteur réseau dans Azure à l'aide de SMB."
 question: "Quel service de stockage convient ?"
 options:
-  - { id: a, text: "Azure Blobs" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Azure Tables" }
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Tables" }
+  - { id: c, text: "Azure Blobs" }
+  - { id: d, text: "Azure Queues" }
 explanation:
   correct: "Azure Files propose des partages de fichiers gérés sur SMB et NFS."
   wrong:
-    a: "Stockage d'objets sur HTTPS."
-    c: "Messages."
-    d: "Enregistrements NoSQL."
+    b: "Enregistrements NoSQL."
+    c: "Stockage d'objets sur HTTPS."
+    d: "Messages."

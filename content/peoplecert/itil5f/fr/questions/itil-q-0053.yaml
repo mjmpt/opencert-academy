@@ -7,11 +7,11 @@ question: "Tapez ce terme : ____"
 options:
   - { id: a, text: "Incident" }
   - { id: b, text: "Known error" }
-  - { id: c, text: "Event" }
-  - { id: d, text: "Release" }
+  - { id: c, text: "Release" }
+  - { id: d, text: "Event" }
 explanation:
   correct: "Une erreur connue enregistre la cause racine des problèmes avec un contournement en attendant une résolution permanente."
   wrong:
     a: "Un incident est une interruption ou une réduction unique et non planifiée de la qualité."
-    c: "Un événement est un changement d'état significatif détecté par la surveillance ou l'outillage."
-    d: "Une publication est une version mise à disposition pour l'usage."
+    c: "Une publication est une version mise à disposition pour l'usage."
+    d: "Un événement est un changement d'état significatif détecté par la surveillance ou l'outillage."

@@ -9,17 +9,17 @@ lang: en
 scenario: "Developers may create Lambda execution roles for their own services. One developer creates a role and attaches the administrator managed policy to it, then uses the role freely."
 question: "Which control prevents escalation while preserving delegated role creation?"
 options:
-  - { id: a, text: "Remove all ability for developers to create roles" }
-  - { id: b, text: "Give role creators a permissions boundary limiting created roles to workload actions on tagged resources, using the iam:PermissionsBoundary condition" }
+  - { id: a, text: "Require root approval for every Lambda deployment" }
+  - { id: b, text: "Remove all ability for developers to create roles" }
   - { id: c, text: "Audit role creation monthly and remove abusive roles afterwards" }
-  - { id: d, text: "Require root approval for every Lambda deployment" }
-answer: [b]
+  - { id: d, text: "Give role creators a permissions boundary limiting created roles to workload actions on tagged resources, using the iam:PermissionsBoundary condition" }
+answer: [d]
 explanation:
   correct: "A permissions boundary caps any policy attached to a created role, so delegated creation cannot mint administrator rights beyond the boundary."
   wrong:
-    a: "Removing creation entirely may be safe but abandons the stated delegation requirement."
+    a: "Root approval for deployments does not constrain role creation rights."
+    b: "Removing creation entirely may be safe but abandons the stated delegation requirement."
     c: "Monthly audit detects escalation after access was already obtained."
-    d: "Root approval for deployments does not constrain role creation rights."
 sources:
   - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
     title: "Permissions boundaries for IAM entities (AWS)"

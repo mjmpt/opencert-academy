@@ -5,13 +5,13 @@ lang: fr
 scenario: "Une publication est retirée après la transition, car les volumes de données réels submergent le nouveau service. L'équipe doit expliquer le retrait en termes de cycle de vie."
 question: "Quelle explication est exacte ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Le retrait prouve que le modèle de cycle de vie a échoué" }
-  - { id: b, text: "La transition comprend des contrôles d'introduction, et le retrait est un résultat de transition lorsque les conditions réelles invalident les hypothèses de test" }
+  - { id: a, text: "La transition comprend des contrôles d'introduction, et le retrait est un résultat de transition lorsque les conditions réelles invalident les hypothèses de test" }
+  - { id: b, text: "Le retrait prouve que le modèle de cycle de vie a échoué" }
   - { id: c, text: "Les activités d'exploitation ont causé la décision de retrait" }
   - { id: d, text: "Le support aurait dû empêcher les volumes de données" }
 explanation:
   correct: "La transition éprouve l'offre au regard du réel sous contrôle. Le retrait est un résultat légitime de transition lorsque les hypothèses échouent."
   wrong:
-    a: "Utiliser un contrôle correctement n'est pas un échec du modèle. C'est le modèle qui fonctionne."
+    b: "Utiliser un contrôle correctement n'est pas un échec du modèle. C'est le modèle qui fonctionne."
     c: "La décision appartient à la gouvernance de transition avant le début d'une exploitation stable."
     d: "Le support aide les consommateurs après l'introduction. La conception des volumes et la préparation appartiennent plus tôt."

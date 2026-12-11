@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-1.4]
 lang: en
 title: "Designing data migrations: assessment, transfer methods and downtime windows"
-summary: "['Assessment fixes the method: size, downtime, and freshness needs.', 'Bulk transfer fits stopped sources and small datasets.', 'CDC replication fits live sources and short cutover windows.', 'Datastream feeds analytics copies; migration services move operational databases.', 'Sequences, keys, and reports need explicit handling rules.']"
+summary: "Assessment fixes the method: size, downtime, and freshness needs. Bulk transfer fits stopped sources and small datasets. CDC replication fits live sources and short cutover windows. Datastream feeds analytics copies; migration services move operational databases. Sequences, keys, and reports need explicit handling rules."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/datastream/docs/overview

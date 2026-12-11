@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-5.3]
 lang: en
 title: "REST API security: transport, tokens and authorization for network APIs"
-summary: "['HTTPS with certificate validation protects API credentials and payloads.', 'Bearer tokens carry scoped delegated permission with limited lifetime.', 'Basic authentication repeats full credentials and offers no scope model.', 'Authorization decides method and resource access after authentication succeeds.', 'Audit logs and secret hygiene make API access accountable in operations.']"
+summary: "HTTPS with certificate validation protects API credentials and payloads. Bearer tokens carry scoped delegated permission with limited lifetime. Basic authentication repeats full credentials and offers no scope model. Authorization decides method and resource access after authentication succeeds. Audit logs and secret hygiene make API access accountable in operations."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc6750.txt

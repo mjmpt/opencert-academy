@@ -9,17 +9,17 @@ lang: en
 scenario: "An application encrypts records with a data key, then encrypts that data key with a KMS key. An auditor asks why rotating the KMS key does not require re-encrypting every record."
 question: "Which mechanism explains the design?"
 options:
-  - { id: a, text: "Envelope encryption: only data keys are re-encrypted under the new master key material, records stay encrypted under their data keys" }
+  - { id: a, text: "The records were never encrypted, only their filenames were" }
   - { id: b, text: "KMS automatically decrypts and re-encrypts every object nightly" }
-  - { id: c, text: "The records were never encrypted, only their filenames were" }
-  - { id: d, text: "Rotation deletes old data keys so records become unreadable by design" }
-answer: [a]
+  - { id: c, text: "Rotation deletes old data keys so records become unreadable by design" }
+  - { id: d, text: "Envelope encryption: only data keys are re-encrypted under the new master key material, records stay encrypted under their data keys" }
+answer: [d]
 explanation:
   correct: "Envelope encryption wraps data keys rather than bulk data, so master key rotation re-wraps data keys without touching every record payload."
   wrong:
+    a: "Records themselves are encrypted with data keys in envelope encryption."
     b: "KMS rotation does not nightly decrypt customer data at rest in this bulk fashion."
-    c: "Records themselves are encrypted with data keys in envelope encryption."
-    d: "Deleting data keys would destroy access, the opposite of rotation intent."
+    c: "Deleting data keys would destroy access, the opposite of rotation intent."
 sources:
   - url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
     title: "AWS Key Management Service (AWS)"

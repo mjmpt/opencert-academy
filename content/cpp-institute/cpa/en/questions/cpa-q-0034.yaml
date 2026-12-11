@@ -9,17 +9,17 @@ lang: en
 scenario: "A do while body increments a counter and its condition is false from the start."
 question: "Type the number of times the body runs. The code is int runs = 0; int choice = 0; do { ++runs; } while (choice != 0);"
 options:
-  - { id: a, text: "0" }
-  - { id: b, text: "1" }
-  - { id: c, text: "2" }
-  - { id: d, text: "Infinite" }
-answer: [b]
+  - { id: a, text: "Infinite" }
+  - { id: b, text: "2" }
+  - { id: c, text: "1" }
+  - { id: d, text: "0" }
+answer: [c]
 explanation:
   correct: "The body executes once, increments runs to 1, and only then tests the false condition."
   wrong:
-    a: "0 would be the while outcome, but a do while body runs once before its first test."
-    c: "A second run would require the trailing condition to be true after the first body execution."
-    d: "The condition is false after one body run, so the loop terminates."
+    a: "The condition is false after one body run, so the loop terminates."
+    b: "A second run would require the trailing condition to be true after the first body execution."
+    d: "0 would be the while outcome, but a do while body runs once before its first test."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/expressions-cpp
     title: "Expressions (Microsoft Learn)"

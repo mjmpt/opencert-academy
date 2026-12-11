@@ -14,19 +14,19 @@ scenario: >
 question: >
   What is the simplest way to make this possible?
 options:
-  - { id: a, text: "Apply a tag such as department=sales to each resource" }
-  - { id: b, text: "Move every resource into one resource group" }
+  - { id: a, text: "Apply a ReadOnly lock per department" }
+  - { id: b, text: "Apply a tag such as department=sales to each resource" }
   - { id: c, text: "Create a separate Azure region for each department" }
-  - { id: d, text: "Apply a ReadOnly lock per department" }
-answer: [a]
+  - { id: d, text: "Move every resource into one resource group" }
+answer: [b]
 explanation:
   correct: >
     Tags are name and value pairs on resources. Cost Management can group and
     filter costs by tag, across resource groups and subscriptions.
   wrong:
-    b: One resource group mixes all departments together, which makes the breakdown harder.
+    a: Locks prevent changes. They play no part in cost reporting.
     c: Customers cannot create Azure regions.
-    d: Locks prevent changes. They play no part in cost reporting.
+    d: One resource group mixes all departments together, which makes the breakdown harder.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources

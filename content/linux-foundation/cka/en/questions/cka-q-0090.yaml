@@ -11,15 +11,15 @@ scenario: "kubectl top returns metrics not available errors on a fresh cluster."
 question: "Which component is absent?"
 options:
   - { id: a, text: "Ingress controller" }
-  - { id: b, text: "Metrics server aggregation pipeline" }
-  - { id: c, text: "Default StorageClass" }
+  - { id: b, text: "Default StorageClass" }
+  - { id: c, text: "Metrics server aggregation pipeline" }
   - { id: d, text: "PodDisruptionBudgets" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Resource metrics require metrics server scraping kubelets into the metrics API behind kubectl top."
   wrong:
     a: "Edge controllers do not feed usage metrics."
-    c: "Storage classes provision volumes without usage data roles."
+    b: "Storage classes provision volumes without usage data roles."
     d: "Disruption budgets govern evictions, not metrics pipelines."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/

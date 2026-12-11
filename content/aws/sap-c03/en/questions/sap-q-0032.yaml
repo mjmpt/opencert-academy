@@ -9,17 +9,17 @@ lang: en
 scenario: "An API stores user sessions in the relational database. Session reads dominate queries, rows expire unevenly, and checkout queries slow when session traffic spikes."
 question: "Which service pattern best fits session storage?"
 options:
-  - { id: a, text: "Keep sessions as rows in the same transactional database" }
+  - { id: a, text: "Store sessions in local files on each application instance" }
   - { id: b, text: "Use a key value store such as DynamoDB or a cache such as ElastiCache sized for session lookups by identifier" }
-  - { id: c, text: "Store each session as an S3 object downloaded per request" }
-  - { id: d, text: "Store sessions in local files on each application instance" }
+  - { id: c, text: "Keep sessions as rows in the same transactional database" }
+  - { id: d, text: "Store each session as an S3 object downloaded per request" }
 answer: [b]
 explanation:
   correct: "Primary key lookups with expiry fit a key value store or cache designed for identifier access, removing session traffic from the transactional database."
   wrong:
-    a: "Keeping sessions in the transactional store preserves the contention described."
-    c: "Per request object downloads add latency and request cost unsuitable for session reads."
-    d: "Local files break horizontal scaling and lose sessions on instance replacement."
+    a: "Local files break horizontal scaling and lose sessions on instance replacement."
+    c: "Keeping sessions in the transactional store preserves the contention described."
+    d: "Per request object downloads add latency and request cost unsuitable for session reads."
 sources:
   - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
     title: "Amazon DynamoDB (AWS)"

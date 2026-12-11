@@ -15,18 +15,18 @@ scenario: |
   ```
 question: What are the sizes of `a` and `b` after initialization?
 options:
-  - { id: a, text: "`a.size()` is `4` (all elements are `7`), and `b.size()` is `2` (elements are `4` and `7`)." }
+  - { id: a, text: "`a.size()` is `2` (elements `4` and `7`), and `b.size()` is `4` (all elements are `7`)." }
   - { id: b, text: "Both `a.size()` and `b.size()` are `4`, with all elements equal to `7`." }
-  - { id: c, text: "Both `a.size()` and `b.size()` are `2`, with elements `4` and `7`." }
-  - { id: d, text: "`a.size()` is `2` (elements `4` and `7`), and `b.size()` is `4` (all elements are `7`)." }
+  - { id: c, text: "`a.size()` is `4` (all elements are `7`), and `b.size()` is `2` (elements are `4` and `7`)." }
+  - { id: d, text: "Both `a.size()` and `b.size()` are `2`, with elements `4` and `7`." }
 answer:
-  - a
+  - c
 explanation:
   correct: "Parentheses invoke the count-and-value constructor `std::vector<int>(4, 7)`, creating 4 elements each equal to `7`. Braces invoke the `std::initializer_list<int>` constructor, creating 2 elements: `4` and `7`."
   wrong:
+    a: "This reverses the behavior of parentheses and braces in `std::vector` construction."
     b: "Braced initialization `{4, 7}` selects the `initializer_list` constructor rather than the count-and-value constructor."
-    c: "Parentheses `(4, 7)` do not create a two-element list; they specify a count of `4` and a fill value of `7`."
-    d: "This reverses the behavior of parentheses and braces in `std::vector` construction."
+    d: "Parentheses `(4, 7)` do not create a two-element list; they specify a count of `4` and a fill value of `7`."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
     title: Microsoft Learn vector class reference

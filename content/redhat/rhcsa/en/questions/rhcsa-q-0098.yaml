@@ -10,17 +10,17 @@ lang: en
 scenario: "Password aging must force changes every 90 days with 7 day warning for svcbackup."
 question: "Which chage verification proves the setting?"
 options:
-  - { id: a, text: "passwd -S svcbackup status line alone" }
-  - { id: b, text: "chage -l svcbackup showing Maximum Number of Days Between Password Change 90 and warning fields" }
-  - { id: c, text: "id svcbackup group output" }
-  - { id: d, text: "ls -l /etc/shadow permissions" }
-answer: [b]
+  - { id: a, text: "id svcbackup group output" }
+  - { id: b, text: "ls -l /etc/shadow permissions" }
+  - { id: c, text: "passwd -S svcbackup status line alone" }
+  - { id: d, text: "chage -l svcbackup showing Maximum Number of Days Between Password Change 90 and warning fields" }
+answer: [d]
 explanation:
   correct: "chage -l displays the aging fields read from shadow precisely for this verification."
   wrong:
-    a: "passwd -S summarises status categories, not the full aging values."
-    c: "id shows identity and groups, not aging policy."
-    d: "File permissions on shadow do not display aging values."
+    a: "id shows identity and groups, not aging policy."
+    b: "File permissions on shadow do not display aging values."
+    c: "passwd -S summarises status categories, not the full aging values."
 sources:
   - url: https://man7.org/linux/man-pages/man8/useradd.8.html
     title: "useradd manual page (man7.org)"

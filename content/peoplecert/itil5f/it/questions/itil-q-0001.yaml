@@ -4,13 +4,13 @@ lang: it
 scenario: "Un nuovo analista scrive che l'app di pagamento è il servizio, la sala server è il servizio e il solo uptime prova il valore. Il responsabile del servizio chiede definizioni corrette prima di un workshop."
 question: "Quale insieme di definizioni è corretto?"
 options:
-  - { id: a, text: "L'app stessa è il servizio, le strutture sono il servizio e l'uptime prova il valore" }
-  - { id: b, text: "Un servizio fornisce valore abilitando esiti, l'utility descrive cosa abilita e la warranty copre come performa" }
-  - { id: c, text: "Un prodotto è un esito, un servizio è uno strumento e il valore non richiede un consumatore" }
-  - { id: d, text: "L'utility sostituisce la warranty quando le prestazioni contano di più" }
+  - { id: a, text: "Un servizio fornisce valore abilitando esiti, l'utility descrive cosa abilita e la warranty copre come performa" }
+  - { id: b, text: "L'utility sostituisce la warranty quando le prestazioni contano di più" }
+  - { id: c, text: "L'app stessa è il servizio, le strutture sono il servizio e l'uptime prova il valore" }
+  - { id: d, text: "Un prodotto è un esito, un servizio è uno strumento e il valore non richiede un consumatore" }
 explanation:
   correct: "Un servizio abilita esiti. L'utility copre l'idoneità allo scopo, e la warranty copre l'assicurazione delle prestazioni."
   wrong:
-    a: "Un'applicazione è un prodotto o una risorsa che supporta un servizio. Non è il servizio stesso, e l'uptime riguarda la warranty invece di provare da solo il valore."
-    c: "Gli esiti appartengono ai consumatori. I prodotti raggruppano risorse per un servizio, e il valore implica sempre un consumatore che giudica l'esito."
-    d: "Utility e warranty contano entrambe. Prestazioni forti senza funzione utile fanno comunque fallire il consumatore."
+    b: "Utility e warranty contano entrambe. Prestazioni forti senza funzione utile fanno comunque fallire il consumatore."
+    c: "Un'applicazione è un prodotto o una risorsa che supporta un servizio. Non è il servizio stesso, e l'uptime riguarda la warranty invece di provare da solo il valore."
+    d: "Gli esiti appartengono ai consumatori. I prodotti raggruppano risorse per un servizio, e il valore implica sempre un consumatore che giudica l'esito."

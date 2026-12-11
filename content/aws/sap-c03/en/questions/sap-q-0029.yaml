@@ -10,16 +10,16 @@ scenario: "A web application needs routing by URL path to different service vers
 question: "Which load balancer pairing is correct?"
 options:
   - { id: a, text: "Application Load Balancer for the web paths and WAF, Network Load Balancer for the TCP telemetry" }
-  - { id: b, text: "Network Load Balancer for HTTP paths and Application Load Balancer for raw TCP" }
-  - { id: c, text: "Classic Load Balancer for both workloads" }
-  - { id: d, text: "No load balancer, with public IPs on each instance" }
+  - { id: b, text: "Classic Load Balancer for both workloads" }
+  - { id: c, text: "No load balancer, with public IPs on each instance" }
+  - { id: d, text: "Network Load Balancer for HTTP paths and Application Load Balancer for raw TCP" }
 answer: [a]
 explanation:
   correct: "ALB operates at layer 7 for HTTP aware routing and WAF association, while NLB forwards TCP at layer 4 scale for the telemetry flow."
   wrong:
-    b: "The pairing swaps layers, losing path routing for web and HTTP semantics for TCP."
-    c: "Classic Load Balancer lacks modern path routing and current feature support for these needs."
-    d: "Public instances lose health checks, zone spread and central certificate handling."
+    b: "Classic Load Balancer lacks modern path routing and current feature support for these needs."
+    c: "Public instances lose health checks, zone spread and central certificate handling."
+    d: "The pairing swaps layers, losing path routing for web and HTTP semantics for TCP."
 sources:
   - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/what-is-load-balancer.html
     title: "Application Load Balancer (Elastic Load Balancing)"

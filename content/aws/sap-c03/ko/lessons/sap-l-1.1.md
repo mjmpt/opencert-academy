@@ -3,7 +3,7 @@ id: sap-l-1.1
 exam: sap-c03
 lang: ko
 title: "클라우드에 맞게 설계한 아키텍처: 원칙과 Well-Architected Framework"
-summary: "['클라우드 설계는 고정된 피크 용량을 수요를 따르는 탄성 용량으로 대체합니다.', '상태 없는 티어, 상태 검사 및 다수의 Availability Zone을 갖추면 컴포넌트 장애를 견딜 수 있습니다.', 'Well-Architected 기둥은 운영, 보안, 안정성, 성능, 비용 및 지속 가능성 전반의 검토를 구조화합니다.', '백업은 복원이 테스트되고 시간이 측정되었을 때만 의미를 가집니다.', 'Infrastructure as code를 사용하면 두 번째 Region 재구축이 프로젝트가 아닌 절차가 됩니다.']"
+summary: "클라우드 설계는 고정된 피크 용량을 수요를 따르는 탄성 용량으로 대체합니다. 상태 없는 티어, 상태 검사 및 다수의 Availability Zone을 갖추면 컴포넌트 장애를 견딜 수 있습니다. Well-Architected 기둥은 운영, 보안, 안정성, 성능, 비용 및 지속 가능성 전반의 검토를 구조화합니다. 백업은 복원이 테스트되고 시간이 측정되었을 때만 의미를 가집니다. Infrastructure as code를 사용하면 두 번째 Region 재구축이 프로젝트가 아닌 절차가 됩니다."
 ---
 
 ## 시나리오

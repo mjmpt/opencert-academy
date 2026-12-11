@@ -5,12 +5,12 @@ scenario: "Seorang analis keamanan perlu menemukan setiap upaya masuk yang gagal
 question: "Alat mana yang harus digunakan oleh analis untuk menulis kueri ini?"
 options:
   - { id: a, text: "Log Analytics, dengan kueri Kusto Query Language (KQL)" }
-  - { id: b, text: "Kalkulator harga Azure" }
+  - { id: b, text: "Azure Storage Explorer" }
   - { id: c, text: "Azure Service Health" }
-  - { id: d, text: "Azure Storage Explorer" }
+  - { id: d, text: "Kalkulator harga Azure" }
 explanation:
   correct: "Log Analytics adalah alat di portal Azure untuk mengedit dan menjalankan kueri log terhadap data di Azure Monitor Logs. Kueri ditulis dalam KQL."
   wrong:
-    b: "Kalkulator harga memperkirakan biaya. Kalkulator tidak dapat menanyakan log."
+    b: "Storage Explorer menelusuri akun penyimpanan. Storage Explorer tidak menjalankan kueri log."
     c: "Service Health menunjukkan insiden Azure, bukan peristiwa masuk Anda sendiri."
-    d: "Storage Explorer menelusuri akun penyimpanan. Storage Explorer tidak menjalankan kueri log."
+    d: "Kalkulator harga memperkirakan biaya. Kalkulator tidak dapat menanyakan log."

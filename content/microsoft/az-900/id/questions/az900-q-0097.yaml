@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang admin ingin memasukkan satu resource group ke dalam resource group lainnya."
 question: "Mana yang benar?"
 options:
-  - { id: a, text: "Penyarangan (nesting) diizinkan hingga enam tingkat" }
+  - { id: a, text: "Resource group tidak dapat disarangkan" }
   - { id: b, text: "Penyarangan hanya diizinkan dalam satu wilayah" }
-  - { id: c, text: "Resource group tidak dapat disarangkan" }
-  - { id: d, text: "Penyarangan membutuhkan langganan premium" }
+  - { id: c, text: "Penyarangan membutuhkan langganan premium" }
+  - { id: d, text: "Penyarangan (nesting) diizinkan hingga enam tingkat" }
 explanation:
   correct: "Sumber daya milik satu resource group, dan resource group tidak dapat berisi resource group lainnya."
   wrong:
-    a: "Itu adalah grup manajemen."
     b: "Tidak ada penyarangan sama sekali."
-    d: "Bukan fitur."
+    c: "Bukan fitur."
+    d: "Itu adalah grup manajemen."

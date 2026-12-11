@@ -5,12 +5,12 @@ scenario: "تنقل الشركة تطبيق موارد بشرية قديم إل�
 question: "أي خدمة يجب أن تستخدمها الشركة؟"
 options:
   - { id: a, text: "Microsoft Entra Domain Services" }
-  - { id: b, text: "Microsoft Entra Conditional Access" }
-  - { id: c, text: "التحكم في الوصول المستند إلى الدور في Azure" }
-  - { id: d, text: "تعاون Microsoft Entra B2B" }
+  - { id: b, text: "التحكم في الوصول المستند إلى الدور في Azure" }
+  - { id: c, text: "تعاون Microsoft Entra B2B" }
+  - { id: d, text: "Microsoft Entra Conditional Access" }
 explanation:
   correct: "يوفر Microsoft Entra Domain Services خدمات مجال مُدارة مثل انضمام المجال، ونهج المجموعة، و LDAP، ومصادقة Kerberos أو NTLM، دون تشغيل وحدات تحكم المجال الخاصة بك."
   wrong:
-    b: يحدد الوصول المشروط شروط تسجيل الدخول. وهو لا يوفر مجالًا أو Kerberos.
-    c: يتحكم Azure RBAC في من يمكنه إدارة موارد Azure. وليس خدمة مجال.
-    d: "تعاون B2B يدعو المستخدمين الخارجيين كضيوف. وهو لا ينضم إلى الخوادم لمجال."
+    b: يتحكم Azure RBAC في من يمكنه إدارة موارد Azure. وليس خدمة مجال.
+    c: "تعاون B2B يدعو المستخدمين الخارجيين كضيوف. وهو لا ينضم إلى الخوادم لمجال."
+    d: يحدد الوصول المشروط شروط تسجيل الدخول. وهو لا يوفر مجالًا أو Kerberos.

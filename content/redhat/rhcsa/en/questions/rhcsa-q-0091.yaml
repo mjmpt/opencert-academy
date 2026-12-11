@@ -10,17 +10,17 @@ lang: en
 scenario: "dig returns correct DNS answers, but applications using getent still resolve the old address."
 question: "Which diagnostic conclusion fits?"
 options:
-  - { id: a, text: "DNS is broken and dig is lucky" }
-  - { id: b, text: "NSS sources override DNS locally. Inspect /etc/hosts and nsswitch order with getent evidence" }
-  - { id: c, text: "Applications ignore names entirely" }
-  - { id: d, text: "The gateway rewrites DNS replies" }
-answer: [b]
+  - { id: a, text: "NSS sources override DNS locally. Inspect /etc/hosts and nsswitch order with getent evidence" }
+  - { id: b, text: "The gateway rewrites DNS replies" }
+  - { id: c, text: "DNS is broken and dig is lucky" }
+  - { id: d, text: "Applications ignore names entirely" }
+answer: [a]
 explanation:
   correct: "Different tools traverse different layers. getent follows NSS including files, while dig queries DNS directly. Divergence localises the override layer."
   wrong:
-    a: "Correct dig answers prove DNS health."
-    c: "Applications resolving at all contradict this."
-    d: "Gateways do not rewrite application name resolution locally."
+    b: "Gateways do not rewrite application name resolution locally."
+    c: "Correct dig answers prove DNS health."
+    d: "Applications resolving at all contradict this."
 sources:
   - url: https://man7.org/linux/man-pages/man8/ip.8.html
     title: "ip manual page (man7.org)"

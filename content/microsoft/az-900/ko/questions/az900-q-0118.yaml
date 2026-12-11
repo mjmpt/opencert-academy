@@ -4,13 +4,13 @@ lang: ko
 scenario: "관리자가 모든 중복성 옵션을 지원하는 블롭, 파일, 큐, 테이블용 범용 스토리지 계정이 필요합니다."
 question: "어떤 계정 유형이 권장됩니까?"
 options:
-  - { id: a, text: "표준 범용 v2(Standard general-purpose v2)" }
-  - { id: b, text: "프리미엄 페이지 블롭" }
-  - { id: c, text: "프리미엄 파일 공유" }
-  - { id: d, text: "프리미엄 블록 블롭" }
+  - { id: a, text: "프리미엄 페이지 블롭" }
+  - { id: b, text: "표준 범용 v2(Standard general-purpose v2)" }
+  - { id: c, text: "프리미엄 블록 블롭" }
+  - { id: d, text: "프리미엄 파일 공유" }
 explanation:
   correct: "표준 범용 v2는 모든 핵심 스토리지 서비스를 지원하며 일반적인 선택입니다."
   wrong:
-    b: "페이지 블롭 전용입니다."
-    c: "파일 전용입니다."
-    d: "블록 블롭 전용입니다."
+    a: "페이지 블롭 전용입니다."
+    c: "블록 블롭 전용입니다."
+    d: "파일 전용입니다."

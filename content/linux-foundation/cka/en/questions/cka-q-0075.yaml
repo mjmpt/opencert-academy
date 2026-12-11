@@ -10,16 +10,16 @@ lang: en
 scenario: "A claim deletion must never destroy the only database volume copy."
 question: "Which reclaim policy protects the data?"
 options:
-  - { id: a, text: "Delete removing cloud volumes with claims" }
+  - { id: a, text: "Recycle legacy clearing for NFS shares" }
   - { id: b, text: "Retain keeping the PV and data Released for manual handling" }
-  - { id: c, text: "Recycle legacy clearing for NFS shares" }
+  - { id: c, text: "Delete removing cloud volumes with claims" }
   - { id: d, text: "Immediate binding mode on the class" }
 answer: [b]
 explanation:
   correct: "Retain preserves volume data past claim deletion, marking the PV Released for attended handling."
   wrong:
-    a: "Delete is the destructive policy the requirement excludes."
-    c: "Recycle overwrites shared contents and suits obsolete NFS flows."
+    a: "Recycle overwrites shared contents and suits obsolete NFS flows."
+    c: "Delete is the destructive policy the requirement excludes."
     d: "Binding mode timing has no bearing on deletion fate."
 sources:
   - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/

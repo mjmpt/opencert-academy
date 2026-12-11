@@ -9,16 +9,16 @@ lang: en
 scenario: "A company wants to apply Azure Policy and Azure Monitor to physical servers in its branch offices."
 question: "Which service makes this possible?"
 options:
-  - { id: a, text: "Azure Migrate" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
   - { id: d, text: "Azure Data Box" }
 answer: [b]
 explanation:
   correct: "Azure Arc projects servers outside Azure into Azure for management."
   wrong:
-    a: "Moves servers to Azure."
-    c: "Desktops."
+    a: "Desktops."
+    c: "Moves servers to Azure."
     d: "Data transfer."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-arc/overview

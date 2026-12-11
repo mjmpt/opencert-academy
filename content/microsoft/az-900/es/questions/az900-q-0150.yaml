@@ -4,13 +4,13 @@ lang: es
 scenario: "Un Owner intenta borrar un grupo de recursos que tiene un bloqueo CanNotDelete."
 question: "¿Qué pasa?"
 options:
-  - { id: a, text: "Los Owners se saltan los bloqueos" }
-  - { id: b, text: "El grupo se borra después de 7 días" }
-  - { id: c, text: "Solo se borran los recursos sin etiquetas" }
-  - { id: d, text: "El borrado falla hasta que alguien con permiso quite el bloqueo" }
+  - { id: a, text: "Solo se borran los recursos sin etiquetas" }
+  - { id: b, text: "El borrado falla hasta que alguien con permiso quite el bloqueo" }
+  - { id: c, text: "El grupo se borra después de 7 días" }
+  - { id: d, text: "Los Owners se saltan los bloqueos" }
 explanation:
   correct: "Los bloqueos se aplican a todos los usuarios, incluidos los Owners, y deben quitarse primero."
   wrong:
-    a: "Los bloqueos se aplican a todos."
-    b: "No existe ese plazo."
-    c: "No es así como funcionan los bloqueos."
+    a: "No es así como funcionan los bloqueos."
+    c: "No existe ese plazo."
+    d: "Los bloqueos se aplican a todos."

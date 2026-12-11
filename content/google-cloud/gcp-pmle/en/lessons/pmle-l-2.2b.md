@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-2.2]
 lang: en
 title: "The prototyping workflow: baselines, small experiments and clean promotion"
-summary: "['Baselines turn modelling into measured improvement.', 'Clean state makes notebook results believable.', 'Frozen tables make runs reproducible.', 'Thresholds connect scores to operating cost.', 'Error clusters guide the next data fix.']"
+summary: "Baselines turn modelling into measured improvement. Clean state makes notebook results believable. Frozen tables make runs reproducible. Thresholds connect scores to operating cost. Error clusters guide the next data fix."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction

@@ -9,16 +9,16 @@ lang: en
 scenario: "Leadership wants a large refactor programme funded upfront for the whole estate. The migration lead proposes funding released against pilot and wave milestones instead."
 question: "Why does milestone funded mobilisation reduce programme risk?"
 options:
-  - { id: a, text: "It proves landing zone, tooling, rollback and operations on a pilot wave before production waves scale the investment" }
-  - { id: b, text: "It delays all spending until migration is complete" }
-  - { id: c, text: "It removes the need for dependency discovery" }
+  - { id: a, text: "It removes the need for dependency discovery" }
+  - { id: b, text: "It proves landing zone, tooling, rollback and operations on a pilot wave before production waves scale the investment" }
+  - { id: c, text: "It delays all spending until migration is complete" }
   - { id: d, text: "It guarantees every application will be refactored" }
-answer: [a]
+answer: [b]
 explanation:
   correct: "Pilot proven machinery and gated wave funding limit exposure to unproven patterns and release investment as execution evidence accumulates."
   wrong:
-    b: "Milestone funding participates during mobilisation and pilots, it does not wait until completion."
-    c: "Discovery remains required to plan waves under any funding model."
+    a: "Discovery remains required to plan waves under any funding model."
+    c: "Milestone funding participates during mobilisation and pilots, it does not wait until completion."
     d: "Funding gates do not predetermine pattern selection per application."
 sources:
   - url: https://aws.amazon.com/migration-acceleration-program/

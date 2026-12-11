@@ -8,15 +8,15 @@ scenario: >
 question: >
   Qual ferramenta o gerente de projeto deve usar?
 options:
-  - { id: a, text: "A calculadora de preços do Azure" }
-  - { id: b, text: "A análise de custo do Microsoft Cost Management" }
-  - { id: c, text: "Um orçamento com alertas" }
-  - { id: d, text: "Azure Advisor" }
+  - { id: a, text: "Um orçamento com alertas" }
+  - { id: b, text: "A calculadora de preços do Azure" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "A análise de custo do Microsoft Cost Management" }
 explanation:
   correct: >
     A calculadora de preços estima o custo dos recursos antes de serem implantados,
     usando a região, a camada e o uso que você informa.
   wrong:
-    b: "A análise de custo mostra o gasto de recursos que já existem. Sem nada implantado, não há o que analisar."
-    c: "Orçamentos alertam sobre o gasto real ou previsto de recursos implantados; eles não estimam um projeto."
-    d: "O Advisor dá recomendações sobre recursos que você já executa."
+    a: "Orçamentos alertam sobre o gasto real ou previsto de recursos implantados; eles não estimam um projeto."
+    c: "O Advisor dá recomendações sobre recursos que você já executa."
+    d: "A análise de custo mostra o gasto de recursos que já existem. Sem nada implantado, não há o que analisar."

@@ -9,16 +9,16 @@ lang: en
 scenario: "A pointer binds to an array name and reads a later element by subscript."
 question: "What value does first[1] print for int values[3] = {5, 9, 2} with int* first = values;?"
 options:
-  - { id: a, text: "5" }
+  - { id: a, text: "2" }
   - { id: b, text: "9" }
-  - { id: c, text: "2" }
+  - { id: c, text: "5" }
   - { id: d, text: "The address of values" }
 answer: [b]
 explanation:
   correct: "The array name decays to a pointer to element zero, and subscript 1 through it reaches the second element 9."
   wrong:
-    a: "5 is element zero, reachable as first[0]; index 1 selects the second element."
-    c: "2 is element two, which would need subscript 2 through the first element pointer."
+    a: "2 is element two, which would need subscript 2 through the first element pointer."
+    c: "5 is element zero, reachable as first[0]; index 1 selects the second element."
     d: "Subscripting dereferences an offset element; it does not print the array address."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp

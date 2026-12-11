@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-2.2]
 lang: en
 title: "Building batch pipelines with Dataflow and managed Spark"
-summary: "['Dataflow batch fits managed Beam transforms with low operations.', 'Managed Spark fits teams and libraries already invested in Spark.', 'ELT with warehouse SQL suits relational transforms over landed data.', 'Date parameterized runs make reruns and repairs routine.', 'Quarantine plus file discipline keeps batch jobs healthy at scale.']"
+summary: "Dataflow batch fits managed Beam transforms with low operations. Managed Spark fits teams and libraries already invested in Spark. ELT with warehouse SQL suits relational transforms over landed data. Date parameterized runs make reruns and repairs routine. Quarantine plus file discipline keeps batch jobs healthy at scale."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/dataflow/docs/overview

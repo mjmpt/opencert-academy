@@ -11,16 +11,16 @@ scenario: "A recurring printing failure is traced to a driver bug. The cause is 
 question: "What is the documented cause called at this point?"
 options:
   - { id: a, text: "An incident" }
-  - { id: b, text: "A problem" }
-  - { id: c, text: "A known error" }
-  - { id: d, text: "A disaster" }
-answer: [c]
+  - { id: b, text: "A known error" }
+  - { id: c, text: "A disaster" }
+  - { id: d, text: "A problem" }
+answer: [b]
 explanation:
   correct: "Once a problem is investigated and its cause documented with a workaround, the record is a known error until the permanent fix lands."
   wrong:
     a: "Each printing failure is an incident. The documented underlying cause is the known error."
-    b: "Problem is the investigation into incidents. Known error is the state after root cause is recorded."
-    d: "Disaster describes extreme disruption. The scenario is a contained recurring fault."
+    c: "Disaster describes extreme disruption. The scenario is a contained recurring fault."
+    d: "Problem is the investigation into incidents. Known error is the state after root cause is recorded."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

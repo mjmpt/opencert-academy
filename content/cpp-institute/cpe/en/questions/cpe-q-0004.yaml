@@ -9,17 +9,17 @@ lang: en
 scenario: "A developer writes int port = 052; in a configuration file, thinking 052 means decimal 52."
 question: "What decimal value is stored in port?"
 options:
-  - { id: a, text: "52" }
-  - { id: b, text: "42" }
-  - { id: c, text: "82" }
-  - { id: d, text: "Compile error because leading zeros are forbidden" }
-answer: [b]
+  - { id: a, text: "Compile error because leading zeros are forbidden" }
+  - { id: b, text: "52" }
+  - { id: c, text: "42" }
+  - { id: d, text: "82" }
+answer: [c]
 explanation:
   correct: "A leading 0 denotes an octal (base 8) literal, so 052 equals 5 * 8 + 2 = 42 in decimal."
   wrong:
-    a: "52 would require writing 52 without a leading zero."
-    c: "82 would be 0x52 in hexadecimal, not 052 in octal."
-    d: "Leading zeros are legal in C++ for octal literals as long as all digits are 0 through 7."
+    a: "Leading zeros are legal in C++ for octal literals as long as all digits are 0 through 7."
+    b: "52 would require writing 52 without a leading zero."
+    d: "82 would be 0x52 in hexadecimal, not 052 in octal."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
     title: "Built-in types (Microsoft Learn C++)"

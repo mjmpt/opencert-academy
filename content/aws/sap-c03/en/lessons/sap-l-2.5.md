@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-2.5]
 lang: en
 title: "Security and responsible AI controls: guardrails, data protection and model access"
-summary: "['Guardrails enforce policy outside the prompt.', 'Sensitive data filters mask identifiers in both directions.', 'Tenant isolation must hold in retrieval, caching and logs.', 'Invocation logging is a sensitive store needing retention design.', 'Model access requires the same IAM discipline as any privileged API.']"
+summary: "Guardrails enforce policy outside the prompt. Sensitive data filters mask identifiers in both directions. Tenant isolation must hold in retrieval, caching and logs. Invocation logging is a sensitive store needing retention design. Model access requires the same IAM discipline as any privileged API."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html

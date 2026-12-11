@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "一家公司为 CRM 比较 IaaS、PaaS 和 SaaS。"
 question: "哪个选项的管理工作量最小且控制权最小？"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "本地部署" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "本地部署" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "SaaS 的客户管理工作量最少，灵活性也最小。"
   wrong:
-    a: "控制权最多且工作量最大。"
+    b: "工作量最大。"
     c: "折中方案。"
-    d: "工作量最大。"
+    d: "控制权最多且工作量最大。"

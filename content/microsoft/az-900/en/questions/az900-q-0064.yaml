@@ -10,15 +10,15 @@ scenario: "A startup needs 50 servers for a two-week product launch test and the
 question: "Which cloud characteristic helps most?"
 options:
   - { id: a, text: "Fixed three-year hardware leases" }
-  - { id: b, text: "Rapid provisioning and releasing of resources on demand" }
-  - { id: c, text: "Mandatory physical access to the datacenter" }
+  - { id: b, text: "Mandatory physical access to the datacenter" }
+  - { id: c, text: "Rapid provisioning and releasing of resources on demand" }
   - { id: d, text: "Manual capacity planning a year ahead" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "The cloud lets you provision resources in minutes and release them when no longer needed."
   wrong:
     a: "The opposite of short-term use."
-    c: "Not a cloud characteristic."
+    b: "Not a cloud characteristic."
     d: "Needed on-premises, not in the cloud."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/

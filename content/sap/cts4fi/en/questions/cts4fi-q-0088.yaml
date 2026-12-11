@@ -10,17 +10,17 @@ lang: en
 scenario: "A forklift is scrapped with zero proceeds mid year."
 question: "What does the retirement posting do to the asset?"
 options:
-  - { id: a, text: "Clears only the net book value and leaves acquisition cost standing" }
+  - { id: a, text: "Clears acquisition cost and accumulated depreciation and determines gain or loss" }
   - { id: b, text: "Posts a gain or loss and leaves accumulated depreciation untouched" }
-  - { id: c, text: "Clears acquisition cost and accumulated depreciation and determines gain or loss" }
-  - { id: d, text: "Transfers opening values into the asset record" }
-answer: [c]
+  - { id: c, text: "Transfers opening values into the asset record" }
+  - { id: d, text: "Clears only the net book value and leaves acquisition cost standing" }
+answer: [a]
 explanation:
   correct: "Retirements clear acquisition and production cost and accumulated depreciation, with gain or loss determined through account determination."
   wrong:
-    a: "Both cost and accumulated depreciation clear so the register stays honest."
     b: "Gain or loss posting alone would leave stale values on the asset."
-    d: "Opening value transfer belongs to legacy migration, not disposal."
+    c: "Opening value transfer belongs to legacy migration, not disposal."
+    d: "Both cost and accumulated depreciation clear so the register stays honest."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
     title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"

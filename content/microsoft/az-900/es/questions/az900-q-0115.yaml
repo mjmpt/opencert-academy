@@ -6,11 +6,11 @@ question: "¿Qué opción encaja?"
 options:
   - { id: a, text: "LRS" }
   - { id: b, text: "ZRS" }
-  - { id: c, text: "GRS" }
-  - { id: d, text: "RA-GRS o RA-GZRS" }
+  - { id: c, text: "RA-GRS o RA-GZRS" }
+  - { id: d, text: "GRS" }
 explanation:
   correct: "Las opciones georredundantes con acceso de lectura permiten leer desde la región secundaria en cualquier momento."
   wrong:
     a: "Un solo centro de datos."
     b: "Una sola región."
-    c: "La secundaria no se puede leer hasta el failover."
+    d: "La secundaria no se puede leer hasta el failover."

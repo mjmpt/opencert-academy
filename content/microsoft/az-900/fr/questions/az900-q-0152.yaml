@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un administrateur crée une machine virtuelle dans le portail et la modifie ultérieurement avec Azure PowerShell."
 question: "Pourquoi cela fonctionne-t-il ?"
 options:
-  - { id: a, text: "Le portail exporte automatiquement un script" }
-  - { id: b, text: "PowerShell copie la machine virtuelle" }
+  - { id: a, text: "PowerShell copie la machine virtuelle" }
+  - { id: b, text: "Les machines virtuelles créées dans le portail sont en lecture seule ailleurs" }
   - { id: c, text: "Les deux outils envoient des requêtes via Azure Resource Manager" }
-  - { id: d, text: "Les machines virtuelles créées dans le portail sont en lecture seule ailleurs" }
+  - { id: d, text: "Le portail exporte automatiquement un script" }
 explanation:
   correct: "Tous les outils utilisent la même couche de gestion ARM, de sorte que les résultats sont cohérents d'un outil à l'autre."
   wrong:
-    a: "Ce n'est pas la raison."
-    b: "Non."
-    d: "Faux."
+    a: "Non."
+    b: "Faux."
+    d: "Ce n'est pas la raison."

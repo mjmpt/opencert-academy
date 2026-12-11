@@ -10,17 +10,17 @@ lang: en
 scenario: "A vendor invoice posts successfully in the practice system."
 question: "Which balance effect appears immediately?"
 options:
-  - { id: a, text: "A payable open item on the vendor reconciliation account" }
+  - { id: a, text: "A dunning level increase" }
   - { id: b, text: "A cleared status with payment document" }
-  - { id: c, text: "A parked entry without balances" }
-  - { id: d, text: "A dunning level increase" }
-answer: [a]
+  - { id: c, text: "A payable open item on the vendor reconciliation account" }
+  - { id: d, text: "A parked entry without balances" }
+answer: [c]
 explanation:
   correct: "Posted vendor invoices credit the reconciliation account creating open payable items."
   wrong:
+    a: "Dunning reads overdue items in later processes."
     b: "Clearing requires payment documents later."
-    c: "Parked entries move no balances."
-    d: "Dunning reads overdue items in later processes."
+    d: "Parked entries move no balances."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

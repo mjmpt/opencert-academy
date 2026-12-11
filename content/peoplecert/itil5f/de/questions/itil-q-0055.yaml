@@ -4,13 +4,13 @@ lang: de
 scenario: "Eine Teilnehmerin beziehungsweise ein Teilnehmer eines Workshops fragt, zu welcher Gruppe kontinuierliche Verbesserung, Änderungsermöglichung und Vorfallsmanagement in ITIL (Version 5) gehören."
 question: "Welche Einstufung ist korrekt?"
 options:
-  - { id: a, text: "Sie sind Werkzeuge und keine Practices" }
-  - { id: b, text: "Sie sind Management Practices, gruppiert als allgemeine Management Practices und Practices des Produkt- und Servicemanagements" }
-  - { id: c, text: "Sie sind Aktivitäten der Wertschöpfungskette und können keine Practices sein" }
-  - { id: d, text: "Sie gehören nur zu Lieferanten" }
+  - { id: a, text: "Sie sind Management Practices, gruppiert als allgemeine Management Practices und Practices des Produkt- und Servicemanagements" }
+  - { id: b, text: "Sie sind Aktivitäten der Wertschöpfungskette und können keine Practices sein" }
+  - { id: c, text: "Sie gehören nur zu Lieferanten" }
+  - { id: d, text: "Sie sind Werkzeuge und keine Practices" }
 explanation:
   correct: "Management Practices sind organisationale Fähigkeiten zur Ausführung von Servicemanagement Arbeit. ITIL (Version 5) gruppiert sie als allgemeine Management Practices und Practices des Produkt- und Servicemanagements."
   wrong:
-    a: "Werkzeuge unterstützen Practices. Die benannten Punkte sind selbst Practices."
-    c: "Aktivitäten der Wertschöpfungskette nutzen Practices. Die Kategorien sind verschiedene Bestandteile des Wertsystems."
-    d: "Practices sind Fähigkeiten des Anbieters, angewandt mit Partnern, wo relevant."
+    b: "Aktivitäten der Wertschöpfungskette nutzen Practices. Die Kategorien sind verschiedene Bestandteile des Wertsystems."
+    c: "Practices sind Fähigkeiten des Anbieters, angewandt mit Partnern, wo relevant."
+    d: "Werkzeuge unterstützen Practices. Die benannten Punkte sind selbst Practices."

@@ -3,7 +3,7 @@ id: sap-l-3.3
 exam: sap-c03
 lang: es
 title: "Asignación de costes y visibilidad: etiquetas, informes, presupuestos y diseño de facturación interna"
-summary: "['La asignación empieza con etiquetas impuestas, no con estimaciones en hoja de cálculo.', 'CUR muestra precios efectivos por partida tras descuentos.', 'Los presupuestos y la detección de anomalías vuelven corregible el mes.', 'Los servicios compartidos necesitan reglas explícitas de asignación.', 'La visibilidad sin responsabilidad de remediación no cambia nada.']"
+summary: "La asignación empieza con etiquetas impuestas, no con estimaciones en hoja de cálculo. CUR muestra precios efectivos por partida tras descuentos. Los presupuestos y la detección de anomalías vuelven corregible el mes. Los servicios compartidos necesitan reglas explícitas de asignación. La visibilidad sin responsabilidad de remediación no cambia nada."
 ---
 
 ## Escenario

@@ -10,17 +10,17 @@ lang: en
 scenario: "Journal evidence from before a reboot is needed for an incident ticket, but the entries are gone after reboot."
 question: "Which configuration prevents this loss?"
 options:
-  - { id: a, text: "Enable persistent journal storage under /var/log/journal before the reboot" }
-  - { id: b, text: "Run journalctl with root privileges" }
-  - { id: c, text: "Increase GRUB timeout" }
-  - { id: d, text: "Set the journal to permissive mode" }
-answer: [a]
+  - { id: a, text: "Run journalctl with root privileges" }
+  - { id: b, text: "Increase GRUB timeout" }
+  - { id: c, text: "Set the journal to permissive mode" }
+  - { id: d, text: "Enable persistent journal storage under /var/log/journal before the reboot" }
+answer: [d]
 explanation:
   correct: "Disk-backed journal storage under /var/log/journal survives reboots. Volatile /run storage does not."
   wrong:
-    b: "Privilege affects access, not persistence across reboot."
-    c: "Boot menu timing is unrelated to journal storage."
-    d: "There is no such journal mode. Storage location decides persistence."
+    a: "Privilege affects access, not persistence across reboot."
+    b: "Boot menu timing is unrelated to journal storage."
+    c: "There is no such journal mode. Storage location decides persistence."
 sources:
   - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
     title: "journalctl manual page (man7.org)"

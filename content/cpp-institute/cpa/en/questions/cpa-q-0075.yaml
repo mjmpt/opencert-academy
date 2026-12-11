@@ -10,16 +10,16 @@ scenario: "A function pointer variable is assigned two functions in turn and cal
 question: "What prints from int (*operation)(int) first assigned triple then called with 4, then assigned negate then called with 4?"
 options:
   - { id: a, text: "12 then -4" }
-  - { id: b, text: "-4 then 12" }
-  - { id: c, text: "12 then 12" }
-  - { id: d, text: "A compile error for calling through a pointer" }
+  - { id: b, text: "12 then 12" }
+  - { id: c, text: "A compile error for calling through a pointer" }
+  - { id: d, text: "-4 then 12" }
 answer: [a]
 explanation:
   correct: "The first call through the pointer runs triple giving 12, and the reassigned pointer then runs negate giving -4."
   wrong:
-    b: "The assignment order is triple first and negate second, so the results appear in that order."
-    c: "Reassigning the pointer variable changes which function later calls select."
-    d: "Call syntax on a function pointer variable is the standard way to invoke through it."
+    b: "Reassigning the pointer variable changes which function later calls select."
+    c: "Call syntax on a function pointer variable is the standard way to invoke through it."
+    d: "The assignment order is triple first and negate second, so the results appear in that order."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"

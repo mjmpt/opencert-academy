@@ -4,13 +4,13 @@ lang: it
 scenario: "Un provider di servizi promette un accordo sui livelli di esperienza misurato solo dalla velocità di chiusura dei ticket. Il personale di frontline chiude i ticket velocemente, mentre i clienti continuano a riaprire gli stessi problemi."
 question: "Qual è il difetto in questo accordo?"
 options:
-  - { id: a, text: "La velocità di chiusura è una misura valida dell'esperienza, quindi non serve alcun cambiamento" }
-  - { id: b, text: "Un accordo sui livelli di esperienza deve catturare esiti e misure di esperienza come la qualità della risoluzione, quindi la sola velocità invita al gaming che danneggia la fiducia" }
-  - { id: c, text: "Gli accordi sui livelli di esperienza sostituiscono gli accordi sui livelli di servizio in ogni caso" }
-  - { id: d, text: "I ticket riaperti provano che la misurazione è impossibile" }
+  - { id: a, text: "Un accordo sui livelli di esperienza deve catturare esiti e misure di esperienza come la qualità della risoluzione, quindi la sola velocità invita al gaming che danneggia la fiducia" }
+  - { id: b, text: "I ticket riaperti provano che la misurazione è impossibile" }
+  - { id: c, text: "La velocità di chiusura è una misura valida dell'esperienza, quindi non serve alcun cambiamento" }
+  - { id: d, text: "Gli accordi sui livelli di esperienza sostituiscono gli accordi sui livelli di servizio in ogni caso" }
 explanation:
   correct: "Le misure di esperienza devono riflettere ciò che i consumatori valutano, inclusa la qualità della risoluzione. La sola velocità può essere giocata e distrugge la fiducia quando i problemi ritornano."
   wrong:
-    a: "Una chiusura veloce con problemi riaperti fornisce esiti scadenti. La misura misura attività, non esperienza."
-    c: "Le misure di esperienza completano il pensiero sui livelli di servizio. Non aboliscono gli impegni operativi."
-    d: "Il lavoro riaperto è misurabile e informativo. Mostra che l'insieme di misure è incompleto, non che la misurazione fallisce."
+    b: "Il lavoro riaperto è misurabile e informativo. Mostra che l'insieme di misure è incompleto, non che la misurazione fallisce."
+    c: "Una chiusura veloce con problemi riaperti fornisce esiti scadenti. La misura misura attività, non esperienza."
+    d: "Le misure di esperienza completano il pensiero sui livelli di servizio. Non aboliscono gli impegni operativi."

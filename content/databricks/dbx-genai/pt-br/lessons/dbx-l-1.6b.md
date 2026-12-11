@@ -3,7 +3,7 @@ id: dbx-l-1.6b
 exam: dbx-genai
 lang: pt-br
 title: "Construtores Agent Bricks em profundidade: supervisão e extração"
-summary: "['Um supervisor delega conforme descrições e instruções dos subagentes.', 'Cada subagente é uma ferramenta com contrato e permissões dimensionadas para quem chama.', 'A consistência da extração vem da orientação por esquema mais revisão de linhas fracas.', 'Construtores delimitados ainda exigem perguntas rotuladas de roteamento e exemplos de extração.', 'Descrições e esquemas, e não trocas de modelo, corrigem a maioria dos defeitos dos construtores.']"
+summary: "Um supervisor delega conforme descrições e instruções dos subagentes. Cada subagente é uma ferramenta com contrato e permissões dimensionadas para quem chama. A consistência da extração vem da orientação por esquema mais revisão de linhas fracas. Construtores delimitados ainda exigem perguntas rotuladas de roteamento e exemplos de extração. Descrições e esquemas, e não trocas de modelo, corrigem a maioria dos defeitos dos construtores."
 ---
 ## Cenário
 

@@ -5,12 +5,12 @@ scenario: "Eine Führungskraft schlägt vor, die Beschaffung zu überspringen, i
 question: "Welche Governance des Lebenszyklus geht verloren?"
 options:
   - { id: a, text: "Nichts. Beschaffung ist Bürokratie" }
-  - { id: b, text: "Beschaffung steuert das Besorgen von Fähigkeiten zur Spezifikation, einschließlich Lieferanten-, Sicherheits- und Kostenkontrolle. Sie zu überspringen tauscht kleine Geschwindigkeit gegen unkontrolliertes Risiko" }
-  - { id: c, text: "Bau umfasst Fachwissen zum Beschaffungsrecht in jedem Team" }
-  - { id: d, text: "Sicherheitsprüfung gehört nur zum Betreiben" }
+  - { id: b, text: "Sicherheitsprüfung gehört nur zum Betreiben" }
+  - { id: c, text: "Beschaffung steuert das Besorgen von Fähigkeiten zur Spezifikation, einschließlich Lieferanten-, Sicherheits- und Kostenkontrolle. Sie zu überspringen tauscht kleine Geschwindigkeit gegen unkontrolliertes Risiko" }
+  - { id: d, text: "Bau umfasst Fachwissen zum Beschaffungsrecht in jedem Team" }
 explanation:
   correct: "Beschaffung existiert, um die richtigen Fähigkeiten unter Kontrolle zu besorgen. Sie zu entfernen zerlegt die Ausgaben und umgeht Lieferanten- und Sicherheitsgovernance."
   wrong:
     a: "Der Kauf mit Teamkarten verbirgt die Gesamtkosten und überspringt die Sorgfaltsprüfung von Lieferanten."
-    c: "Beschaffung und Lieferantengovernance sind Verantwortlichkeiten der Beschaffung und keine Aufgaben der Erbauer."
-    d: "Sicherheitsanforderungen werden in der Gestaltung gesetzt und durchgesetzt, wenn Fähigkeiten beschafft und gebaut werden."
+    b: "Sicherheitsanforderungen werden in der Gestaltung gesetzt und durchgesetzt, wenn Fähigkeiten beschafft und gebaut werden."
+    d: "Beschaffung und Lieferantengovernance sind Verantwortlichkeiten der Beschaffung und keine Aufgaben der Erbauer."

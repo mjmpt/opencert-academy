@@ -3,7 +3,7 @@ id: sap-l-1.4
 exam: sap-c03
 lang: pt-br
 title: "Projetar a arquitetura de rede da VPC: CIDR, sub-redes e roteamento"
-summary: "['Uma sub-rede só é pública quando a tabela de rotas dela alcança um internet gateway.', 'A divisão repetível de CIDR por zona evita falhas de crescimento e sobreposição.', 'NAT gateways são zonais, então camadas privadas precisam de um por zona usada.', 'Camadas de dados pertencem a rotas sem nenhum caminho para a internet.', 'Tabelas de rotas, e não nomes, decidem para onde o tráfego realmente vai.']"
+summary: "Uma sub-rede só é pública quando a tabela de rotas dela alcança um internet gateway. A divisão repetível de CIDR por zona evita falhas de crescimento e sobreposição. NAT gateways são zonais, então camadas privadas precisam de um por zona usada. Camadas de dados pertencem a rotas sem nenhum caminho para a internet. Tabelas de rotas, e não nomes, decidem para onde o tráfego realmente vai."
 ---
 
 ## Cenário

@@ -10,17 +10,17 @@ lang: en
 scenario: "At GRUB, the administrator edits the kernel line and adds rd.break to reach a repair shell."
 question: "What must happen next inside that shell to repair the installed system?"
 options:
-  - { id: a, text: "Run passwd immediately against the host root" }
-  - { id: b, text: "Mount the real root writable with mount -o remount,rw /sysroot and chroot /sysroot before repairs" }
-  - { id: c, text: "Reboot directly, repairs apply automatically" }
-  - { id: d, text: "Set SELinux permissive and exit" }
-answer: [b]
+  - { id: a, text: "Reboot directly, repairs apply automatically" }
+  - { id: b, text: "Run passwd immediately against the host root" }
+  - { id: c, text: "Set SELinux permissive and exit" }
+  - { id: d, text: "Mount the real root writable with mount -o remount,rw /sysroot and chroot /sysroot before repairs" }
+answer: [d]
 explanation:
   correct: "rd.break stops before the real root is switched and writable. Remounting /sysroot rw and chrooting enters the installed system for repairs."
   wrong:
-    a: "The pre-root shell is not the installed environment yet. Password changes there do not persist as intended."
-    c: "Rebooting without entering the sysroot discards the repair opportunity."
-    d: "Mode changes do not substitute for entering the real root."
+    a: "Rebooting without entering the sysroot discards the repair opportunity."
+    b: "The pre-root shell is not the installed environment yet. Password changes there do not persist as intended."
+    c: "Mode changes do not substitute for entering the real root."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
     title: "systemctl manual page (man7.org)"

@@ -9,17 +9,17 @@ lang: en
 scenario: "An insurer wants its claims app to recover automatically if a datacenter fails, using a second region."
 question: "Which cloud benefit does this describe?"
 options:
-  - { id: a, text: "Elasticity" }
-  - { id: b, text: "Reliability" }
-  - { id: c, text: "Consumption-based pricing" }
-  - { id: d, text: "Manageability" }
-answer: [b]
+  - { id: a, text: "Consumption-based pricing" }
+  - { id: b, text: "Manageability" }
+  - { id: c, text: "Elasticity" }
+  - { id: d, text: "Reliability" }
+answer: [d]
 explanation:
   correct: "Reliability is the ability of a system to recover from failures and keep functioning."
   wrong:
-    a: "About adjusting to load."
-    c: "A cost model."
-    d: "About management tools."
+    a: "A cost model."
+    b: "About management tools."
+    c: "About adjusting to load."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/
     title: "Describe the benefits of using cloud services (Microsoft Learn training module)"

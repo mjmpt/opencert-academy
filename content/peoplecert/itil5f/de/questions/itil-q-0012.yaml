@@ -4,13 +4,13 @@ lang: de
 scenario: "Zwei Lieferanten bieten denselben Helpdesk an. Einer ist günstiger, braucht aber drei zusätzliche Mitarbeitende der Käuferin beziehungsweise des Käufers. Der andere kostet mehr und braucht keine. Die Finanzabteilung vergleicht nur Aufkleberpreise."
 question: "Was fehlt im Finanzvergleich?"
 options:
-  - { id: a, text: "Nichts. Der Preis allein bestimmt den Wert" }
-  - { id: b, text: "Die Kosten müssen die Ressourcen umfassen, die der Konsument aufwendet, um den Service zu nutzen, gewogen gegen Ergebnisse, Risiken, Nützlichkeit (Utility), Gewährleistung (Warranty), Erfahrung und Nachhaltigkeit" }
+  - { id: a, text: "Risiko gehört allein dem Lieferanten" }
+  - { id: b, text: "Nichts. Der Preis allein bestimmt den Wert" }
   - { id: c, text: "Gemeinschaftliche Wertschöpfung bedeutet, dass die Käuferin beziehungsweise der Käufer ihre eigenen Kosten nicht zählen sollte" }
-  - { id: d, text: "Risiko gehört allein dem Lieferanten" }
+  - { id: d, text: "Die Kosten müssen die Ressourcen umfassen, die der Konsument aufwendet, um den Service zu nutzen, gewogen gegen Ergebnisse, Risiken, Nützlichkeit (Utility), Gewährleistung (Warranty), Erfahrung und Nachhaltigkeit" }
 explanation:
   correct: "Wert gleicht Ergebnisse gegen Gesamtkosten und Risiko für beide Parteien ab. Konsumentenaufwand und Risikogefährdung sind Teil des Wertbildes."
   wrong:
-    a: "Der Aufkleberpreis ignoriert Konsumentenkosten, Risiko und Ergebnisqualität und kann so den schlechteren Wert auswählen."
+    a: "Konsumenten tragen Risiken wie Störungen und Datenverlust, selbst wenn ein Lieferant den Service betreibt."
+    b: "Der Aufkleberpreis ignoriert Konsumentenkosten, Risiko und Ergebnisqualität und kann so den schlechteren Wert auswählen."
     c: "Gemeinschaftsschöpfung bedeutet, dass beide Parteien Ressourcen beitragen und Wert beurteilen. Käuferkosten zählen."
-    d: "Konsumenten tragen Risiken wie Störungen und Datenverlust, selbst wenn ein Lieferant den Service betreibt."

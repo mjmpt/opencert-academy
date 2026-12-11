@@ -11,16 +11,16 @@ scenario: "Two candidate changes promise savings. One is supported by measured q
 question: "Which evidence should steer value stream mapping priorities?"
 options:
   - { id: a, text: "Workshop votes outweigh measurements" }
-  - { id: b, text: "Measured current state data, because mapping purpose is evidence based constraint removal" }
-  - { id: c, text: "Busiest desk impressions, because effort equals delay" }
-  - { id: d, text: "Neither. Mapping is decorative" }
-answer: [b]
+  - { id: b, text: "Busiest desk impressions, because effort equals delay" }
+  - { id: c, text: "Neither. Mapping is decorative" }
+  - { id: d, text: "Measured current state data, because mapping purpose is evidence based constraint removal" }
+answer: [d]
 explanation:
   correct: "Mapping exists to replace opinion with measured flow evidence, especially wait versus work time at the constraint."
   wrong:
     a: "Votes aggregate opinion. Queues measured over real cases show where flow time sits."
-    c: "Busy staff can still be downstream of the true constraint. Effort is not delay location."
-    d: "Properly measured mapping directs investment. It is not decoration."
+    b: "Busy staff can still be downstream of the true constraint. Effort is not delay location."
+    c: "Properly measured mapping directs investment. It is not decoration."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

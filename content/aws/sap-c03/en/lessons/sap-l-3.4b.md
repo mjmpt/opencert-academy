@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-3.4]
 lang: en
 title: "Storage and database cost architecture: tiering systems end to end"
-summary: "['Tiering joins retention time with access frequency.', 'Every copy location belongs in the same matrix.', 'Idle warehouse and dev capacity are scheduling waste.', 'Backup copies need lifecycle and expiry like primaries.', 'Deletion on schedule is a cost and risk control.']"
+summary: "Tiering joins retention time with access frequency. Every copy location belongs in the same matrix. Idle warehouse and dev capacity are scheduling waste. Backup copies need lifecycle and expiry like primaries. Deletion on schedule is a cost and risk control."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html

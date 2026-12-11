@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-6.4]
 lang: en
 title: "Catalyst Center APIs for inventory, templates and assurance automation"
-summary: "['Catalyst Center APIs expose inventory, template and assurance resources over HTTPS.', 'Tokens authenticate API calls with expiry and role based authorization.', 'Pagination discipline prevents silent truncation of large collections.', 'Reporting identities receive read roles rather than deployment rights.', 'Resource, method and provenance statements make integrations auditable.']"
+summary: "Catalyst Center APIs expose inventory, template and assurance resources over HTTPS. Tokens authenticate API calls with expiry and role based authorization. Pagination discipline prevents silent truncation of large collections. Reporting identities receive read roles rather than deployment rights. Resource, method and provenance statements make integrations auditable."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8040.txt

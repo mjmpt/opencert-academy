@@ -6,11 +6,11 @@ question: "Digite o tipo de fluxo: ____"
 options:
   - { id: a, text: "Core value stream" }
   - { id: b, text: "Enabling value stream" }
-  - { id: c, text: "Operating model" }
-  - { id: d, text: "Service offering" }
+  - { id: c, text: "Service offering" }
+  - { id: d, text: "Operating model" }
 explanation:
   correct: "Um fluxo de valor de habilitação apoia fluxos de valor centrais, por exemplo fornecendo dados, infraestrutura ou habilidades."
   wrong:
     a: "Um fluxo central entrega o resultado do consumidor diretamente."
-    c: "Um modelo operacional descreve como uma organização é estruturada e funciona."
-    d: "Uma oferta de serviço é o que os consumidores recebem. O fluxo de apoio é de habilitação."
+    c: "Uma oferta de serviço é o que os consumidores recebem. O fluxo de apoio é de habilitação."
+    d: "Um modelo operacional descreve como uma organização é estruturada e funciona."

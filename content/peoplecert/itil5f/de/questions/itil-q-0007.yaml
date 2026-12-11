@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Serviceanbieter verspricht eine Vereinbarung über das Erfahrungsniveau, die nur an der Geschwindigkeit der Ticket Schließung gemessen wird. Frontpersonal schließt Tickets schnell, während Kundinnen und Kunden dieselben Probleme weiterhin erneut öffnen."
 question: "Was ist der Fehler in dieser Anordnung?"
 options:
-  - { id: a, text: "Schließungsgeschwindigkeit ist eine gültige Erfahrungskennzahl, sodass keine Änderung nötig ist" }
-  - { id: b, text: "Eine Vereinbarung über das Erfahrungsniveau muss Ergebnisse und Erfahrungskennzahlen wie Lösungsqualität erfassen, sodass Geschwindigkeit allein zu Manipulation einlädt, die Vertrauen schadet" }
-  - { id: c, text: "Vereinbarungen über das Erfahrungsniveau ersetzen Service Level Vereinbarungen in jedem Fall" }
-  - { id: d, text: "Erneut geöffnete Tickets beweisen, dass Messung unmöglich ist" }
+  - { id: a, text: "Eine Vereinbarung über das Erfahrungsniveau muss Ergebnisse und Erfahrungskennzahlen wie Lösungsqualität erfassen, sodass Geschwindigkeit allein zu Manipulation einlädt, die Vertrauen schadet" }
+  - { id: b, text: "Erneut geöffnete Tickets beweisen, dass Messung unmöglich ist" }
+  - { id: c, text: "Schließungsgeschwindigkeit ist eine gültige Erfahrungskennzahl, sodass keine Änderung nötig ist" }
+  - { id: d, text: "Vereinbarungen über das Erfahrungsniveau ersetzen Service Level Vereinbarungen in jedem Fall" }
 explanation:
   correct: "Erfahrungskennzahlen müssen widerspiegeln, was Konsumenten schätzen, einschließlich Lösungsqualität. Geschwindigkeit allein kann manipuliert werden und zerstört Vertrauen, wenn Probleme wiederkehren."
   wrong:
-    a: "Schnelle Schließung bei erneut geöffneten Problemen liefert schlechte Ergebnisse. Die Kennzahl misst Aktivität und nicht Erfahrung."
-    c: "Erfahrungskennzahlen ergänzen das Denken zu Servicelevels. Sie schaffen operative Zusagen nicht ab."
-    d: "Erneut geöffnete Arbeit ist messbar und aufschlussreich. Sie zeigt, dass der Kennzahlensatz unvollständig ist und nicht, dass Messung versagt."
+    b: "Erneut geöffnete Arbeit ist messbar und aufschlussreich. Sie zeigt, dass der Kennzahlensatz unvollständig ist und nicht, dass Messung versagt."
+    c: "Schnelle Schließung bei erneut geöffneten Problemen liefert schlechte Ergebnisse. Die Kennzahl misst Aktivität und nicht Erfahrung."
+    d: "Erfahrungskennzahlen ergänzen das Denken zu Servicelevels. Sie schaffen operative Zusagen nicht ab."

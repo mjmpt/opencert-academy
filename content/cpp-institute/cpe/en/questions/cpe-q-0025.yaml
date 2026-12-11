@@ -21,18 +21,18 @@ scenario: >
 question: >
   What is the output when this code executes?
 options:
-  - { id: a, text: "System Disarmed" }
-  - { id: b, text: "Fan ON" }
-  - { id: c, text: "Nothing is printed" }
-  - { id: d, text: "Compilation error due to ambiguous else" }
-answer: [c]
+  - { id: a, text: "Nothing is printed" }
+  - { id: b, text: "Compilation error due to ambiguous else" }
+  - { id: c, text: "System Disarmed" }
+  - { id: d, text: "Fan ON" }
+answer: [a]
 explanation:
   correct: >
     Because there are no curly braces around the inner if statement, C++ pairs the dangling else with the nearest unmatched if (the inner if (temp > 75)). Since armed is false, the outer if skips the entire inner if-else statement, so nothing is printed.
   wrong:
-    a: Even though indentation aligns the else with if (armed), C++ ignores indentation and binds the else to the inner if (temp > 75).
-    b: armed is false, so execution never enters the outer if body.
-    d: C++ resolves dangling else unambiguously using the nearest-unmatched-if rule; it is not a compilation error.
+    b: C++ resolves dangling else unambiguously using the nearest-unmatched-if rule; it is not a compilation error.
+    c: Even though indentation aligns the else with if (armed), C++ ignores indentation and binds the else to the inner if (temp > 75).
+    d: armed is false, so execution never enters the outer if body.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/if-else-statement-cpp

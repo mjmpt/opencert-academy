@@ -10,17 +10,17 @@ lang: en
 scenario: "An HA design proposes two stacked control plane nodes for quorum."
 question: "Why is two the worst count choice?"
 options:
-  - { id: a, text: "Two nodes cannot run etcd" }
+  - { id: a, text: "Certificates cannot be shared by two nodes" }
   - { id: b, text: "Losing either node breaks quorum because majority of two is two" }
-  - { id: c, text: "Load balancers cannot target two endpoints" }
-  - { id: d, text: "Certificates cannot be shared by two nodes" }
+  - { id: c, text: "Two nodes cannot run etcd" }
+  - { id: d, text: "Load balancers cannot target two endpoints" }
 answer: [b]
 explanation:
   correct: "Quorum for two members requires both alive, so any single loss stops writes. Odd counts tolerate losses."
   wrong:
-    a: "Two node etcd clusters function until a member fails, which is precisely the fragility."
-    c: "Load balancers handle endpoint counts of any size."
-    d: "Certificate sharing across control plane nodes is standard."
+    a: "Certificate sharing across control plane nodes is standard."
+    c: "Two node etcd clusters function until a member fails, which is precisely the fragility."
+    d: "Load balancers handle endpoint counts of any size."
 sources:
   - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
     title: "High-availability kubeadm (Kubernetes)"

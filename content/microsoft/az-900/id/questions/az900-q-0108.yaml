@@ -4,13 +4,13 @@ lang: id
 scenario: "VM telah dihapus, tetapi biaya terus berlanjut pada tagihan."
 question: "Apa penyebab yang paling mungkin?"
 options:
-  - { id: a, text: "VM yang dihapus terus menagih selama 30 hari" }
-  - { id: b, text: "Wilayah mengenakan biaya" }
-  - { id: c, text: "Sumber daya terkait seperti managed disks atau public IP tidak dihapus" }
-  - { id: d, text: "Langganan ditingkatkan (upgraded)" }
+  - { id: a, text: "Wilayah mengenakan biaya" }
+  - { id: b, text: "VM yang dihapus terus menagih selama 30 hari" }
+  - { id: c, text: "Langganan ditingkatkan (upgraded)" }
+  - { id: d, text: "Sumber daya terkait seperti managed disks atau public IP tidak dihapus" }
 explanation:
   correct: "Disk, alamat IP, dan sumber daya VM lainnya bersifat terpisah dan terus menagih sampai dihapus."
   wrong:
-    a: "Bukan cara penagihan VM bekerja."
-    b: "Bukan hal yang nyata."
-    d: "Tidak terkait."
+    a: "Bukan hal yang nyata."
+    b: "Bukan cara penagihan VM bekerja."
+    c: "Tidak terkait."

@@ -4,13 +4,13 @@ lang: es
 scenario: "Una llamada de soporte en Windows requiere prueba de la red Wi-Fi conectada, la banda, el canal y la señal."
 question: "Complete el espacio en blanco con el comando de Windows que muestra el detalle de la interfaz inalámbrica: ____"
 options:
-  - { id: a, text: "netsh wlan show interfaces" }
+  - { id: a, text: "nslookup" }
   - { id: b, text: "ipconfig" }
-  - { id: c, text: "arp -a" }
-  - { id: d, text: "nslookup" }
+  - { id: c, text: "netsh wlan show interfaces" }
+  - { id: d, text: "arp -a" }
 explanation:
   correct: "netsh wlan show interfaces informa la red conectada, la banda, el canal, la señal y las tasas de transmisión."
   wrong:
+    a: "nslookup consulta a los servidores DNS."
     b: "ipconfig muestra direcciones y puertas de enlace en lugar de detalles de radio inalámbrica."
-    c: "arp -a lista las asignaciones de direcciones de vecinos."
-    d: "nslookup consulta a los servidores DNS."
+    d: "arp -a lista las asignaciones de direcciones de vecinos."

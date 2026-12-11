@@ -7,13 +7,13 @@ question: >
   Quel service l'entreprise doit-elle utiliser ?
 options:
   - { id: a, text: "Microsoft Entra Domain Services" }
-  - { id: b, text: "Microsoft Entra Conditional Access" }
-  - { id: c, text: "Le contrôle d'accès en fonction du rôle Azure (Azure RBAC)" }
-  - { id: d, text: "Microsoft Entra B2B collaboration" }
+  - { id: b, text: "Le contrôle d'accès en fonction du rôle Azure (Azure RBAC)" }
+  - { id: c, text: "Microsoft Entra B2B collaboration" }
+  - { id: d, text: "Microsoft Entra Conditional Access" }
 explanation:
   correct: >
     Microsoft Entra Domain Services fournit des services de domaine gérés tels que la jonction de domaine, la stratégie de groupe, LDAP et l'authentification Kerberos ou NTLM, sans qu'il soit nécessaire d'exécuter vos propres contrôleurs de domaine.
   wrong:
-    b: L'accès conditionnel définit des conditions de connexion. Il ne fournit pas de domaine ni de protocole Kerberos.
-    c: Azure RBAC contrôle qui peut gérer les ressources Azure. Ce n'est pas un service de domaine.
-    d: La collaboration B2B invite des utilisateurs externes en tant qu'invités. Elle ne joint pas les serveurs à un domaine.
+    b: Azure RBAC contrôle qui peut gérer les ressources Azure. Ce n'est pas un service de domaine.
+    c: La collaboration B2B invite des utilisateurs externes en tant qu'invités. Elle ne joint pas les serveurs à un domaine.
+    d: L'accès conditionnel définit des conditions de connexion. Il ne fournit pas de domaine ni de protocole Kerberos.

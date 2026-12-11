@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-1.4]
 lang: en
 title: "Secure network design: segmentation, load balancing and DNS"
-summary: "['Security groups reference groups, NACLs filter subnets in order.', 'ALB routes HTTP intelligently, NLB forwards TCP and UDP at scale.', 'Load test and health check paths must reflect the real application readiness condition.', 'Failover routing only helps when TTL values let clients move quickly.', 'Administration belongs behind managed session access, not open ports.']"
+summary: "Security groups reference groups, NACLs filter subnets in order. ALB routes HTTP intelligently, NLB forwards TCP and UDP at scale. Load test and health check paths must reflect the real application readiness condition. Failover routing only helps when TTL values let clients move quickly. Administration belongs behind managed session access, not open ports."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/what-is-load-balancer.html

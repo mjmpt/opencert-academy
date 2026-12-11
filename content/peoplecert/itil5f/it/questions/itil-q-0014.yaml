@@ -6,11 +6,11 @@ question: "Perché il valore è calato mentre funzionalità e livelli salivano?"
 options:
   - { id: a, text: "Il valore sale sempre con funzionalità e livelli" }
   - { id: b, text: "Il valore è co-creato come vissuto. Esperienza scadente e warranty debole (si ricordino le interruzioni) riducono il valore anche quando l'utility cresce" }
-  - { id: c, text: "Gli utenti che evitano un servizio co-creano comunque pieno valore" }
-  - { id: d, text: "Fiducia ed esperienza sono preoccupazioni di marketing fuori dal valore" }
+  - { id: c, text: "Fiducia ed esperienza sono preoccupazioni di marketing fuori dal valore" }
+  - { id: d, text: "Gli utenti che evitano un servizio co-creano comunque pieno valore" }
 explanation:
   correct: "La co-creazione del valore dipende da esiti vissuti, utility, warranty, esperienza e fiducia. Progettazione confusa e interruzioni possono superare le funzionalità aggiunte."
   wrong:
     a: "Più funzionalità possono persino ridurre il valore quando complicano l'esito che i consumatori vogliono."
-    c: "L'evitamento segnala che la co-creazione si è rotta. I consumatori votano con il comportamento."
-    d: "Esperienza e fiducia sono componenti centrali del valore in ITIL (Version 5), non decorazione."
+    c: "Esperienza e fiducia sono componenti centrali del valore in ITIL (Version 5), non decorazione."
+    d: "L'evitamento segnala che la co-creazione si è rotta. I consumatori votano con il comportamento."

@@ -10,17 +10,17 @@ lang: en
 scenario: "A fiscal year variant with shifted year end is needed for a retail subsidiary."
 question: "What does the variant primarily control?"
 options:
-  - { id: a, text: "Number range intervals for documents" }
-  - { id: b, text: "Fiscal year start, periods, and special periods for posting dates" }
-  - { id: c, text: "Vendor payment methods available" }
-  - { id: d, text: "Asset depreciation keys per area" }
-answer: [b]
+  - { id: a, text: "Fiscal year start, periods, and special periods for posting dates" }
+  - { id: b, text: "Vendor payment methods available" }
+  - { id: c, text: "Asset depreciation keys per area" }
+  - { id: d, text: "Number range intervals for documents" }
+answer: [a]
 explanation:
   correct: "Fiscal year variants define year structure and period calendars that posting date validation follows."
   wrong:
-    a: "Number ranges belong to document types per company code."
-    c: "Payment methods configure treasury channels separately."
-    d: "Depreciation keys express asset calculation methods."
+    b: "Payment methods configure treasury channels separately."
+    c: "Depreciation keys express asset calculation methods."
+    d: "Number ranges belong to document types per company code."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
     title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"

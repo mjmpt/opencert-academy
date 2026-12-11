@@ -5,12 +5,12 @@ scenario: "La caja registradora de una tienda se comunica con un terminal de tar
 question: "¿Cómo deben denominarse los dos alcances?"
 options:
   - { id: a, text: "El tráfico de la tienda es tráfico LAN y el tráfico del almacén cruza una ruta WAN" }
-  - { id: b, text: "Ambos son tráfico PAN" }
-  - { id: c, text: "Ambos son únicamente tráfico MAN" }
-  - { id: d, text: "El tráfico de la tienda es WAN y el tráfico del almacén es PAN" }
+  - { id: b, text: "Ambos son únicamente tráfico MAN" }
+  - { id: c, text: "El tráfico de la tienda es WAN y el tráfico del almacén es PAN" }
+  - { id: d, text: "Ambos son tráfico PAN" }
 explanation:
   correct: "Un edificio bajo una sola administración es una LAN, mientras que el alcance entre ubicaciones mediante un proveedor o VPN corresponde a un ámbito WAN."
   wrong:
-    b: "PAN cubre metros alrededor de una persona, no los sistemas de una tienda."
-    c: "MAN abarca un servicio de red de una ciudad y no designa la LAN interna de la tienda."
-    d: "Los alcances están invertidos en esa opción."
+    b: "MAN abarca un servicio de red de una ciudad y no designa la LAN interna de la tienda."
+    c: "Los alcances están invertidos en esa opción."
+    d: "PAN cubre metros alrededor de una persona, no los sistemas de una tienda."

@@ -9,17 +9,17 @@ lang: en
 scenario: "A configuration routine assigns one input value to two settings in a single statement."
 question: "What are the values of a and b after this statement runs?\n\n```cpp\nint a = 0;\nint b = 0;\na = b = 7;\n```"
 options:
-  - { id: a, text: "a is 7 and b is 0" }
+  - { id: a, text: "Both a and b are 7" }
   - { id: b, text: "a is 0 and b is 7" }
-  - { id: c, text: "Both a and b are 7" }
-  - { id: d, text: "The statement does not compile" }
-answer: [c]
+  - { id: c, text: "The statement does not compile" }
+  - { id: d, text: "a is 7 and b is 0" }
+answer: [a]
 explanation:
   correct: "Assignment associates right to left: b receives 7, then a receives that value, so both hold 7."
   wrong:
-    a: "b receives 7 first under right associativity, so b cannot still hold 0."
     b: "a receives the result of the inner assignment, so a cannot still hold 0."
-    d: "Chained assignment is valid because assignment associates right to left and yields the assigned value."
+    c: "Chained assignment is valid because assignment associates right to left and yields the assigned value."
+    d: "b receives 7 first under right associativity, so b cannot still hold 0."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
     title: "C++ built-in operators, precedence, and associativity (Microsoft Learn)"

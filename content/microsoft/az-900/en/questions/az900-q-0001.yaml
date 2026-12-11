@@ -13,20 +13,20 @@ scenario: >
 question: >
   Who is responsible for installing the update?
 options:
-  - { id: a, text: "Microsoft, because the VM runs in an Azure datacenter" }
-  - { id: b, text: "The company, because the guest operating system of an IaaS VM is the customer's job" }
-  - { id: c, text: "Microsoft, because Azure patches every VM automatically by default" }
-  - { id: d, text: "The hardware vendor that supplied the physical host" }
-answer: [b]
+  - { id: a, text: "The company, because the guest operating system of an IaaS VM is the customer's job" }
+  - { id: b, text: "The hardware vendor that supplied the physical host" }
+  - { id: c, text: "Microsoft, because the VM runs in an Azure datacenter" }
+  - { id: d, text: "Microsoft, because Azure patches every VM automatically by default" }
+answer: [a]
 explanation:
   correct: >
     A virtual machine is infrastructure as a service. In IaaS, Microsoft runs the
     physical hosts, network and datacenter, and the customer manages the guest
     operating system, including updates.
   wrong:
-    a: Microsoft owns the physical layer, not the operating system inside an IaaS VM.
-    c: Azure offers update tools, but patching the guest OS of a VM stays the customer's responsibility.
-    d: Customers have no relationship with hardware vendors in Azure. Microsoft owns the physical host.
+    b: Customers have no relationship with hardware vendors in Azure. Microsoft owns the physical host.
+    c: Microsoft owns the physical layer, not the operating system inside an IaaS VM.
+    d: Azure offers update tools, but patching the guest OS of a VM stays the customer's responsibility.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility

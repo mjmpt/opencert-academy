@@ -11,17 +11,17 @@ scenario: "You hold a pointer to a Rectangle structure that contains a nested Po
 question: "Fill in the blank to print the x coordinate of the nested origin member through the pointer ptr:\n\n```cpp\nstruct Point {\n    int x;\n    int y;\n};\n\nstruct Rectangle {\n    Point origin;\n    int width;\n};\n\nRectangle rect{{12, 20}, 50};\nRectangle* ptr = &rect;\nstd::cout << ptr->____ << \"\\n\";\n```"
 options:
   - { id: a, text: "origin.x" }
-  - { id: b, text: "origin->x" }
+  - { id: b, text: "*origin.x" }
   - { id: c, text: "Point.x" }
-  - { id: d, text: "*origin.x" }
+  - { id: d, text: "origin->x" }
 answer:
   - a
 explanation:
   correct: "ptr is a pointer to Rectangle, so ptr->origin accesses the nested Point value. Because origin is a value rather than a pointer, you use the dot operator (.x) to reach x."
   wrong:
-    b: "origin is a Point value, not a pointer, so origin->x fails to compile."
+    b: "origin is not a pointer, so dereferencing it with * is invalid."
     c: "Point is the type name, not the member name; the member is origin."
-    d: "origin is not a pointer, so dereferencing it with * is invalid."
+    d: "origin is a Point value, not a pointer, so origin->x fails to compile."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
     title: "struct (C++) | Microsoft Learn"

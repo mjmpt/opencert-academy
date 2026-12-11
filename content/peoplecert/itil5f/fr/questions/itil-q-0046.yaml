@@ -5,13 +5,13 @@ lang: fr
 scenario: "Une équipe automatise un rapport mensuel que personne ne lit, au moyen d'un robot complexe, alors qu'un résumé d'une page satisferait le parrain."
 question: "Quel principe est violé le plus directement ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Collaborer et promouvoir la visibilité" }
-  - { id: b, text: "Garder les choses simples et pratiques" }
-  - { id: c, text: "Se concentrer sur la valeur ne s'applique jamais aux rapports" }
-  - { id: d, text: "Commencer là où vous êtes interdit l'automatisation" }
+  - { id: a, text: "Se concentrer sur la valeur ne s'applique jamais aux rapports" }
+  - { id: b, text: "Collaborer et promouvoir la visibilité" }
+  - { id: c, text: "Commencer là où vous êtes interdit l'automatisation" }
+  - { id: d, text: "Garder les choses simples et pratiques" }
 explanation:
   correct: "Garder les choses simples et pratiques exige la solution la moins complexe qui répond au besoin, proportionnée à la valeur."
   wrong:
-    a: "La collaboration va bien. Le défaut est une suringénierie d'un artefact à faible valeur."
-    c: "Le souci de la valeur questionnerait aussi le rapport. Le principe direct pour la solution trop complexe est la simplicité."
-    d: "Commencer là où vous êtes autorise l'automatisation lorsque l'évaluation de l'état actuel la soutient."
+    a: "Le souci de la valeur questionnerait aussi le rapport. Le principe direct pour la solution trop complexe est la simplicité."
+    b: "La collaboration va bien. Le défaut est une suringénierie d'un artefact à faible valeur."
+    c: "Commencer là où vous êtes autorise l'automatisation lorsque l'évaluation de l'état actuel la soutient."

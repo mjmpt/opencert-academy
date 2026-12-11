@@ -10,15 +10,15 @@ scenario: "Consider the code: int x = 1, y = 10; bool ok = (x == 1) || (++y > 10
 question: "What are the values of ok and y after this statement executes?"
 options:
   - { id: a, text: "ok is true, y is 11" }
-  - { id: b, text: "ok is true, y is 10" }
-  - { id: c, text: "ok is false, y is 10" }
+  - { id: b, text: "ok is false, y is 10" }
+  - { id: c, text: "ok is true, y is 10" }
   - { id: d, text: "ok is false, y is 11" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Because (x == 1) is true, logical OR (||) short-circuits and skips ++y > 10, so ok is true and y remains 10."
   wrong:
     a: "++y is not executed because || short-circuits as soon as its left operand is true."
-    c: "The left operand (x == 1) is true, so the || expression evaluates to true."
+    b: "The left operand (x == 1) is true, so the || expression evaluates to true."
     d: "Both ok and y are wrong: || evaluates to true and skips ++y."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/logical-or-operator-pipe-pipe

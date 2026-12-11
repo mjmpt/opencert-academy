@@ -9,17 +9,17 @@ lang: en
 scenario: "A web app automatically replaces a failed instance and sends the team an alert, with no manual step."
 question: "Which part of manageability does this show?"
 options:
-  - { id: a, text: "Management in the cloud through the portal" }
+  - { id: a, text: "Consumption-based pricing" }
   - { id: b, text: "Governance with policy" }
-  - { id: c, text: "Consumption-based pricing" }
+  - { id: c, text: "Management in the cloud through the portal" }
   - { id: d, text: "Management of the cloud: automatic monitoring and self-healing" }
 answer: [d]
 explanation:
   correct: "Management of the cloud includes auto-scaling, replacing failed resources and alerting on metrics."
   wrong:
-    a: "Manual tool use."
+    a: "About cost."
     b: "About compliance."
-    c: "About cost."
+    c: "Manual tool use."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/
     title: "Describe the benefits of using cloud services (Microsoft Learn training module)"

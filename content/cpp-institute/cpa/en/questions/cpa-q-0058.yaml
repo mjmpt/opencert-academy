@@ -10,16 +10,16 @@ scenario: "A tally helper adds an amount directly to its target parameter."
 question: "What total prints after addTo(total, 5) when total starts at 10 and the target parameter is int&?"
 options:
   - { id: a, text: "10" }
-  - { id: b, text: "15" }
-  - { id: c, text: "5" }
-  - { id: d, text: "The call is ill formed for a variable lvalue" }
-answer: [b]
+  - { id: b, text: "The call is ill formed for a variable lvalue" }
+  - { id: c, text: "15" }
+  - { id: d, text: "5" }
+answer: [c]
 explanation:
   correct: "The reference parameter names the caller total object, so the addition stores 15 visible after the call."
   wrong:
     a: "10 would follow from value semantics; a reference parameter aliases the caller object itself."
-    c: "5 is only the amount argument, not the tally result stored through the reference."
-    d: "A mutable lvalue reference parameter binds precisely to a caller variable."
+    b: "A mutable lvalue reference parameter binds precisely to a caller variable."
+    d: "5 is only the amount argument, not the tally result stored through the reference."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"

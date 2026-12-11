@@ -9,16 +9,16 @@ lang: en
 scenario: "Two identical VMs run in different Azure regions and cost different amounts."
 question: "Which cost factor explains this?"
 options:
-  - { id: a, text: "Geography (region)" }
+  - { id: a, text: "Resource locks" }
   - { id: b, text: "Tags" }
-  - { id: c, text: "Resource locks" }
+  - { id: c, text: "Geography (region)" }
   - { id: d, text: "Management groups" }
-answer: [a]
+answer: [c]
 explanation:
   correct: "Prices vary by region because of local costs and other factors."
   wrong:
+    a: "No cost effect."
     b: "Labels do not change prices."
-    c: "No cost effect."
     d: "Organization only."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/

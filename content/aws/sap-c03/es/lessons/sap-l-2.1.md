@@ -3,7 +3,7 @@ id: sap-l-2.1
 exam: sap-c03
 lang: es
 title: "Diseño de arquitecturas de seguridad de identidad: principales, federación y mínimo privilegio"
-summary: "['Las personas se federan, las cargas asumen roles, las claves son excepciones.', 'Las credenciales temporales caducan y limitan el daño de una fuga.', 'Los conjuntos de permisos asignan puestos a cuentas de forma central.', 'Los límites impiden que administradoras delegadas acuñen derechos excesivos.', 'El acceso sin uso hallado por Access Analyzer debe retirarse, no archivarse.']"
+summary: "Las personas se federan, las cargas asumen roles, las claves son excepciones. Las credenciales temporales caducan y limitan el daño de una fuga. Los conjuntos de permisos asignan puestos a cuentas de forma central. Los límites impiden que administradoras delegadas acuñen derechos excesivos. El acceso sin uso hallado por Access Analyzer debe retirarse, no archivarse."
 ---
 
 ## Escenario

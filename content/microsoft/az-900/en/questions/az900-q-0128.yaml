@@ -9,17 +9,17 @@ lang: en
 scenario: "Staff should sign in once in the morning and reach email, the HR app and the ticket system without more prompts."
 question: "Which feature is this?"
 options:
-  - { id: a, text: "Multifactor authentication" }
-  - { id: b, text: "Single sign-on" }
-  - { id: c, text: "Resource locks" }
-  - { id: d, text: "Azure Advisor" }
-answer: [b]
+  - { id: a, text: "Resource locks" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Multifactor authentication" }
+  - { id: d, text: "Single sign-on" }
+answer: [d]
 explanation:
   correct: "SSO lets one sign-in grant access to many applications."
   wrong:
-    a: "Adds factors, not fewer prompts."
-    c: "Unrelated."
-    d: "Unrelated."
+    a: "Unrelated."
+    b: "Unrelated."
+    c: "Adds factors, not fewer prompts."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/
     title: "Describe Azure identity, access, and security (Microsoft Learn training module)"

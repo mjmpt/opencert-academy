@@ -3,7 +3,7 @@ id: sap-l-5.4
 exam: sap-c03
 lang: pt-br
 title: "Projetar automação operacional e sistemas resilientes: runbooks, autocura e resposta orientada a eventos"
-summary: "['Runbooks são código operacional revisado.', 'Limites de tentativas impedem que ciclos de cura amplifiquem interrupções.', 'Funções delimitadas limitam o raio de impacto da automação.', 'A substituição sem diagnóstico oculta defeitos.', 'Humanos mantêm as decisões novas, a automação mantém a repetição.']"
+summary: "Runbooks são código operacional revisado. Limites de tentativas impedem que ciclos de cura amplifiquem interrupções. Funções delimitadas limitam o raio de impacto da automação. A substituição sem diagnóstico oculta defeitos. Humanos mantêm as decisões novas, a automação mantém a repetição."
 ---
 
 ## Cenário

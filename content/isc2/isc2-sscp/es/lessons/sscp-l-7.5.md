@@ -3,7 +3,7 @@ id: sscp-l-7.5
 exam: isc2-sscp
 lang: es
 title: "Entornos virtuales seguros y plataformas de contenedores"
-summary: "['Los hipervisores deben aislar inquilinos mientras hosts, imágenes y redes necesitan reforzado.', 'La proliferación de máquinas virtuales y la exposición de instantáneas crean rutas ocultas de ataque y de datos.', 'La seguridad de contenedores añade procedencia de imágenes, límites de ejecución y separación del orquestador.', 'Los planos de gestión de la virtualización son activos críticos que exigen autenticación fuerte.', 'Los controles de ciclo de vida cubren aprobación de imágenes, parcheo, migración y eliminación verificada.']"
+summary: "Los hipervisores deben aislar inquilinos mientras hosts, imágenes y redes necesitan reforzado. La proliferación de máquinas virtuales y la exposición de instantáneas crean rutas ocultas de ataque y de datos. La seguridad de contenedores añade procedencia de imágenes, límites de ejecución y separación del orquestador. Los planos de gestión de la virtualización son activos críticos que exigen autenticación fuerte. Los controles de ciclo de vida cubren aprobación de imágenes, parcheo, migración y eliminación verificada."
 ---
 
 ## Escenario

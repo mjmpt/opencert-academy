@@ -3,7 +3,7 @@ id: dbx-l-2.6
 exam: dbx-genai
 lang: pt-br
 title: "Avaliar desempenho de recuperação com ferramentas e métricas"
-summary: "['Falhas de recuperação e falhas de geração precisam de medições separadas.', 'Perguntas rotuladas com identificadores aceitáveis de trecho tornam a classificação mensurável.', 'Classes de falha apontam para correções de fragmentação, embedding, filtros ou metadados.', 'Métricas agregadas devem ser combinadas com inspeção de classificações individuais.', 'Uma resposta fluente a partir de evidência errada é falha de recuperação, e não triunfo do modelo.']"
+summary: "Falhas de recuperação e falhas de geração precisam de medições separadas. Perguntas rotuladas com identificadores aceitáveis de trecho tornam a classificação mensurável. Classes de falha apontam para correções de fragmentação, embedding, filtros ou metadados. Métricas agregadas devem ser combinadas com inspeção de classificações individuais. Uma resposta fluente a partir de evidência errada é falha de recuperação, e não triunfo do modelo."
 ---
 ## Cenário
 

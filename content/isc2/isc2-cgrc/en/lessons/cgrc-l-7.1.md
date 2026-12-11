@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-7.1]
 lang: en
 title: "System change management: security impact analysis and authorization boundaries"
-summary: "['Change management protects the facts authorization rests on.', 'Impact analysis precedes implementation and approval routing.', 'Categorization separates minor, significant and emergency paths.', 'Significant changes trigger reassessment or authorizer review.', 'Drift detection catches unauthorized divergence.']"
+summary: "Change management protects the facts authorization rests on. Impact analysis precedes implementation and approval routing. Categorization separates minor, significant and emergency paths. Significant changes trigger reassessment or authorizer review. Drift detection catches unauthorized divergence."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final

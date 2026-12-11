@@ -4,13 +4,13 @@ lang: ar
 scenario: "يريد فريق العمليات تلقي تنبيه عندما تعلن Microsoft عن صيانة مُخططة للخدمات التي يستخدمونها في مناطقهم."
 question: "ما الذي يجب عليهم تكوينه؟"
 options:
-  - { id: a, text: "توصية من Advisor" }
-  - { id: b, text: "وسم (Tag)" }
+  - { id: a, text: "وسم (Tag)" }
+  - { id: b, text: "تنبيه Service Health" }
   - { id: c, text: "استعلام Log Analytics على سجلات التطبيق" }
-  - { id: d, text: "تنبيه Service Health" }
+  - { id: d, text: "توصية من Advisor" }
 explanation:
   correct: "تغطي Service Health مشكلات الخدمات والصيانة المُخططة والإشعارات، مع إمكانية إرسال تنبيهات."
   wrong:
-    a: "ليست تنبيهاً للصيانة."
-    b: "تصنيفات فقط."
+    a: "تصنيفات فقط."
     c: "قياس عن بُعد للتطبيق، وليست إعلانات Azure."
+    d: "ليست تنبيهاً للصيانة."

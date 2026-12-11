@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Trainer listet die drei Teile einer Azure-Rollenzuweisung auf."
 question: "Welche Zusammenstellung ist korrekt?"
 options:
-  - { id: a, text: "Region, Zone und Rechenzentrum" }
-  - { id: b, text: "Tag, Sperre (Lock) und Richtlinie" }
-  - { id: c, text: "Budget, Warnung und Prognose" }
+  - { id: a, text: "Tag, Sperre (Lock) und Richtlinie" }
+  - { id: b, text: "Budget, Warnung und Prognose" }
+  - { id: c, text: "Region, Zone und Rechenzentrum" }
   - { id: d, text: "Sicherheitsprinzipal (Security Principal), Rollendefinition und Bereich (Scope)" }
 explanation:
   correct: "Eine Rollenzuweisung verbindet das Wer (Prinzipal) mit dem Was (Rolle) an welchem Ort (Bereich)."
   wrong:
-    a: "Physische Infrastruktur."
-    b: "Governance-Tools."
-    c: "Kosten-Tools."
+    a: "Governance-Tools."
+    b: "Kosten-Tools."
+    c: "Physische Infrastruktur."

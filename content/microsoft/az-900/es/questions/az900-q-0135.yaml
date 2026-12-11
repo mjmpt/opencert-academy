@@ -4,13 +4,13 @@ lang: es
 scenario: "Un equipo de seguridad adopta un modelo que nunca confía en una solicitud solo porque viene de la red interna."
 question: "¿Qué modelo es este?"
 options:
-  - { id: a, text: "Solo defensa en profundidad" }
-  - { id: b, text: "Seguridad perimetral" }
-  - { id: c, text: "Zero Trust" }
+  - { id: a, text: "Zero Trust" }
+  - { id: b, text: "Solo defensa en profundidad" }
+  - { id: c, text: "Seguridad perimetral" }
   - { id: d, text: "Responsabilidad compartida" }
 explanation:
   correct: "Zero Trust verifica explícitamente cada solicitud en lugar de confiar en la ubicación en la red."
   wrong:
-    a: "Son capas, no este principio específico."
-    b: "Confía en lo que está dentro."
+    b: "Son capas, no este principio específico."
+    c: "Confía en lo que está dentro."
     d: "Reparte las obligaciones con el proveedor."

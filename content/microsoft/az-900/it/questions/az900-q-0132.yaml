@@ -4,13 +4,13 @@ lang: it
 scenario: "Un formatore descrive il funzionamento dell'accesso condizionale."
 question: "Quale descrizione è corretta?"
 options:
-  - { id: a, text: "Analizza l'archiviazione alla ricerca di dati sensibili" }
+  - { id: a, text: "Sostituisce le password con dei tag" }
   - { id: b, text: "Valuta segnali come utente, posizione, dispositivo e applicazione, consentendo l'accesso, richiedendo ulteriori verifiche o bloccandolo" }
-  - { id: c, text: "Definisce i prezzi delle risorse" }
-  - { id: d, text: "Sostituisce le password con dei tag" }
+  - { id: c, text: "Analizza l'archiviazione alla ricerca di dati sensibili" }
+  - { id: d, text: "Definisce i prezzi delle risorse" }
 explanation:
   correct: "I criteri di accesso condizionale sono regole basate su condizioni e segnali di accesso."
   wrong:
-    a: "Questo è il compito di Purview."
-    c: "Non correlato."
-    d: "Privo di senso."
+    a: "Privo di senso."
+    c: "Questo è il compito di Purview."
+    d: "Non correlato."

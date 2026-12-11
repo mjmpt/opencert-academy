@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quelle affirmation est correcte ?
 options:
-  - { id: a, text: "Le trafic sortant d'Azure est facturé, tandis que le trafic entrant dans Azure est généralement gratuit" }
-  - { id: b, text: "Le trafic entrant dans Azure est facturé, tandis que le trafic sortant est gratuit" }
-  - { id: c, text: "Tout le trafic réseau est inclus dans le prix du compte de stockage" }
-  - { id: d, text: "Le trafic n'est facturé que lorsqu'il traverse une zone de disponibilité" }
+  - { id: a, text: "Tout le trafic réseau est inclus dans le prix du compte de stockage" }
+  - { id: b, text: "Le trafic n'est facturé que lorsqu'il traverse une zone de disponibilité" }
+  - { id: c, text: "Le trafic entrant dans Azure est facturé, tandis que le trafic sortant est gratuit" }
+  - { id: d, text: "Le trafic sortant d'Azure est facturé, tandis que le trafic entrant dans Azure est généralement gratuit" }
 explanation:
   correct: >
     Le trafic réseau est l'un des facteurs qui affectent les coûts. Le transfert de données entrant (ingress) est généralement gratuit, tandis que le transfert de données sortant (egress) d'Azure est facturé. Ici, les 40 To de téléchargements génèrent le coût de bande passante.
   wrong:
-    b: C'est l'inverse. L'entrée est généralement gratuite et la sortie est facturée.
-    c: La capacité de stockage et le transfert de données sont facturés séparément.
-    d: Une partie du trafic entre les zones et les régions est facturée, mais le trafic Internet sortant est la principale charge ici.
+    a: La capacité de stockage et le transfert de données sont facturés séparément.
+    b: Une partie du trafic entre les zones et les régions est facturée, mais le trafic Internet sortant est la principale charge ici.
+    c: C'est l'inverse. L'entrée est généralement gratuite et la sortie est facturée.

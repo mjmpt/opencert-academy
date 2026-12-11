@@ -4,13 +4,13 @@ lang: id
 scenario: "Bagian keuangan ingin membagi tagihan Azure berdasarkan departemen."
 question: "Apa yang harus diterapkan pada sumber daya?"
 options:
-  - { id: a, text: "Resource locks" }
-  - { id: b, text: "Tag seperti Department=Sales" }
+  - { id: a, text: "Tag seperti Department=Sales" }
+  - { id: b, text: "Resource locks" }
   - { id: c, text: "Availability zones" }
   - { id: d, text: "Private endpoints" }
 explanation:
   correct: "Tag adalah pasangan nama dan nilai yang dapat dikelompokkan oleh analisis biaya (cost analysis)."
   wrong:
-    a: "Tidak ada efek pelaporan."
+    b: "Tidak ada efek pelaporan."
     c: "Resiliensi."
     d: "Networking."

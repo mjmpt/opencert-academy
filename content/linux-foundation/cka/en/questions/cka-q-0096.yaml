@@ -10,17 +10,17 @@ lang: en
 scenario: "Application logs look clean while sidecar proxy logs show upstream resets."
 question: "What evidence ordering mistake is occurring?"
 options:
-  - { id: a, text: "Trusting application logs exclusively" }
+  - { id: a, text: "Correlating logs with events" }
   - { id: b, text: "Reading only the main container stream and ignoring sidecar streams" }
   - { id: c, text: "Using timestamps during incidents" }
-  - { id: d, text: "Correlating logs with events" }
+  - { id: d, text: "Trusting application logs exclusively" }
 answer: [b]
 explanation:
   correct: "Multi-container pods fragment evidence per stream. Sidecar faults stay invisible in application logs alone."
   wrong:
-    a: "Exclusive trust in one stream is the mistake being described."
+    a: "Event correlation pairs platform causality with logs and is correct practice."
     c: "Timestamps help ordering evidence and are correct practice."
-    d: "Event correlation pairs platform causality with logs and is correct practice."
+    d: "Exclusive trust in one stream is the mistake being described."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
     title: "Debugging Clusters (Kubernetes)"

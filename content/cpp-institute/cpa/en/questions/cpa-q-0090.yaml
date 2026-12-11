@@ -10,16 +10,16 @@ scenario: "A static member count is incremented by every constructor and read th
 question: "After two objects are constructed, what does Counter::createdCount() return for the shared static member pattern?"
 options:
   - { id: a, text: "The count belonging to the last object only" }
-  - { id: b, text: "2" }
-  - { id: c, text: "1" }
-  - { id: d, text: "A compile error for class access" }
-answer: [b]
+  - { id: b, text: "A compile error for class access" }
+  - { id: c, text: "2" }
+  - { id: d, text: "1" }
+answer: [c]
 explanation:
   correct: "Each constructor increments the one class shared static member, so two constructions give the value 2."
   wrong:
     a: "A static data member has one shared object for the whole class, not a per instance copy."
-    c: "1 would be the result if each object owned a private copy reset per instance, which static members do not."
-    d: "Qualified access through the class name is the normal way to reach a public static member."
+    b: "Qualified access through the class name is the normal way to reach a public static member."
+    d: "1 would be the result if each object owned a private copy reset per instance, which static members do not."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
     title: "Constructors (Microsoft Learn)"

@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-4.1]
 lang: en
 title: "Collision domains and broadcast domains"
-summary: "['Hubs create one shared collision domain.', 'Switch ports split collision domains.', 'VLANs and router interfaces split broadcast domains.', 'Trunks extend a VLAN domain across switches.', 'Domain type in the stem selects the fixing device.']"
+summary: "Hubs create one shared collision domain. Switch ports split collision domains. VLANs and router interfaces split broadcast domains. Trunks extend a VLAN domain across switches. Domain type in the stem selects the fixing device."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.3/6047/

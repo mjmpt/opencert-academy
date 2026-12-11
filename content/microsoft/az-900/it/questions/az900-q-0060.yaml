@@ -8,16 +8,16 @@ scenario: >
 question: >
   Cosa deve configurare il team in Azure Monitor?
 options:
-  - { id: a, text: "Una regola di avviso metrica che utilizza un gruppo di azione" }
-  - { id: b, text: "Un blocco di risorsa sulle VM di pagamento" }
-  - { id: c, text: "Una raccomandazione di Azure Advisor" }
-  - { id: d, text: "Un tag denominato alert=cpu sulle VM" }
+  - { id: a, text: "Una raccomandazione di Azure Advisor" }
+  - { id: b, text: "Un tag denominato alert=cpu sulle VM" }
+  - { id: c, text: "Un blocco di risorsa sulle VM di pagamento" }
+  - { id: d, text: "Una regola di avviso metrica che utilizza un gruppo di azione" }
 explanation:
   correct: >
     Gli avvisi di Azure Monitor valutano le regole su metriche o log. Quando la
     regola si attiva, un gruppo di azione invia le notifiche, come SMS ed email,
     oppure avvia un'azione automatizzata.
   wrong:
-    b: Un blocco impedisce l'eliminazione o le modifiche. Non monitora la CPU.
-    c: Advisor fornisce raccomandazioni periodiche, non notifiche in tempo reale.
-    d: Un tag è un'etichetta. Non attiva notifiche autonomamente.
+    a: Advisor fornisce raccomandazioni periodiche, non notifiche in tempo reale.
+    b: Un tag è un'etichetta. Non attiva notifiche autonomamente.
+    c: Un blocco impedisce l'eliminazione o le modifiche. Non monitora la CPU.

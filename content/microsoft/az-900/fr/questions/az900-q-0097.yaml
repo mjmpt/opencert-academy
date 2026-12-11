@@ -3,14 +3,14 @@ exam: az-900
 lang: fr
 scenario: "Un administrateur souhaite placer un groupe de ressources à l'intérieur d'un autre."
 options:
-  - { id: a, text: "L'imbrication est autorisée jusqu'à six niveaux" }
+  - { id: a, text: "Les groupes de ressources ne peuvent pas être imbriqués" }
   - { id: b, text: "L'imbrication n'est autorisée que dans une seule région" }
-  - { id: c, text: "Les groupes de ressources ne peuvent pas être imbriqués" }
-  - { id: d, text: "L'imbrication nécessite un abonnement Premium" }
+  - { id: c, text: "L'imbrication nécessite un abonnement Premium" }
+  - { id: d, text: "L'imbrication est autorisée jusqu'à six niveaux" }
 question: "Qu'est-ce qui est vrai ?"
 explanation:
   correct: "Une ressource appartient à un seul groupe de ressources, et les groupes de ressources ne peuvent pas contenir d'autres groupes de ressources."
   wrong:
-    a: "Il s'agit des groupes d'administration."
     b: "Aucune imbrication du tout."
-    d: "Ce n'est pas une fonctionnalité."
+    c: "Ce n'est pas une fonctionnalité."
+    d: "Il s'agit des groupes d'administration."

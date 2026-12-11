@@ -4,14 +4,14 @@ lang: ko
 scenario: "기존 Windows PowerShell 스크립트가 많은 관리자가 동일한 스타일로 Azure를 관리하고자 합니다."
 question: "어떤 도구가 적합합니까?"
 options:
-  - { id: a, text: "Azure CLI" }
-  - { id: b, text: "포털" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "Azure PowerShell (Az 모듈)" }
-answer: [d]
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure CLI" }
+  - { id: c, text: "Azure PowerShell (Az 모듈)" }
+  - { id: d, text: "포털" }
+answer: [c]
 explanation:
   correct: "Azure PowerShell은 Azure용 동사-명사(verb-noun) 형식의 cmdlet을 제공합니다."
   wrong:
-    a: "작동은 하지만 az 명령을 사용하며 cmdlet이 아닙니다."
-    b: "스크립트 방식이 아닙니다."
-    c: "권장 사항 도구입니다."
+    a: "권장 사항 도구입니다."
+    b: "작동은 하지만 az 명령을 사용하며 cmdlet이 아닙니다."
+    d: "스크립트 방식이 아닙니다."

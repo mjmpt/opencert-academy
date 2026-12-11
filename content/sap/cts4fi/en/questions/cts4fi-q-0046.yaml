@@ -10,16 +10,16 @@ lang: en
 scenario: "A quarterly valuation close is planned."
 question: "Which two steps must occur in order? (Select two.)"
 options:
-  - { id: a, text: "Run valuation producing a reviewable proposal" }
-  - { id: b, text: "Transfer agreed valuation posting adjustment and reversal documents" }
-  - { id: c, text: "Lock periods before running valuations" }
-  - { id: d, text: "Write off every adjusted item immediately" }
-answer: [a, b]
+  - { id: a, text: "Write off every adjusted item immediately" }
+  - { id: b, text: "Lock periods before running valuations" }
+  - { id: c, text: "Run valuation producing a reviewable proposal" }
+  - { id: d, text: "Transfer agreed valuation posting adjustment and reversal documents" }
+answer: [c, d]
 explanation:
   correct: "Proposal generation then reviewed transfer is the controlled sequence protecting ledger integrity."
   wrong:
-    c: "Locking first prevents transfer postings into the period."
-    d: "Adjustments estimate loss while claims remain outstanding until write-off decisions."
+    a: "Adjustments estimate loss while claims remain outstanding until write-off decisions."
+    b: "Locking first prevents transfer postings into the period."
 sources:
   - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
     title: "Managing Value Adjustments (SAP Learning)"

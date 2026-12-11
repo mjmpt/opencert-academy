@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quel service peut analyser et classifier les données dans toutes ces sources ?
 options:
-  - { id: a, text: "Microsoft Purview" }
+  - { id: a, text: "Azure Monitor" }
   - { id: b, text: "Azure Policy" }
   - { id: c, text: "Les verrous de ressource" }
-  - { id: d, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
 explanation:
   correct: >
     Microsoft Purview construit une cartographie des données en analysant les sources dans Azure, sur site et dans d'autres clouds, et classifie les données sensibles telles que les numéros d'identification nationaux.
   wrong:
+    a: Azure Monitor collecte des métriques et des journaux sur les performances et la santé, et non sur la classification des données.
     b: Azure Policy vérifie les paramètres des ressources (régions ou références SKU autorisées). Il n'examine pas le contenu des données.
     c: Les verrous de ressource empêchent la suppression ou la modification des ressources. Ils ne découvrent pas les données.
-    d: Azure Monitor collecte des métriques et des journaux sur les performances et la santé, et non sur la classification des données.

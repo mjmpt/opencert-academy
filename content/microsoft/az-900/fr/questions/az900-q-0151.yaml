@@ -5,12 +5,12 @@ scenario: "Un nouveau administrateur souhaite un moyen graphique basé sur un na
 question: "Quel outil convient ?"
 options:
   - { id: a, text: "Azure CLI" }
-  - { id: b, text: "Le portail Azure" }
-  - { id: c, text: "JSON de modèle ARM" }
-  - { id: d, text: "AzCopy" }
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "Le portail Azure" }
+  - { id: d, text: "JSON de modèle ARM" }
 explanation:
   correct: "Le portail Azure est une console graphique basée sur le web avec des tableaux de bord."
   wrong:
     a: "Ligne de commande."
-    c: "Code."
-    d: "Copie de données."
+    b: "Copie de données."
+    d: "Code."

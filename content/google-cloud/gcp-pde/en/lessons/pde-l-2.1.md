@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-2.1]
 lang: en
 title: "Planning data pipelines: batch, streaming and hybrid choices"
-summary: "['The latency budget decides batch, streaming, or hybrid.', 'Peak burst shape, not daily average, sizes the pipeline.', 'Push triggers beat polling on latency and coupling.', 'Streaming costs continuously, batch costs per run.', 'Most real estates run a deliberate hybrid of the three.']"
+summary: "The latency budget decides batch, streaming, or hybrid. Peak burst shape, not daily average, sizes the pipeline. Push triggers beat polling on latency and coupling. Streaming costs continuously, batch costs per run. Most real estates run a deliberate hybrid of the three."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/pubsub/docs/overview

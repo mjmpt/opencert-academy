@@ -3,7 +3,7 @@ id: sscp-l-1.6
 exam: isc2-sscp
 lang: es
 title: "Ciclo de vida de gestión de cambios para sistemas y controles"
-summary: "['El control de cambios garantiza que las modificaciones se soliciten, evalúen, aprueben, prueben y registren.', 'Los cambios estándar son repeticiones de bajo riesgo preaprobadas, mientras los cambios de emergencia usan una vía rápida documentada.', 'La evaluación pondera impacto, reversión, momento y efecto en seguridad antes de la aprobación.', 'Las pruebas y los planes de reversión convierten cambios arriesgados en pasos recuperables.', 'Todo cambio se cierra con verificación y un registro actualizado del nuevo estado.']"
+summary: "El control de cambios garantiza que las modificaciones se soliciten, evalúen, aprueben, prueben y registren. Los cambios estándar son repeticiones de bajo riesgo preaprobadas, mientras los cambios de emergencia usan una vía rápida documentada. La evaluación pondera impacto, reversión, momento y efecto en seguridad antes de la aprobación. Las pruebas y los planes de reversión convierten cambios arriesgados en pasos recuperables. Todo cambio se cierra con verificación y un registro actualizado del nuevo estado."
 ---
 
 ## Escenario

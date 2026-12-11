@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um administrador cria uma VM no portal."
 question: "Quais recursos normalmente são criados junto com ela?"
 options:
-  - { id: a, text: "Um disco, uma interface de rede e uma rede virtual (com sub-rede), e muitas vezes um IP público e um NSG" }
-  - { id: b, text: "Só a VM, nada mais" }
+  - { id: a, text: "Só a VM, nada mais" }
+  - { id: b, text: "Um novo tenant do Entra ID" }
   - { id: c, text: "Um grupo de gerenciamento" }
-  - { id: d, text: "Um novo tenant do Entra ID" }
+  - { id: d, text: "Um disco, uma interface de rede e uma rede virtual (com sub-rede), e muitas vezes um IP público e um NSG" }
 explanation:
   correct: "Uma VM precisa de armazenamento (discos) e de rede (NIC, rede virtual, sub-rede), mais um IP público e um NSG opcionais."
   wrong:
-    b: "Uma VM precisa de recursos de apoio."
+    a: "Uma VM precisa de recursos de apoio."
+    b: "Não é criado por VM."
     c: "Não é criado por VM."
-    d: "Não é criado por VM."

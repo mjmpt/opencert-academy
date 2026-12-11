@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-5.4]
 lang: en
 title: "Network security design components: threat defense and endpoint security"
-summary: "['Layered security assigns each control to a named attack step.', 'Next generation firewalls inspect applications, users and intrusions beyond ports.', 'Endpoint tools detect host behavior and support posture based admission.', 'Segmentation limits lateral movement to explicitly allowed paths.', 'Identity context lets policy follow users and devices across access methods.']"
+summary: "Layered security assigns each control to a named attack step. Next generation firewalls inspect applications, users and intrusions beyond ports. Endpoint tools detect host behavior and support posture based admission. Segmentation limits lateral movement to explicitly allowed paths. Identity context lets policy follow users and devices across access methods."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8446.txt

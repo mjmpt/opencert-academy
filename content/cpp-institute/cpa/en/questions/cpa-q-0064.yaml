@@ -9,16 +9,16 @@ lang: en
 scenario: "A tool is invoked with a program name and one user word."
 question: "Type the argc value for that invocation."
 options:
-  - { id: a, text: "1" }
-  - { id: b, text: "2" }
-  - { id: c, text: "0" }
+  - { id: a, text: "2" }
+  - { id: b, text: "0" }
+  - { id: c, text: "1" }
   - { id: d, text: "3" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "argc counts the program name at index 0 plus one user argument, giving 2."
   wrong:
-    a: "1 counts only the program name, but argc includes the one user word as well."
-    c: "argc is at least 1 in normal invocation because argv[0] holds the program name."
+    b: "argc is at least 1 in normal invocation because argv[0] holds the program name."
+    c: "1 counts only the program name, but argc includes the one user word as well."
     d: "3 would require two user words beyond the program name."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args

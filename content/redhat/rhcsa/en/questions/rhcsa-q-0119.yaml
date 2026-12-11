@@ -10,17 +10,17 @@ lang: en
 scenario: "Password authentication was disabled in sshd_config before any key logins were tested. Administrators are locked out."
 question: "Which recovery discipline was violated?"
 options:
-  - { id: a, text: "Reloading sshd after config changes" }
+  - { id: a, text: "Using ed25519 instead of RSA" }
   - { id: b, text: "Prove key login in fresh sessions before disabling passwords, keeping a break-glass session open" }
   - { id: c, text: "Setting PermitRootLogin prohibit-password earlier" }
-  - { id: d, text: "Using ed25519 instead of RSA" }
+  - { id: d, text: "Reloading sshd after config changes" }
 answer: [b]
 explanation:
   correct: "Order prevents self-lockout: install keys, prove fresh key logins, keep an existing session, then restrict passwords and reload."
   wrong:
-    a: "Reload applies policy correctly. Sequencing was the failure."
+    a: "Key type does not rescue an unproven rollout."
     c: "Root policy choice is separate from proof ordering."
-    d: "Key type does not rescue an unproven rollout."
+    d: "Reload applies policy correctly. Sequencing was the failure."
 sources:
   - url: https://man7.org/linux/man-pages/man1/ssh.1.html
     title: "ssh manual page (man7.org)"

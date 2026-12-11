@@ -10,17 +10,17 @@ lang: en
 scenario: "A retailer launches a new service. The plan covers software and supplier contracts in detail, but says nothing about staff skills, incentives, or the steps of the new process."
 question: "Which defect does this show against the four dimensions?"
 options:
-  - { id: a, text: "No defect. Technology and partners are the dimensions that matter" }
-  - { id: b, text: "The plan ignores organisations and people and value streams and processes, so it cannot deliver the service holistically" }
-  - { id: c, text: "The four dimensions apply only to large enterprises" }
-  - { id: d, text: "People and process concerns belong to HR, never to service design" }
-answer: [b]
+  - { id: a, text: "The four dimensions apply only to large enterprises" }
+  - { id: b, text: "No defect. Technology and partners are the dimensions that matter" }
+  - { id: c, text: "People and process concerns belong to HR, never to service design" }
+  - { id: d, text: "The plan ignores organisations and people and value streams and processes, so it cannot deliver the service holistically" }
+answer: [d]
 explanation:
   correct: "The four dimensions are organisations and people, partners and suppliers, information and technology, and value streams and processes. A viable service addresses all four."
   wrong:
-    a: "Software and contracts cover only two dimensions. The missing two explain many launch failures."
-    c: "Holistic delivery is the point of the dimensions model at any organisation size."
-    d: "Skills, culture, and process design determine whether technology produces outcomes. They are core service concerns."
+    a: "Holistic delivery is the point of the dimensions model at any organisation size."
+    b: "Software and contracts cover only two dimensions. The missing two explain many launch failures."
+    c: "Skills, culture, and process design determine whether technology produces outcomes. They are core service concerns."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

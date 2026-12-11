@@ -9,16 +9,16 @@ lang: en
 scenario: "Data must survive the loss of one datacenter in the primary region, with no copy in another region."
 question: "Which redundancy option is the minimum that meets this?"
 options:
-  - { id: a, text: "Zone-redundant storage (ZRS)" }
+  - { id: a, text: "Geo-redundant storage (GRS)" }
   - { id: b, text: "Locally redundant storage (LRS)" }
-  - { id: c, text: "Geo-redundant storage (GRS)" }
+  - { id: c, text: "Zone-redundant storage (ZRS)" }
   - { id: d, text: "No redundancy" }
-answer: [a]
+answer: [c]
 explanation:
   correct: "ZRS keeps three copies across availability zones in one region."
   wrong:
+    a: "Adds a second region, more than required."
     b: "All copies in one datacenter."
-    c: "Adds a second region, more than required."
     d: "Not offered."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy

@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Verkehrsunternehmen meldet, dass 400 Busse planmäßig fuhren. Fahrgästinnen und Fahrgäste melden, dass Busse ankommen, zu Stoßzeiten aber zu überfüllt sind, um sie zu nutzen."
 question: "Welche Zuordnung passt zu diesen Fakten?"
 options:
-  - { id: a, text: "Output ist das Ergebnis, sodass der Anbieter Wert geliefert hat" }
-  - { id: b, text: "Die 400 planmäßigen Busse sind Outputs, während das bequeme Erreichen des Ziels durch Fahrgäste das Ergebnis ist, das sie schätzen" }
-  - { id: c, text: "Wert existiert, wann immer Outputs gezählt werden" }
+  - { id: a, text: "Die 400 planmäßigen Busse sind Outputs, während das bequeme Erreichen des Ziels durch Fahrgäste das Ergebnis ist, das sie schätzen" }
+  - { id: b, text: "Wert existiert, wann immer Outputs gezählt werden" }
+  - { id: c, text: "Output ist das Ergebnis, sodass der Anbieter Wert geliefert hat" }
   - { id: d, text: "Überfüllung ist ein Preis ohne Beziehung zum Wert" }
 explanation:
   correct: "Outputs sind Erzeugnisse einer Aktivität. Ergebnisse sind die Resultate, die Konsumenten erleben, und Wert wird an diesen Ergebnissen beurteilt."
   wrong:
-    a: "Planmäßige Busse beschreiben die Erzeugung. Fahrgastergebnisse entscheiden, ob Wert geschaffen wurde."
-    c: "Outputs ohne Ergebnisse zu zählen kann Aktivität belohnen, die Konsumenten nicht schätzen."
+    b: "Outputs ohne Ergebnisse zu zählen kann Aktivität belohnen, die Konsumenten nicht schätzen."
+    c: "Planmäßige Busse beschreiben die Erzeugung. Fahrgastergebnisse entscheiden, ob Wert geschaffen wurde."
     d: "Überfüllung verringert das Ergebnis und damit den erhaltenen Wert. Sie ist kein nebensächliches Thema."

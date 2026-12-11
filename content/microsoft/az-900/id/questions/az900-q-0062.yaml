@@ -4,13 +4,13 @@ lang: id
 scenario: "Satu VM spesifik dari sistem penggajian tidak dapat dijangkau selama 20 menit tadi malam. Status Azure tidak menunjukkan adanya insiden. Administrator ingin tahu apakah platform melaporkan masalah pada VM tersebut, dan kapan."
 question: "Di mana administrator harus melihat?"
 options:
-  - { id: a, text: "Resource Health untuk VM tersebut" }
-  - { id: b, text: "Halaman status publik Azure" }
-  - { id: c, text: "Rekomendasi biaya Azure Advisor" }
-  - { id: d, text: "Peta data Microsoft Purview" }
+  - { id: a, text: "Peta data Microsoft Purview" }
+  - { id: b, text: "Resource Health untuk VM tersebut" }
+  - { id: c, text: "Halaman status publik Azure" }
+  - { id: d, text: "Rekomendasi biaya Azure Advisor" }
 explanation:
   correct: "Resource Health, bagian dari Azure Service Health, menunjukkan kesehatan saat ini dan masa lalu dari sumber daya individual Anda, seperti satu VM, termasuk peristiwa yang disebabkan oleh platform."
   wrong:
-    b: "Halaman status menunjukkan insiden luas di berbagai wilayah, bukan kesehatan salah satu VM Anda."
-    c: "Rekomendasi biaya adalah tentang pengeluaran, bukan peristiwa ketersediaan."
-    d: "Peta data Purview menjelaskan sumber data dan klasifikasinya, bukan kesehatan VM."
+    a: "Peta data Purview menjelaskan sumber data dan klasifikasinya, bukan kesehatan VM."
+    c: "Halaman status menunjukkan insiden luas di berbagai wilayah, bukan kesehatan salah satu VM Anda."
+    d: "Rekomendasi biaya adalah tentang pengeluaran, bukan peristiwa ketersediaan."

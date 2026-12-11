@@ -4,13 +4,13 @@ lang: es
 scenario: "En IaaS, el sistema operativo de una VM necesita un parche de seguridad."
 question: "¿Quién lo aplica?"
 options:
-  - { id: a, text: "Microsoft" }
+  - { id: a, text: "El cliente" }
   - { id: b, text: "El fabricante del hardware" }
-  - { id: c, text: "El cliente" }
-  - { id: d, text: "Nadie, los parches son automáticos para todas las VMs" }
+  - { id: c, text: "Nadie, los parches son automáticos para todas las VMs" }
+  - { id: d, text: "Microsoft" }
 explanation:
   correct: "En IaaS, el cliente es responsable del sistema operativo invitado."
   wrong:
-    a: "En IaaS, Microsoft administra el hardware, no el sistema operativo invitado."
     b: "No interviene."
-    d: "No por defecto en IaaS."
+    c: "No por defecto en IaaS."
+    d: "En IaaS, Microsoft administra el hardware, no el sistema operativo invitado."

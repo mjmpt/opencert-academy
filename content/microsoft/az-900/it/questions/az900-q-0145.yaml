@@ -4,13 +4,13 @@ lang: it
 scenario: "Un tag CostCenter=4410 è impostato su un gruppo di risorse, ma le sue VM non mostrano tale tag."
 question: "Per quale motivo?"
 options:
-  - { id: a, text: "I tag non vengono ereditati automaticamente dalle risorse" }
-  - { id: b, text: "Le VM non possono avere tag" }
+  - { id: a, text: "Le VM non possono avere tag" }
+  - { id: b, text: "I tag non vengono ereditati automaticamente dalle risorse" }
   - { id: c, text: "I tag funzionano solo sulle sottoscrizioni" }
   - { id: d, text: "Il valore del tag deve essere di tipo testuale e non numerico" }
 explanation:
   correct: "I tag non vengono ereditati per impostazione predefinita; Azure Policy può aggiungerli o ereditarli."
   wrong:
-    b: "Possono averli."
+    a: "Possono averli."
     c: "Funzionano anche su risorse e gruppi."
     d: "I numeri sono consentiti."

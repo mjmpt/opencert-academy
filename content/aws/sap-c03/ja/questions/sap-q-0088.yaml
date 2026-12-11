@@ -4,12 +4,12 @@ lang: ja
 scenario: "設計レビューでは、候補者は DR 戦略に関する正しい記述を 2 つ選択しなければなりません。2 つ選択してください。"
 question: "正しい記述はどれですか？"
 options:
-  - { id: a, text: "Pilot Light は最小コアを準備状態に保ち、システムが復旧時にスケールアップできるようにします" }
-  - { id: b, text: "Backup and Restore は 4 戦略のうち最も厳しい RTO を達成します" }
-  - { id: c, text: "Warm Standby はスケールダウン機能コピーを継続実行します" }
-  - { id: d, text: "Active-Active はすべてのワークロード向け最も安い戦略です" }
+  - { id: a, text: "Backup and Restore は 4 戦略のうち最も厳しい RTO を達成します" }
+  - { id: b, text: "Warm Standby はスケールダウン機能コピーを継続実行します" }
+  - { id: c, text: "Active-Active はすべてのワークロード向け最も安い戦略です" }
+  - { id: d, text: "Pilot Light は最小コアを準備状態に保ち、システムが復旧時にスケールアップできるようにします" }
 explanation:
   correct: "Pilot Light は復旧時スケールアップ向け最小コアを準備し、Warm Standby は安定コストでスケールダウン機能コピーを維持します。"
   wrong:
-    b: "Backup and Restore は最も厳しいのではなく、最も緩い復旧時間プロファイルを持ちます。"
-    d: "Active-Active は最も高価な稼働姿勢であり、ほぼゼロ目標向けにのみ選択されます。"
+    a: "Backup and Restore は最も厳しいのではなく、最も緩い復旧時間プロファイルを持ちます。"
+    c: "Active-Active は最も高価な稼働姿勢であり、ほぼゼロ目標向けにのみ選択されます。"

@@ -10,16 +10,16 @@ lang: en
 scenario: "kubectl describe node shows DiskPressure True with a fresh transition."
 question: "What should the administrator inspect first on that node?"
 options:
-  - { id: a, text: "Ingress TLS certificates" }
-  - { id: b, text: "Disk usage sources: images, logs, and node filesystem pressure" }
-  - { id: c, text: "Service selectors in other namespaces" }
+  - { id: a, text: "Service selectors in other namespaces" }
+  - { id: b, text: "Ingress TLS certificates" }
+  - { id: c, text: "Disk usage sources: images, logs, and node filesystem pressure" }
   - { id: d, text: "HPA target percentages" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "DiskPressure conditions direct investigation to node disk consumers and kubelet garbage collection state."
   wrong:
-    a: "Edge certificates do not explain node disk conditions."
-    c: "Selectors in unrelated namespaces do not consume node disk."
+    a: "Selectors in unrelated namespaces do not consume node disk."
+    b: "Edge certificates do not explain node disk conditions."
     d: "Autoscaling targets do not free node filesystem space."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/

@@ -9,17 +9,17 @@ lang: en
 scenario: "Studio editors edit large video projects on premises and need local speed, while finance requires the same files protected in cloud storage. Projects change daily and downloads from cloud storage feel slow."
 question: "Which hybrid storage pattern fits?"
 options:
-  - { id: a, text: "Move all editing to cloud mounted shares with no local cache" }
-  - { id: b, text: "AWS File Gateway with a local cache sized for active projects and asynchronous upload to S3" }
-  - { id: c, text: "Copy projects to S3 nightly and edit from emailed copies" }
-  - { id: d, text: "Replace editing machines with larger local disks only" }
-answer: [b]
+  - { id: a, text: "AWS File Gateway with a local cache sized for active projects and asynchronous upload to S3" }
+  - { id: b, text: "Copy projects to S3 nightly and edit from emailed copies" }
+  - { id: c, text: "Replace editing machines with larger local disks only" }
+  - { id: d, text: "Move all editing to cloud mounted shares with no local cache" }
+answer: [a]
 explanation:
   correct: "File Gateway presents local file shares backed by S3, caching working data locally for speed while new content uploads asynchronously for durability."
   wrong:
-    a: "No cache design makes every operation traverse the WAN to the cloud copy."
-    c: "Nightly copies break collaboration and lose same day work from the protected copy."
-    d: "Larger local disks alone provide no off site protection."
+    b: "Nightly copies break collaboration and lose same day work from the protected copy."
+    c: "Larger local disks alone provide no off site protection."
+    d: "No cache design makes every operation traverse the WAN to the cloud copy."
 sources:
   - url: https://docs.aws.amazon.com/storagegateway/latest/userguide/Welcome.html
     title: "AWS Storage Gateway (AWS)"

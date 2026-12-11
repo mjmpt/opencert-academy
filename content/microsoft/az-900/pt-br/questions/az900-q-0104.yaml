@@ -5,12 +5,12 @@ scenario: "Uma equipe quer empacotar um app com suas dependências e rodá-lo do
 question: "Qual tipo de computação se encaixa?"
 options:
   - { id: a, text: "Uma máquina virtual completa" }
-  - { id: b, text: "Um servidor físico" }
-  - { id: c, text: "Contêineres" }
-  - { id: d, text: "Azure Virtual Desktop" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Um servidor físico" }
+  - { id: d, text: "Contêineres" }
 explanation:
   correct: "Os contêineres empacotam um app e suas dependências, são leves e iniciam rápido."
   wrong:
     a: "Mais lenta para iniciar e mais pesada."
-    b: "Não é portátil."
-    d: "É um serviço de desktop."
+    b: "É um serviço de desktop."
+    c: "Não é portátil."

@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "家庭路由器提供 WPA、WPA2 Personal 和 WPA3 Personal。家中设备都是现代设备。"
 question: "哪个初始选择最平衡当前保护与简便？"
 options:
-  - { id: a, text: "带长唯一口令短语的 WPA3 Personal" }
+  - { id: a, text: "每台设备用 WPS PIN 注册" }
   - { id: b, text: "为兼容用旧 WPA" }
-  - { id: c, text: "隐藏 SSID 的开放网络" }
-  - { id: d, text: "每台设备用 WPS PIN 注册" }
+  - { id: c, text: "带长唯一口令短语的 WPA3 Personal" }
+  - { id: d, text: "隐藏 SSID 的开放网络" }
 explanation:
   correct: "客户端支持时，WPA3 Personal 提供基于 SAE 的现代保护。"
   wrong:
+    a: "WPS PIN 注册有已知攻击史，应禁用。"
     b: "旧 WPA 是新设置应避免的过渡旧设计。"
-    c: "隐藏 SSID 不验证也不加密客户端。"
-    d: "WPS PIN 注册有已知攻击史，应禁用。"
+    d: "隐藏 SSID 不验证也不加密客户端。"

@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-6.8]
 lang: en
 title: "Using AI Gateway to track LLM and agent deployments"
-summary: "['AI Gateway functions track usage, payloads, and volume bounds per service.', 'Usage tables attribute tokens to services, callers, and workloads.', 'Inference tables preserve governed payloads for incident investigation.', 'Rate limiting contains bursts and rogue jobs per identity class.', 'Current gateway documentation decides exact tables and behaviours per workspace.']"
+summary: "AI Gateway functions track usage, payloads, and volume bounds per service. Usage tables attribute tokens to services, callers, and workloads. Inference tables preserve governed payloads for incident investigation. Rate limiting contains bursts and rogue jobs per identity class. Current gateway documentation decides exact tables and behaviours per workspace."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/ai-gateway/overview-serving-endpoints

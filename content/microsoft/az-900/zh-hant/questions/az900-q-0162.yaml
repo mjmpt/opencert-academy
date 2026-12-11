@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "維運團隊希望在 Microsoft 宣布針對其區域中所使用服務進行計畫性維護時收到警示。"
 question: "他們應該設定什麼？"
 options:
-  - { id: a, text: "Advisor 建議" }
-  - { id: b, text: "標籤" }
+  - { id: a, text: "標籤" }
+  - { id: b, text: "Service Health 警示" }
   - { id: c, text: "針對應用程式記錄的 Log Analytics 查詢" }
-  - { id: d, text: "Service Health 警示" }
+  - { id: d, text: "Advisor 建議" }
 explanation:
   correct: "Service Health 涵蓋服務問題、計畫性維護與公告，並提供警示功能。"
   wrong:
-    a: "不是針對維護的警示。"
-    b: "僅為標籤。"
+    a: "僅為標籤。"
     c: "應用程式遙測，非 Azure 公告。"
+    d: "不是針對維護的警示。"

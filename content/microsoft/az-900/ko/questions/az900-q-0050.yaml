@@ -7,13 +7,13 @@ question: >
   회사는 어떤 서비스를 사용해야 합니까?
 options:
   - { id: a, text: "Microsoft Entra Domain Services" }
-  - { id: b, text: "Microsoft Entra Conditional Access" }
-  - { id: c, text: "Azure 역할 기반 액세스 제어" }
-  - { id: d, text: "Microsoft Entra B2B collaboration" }
+  - { id: b, text: "Azure 역할 기반 액세스 제어" }
+  - { id: c, text: "Microsoft Entra B2B collaboration" }
+  - { id: d, text: "Microsoft Entra Conditional Access" }
 explanation:
   correct: >
     Microsoft Entra Domain Services는 자체 도메인 컨트롤러를 실행하지 않고도 도메인 조인, 그룹 정책, LDAP, Kerberos 또는 NTLM 인증과 같은 관리형 도메인 서비스를 제공합니다.
   wrong:
-    b: 조건부 액세스는 로그인 조건을 설정합니다. 도메인이나 Kerberos를 제공하지 않습니다.
-    c: Azure RBAC는 Azure 리소스를 관리할 수 있는 사람을 제어합니다. 도메인 서비스가 아닙니다.
-    d: B2B 협업은 외부 사용자를 게스트로 초대합니다. 서버를 도메인에 조인하지 않습니다.
+    b: Azure RBAC는 Azure 리소스를 관리할 수 있는 사람을 제어합니다. 도메인 서비스가 아닙니다.
+    c: B2B 협업은 외부 사용자를 게스트로 초대합니다. 서버를 도메인에 조인하지 않습니다.
+    d: 조건부 액세스는 로그인 조건을 설정합니다. 도메인이나 Kerberos를 제공하지 않습니다.

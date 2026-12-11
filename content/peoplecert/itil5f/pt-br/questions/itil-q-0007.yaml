@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um provedor de serviços promete um acordo de nível de experiência medido apenas pela velocidade de fechamento de chamados. A equipe de linha de frente fecha chamados rapidamente, enquanto clientes continuam reabrindo os mesmos problemas."
 question: "Qual é a falha nesse arranjo? (Escolha uma.)"
 options:
-  - { id: a, text: "A velocidade de fechamento é uma medida válida de experiência, então nenhuma mudança é necessária" }
-  - { id: b, text: "Um acordo de nível de experiência deve capturar resultados e medidas de experiência, como a qualidade da resolução, então a velocidade isolada convida à manipulação que prejudica a confiança" }
-  - { id: c, text: "Acordos de nível de experiência substituem acordos de nível de serviço em todos os casos" }
-  - { id: d, text: "Chamados reabertos provam que a medição é impossível" }
+  - { id: a, text: "Um acordo de nível de experiência deve capturar resultados e medidas de experiência, como a qualidade da resolução, então a velocidade isolada convida à manipulação que prejudica a confiança" }
+  - { id: b, text: "Chamados reabertos provam que a medição é impossível" }
+  - { id: c, text: "A velocidade de fechamento é uma medida válida de experiência, então nenhuma mudança é necessária" }
+  - { id: d, text: "Acordos de nível de experiência substituem acordos de nível de serviço em todos os casos" }
 explanation:
   correct: "Medidas de experiência devem refletir o que os consumidores valorizam, incluindo a qualidade da resolução. A velocidade isolada pode ser manipulada e destrói a confiança quando os problemas retornam."
   wrong:
-    a: "Fechamento rápido com problemas reabertos entrega resultados ruins. A medida mede atividade, e não experiência."
-    c: "Medidas de experiência complementam o pensamento de nível de serviço. Elas não abolhem compromissos operacionais."
-    d: "Trabalho reaberto é mensurável e informativo. Ele mostra que o conjunto de medidas está incompleto, e não que a medição falha."
+    b: "Trabalho reaberto é mensurável e informativo. Ele mostra que o conjunto de medidas está incompleto, e não que a medição falha."
+    c: "Fechamento rápido com problemas reabertos entrega resultados ruins. A medida mede atividade, e não experiência."
+    d: "Medidas de experiência complementam o pensamento de nível de serviço. Elas não abolhem compromissos operacionais."

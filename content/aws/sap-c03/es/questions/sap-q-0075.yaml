@@ -5,12 +5,12 @@ scenario: "La ingeniería de plataforma necesita precios efectivos por recurso t
 question: "¿Qué fuente de datos ofrece detalle por partida con descuentos aplicados?"
 options:
   - { id: a, text: "Cost and Usage Reports entregados a un bucket S3 central y consultables con Athena" }
-  - { id: b, text: "La página web comercial de precios" }
-  - { id: c, text: "Metadatos de instancia desde cada servidor" }
-  - { id: d, text: "Eventos de gestión de CloudTrail solos" }
+  - { id: b, text: "Metadatos de instancia desde cada servidor" }
+  - { id: c, text: "Eventos de gestión de CloudTrail solos" }
+  - { id: d, text: "La página web comercial de precios" }
 explanation:
   correct: "Las partidas CUR llevan identificadores de recursos, etiquetas, uso y descuentos aplicables, lo que habilita consultas de precio efectivo por recurso."
   wrong:
-    b: "Las páginas de precios enumeran tarifas de catálogo, no el consumo por recurso de cuenta tras descuentos."
-    c: "Los metadatos de instancia describen un servidor en ejecución, no partidas facturadas."
-    d: "CloudTrail registra actividad de API, no partidas de coste con elementos de precio."
+    b: "Los metadatos de instancia describen un servidor en ejecución, no partidas facturadas."
+    c: "CloudTrail registra actividad de API, no partidas de coste con elementos de precio."
+    d: "Las páginas de precios enumeran tarifas de catálogo, no el consumo por recurso de cuenta tras descuentos."

@@ -5,12 +5,12 @@ scenario: "Un proveedor SaaS debe ofrecer su aplicación en privado a VPC consum
 question: "¿Qué mecanismo ofrece acceso privado proveedor consumidor?"
 options:
   - { id: a, text: "Endpoints de interfaz AWS PrivateLink en VPC consumidoras dirigidos al servicio de endpoint del proveedor" }
-  - { id: b, text: "Un gateway VPC endpoint para la aplicación SaaS" }
-  - { id: c, text: "Peering de VPC desde cada consumidora directo a la VPC de producción del proveedor con rutas permisivas" }
-  - { id: d, text: "Endpoints HTTPS públicos con claves API de larga duración" }
+  - { id: b, text: "Endpoints HTTPS públicos con claves API de larga duración" }
+  - { id: c, text: "Un gateway VPC endpoint para la aplicación SaaS" }
+  - { id: d, text: "Peering de VPC desde cada consumidora directo a la VPC de producción del proveedor con rutas permisivas" }
 explanation:
   correct: "PrivateLink crea interfaces de red de endpoint en VPC consumidoras hacia el servicio del proveedor por el backbone de AWS, con control por política de endpoint y sin enrutamiento central."
   wrong:
-    b: "Los gateway endpoints sirven solo S3 y DynamoDB mediante tablas de rutas, no servicios arbitrarios de proveedores."
-    c: "Una malla completa de peering concede alcanzabilidad de red mucho más allá de un servicio y escala mal."
-    d: "Los endpoints públicos con claves exponen el servicio a rutas de internet que el requisito prohíbe."
+    b: "Los endpoints públicos con claves exponen el servicio a rutas de internet que el requisito prohíbe."
+    c: "Los gateway endpoints sirven solo S3 y DynamoDB mediante tablas de rutas, no servicios arbitrarios de proveedores."
+    d: "Una malla completa de peering concede alcanzabilidad de red mucho más allá de un servicio y escala mal."

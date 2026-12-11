@@ -4,13 +4,13 @@ lang: es
 scenario: "Cuentas nuevas las crean cuatro equipos con líneas base distintas de registro, etiquetado e IAM. La remediación tras la creación consume al equipo de plataforma."
 question: "¿Qué patrón de landing zone vuelve las cuentas conformes desde el nacimiento?"
 options:
-  - { id: a, text: "Una plantilla en hoja de cálculo que cada equipo debe seguir al crear cuentas" }
+  - { id: a, text: "Una sola cuenta compartida para todos los equipos nuevos para evitar proliferación" }
   - { id: b, text: "Inscripción en Control Tower con barandillas obligatorias y una fábrica de cuentas que aplique registro, identidad, paquetes de Config y políticas de etiquetas al crearlas" }
-  - { id: c, text: "Auditorías retroactivas que etiquetan cuentas por color de riesgo" }
-  - { id: d, text: "Una sola cuenta compartida para todos los equipos nuevos para evitar proliferación" }
+  - { id: c, text: "Una plantilla en hoja de cálculo que cada equipo debe seguir al crear cuentas" }
+  - { id: d, text: "Auditorías retroactivas que etiquetan cuentas por color de riesgo" }
 explanation:
   correct: "Las barandillas de Control Tower y la creación con fábrica de cuentas aplican la línea base automáticamente cuando una cuenta se crea o se inscribe."
   wrong:
-    a: "Las plantillas manuales derivan en cuanto los equipos las interpretan de forma distinta."
-    c: "Las etiquetas retroactivas por color informan inconsistencia sin evitarla."
-    d: "Una sola cuenta compartida colapsa el aislamiento y los límites de facturación interna."
+    a: "Una sola cuenta compartida colapsa el aislamiento y los límites de facturación interna."
+    c: "Las plantillas manuales derivan en cuanto los equipos las interpretan de forma distinta."
+    d: "Las etiquetas retroactivas por color informan inconsistencia sin evitarla."

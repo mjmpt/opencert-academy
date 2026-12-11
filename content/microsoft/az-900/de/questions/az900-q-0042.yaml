@@ -7,15 +7,15 @@ scenario: >
 question: >
   Welche Option erfüllt diese Anforderungen?
 options:
-  - { id: a, text: "Azure Government, eine souveräne Cloud" }
-  - { id: b, text: "Jede öffentliche Azure-Region in den Vereinigten Staaten" }
-  - { id: c, text: "Zwei Verfügbarkeitszonen in East US" }
-  - { id: d, text: "Ein dediziertes Abonnement in der kommerziellen Cloud" }
+  - { id: a, text: "Zwei Verfügbarkeitszonen in East US" }
+  - { id: b, text: "Ein dediziertes Abonnement in der kommerziellen Cloud" }
+  - { id: c, text: "Azure Government, eine souveräne Cloud" }
+  - { id: d, text: "Jede öffentliche Azure-Region in den Vereinigten Staaten" }
 explanation:
   correct: >
     Souveräne Regionen sind separate Instanzen von Azure für spezifische Compliance-Anforderungen.
     Azure Government ist vom kommerziellen Azure isoliert und bedient US-Bundesbehörden und deren Partner.
   wrong:
-    b: Kommerzielle US-Regionen sind nicht physisch vom Rest des globalen Azure getrennt.
-    c: Verfügbarkeitszonen verbessern die Resilienz innerhalb einer kommerziellen Region. Sie sind keine separate Cloud.
-    d: Ein Abonnement ist eine Abrechnungs- und Zugriffsverknüpfung, keine isolierte Cloud-Umgebung.
+    a: Verfügbarkeitszonen verbessern die Resilienz innerhalb einer kommerziellen Region. Sie sind keine separate Cloud.
+    b: Ein Abonnement ist eine Abrechnungs- und Zugriffsverknüpfung, keine isolierte Cloud-Umgebung.
+    d: Kommerzielle US-Regionen sind nicht physisch vom Rest des globalen Azure getrennt.

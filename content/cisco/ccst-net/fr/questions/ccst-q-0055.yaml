@@ -6,11 +6,11 @@ question: "Quelle configuration de capture limite le mieux le trafic enregistré
 options:
   - { id: a, text: "Filtre de capture sur l'hôte serveur appliqué avant l'enregistrement" }
   - { id: b, text: "Filtre d'affichage choisi après une semaine d'enregistrement" }
-  - { id: c, text: "Capture en mode promiscuous de tout le bâtiment pendant un mois" }
-  - { id: d, text: "Capture d'écran de la liste des paquets uniquement" }
+  - { id: c, text: "Capture d'écran de la liste des paquets uniquement" }
+  - { id: d, text: "Capture en mode promiscuous de tout le bâtiment pendant un mois" }
 explanation:
   correct: "Un filtre de capture sur l'hôte enregistre uniquement la conversation pertinente et garde les preuves exploitables."
   wrong:
     b: "Tout enregistrer d'abord gaspille du stockage et risque de manquer la fenêtre."
-    c: "Des captures longues et indiscriminées enfreignent la confidentialité et le bon sens pratique."
-    d: "Les captures d'écran ne peuvent être ni refiltrées ni auditées ultérieurement."
+    c: "Les captures d'écran ne peuvent être ni refiltrées ni auditées ultérieurement."
+    d: "Des captures longues et indiscriminées enfreignent la confidentialité et le bon sens pratique."

@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um assistente de suporte deve responder apenas a partir dos manuais atuais de produto, citar a passagem do manual por trás de cada resposta, e nunca expor passagens pertencentes a outro tenant."
 question: "Qual arquitetura atende aos três requisitos?"
 options:
-  - { id: a, text: "Um modelo do Bedrock, com um prompt longo instruindo-o a ser preciso, e nenhuma recuperação" }
-  - { id: b, text: "RAG, com recuperação filtrada por tenant a partir do OpenSearch para dentro do prompt do Bedrock, citações exigidas, e recusa quando a recuperação não encontra passagem relevante" }
-  - { id: c, text: "Ajuste fino de um modelo do Bedrock com todos os manuais de todos os tenants combinados" }
-  - { id: d, text: "Um chatbot que armazena todos os manuais em um cache de prompt compartilhado" }
+  - { id: a, text: "RAG, com recuperação filtrada por tenant a partir do OpenSearch para dentro do prompt do Bedrock, citações exigidas, e recusa quando a recuperação não encontra passagem relevante" }
+  - { id: b, text: "Um modelo do Bedrock, com um prompt longo instruindo-o a ser preciso, e nenhuma recuperação" }
+  - { id: c, text: "Um chatbot que armazena todos os manuais em um cache de prompt compartilhado" }
+  - { id: d, text: "Ajuste fino de um modelo do Bedrock com todos os manuais de todos os tenants combinados" }
 explanation:
   correct: "A recuperação fornece passagens filtradas por tenant, com citações, e um caminho explícito de recusa impede respostas inventadas quando a recuperação está vazia."
   wrong:
-    a: "Instruções de prompt isoladas não conseguem fornecer fatos atuais de manuais, nem impedir respostas inventadas."
-    c: "O ajuste fino combinado mistura dados de tenants e ainda não consegue citar passagens de origem de forma confiável."
-    d: "Um cache compartilhado arrisca exposição entre tenants e não fundamenta as respostas em passagens recuperadas."
+    b: "Instruções de prompt isoladas não conseguem fornecer fatos atuais de manuais, nem impedir respostas inventadas."
+    c: "Um cache compartilhado arrisca exposição entre tenants e não fundamenta as respostas em passagens recuperadas."
+    d: "O ajuste fino combinado mistura dados de tenants e ainda não consegue citar passagens de origem de forma confiável."

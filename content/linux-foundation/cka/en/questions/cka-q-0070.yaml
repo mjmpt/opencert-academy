@@ -10,17 +10,17 @@ lang: en
 scenario: "Developers want volumes provisioned on demand per claim without precreated PVs."
 question: "Which mechanism creates volumes dynamically?"
 options:
-  - { id: a, text: "Static PV creation by administrators per ticket" }
-  - { id: b, text: "StorageClass with a CSI provisioner triggered by PVC requests" }
+  - { id: a, text: "emptyDir volumes shared between pods" }
+  - { id: b, text: "Static PV creation by administrators per ticket" }
   - { id: c, text: "hostPath directories on worker nodes" }
-  - { id: d, text: "emptyDir volumes shared between pods" }
-answer: [b]
+  - { id: d, text: "StorageClass with a CSI provisioner triggered by PVC requests" }
+answer: [d]
 explanation:
   correct: "StorageClasses bind provisioners that create volumes when claims request them, the dynamic provisioning pattern."
   wrong:
-    a: "Manual static provisioning is the labor bottleneck dynamic classes remove."
+    a: "emptyDir is ephemeral pod scratch, not persistent provisioning."
+    b: "Manual static provisioning is the labor bottleneck dynamic classes remove."
     c: "hostPath ties data to single nodes without provisioning workflow."
-    d: "emptyDir is ephemeral pod scratch, not persistent provisioning."
 sources:
   - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
     title: "Storage Classes (Kubernetes)"

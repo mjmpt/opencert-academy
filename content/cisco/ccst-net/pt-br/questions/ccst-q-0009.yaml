@@ -5,12 +5,12 @@ scenario: "Um notebook tem um fone Bluetooth, conecta-se ao Wi-Fi do escritório
 question: "Qual associação está correta para Bluetooth e Wi-Fi nesse cenário?"
 options:
   - { id: a, text: "Bluetooth é PAN e Wi-Fi é WLAN" }
-  - { id: b, text: "Bluetooth é WAN e Wi-Fi é MAN" }
+  - { id: b, text: "Ambos são enlaces CAN" }
   - { id: c, text: "Bluetooth é WLAN e Wi-Fi é PAN" }
-  - { id: d, text: "Ambos são enlaces CAN" }
+  - { id: d, text: "Bluetooth é WAN e Wi-Fi é MAN" }
 explanation:
   correct: "O Bluetooth cobre o alcance pessoal ao redor do usuário, e o Wi-Fi fornece acesso LAN sem fio dentro do local."
   wrong:
-    b: "Nenhuma das tecnologias nessa associação corresponde à definição do seu escopo."
+    b: "CAN interliga vários prédios de um mesmo campus e não descreve esses enlaces locais."
     c: "Os escopos das duas tecnologias estão trocados."
-    d: "CAN interliga vários prédios de um mesmo campus e não descreve esses enlaces locais."
+    d: "Nenhuma das tecnologias nessa associação corresponde à definição do seu escopo."

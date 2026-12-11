@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Klinikportal lässt Patientinnen und Patienten Termine buchen, dennoch scheitert die Buchung zu Spitzenzeiten, weil die dahinter liegende Identitätsprüfung in ein Zeitlimit läuft. Ein Bericht gibt dem Portalteam die Schuld für schlechte Nützlichkeit (Utility)."
 question: "Warum ist diese Diagnose falsch?"
 options:
-  - { id: a, text: "Nützlichkeit bedeutet Verfügbarkeit, sodass das Portalteam das Versagen besitzt" }
+  - { id: a, text: "Nützlichkeit umfasst, was der Service dem Konsumenten ermöglicht, sodass eine abhängige Prüfung, die die Buchung blockiert, die Nützlichkeit des gesamten Serviceangebots verringert" }
   - { id: b, text: "Nützlichkeit betrifft nur das Erscheinungsbild, sodass die Identitätsprüfung irrelevant ist" }
-  - { id: c, text: "Nützlichkeit umfasst, was der Service dem Konsumenten ermöglicht, sodass eine abhängige Prüfung, die die Buchung blockiert, die Nützlichkeit des gesamten Serviceangebots verringert" }
+  - { id: c, text: "Nützlichkeit bedeutet Verfügbarkeit, sodass das Portalteam das Versagen besitzt" }
   - { id: d, text: "Versagen der Gewährleistung (Warranty) wirkt sich niemals auf Nützlichkeit aus" }
 explanation:
   correct: "Nützlichkeit betrifft die Eignung für das Konsumentenergebnis. Eine unterstützende Prüfung, die das Ergebnis blockiert, verringert die Nützlichkeit, selbst wenn die Portalbildschirme korrekt aussehen."
   wrong:
-    a: "Verfügbarkeit gehört zur Gewährleistung. Nützlichkeit fragt, ob der Konsument das Ergebnis erreichen kann."
     b: "Nützlichkeit ist praktische Eignung und keine Darstellung. Die blockierte Prüfung begrenzt direkt, was Konsumenten tun können."
+    c: "Verfügbarkeit gehört zur Gewährleistung. Nützlichkeit fragt, ob der Konsument das Ergebnis erreichen kann."
     d: "Mangelhafte Absicherung (Gewährleistung) begrenzt die echte Nützlichkeit, weil das Ergebnis nicht zuverlässig erreicht werden kann."

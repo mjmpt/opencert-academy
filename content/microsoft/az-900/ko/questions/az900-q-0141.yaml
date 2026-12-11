@@ -4,14 +4,14 @@ lang: ko
 scenario: "동일한 가상 머신(VM) 두 대가 서로 다른 Azure 지역에서 실행 중이며 비용이 서로 다릅니다."
 question: "어떤 비용 요인이 이를 설명합니까?"
 options:
-  - { id: a, text: "지리적 위치(지역)" }
+  - { id: a, text: "리소스 잠금" }
   - { id: b, text: "태그" }
-  - { id: c, text: "리소스 잠금" }
+  - { id: c, text: "지리적 위치(지역)" }
   - { id: d, text: "관리 그룹" }
-answer: [a]
+answer: [c]
 explanation:
   correct: "현지 비용 및 기타 요인으로 인해 가격은 지역에 따라 다릅니다."
   wrong:
+    a: "비용 영향이 없습니다."
     b: "레이블은 가격을 변경하지 않습니다."
-    c: "비용 영향이 없습니다."
     d: "조직화 전용입니다."

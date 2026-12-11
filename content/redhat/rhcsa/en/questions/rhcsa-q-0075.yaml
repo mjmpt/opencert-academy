@@ -11,15 +11,15 @@ scenario: "Desired services are enabled and start at boot, but the console lands
 question: "Which persistent setting is wrong?"
 options:
   - { id: a, text: "Service enablement symlinks" }
-  - { id: b, text: "The default target symlink still points to rescue.target" }
-  - { id: c, text: "GRUB timeout value" }
+  - { id: b, text: "GRUB timeout value" }
+  - { id: c, text: "The default target symlink still points to rescue.target" }
   - { id: d, text: "Firewall zone assignment" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Landing target is governed by the default target, independent of service enablement. Repair sessions must reset it."
   wrong:
     a: "Enabled services still start within whichever target boots. The landing target is the fault."
-    c: "Timeout affects menu wait only."
+    b: "Timeout affects menu wait only."
     d: "Zones do not choose boot targets."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html

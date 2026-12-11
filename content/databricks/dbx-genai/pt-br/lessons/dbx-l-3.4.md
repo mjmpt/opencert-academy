@@ -3,7 +3,7 @@ id: dbx-l-3.4
 exam: dbx-genai
 lang: pt-br
 title: "Aumentar prompts com contexto do usuário de campos-chave, termos e intenções"
-summary: "['Perguntas elípticas precisam de campos resolvidos antes de recuperação ou geração.', 'Campos, termos e intenção são as três fontes de aumento.', 'Fatos rotulados e filtros de direitos pertencem ao prompt aumentado.', 'Referências não resolvidas acionam esclarecimento, nunca suposição do modelo.', 'Vazamento de contexto entre usuários é falha de desenho de aumento.']"
+summary: "Perguntas elípticas precisam de campos resolvidos antes de recuperação ou geração. Campos, termos e intenção são as três fontes de aumento. Fatos rotulados e filtros de direitos pertencem ao prompt aumentado. Referências não resolvidas acionam esclarecimento, nunca suposição do modelo. Vazamento de contexto entre usuários é falha de desenho de aumento."
 ---
 ## Cenário
 

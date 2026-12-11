@@ -3,7 +3,7 @@ id: dbx-l-4.7
 exam: dbx-genai
 lang: pt-br
 title: "Servir aplicações LLM por Foundation Model APIs"
-summary: "['Foundation Model APIs servem modelos gerenciados por endpoints governados.', 'Artefatos personalizados servem pelo Model Serving sob propriedade da equipe.', 'Cadeias híbridas combinam lógica própria de recuperação com geração gerenciada.', 'Sondas de seleção ainda decidem qual modelo gerenciado fica à frente do endpoint.', 'Permissões e sinais de uso governam endpoints gerenciados como qualquer recurso.']"
+summary: "Foundation Model APIs servem modelos gerenciados por endpoints governados. Artefatos personalizados servem pelo Model Serving sob propriedade da equipe. Cadeias híbridas combinam lógica própria de recuperação com geração gerenciada. Sondas de seleção ainda decidem qual modelo gerenciado fica à frente do endpoint. Permissões e sinais de uso governam endpoints gerenciados como qualquer recurso."
 ---
 ## Cenário
 

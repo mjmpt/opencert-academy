@@ -9,17 +9,17 @@ lang: en
 scenario: "VPC A is peered to a hub VPC and the hub is peered to VPC B. Workloads in A cannot reach B through the hub, and route tables show correct peering routes on both sides."
 question: "What explains the failure?"
 options:
-  - { id: a, text: "Peering connections do not support transitive routing through an intermediary VPC" }
-  - { id: b, text: "The hub VPC needs a larger CIDR block" }
+  - { id: a, text: "The hub VPC needs a larger CIDR block" }
+  - { id: b, text: "Peering requires both VPCs to share one route table" }
   - { id: c, text: "Security groups block transitive traffic by default only in zone C" }
-  - { id: d, text: "Peering requires both VPCs to share one route table" }
-answer: [a]
+  - { id: d, text: "Peering connections do not support transitive routing through an intermediary VPC" }
+answer: [d]
 explanation:
   correct: "VPC peering is a direct pair link with no transitive routing, so A to hub and hub to B does not create A to B reachability."
   wrong:
-    b: "CIDR size does not change peering transitivity rules."
+    a: "CIDR size does not change peering transitivity rules."
+    b: "Each VPC manages its own route tables in a peering design."
     c: "The failure is a routing model limit, not a zone specific security group effect."
-    d: "Each VPC manages its own route tables in a peering design."
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
     title: "How AWS Transit Gateway works (Amazon VPC)"

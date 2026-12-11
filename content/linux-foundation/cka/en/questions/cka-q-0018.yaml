@@ -10,16 +10,16 @@ lang: en
 scenario: "PVCs stay Pending and events mention provisioner failures for a cloud disk class."
 question: "Which interface owns this fault?"
 options:
-  - { id: a, text: "CNI networking plugin" }
+  - { id: a, text: "CRI container runtime" }
   - { id: b, text: "CSI storage driver" }
-  - { id: c, text: "CRI container runtime" }
+  - { id: c, text: "CNI networking plugin" }
   - { id: d, text: "kube-proxy forwarding rules" }
 answer: [b]
 explanation:
   correct: "Provisioning failures belong to the CSI driver named as provisioner in the StorageClass."
   wrong:
-    a: "CNI programmes pod networks and does not provision volumes."
-    c: "CRI manages container lifecycle and does not create cloud disks."
+    a: "CRI manages container lifecycle and does not create cloud disks."
+    c: "CNI programmes pod networks and does not provision volumes."
     d: "kube-proxy forwards Service traffic after volumes exist."
 sources:
   - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/

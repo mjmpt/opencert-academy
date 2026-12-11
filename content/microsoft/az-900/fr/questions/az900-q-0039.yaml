@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quelle option de tarification convient le mieux ?
 options:
-  - { id: a, text: "Azure Spot Virtual Machines" }
+  - { id: a, text: "Azure Hybrid Benefit" }
   - { id: b, text: "Une réservation de trois ans" }
   - { id: c, text: "Des machines virtuelles en paiement à l'utilisation sans réduction" }
-  - { id: d, text: "Azure Hybrid Benefit" }
+  - { id: d, text: "Azure Spot Virtual Machines" }
 explanation:
   correct: >
     Les machines virtuelles Spot utilisent la capacité Azure excédentaire à prix très réduit. Azure peut les supprimer (les évincer) lorsqu'il a besoin de récupérer la capacité, de sorte qu'elles conviennent au travail interruptible tel que les charges de traitement par lots et de rendu qui peuvent redémarrer.
   wrong:
+    a: Azure Hybrid Benefit réutilise les licences Windows Server ou SQL Server existantes. Rien dans le scénario ne mentionne les licences.
     b: Une réservation convient aux machines virtuelles qui fonctionnent tout le temps pendant des années, et non aux tâches nocturnes.
     c: Le paiement à l'utilisation fonctionne, mais il coûte plus cher que le Spot pour du travail qui peut être interrompu.
-    d: Azure Hybrid Benefit réutilise les licences Windows Server ou SQL Server existantes. Rien dans le scénario ne mentionne les licences.

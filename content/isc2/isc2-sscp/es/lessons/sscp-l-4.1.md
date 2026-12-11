@@ -3,7 +3,7 @@ id: sscp-l-4.1
 exam: isc2-sscp
 lang: es
 title: "Ciclo de vida de respuesta a incidentes: preparar, detectar, contener, erradicar y recuperar"
-summary: "['La preparación decide roles, manuales y deberes de evidencia antes del primer incidente.', 'La detección y el análisis convierten alertas en un incidente declarado con gravedad y alcance.', 'La contención limita el daño preservando la evidencia necesaria para la erradicación.', 'La erradicación retira la causa, y la recuperación restaura el servicio con monitorización reforzada.', 'Las lecciones aprendidas cierran el bucle hacia controles, detecciones y capacitación.']"
+summary: "La preparación decide roles, manuales y deberes de evidencia antes del primer incidente. La detección y el análisis convierten alertas en un incidente declarado con gravedad y alcance. La contención limita el daño preservando la evidencia necesaria para la erradicación. La erradicación retira la causa, y la recuperación restaura el servicio con monitorización reforzada. Las lecciones aprendidas cierran el bucle hacia controles, detecciones y capacitación."
 ---
 
 ## Escenario

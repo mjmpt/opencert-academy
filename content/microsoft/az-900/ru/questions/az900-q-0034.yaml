@@ -5,12 +5,12 @@ scenario: "Разработчики хотят видеть время откл�
 question: "Какая функция Azure Monitor подходит лучше всего?"
 options:
   - { id: a, text: "Application Insights" }
-  - { id: b, text: "Azure Service Health" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "Resource Health" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Resource Health" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "Application Insights мониторит производительность приложений: частоту запросов, время отклика, показатели сбоев, зависимости (например, вызовы баз данных) и исключения."
   wrong:
-    b: "Service Health сообщает об инцидентах и обслуживании платформы Azure, а не о поведении вашего приложения."
-    c: "Advisor дает рекомендации по конфигурации, а не телеметрию на уровне запросов."
-    d: "Resource Health показывает, доступен ли ресурс Azure, а не какая именно страница вашего приложения выдает ошибки."
+    b: "Advisor дает рекомендации по конфигурации, а не телеметрию на уровне запросов."
+    c: "Resource Health показывает, доступен ли ресурс Azure, а не какая именно страница вашего приложения выдает ошибки."
+    d: "Service Health сообщает об инцидентах и обслуживании платформы Azure, а не о поведении вашего приложения."

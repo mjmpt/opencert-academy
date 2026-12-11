@@ -4,13 +4,13 @@ lang: ru
 scenario: "ИТ-менеджер хочет обнаружить локальные серверы, оценить их готовность и стоимость для Azure, а затем выполнить их миграцию."
 question: "Какая служба является центральным узлом для этого?"
 options:
-  - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Migrate" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Azure Policy" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "Azure Migrate предоставляет инструменты обнаружения, оценки и миграции в едином интерфейсе."
   wrong:
-    a: "Рекомендации для существующих ресурсов Azure."
-    c: "Управление ресурсами за пределами Azure без их перемещения."
-    d: "Правила управления."
+    b: "Рекомендации для существующих ресурсов Azure."
+    c: "Правила управления."
+    d: "Управление ресурсами за пределами Azure без их перемещения."

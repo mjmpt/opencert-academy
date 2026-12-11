@@ -10,17 +10,17 @@ lang: en
 scenario: "A team maps patient flow superbly in January. By June the constraint has moved to pharmacy, but improvement funds still target the old bottleneck."
 question: "Which missing discipline explains this?"
 options:
-  - { id: a, text: "Mapping was unnecessary" }
-  - { id: b, text: "Value stream management: ongoing review of flow metrics and adjustment as constraints migrate" }
-  - { id: c, text: "Maps should be redrawn only every five years" }
-  - { id: d, text: "Constraints never move" }
-answer: [b]
+  - { id: a, text: "Constraints never move" }
+  - { id: b, text: "Maps should be redrawn only every five years" }
+  - { id: c, text: "Value stream management: ongoing review of flow metrics and adjustment as constraints migrate" }
+  - { id: d, text: "Mapping was unnecessary" }
+answer: [c]
 explanation:
   correct: "Management keeps the stream reviewed and rebalanced. Mapping alone goes stale as demand and capacity shift."
   wrong:
-    a: "The January map was valuable. Its misuse was the failure to manage from it."
-    c: "Review cadence should match how fast flow changes, typically far more often than years."
-    d: "Moving constraints are normal. Management exists for exactly that."
+    a: "Moving constraints are normal. Management exists for exactly that."
+    b: "Review cadence should match how fast flow changes, typically far more often than years."
+    d: "The January map was valuable. Its misuse was the failure to manage from it."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

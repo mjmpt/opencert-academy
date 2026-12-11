@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quel service Azure doit exécuter le script ?
 options:
-  - { id: a, text: "Azure Functions" }
-  - { id: b, text: "Une machine virtuelle qui s'exécute toute la journée" }
-  - { id: c, text: "Azure Virtual Machine Scale Sets" }
-  - { id: d, text: "Azure ExpressRoute" }
+  - { id: a, text: "Azure Virtual Machine Scale Sets" }
+  - { id: b, text: "Azure Functions" }
+  - { id: c, text: "Azure ExpressRoute" }
+  - { id: d, text: "Une machine virtuelle qui s'exécute toute la journée" }
 explanation:
   correct: >
     Azure Functions est un service de calcul sans serveur (serverless). Le code s'exécute en réaction à un événement, tel qu'un nouveau blob, et sur le plan de consommation, vous payez pour les exécutions plutôt que pour des serveurs inactifs.
   wrong:
-    b: Une machine virtuelle qui s'exécute toute la journée facture la puissance de calcul même lorsqu'aucun formulaire n'arrive.
-    c: Les groupes de machines virtuelles identiques ajoutent et suppriment des machines virtuelles, mais il y a toujours au moins une machine virtuelle à payer et à gérer.
-    d: ExpressRoute est une connexion réseau privée, et non un environnement d'exécution de code.
+    a: Les groupes de machines virtuelles identiques ajoutent et suppriment des machines virtuelles, mais il y a toujours au moins une machine virtuelle à payer et à gérer.
+    c: ExpressRoute est une connexion réseau privée, et non un environnement d'exécution de code.
+    d: Une machine virtuelle qui s'exécute toute la journée facture la puissance de calcul même lorsqu'aucun formulaire n'arrive.

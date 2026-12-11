@@ -10,16 +10,16 @@ lang: en
 scenario: "Short Service names fail in one namespace while FQDNs work everywhere."
 question: "Which resolution element differs?"
 options:
-  - { id: a, text: "CoreDNS zone data" }
-  - { id: b, text: "Pod search domains and ndots expansion from resolv.conf templates" }
-  - { id: c, text: "StorageClass default annotations" }
+  - { id: a, text: "Pod search domains and ndots expansion from resolv.conf templates" }
+  - { id: b, text: "StorageClass default annotations" }
+  - { id: c, text: "CoreDNS zone data" }
   - { id: d, text: "Ingress rule hosts" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Short names expand through per-pod search domains varying by namespace, while FQDNs bypass that expansion."
   wrong:
-    a: "Zone data serves both forms when names are fully qualified."
-    c: "Storage annotations do not participate in name expansion."
+    b: "Storage annotations do not participate in name expansion."
+    c: "Zone data serves both forms when names are fully qualified."
     d: "Ingress hosts are edge routing, not pod resolver search behaviour."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/service/

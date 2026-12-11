@@ -4,13 +4,13 @@ lang: ar
 scenario: "تحتاج وكالة اتحادية أمريكية إلى بيئة Azure يديرها أفراد أمريكيون تم فحصهم ومعزولة عن السحابة العامة."
 question: "ما الذي يجب أن تستخدمه؟"
 options:
-  - { id: a, text: "زوج مناطق في الولايات المتحدة" }
-  - { id: b, text: "منطقة توفر" }
+  - { id: a, text: "Azure Government" }
+  - { id: b, text: "زوج مناطق في الولايات المتحدة" }
   - { id: c, text: "Azure المُدارة بواسطة 21Vianet" }
-  - { id: d, text: "Azure Government" }
+  - { id: d, text: "منطقة توفر" }
 explanation:
   correct: "Azure Government هي سحابة سيادية لوكالات الحكومة الأمريكية وشركائها."
   wrong:
-    a: "لا تزال سحابة Azure العامة."
-    b: "داخل منطقة عامة."
+    b: "لا تزال سحابة Azure العامة."
     c: "للصين."
+    d: "داخل منطقة عامة."

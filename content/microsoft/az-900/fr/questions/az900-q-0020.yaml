@@ -7,13 +7,13 @@ question: >
   Où l'équipe doit-elle regarder en premier ?
 options:
   - { id: a, text: "Azure Service Health" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Le calculateur de prix Azure" }
+  - { id: b, text: "Le calculateur de prix Azure" }
+  - { id: c, text: "Azure Advisor" }
   - { id: d, text: "La conformité Azure Policy" }
 explanation:
   correct: >
     Azure Service Health offre une vue personnalisée des incidents de service, de la maintenance planifiée et des avis de santé pour les services et les régions que vous utilisez, et peut envoyer des alertes.
   wrong:
-    b: Advisor fournit des recommandations de bonnes pratiques, et non le statut des incidents en direct.
-    c: Le calculateur de prix estime les coûts. Il ne contient aucune information sur la santé des services.
+    b: Le calculateur de prix estime les coûts. Il ne contient aucune information sur la santé des services.
+    c: Advisor fournit des recommandations de bonnes pratiques, et non le statut des incidents en direct.
     d: La conformité des stratégies montre quelles ressources enfreignent vos règles, et non les pannes d'Azure.

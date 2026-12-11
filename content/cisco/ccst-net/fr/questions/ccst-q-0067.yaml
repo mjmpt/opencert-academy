@@ -4,13 +4,13 @@ lang: fr
 scenario: "La navigation web sortante fonctionne. L'envoi direct de courrier depuis un poste de travail vers Internet sur le port 25 échoue. La soumission de courrier interne fonctionne."
 question: "Quel comportement de pare-feu explique le mieux cette différence ?"
 options:
-  - { id: a, text: "Le port TCP 25 sortant est refusé tandis que les ports web autorisés passent" }
-  - { id: b, text: "Tout le trafic sortant est refusé" }
-  - { id: c, text: "Des règles entrantes bloquent les réponses au poste de travail" }
-  - { id: d, text: "Le port DNS 53 est le service de messagerie" }
+  - { id: a, text: "Des règles entrantes bloquent les réponses au poste de travail" }
+  - { id: b, text: "Le port DNS 53 est le service de messagerie" }
+  - { id: c, text: "Tout le trafic sortant est refusé" }
+  - { id: d, text: "Le port TCP 25 sortant est refusé tandis que les ports web autorisés passent" }
 explanation:
   correct: "Une politique de ports spécifique au service autorise les flux de navigation tout en refusant la sortie SMTP directe depuis les postes de travail."
   wrong:
-    b: "Le bon fonctionnement de la navigation contredit un refus sortant total."
-    c: "Les réponses dynamiques aux flux sortants autorisés sont gérées par l'état de session."
-    d: "DNS utilise le port 53 pour la résolution de noms, et non pour la soumission de courrier des postes telle que décrite."
+    a: "Les réponses dynamiques aux flux sortants autorisés sont gérées par l'état de session."
+    b: "DNS utilise le port 53 pour la résolution de noms, et non pour la soumission de courrier des postes telle que décrite."
+    c: "Le bon fonctionnement de la navigation contredit un refus sortant total."

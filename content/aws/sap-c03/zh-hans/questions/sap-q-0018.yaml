@@ -5,12 +5,12 @@ scenario: "工厂运维和办公室员工需要 AWS 账户一次登录带 MFA，
 question: "哪身份设计正确？"
 options:
   - { id: a, text: "每人每账户建 IAM 用户，密钥存工厂服务器" }
-  - { id: b, text: "人员经连企业提供商 IAM Identity Center 联合，工厂应用给 IAM 角色临时凭证" }
-  - { id: c, text: "账户根凭证共享工厂运维人员" }
-  - { id: d, text: "工厂账户停 MFA，因为网络私有" }
+  - { id: b, text: "工厂账户停 MFA，因为网络私有" }
+  - { id: c, text: "人员经连企业提供商 IAM Identity Center 联合，工厂应用给 IAM 角色临时凭证" }
+  - { id: d, text: "账户根凭证共享工厂运维人员" }
 explanation:
   correct: "Identity Center 联合给中心 MFA 后备人员访问，工作负载角色在本地无长期密钥提供临时凭证。"
   wrong:
     a: "逐账户密钥倍增凭证蔓延和泄漏风险。"
-    c: "根共享毁坏问责并授无限制访问。"
-    d: "私有网络不替代人员访问 MFA。"
+    b: "私有网络不替代人员访问 MFA。"
+    d: "根共享毁坏问责并授无限制访问。"

@@ -11,16 +11,16 @@ scenario: "A trainee must identify documents uniquely in reports and audit trail
 question: "Which elements identify every FI document uniquely?"
 options:
   - { id: a, text: "Document number, company code, and fiscal year" }
-  - { id: b, text: "Posting date, amount, and vendor number" }
+  - { id: b, text: "Header text, reference, and currency" }
   - { id: c, text: "Document type, user ID, and terminal" }
-  - { id: d, text: "Header text, reference, and currency" }
+  - { id: d, text: "Posting date, amount, and vendor number" }
 answer: [a]
 explanation:
   correct: "Documents are uniquely identified by document number, company code, and fiscal year in the document principle."
   wrong:
-    b: "Amounts and partners describe content without forming identity keys."
+    b: "Header texts are free fields, not identity components."
     c: "Users and terminals are processing metadata."
-    d: "Header texts are free fields, not identity components."
+    d: "Amounts and partners describe content without forming identity keys."
 sources:
   - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting
     title: "Explaining Document Types in FI (SAP Learning)"

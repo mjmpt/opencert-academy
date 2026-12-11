@@ -10,16 +10,16 @@ scenario: "A run time sized block is allocated in a report routine."
 question: "Which release form correctly matches int* block = new int[count];?"
 options:
   - { id: a, text: "delete block;" }
-  - { id: b, text: "delete[] block;" }
-  - { id: c, text: "delete block[0];" }
-  - { id: d, text: "No release is needed for arrays" }
-answer: [b]
+  - { id: b, text: "No release is needed for arrays" }
+  - { id: c, text: "delete[] block;" }
+  - { id: d, text: "delete block[0];" }
+answer: [c]
 explanation:
   correct: "Array allocation with new[] pairs with delete[] so every element and the block storage are released correctly."
   wrong:
     a: "Scalar delete matches a scalar allocation; an array allocation requires the array form."
-    c: "Delete expressions take a pointer value, not a subscripted element spelling of that form."
-    d: "Dynamic storage stays allocated until a matching delete form releases it or the program ends."
+    b: "Dynamic storage stays allocated until a matching delete form releases it or the program ends."
+    d: "Delete expressions take a pointer value, not a subscripted element spelling of that form."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"

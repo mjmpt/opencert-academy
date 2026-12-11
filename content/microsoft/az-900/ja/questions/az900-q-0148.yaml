@@ -5,12 +5,12 @@ scenario: "リソースは2つのEUリージョンでのみ作成可能とし、
 question: "何を使用すべきですか。"
 options:
   - { id: a, text: "CanNotDeleteロック" }
-  - { id: b, text: "タグ" }
-  - { id: c, text: "許可された場所の定義とDeny効果を持つAzure Policy" }
-  - { id: d, text: "Azure RBAC Readerロール" }
+  - { id: b, text: "Azure RBAC Readerロール" }
+  - { id: c, text: "タグ" }
+  - { id: d, text: "許可された場所の定義とDeny効果を持つAzure Policy" }
 explanation:
   correct: "Azure Policyは、許可された場所などのルールに違反するリソースの作成を拒否できます。"
   wrong:
     a: "削除のみを防止します。"
-    b: "ブロックは行いません。"
-    d: "リージョンだけでなくすべての変更をブロックします。"
+    b: "リージョンだけでなくすべての変更をブロックします。"
+    c: "ブロックは行いません。"

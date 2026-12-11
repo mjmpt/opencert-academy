@@ -9,17 +9,17 @@ lang: en
 scenario: "A CISO wants a score of the Azure security posture with prioritized recommendations."
 question: "Which service provides this?"
 options:
-  - { id: a, text: "Azure Service Health" }
-  - { id: b, text: "Azure Monitor alerts" }
-  - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Migrate" }
-answer: [c]
+  - { id: a, text: "Azure Monitor alerts" }
+  - { id: b, text: "Microsoft Defender for Cloud" }
+  - { id: c, text: "Azure Migrate" }
+  - { id: d, text: "Azure Service Health" }
+answer: [b]
 explanation:
   correct: "Defender for Cloud shows a secure score and security recommendations."
   wrong:
-    a: "Platform health."
-    b: "Metric and log alerts."
-    d: "Migration."
+    a: "Metric and log alerts."
+    c: "Migration."
+    d: "Platform health."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
     title: "What is Microsoft Defender for Cloud? (Microsoft Learn)"

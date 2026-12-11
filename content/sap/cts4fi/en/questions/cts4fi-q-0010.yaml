@@ -11,16 +11,16 @@ scenario: "A company exists across two company codes for presentation reasons on
 question: "What principle does that exception illustrate?"
 options:
   - { id: a, text: "Company codes may be created per department freely" }
-  - { id: b, text: "The rule is one code per legally independent company, exceptions are presentational and rare" }
-  - { id: c, text: "Consolidation requires one code per legal entity always without exception" }
-  - { id: d, text: "Charts of accounts decide legal independence" }
-answer: [b]
+  - { id: b, text: "Consolidation requires one code per legal entity always without exception" }
+  - { id: c, text: "Charts of accounts decide legal independence" }
+  - { id: d, text: "The rule is one code per legally independent company, exceptions are presentational and rare" }
+answer: [d]
 explanation:
   correct: "Legal independence normally defines company codes, with rare presentational splits documented as exceptions."
   wrong:
     a: "Department codes fragment legal reporting required as one unit."
-    c: "Absolute statements ignore documented rare exceptions."
-    d: "Charts serve accounting structure, legal form decides units."
+    b: "Absolute statements ignore documented rare exceptions."
+    c: "Charts serve accounting structure, legal form decides units."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
     title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"

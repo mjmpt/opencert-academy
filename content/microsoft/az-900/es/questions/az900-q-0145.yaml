@@ -4,13 +4,13 @@ lang: es
 scenario: "Se fija una etiqueta CostCenter=4410 en un grupo de recursos, pero sus VMs no muestran la etiqueta."
 question: "¿Por qué?"
 options:
-  - { id: a, text: "Los recursos no heredan las etiquetas automáticamente" }
-  - { id: b, text: "Las VMs no pueden tener etiquetas" }
+  - { id: a, text: "Las VMs no pueden tener etiquetas" }
+  - { id: b, text: "Los recursos no heredan las etiquetas automáticamente" }
   - { id: c, text: "Las etiquetas solo funcionan en las suscripciones" }
   - { id: d, text: "El valor de la etiqueta debe ser texto, no números" }
 explanation:
   correct: "Las etiquetas no se heredan por defecto; Azure Policy puede agregarlas o hacer que se hereden."
   wrong:
-    b: "Sí pueden."
+    a: "Sí pueden."
     c: "También funcionan en recursos y grupos."
     d: "Los números están bien."

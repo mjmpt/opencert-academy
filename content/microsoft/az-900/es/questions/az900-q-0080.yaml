@@ -5,12 +5,12 @@ scenario: "Un administrador quiere desplegar y administrar recursos desde el por
 question: "¿Qué beneficio de la nube es este?"
 options:
   - { id: a, text: "Capacidad de administración" }
-  - { id: b, text: "Confiabilidad" }
+  - { id: b, text: "Escalabilidad" }
   - { id: c, text: "Previsibilidad" }
-  - { id: d, text: "Escalabilidad" }
+  - { id: d, text: "Confiabilidad" }
 explanation:
   correct: "La capacidad de administración cubre la administración de la nube (escalado, monitoreo, plantillas) y la administración en la nube (portal, CLI, APIs)."
   wrong:
-    b: "Trata de la recuperación ante fallas."
+    b: "Trata de la capacidad."
     c: "Trata del pronóstico."
-    d: "Trata de la capacidad."
+    d: "Trata de la recuperación ante fallas."

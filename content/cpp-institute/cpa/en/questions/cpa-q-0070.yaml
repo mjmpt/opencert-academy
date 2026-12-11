@@ -9,17 +9,17 @@ lang: en
 scenario: "An object-like macro holds a literal used in an initialisation."
 question: "What value does base hold after int base = BASE_VALUE; when BASE_VALUE is defined as 40?"
 options:
-  - { id: a, text: "The macro variable value at run time" }
-  - { id: b, text: "40" }
-  - { id: c, text: "An uninitialised value" }
-  - { id: d, text: "A compile error for the unknown name" }
-answer: [b]
+  - { id: a, text: "A compile error for the unknown name" }
+  - { id: b, text: "An uninitialised value" }
+  - { id: c, text: "The macro variable value at run time" }
+  - { id: d, text: "40" }
+answer: [d]
 explanation:
   correct: "Textual replacement gives the literal 40 in the declaration, so base initialises to 40."
   wrong:
-    a: "Macros do not exist as run time variables; the token sequence 40 replaces the name before parsing."
-    c: "The replaced literal initialises base deterministically."
-    d: "The macro name is replaced during preprocessing, so no unknown identifier reaches the compiler."
+    a: "The macro name is replaced during preprocessing, so no unknown identifier reaches the compiler."
+    b: "The replaced literal initialises base deterministically."
+    c: "Macros do not exist as run time variables; the token sequence 40 replaces the name before parsing."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/preprocessor/preprocessor-directives
     title: "Preprocessor directives (Microsoft Learn)"

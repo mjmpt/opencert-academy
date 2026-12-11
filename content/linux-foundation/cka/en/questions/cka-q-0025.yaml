@@ -10,16 +10,16 @@ lang: en
 scenario: "Pods must never drop below three available during an image rollout."
 question: "Which strategy fields express that intent?"
 options:
-  - { id: a, text: "maxSurge 0 with maxUnavailable 3" }
+  - { id: a, text: "Recreate type with three replicas" }
   - { id: b, text: "maxUnavailable 0 with maxSurge controlling extra pods above desired" }
-  - { id: c, text: "Recreate type with three replicas" }
+  - { id: c, text: "maxSurge 0 with maxUnavailable 3" }
   - { id: d, text: "Deleting the readiness probe during rollout" }
 answer: [b]
 explanation:
   correct: "maxUnavailable 0 guarantees availability while surge pods are added and proven ready before old pods retire."
   wrong:
-    a: "maxUnavailable 3 allows all desired pods down during rollout."
-    c: "Recreate stops all old pods before starting new ones."
+    a: "Recreate stops all old pods before starting new ones."
+    c: "maxUnavailable 3 allows all desired pods down during rollout."
     d: "Removing readiness removes the gate that protects availability."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/

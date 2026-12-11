@@ -10,17 +10,17 @@ lang: en
 scenario: "A server must reboot at 02:00 after warning logged-in users at 01:45."
 question: "Which command pair schedules and can cancel the reboot?"
 options:
-  - { id: a, text: "shutdown -h +15 then shutdown -c to cancel" }
-  - { id: b, text: "systemctl reboot now then systemctl poweroff" }
-  - { id: c, text: "init 0 then init 6" }
-  - { id: d, text: "kill -9 1" }
-answer: [a]
+  - { id: a, text: "init 0 then init 6" }
+  - { id: b, text: "shutdown -h +15 then shutdown -c to cancel" }
+  - { id: c, text: "kill -9 1" }
+  - { id: d, text: "systemctl reboot now then systemctl poweroff" }
+answer: [b]
 explanation:
   correct: "shutdown -h +15 warns users and schedules poweroff, and shutdown -c cancels it. Coordinated transitions protect filesystems."
   wrong:
-    b: "Immediate reboot gives no warning window."
-    c: "init 0 powers off and init 6 reboots as separate immediate actions, not a scheduled warned pair."
-    d: "Killing PID 1 is destructive and not a shutdown method."
+    a: "init 0 powers off and init 6 reboots as separate immediate actions, not a scheduled warned pair."
+    c: "Killing PID 1 is destructive and not a shutdown method."
+    d: "Immediate reboot gives no warning window."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
     title: "systemctl manual page (man7.org)"

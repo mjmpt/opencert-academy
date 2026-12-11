@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-7.3]
 lang: en
 title: "Mobile device management and administration"
-summary: "['Mobile fleets need enrolment, ownership models, policy baselines and lifecycle control.', 'Container separation protects organisational data on personal devices used for work.', 'Encryption, passcodes and remote wipe address loss, while app controls limit data leakage.', 'Network access for mobile devices needs certificate authentication and scoped reachability.', 'Leaver and role change processes must remove organisational access promptly.']"
+summary: "Mobile fleets need enrolment, ownership models, policy baselines and lifecycle control. Container separation protects organisational data on personal devices used for work. Encryption, passcodes and remote wipe address loss, while app controls limit data leakage. Network access for mobile devices needs certificate authentication and scoped reachability. Leaver and role change processes must remove organisational access promptly."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/124/r2/final

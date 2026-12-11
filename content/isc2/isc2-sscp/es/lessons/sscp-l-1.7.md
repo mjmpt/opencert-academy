@@ -3,7 +3,7 @@ id: sscp-l-1.7
 exam: isc2-sscp
 lang: es
 title: "Programas de concienciación y capacitación en seguridad"
-summary: "['La concienciación llega a todo el personal con mensajes breves esenciales, mientras la capacitación desarrolla habilidades laborales.', 'La resistencia al phishing mejora con vías de notificación y práctica, no con culpas tras un clic.', 'Los programas apuntan a los riesgos que cada rol enfrenta en realidad y se repiten en dosis pequeñas.', 'Las métricas siguen la tasa de notificación, la finalización y los errores repetidos, no solo la asistencia.', 'Las incorporaciones, salidas y cambios de rol activan actualizaciones oportunas de capacitación y acceso.']"
+summary: "La concienciación llega a todo el personal con mensajes breves esenciales, mientras la capacitación desarrolla habilidades laborales. La resistencia al phishing mejora con vías de notificación y práctica, no con culpas tras un clic. Los programas apuntan a los riesgos que cada rol enfrenta en realidad y se repiten en dosis pequeñas. Las métricas siguen la tasa de notificación, la finalización y los errores repetidos, no solo la asistencia. Las incorporaciones, salidas y cambios de rol activan actualizaciones oportunas de capacitación y acceso."
 ---
 
 ## Escenario

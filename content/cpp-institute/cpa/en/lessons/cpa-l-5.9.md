@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-5.9]
 lang: en
 title: "Namespaces, aliases, anonymous namespaces and scope resolution"
-summary: "['A namespace groups related names and prevents collisions between libraries.', 'Qualified names with :: reach members without any using directive.', 'A using declaration imports one name, a using directive imports many.', 'A namespace alias shortens a long qualified name in code.', 'An anonymous namespace gives internal linkage within one translation unit.']"
+summary: "A namespace groups related names and prevents collisions between libraries. Qualified names with :: reach members without any using directive. A using declaration imports one name, a using directive imports many. A namespace alias shortens a long qualified name in code. An anonymous namespace gives internal linkage within one translation unit."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

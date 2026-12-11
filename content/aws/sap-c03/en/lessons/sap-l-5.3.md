@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-5.3]
 lang: en
 title: "Design observability and monitoring solutions: metrics, logs, traces and SLOs"
-summary: "['Symptoms beat infrastructure vitals for paging.', 'Logs must survive the instances that produced them.', 'Traces locate the dependency that metrics only suspect.', 'Error budgets convert reliability into a release governor.', 'Observability signals are priced architecture like any workload.']"
+summary: "Symptoms beat infrastructure vitals for paging. Logs must survive the instances that produced them. Traces locate the dependency that metrics only suspect. Error budgets convert reliability into a release governor. Observability signals are priced architecture like any workload."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html

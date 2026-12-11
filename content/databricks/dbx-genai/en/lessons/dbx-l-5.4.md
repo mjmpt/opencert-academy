@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-5.4]
 lang: en
 title: "Recommending alternatives for problematic text in a GenAI data source"
-summary: "['Problem class determines the mitigation alternative.', 'Replacement preserves coverage where deletion would starve answers.', 'Redaction and filtering happen before chunking, with audit trails.', 'Owners approve replacements and accept residual risks per class.', 'Exclusion is the honest recommendation for unsalvageable sources.']"
+summary: "Problem class determines the mitigation alternative. Replacement preserves coverage where deletion would starve answers. Redaction and filtering happen before chunking, with audit trails. Owners approve replacements and accept residual risks per class. Exclusion is the honest recommendation for unsalvageable sources."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag

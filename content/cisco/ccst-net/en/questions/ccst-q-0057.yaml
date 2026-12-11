@@ -9,15 +9,15 @@ lang: en
 scenario: "A stall investigation needs evidence a second analyst can reopen and verify next week."
 question: "Which two practices preserve evidential value? (Choose two.)"
 options:
-  - { id: a, text: "Save the capture file with interface, time, filters, and user action recorded" }
-  - { id: b, text: "Reproduce the original failing action inside the capture window" }
-  - { id: c, text: "Send only a verbal summary of packet counts" }
+  - { id: a, text: "Send only a verbal summary of packet counts" }
+  - { id: b, text: "Save the capture file with interface, time, filters, and user action recorded" }
+  - { id: c, text: "Reproduce the original failing action inside the capture window" }
   - { id: d, text: "Keep the capture only on a personal drive" }
-answer: [a, b]
+answer: [b, c]
 explanation:
   correct: "Saved files with context and reproduced faults allow independent refiltering and verification."
   wrong:
-    c: "Verbal summaries cannot be refiltered or audited."
+    a: "Verbal summaries cannot be refiltered or audited."
     d: "Personal storage breaks evidence handling and retention policy."
 sources:
   - url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html

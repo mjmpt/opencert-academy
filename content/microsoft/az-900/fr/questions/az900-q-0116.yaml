@@ -4,13 +4,13 @@ lang: fr
 scenario: "Les journaux d'audit doivent être conservés pendant sept ans et ne sont presque jamais lus ; un délai de plusieurs heures est acceptable lorsqu'ils le sont."
 question: "Quel niveau d'accès offre le coût de stockage le plus bas ?"
 options:
-  - { id: a, text: "Hot (Accès chaud)" }
-  - { id: b, text: "Archive" }
+  - { id: a, text: "Premium" }
+  - { id: b, text: "Hot (Accès chaud)" }
   - { id: c, text: "Cool (Accès frais)" }
-  - { id: d, text: "Premium" }
+  - { id: d, text: "Archive" }
 explanation:
   correct: "Le niveau Archive présente le coût de stockage le plus bas, mais il est hors ligne et nécessite une réhydratation."
   wrong:
-    a: "Coût de stockage le plus élevé."
+    a: "Pour les performances."
+    b: "Coût de stockage le plus élevé."
     c: "Moins cher que le niveau chaud, mais pas le moins cher."
-    d: "Pour les performances."

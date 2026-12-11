@@ -4,13 +4,13 @@ lang: id
 scenario: "Dua VM yang identik berjalan di region Azure yang berbeda dan memiliki biaya yang berbeda."
 question: "Faktor biaya manakah yang menjelaskan hal ini?"
 options:
-  - { id: a, text: "Geografi (region)" }
+  - { id: a, text: "Resource locks" }
   - { id: b, text: "Tag" }
-  - { id: c, text: "Resource locks" }
+  - { id: c, text: "Geografi (region)" }
   - { id: d, text: "Management groups" }
 explanation:
   correct: "Harga bervariasi menurut region karena biaya lokal dan faktor lainnya."
   wrong:
+    a: "Tidak ada efek biaya."
     b: "Label tidak mengubah harga."
-    c: "Tidak ada efek biaya."
     d: "Organisasi saja."

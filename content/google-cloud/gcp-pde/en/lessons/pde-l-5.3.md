@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-5.3]
 lang: en
 title: "Organizing workloads by business requirements: priorities, SLAs and quotas"
-summary: "['Consequence classes define service levels before tools are chosen.', 'Reservations isolate deadline work from exploratory bursts.', 'Calendars move deferrable load away from business peaks.', 'Quotas bound each class so contention stays contained.', 'Cost attribution keeps critical labels honest over time.']"
+summary: "Consequence classes define service levels before tools are chosen. Reservations isolate deadline work from exploratory bursts. Calendars move deferrable load away from business peaks. Quotas bound each class so contention stays contained. Cost attribution keeps critical labels honest over time."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/bigquery/docs/slots

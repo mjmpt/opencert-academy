@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-6.8]
 lang: en
 title: "AI Gateway tracking in depth: usage questions, payload questions, and limits"
-summary: "['Usage, payload, and limit questions need different gateway evidence.', 'Attribution reviews slice by service, caller, cause, and time.', 'Payload reviews are bounded, governed, and defect labelled.', 'Limit reviews use peak windows, never weekly averages.', 'Every finding leaves with an owner and a named lever.']"
+summary: "Usage, payload, and limit questions need different gateway evidence. Attribution reviews slice by service, caller, cause, and time. Payload reviews are bounded, governed, and defect labelled. Limit reviews use peak windows, never weekly averages. Every finding leaves with an owner and a named lever."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/ai-gateway/configure-ai-gateway-endpoints

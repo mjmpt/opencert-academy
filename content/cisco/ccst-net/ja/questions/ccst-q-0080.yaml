@@ -4,13 +4,13 @@ lang: ja
 scenario: "Windows のサポート対応において、接続中の Wi-Fi ネットワーク、周波数帯、チャネル、および信号強度の確認が必要です。"
 question: "空欄に無線インターフェイスの詳細を表示する Windows コマンドを入力してください: ____"
 options:
-  - { id: a, text: "netsh wlan show interfaces" }
+  - { id: a, text: "nslookup" }
   - { id: b, text: "ipconfig" }
-  - { id: c, text: "arp -a" }
-  - { id: d, text: "nslookup" }
+  - { id: c, text: "netsh wlan show interfaces" }
+  - { id: d, text: "arp -a" }
 explanation:
   correct: "`netsh wlan show interfaces` は、接続中のネットワーク、周波数帯、チャネル、信号強度、および通信速度を報告します。"
   wrong:
+    a: "`nslookup` は DNS サーバーへ照会を行います。"
     b: "`ipconfig` は無線ラジオの詳細ではなく、IP アドレスやゲートウェイを表示します。"
-    c: "`arp -a` はネイバーのアドレス マッピングを一覧表示します。"
-    d: "`nslookup` は DNS サーバーへ照会を行います。"
+    d: "`arp -a` はネイバーのアドレス マッピングを一覧表示します。"

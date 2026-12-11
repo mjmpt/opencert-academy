@@ -4,13 +4,13 @@ lang: it
 scenario: "Un provider compra un modello più forte e dichiara alta la sua maturità AI. Il personale manca ancora di regole sui dati, abitudini di revisione o misure di qualità per l'output AI."
 question: "Perché l'affermazione di maturità è errata?"
 options:
-  - { id: a, text: "La maturità si misura dal prezzo del modello" }
-  - { id: b, text: "La maturità AI riguarda l'uso organizzativo governato, misurato e di routine. Il solo strumentario non la stabilisce" }
-  - { id: c, text: "La maturità si applica solo ai fornitori" }
-  - { id: d, text: "L'uso di routine abbassa la maturità" }
+  - { id: a, text: "L'uso di routine abbassa la maturità" }
+  - { id: b, text: "La maturità si misura dal prezzo del modello" }
+  - { id: c, text: "La maturità AI riguarda l'uso organizzativo governato, misurato e di routine. Il solo strumentario non la stabilisce" }
+  - { id: d, text: "La maturità si applica solo ai fornitori" }
 explanation:
   correct: "La maturità descrive capacità organizzative: standard, competenze, misure e proprietà intorno all'uso dell'AI. Un acquisto di modello non cambia nessuno di questi da solo."
   wrong:
-    a: "La spesa misura l'approvvigionamento, non la maturità di capacità."
-    c: "Provider e consumatori mostrano entrambi maturità nel modo in cui usano l'AI."
-    d: "L'uso di routine governato è la sostanza della maturità più alta."
+    a: "L'uso di routine governato è la sostanza della maturità più alta."
+    b: "La spesa misura l'approvvigionamento, non la maturità di capacità."
+    d: "Provider e consumatori mostrano entrambi maturità nel modo in cui usano l'AI."

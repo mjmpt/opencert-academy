@@ -7,13 +7,13 @@ question: >
   Quel service fournit cela ?
 options:
   - { id: a, text: "Microsoft Defender for Cloud" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Azure Service Health" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Microsoft Purview" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: >
     Defender for Cloud évalue la posture de sécurité, fournit un score de sécurité avec des recommandations et protège les charges de travail dans Azure, sur site et dans d'autres clouds tels qu'AWS et Google Cloud.
   wrong:
-    b: Advisor fournit des recommandations, y compris certaines sur la sécurité, mais il couvre les ressources Azure et ne propose pas de score de sécurité multicloud.
-    c: Service Health signale les incidents Azure et la maintenance, et non votre posture de sécurité.
-    d: Purview gouverne et protège les données (classification et prévention des pertes de données), et non la sécurité des charges de travail.
+    b: Purview gouverne et protège les données (classification et prévention des pertes de données), et non la sécurité des charges de travail.
+    c: Advisor fournit des recommandations, y compris certaines sur la sécurité, mais il couvre les ressources Azure et ne propose pas de score de sécurité multicloud.
+    d: Service Health signale les incidents Azure et la maintenance, et non votre posture de sécurité.

@@ -9,17 +9,17 @@ lang: en
 scenario: "Operators manually patch fleets, rotate certificates and collect diagnostics through laptop scripts. Each incident depends on who is on call."
 question: "Which automation pattern standardises these known operations?"
 options:
-  - { id: a, text: "Systems Manager Automation runbook documents with scoped roles, approvals, target tags and versioned execution across fleets" }
-  - { id: b, text: "Shared administrator scripts emailed monthly" }
-  - { id: c, text: "Console clicking recorded as video training" }
-  - { id: d, text: "Manual ticket checklists with no execution evidence" }
-answer: [a]
+  - { id: a, text: "Manual ticket checklists with no execution evidence" }
+  - { id: b, text: "Systems Manager Automation runbook documents with scoped roles, approvals, target tags and versioned execution across fleets" }
+  - { id: c, text: "Shared administrator scripts emailed monthly" }
+  - { id: d, text: "Console clicking recorded as video training" }
+answer: [b]
 explanation:
   correct: "Automation documents encode reviewed steps with scoped execution roles and audit history, replacing person dependent scripts with repeatable operations."
   wrong:
-    b: "Emailed scripts lack grounding, scoping, approval and audit discipline."
-    c: "Recorded clicking does not execute reliably across fleets or accounts."
-    d: "Checklists without execution still depend on improvisation under pressure."
+    a: "Checklists without execution still depend on improvisation under pressure."
+    c: "Emailed scripts lack grounding, scoping, approval and audit discipline."
+    d: "Recorded clicking does not execute reliably across fleets or accounts."
 sources:
   - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
     title: "AWS Systems Manager Automation (AWS)"

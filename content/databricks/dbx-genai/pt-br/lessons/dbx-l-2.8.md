@@ -3,7 +3,7 @@ id: dbx-l-2.8
 exam: dbx-genai
 lang: pt-br
 title: "O papel da reclassificação na recuperação da informação"
-summary: "['A recuperação de primeiro estágio otimiza recall em escala de corpus.', 'A reclassificação pontua consulta e trecho juntos para melhorar posições do topo.', 'A profundidade dos candidatos limita o que a reclassificação pode alcançar.', 'A profundidade final controla o orçamento de prompt após a reclassificação.', 'A reclassificação não pode inventar evidência que o primeiro estágio nunca retornou.']"
+summary: "A recuperação de primeiro estágio otimiza recall em escala de corpus. A reclassificação pontua consulta e trecho juntos para melhorar posições do topo. A profundidade dos candidatos limita o que a reclassificação pode alcançar. A profundidade final controla o orçamento de prompt após a reclassificação. A reclassificação não pode inventar evidência que o primeiro estágio nunca retornou."
 ---
 ## Cenário
 

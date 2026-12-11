@@ -6,11 +6,11 @@ question: "Wie sollte diese Governance charakterisiert werden?"
 options:
   - { id: a, text: "Als Blockierer ohne Rolle im Wertsystem" }
   - { id: b, text: "Als ermöglichende Governance: Klare Schwellen und Belege lassen Arbeit sicher mit Geschwindigkeit innerhalb des vereinbarten Risikoappetits fortfahren" }
-  - { id: c, text: "Als entfernte Governance, da kein Mensch jeden Brief berührte" }
-  - { id: d, text: "Als Leitprinzip" }
+  - { id: c, text: "Als Leitprinzip" }
+  - { id: d, text: "Als entfernte Governance, da kein Mensch jeden Brief berührte" }
 explanation:
   correct: "Governance ermöglicht, indem sie die Bedingungen setzt, unter denen Arbeit fortfährt. Schwellen plus Stichproben ersetzen die Genehmigung pro Vorgang durch kontrollierte Autonomie."
   wrong:
     a: "Governance, die gangbare Leitplanken setzt, schafft Geschwindigkeit mit Sicherheit. Blockieren ist ein Gestaltungsfehler und nicht das Konzept."
-    c: "Stichproben und Schwellen sind Governance in Tätigkeit. Das Fehlen einer Berührung pro Vorgang ist die Gestaltung in Wirkung."
-    d: "Prinzipien leiten das Urteil. Governance formalisiert Politiken und Schwellen."
+    c: "Prinzipien leiten das Urteil. Governance formalisiert Politiken und Schwellen."
+    d: "Stichproben und Schwellen sind Governance in Tätigkeit. Das Fehlen einer Berührung pro Vorgang ist die Gestaltung in Wirkung."

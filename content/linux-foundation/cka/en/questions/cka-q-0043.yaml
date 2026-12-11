@@ -10,19 +10,19 @@ lang: en
 scenario: "A container needs a quarter core of CPU."
 question: "Which YAML form expresses 250 milliCPU?"
 options:
-  - { id: a, text: "cpu: \"250m\"" }
-  - { id: b, text: "cpu: 250" }
-  - { id: c, text: "cpu: 0.25m" }
-  - { id: d, text: "cpu: 250M" }
-answer: [a]
+  - { id: a, text: "cpu: 250" }
+  - { id: b, text: "cpu: \"250m\"" }
+  - { id: c, text: "cpu: 250M" }
+  - { id: d, text: "cpu: 0.25m" }
+answer: [b]
 accept:
   - "cpu: \"250m\""
 explanation:
   correct: "MilliCPU suffix m expresses thousandths of a core, so 250m is a quarter core request."
   wrong:
-    b: "Bare 250 means 250 whole cores, a scheduling impossibility in this scenario."
-    c: "0.25m means 0.25 milliCPU, effectively nothing."
-    d: "Capital M is not the milliCPU suffix in Kubernetes quantities."
+    a: "Bare 250 means 250 whole cores, a scheduling impossibility in this scenario."
+    c: "Capital M is not the milliCPU suffix in Kubernetes quantities."
+    d: "0.25m means 0.25 milliCPU, effectively nothing."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"

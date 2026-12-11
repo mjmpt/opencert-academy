@@ -5,12 +5,12 @@ scenario: "La exposición pública de un bucket S3 sensible llegó a producción
 question: "¿Qué control preventivo vuelve la exposición pública inalcanzable por defecto?"
 options:
   - { id: a, text: "S3 Block Public Access a nivel de cuenta aplicado mediante la línea base, con denegaciones SCP ante debilitarlo" }
-  - { id: b, text: "Una revisión mensual de políticas de buckets por el equipo de seguridad" }
-  - { id: c, text: "Requester pays en el bucket" }
+  - { id: b, text: "Requester pays en el bucket" }
+  - { id: c, text: "Una revisión mensual de políticas de buckets por el equipo de seguridad" }
   - { id: d, text: "Versionado activado en el bucket" }
 explanation:
   correct: "Block Public Access a nivel de cuenta anula las rutas de políticas públicas, y las barandillas impiden que los equipos de carga apaguen la protección."
   wrong:
-    b: "Las revisiones mensuales detectan exposición después de que los datos pueden ya ser públicos."
-    c: "Requester pays cambia la facturación del solicitante, no la exposición de acceso público."
+    b: "Requester pays cambia la facturación del solicitante, no la exposición de acceso público."
+    c: "Las revisiones mensuales detectan exposición después de que los datos pueden ya ser públicos."
     d: "El versionado preserva el historial de objetos y no bloquea lecturas públicas."

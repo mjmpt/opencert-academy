@@ -3,7 +3,7 @@ id: dbx-l-6.10
 exam: dbx-genai
 lang: pt-br
 title: "Incorporar feedback de especialistas para melhorar o desempenho de agentes"
-summary: "['Feedback de especialistas melhora agentes apenas como casos rotulados de conjunto de dados.', 'Classes de defeito roteiam correções a componentes donos e a seus donos.', 'Discordância entre especialistas sinaliza decisões ausentes de política ou fonte.', 'Portões de lançamento sobre casos de especialistas provam correções e param recorrência.', 'O monitoramento colhe novas falhas de especialistas para o mesmo ciclo.']"
+summary: "Feedback de especialistas melhora agentes apenas como casos rotulados de conjunto de dados. Classes de defeito roteiam correções a componentes donos e a seus donos. Discordância entre especialistas sinaliza decisões ausentes de política ou fonte. Portões de lançamento sobre casos de especialistas provam correções e param recorrência. O monitoramento colhe novas falhas de especialistas para o mesmo ciclo."
 ---
 ## Cenário
 

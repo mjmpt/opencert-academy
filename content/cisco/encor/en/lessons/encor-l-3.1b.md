@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-3.1]
 lang: en
 title: "MST and spanning tree protections: root guard, BPDU guard and loop guard"
-summary: "['MST maps VLAN groups to instances inside a matched region configuration.', 'Root guard blocks ports facing switches that must never become root.', 'BPDU guard errdisables host edge ports that receive BPDUs.', 'Loop guard reacts when expected BPDUs stop arriving.', 'Guard state output records the unexpected event that caused the block.']"
+summary: "MST maps VLAN groups to instances inside a matched region configuration. Root guard blocks ports facing switches that must never become root. BPDU guard errdisables host edge ports that receive BPDUs. Loop guard reacts when expected BPDUs stop arriving. Guard state output records the unexpected event that caused the block."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.1Q/10323

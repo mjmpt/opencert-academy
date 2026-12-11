@@ -22,18 +22,18 @@ scenario: >
 question: >
   What happens according to the C++ standard if `maxPositive(-2, -5)` is called?
 options:
-  - { id: a, text: "It returns 0 automatically" }
-  - { id: b, text: "It returns -5" }
-  - { id: c, text: "Undefined behavior because control reaches the end of a non-void function without a return statement" }
-  - { id: d, text: "It always fails to compile in C++17" }
-answer: [c]
+  - { id: a, text: "Undefined behavior because control reaches the end of a non-void function without a return statement" }
+  - { id: b, text: "It returns 0 automatically" }
+  - { id: c, text: "It always fails to compile in C++17" }
+  - { id: d, text: "It returns -5" }
+answer: [a]
 explanation:
   correct: >
     When both a and b are negative, neither if condition is true, so execution reaches the closing brace of maxPositive without executing a return statement. In C++, falling off the end of any value-returning function other than main() is undefined behavior.
   wrong:
-    a: Only main() implicitly returns 0 at its closing brace; regular non-void functions do not.
-    b: No return statement executes, so -5 is not guaranteed to be returned.
-    d: Compilers usually issue a warning (-Wreturn-type) rather than a hard error unless -Werror is enabled, so it may compile and exhibit undefined behavior.
+    b: Only main() implicitly returns 0 at its closing brace; regular non-void functions do not.
+    c: Compilers usually issue a warning (-Wreturn-type) rather than a hard error unless -Werror is enabled, so it may compile and exhibit undefined behavior.
+    d: No return statement executes, so -5 is not guaranteed to be returned.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/return-statement-cpp

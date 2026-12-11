@@ -10,17 +10,17 @@ lang: en
 scenario: "dnf install reports No match for argument corp-agent even though the package exists in the corporate catalogue."
 question: "Which check comes first?"
 options:
-  - { id: a, text: "Reinstall dnf itself" }
-  - { id: b, text: "Inspect enabled repositories with dnf repolist" }
-  - { id: c, text: "Upgrade the kernel" }
-  - { id: d, text: "Disable GPG checking and retry" }
-answer: [b]
+  - { id: a, text: "Inspect enabled repositories with dnf repolist" }
+  - { id: b, text: "Upgrade the kernel" }
+  - { id: c, text: "Disable GPG checking and retry" }
+  - { id: d, text: "Reinstall dnf itself" }
+answer: [a]
 explanation:
   correct: "Package visibility is governed by enabled repositories. The catalogue is invisible until its repository is enabled."
   wrong:
-    a: "Reinstalling the tool does not expose disabled repositories."
-    c: "Kernel state is unrelated to package visibility."
-    d: "Disabling signing does not make a disabled repository visible."
+    b: "Kernel state is unrelated to package visibility."
+    c: "Disabling signing does not make a disabled repository visible."
+    d: "Reinstalling the tool does not expose disabled repositories."
 sources:
   - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
     title: "RHCSA exam EX200 (Red Hat)"

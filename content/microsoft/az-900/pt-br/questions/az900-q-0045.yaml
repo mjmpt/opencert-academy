@@ -8,16 +8,16 @@ scenario: >
 question: >
   Qual serviço se encaixa melhor?
 options:
-  - { id: a, text: "Azure Container Instances" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Kubernetes Service (AKS)" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Um availability set com duas VMs" }
+  - { id: c, text: "Um availability set com duas VMs" }
+  - { id: d, text: "Azure Container Instances" }
 explanation:
   correct: >
     O Azure Container Instances roda contêineres sob demanda, sem gerenciar
     servidores nem um orquestrador. Ele serve para contêineres e jobs simples e
     isolados, e você paga enquanto o contêiner roda.
   wrong:
+    a: "O Azure Virtual Desktop entrega desktops e aplicações a usuários. Ele não roda contêineres em lote."
     b: "O AKS orquestra muitos contêineres em um cluster. É mais do que este job precisa."
-    c: "O Azure Virtual Desktop entrega desktops e aplicações a usuários. Ele não roda contêineres em lote."
-    d: "VMs em um availability set teriam de ser gerenciadas e pagas o dia inteiro."
+    c: "VMs em um availability set teriam de ser gerenciadas e pagas o dia inteiro."

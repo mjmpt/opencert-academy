@@ -6,11 +6,11 @@ question: "Scriva quel termine: ____"
 options:
   - { id: a, text: "Incident" }
   - { id: b, text: "Known error" }
-  - { id: c, text: "Event" }
-  - { id: d, text: "Release" }
+  - { id: c, text: "Release" }
+  - { id: d, text: "Event" }
 explanation:
   correct: "Un errore noto registra la causa alla radice dei problemi con una soluzione alternativa in attesa di risoluzione permanente."
   wrong:
     a: "Un incidente è una singola interruzione non pianificata o riduzione di qualità."
-    c: "Un evento è un cambiamento di stato significativo rilevato da monitoraggio o strumenti."
-    d: "Un rilascio è una versione messa a disposizione per l'uso."
+    c: "Un rilascio è una versione messa a disposizione per l'uso."
+    d: "Un evento è un cambiamento di stato significativo rilevato da monitoraggio o strumenti."

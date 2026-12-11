@@ -5,12 +5,12 @@ scenario: "Une règle d'autorisation étroite pour un partage serveur est écrit
 question: "Quel principe de filtrage explique cet échec ?"
 options:
   - { id: a, text: "La première règle correspondante l'emporte, donc le refus large précédent masque l'autorisation" }
-  - { id: b, text: "Le refus implicite autorise toujours un flux" }
+  - { id: b, text: "Les lignes de journal n'identifient jamais les règles" }
   - { id: c, text: "Les pare-feu dynamiques (stateful) ignorent l'ordre des règles" }
-  - { id: d, text: "Les lignes de journal n'identifient jamais les règles" }
+  - { id: d, text: "Le refus implicite autorise toujours un flux" }
 explanation:
   correct: "L'évaluation ordonnée s'arrête à la première correspondance, donc la position compte autant que l'intention d'autoriser."
   wrong:
-    b: "Le refus implicite rejette le trafic sans correspondance à la fin de la liste."
+    b: "Les journaux de session enregistrent couramment la règle décisive pour un flux."
     c: "L'inspection dynamique suit toujours une politique ordonnée pour les nouveaux flux."
-    d: "Les journaux de session enregistrent couramment la règle décisive pour un flux."
+    d: "Le refus implicite rejette le trafic sans correspondance à la fin de la liste."

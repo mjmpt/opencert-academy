@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un pare-feu autorise le port 443 et bloque le port 80. Un utilisateur signale qu'une page web interne en clair expire alors que le portail sécurisé fonctionne."
 question: "Quelle association de protocoles explique ce symptôme ?"
 options:
-  - { id: a, text: "HTTP sur le port 80 est bloqué tandis que HTTPS sur le port 443 est autorisé" }
-  - { id: b, text: "HTTPS utilise le port UDP 69" }
-  - { id: c, text: "HTTP chiffre avec des certificats par défaut" }
+  - { id: a, text: "HTTPS utilise le port UDP 69" }
+  - { id: b, text: "HTTP chiffre avec des certificats par défaut" }
+  - { id: c, text: "HTTP sur le port 80 est bloqué tandis que HTTPS sur le port 443 est autorisé" }
   - { id: d, text: "Le port 443 correspond au service NTP" }
 explanation:
   correct: "Le protocole HTTP en clair utilise le port TCP 80 et HTTPS utilise le port TCP 443 avec TLS, ce qui correspond au schéma d'autorisation et de blocage."
   wrong:
-    b: "HTTPS fonctionne sur TCP, et le port UDP 69 appartient à TFTP."
-    c: "Le protocole HTTP en clair ne comporte aucun chiffrement par certificat TLS."
+    a: "HTTPS fonctionne sur TCP, et le port UDP 69 appartient à TFTP."
+    b: "Le protocole HTTP en clair ne comporte aucun chiffrement par certificat TLS."
     d: "NTP utilise le port UDP 123."

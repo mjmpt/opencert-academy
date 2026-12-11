@@ -3,7 +3,7 @@ id: sap-l-5.2
 exam: sap-c03
 lang: es
 title: "Diseño de canalizaciones CI/CD: etapas, estrategias de despliegue y reversión"
-summary: "['CI construye procedencia; CD promueve el artefacto probado.', 'Blue green intercambia entornos completos; canary desplaza porcentajes medidos.', 'Las rutas de reversión difieren por estrategia y deben diseñarse.', 'Las alarmas, no los temporizadores, deben guiar la progresión canary.', 'El diseño de esquema decide si la reversión es real.']"
+summary: "CI construye procedencia; CD promueve el artefacto probado. Blue green intercambia entornos completos; canary desplaza porcentajes medidos. Las rutas de reversión difieren por estrategia y deben diseñarse. Las alarmas, no los temporizadores, deben guiar la progresión canary. El diseño de esquema decide si la reversión es real."
 ---
 
 ## Escenario

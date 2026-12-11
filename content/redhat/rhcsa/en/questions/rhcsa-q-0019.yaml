@@ -11,15 +11,15 @@ scenario: "After installing a package, the surest proof of the resulting state i
 question: "Which verification is strongest?"
 options:
   - { id: a, text: "The installer exit code alone" }
-  - { id: b, text: "rpm -q packagename query output showing the installed version" }
-  - { id: c, text: "The terminal history showing the install command" }
+  - { id: b, text: "The terminal history showing the install command" }
+  - { id: c, text: "rpm -q packagename query output showing the installed version" }
   - { id: d, text: "The package filename in Downloads" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "An independent rpm query proves installed state and version directly, regardless of installer narration."
   wrong:
     a: "Exit codes can mask partial transaction effects. Query proves state."
-    c: "History proves intent, not outcome."
+    b: "History proves intent, not outcome."
     d: "Downloads prove possession of the file, not installation."
 sources:
   - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam

@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-1.4]
 lang: en
 title: "Documenting and maintaining security controls"
-summary: "['Documented controls state purpose, owner, settings, evidence and review date.', 'Undocumented settings drift, and drift turns approved controls into unknown risk.', 'Control records link each requirement to the setting and the test that proves it works.', 'Reviews are scheduled by risk and change, not only by the audit calendar.', 'Records must be readable by a new administrator without oral tradition.']"
+summary: "Documented controls state purpose, owner, settings, evidence and review date. Undocumented settings drift, and drift turns approved controls into unknown risk. Control records link each requirement to the setting and the test that proves it works. Reviews are scheduled by risk and change, not only by the audit calendar. Records must be readable by a new administrator without oral tradition."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final

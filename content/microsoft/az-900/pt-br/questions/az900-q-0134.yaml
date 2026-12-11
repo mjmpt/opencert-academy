@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um instrutor lista as três partes de uma atribuição de função do Azure."
 question: "Qual conjunto está correto?"
 options:
-  - { id: a, text: "Região, zona e datacenter" }
-  - { id: b, text: "Tag, bloqueio e política" }
-  - { id: c, text: "Orçamento, alerta e previsão" }
+  - { id: a, text: "Tag, bloqueio e política" }
+  - { id: b, text: "Orçamento, alerta e previsão" }
+  - { id: c, text: "Região, zona e datacenter" }
   - { id: d, text: "Entidade de segurança, definição de função e escopo" }
 explanation:
   correct: "Uma atribuição de função liga quem (entidade) ao quê (função) e a onde (escopo)."
   wrong:
-    a: "Infraestrutura física."
-    b: "Ferramentas de governança."
-    c: "Ferramentas de custo."
+    a: "Ferramentas de governança."
+    b: "Ferramentas de custo."
+    c: "Infraestrutura física."

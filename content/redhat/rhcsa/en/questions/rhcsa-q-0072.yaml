@@ -10,17 +10,17 @@ lang: en
 scenario: "A cron job works interactively but fails when scheduled: command not found errors in its output file."
 question: "What environment difference explains it?"
 options:
-  - { id: a, text: "Cron runs as root always" }
-  - { id: b, text: "Cron provides a minimal PATH and working directory, so bare command names and relative paths fail. Absolute paths fix it" }
-  - { id: c, text: "Cron disables shell scripts" }
-  - { id: d, text: "The job needs a graphical session" }
-answer: [b]
+  - { id: a, text: "The job needs a graphical session" }
+  - { id: b, text: "Cron disables shell scripts" }
+  - { id: c, text: "Cron runs as root always" }
+  - { id: d, text: "Cron provides a minimal PATH and working directory, so bare command names and relative paths fail. Absolute paths fix it" }
+answer: [d]
 explanation:
   correct: "Scheduled environments are bare by design. Absolute paths and explicit environment settings make jobs reproducible."
   wrong:
-    a: "Scheduled user context matches the crontab owner, not automatic root."
-    c: "Shell scripts are cron's native payload."
-    d: "Graphical sessions are irrelevant to command lookup."
+    a: "Graphical sessions are irrelevant to command lookup."
+    b: "Shell scripts are cron's native payload."
+    c: "Scheduled user context matches the crontab owner, not automatic root."
 sources:
   - url: https://man7.org/linux/man-pages/man1/crontab.1.html
     title: "crontab manual page (man7.org)"

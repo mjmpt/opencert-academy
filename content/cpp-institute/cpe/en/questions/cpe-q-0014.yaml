@@ -9,17 +9,17 @@ lang: en
 scenario: "An embedded developer wants to clear the bit represented by MASK in an unsigned int variable status without altering any other bits."
 question: "Complete the statement to clear the bit(s) in MASK: status ____ ~MASK;"
 options:
-  - { id: a, text: "&=" }
-  - { id: b, text: "|=" }
+  - { id: a, text: "&&" }
+  - { id: b, text: "&=" }
   - { id: c, text: "^=" }
-  - { id: d, text: "&&" }
-answer: [a]
+  - { id: d, text: "|=" }
+answer: [b]
 explanation:
   correct: "status &= ~MASK; clears only the bits set in MASK while preserving all other bits."
   wrong:
-    b: "status |= ~MASK; would set all bits outside MASK to 1."
+    a: "&& is a logical operator, not a compound bitwise assignment operator."
     c: "status ^= ~MASK; would flip all bits outside MASK."
-    d: "&& is a logical operator, not a compound bitwise assignment operator."
+    d: "status |= ~MASK; would set all bits outside MASK to 1."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/bitwise-and-operator-amp
     title: "Bitwise AND operator: & (Microsoft Learn C++)"

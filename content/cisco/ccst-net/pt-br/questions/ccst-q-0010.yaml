@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma escola lê e-mails hospedados em um navegador. O provedor aplica correções na aplicação de e-mail e opera seus bancos de dados."
 question: "Qual modelo de serviço está descrito?"
 options:
-  - { id: a, text: "SaaS" }
+  - { id: a, text: "IaaS" }
   - { id: b, text: "PaaS" }
-  - { id: c, text: "IaaS" }
-  - { id: d, text: "Servidor de e-mail local (on-premises)" }
+  - { id: c, text: "Servidor de e-mail local (on-premises)" }
+  - { id: d, text: "SaaS" }
 explanation:
   correct: "E-mail pronto entregue pelo provedor é software como serviço (SaaS)."
   wrong:
+    a: "IaaS aluga hardware virtual para o cliente gerenciar."
     b: "PaaS fornece um ambiente de execução para código do cliente, não um e-mail pronto."
-    c: "IaaS aluga hardware virtual para o cliente gerenciar."
-    d: "Um servidor local seria operado dentro da própria escola."
+    c: "Um servidor local seria operado dentro da própria escola."

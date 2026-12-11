@@ -3,7 +3,7 @@ id: sscp-l-1.8
 exam: isc2-sscp
 lang: es
 title: "Colaboración con las operaciones de seguridad física"
-summary: "['Los controles físicos protegen personas, dispositivos y medios donde los controles lógicos no pueden llegar.', 'La colaboración une los procesos de credenciales, cámaras y guardias con los registros de identidad e incidentes.', 'Las reglas de visitantes, acceso pegado y áreas seguras necesitan disciplina en recepción y ensayo.', 'Los registros físicos se convierten en evidencia de seguridad cuando se conservan y se revisan.', 'La seguridad de las personas prima sobre la protección de activos en toda decisión de incidente físico.']"
+summary: "Los controles físicos protegen personas, dispositivos y medios donde los controles lógicos no pueden llegar. La colaboración une los procesos de credenciales, cámaras y guardias con los registros de identidad e incidentes. Las reglas de visitantes, acceso pegado y áreas seguras necesitan disciplina en recepción y ensayo. Los registros físicos se convierten en evidencia de seguridad cuando se conservan y se revisan. La seguridad de las personas prima sobre la protección de activos en toda decisión de incidente físico."
 ---
 
 ## Escenario

@@ -10,17 +10,17 @@ lang: en
 scenario: "AI controls sit in a central committee that approves every prompt change. Teams create shadow tools to keep work moving, and governance loses visibility."
 question: "Which correction fits ITIL (Version 5)?"
 options:
-  - { id: a, text: "Approve faster by removing controls" }
-  - { id: b, text: "Distribute governance through the value system: policy and thresholds centrally, execution in chain activities and practices, learning through continual improvement" }
-  - { id: c, text: "Move all decisions to suppliers" }
-  - { id: d, text: "Keep central approval and punish shadow use harder" }
-answer: [b]
+  - { id: a, text: "Keep central approval and punish shadow use harder" }
+  - { id: b, text: "Approve faster by removing controls" }
+  - { id: c, text: "Distribute governance through the value system: policy and thresholds centrally, execution in chain activities and practices, learning through continual improvement" }
+  - { id: d, text: "Move all decisions to suppliers" }
+answer: [c]
 explanation:
   correct: "AI governance works when policy, execution, and learning are distributed across the value system with clear thresholds, instead of a single bottleneck teams bypass."
   wrong:
-    a: "Removing controls trades visibility for speed and risk."
-    c: "Supplier operation does not remove provider accountability for outcomes."
-    d: "Punishment without a workable path drives concealment further."
+    a: "Punishment without a workable path drives concealment further."
+    b: "Removing controls trades visibility for speed and risk."
+    d: "Supplier operation does not remove provider accountability for outcomes."
 sources:
   - url: https://www.peoplecert.org/help-and-support/faq-itil
     title: "ITIL FAQ (PeopleCert)"

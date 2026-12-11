@@ -10,17 +10,17 @@ lang: en
 scenario: "A closing accountant prepares the flat-rate valuation run for overdue receivables."
 question: "Which customers enter a flat-rate valuation proposal?"
 options:
-  - { id: a, text: "All customers including fully secured ones automatically" }
-  - { id: b, text: "Customers whose company code data carries an assigned valuation key" }
+  - { id: a, text: "Only assets under construction" }
+  - { id: b, text: "All customers including fully secured ones automatically" }
   - { id: c, text: "Only vendors with payment blocks" }
-  - { id: d, text: "Only assets under construction" }
-answer: [b]
+  - { id: d, text: "Customers whose company code data carries an assigned valuation key" }
+answer: [d]
 explanation:
   correct: "Assignment of the key to customer company code data enrols customers in flat-rate runs."
   wrong:
-    a: "Secured exposures should not be portfolio adjusted blindly."
+    a: "Construction assets belong to asset accounting processes."
+    b: "Secured exposures should not be portfolio adjusted blindly."
     c: "Vendor blocks concern payables eligibility."
-    d: "Construction assets belong to asset accounting processes."
 sources:
   - url: https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-value-adjustments
     title: "Managing Value Adjustments (SAP Learning)"

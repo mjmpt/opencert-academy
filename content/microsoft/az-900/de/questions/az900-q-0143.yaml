@@ -5,12 +5,12 @@ scenario: "Ein Finanzteam moechte eine E-Mail erhalten, wenn ein Abonnement 80 P
 question: "Was sollten sie konfigurieren?"
 options:
   - { id: a, text: "Eine Ressourcensperre" }
-  - { id: b, text: "Ein Tag" }
+  - { id: b, text: "Azure Arc" }
   - { id: c, text: "Ein Budget mit einem Warnungsschwellenwert in Cost Management" }
-  - { id: d, text: "Azure Arc" }
+  - { id: d, text: "Ein Tag" }
 explanation:
   correct: "Budgets in Cost Management loesen Warnungen bei von Ihnen festgelegten Schwellenwerten aus."
   wrong:
     a: "Verhindert das Loeschen."
-    b: "Kennzeichnet Ressourcen."
-    d: "Hybride Verwaltung."
+    b: "Hybride Verwaltung."
+    d: "Kennzeichnet Ressourcen."

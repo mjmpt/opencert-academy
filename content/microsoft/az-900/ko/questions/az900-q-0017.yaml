@@ -5,12 +5,12 @@ scenario: "소프트웨어 회사는 모든 Azure 리소스를 EU 지역에 유�
 question: "어떤 서비스가 이를 강제해야 합니까?"
 options:
   - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Azure 역할 기반 액세스 제어" }
+  - { id: b, text: "Azure Service Health" }
   - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: d, text: "Azure 역할 기반 액세스 제어" }
 explanation:
   correct: "Azure Policy는 규칙에 대해 리소스를 평가합니다. 거부(deny) 효과가 있는 위치 정책은 허용되지 않는 지역에서의 생성 요청을 거부하며 규정 준수 보기는 규칙을 위반하는 기존 리소스를 나열합니다."
   wrong:
-    b: "RBAC는 리소스를 사용할 수 있는 지역이 아니라 리소스에 대해 작업할 수 있는 사람을 제어합니다."
+    b: "Service Health는 Azure 인시던트 및 유지 관리를 보고합니다. 아무것도 강제하지 않습니다."
     c: "Defender for Cloud는 보안 태세와 위협을 평가합니다. 지역 규칙을 위한 도구가 아닙니다."
-    d: "Service Health는 Azure 인시던트 및 유지 관리를 보고합니다. 아무것도 강제하지 않습니다."
+    d: "RBAC는 리소스를 사용할 수 있는 지역이 아니라 리소스에 대해 작업할 수 있는 사람을 제어합니다."

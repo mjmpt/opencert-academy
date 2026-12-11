@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-1.1]
 lang: en
 title: "Protecting sensitive data: classification, DLP, encryption and retention"
-summary: "['Classification tells every later control how to treat a field.', 'Masking, tokenization and generalization trade risk against usefulness.', 'Customer managed keys put rotation and revocation under company control.', 'Envelope encryption is the default pattern behind managed keys.', 'Retention rules per data class make expiry automatic and auditable.']"
+summary: "Classification tells every later control how to treat a field. Masking, tokenization and generalization trade risk against usefulness. Customer managed keys put rotation and revocation under company control. Envelope encryption is the default pattern behind managed keys. Retention rules per data class make expiry automatic and auditable."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview

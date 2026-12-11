@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "A VPC A tem peering com uma VPC central, e a central tem peering com a VPC B. Cargas na A não conseguem alcançar a B pela central, e as tabelas de rotas mostram rotas de peering corretas dos dois lados."
 question: "O que explica a falha?"
 options:
-  - { id: a, text: "Conexões de peering não suportam roteamento transitivo por uma VPC intermediária" }
-  - { id: b, text: "A VPC central precisa de um bloco CIDR maior" }
+  - { id: a, text: "A VPC central precisa de um bloco CIDR maior" }
+  - { id: b, text: "É preciso que o peering compartilhe uma única tabela de rotas entre as duas VPCs" }
   - { id: c, text: "Grupos de segurança bloqueiam o tráfego transitivo por padrão, apenas na zona C" }
-  - { id: d, text: "É preciso que o peering compartilhe uma única tabela de rotas entre as duas VPCs" }
+  - { id: d, text: "Conexões de peering não suportam roteamento transitivo por uma VPC intermediária" }
 explanation:
   correct: "O peering de VPC é um link direto entre um par, sem roteamento transitivo, então A até a central, e a central até B, não cria alcançabilidade de A até B."
   wrong:
-    b: "O tamanho do CIDR não muda as regras de transitividade do peering."
+    a: "O tamanho do CIDR não muda as regras de transitividade do peering."
+    b: "Cada VPC gerencia as próprias tabelas de rotas em um projeto de peering."
     c: "A falha é um limite do modelo de roteamento, e não um efeito de grupo de segurança específico da zona."
-    d: "Cada VPC gerencia as próprias tabelas de rotas em um projeto de peering."

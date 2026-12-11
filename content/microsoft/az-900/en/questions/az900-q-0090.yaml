@@ -9,17 +9,17 @@ lang: en
 scenario: "A US federal agency needs an Azure environment operated by screened US personnel and isolated from the public cloud."
 question: "What should it use?"
 options:
-  - { id: a, text: "A region pair in the US" }
-  - { id: b, text: "An availability zone" }
+  - { id: a, text: "Azure Government" }
+  - { id: b, text: "A region pair in the US" }
   - { id: c, text: "Azure operated by 21Vianet" }
-  - { id: d, text: "Azure Government" }
-answer: [d]
+  - { id: d, text: "An availability zone" }
+answer: [a]
 explanation:
   correct: "Azure Government is a sovereign cloud for US government agencies and their partners."
   wrong:
-    a: "Still public Azure."
-    b: "Within a public region."
+    b: "Still public Azure."
     c: "For China."
+    d: "Within a public region."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure
     title: "Describe Azure physical infrastructure (Microsoft Learn training unit)"

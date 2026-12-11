@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-7.2]
 lang: en
 title: "Local versus server based management"
-summary: "['Local management is direct, independent and small scale.', 'Server based management centralises policy, inventory and updates.', 'Controllers coordinate WLAN behaviour for many APs.', 'Production estates blend central control with local fallback.', 'Stem criteria, not preference, select the model.']"
+summary: "Local management is direct, independent and small scale. Server based management centralises policy, inventory and updates. Controllers coordinate WLAN behaviour for many APs. Production estates blend central control with local fallback. Stem criteria, not preference, select the model."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc3411

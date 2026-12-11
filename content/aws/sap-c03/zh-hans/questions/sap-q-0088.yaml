@@ -4,12 +4,12 @@ lang: zh-hans
 scenario: "设计评审中，考生须选 DR 策略两真陈述。选两项。"
 question: "哪两陈述正确？"
 options:
-  - { id: a, text: "Pilot light 保持最小核心就绪，系统恢复期扩容" }
-  - { id: b, text: "备份恢复达四策略最紧 RTO" }
-  - { id: c, text: "Warm standby 持续运行缩尺功能副本" }
-  - { id: d, text: "活跃活跃每工作负载最便宜策略" }
+  - { id: a, text: "备份恢复达四策略最紧 RTO" }
+  - { id: b, text: "Warm standby 持续运行缩尺功能副本" }
+  - { id: c, text: "活跃活跃每工作负载最便宜策略" }
+  - { id: d, text: "Pilot light 保持最小核心就绪，系统恢复期扩容" }
 explanation:
   correct: "Pilot light 为恢复扩容备最小核心，warm standby 以稳态成本维持缩尺功能副本。"
   wrong:
-    b: "备份恢复恢复时间最松而非最紧。"
-    d: "活跃活跃最贵运行姿态，仅近零目标选。"
+    a: "备份恢复恢复时间最松而非最紧。"
+    c: "活跃活跃最贵运行姿态，仅近零目标选。"

@@ -3,7 +3,7 @@ id: sscp-l-3.2
 exam: isc2-sscp
 lang: es
 title: "Deberes legales y regulatorios, privacidad y jurisdicción"
-summary: "['Las leyes y regulaciones fijan deberes que los contratos y las políticas deben después implementar.', 'Los datos personales necesitan una base jurídica, límites de finalidad, exactitud y manejo protegido.', 'La jurisdicción decide qué leyes se aplican a datos, dispositivos y personas en cada lugar.', 'Los deberes de retención, notificación de brechas y evidencia continúan tras terminar un incidente.', 'El asesoramiento jurídico es dueño de la interpretación, mientras los profesionales implementan y evidencian controles.']"
+summary: "Las leyes y regulaciones fijan deberes que los contratos y las políticas deben después implementar. Los datos personales necesitan una base jurídica, límites de finalidad, exactitud y manejo protegido. La jurisdicción decide qué leyes se aplican a datos, dispositivos y personas en cada lugar. Los deberes de retención, notificación de brechas y evidencia continúan tras terminar un incidente. El asesoramiento jurídico es dueño de la interpretación, mientras los profesionales implementan y evidencian controles."
 ---
 
 ## Escenario

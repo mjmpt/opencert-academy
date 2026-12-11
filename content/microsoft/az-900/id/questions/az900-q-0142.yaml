@@ -4,13 +4,13 @@ lang: id
 scenario: "Tim ingin memperkirakan biaya bulanan App Service dan SQL Database yang direncanakan sebelum melakukan deployment."
 question: "Alat manakah yang sesuai?"
 options:
-  - { id: a, text: "Cost analysis" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Service Health" }
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Service Health" }
+  - { id: c, text: "Cost analysis" }
   - { id: d, text: "The Azure pricing calculator" }
 explanation:
   correct: "Pricing calculator memperkirakan biaya dari layanan yang Anda rencanakan untuk digunakan."
   wrong:
-    a: "Menampilkan biaya aktual setelah deployment."
-    b: "Rekomendasi untuk sumber daya yang sudah ada."
-    c: "Status platform."
+    a: "Rekomendasi untuk sumber daya yang sudah ada."
+    b: "Status platform."
+    c: "Menampilkan biaya aktual setelah deployment."

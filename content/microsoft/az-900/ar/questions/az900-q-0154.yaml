@@ -4,13 +4,13 @@ lang: ar
 scenario: "مسؤول لديه العديد من نصوص Windows PowerShell البرمجية الحالية ويريد إدارة Azure بنفس النمط."
 question: "ما هي الأداة المناسبة؟"
 options:
-  - { id: a, text: "Azure CLI" }
-  - { id: b, text: "المدخل (The portal)" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "وحدة Azure PowerShell (حزمة Az)" }
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure CLI" }
+  - { id: c, text: "وحدة Azure PowerShell (حزمة Az)" }
+  - { id: d, text: "المدخل (The portal)" }
 explanation:
   correct: "توفر Azure PowerShell أوامر (cmdlets) بصيغة الفعل-الاسم (verb-noun) لإدارة Azure."
   wrong:
-    a: "تعمل، ولكنها تستخدم أوامر az وليست أوامر (cmdlets)."
-    b: "ليست عبر البرمجة النصية."
-    c: "توصيات."
+    a: "توصيات."
+    b: "تعمل، ولكنها تستخدم أوامر az وليست أوامر (cmdlets)."
+    d: "ليست عبر البرمجة النصية."

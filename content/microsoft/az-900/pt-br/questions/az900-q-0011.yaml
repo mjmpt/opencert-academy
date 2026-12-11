@@ -10,9 +10,9 @@ question: >
   Qual opção a equipe deve usar?
 options:
   - { id: a, text: "Um availability set (conjunto de disponibilidade)" }
-  - { id: b, text: "Azure Virtual Machine Scale Sets" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Um tamanho de VM maior para cada VM existente" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Um tamanho de VM maior para cada VM existente" }
+  - { id: d, text: "Azure Virtual Machine Scale Sets" }
 explanation:
   correct: >
     Os Virtual Machine Scale Sets gerenciam um grupo de VMs com balanceamento de
@@ -20,5 +20,5 @@ explanation:
     conforme a demanda ou um agendamento.
   wrong:
     a: "Um availability set distribui VMs entre domínios de falha e de atualização, mas não adiciona nem remove VMs."
-    c: "O Azure Virtual Desktop entrega desktops e aplicações a usuários. Ele não escala uma camada de API."
-    d: "Redimensionar deixa cada VM maior. Não adiciona instâncias e exige reinicialização."
+    b: "O Azure Virtual Desktop entrega desktops e aplicações a usuários. Ele não escala uma camada de API."
+    c: "Redimensionar deixa cada VM maior. Não adiciona instâncias e exige reinicialização."

@@ -9,15 +9,15 @@ lang: en
 scenario: "A stream insertion operator must place a class object after an output stream operand."
 question: "Why is the operator declared as a friend function rather than a member of the class?"
 options:
-  - { id: a, text: "Members cannot return the stream for chaining" }
-  - { id: b, text: "The left operand is a stream type that cannot gain the user class member, and friendship grants private access" }
+  - { id: a, text: "The left operand is a stream type that cannot gain the user class member, and friendship grants private access" }
+  - { id: b, text: "Members cannot return the stream for chaining" }
   - { id: c, text: "Friends ignore overload resolution" }
   - { id: d, text: "Members cannot be const for insertion" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Insertion takes the stream as its left operand explicitly, so member form on the class object cannot match that syntax, and friendship supplies private access."
   wrong:
-    a: "Member functions can return references for chaining; the obstacle here is the left stream operand type, not the return."
+    b: "Member functions can return references for chaining; the obstacle here is the left stream operand type, not the return."
     c: "Friend operators participate in ordinary overload resolution like other free functions."
     d: "Const member insertion is possible in suitable designs; operand order is the decisive constraint here."
 sources:

@@ -10,16 +10,16 @@ lang: en
 scenario: "A benefits case assumed 30 percent handling time savings. No baseline was recorded at project start, so the post project review cannot test the claim."
 question: "Which lifecycle lesson must be captured?"
 options:
-  - { id: a, text: "Baselines belong only to finance audits" }
-  - { id: b, text: "Projects must record service outcome baselines at the start so ITIL operation and continual improvement can prove benefits after handover" }
-  - { id: c, text: "Benefits are assumed, never measured" }
+  - { id: a, text: "Projects must record service outcome baselines at the start so ITIL operation and continual improvement can prove benefits after handover" }
+  - { id: b, text: "Benefits are assumed, never measured" }
+  - { id: c, text: "Baselines belong only to finance audits" }
   - { id: d, text: "PRINCE2 closing replaces benefits review" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Benefits proof needs a before baseline owned into service operation. Without it, closure opinions cannot become evidence."
   wrong:
-    a: "Baselines are outcome evidence for continuous service decisions, not only audit artefacts."
-    c: "Assumed benefits are how weak cases survive. Measurement is the corrective."
+    b: "Assumed benefits are how weak cases survive. Measurement is the corrective."
+    c: "Baselines are outcome evidence for continuous service decisions, not only audit artefacts."
     d: "Closing transfers ownership. Benefits review afterwards tests the case."
 sources:
   - url: https://www.peoplecert.org/help-and-support/faq-itil

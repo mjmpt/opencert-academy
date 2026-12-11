@@ -3,7 +3,7 @@ id: dbx-l-3.6
 exam: dbx-genai
 lang: pt-br
 title: "Implementar guardrails de LLM para evitar desfechos negativos"
-summary: "['Guardrails ficam em limites de confiança onde conteúdo não confiável entra ou sai.', 'Verificações gerenciadas do Databricks cobrem riscos comuns de IA sem código personalizado.', 'Dados sensíveis estruturados podem ser mascarados enquanto outros riscos são bloqueados.', 'Documentos recuperados podem carregar injeção e precisam de defesa no lado da fonte.', 'Cada linha de guardrail precisa de ação declarada e testes de acionamento.']"
+summary: "Guardrails ficam em limites de confiança onde conteúdo não confiável entra ou sai. Verificações gerenciadas do Databricks cobrem riscos comuns de IA sem código personalizado. Dados sensíveis estruturados podem ser mascarados enquanto outros riscos são bloqueados. Documentos recuperados podem carregar injeção e precisam de defesa no lado da fonte. Cada linha de guardrail precisa de ação declarada e testes de acionamento."
 ---
 ## Cenário
 

@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-4.1]
 lang: en
 title: "Diagnosing network problems: ping, traceroute, SNMP and syslog"
-summary: "['Ping measures destination reply quality and traceroute maps responding hops.', 'SNMP polling and traps expose counters and events for mechanism diagnosis.', 'Syslog timelines correlate changes with user impact when clocks align.', 'Output drops without physical errors point toward congestion mechanisms.', 'Scope, location and mechanism order keeps evidence ahead of tool preference.']"
+summary: "Ping measures destination reply quality and traceroute maps responding hops. SNMP polling and traps expose counters and events for mechanism diagnosis. Syslog timelines correlate changes with user impact when clocks align. Output drops without physical errors point toward congestion mechanisms. Scope, location and mechanism order keeps evidence ahead of tool preference."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc3411.txt

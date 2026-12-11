@@ -9,16 +9,16 @@ scenario: >
 question: >
   Dove dovrebbe guardare l'amministratore?
 options:
-  - { id: a, text: "Resource Health per quella VM" }
-  - { id: b, text: "La pagina pubblica dello stato di Azure" }
-  - { id: c, text: "Le raccomandazioni sui costi di Azure Advisor" }
-  - { id: d, text: "La mappa dati di Microsoft Purview" }
+  - { id: a, text: "La mappa dati di Microsoft Purview" }
+  - { id: b, text: "Resource Health per quella VM" }
+  - { id: c, text: "La pagina pubblica dello stato di Azure" }
+  - { id: d, text: "Le raccomandazioni sui costi di Azure Advisor" }
 explanation:
   correct: >
     Resource Health, parte di Azure Service Health, mostra lo stato di salute
     attuale e passato delle singole risorse, come una singola VM, inclusi gli eventi
     causati dalla piattaforma.
   wrong:
-    b: La pagina dello stato mostra incidenti estesi tra le aree geografiche, non la salute di una delle tue VM.
-    c: Le raccomandazioni sui costi riguardano la spesa, non gli eventi di disponibilità.
-    d: La mappa dati di Purview descrive le origini dati e la loro classificazione, non la salute delle VM.
+    a: La mappa dati di Purview descrive le origini dati e la loro classificazione, non la salute delle VM.
+    c: La pagina dello stato mostra incidenti estesi tra le aree geografiche, non la salute di una delle tue VM.
+    d: Le raccomandazioni sui costi riguardano la spesa, non gli eventi di disponibilità.

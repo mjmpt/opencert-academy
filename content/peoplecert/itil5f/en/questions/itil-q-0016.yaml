@@ -10,17 +10,17 @@ lang: en
 scenario: "A bureau service moves from transactional ticket handling to joint planning workshops and shared outcome targets with its client. The review asks how the relationship has changed."
 question: "Which description fits?"
 options:
-  - { id: a, text: "It remains a basic relationship because tickets still exist" }
+  - { id: a, text: "Relationship type never affects value" }
   - { id: b, text: "It has become more collaborative, with joint planning and shared accountability for outcomes beyond simple service provision" }
-  - { id: c, text: "Collaboration means the client now operates the service alone" }
-  - { id: d, text: "Relationship type never affects value" }
+  - { id: c, text: "It remains a basic relationship because tickets still exist" }
+  - { id: d, text: "Collaboration means the client now operates the service alone" }
 answer: [b]
 explanation:
   correct: "Relationships range from basic through cooperative to collaborative. Joint planning and shared outcome targets mark the collaborative end."
   wrong:
-    a: "Ticket handling can exist inside any relationship type. The planning and accountability pattern decides the classification."
-    c: "Collaboration shares accountability. It does not transfer operation to the client by default."
-    d: "Relationship depth affects trust, improvement, and value co-creation directly."
+    a: "Relationship depth affects trust, improvement, and value co-creation directly."
+    c: "Ticket handling can exist inside any relationship type. The planning and accountability pattern decides the classification."
+    d: "Collaboration shares accountability. It does not transfer operation to the client by default."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

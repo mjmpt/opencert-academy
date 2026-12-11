@@ -4,13 +4,13 @@ lang: es
 scenario: "Un analista quiere ver cómo fluyen los datos desde una base de datos de origen, pasando por pipelines, hasta un dashboard."
 question: "¿Qué capacidad de Purview muestra esto?"
 options:
-  - { id: a, text: "Bloqueos de recursos" }
-  - { id: b, text: "Linaje de datos" }
+  - { id: a, text: "Calculadora de precios" }
+  - { id: b, text: "Bloqueos de recursos" }
   - { id: c, text: "Puntuación de seguridad" }
-  - { id: d, text: "Calculadora de precios" }
+  - { id: d, text: "Linaje de datos" }
 explanation:
   correct: "El linaje en Purview muestra de dónde vienen los datos y cómo se mueven."
   wrong:
-    a: "No tiene relación."
+    a: "Estimaciones de costos."
+    b: "No tiene relación."
     c: "Es de Defender for Cloud."
-    d: "Estimaciones de costos."

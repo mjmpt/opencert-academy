@@ -15,10 +15,10 @@ question: >
   Which option should the team use?
 options:
   - { id: a, text: "An availability set" }
-  - { id: b, text: "Azure Virtual Machine Scale Sets" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "A larger VM size for each existing VM" }
-answer: [b]
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "A larger VM size for each existing VM" }
+  - { id: d, text: "Azure Virtual Machine Scale Sets" }
+answer: [d]
 explanation:
   correct: >
     Virtual Machine Scale Sets manage a group of load-balanced VMs and can
@@ -26,8 +26,8 @@ explanation:
     or a schedule.
   wrong:
     a: An availability set spreads VMs across fault and update domains, but it does not add or remove VMs.
-    c: Azure Virtual Desktop delivers desktops and apps to users. It does not scale an API tier.
-    d: Resizing makes each VM bigger. It does not add instances, and it needs a restart.
+    b: Azure Virtual Desktop delivers desktops and apps to users. It does not scale an API tier.
+    c: Resizing makes each VM bigger. It does not add instances, and it needs a restart.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview

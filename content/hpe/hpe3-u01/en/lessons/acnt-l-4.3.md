@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-4.3]
 lang: en
 title: "MAC tables, ARP and address resolution"
-summary: "['Switches learn MAC to port mappings per VLAN.', 'Hosts use ARP to map IP to MAC on the local link.', 'Both artefacts are timed caches and can go stale.', 'Remote traffic needs the gateway MAC, not the server MAC.', 'Verify host resolution first, then switch forwarding.']"
+summary: "Switches learn MAC to port mappings per VLAN. Hosts use ARP to map IP to MAC on the local link. Both artefacts are timed caches and can go stale. Remote traffic needs the gateway MAC, not the server MAC. Verify host resolution first, then switch forwarding."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc826.txt

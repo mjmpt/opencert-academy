@@ -10,17 +10,17 @@ lang: en
 scenario: "Postings in a new company code fail because no G/L accounts exist for it."
 question: "Which establishment assignment was missed?"
 options:
-  - { id: a, text: "Fiscal year variant assignment" }
-  - { id: b, text: "Chart of accounts assignment to the company code" }
-  - { id: c, text: "Controlling area assignment" }
-  - { id: d, text: "Credit control area assignment" }
-answer: [b]
+  - { id: a, text: "Controlling area assignment" }
+  - { id: b, text: "Fiscal year variant assignment" }
+  - { id: c, text: "Credit control area assignment" }
+  - { id: d, text: "Chart of accounts assignment to the company code" }
+answer: [d]
 explanation:
   correct: "Accounts live in the assigned chart of accounts, so posting requires that structural assignment first."
   wrong:
-    a: "Fiscal variants govern periods, not account existence."
-    c: "Controlling areas link CO allocations after accounts exist."
-    d: "Credit areas govern customer evaluation, not account availability."
+    a: "Controlling areas link CO allocations after accounts exist."
+    b: "Fiscal variants govern periods, not account existence."
+    c: "Credit areas govern customer evaluation, not account availability."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
     title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"

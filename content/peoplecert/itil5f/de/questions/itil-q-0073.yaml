@@ -5,12 +5,12 @@ scenario: "Einheiten einer Bank wollen den KI Einsatz erweitern. Die Fähigkeits
 question: "Was weist das Modell der KI Fähigkeit an?"
 options:
   - { id: a, text: "Überall fortfahren, weil die Werkzeuge stark sind" }
-  - { id: b, text: "Die schwächsten Fähigkeitselemente (Datenregeln und Qualitätsstichproben) beheben, bevor der Umfang erweitert wird" }
+  - { id: b, text: "Nur die Technologiedimension bewerten" }
   - { id: c, text: "KI verbieten, bis jedes Element perfekt ist" }
-  - { id: d, text: "Nur die Technologiedimension bewerten" }
+  - { id: d, text: "Die schwächsten Fähigkeitselemente (Datenregeln und Qualitätsstichproben) beheben, bevor der Umfang erweitert wird" }
 explanation:
   correct: "Die Fähigkeitsbewertung findet das schwächste Element. Den Einsatz zu erweitern, bevor Daten und Messung behoben sind, skaliert ungemanagtes Risiko."
   wrong:
     a: "Starke Werkzeuge können unkontrollierte Daten und ungemessene Ausgaben nicht ausgleichen."
+    b: "Fähigkeit umfasst Verantwortung, Daten, Werkzeuge, Fähigkeiten und Messung gemeinsam."
     c: "Verhältnismäßige Reihenfolge schlägt sowohl Rücksichtslosigkeit als auch pauschale Verbote."
-    d: "Fähigkeit umfasst Verantwortung, Daten, Werkzeuge, Fähigkeiten und Messung gemeinsam."

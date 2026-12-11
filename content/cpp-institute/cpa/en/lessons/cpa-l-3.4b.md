@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-3.4]
 lang: en
 title: "Passing arguments by pointer and comparing the three forms"
-summary: "['A pointer parameter receives an address copied by value into the callee.', 'Dereferencing the parameter reaches the caller object while the pointer itself stays local.', 'A null pointer argument signals absence and must be tested before dereference.', 'Pointer parameters can be reseated inside the callee without affecting the caller pointer.', 'Const placement on pointer parameters separates pointee protection from pointer protection.']"
+summary: "A pointer parameter receives an address copied by value into the callee. Dereferencing the parameter reaches the caller object while the pointer itself stays local. A null pointer argument signals absence and must be tested before dereference. Pointer parameters can be reseated inside the callee without affecting the caller pointer. Const placement on pointer parameters separates pointee protection from pointer protection."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

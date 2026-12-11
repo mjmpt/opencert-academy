@@ -9,17 +9,17 @@ lang: en
 scenario: "An engineer needs the fastest summary of which switch interfaces are up and addressed."
 question: "Which command should the technician run?"
 options:
-  - { id: a, text: "show ip interface brief" }
-  - { id: b, text: "show version" }
-  - { id: c, text: "show mac address-table" }
-  - { id: d, text: "show running-configuration full output first" }
-answer: [a]
+  - { id: a, text: "show running-configuration full output first" }
+  - { id: b, text: "show mac address-table" }
+  - { id: c, text: "show ip interface brief" }
+  - { id: d, text: "show version" }
+answer: [c]
 explanation:
   correct: "The brief table summarises address, state, and protocol for every interface in one view."
   wrong:
-    b: "Version output identifies the device but not port states."
-    c: "MAC tables show learned hosts, not interface state summary."
-    d: "Full running configuration is detailed evidence after the brief summary localises interest."
+    a: "Full running configuration is detailed evidence after the brief summary localises interest."
+    b: "MAC tables show learned hosts, not interface state summary."
+    d: "Version output identifies the device but not port states."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

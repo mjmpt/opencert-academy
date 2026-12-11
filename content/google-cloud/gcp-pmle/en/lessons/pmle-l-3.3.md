@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-3.3]
 lang: en
 title: "Choosing training hardware: CPU, GPU and TPU machine shapes"
-summary: "['Workload shape and framework decide hardware fit.', 'Machine shapes balance device, memory and input path.', 'Quota and region constrain real schedules.', 'Utilisation governs realised training cost.', 'Evidence beats request order for scarce capacity.']"
+summary: "Workload shape and framework decide hardware fit. Machine shapes balance device, memory and input path. Quota and region constrain real schedules. Utilisation governs realised training cost. Evidence beats request order for scarce capacity."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/compute/docs/gpus

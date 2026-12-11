@@ -3,7 +3,7 @@ id: sap-l-4.3
 exam: sap-c03
 lang: pt-br
 title: "Requisitos de continuidade de negócio e resiliência: raio de impacto, isolamento de falhas e degradação graciosa"
-summary: "['Redundância sem isolamento ainda compartilha o destino.', 'Mudança é uma classe de falha que precisa de controle do raio de impacto.', 'Novas tentativas sem orçamentos amplificam interrupções.', 'Prioridades de degradação são decisões de produto tomadas com antecedência.', 'Falha controlada transforma alegações de resiliência em medições.']"
+summary: "Redundância sem isolamento ainda compartilha o destino. Mudança é uma classe de falha que precisa de controle do raio de impacto. Novas tentativas sem orçamentos amplificam interrupções. Prioridades de degradação são decisões de produto tomadas com antecedência. Falha controlada transforma alegações de resiliência em medições."
 ---
 
 ## Cenário

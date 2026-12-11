@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "工程师需要最快概览哪些交换机接口在运行并已编址。"
 question: "技术人员应运行哪个命令？"
 options:
-  - { id: a, text: "show ip interface brief" }
-  - { id: b, text: "show version" }
-  - { id: c, text: "show mac address-table" }
-  - { id: d, text: "先完整输出 show running-configuration" }
+  - { id: a, text: "先完整输出 show running-configuration" }
+  - { id: b, text: "show mac address-table" }
+  - { id: c, text: "show ip interface brief" }
+  - { id: d, text: "show version" }
 explanation:
   correct: "简表在一个视图中汇总每个接口的地址、状态和协议。"
   wrong:
-    b: "版本输出标识设备，但不说明端口状态。"
-    c: "MAC 表显示已学习主机，不汇总接口状态。"
-    d: "完整运行配置是在简要汇总定位关注点之后的详细证据。"
+    a: "完整运行配置是在简要汇总定位关注点之后的详细证据。"
+    b: "MAC 表显示已学习主机，不汇总接口状态。"
+    d: "版本输出标识设备，但不说明端口状态。"

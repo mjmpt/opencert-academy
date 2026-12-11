@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un tableau mural montre douze étapes d'un processus de sortie, mais n'enregistre ni temps, ni files, ni responsables, ni nombres d'échecs. Les dirigeants débattent des priorités à partir d'opinions."
 question: "Qu'est-ce qui manque au tableau ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Un code couleur seulement" }
-  - { id: b, text: "Les éléments d'une carte de flux de valeur : des étapes avec des responsables, des temps de travail et d'attente, des files, des transferts, des reprises et des mesures de résultat" }
+  - { id: a, text: "Plus d'étapes" }
+  - { id: b, text: "Un code couleur seulement" }
   - { id: c, text: "Un logo de certification" }
-  - { id: d, text: "Plus d'étapes" }
+  - { id: d, text: "Les éléments d'une carte de flux de valeur : des étapes avec des responsables, des temps de travail et d'attente, des files, des transferts, des reprises et des mesures de résultat" }
 explanation:
   correct: "Une carte utile mesure le flux. Les étapes seules ne peuvent pas montrer où le temps s'accumule ni quelle contrainte corriger."
   wrong:
-    a: "La présentation ne crée pas la qualité de décision. Les éléments mesurés le font."
+    a: "Plus de cases sans mesures approfondissent la confusion."
+    b: "La présentation ne crée pas la qualité de décision. Les éléments mesurés le font."
     c: "Les logos n'apportent aucune valeur analytique."
-    d: "Plus de cases sans mesures approfondissent la confusion."

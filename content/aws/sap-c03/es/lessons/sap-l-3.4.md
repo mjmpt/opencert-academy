@@ -3,7 +3,7 @@ id: sap-l-3.4
 exam: sap-c03
 lang: es
 title: "Optimización de costes de almacenamiento y bases de datos: ciclos de vida, clases y economía de motores"
-summary: "['El precio de la clase de almacenamiento solo nunca decide el coste total.', 'Las reglas de ciclo de vida deben respetar duraciones mínimas de cargo.', 'Los snapshots y volúmenes huérfanos son valor puro sin facturar.', 'Aurora I/O optimized intercambia precio de almacenamiento por cero cargos de E/S.', 'El modo de facturación de DynamoDB sigue la predictibilidad del tráfico.']"
+summary: "El precio de la clase de almacenamiento solo nunca decide el coste total. Las reglas de ciclo de vida deben respetar duraciones mínimas de cargo. Los snapshots y volúmenes huérfanos son valor puro sin facturar. Aurora I/O optimized intercambia precio de almacenamiento por cero cargos de E/S. El modo de facturación de DynamoDB sigue la predictibilidad del tráfico."
 ---
 
 ## Escenario

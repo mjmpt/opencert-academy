@@ -4,13 +4,13 @@ lang: es
 scenario: "Los ingenieros deben poder cambiar los ajustes de una base de datos de producción, pero nunca borrarla por error."
 question: "¿Qué bloqueo encaja?"
 options:
-  - { id: a, text: "CanNotDelete" }
+  - { id: a, text: "Ningún bloqueo, usar etiquetas" }
   - { id: b, text: "ReadOnly" }
-  - { id: c, text: "Ningún bloqueo, usar etiquetas" }
-  - { id: d, text: "Un presupuesto" }
+  - { id: c, text: "Un presupuesto" }
+  - { id: d, text: "CanNotDelete" }
 explanation:
   correct: "CanNotDelete permite las lecturas y los cambios, pero bloquea el borrado."
   wrong:
+    a: "Las etiquetas no protegen."
     b: "También bloquea los cambios."
-    c: "Las etiquetas no protegen."
-    d: "Control de costos."
+    c: "Control de costos."

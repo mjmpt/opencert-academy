@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-4.2]
 lang: en
 title: "Dereferencing pointers and the address-of operator"
-summary: "['The address-of operator yields a pointer to its operand object.', 'Dereference yields the object stored at the pointed to address.', 'The two operators are inverses on a valid binding.', 'Dereference of a null or dangling pointer is undefined behaviour.', 'Arrow access combines dereference with member selection for objects.']"
+summary: "The address-of operator yields a pointer to its operand object. Dereference yields the object stored at the pointed to address. The two operators are inverses on a valid binding. Dereference of a null or dangling pointer is undefined behaviour. Arrow access combines dereference with member selection for objects."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

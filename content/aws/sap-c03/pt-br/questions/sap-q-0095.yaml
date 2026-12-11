@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Depois de um exercício de evacuação de zona, a zona sobrevivente roda a 95 por cento de utilização, e a latência viola os objetivos, embora cada componente seja tecnicamente redundante."
 question: "Qual requisito de resiliência o projeto perdeu?"
 options:
-  - { id: a, text: "A redundância por Availability Zone, isoladamente, garante a capacidade de sobrevivência" }
-  - { id: b, text: "A margem deve ser dimensionada para que a carga de pico rode dentro dos objetivos, depois da perda da maior zona, provada por testes de carga na configuração de sobrevivência" }
-  - { id: c, text: "Aumentar o número de zonas para seis corrige automaticamente a utilização" }
-  - { id: d, text: "Desativar as verificações de integridade na zona sobrevivente restaura a latência" }
+  - { id: a, text: "A margem deve ser dimensionada para que a carga de pico rode dentro dos objetivos, depois da perda da maior zona, provada por testes de carga na configuração de sobrevivência" }
+  - { id: b, text: "Aumentar o número de zonas para seis corrige automaticamente a utilização" }
+  - { id: c, text: "Desativar as verificações de integridade na zona sobrevivente restaura a latência" }
+  - { id: d, text: "A redundância por Availability Zone, isoladamente, garante a capacidade de sobrevivência" }
 explanation:
   correct: "A redundância sem margem de sobrevivência sobrecarrega a capacidade restante, então o dimensionamento mínimo da frota deve seguir o cenário de falha, e ser testado em carga."
   wrong:
-    a: "Estar presente em duas zonas não garante que qualquer uma delas consiga carregar o pico inteiro sozinha."
-    c: "Mais zonas, sem dimensionamento, ainda deixa a capacidade de sobrevivência por zona indefinida."
-    d: "As verificações de integridade protegem o roteamento para a capacidade saudável e não são a causa da utilização."
+    b: "Mais zonas, sem dimensionamento, ainda deixa a capacidade de sobrevivência por zona indefinida."
+    c: "As verificações de integridade protegem o roteamento para a capacidade saudável e não são a causa da utilização."
+    d: "Estar presente em duas zonas não garante que qualquer uma delas consiga carregar o pico inteiro sozinha."

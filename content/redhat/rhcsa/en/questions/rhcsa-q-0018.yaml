@@ -10,20 +10,20 @@ lang: en
 scenario: "A corporate repository must be added from a .repo URL file using DNF's config manager."
 question: "Type the dnf subcommand option that adds a repository from a file URL: ____"
 options:
-  - { id: a, text: "config-manager --add-repo" }
-  - { id: b, text: "repoquery --add" }
-  - { id: c, text: "install --repo-file" }
-  - { id: d, text: "config-manager --enable-repo" }
-answer: [a]
+  - { id: a, text: "install --repo-file" }
+  - { id: b, text: "config-manager --enable-repo" }
+  - { id: c, text: "config-manager --add-repo" }
+  - { id: d, text: "repoquery --add" }
+answer: [c]
 accept:
   - "config-manager --add-repo"
   - "--add-repo"
 explanation:
   correct: "dnf config-manager --add-repo registers a repository definition from the given file or URL."
   wrong:
-    b: "repoquery searches packages. It does not add repositories."
-    c: "There is no --repo-file install option matching this task."
-    d: "--enable-repo enables an already defined repository instead of adding one."
+    a: "There is no --repo-file install option matching this task."
+    b: "--enable-repo enables an already defined repository instead of adding one."
+    d: "repoquery searches packages. It does not add repositories."
 sources:
   - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
     title: "RHCSA exam EX200 (Red Hat)"

@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "培训师描述了 Azure 的最小物理构建块。"
 question: "它是什么？"
 options:
-  - { id: a, text: "区域对" }
-  - { id: b, text: "地理位置" }
-  - { id: c, text: "管理组" }
+  - { id: a, text: "管理组" }
+  - { id: b, text: "区域对" }
+  - { id: c, text: "地理位置" }
   - { id: d, text: "包含服务器机架、电源、冷却和网络的数据中心" }
 explanation:
   correct: "Azure 由数据中心构建而成，数据中心被组合成可用性区域和区域。"
   wrong:
-    a: "由两个区域组成。"
-    b: "包含区域。"
-    c: "逻辑容器。"
+    a: "逻辑容器。"
+    b: "由两个区域组成。"
+    c: "包含区域。"

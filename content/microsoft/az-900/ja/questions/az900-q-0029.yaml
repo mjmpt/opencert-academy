@@ -5,12 +5,12 @@ scenario: "CISOが、Azureサブスクリプション、オンプレミスサー
 question: "これを提供するサービスはどれですか。"
 options:
   - { id: a, text: "Microsoft Defender for Cloud" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Azure Service Health" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Microsoft Purview" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "Defender for Cloudは、セキュリティ体制を評価し、推奨事項付きのセキュアスコアを提供し、Azure、オンプレミス、およびAWSやGoogle Cloudなどの他のクラウド内のワークロードを保護します。"
   wrong:
-    b: "Advisorはセキュリティに関するものも含めて推奨事項を提供しますが、Azureリソースを対象としており、マルチクラウドのセキュアスコアはありません。"
-    c: "Service HealthはAzureのインシデントとメンテナンスを報告するものであり、セキュリティ体制を報告するものではありません。"
-    d: "Purviewは、分類やデータ損失防止などのデータを管理および保護するものであり、ワークロードのセキュリティ体制ではありません。"
+    b: "Purviewは、分類やデータ損失防止などのデータを管理および保護するものであり、ワークロードのセキュリティ体制ではありません。"
+    c: "Advisorはセキュリティに関するものも含めて推奨事項を提供しますが、Azureリソースを対象としており、マルチクラウドのセキュアスコアはありません。"
+    d: "Service HealthはAzureのインシデントとメンテナンスを報告するものであり、セキュリティ体制を報告するものではありません。"

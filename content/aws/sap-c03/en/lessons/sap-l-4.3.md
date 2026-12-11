@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-4.3]
 lang: en
 title: "Business continuity and resiliency requirements: blast radius, fault isolation and graceful degradation"
-summary: "['Redundancy without isolation still shares fate.', 'Change is a failure class needing blast radius control.', 'Retries without budgets amplify outages.', 'Degradation priorities are product decisions made in advance.', 'Controlled failure turns resilience claims into measurements.']"
+summary: "Redundancy without isolation still shares fate. Change is a failure class needing blast radius control. Retries without budgets amplify outages. Degradation priorities are product decisions made in advance. Controlled failure turns resilience claims into measurements."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html

@@ -6,11 +6,11 @@ question: "哪托管服务符合协议要求？"
 options:
   - { id: a, text: "Amazon FSx for Windows File Server" }
   - { id: b, text: "一剪辑工作站挂载 Amazon EBS 卷" }
-  - { id: c, text: "S3 对象直作 Windows 网络共享访问" }
-  - { id: d, text: "大实例类型买 EC2 实例跑文件服务器" }
+  - { id: c, text: "大实例类型买 EC2 实例跑文件服务器" }
+  - { id: d, text: "S3 对象直作 Windows 网络共享访问" }
 explanation:
   correct: "FSx for Windows 提供托管 SMB 文件服务，带 Active Directory 集成和 AWS 备份集成，符合此协议。"
   wrong:
     b: "一块卷无法作剪辑共享 Windows 文件服务器。"
-    c: "S3 是对象 API，不直接呈现原生 SMB 共享语义。"
-    d: "自管理实例保留需求移除的运维负担。"
+    c: "自管理实例保留需求移除的运维负担。"
+    d: "S3 是对象 API，不直接呈现原生 SMB 共享语义。"

@@ -6,14 +6,14 @@ scenario: >
 question: >
   Apa yang harus diterapkan oleh perusahaan pada resource group jaringan produksi tersebut?
 options:
-  - { id: a, text: "Resource lock CanNotDelete" }
-  - { id: b, text: "Resource lock ReadOnly" }
-  - { id: c, text: "Tag bernama environment=production" }
-  - { id: d, text: "Rekomendasi Azure Advisor" }
+  - { id: a, text: "Tag bernama environment=production" }
+  - { id: b, text: "Resource lock CanNotDelete" }
+  - { id: c, text: "Rekomendasi Azure Advisor" }
+  - { id: d, text: "Resource lock ReadOnly" }
 explanation:
   correct: >
     Kunci CanNotDelete memungkinkan pengguna yang berwenang membaca dan memodifikasi sumber daya tetapi tidak menghapusnya. Kunci pada resource group diwarisi oleh sumber daya di dalamnya.
   wrong:
-    b: ReadOnly juga memblokir perubahan, sehingga tim tidak dapat menambahkan subnet.
-    c: Tag adalah label untuk pengorganisasian dan pelaporan. Ini tidak memblokir apa pun.
-    d: Advisor memberikan rekomendasi. Ini tidak mencegah penghapusan.
+    a: Tag adalah label untuk pengorganisasian dan pelaporan. Ini tidak memblokir apa pun.
+    c: Advisor memberikan rekomendasi. Ini tidak mencegah penghapusan.
+    d: ReadOnly juga memblokir perubahan, sehingga tim tidak dapat menambahkan subnet.

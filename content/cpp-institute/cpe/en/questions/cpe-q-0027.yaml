@@ -15,16 +15,16 @@ question: >
 options:
   - { id: a, text: "else" }
   - { id: b, text: "elif" }
-  - { id: c, text: "otherwise" }
-  - { id: d, text: "default" }
+  - { id: c, text: "default" }
+  - { id: d, text: "otherwise" }
 answer: [a]
 explanation:
   correct: >
     In C++, the keyword else introduces the fallback branch executed when the preceding if condition evaluates to false.
   wrong:
     b: elif is a Python keyword, not a C++ keyword (C++ uses else if).
-    c: otherwise is not a keyword in C++.
-    d: default is used inside switch statements, not if-else chains.
+    c: default is used inside switch statements, not if-else chains.
+    d: otherwise is not a keyword in C++.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/if-else-statement-cpp

@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un ordinateur portable pingue sa passerelle avec succès mais ne parvient pas à joindre un serveur dans un autre sous-réseau. Le câblage et l'association Wi-Fi sont prouvés."
 question: "Où se situe le plus probablement la panne ?"
 options:
-  - { id: a, text: "Au-delà du premier saut de routage, dans l'exactitude de l'adresse de passerelle, le pare-feu ou le chemin distant" }
-  - { id: b, text: "Câble physique vers l'ordinateur portable" }
-  - { id: c, text: "Saisie du mot de passe Wi-Fi" }
-  - { id: d, text: "Apprentissage MAC du commutateur local pour le trafic du même sous-réseau" }
+  - { id: a, text: "Apprentissage MAC du commutateur local pour le trafic du même sous-réseau" }
+  - { id: b, text: "Au-delà du premier saut de routage, dans l'exactitude de l'adresse de passerelle, le pare-feu ou le chemin distant" }
+  - { id: c, text: "Câble physique vers l'ordinateur portable" }
+  - { id: d, text: "Saisie du mot de passe Wi-Fi" }
 explanation:
   correct: "La réussite vers la passerelle met hors de cause la liaison et le premier saut, laissant les éléments du chemin routé comme piste suivante."
   wrong:
-    b: "Le bon fonctionnement de la liaison est déjà prouvé par les réponses de la passerelle."
-    c: "L'association a suffisamment réussi pour atteindre la passerelle."
-    d: "La remise à distance dépend du routage par la passerelle plutôt que du seul apprentissage local dans le même sous-réseau."
+    a: "La remise à distance dépend du routage par la passerelle plutôt que du seul apprentissage local dans le même sous-réseau."
+    c: "Le bon fonctionnement de la liaison est déjà prouvé par les réponses de la passerelle."
+    d: "L'association a suffisamment réussi pour atteindre la passerelle."

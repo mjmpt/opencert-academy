@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Duas abas do navegador falam com o mesmo servidor web em 203.0.113.10 porta 443 ao mesmo tempo sem interferir uma na outra."
 question: "O que distingue as duas conversações no nível de transporte?"
 options:
-  - { id: a, text: "Portas de origem diferentes emparelhadas com o endpoint do servidor" }
-  - { id: b, text: "Endereços IP de servidor diferentes" }
-  - { id: c, text: "Apenas quadros Ethernet diferentes" }
-  - { id: d, text: "Métodos HTTP diferentes por necessidade" }
+  - { id: a, text: "Endereços IP de servidor diferentes" }
+  - { id: b, text: "Portas de origem diferentes emparelhadas com o endpoint do servidor" }
+  - { id: c, text: "Métodos HTTP diferentes por necessidade" }
+  - { id: d, text: "Apenas quadros Ethernet diferentes" }
 explanation:
   correct: "Valores de porta de origem distinguem conversações simultâneas de clientes para o mesmo endereço de servidor e porta de serviço."
   wrong:
-    b: "Ambas as abas endereçam o mesmo IP de servidor neste cenário."
-    c: "Quadros de enlace são reconstruídos localmente e não definem a identidade ponta a ponta da conversação."
-    d: "As abas podem usar os mesmos métodos enquanto as portas de origem separam os fluxos."
+    a: "Ambas as abas endereçam o mesmo IP de servidor neste cenário."
+    c: "As abas podem usar os mesmos métodos enquanto as portas de origem separam os fluxos."
+    d: "Quadros de enlace são reconstruídos localmente e não definem a identidade ponta a ponta da conversação."

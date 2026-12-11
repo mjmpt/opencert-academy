@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um gerente pergunta por que a defesa em profundidade usa várias camadas."
 question: "Qual é o objetivo principal?"
 options:
-  - { id: a, text: "Reduzir a fatura" }
-  - { id: b, text: "Substituir os controles de identidade" }
-  - { id: c, text: "Fazer com que um único firewall baste" }
-  - { id: d, text: "Atrasar ou deter um atacante se uma camada falhar" }
+  - { id: a, text: "Atrasar ou deter um atacante se uma camada falhar" }
+  - { id: b, text: "Fazer com que um único firewall baste" }
+  - { id: c, text: "Reduzir a fatura" }
+  - { id: d, text: "Substituir os controles de identidade" }
 explanation:
   correct: "Cada camada protege a próxima, então uma falha não expõe os dados."
   wrong:
-    a: "Não é o objetivo."
-    b: "A identidade é uma das camadas."
-    c: "É o contrário."
+    b: "É o contrário."
+    c: "Não é o objetivo."
+    d: "A identidade é uma das camadas."

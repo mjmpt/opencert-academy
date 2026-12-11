@@ -4,13 +4,13 @@ lang: es
 scenario: "Un modelo prestamista marca solicitantes automáticamente. Las personas revisoras no pueden ver por qué, las solicitantes no reciben motivo, y nadie mide resultados por grupo protegido."
 question: "¿Qué elementos de gobernanza faltan?"
 options:
-  - { id: a, text: "Instancias de entrenamiento mayores y endpoints más rápidos" }
-  - { id: b, text: "Evaluación previa de sesgos, supervisión de deriva y calidad en producción, códigos de motivo con anulación humana, y una ruta de apelación" }
-  - { id: c, text: "Un feature store mayor con más atributos de solicitantes" }
-  - { id: d, text: "Reentrenamiento diario con las solicitudes más nuevas sin evaluación" }
+  - { id: a, text: "Un feature store mayor con más atributos de solicitantes" }
+  - { id: b, text: "Instancias de entrenamiento mayores y endpoints más rápidos" }
+  - { id: c, text: "Reentrenamiento diario con las solicitudes más nuevas sin evaluación" }
+  - { id: d, text: "Evaluación previa de sesgos, supervisión de deriva y calidad en producción, códigos de motivo con anulación humana, y una ruta de apelación" }
 explanation:
   correct: "Las decisiones prestamistas responsables exigen resultados por grupo medidos, deriva supervisada, motivos explicables, anulación humana y recurso, nada de lo cual aporta el tamaño del endpoint."
   wrong:
-    a: "La escala de cómputo no crea medición de equidad ni recurso."
-    c: "Más atributos sin gobernanza pueden empeorar el riesgo de discriminación por proxies."
-    d: "El reentrenamiento sin evaluar puede atrincherar deriva y sesgo en silencio."
+    a: "Más atributos sin gobernanza pueden empeorar el riesgo de discriminación por proxies."
+    b: "La escala de cómputo no crea medición de equidad ni recurso."
+    c: "El reentrenamiento sin evaluar puede atrincherar deriva y sesgo en silencio."

@@ -8,17 +8,17 @@ question: >
   Welche zwei Optionen sind kennwortlose Anmeldemethoden? Wählen Sie zwei aus.
 options:
   - { id: a, text: "Windows Hello for Business" }
-  - { id: b, text: "FIDO2-Sicherheitsschlüssel" }
-  - { id: c, text: "Ein längeres Passwort, das sich alle 30 Tage ändert" }
-  - { id: d, text: "Self-Service-Kennwortzurücksetzung" }
-  - { id: e, text: "Sicherheitsfragen" }
-answer: [a, b]
+  - { id: b, text: "Sicherheitsfragen" }
+  - { id: c, text: "Self-Service-Kennwortzurücksetzung" }
+  - { id: d, text: "Ein längeres Passwort, das sich alle 30 Tage ändert" }
+  - { id: e, text: "FIDO2-Sicherheitsschlüssel" }
+answer: [a, e]
 explanation:
   correct: >
     Kennwortlose Methoden ersetzen das Passwort durch etwas, das der Benutzer hat, wie ein Gerät
     oder einen Sicherheitsschlüssel, kombiniert mit Biometrie oder PIN. Windows Hello for Business
     und FIDO2-Sicherheitsschlüssel sind beides kennwortlose Optionen in Microsoft Entra ID.
   wrong:
-    c: Ein längeres Passwort ist nach wie vor ein Passwort und kann weiterhin abgephisht werden.
-    d: Die Self-Service-Kennwortzurücksetzung hilft Benutzern beim Ändern eines Passworts. Sie entfernt es nicht.
-    e: Sicherheitsfragen sind ein schwacher Wissensfaktor, keine kennwortlose Anmeldemethode.
+    b: Sicherheitsfragen sind ein schwacher Wissensfaktor, keine kennwortlose Anmeldemethode.
+    c: Die Self-Service-Kennwortzurücksetzung hilft Benutzern beim Ändern eines Passworts. Sie entfernt es nicht.
+    d: Ein längeres Passwort ist nach wie vor ein Passwort und kann weiterhin abgephisht werden.

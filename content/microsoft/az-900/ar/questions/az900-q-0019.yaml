@@ -5,12 +5,12 @@ scenario: "ارتفعت فاتورة Azure لمقاطعة مدرسية بنسب�
 question: "أي خدمة من Azure تقدم توصيات مخصصة لتقليل هذه التكلفة؟"
 options:
   - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Service Health" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Microsoft Purview" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "يقوم Azure Advisor بتحليل تكوين الموارد والاستخدام ويقدم توصيات، بما في ذلك توصيات التكلفة مثل تغيير الحجم أو إيقاف الأجهزة الافتراضية غير المستخدمة بشكل كافٍ."
   wrong:
-    b: يبلغ Service Health عن حوادث Azure والصيانة المخطط لها، وليس توفير التكاليف.
-    c: يوسع Azure Arc إدارة Azure إلى الموارد خارج Azure.
-    d: "يتعامل Microsoft Purview مع حوكمة البيانات والامتثال، وليس تحجيم الأجهزة الافتراضية."
+    b: يوسع Azure Arc إدارة Azure إلى الموارد خارج Azure.
+    c: "يتعامل Microsoft Purview مع حوكمة البيانات والامتثال، وليس تحجيم الأجهزة الافتراضية."
+    d: يبلغ Service Health عن حوادث Azure والصيانة المخطط لها، وليس توفير التكاليف.

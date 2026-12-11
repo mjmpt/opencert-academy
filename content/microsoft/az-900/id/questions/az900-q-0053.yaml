@@ -6,14 +6,14 @@ scenario: >
 question: >
   Pernyataan mana yang benar?
 options:
-  - { id: a, text: "Data yang keluar dari Azure ditagih, sementara data yang masuk ke Azure umumnya gratis" }
-  - { id: b, text: "Data yang masuk ke Azure ditagih, sementara data yang keluar gratis" }
-  - { id: c, text: "Semua lalu lintas jaringan sudah termasuk dalam harga akun penyimpanan" }
-  - { id: d, text: "Lalu lintas ditagih hanya ketika melintasi availability zone" }
+  - { id: a, text: "Semua lalu lintas jaringan sudah termasuk dalam harga akun penyimpanan" }
+  - { id: b, text: "Lalu lintas ditagih hanya ketika melintasi availability zone" }
+  - { id: c, text: "Data yang masuk ke Azure ditagih, sementara data yang keluar gratis" }
+  - { id: d, text: "Data yang keluar dari Azure ditagih, sementara data yang masuk ke Azure umumnya gratis" }
 explanation:
   correct: >
     Lalu lintas jaringan adalah salah satu faktor yang memengaruhi biaya. Transfer data masuk (inbound) umumnya gratis, sementara transfer data keluar (outbound) dari Azure ditagih. Di sini 40 TB unduhan mendorong biaya bandwidth.
   wrong:
-    b: Kebalikannya. Ingress umumnya gratis dan egress ditagih.
-    c: Kapasitas penyimpanan dan transfer data ditagih secara terpisah.
-    d: Beberapa lalu lintas antar-zona dan region ditagih, tetapi lalu lintas internet keluar adalah biaya utama di sini.
+    a: Kapasitas penyimpanan dan transfer data ditagih secara terpisah.
+    b: Beberapa lalu lintas antar-zona dan region ditagih, tetapi lalu lintas internet keluar adalah biaya utama di sini.
+    c: Kebalikannya. Ingress umumnya gratis dan egress ditagih.

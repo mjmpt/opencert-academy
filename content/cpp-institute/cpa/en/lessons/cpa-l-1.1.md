@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-1.1]
 lang: en
 title: "Unary, binary and ternary operators: precedence and associativity"
-summary: "['An operator value depends on its operands and on the grouping fixed by precedence and associativity.', 'Unary operators act on one operand, binary operators on two, and the ternary operator on three.', 'Postfix and prefix forms have different result values even when the final variable value is the same.', 'Parentheses and clear intermediate variables remove ambiguity better than memorised tables alone.', 'Assignment and the conditional operator group from right to left.']"
+summary: "An operator value depends on its operands and on the grouping fixed by precedence and associativity. Unary operators act on one operand, binary operators on two, and the ternary operator on three. Postfix and prefix forms have different result values even when the final variable value is the same. Parentheses and clear intermediate variables remove ambiguity better than memorised tables alone. Assignment and the conditional operator group from right to left."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

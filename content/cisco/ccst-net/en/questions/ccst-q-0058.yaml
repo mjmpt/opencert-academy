@@ -10,16 +10,16 @@ scenario: "A PC pings its gateway and a same subnet printer, but ping by server 
 question: "Which service is isolated by that pattern?"
 options:
   - { id: a, text: "DNS name resolution" }
-  - { id: b, text: "DHCP address assignment" }
-  - { id: c, text: "Physical cable continuity" }
-  - { id: d, text: "Switch forwarding on the LAN" }
-answer: [b]
+  - { id: b, text: "Physical cable continuity" }
+  - { id: c, text: "Switch forwarding on the LAN" }
+  - { id: d, text: "DHCP address assignment" }
+answer: [d]
 explanation:
   correct: "Address success with name failure isolates resolution after local and routed IP delivery to the numeric target."
   wrong:
     a: "DHCP already supplied a usable address that reached hosts."
-    c: "Cable continuity is proven by address replies."
-    d: "Local switching to the printer proves LAN forwarding works."
+    b: "Cable continuity is proven by address replies."
+    c: "Local switching to the printer proves LAN forwarding works."
 sources:
   - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
     title: "nslookup (Windows Commands)"

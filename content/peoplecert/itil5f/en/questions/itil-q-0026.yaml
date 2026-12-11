@@ -10,17 +10,17 @@ lang: en
 scenario: "Halfway through operation, consumer feedback shows a feature harming the outcome it was meant to help. The team sends the issue back for redesign and rebuild."
 question: "How is this loop described in lifecycle terms?"
 options:
-  - { id: a, text: "A lifecycle failure, because operation must be final" }
-  - { id: b, text: "Normal iterative use of the lifecycle, where operate and support learning feeds discover, design, and build again" }
+  - { id: a, text: "Proof that the lifecycle activities were unnecessary" }
+  - { id: b, text: "A lifecycle failure, because operation must be final" }
   - { id: c, text: "A project management defect with no lifecycle meaning" }
-  - { id: d, text: "Proof that the lifecycle activities were unnecessary" }
-answer: [b]
+  - { id: d, text: "Normal iterative use of the lifecycle, where operate and support learning feeds discover, design, and build again" }
+answer: [d]
 explanation:
   correct: "Feedback loops are expected. Operating evidence reshapes discovery and design, which is how the lifecycle creates continual value."
   wrong:
-    a: "Returning to earlier activities is designed behaviour, not failure."
+    a: "Later learning depends on earlier activities having clear purposes and outputs."
+    b: "Returning to earlier activities is designed behaviour, not failure."
     c: "The loop is a lifecycle mechanism. It keeps products aligned to outcomes as conditions change."
-    d: "Later learning depends on earlier activities having clear purposes and outputs."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

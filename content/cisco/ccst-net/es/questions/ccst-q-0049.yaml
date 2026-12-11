@@ -4,13 +4,13 @@ lang: es
 scenario: "Un switch recién iniciado aprende la dirección de una impresora después de que esta envía tráfico. Las tramas posteriores hacia la impresora salen únicamente por el puerto de la impresora."
 question: "¿Qué comportamiento de conmutación se describe?"
 options:
-  - { id: a, text: "El aprendizaje de MAC de origen crea una entrada en la tabla de reenvío" }
-  - { id: b, text: "El enrutamiento IP selecciona una puerta de enlace predeterminada" }
-  - { id: c, text: "DHCP asigna la dirección de la impresora" }
-  - { id: d, text: "Spanning Tree bloquea el puerto" }
+  - { id: a, text: "DHCP asigna la dirección de la impresora" }
+  - { id: b, text: "Spanning Tree bloquea el puerto" }
+  - { id: c, text: "El aprendizaje de MAC de origen crea una entrada en la tabla de reenvío" }
+  - { id: d, text: "El enrutamiento IP selecciona una puerta de enlace predeterminada" }
 explanation:
   correct: "Los switches aprenden las direcciones MAC de origen por puerto y VLAN, y luego reenvían el tráfico unicast conocido hacia el puerto aprendido."
   wrong:
-    b: "Los switches puros de capa 2 no enrutan paquetes de hosts entre subredes."
-    c: "DHCP proporciona parámetros IP, no entradas de reenvío del switch."
-    d: "Los puertos bloqueados no entregan las tramas de impresora descritas."
+    a: "DHCP proporciona parámetros IP, no entradas de reenvío del switch."
+    b: "Los puertos bloqueados no entregan las tramas de impresora descritas."
+    d: "Los switches puros de capa 2 no enrutan paquetes de hosts entre subredes."

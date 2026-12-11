@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Büroservice wechselt von transaktionaler Ticketbearbeitung zu gemeinsamen Planungsworkshops und geteilten Ergebniszielen mit seinem Kunden. Die Prüfung fragt, wie sich die Beziehung verändert hat."
 question: "Welche Beschreibung passt?"
 options:
-  - { id: a, text: "Sie bleibt eine grundlegende Beziehung, weil Tickets weiterhin existieren" }
+  - { id: a, text: "Der Beziehungstyp wirkt sich niemals auf Wert aus" }
   - { id: b, text: "Sie ist kooperativer geworden, mit gemeinsamer Planung und geteilter Verantwortung für Ergebnisse über eine einfache Servicebereitstellung hinaus" }
-  - { id: c, text: "Zusammenarbeit bedeutet, dass der Kunde den Service nun allein betreibt" }
-  - { id: d, text: "Der Beziehungstyp wirkt sich niemals auf Wert aus" }
+  - { id: c, text: "Sie bleibt eine grundlegende Beziehung, weil Tickets weiterhin existieren" }
+  - { id: d, text: "Zusammenarbeit bedeutet, dass der Kunde den Service nun allein betreibt" }
 explanation:
   correct: "Beziehungen reichen von grundlegend über kooperativ bis kollaborativ. Gemeinsame Planung und geteilte Ergebnisziele kennzeichnen das kollaborative Ende."
   wrong:
-    a: "Ticketbearbeitung kann in jedem Beziehungstyp existieren. Das Muster aus Planung und Verantwortung entscheidet die Einstufung."
-    c: "Zusammenarbeit teilt Verantwortung. Sie überträgt den Betrieb nicht per Voreinstellung an den Kunden."
-    d: "Beziehungstiefe wirkt sich direkt auf Vertrauen, Verbesserung und gemeinschaftliche Wertschöpfung aus."
+    a: "Beziehungstiefe wirkt sich direkt auf Vertrauen, Verbesserung und gemeinschaftliche Wertschöpfung aus."
+    c: "Ticketbearbeitung kann in jedem Beziehungstyp existieren. Das Muster aus Planung und Verantwortung entscheidet die Einstufung."
+    d: "Zusammenarbeit teilt Verantwortung. Sie überträgt den Betrieb nicht per Voreinstellung an den Kunden."

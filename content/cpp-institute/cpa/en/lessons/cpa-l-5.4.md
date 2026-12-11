@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-5.4]
 lang: en
 title: "Overloading member functions and operators"
-summary: "['Member functions overload by parameter list like free functions in the same class.', 'A const member function participates in overload selection for const objects.', 'Operator overloads define member or friend functions named operator symbol.', 'Built in operators cannot be overloaded and precedence cannot be changed.', 'Operator functions follow arity, access and self assignment rules of the symbol.']"
+summary: "Member functions overload by parameter list like free functions in the same class. A const member function participates in overload selection for const objects. Operator overloads define member or friend functions named operator symbol. Built in operators cannot be overloaded and precedence cannot be changed. Operator functions follow arity, access and self assignment rules of the symbol."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

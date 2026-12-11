@@ -10,16 +10,16 @@ scenario: "A producer wants cloud transcoding on 50 TB of new footage. Sending r
 question: "Which placement redesign reduces repeated wide area movement?"
 options:
   - { id: a, text: "Increase daytime link priority for transcoding traffic" }
-  - { id: b, text: "Store the S3 copy once in AWS and run transcoding beside that copy, returning only finished derivatives" }
+  - { id: b, text: "Compress intermediates with larger video files to save rounds trips" }
   - { id: c, text: "Transcode repeatedly on premises and upload every intermediate version" }
-  - { id: d, text: "Compress intermediates with larger video files to save rounds trips" }
-answer: [b]
+  - { id: d, text: "Store the S3 copy once in AWS and run transcoding beside that copy, returning only finished derivatives" }
+answer: [d]
 explanation:
   correct: "Moving processing to the data avoids repeated movement of raw and intermediate files, leaving only finished derivatives to cross the link."
   wrong:
     a: "Priority scheduling does not remove the volume that must cross the link."
+    b: "Larger files increase transfer volume rather than reducing trips."
     c: "Repeated on premises transcoding plus uploads preserves the expensive movement pattern."
-    d: "Larger files increase transfer volume rather than reducing trips."
 sources:
   - url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
     title: "What is AWS DataSync (AWS)"

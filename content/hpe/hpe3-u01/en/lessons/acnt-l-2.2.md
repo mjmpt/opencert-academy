@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-2.2]
 lang: en
 title: "Encapsulation and headers"
-summary: "['Senders add headers downward; receivers remove them upward.', 'Ethernet carries MACs and EtherType; IP carries addresses and protocol.', 'TCP and UDP carry ports; TCP adds sequence and flags.', 'Routers rebuild layer 2 frames and decrement TTL.', 'Overhead bytes explain MTU behaviour.']"
+summary: "Senders add headers downward; receivers remove them upward. Ethernet carries MACs and EtherType; IP carries addresses and protocol. TCP and UDP carry ports; TCP adds sequence and flags. Routers rebuild layer 2 frames and decrement TTL. Overhead bytes explain MTU behaviour."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc793.txt

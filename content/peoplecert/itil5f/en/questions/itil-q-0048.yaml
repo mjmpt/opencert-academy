@@ -12,15 +12,15 @@ question: "How should this governance be characterised?"
 options:
   - { id: a, text: "As a blocker with no value system role" }
   - { id: b, text: "As enabling governance: clear thresholds and evidence let work proceed safely at speed inside agreed risk appetite" }
-  - { id: c, text: "As removed governance, since no human touched each letter" }
-  - { id: d, text: "As a guiding principle" }
+  - { id: c, text: "As a guiding principle" }
+  - { id: d, text: "As removed governance, since no human touched each letter" }
 answer: [b]
 explanation:
   correct: "Governance enables by setting the conditions under which work proceeds. Thresholds plus sampling replace per item approval with controlled autonomy."
   wrong:
     a: "Governance that sets workable guardrails creates speed with safety. Blocking is a design failure, not the concept."
-    c: "Sampling and thresholds are governance operating. Absence of per item touch is the design working."
-    d: "Principles guide judgement. Governance formalises policies and thresholds."
+    c: "Principles guide judgement. Governance formalises policies and thresholds."
+    d: "Sampling and thresholds are governance operating. Absence of per item touch is the design working."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

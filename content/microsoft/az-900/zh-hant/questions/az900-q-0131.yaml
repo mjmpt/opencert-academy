@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "從辦公室網路外部進行的登入必須要求多重要素驗證 (MFA)，但從內部進行的登入則不需要。"
 question: "哪一項功能可以做出此決定？"
 options:
-  - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Resource Health" }
-  - { id: c, text: "條件式存取 (Conditional Access)" }
-  - { id: d, text: "儲存體防火牆" }
+  - { id: a, text: "條件式存取 (Conditional Access)" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "儲存體防火牆" }
+  - { id: d, text: "Resource Health" }
 explanation:
   correct: "條件式存取會使用位置等訊號來要求 MFA 或進行封鎖。"
   wrong:
-    a: "用於治理資源。"
-    b: "用於資源狀態。"
-    d: "用於保護儲存體。"
+    b: "用於治理資源。"
+    c: "用於保護儲存體。"
+    d: "用於資源狀態。"

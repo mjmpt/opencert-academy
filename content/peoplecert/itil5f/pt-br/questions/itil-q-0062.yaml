@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um registro de melhoria mostra ações concluídas, mas os resultados dos consumidores estão estáveis. O conselho de revisão precisa decidir o que deu errado em termos do modelo."
 question: "Qual diagnóstico se encaixa? (Escolha uma.)"
 options:
-  - { id: a, text: "Execução isolada prova melhoria" }
-  - { id: b, text: "As ações foram executadas sem medir resultados frente à linha de base, então o estágio de verificação nunca testou a melhoria" }
-  - { id: c, text: "Alvos devem sempre subir após a conclusão" }
-  - { id: d, text: "Resultados do consumidor estão fora do modelo de melhoria" }
+  - { id: a, text: "As ações foram executadas sem medir resultados frente à linha de base, então o estágio de verificação nunca testou a melhoria" }
+  - { id: b, text: "Resultados do consumidor estão fora do modelo de melhoria" }
+  - { id: c, text: "Execução isolada prova melhoria" }
+  - { id: d, text: "Alvos devem sempre subir após a conclusão" }
 explanation:
   correct: "Concluir ações é execução. Melhoria é provada somente quando as medidas se movem em direção ao alvo sob condições reais."
   wrong:
-    a: "Conclusão de atividade não é movimento de resultado."
-    c: "Elevar alvos sem evidência esconde a falha."
-    d: "Resultados para consumidores são o ponto do modelo."
+    b: "Resultados para consumidores são o ponto do modelo."
+    c: "Conclusão de atividade não é movimento de resultado."
+    d: "Elevar alvos sem evidência esconde a falha."

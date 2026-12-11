@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-4.5]
 lang: en
 title: "VLANs: segmentation with 802.1Q"
-summary: "['VLANs partition switches into broadcast domains.', 'Access ports serve one untagged VLAN; trunks carry tagged many.', '802.1Q tags preserve identity across links.', 'Different VLANs communicate only through routing.', 'Verify membership, trunks and gateways as one plan.']"
+summary: "VLANs partition switches into broadcast domains. Access ports serve one untagged VLAN; trunks carry tagged many. 802.1Q tags preserve identity across links. Different VLANs communicate only through routing. Verify membership, trunks and gateways as one plan."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.1Q/6047/

@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-1.8]
 lang: en
 title: "Collaboration with physical security operations"
-summary: "['Physical controls protect people, devices and media where logical controls cannot reach.', 'Collaboration joins badge, camera and guard processes with identity and incident records.', 'Visitor, tailgating and secure area rules need reception discipline and rehearsal.', 'Physical logs become security evidence when they are retained and reviewed.', 'Safety of people outranks asset protection in every physical incident decision.']"
+summary: "Physical controls protect people, devices and media where logical controls cannot reach. Collaboration joins badge, camera and guard processes with identity and incident records. Visitor, tailgating and secure area rules need reception discipline and rehearsal. Physical logs become security evidence when they are retained and reviewed. Safety of people outranks asset protection in every physical incident decision."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final

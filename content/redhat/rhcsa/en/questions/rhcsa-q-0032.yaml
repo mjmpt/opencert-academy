@@ -11,16 +11,16 @@ scenario: "A system boots into rescue every time after a repair session. Service
 question: "What is the most likely cause?"
 options:
   - { id: a, text: "The rescue target was isolated once" }
-  - { id: b, text: "The default target symlink still points to rescue.target, so every boot lands there" }
-  - { id: c, text: "Multi-user services are masked" }
-  - { id: d, text: "GRUB timeout is zero" }
-answer: [b]
+  - { id: b, text: "GRUB timeout is zero" }
+  - { id: c, text: "The default target symlink still points to rescue.target, so every boot lands there" }
+  - { id: d, text: "Multi-user services are masked" }
+answer: [c]
 explanation:
   correct: "Persistent landing behaviour is governed by the default target. Isolate alone would not recur at boot, but a rescue default does."
   wrong:
     a: "A one-time isolate does not persist across reboots as the landing target."
-    c: "Masked services would fail individually, not land the system in rescue."
-    d: "Timeout affects menu display, not the selected target."
+    b: "Timeout affects menu display, not the selected target."
+    d: "Masked services would fail individually, not land the system in rescue."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
     title: "systemctl manual page (man7.org)"

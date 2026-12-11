@@ -10,16 +10,16 @@ scenario: "A wrapped sensor inherits protected and main tries to call its inheri
 question: "Why is wrapped.setCalibration(3) ill formed in main under protected inheritance?"
 options:
   - { id: a, text: "Setters can never be inherited" }
-  - { id: b, text: "The setter is protected in WrappedSensor and main is outside code" }
+  - { id: b, text: "Protected inheritance deletes base members" }
   - { id: c, text: "The class name hides the setter" }
-  - { id: d, text: "Protected inheritance deletes base members" }
-answer: [b]
+  - { id: d, text: "The setter is protected in WrappedSensor and main is outside code" }
+answer: [d]
 explanation:
   correct: "Protected inheritance lowers public base members to protected, reachable inside derived code but not from outside scope."
   wrong:
     a: "Members are inherited subject to access transformation; the public setter becomes protected in this derived type."
+    b: "Protected members of the base remain present and reachable from derived member bodies."
     c: "Name hiding concerns lookup among same named members, while this failure is access level based."
-    d: "Protected members of the base remain present and reachable from derived member bodies."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/inheritance-cpp
     title: "Inheritance (Microsoft Learn)"

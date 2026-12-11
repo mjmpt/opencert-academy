@@ -3,7 +3,7 @@ id: sap-l-2.5b
 exam: sap-c03
 lang: es
 title: "Gobernanza de AI responsable: evaluación, supervisión y supervisión humana en sistemas de ML"
-summary: "['Las métricas de equidad pertenecen junto a las de precisión en la aprobación.', 'La supervisión de deriva detecta cambios del mundo que las comprobaciones de salud pierden.', 'Las anulaciones son señal de entrenamiento y evidencia de gobernanza, no defectos.', 'La puntuación en sombra prueba un modelo candidato antes de que decida.', 'La reproducibilidad de decisiones pasadas exige modelos y datos versionados.']"
+summary: "Las métricas de equidad pertenecen junto a las de precisión en la aprobación. La supervisión de deriva detecta cambios del mundo que las comprobaciones de salud pierden. Las anulaciones son señal de entrenamiento y evidencia de gobernanza, no defectos. La puntuación en sombra prueba un modelo candidato antes de que decida. La reproducibilidad de decisiones pasadas exige modelos y datos versionados."
 ---
 
 ## Escenario

@@ -3,7 +3,7 @@ id: sscp-l-5.4
 exam: isc2-sscp
 lang: es
 title: "Infraestructura de clave pública: certificados, autoridades y confianza"
-summary: "['La infraestructura de clave pública vincula identidades con claves públicas mediante certificados emitidos por autoridades.', 'Las cadenas de confianza validan desde el certificado hoja a través de intermedios hasta una raíz confiable.', 'La revocación, el vencimiento y la renovación mantienen exactos los certificados en organizaciones cambiantes.', 'La protección de la clave privada y las operaciones de la autoridad deciden si todo el sistema merece confianza.', 'Los fallos de PKI suelen implicar errores de validación, claves comprometidas o inventarios no gestionados.']"
+summary: "La infraestructura de clave pública vincula identidades con claves públicas mediante certificados emitidos por autoridades. Las cadenas de confianza validan desde el certificado hoja a través de intermedios hasta una raíz confiable. La revocación, el vencimiento y la renovación mantienen exactos los certificados en organizaciones cambiantes. La protección de la clave privada y las operaciones de la autoridad deciden si todo el sistema merece confianza. Los fallos de PKI suelen implicar errores de validación, claves comprometidas o inventarios no gestionados."
 ---
 
 ## Escenario

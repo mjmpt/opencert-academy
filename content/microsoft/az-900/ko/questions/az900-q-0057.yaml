@@ -6,14 +6,14 @@ scenario: >
 question: >
   명령을 실행하는 가장 빠른 방법은 무엇입니까?
 options:
-  - { id: a, text: "브라우저의 Azure Cloud Shell" }
+  - { id: a, text: "Azure Advisor 열기" }
   - { id: b, text: "빌린 컴퓨터에 Azure CLI 설치" }
   - { id: c, text: "ARM 템플릿을 생성하고 다음 배포 창 기다리기" }
-  - { id: d, text: "Azure Advisor 열기" }
+  - { id: d, text: "브라우저의 Azure Cloud Shell" }
 explanation:
   correct: >
     Azure Cloud Shell은 Bash 또는 PowerShell과 Azure CLI 및 Azure PowerShell이 미리 설치된 채 이미 인증된 브라우저 기반 셸입니다. 로컬 컴퓨터에 아무것도 설치되지 않습니다.
   wrong:
+    a: Advisor는 권장 사항을 보여줍니다. 명령을 실행하지 않습니다.
     b: 시나리오에서는 해당 컴퓨터에 소프트웨어를 설치할 수 없다고 명시합니다.
     c: 템플릿은 리소스를 배포합니다. 일회성 명령을 실행하는 빠른 방법이 아닙니다.
-    d: Advisor는 권장 사항을 보여줍니다. 명령을 실행하지 않습니다.

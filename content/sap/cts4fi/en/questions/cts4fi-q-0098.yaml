@@ -10,17 +10,17 @@ lang: en
 scenario: "A trainee asks where a general ledger balance comes from in S/4HANA."
 question: "Which statement describes the document principle?"
 options:
-  - { id: a, text: "Every balance traces to saved documents with header and line items until archived" }
-  - { id: b, text: "Balances are stored as period totals without underlying documents" }
+  - { id: a, text: "Balances are stored as period totals without underlying documents" }
+  - { id: b, text: "Only period end totals are retained for audit" }
   - { id: c, text: "Subledger documents live in a separate journal unrelated to the general ledger" }
-  - { id: d, text: "Only period end totals are retained for audit" }
-answer: [a]
+  - { id: d, text: "Every balance traces to saved documents with header and line items until archived" }
+answer: [d]
 explanation:
   correct: "SAP S/4HANA follows the document principle with a document saved for every business transaction, and subledger documents flow into the same journal through reconciliation accounts."
   wrong:
-    b: "Period totals without documents would break traceability to transactions."
+    a: "Period totals without documents would break traceability to transactions."
+    b: "Documents remain complete units until archived, preserving audit evidence."
     c: "The universal journal unifies subledger flows into general ledger lines."
-    d: "Documents remain complete units until archived, preserving audit evidence."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
     title: "Configuring Header and Line Items of FI Documents (SAP Learning)"

@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-5.1]
 lang: en
 title: "Design infrastructure as code: templates, modules and reusable patterns"
-summary: "['Templates are the auditable source of truth.', 'Parameters carry environment variation, modules carry reuse.', 'Change sets preview impact before execution.', 'Drift detection makes manual edits visible.', 'Secrets belong in a secrets store, not in templates.']"
+summary: "Templates are the auditable source of truth. Parameters carry environment variation, modules carry reuse. Change sets preview impact before execution. Drift detection makes manual edits visible. Secrets belong in a secrets store, not in templates."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html

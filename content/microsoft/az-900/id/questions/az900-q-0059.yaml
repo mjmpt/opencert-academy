@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang insinyur membuat akun penyimpanan di portal Azure, insinyur kedua dengan Azure PowerShell, dan insinyur ketiga dengan file Bicep. Ketiga permintaan tersebut diperiksa terhadap izin RBAC dan aturan Azure Policy yang sama."
 question: "Layanan Azure mana yang menerima dan memproses ketiga permintaan tersebut?"
 options:
-  - { id: a, text: "Azure Resource Manager" }
-  - { id: b, text: "Azure Monitor" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Azure Resource Manager" }
+  - { id: d, text: "Azure Monitor" }
 explanation:
   correct: "Azure Resource Manager adalah lapisan penyebaran dan manajemen untuk Azure. Portal, PowerShell, CLI, REST API, dan templat semuanya mengirimkan permintaan mereka ke sini, sehingga hasil dan pemeriksaan akses konsisten alat apa pun yang digunakan."
   wrong:
-    b: "Azure Monitor mengumpulkan metrik dan log. Azure Monitor tidak memproses permintaan penyebaran."
-    c: "Domain Services menyediakan fitur domain terkelola, bukan penyebaran sumber daya."
-    d: "Service Health melaporkan insiden Azure. Service Health tidak menangani permintaan."
+    a: "Service Health melaporkan insiden Azure. Service Health tidak menangani permintaan."
+    b: "Domain Services menyediakan fitur domain terkelola, bukan penyebaran sumber daya."
+    d: "Azure Monitor mengumpulkan metrik dan log. Azure Monitor tidak memproses permintaan penyebaran."

@@ -3,7 +3,7 @@ id: sscp-l-7.1
 exam: isc2-sscp
 lang: es
 title: "Código malicioso y análisis de actividad maliciosa"
-summary: "['Las familias de malware difieren por propagación y carga, desde virus y gusanos hasta ransomware y rootkits.', 'La identificación combina firmas, comportamiento, reputación y contexto de la telemetría de endpoints.', 'El análisis en aislamiento revela capacidades sin arriesgar sistemas de producción.', 'Los indicadores deben manejarse con cuidado porque envejecen, colisionan y necesitan corroboración.', 'La respuesta retira la persistencia y las vías de entrada, y después caza la actividad relacionada en todo el entorno.']"
+summary: "Las familias de malware difieren por propagación y carga, desde virus y gusanos hasta ransomware y rootkits. La identificación combina firmas, comportamiento, reputación y contexto de la telemetría de endpoints. El análisis en aislamiento revela capacidades sin arriesgar sistemas de producción. Los indicadores deben manejarse con cuidado porque envejecen, colisionan y necesitan corroboración. La respuesta retira la persistencia y las vías de entrada, y después caza la actividad relacionada en todo el entorno."
 ---
 
 ## Escenario

@@ -25,18 +25,18 @@ scenario: >
 question: >
   What does this program print?
 options:
-  - { id: a, text: "5 5" }
+  - { id: a, text: "15 5" }
   - { id: b, text: "15 15" }
   - { id: c, text: "5 15" }
-  - { id: d, text: "15 5" }
+  - { id: d, text: "5 5" }
 answer: [c]
 explanation:
   correct: >
     Parameter a is passed by value, so a += 10 modifies only a local copy and x remains 5. Parameter b is passed by non-const reference (int&), so b += 10 mutates y directly to 15.
   wrong:
-    a: b is a reference to y, so y is modified to 15.
+    a: "You have the value and reference parameters reversed: a is by value and b is by reference."
     b: a is passed by value, so x is not modified.
-    d: "You have the value and reference parameters reversed: a is by value and b is by reference."
+    d: b is a reference to y, so y is modified to 15.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/references-cpp

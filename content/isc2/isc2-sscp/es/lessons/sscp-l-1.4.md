@@ -3,7 +3,7 @@ id: sscp-l-1.4
 exam: isc2-sscp
 lang: es
 title: "Documentación y mantenimiento de controles de seguridad"
-summary: "['Los controles documentados declaran propósito, responsable, ajustes, evidencia y fecha de revisión.', 'Los ajustes no documentados derivan, y la deriva convierte controles aprobados en riesgo desconocido.', 'Los registros de controles enlazan cada requisito con el ajuste y la prueba que demuestra su funcionamiento.', 'Las revisiones se programan por riesgo y cambio, no solo por el calendario de auditoría.', 'Los registros deben poder leerlos una persona administradora nueva sin tradición oral.']"
+summary: "Los controles documentados declaran propósito, responsable, ajustes, evidencia y fecha de revisión. Los ajustes no documentados derivan, y la deriva convierte controles aprobados en riesgo desconocido. Los registros de controles enlazan cada requisito con el ajuste y la prueba que demuestra su funcionamiento. Las revisiones se programan por riesgo y cambio, no solo por el calendario de auditoría. Los registros deben poder leerlos una persona administradora nueva sin tradición oral."
 ---
 
 ## Escenario

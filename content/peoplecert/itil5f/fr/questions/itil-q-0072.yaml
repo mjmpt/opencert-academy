@@ -6,12 +6,12 @@ scenario: "Un régulateur demande comment la rédaction par l'IA des lettres aux
 question: "Quel concept d'ITIL (Version 5) cela démontre-t-il ? (Choisissez une réponse.)"
 options:
   - { id: a, text: "La cartographie des flux de valeur seulement" }
-  - { id: b, text: "La gouvernance de l'IA : responsabilité, politiques, niveaux de risque et preuve dirigeant l'usage de l'IA à l'intérieur de la gouvernance" }
-  - { id: c, text: "Un principe directeur sans rôle de gouvernance" }
+  - { id: b, text: "Un principe directeur sans rôle de gouvernance" }
+  - { id: c, text: "La gouvernance de l'IA : responsabilité, politiques, niveaux de risque et preuve dirigeant l'usage de l'IA à l'intérieur de la gouvernance" }
   - { id: d, text: "La gestion des fournisseurs seule" }
 explanation:
   correct: "La gouvernance de l'IA dirige et contrôle l'usage de l'IA par des responsabilités, des politiques fondées sur le risque et une preuve, intégrée à la gouvernance organisationnelle."
   wrong:
     a: "La cartographie montre le flux. Elle ne gouverne ni les niveaux de risque ni la responsabilité."
-    c: "Les principes éclairent le jugement. Les registres et les niveaux sont des mécanismes de gouvernance."
+    b: "Les principes éclairent le jugement. Les registres et les niveaux sont des mécanismes de gouvernance."
     d: "Les contrôles des fournisseurs comptent pour les fournisseurs de modèles, mais les cas d'usage internes exigent aussi une gouvernance."

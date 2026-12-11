@@ -10,17 +10,17 @@ lang: en
 scenario: "Secrets were placed in plain values files committed to git for a chart installation."
 question: "What is the hazard and correction?"
 options:
-  - { id: a, text: "No hazard because Helm encrypts values at rest automatically" }
+  - { id: a, text: "Helm prompts for secrets interactively instead of files" }
   - { id: b, text: "Git history retains secrets permanently, so use external secret handling and rotate the exposed values" }
-  - { id: c, text: "Values files are deleted after installation so history is clean" }
-  - { id: d, text: "Helm prompts for secrets interactively instead of files" }
+  - { id: c, text: "No hazard because Helm encrypts values at rest automatically" }
+  - { id: d, text: "Values files are deleted after installation so history is clean" }
 answer: [b]
 explanation:
   correct: "Committed values persist in history. External secret mechanisms plus issuer rotation are the correction."
   wrong:
-    a: "Helm does not encrypt committed values files."
-    c: "Repository history never forgets deleted secrets on accessible branches."
-    d: "Interactive prompting is an alternative practice, not automatic protection."
+    a: "Interactive prompting is an alternative practice, not automatic protection."
+    c: "Helm does not encrypt committed values files."
+    d: "Repository history never forgets deleted secrets on accessible branches."
 sources:
   - url: https://helm.sh/docs/intro/using_helm/
     title: "Using Helm (Helm)"

@@ -3,7 +3,7 @@ id: sap-l-2.2
 exam: sap-c03
 lang: pt-br
 title: "Criptografia e gerenciamento de chaves com AWS KMS: chaves, concessões e criptografia em envelope"
-summary: "['Chaves KMS criptografam chaves de dados, chaves de dados criptografam dados.', 'Política de chave mais política do IAM juntas decidem o acesso de descriptografia.', 'A rotação automática recriptografa chaves de dados sem mudanças no aplicativo.', 'Desativar uma chave torna os dados dela indisponíveis até ela ser reativada.', 'Chaves separadas preservam fronteiras de ambiente e de classificação.']"
+summary: "Chaves KMS criptografam chaves de dados, chaves de dados criptografam dados. Política de chave mais política do IAM juntas decidem o acesso de descriptografia. A rotação automática recriptografa chaves de dados sem mudanças no aplicativo. Desativar uma chave torna os dados dela indisponíveis até ela ser reativada. Chaves separadas preservam fronteiras de ambiente e de classificação."
 ---
 
 ## Cenário

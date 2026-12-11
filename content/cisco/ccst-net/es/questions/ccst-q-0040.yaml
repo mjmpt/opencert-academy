@@ -4,13 +4,13 @@ lang: es
 scenario: "Una línea del diagrama indica SW1 Gi1/0/24 a PP1 puerto 24. Ya hay un cable suelto conectado en SW1 Gi1/0/9."
 question: "¿Qué debe hacer el técnico?"
 options:
-  - { id: a, text: "Conectar el puerto etiquetado SW1 Gi1/0/24 a PP1 puerto 24 y etiquetar ambos extremos" }
-  - { id: b, text: "Usar el cable suelto en Gi1/0/9 porque está más cerca" }
-  - { id: c, text: "Conectar cualquier puerto libre del switch a cualquier puerto del panel" }
-  - { id: d, text: "Omitir el etiquetado para ahorrar tiempo" }
+  - { id: a, text: "Conectar cualquier puerto libre del switch a cualquier puerto del panel" }
+  - { id: b, text: "Omitir el etiquetado para ahorrar tiempo" }
+  - { id: c, text: "Usar el cable suelto en Gi1/0/9 porque está más cerca" }
+  - { id: d, text: "Conectar el puerto etiquetado SW1 Gi1/0/24 a PP1 puerto 24 y etiquetar ambos extremos" }
 explanation:
   correct: "Las etiquetas de interfaz del diagrama y del panel definen la conexión física, y el etiquetado preserva el registro."
   wrong:
-    b: "La cercanía no prevalece sobre el mapa de puertos diseñado."
-    c: "Los puertos arbitrarios rompen la topología documentada."
-    d: "Los cables sin etiquetar crean el próximo misterio de interrupción."
+    a: "Los puertos arbitrarios rompen la topología documentada."
+    b: "Los cables sin etiquetar crean el próximo misterio de interrupción."
+    c: "La cercanía no prevalece sobre el mapa de puertos diseñado."

@@ -10,16 +10,16 @@ lang: en
 scenario: "A service account cannot read a file. The file mode is 640 owned by root:ops. The account is not in ops. Ancestor directories are 755."
 question: "Which single change fixes access with least exposure?"
 options:
-  - { id: a, text: "chmod 666 the file" }
-  - { id: b, text: "Change the file group to the account primary group or add the account to ops, keeping mode 640" }
-  - { id: c, text: "chmod 777 the ancestor directories" }
+  - { id: a, text: "chmod 777 the ancestor directories" }
+  - { id: b, text: "chmod 666 the file" }
+  - { id: c, text: "Change the file group to the account primary group or add the account to ops, keeping mode 640" }
   - { id: d, text: "Make the account root" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Effective access needs the group class to apply. Membership or group ownership fixes it without opening others access."
   wrong:
-    a: "666 exposes the file to every local user, far beyond the requirement."
-    c: "Ancestors already grant traversal at 755. They are not the blocker."
+    a: "Ancestors already grant traversal at 755. They are not the blocker."
+    b: "666 exposes the file to every local user, far beyond the requirement."
     d: "Root membership as a fix destroys accountability entirely."
 sources:
   - url: https://man7.org/linux/man-pages/man8/lvm.8.html

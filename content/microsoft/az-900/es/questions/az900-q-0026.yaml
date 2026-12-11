@@ -7,9 +7,9 @@ scenario: >
 question: >
   ¿Qué opción traslada los datos en el menor tiempo sin usar la conexión?
 options:
-  - { id: a, text: "AzCopy por la conexión a internet" }
-  - { id: b, text: "Azure Data Box" }
-  - { id: c, text: "Azure File Sync" }
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "AzCopy por la conexión a internet" }
+  - { id: c, text: "Azure Data Box" }
   - { id: d, text: "Azure Storage Explorer" }
 explanation:
   correct: >
@@ -17,6 +17,6 @@ explanation:
     lo devuelve y Microsoft carga los datos en su cuenta de almacenamiento. Está
     pensado para grandes volúmenes cuando la red es demasiado lenta.
   wrong:
-    a: "AzCopy es una buena herramienta, pero con 100 Mbps, 120 TB tardarían meses y saturarían la línea."
-    c: "Azure File Sync mantiene un servidor de archivos sincronizado con Azure Files; sigue enviando los datos por la red."
+    a: "Azure File Sync mantiene un servidor de archivos sincronizado con Azure Files; sigue enviando los datos por la red."
+    b: "AzCopy es una buena herramienta, pero con 100 Mbps, 120 TB tardarían meses y saturarían la línea."
     d: "Storage Explorer es una herramienta gráfica que también usa la red para las transferencias."

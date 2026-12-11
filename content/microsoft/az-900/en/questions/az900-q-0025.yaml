@@ -14,20 +14,20 @@ scenario: >
 question: >
   What should the team add?
 options:
-  - { id: a, text: "A private endpoint for the database in the virtual network" }
-  - { id: b, text: "A public IP address on each VM" }
+  - { id: a, text: "A public IP address on each VM" }
+  - { id: b, text: "A second virtual network with peering" }
   - { id: c, text: "Azure DNS" }
-  - { id: d, text: "A second virtual network with peering" }
-answer: [a]
+  - { id: d, text: "A private endpoint for the database in the virtual network" }
+answer: [d]
 explanation:
   correct: >
     A private endpoint gives the database a private IP address inside the VNet
     through Azure Private Link. Traffic stays on the Microsoft network and public
     access can be disabled.
   wrong:
-    b: Public IP addresses on the VMs would add internet exposure, the opposite of the requirement.
+    a: Public IP addresses on the VMs would add internet exposure, the opposite of the requirement.
+    b: Peering connects two virtual networks. It does not give a PaaS database a private address.
     c: Azure DNS hosts DNS zones; it does not create a private path to the database.
-    d: Peering connects two virtual networks. It does not give a PaaS database a private address.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview

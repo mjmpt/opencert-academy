@@ -4,13 +4,13 @@ lang: ru
 scenario: "Файловый сервер филиала должен сохранять локальный кэш, в то время как основная копия общего ресурса находится в Azure, с двунаправленной синхронизацией."
 question: "Какой инструмент подходит?"
 options:
-  - { id: a, text: "Azure File Sync" }
-  - { id: b, text: "AzCopy" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Storage Explorer" }
+  - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Azure File Sync синхронизирует Windows Server с общим файловым ресурсом Azure и может переносить неиспользуемые файлы в облако."
   wrong:
-    b: "Односторонняя копия за один запуск."
-    c: "Автономная передача данных."
-    d: "Инструмент с ручным графическим интерфейсом."
+    a: "Односторонняя копия за один запуск."
+    c: "Инструмент с ручным графическим интерфейсом."
+    d: "Автономная передача данных."

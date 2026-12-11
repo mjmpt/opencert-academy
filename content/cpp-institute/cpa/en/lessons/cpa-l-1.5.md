@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-1.5]
 lang: en
 title: "Literals in decimal, octal, hexadecimal, binary and character forms"
-summary: "['A leading zero selects octal and 0x selects hexadecimal while 0b selects binary in modern C++.', 'Suffixes such as u, l and f adjust the literal type after the digit sequence is read.', 'Character literals hold one character value and bool literals are true and false.', 'Floating literals may use decimal digits, a fraction, an exponent, or both.', 'String literals are arrays of char with a terminating null character.']"
+summary: "A leading zero selects octal and 0x selects hexadecimal while 0b selects binary in modern C++. Suffixes such as u, l and f adjust the literal type after the digit sequence is read. Character literals hold one character value and bool literals are true and false. Floating literals may use decimal digits, a fraction, an exponent, or both. String literals are arrays of char with a terminating null character."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

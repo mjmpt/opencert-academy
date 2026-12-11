@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Os dados precisam sobreviver à perda de um datacenter na região principal, sem cópia em outra região."
 question: "Qual é a opção de redundância mínima que atende a isso?"
 options:
-  - { id: a, text: "Armazenamento com redundância de zona (ZRS)" }
+  - { id: a, text: "Armazenamento com redundância geográfica (GRS)" }
   - { id: b, text: "Armazenamento com redundância local (LRS)" }
-  - { id: c, text: "Armazenamento com redundância geográfica (GRS)" }
+  - { id: c, text: "Armazenamento com redundância de zona (ZRS)" }
   - { id: d, text: "Sem redundância" }
 explanation:
   correct: "O ZRS mantém três cópias distribuídas entre as zonas de disponibilidade de uma região."
   wrong:
+    a: "Acrescenta uma segunda região, mais do que o necessário."
     b: "Todas as cópias num único datacenter."
-    c: "Acrescenta uma segunda região, mais do que o necessário."
     d: "Não é oferecido."

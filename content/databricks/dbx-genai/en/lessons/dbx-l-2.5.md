@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-2.5]
 lang: en
 title: "Identifying source documents that provide necessary knowledge and quality"
-summary: "['Source selection starts from required questions, not from available files.', 'Authority, currency, and completeness are separate admission tests.', 'Contradicting sources must be resolved before ingestion, not by the model.', 'The source register records owners, dates, coverage, and exclusion reasons.', 'Coverage gaps found at selection time are cheap ones.']"
+summary: "Source selection starts from required questions, not from available files. Authority, currency, and completeness are separate admission tests. Contradicting sources must be resolved before ingestion, not by the model. The source register records owners, dates, coverage, and exclusion reasons. Coverage gaps found at selection time are cheap ones."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag

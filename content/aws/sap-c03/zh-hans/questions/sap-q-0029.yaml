@@ -5,12 +5,12 @@ scenario: "Web 应用需按 URL 路径路由到不同服务版本并以 AWS WAF 
 question: "哪负载均衡器配对正确？"
 options:
   - { id: a, text: "Web 路径和 WAF 用 Application Load Balancer，TCP 遥测用 Network Load Balancer" }
-  - { id: b, text: "HTTP 路径用 Network Load Balancer，原始 TCP 用 Application Load Balancer" }
-  - { id: c, text: "两工作负载用 Classic Load Balancer" }
-  - { id: d, text: "无负载均衡器，每实例公共 IP" }
+  - { id: b, text: "两工作负载用 Classic Load Balancer" }
+  - { id: c, text: "无负载均衡器，每实例公共 IP" }
+  - { id: d, text: "HTTP 路径用 Network Load Balancer，原始 TCP 用 Application Load Balancer" }
 explanation:
   correct: "ALB 第 7 层 HTTP 感知路由和 WAF 关联，NLB 第 4 层规模转发 TCP 遥测流。"
   wrong:
-    b: "配对交换层，丢 Web 路径路由和 TCP HTTP 语义。"
-    c: "Classic Load Balancer 缺此需求现代路径路由和当前功能支持。"
-    d: "公共实例丢健康检查、区分散和中心证书处理。"
+    b: "Classic Load Balancer 缺此需求现代路径路由和当前功能支持。"
+    c: "公共实例丢健康检查、区分散和中心证书处理。"
+    d: "配对交换层，丢 Web 路径路由和 TCP HTTP 语义。"

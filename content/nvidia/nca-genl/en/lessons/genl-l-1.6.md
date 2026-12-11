@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-1.6]
 lang: en
 title: "Python NLP packages: spaCy, NumPy, and vector databases"
-summary: "['spaCy structures language with tokens, entities, and parses for extraction and routing.', 'NumPy supplies fast array maths for similarities and evaluation statistics.', 'Vector databases index embeddings for filtered, approximate nearest neighbour search at scale.', 'One embedding model must encode both corpus and queries.', 'Clear component boundaries make failures diagnosable stage by stage.']"
+summary: "spaCy structures language with tokens, entities, and parses for extraction and routing. NumPy supplies fast array maths for similarities and evaluation statistics. Vector databases index embeddings for filtered, approximate nearest neighbour search at scale. One embedding model must encode both corpus and queries. Clear component boundaries make failures diagnosable stage by stage."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html

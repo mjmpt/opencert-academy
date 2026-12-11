@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-6.2]
 lang: en
 title: "Model monitoring: skew, drift and alert thresholds"
-summary: "['Skew compares against training, drift against past production.', 'Distance scores compare feature distributions numerically.', 'Windows balance reaction speed against noise.', 'Thresholds need replay evidence from real incidents.', 'Alerts must route to owned decisions.']"
+summary: "Skew compares against training, drift against past production. Distance scores compare feature distributions numerically. Windows balance reaction speed against noise. Thresholds need replay evidence from real incidents. Alerts must route to owned decisions."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview

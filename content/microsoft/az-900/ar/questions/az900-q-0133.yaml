@@ -4,13 +4,13 @@ lang: ar
 scenario: "يجب على المطور إنشاء الموارد وإدارتها في مجموعة موارد واحدة ولكن يجب عدم منحه صلاحية منح الوصول للآخرين."
 question: "ما هو الدور المدمج المناسب في مجموعة الموارد هذه؟"
 options:
-  - { id: a, text: "مساهم (Contributor)" }
-  - { id: b, text: "مالك (Owner)" }
-  - { id: c, text: "قارئ (Reader)" }
-  - { id: d, text: "مسؤول وصول المستخدمين (User Access Administrator)" }
+  - { id: a, text: "مسؤول وصول المستخدمين (User Access Administrator)" }
+  - { id: b, text: "قارئ (Reader)" }
+  - { id: c, text: "مالك (Owner)" }
+  - { id: d, text: "مساهم (Contributor)" }
 explanation:
   correct: "يمكن للمساهم (Contributor) إدارة الموارد ولكنه لا يستطيع تعيين الأدوار."
   wrong:
-    b: "يمكنه منح الوصول."
-    c: "لا يمكنه تعديل الموارد."
-    d: "يُدير الوصول فقط."
+    a: "يُدير الوصول فقط."
+    b: "لا يمكنه تعديل الموارد."
+    c: "يمكنه منح الوصول."

@@ -4,13 +4,13 @@ lang: it
 scenario: "Una società di consulenza definisce le quattro dimensioni come persone, processo, tecnologia e partner, poi assegna ogni dimensione a un reparto separato senza revisioni congiunte."
 question: "Cosa c'è di sbagliato in questa implementazione?"
 options:
-  - { id: a, text: "Nulla. La separazione garantisce concentrazione" }
+  - { id: a, text: "Le dimensioni dovrebbero essere gestite solo dai fornitori" }
   - { id: b, text: "I nomi delle dimensioni sono più o meno giusti, ma il punto olistico è l'ottimizzazione congiunta attraverso le dimensioni, che la proprietà separata senza revisione congiunta sconfigge" }
   - { id: c, text: "Le quattro dimensioni sono persone, pianeta, profitto e politica" }
-  - { id: d, text: "Le dimensioni dovrebbero essere gestite solo dai fornitori" }
+  - { id: d, text: "Nulla. La separazione garantisce concentrazione" }
 explanation:
   correct: "Le dimensioni devono essere considerate insieme e ottimizzate nel loro insieme. La proprietà a silos ricrea i fallimenti che il modello esiste per prevenire."
   wrong:
-    a: "La concentrazione separata senza decisioni congiunte sui compromessi lascia che ogni dimensione vinca localmente mentre il servizio perde nel complesso."
+    a: "Le dimensioni abbracciano provider, consumatori e partner. Nessuna singola parte possiede da sola l'intera immagine."
     c: "Persone, pianeta e profitto è un'impostazione di sostenibilità. Non è l'elenco delle quattro dimensioni ITIL."
-    d: "Le dimensioni abbracciano provider, consumatori e partner. Nessuna singola parte possiede da sola l'intera immagine."
+    d: "La concentrazione separata senza decisioni congiunte sui compromessi lascia che ogni dimensione vinca localmente mentre il servizio perde nel complesso."

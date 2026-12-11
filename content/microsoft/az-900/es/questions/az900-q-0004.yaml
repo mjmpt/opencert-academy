@@ -8,16 +8,16 @@ scenario: >
 question: >
   ¿Qué tipo de servicio cumple este requisito?
 options:
-  - { id: a, text: "Infraestructura como servicio, con una máquina virtual Windows" }
-  - { id: b, text: "Plataforma como servicio, con Azure App Service" }
-  - { id: c, text: "Hospedaje local en un servidor de la oficina de la agencia" }
-  - { id: d, text: "Infraestructura como servicio, con Azure Virtual Desktop" }
+  - { id: a, text: "Plataforma como servicio, con Azure App Service" }
+  - { id: b, text: "Infraestructura como servicio, con Azure Virtual Desktop" }
+  - { id: c, text: "Infraestructura como servicio, con una máquina virtual Windows" }
+  - { id: d, text: "Hospedaje local en un servidor de la oficina de la agencia" }
 explanation:
   correct: >
     La plataforma como servicio opera el sistema operativo y el entorno de ejecución
     por usted. Azure App Service hospeda aplicaciones web sin que el cliente gestione el
     sistema operativo subyacente.
   wrong:
-    a: "Una VM es IaaS, así que los desarrolladores tendrían que instalar y actualizar el sistema operativo."
-    c: "El hospedaje local deja todas las capas, incluido el sistema operativo, en manos de la agencia."
-    d: "Azure Virtual Desktop entrega escritorios a los usuarios. No sirve para hospedar una aplicación web."
+    b: "Azure Virtual Desktop entrega escritorios a los usuarios. No sirve para hospedar una aplicación web."
+    c: "Una VM es IaaS, así que los desarrolladores tendrían que instalar y actualizar el sistema operativo."
+    d: "El hospedaje local deja todas las capas, incluido el sistema operativo, en manos de la agencia."

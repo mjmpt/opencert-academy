@@ -5,12 +5,12 @@ scenario: "某團隊希望將應用程式及其相依性封裝起來，並在手
 question: "哪一種運算類型適合？"
 options:
   - { id: a, text: "完整虛擬機器" }
-  - { id: b, text: "實體伺服器" }
-  - { id: c, text: "容器 (Containers)" }
-  - { id: d, text: "Azure Virtual Desktop" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "實體伺服器" }
+  - { id: d, text: "容器 (Containers)" }
 explanation:
   correct: "容器會封裝應用程式及其相依性，具備輕量且啟動迅速的特點。"
   wrong:
     a: "啟動較慢且較為笨重。"
-    b: "不可攜。"
-    d: "這是一項桌面服務。"
+    b: "這是一項桌面服務。"
+    c: "不可攜。"

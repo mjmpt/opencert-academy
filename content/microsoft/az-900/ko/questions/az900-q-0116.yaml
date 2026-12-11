@@ -4,13 +4,13 @@ lang: ko
 scenario: "감사 로그는 7년 동안 보관해야 하며 거의 읽지 않습니다. 드물게 읽을 때 몇 시간의 지연은 허용됩니다."
 question: "저장 비용이 가장 저렴한 액세스 계층은 무엇입니까?"
 options:
-  - { id: a, text: "핫(Hot)" }
-  - { id: b, text: "아카이브(Archive)" }
+  - { id: a, text: "프리미엄(Premium)" }
+  - { id: b, text: "핫(Hot)" }
   - { id: c, text: "쿨(Cool)" }
-  - { id: d, text: "프리미엄(Premium)" }
+  - { id: d, text: "아카이브(Archive)" }
 explanation:
   correct: "아카이브는 스토리지 비용이 가장 저렴하지만 오프라인 상태이므로 재수화(Rehydration)가 필요합니다."
   wrong:
-    a: "스토리지 비용이 가장 비쌉니다."
+    a: "성능을 위한 것입니다."
+    b: "스토리지 비용이 가장 비쌉니다."
     c: "핫보다 저렴하지만 가장 저렴하지는 않습니다."
-    d: "성능을 위한 것입니다."

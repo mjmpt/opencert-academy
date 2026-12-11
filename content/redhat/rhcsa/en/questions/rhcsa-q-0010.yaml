@@ -10,17 +10,17 @@ lang: en
 scenario: "A hard link is created to a configuration file. Later the original file is replaced by a new file from a package update at the same path."
 question: "What happens to the hard-linked name?"
 options:
-  - { id: a, text: "It follows the path to the new file automatically" }
+  - { id: a, text: "It is deleted by the update" }
   - { id: b, text: "It still points to the old inode with the previous content" }
-  - { id: c, text: "It breaks like a symbolic link" }
-  - { id: d, text: "It is deleted by the update" }
+  - { id: c, text: "It follows the path to the new file automatically" }
+  - { id: d, text: "It breaks like a symbolic link" }
 answer: [b]
 explanation:
   correct: "Hard links share the inode, not the path. Package replacement creates a new inode, so the hard link keeps the old content."
   wrong:
-    a: "Paths are symbolic link territory. Hard links bind inode identity."
-    c: "Hard links do not break on target replacement. They keep the old inode alive."
-    d: "Updates do not delete other links to the old inode."
+    a: "Updates do not delete other links to the old inode."
+    c: "Paths are symbolic link territory. Hard links bind inode identity."
+    d: "Hard links do not break on target replacement. They keep the old inode alive."
 sources:
   - url: https://man7.org/linux/man-pages/man1/tar.1.html
     title: "tar manual page (man7.org)"

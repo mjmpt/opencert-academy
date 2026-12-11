@@ -9,17 +9,17 @@ lang: en
 scenario: "Under IaaS, a VM's operating system needs a security patch."
 question: "Who applies it?"
 options:
-  - { id: a, text: "Microsoft" }
+  - { id: a, text: "The customer" }
   - { id: b, text: "The hardware vendor" }
-  - { id: c, text: "The customer" }
-  - { id: d, text: "Nobody, patches are automatic for all VMs" }
-answer: [c]
+  - { id: c, text: "Nobody, patches are automatic for all VMs" }
+  - { id: d, text: "Microsoft" }
+answer: [a]
 explanation:
   correct: "In IaaS the customer is responsible for the guest operating system."
   wrong:
-    a: "Microsoft manages hardware, not the guest OS, in IaaS."
     b: "Not involved."
-    d: "Not by default in IaaS."
+    c: "Not by default in IaaS."
+    d: "Microsoft manages hardware, not the guest OS, in IaaS."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
     title: "Shared responsibility in the cloud (Microsoft Learn)"

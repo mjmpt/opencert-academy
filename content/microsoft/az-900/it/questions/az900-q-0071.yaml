@@ -6,11 +6,11 @@ question: "A quale tipo di spesa corrisponde principalmente il modello basato su
 options:
   - { id: a, text: "Spesa in conto capitale (CapEx)" }
   - { id: b, text: "Ammortamento dell'hardware di proprietà" }
-  - { id: c, text: "Spesa operativa (OpEx)" }
-  - { id: d, text: "Manutenzione differita" }
+  - { id: c, text: "Manutenzione differita" }
+  - { id: d, text: "Spesa operativa (OpEx)" }
 explanation:
   correct: "I servizi cloud basati sul consumo costituiscono una spesa operativa, pagata mano a mano che vengono utilizzati."
   wrong:
     a: "Spesa anticipata per beni materiali."
     b: "Si applica ai beni acquistati."
-    d: "Non è un modello di spesa."
+    c: "Non è un modello di spesa."

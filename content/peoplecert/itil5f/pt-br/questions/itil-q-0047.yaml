@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um novo analista descreve governança como o departamento que aprova compras. O responsável pelo serviço corrige a definição para um workshop."
 question: "Qual definição está correta? (Escolha uma.)"
 options:
-  - { id: a, text: "Governança é um departamento de compras" }
-  - { id: b, text: "Governança é o meio pelo qual uma organização direciona e controla atividades, definindo políticas, responsabilidades e limiares dentro dos quais o trabalho acontece" }
+  - { id: a, text: "Governança se aplica apenas a fornecedores" }
+  - { id: b, text: "Governança é um departamento de compras" }
   - { id: c, text: "Governança significa microgerenciar cada tarefa" }
-  - { id: d, text: "Governança se aplica apenas a fornecedores" }
+  - { id: d, text: "Governança é o meio pelo qual uma organização direciona e controla atividades, definindo políticas, responsabilidades e limiares dentro dos quais o trabalho acontece" }
 explanation:
   correct: "Governança direciona e controla: políticas, responsabilidades, direitos de decisão e limiares de escalonamento. Ela habilita o trabalho dentro de guardrails em vez de executar cada tarefa."
   wrong:
-    a: "Compra é uma atividade governada. Ela não é a definição."
+    a: "Governança cobre toda a organização e seus parceiros."
+    b: "Compra é uma atividade governada. Ela não é a definição."
     c: "Controle por exceção é o oposto de microgerenciamento."
-    d: "Governança cobre toda a organização e seus parceiros."

@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-6.2]
 lang: en
 title: "Testing and continuously evaluating AI solutions"
-summary: "['Evaluation sets need versioning and refreshing.', 'Continuous scoring tracks deployed quality over time.', 'Stratified samples balance cost and coverage.', 'Gates combine quality, segment and safety tests.', 'Overrides expire and name an owner.']"
+summary: "Evaluation sets need versioning and refreshing. Continuous scoring tracks deployed quality over time. Stratified samples balance cost and coverage. Gates combine quality, segment and safety tests. Overrides expire and name an owner."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction

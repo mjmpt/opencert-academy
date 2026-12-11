@@ -8,16 +8,16 @@ scenario: >
 question: >
   Qual opção atende a esses requisitos?
 options:
-  - { id: a, text: "Azure Government, uma nuvem soberana" }
-  - { id: b, text: "Qualquer região pública do Azure nos Estados Unidos" }
-  - { id: c, text: "Duas zonas de disponibilidade no East US" }
-  - { id: d, text: "Uma assinatura dedicada na nuvem comercial" }
+  - { id: a, text: "Duas zonas de disponibilidade no East US" }
+  - { id: b, text: "Uma assinatura dedicada na nuvem comercial" }
+  - { id: c, text: "Azure Government, uma nuvem soberana" }
+  - { id: d, text: "Qualquer região pública do Azure nos Estados Unidos" }
 explanation:
   correct: >
     Regiões soberanas são instâncias separadas do Azure para necessidades específicas
     de conformidade. O Azure Government é isolado do Azure comercial e atende agências
     do governo americano e os seus parceiros.
   wrong:
-    b: "As regiões comerciais dos Estados Unidos não são fisicamente separadas do resto do Azure global."
-    c: "Zonas de disponibilidade aumentam a resiliência dentro de uma região comercial. Elas não são uma nuvem separada."
-    d: "Uma assinatura é um limite de cobrança e de acesso, não um ambiente de nuvem isolado."
+    a: "Zonas de disponibilidade aumentam a resiliência dentro de uma região comercial. Elas não são uma nuvem separada."
+    b: "Uma assinatura é um limite de cobrança e de acesso, não um ambiente de nuvem isolado."
+    d: "As regiões comerciais dos Estados Unidos não são fisicamente separadas do resto do Azure global."

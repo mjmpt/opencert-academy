@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Os desenvolvedores querem implantar código web sem gerenciar patches do sistema operacional nem o software do servidor web."
 question: "Qual tipo de serviço se encaixa?"
 options:
-  - { id: a, text: "PaaS" }
-  - { id: b, text: "IaaS" }
+  - { id: a, text: "IaaS" }
+  - { id: b, text: "PaaS" }
   - { id: c, text: "Local" }
   - { id: d, text: "SaaS" }
 explanation:
   correct: "O PaaS oferece uma plataforma gerenciada em que você implanta o código e o provedor opera o sistema operacional e o middleware."
   wrong:
-    b: "Eles gerenciariam o sistema operacional."
+    a: "Eles gerenciariam o sistema operacional."
     c: "Eles gerenciariam tudo."
     d: "É um app pronto, não uma plataforma para o código deles."

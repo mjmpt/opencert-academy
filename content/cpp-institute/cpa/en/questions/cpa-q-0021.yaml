@@ -9,17 +9,17 @@ lang: en
 scenario: "A traversal tries to raise every stored reading through its loop variable."
 question: "What value is stored in readings[0] after this loop when readings starts as {1, 2}?\n\n```cpp\nfor (int value : readings) {\n    value += 10;\n}\n```"
 options:
-  - { id: a, text: "11" }
+  - { id: a, text: "The loop does not compile" }
   - { id: b, text: "1" }
-  - { id: c, text: "12" }
-  - { id: d, text: "The loop does not compile" }
+  - { id: c, text: "11" }
+  - { id: d, text: "12" }
 answer: [b]
 explanation:
   correct: "Without a reference the loop variable is a copy, so adding 10 changes only the copies and readings[0] stays 1."
   wrong:
-    a: "11 would require modifying the stored element, but the loop variable copies each element by value here."
-    c: "12 adds 10 twice to the first element, which no single traversal step does."
-    d: "A range loop over a vector of int with an int loop variable is well formed."
+    a: "A range loop over a vector of int with an int loop variable is well formed."
+    c: "11 would require modifying the stored element, but the loop variable copies each element by value here."
+    d: "12 adds 10 twice to the first element, which no single traversal step does."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"

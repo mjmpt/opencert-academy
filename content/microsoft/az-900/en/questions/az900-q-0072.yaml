@@ -9,17 +9,17 @@ lang: en
 scenario: "A database server will run 24/7 for at least three years with the same size."
 question: "Which pricing option usually gives the biggest saving over pay-as-you-go?"
 options:
-  - { id: a, text: "Spot pricing" }
-  - { id: b, text: "A three-year reservation" }
-  - { id: c, text: "Pay-as-you-go with manual shutdown" }
-  - { id: d, text: "A free account" }
-answer: [b]
+  - { id: a, text: "A three-year reservation" }
+  - { id: b, text: "Pay-as-you-go with manual shutdown" }
+  - { id: c, text: "A free account" }
+  - { id: d, text: "Spot pricing" }
+answer: [a]
 explanation:
   correct: "Reservations of one or three years give large discounts for steady, predictable usage."
   wrong:
-    a: "Can be evicted; unsuitable for a 24/7 database."
-    c: "A 24/7 server cannot be shut down."
-    d: "Limited credits and services."
+    b: "A 24/7 server cannot be shut down."
+    c: "Limited credits and services."
+    d: "Can be evicted; unsuitable for a 24/7 database."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations
     title: "What are Azure Reservations? (Microsoft Learn)"

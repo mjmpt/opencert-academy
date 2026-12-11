@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-5.1]
 lang: en
 title: "Why cryptography is required and what it must achieve"
-summary: "['Cryptography protects confidentiality, integrity, authenticity and non repudiation for data and sessions.', 'Legal, contractual and risk duties often mandate encryption for sensitive information.', 'Algorithm and key choices must resist current attack costs and retire weak primitives.', 'Cryptographic failures usually come from key management and implementation, not broken maths.', 'Requirements state purpose, data classes, lifetimes and approved algorithms before tools are chosen.']"
+summary: "Cryptography protects confidentiality, integrity, authenticity and non repudiation for data and sessions. Legal, contractual and risk duties often mandate encryption for sensitive information. Algorithm and key choices must resist current attack costs and retire weak primitives. Cryptographic failures usually come from key management and implementation, not broken maths. Requirements state purpose, data classes, lifetimes and approved algorithms before tools are chosen."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final

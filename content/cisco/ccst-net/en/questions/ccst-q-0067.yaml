@@ -9,17 +9,17 @@ lang: en
 scenario: "Outbound web browsing works. Direct workstation mail to the internet on port 25 fails. Internal mail submission works."
 question: "Which firewall behaviour best explains the split?"
 options:
-  - { id: a, text: "Outbound TCP port 25 is denied while permitted web ports pass" }
-  - { id: b, text: "All outbound traffic is denied" }
-  - { id: c, text: "Inbound rules block workstation replies" }
-  - { id: d, text: "DNS port 53 is the mail service" }
-answer: [a]
+  - { id: a, text: "Inbound rules block workstation replies" }
+  - { id: b, text: "DNS port 53 is the mail service" }
+  - { id: c, text: "All outbound traffic is denied" }
+  - { id: d, text: "Outbound TCP port 25 is denied while permitted web ports pass" }
+answer: [d]
 explanation:
   correct: "Service specific port policy permits browsing flows while denying direct SMTP egress from workstations."
   wrong:
-    b: "Working browsing contradicts a total outbound deny."
-    c: "Stateful replies to permitted outbound flows are handled by conversation state."
-    d: "DNS uses port 53 for resolution, not workstation mail submission as described."
+    a: "Stateful replies to permitted outbound flows are handled by conversation state."
+    b: "DNS uses port 53 for resolution, not workstation mail submission as described."
+    c: "Working browsing contradicts a total outbound deny."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc4251.txt
     title: "SSH Protocol Architecture (RFC 4251)"

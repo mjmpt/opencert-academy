@@ -10,16 +10,16 @@ lang: en
 scenario: "Posting authorizations let every accountant post into special closing periods."
 question: "Which establishment control is misdesigned?"
 options:
-  - { id: a, text: "Fiscal year variant assignment" }
-  - { id: b, text: "Posting authorization groups reserving special periods to closing roles" }
-  - { id: c, text: "Controlling area assignment" }
+  - { id: a, text: "Controlling area assignment" }
+  - { id: b, text: "Fiscal year variant assignment" }
+  - { id: c, text: "Posting authorization groups reserving special periods to closing roles" }
   - { id: d, text: "Local currency maintenance" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Authorization groups partition special period posting to closing specialists, protecting period integrity."
   wrong:
-    a: "Variants govern calendars, not who may post into specials."
-    c: "Controlling areas integrate CO, unrelated to period authority."
+    a: "Controlling areas integrate CO, unrelated to period authority."
+    b: "Variants govern calendars, not who may post into specials."
     d: "Currency defaults do not grant posting rights."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana

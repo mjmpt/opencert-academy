@@ -6,14 +6,14 @@ scenario: >
 question: >
   哪一項功能支援此需求？
 options:
-  - { id: a, text: "Microsoft Entra B2B 協作 (外部身分識別 External ID)" }
-  - { id: b, text: "Microsoft Entra Domain Services" }
-  - { id: c, text: "訂用帳戶上的 Azure 角色型存取控制" }
-  - { id: d, text: "站對站 VPN" }
+  - { id: a, text: "訂用帳戶上的 Azure 角色型存取控制" }
+  - { id: b, text: "站對站 VPN" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Microsoft Entra B2B 協作 (外部身分識別 External ID)" }
 explanation:
   correct: >
     B2B 協作可讓外部使用者使用自己的身分識別登入，並在您的目錄中顯示為來賓，其存取權限由您控制且可隨時移除。
   wrong:
-    b: Domain Services 提供受管理的網域加入、LDAP 與 Kerberos。它不用於邀請外部使用者。
-    c: 訂用帳戶上的 RBAC 控制 Azure 資源的管理，而不是對 SharePoint 網站的存取，且它無法解決使用外部帳戶登入的問題。
-    d: VPN 連線網路。它對稽查員的身分識別沒有任何幫助。
+    a: 訂用帳戶上的 RBAC 控制 Azure 資源的管理，而不是對 SharePoint 網站的存取，且它無法解決使用外部帳戶登入的問題。
+    b: VPN 連線網路。它對稽查員的身分識別沒有任何幫助。
+    c: Domain Services 提供受管理的網域加入、LDAP 與 Kerberos。它不用於邀請外部使用者。

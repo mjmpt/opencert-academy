@@ -3,7 +3,7 @@ id: sap-l-4.1
 exam: sap-c03
 lang: pt-br
 title: "Projetar estratégias de migração usando frameworks da AWS: MAP, os 7 Rs e avaliação de prontidão"
-summary: "['O MAP faseia avaliação, mobilização e migração, com portões financiados.', 'Os padrões vão de aposentar e re-hospedar a refatorar, por aplicativo.', 'O mapeamento de dependências decide a ordem das ondas.', 'Uma onda piloto prova o maquinário antes da escala.', 'Aposentar aplicativos é a migração mais barata.']"
+summary: "O MAP faseia avaliação, mobilização e migração, com portões financiados. Os padrões vão de aposentar e re-hospedar a refatorar, por aplicativo. O mapeamento de dependências decide a ordem das ondas. Uma onda piloto prova o maquinário antes da escala. Aposentar aplicativos é a migração mais barata."
 ---
 
 ## Cenário

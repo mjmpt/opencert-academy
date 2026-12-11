@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.7]
 lang: en
 title: "Selecting the best LLM from application attributes"
-summary: "['Application attributes define the model selection before any demo is judged.', 'Hard constraints eliminate candidates before preference scoring begins.', 'Probes must be shaped like the real workload to expose failure modes.', 'Cost is measured per completed request at production prompt sizes.', 'The selection record states the trade-off that was accepted.']"
+summary: "Application attributes define the model selection before any demo is judged. Hard constraints eliminate candidates before preference scoring begins. Probes must be shaped like the real workload to expose failure modes. Cost is measured per completed request at production prompt sizes. The selection record states the trade-off that was accepted."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis

@@ -151,6 +151,8 @@ func TestCheckRejectsBadItems(t *testing.T) {
 		"version mismatch":  {`exam_version: "v1"`, `exam_version: "v0"`, "does not match"},
 		"bad status":        {"status: draft", "status: live", "not valid"},
 		"published alone":   {"status: draft", "status: published", "expert and a second"},
+		"placeholder stem":  {"question: What?", "question: placeholder?", "placeholder stub"},
+		"placeholder expl":  {"correct: Because.", "correct: placeholder correct", "placeholder stub"},
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -167,6 +169,20 @@ func TestCheckRejectsBadItems(t *testing.T) {
 				t.Errorf("want a problem containing %q, got %v", c.want, probs)
 			}
 		})
+	}
+}
+
+func TestCheckRejectsListLiteralSummary(t *testing.T) {
+	body := strings.Replace(goodLessonEN, "title: Example Lesson", "title: Example Lesson\nsummary: \"['One.', 'Two.']\"", 1)
+	lib := writeLib(t, map[string]string{"v/ex/en/lessons/l1.md": body})
+	found := false
+	for _, p := range lib.Check() {
+		if strings.Contains(p.Msg, "list literal") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("want a list-literal summary problem, got %v", lib.Check())
 	}
 }
 

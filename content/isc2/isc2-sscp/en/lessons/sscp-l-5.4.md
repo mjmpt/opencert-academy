@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-5.4]
 lang: en
 title: "Public key infrastructure: certificates, authorities and trust"
-summary: "['Public key infrastructure binds identities to public keys through certificates issued by authorities.', 'Trust chains validate from leaf certificate through intermediates to a trusted root.', 'Revocation, expiry and renewal keep certificates accurate over changing organisations.', 'Private key protection and authority operations decide whether the whole system deserves trust.', 'PKI failures usually involve validation errors, compromised keys or unmanaged inventories.']"
+summary: "Public key infrastructure binds identities to public keys through certificates issued by authorities. Trust chains validate from leaf certificate through intermediates to a trusted root. Revocation, expiry and renewal keep certificates accurate over changing organisations. Private key protection and authority operations decide whether the whole system deserves trust. PKI failures usually involve validation errors, compromised keys or unmanaged inventories."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc5280.txt

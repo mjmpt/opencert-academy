@@ -3,7 +3,7 @@ id: sap-l-2.1b
 exam: sap-c03
 lang: es
 title: "Evaluación de políticas, límites y políticas de control de servicios en profundidad"
-summary: "['La denegación explícita siempre gana sobre cualquier permiso.', 'Los límites y las SCP fijan permisos; nunca los conceden.', 'El acceso entre cuentas suele necesitar permisos en ambos lados.', 'Las condiciones pueden convertir un permiso coincidente en una denegación.', 'Las barandillas necesitan pruebas y rutas de excepción protegidas.']"
+summary: "La denegación explícita siempre gana sobre cualquier permiso. Los límites y las SCP fijan permisos; nunca los conceden. El acceso entre cuentas suele necesitar permisos en ambos lados. Las condiciones pueden convertir un permiso coincidente en una denegación. Las barandillas necesitan pruebas y rutas de excepción protegidas."
 ---
 
 ## Escenario

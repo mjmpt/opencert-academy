@@ -9,17 +9,17 @@ lang: en
 scenario: "A fresh switch learns a printer address after the printer sends traffic. Later frames to the printer exit only the printer port."
 question: "Which switching behaviour is described?"
 options:
-  - { id: a, text: "MAC source learning builds a forwarding table entry" }
-  - { id: b, text: "IP routing selects a default gateway" }
-  - { id: c, text: "DHCP assigns the printer address" }
-  - { id: d, text: "Spanning tree blocks the port" }
-answer: [a]
+  - { id: a, text: "DHCP assigns the printer address" }
+  - { id: b, text: "Spanning tree blocks the port" }
+  - { id: c, text: "MAC source learning builds a forwarding table entry" }
+  - { id: d, text: "IP routing selects a default gateway" }
+answer: [c]
 explanation:
   correct: "Switches learn source MAC addresses per port and VLAN, then forward known unicast to the learned port."
   wrong:
-    b: "Pure layer 2 switches do not route host packets between subnets."
-    c: "DHCP supplies IP parameters, not switch forwarding entries."
-    d: "Blocked ports do not deliver the printer frames described."
+    a: "DHCP supplies IP parameters, not switch forwarding entries."
+    b: "Blocked ports do not deliver the printer frames described."
+    d: "Pure layer 2 switches do not route host packets between subnets."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc894.txt
     title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"

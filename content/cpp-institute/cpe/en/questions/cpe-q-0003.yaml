@@ -10,15 +10,15 @@ scenario: "A code reviewer is inspecting a new C++ header and source file for sy
 question: "Which two statements about C++ syntax elements are true? (Choose two.)"
 options:
   - { id: a, text: "Preprocessor directives such as #include <iostream> do not end with a semicolon." }
-  - { id: b, text: "Multi-line comments /* ... */ can be nested inside other /* ... */ comments." }
+  - { id: b, text: "Every closing brace } of a compound statement must be followed by a semicolon." }
   - { id: c, text: "Curly braces { ... } group statements into a block that defines local scope." }
-  - { id: d, text: "Every closing brace } of a compound statement must be followed by a semicolon." }
+  - { id: d, text: "Multi-line comments /* ... */ can be nested inside other /* ... */ comments." }
 answer: [a, c]
 explanation:
   correct: "Preprocessor directives start with # and do not take a trailing semicolon, and curly braces { ... } form compound statements with local scope."
   wrong:
-    b: "Multi-line comments do not nest in C++; the first */ closes the comment."
-    d: "Compound statements (blocks) do not require a semicolon after the closing brace."
+    b: "Compound statements (blocks) do not require a semicolon after the closing brace."
+    d: "Multi-line comments do not nest in C++; the first */ closes the comment."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/basic-concepts-cpp
     title: "Basic concepts (Microsoft Learn C++)"

@@ -15,10 +15,10 @@ question: >
   Which blob access tier fits?
 options:
   - { id: a, text: "Hot" }
-  - { id: b, text: "Cool" }
+  - { id: b, text: "Archive" }
   - { id: c, text: "Cold" }
-  - { id: d, text: "Archive" }
-answer: [d]
+  - { id: d, text: "Cool" }
+answer: [b]
 explanation:
   correct: >
     The archive tier has the lowest storage cost and suits data kept for a long
@@ -26,8 +26,8 @@ explanation:
     take hours, and the firm can wait days.
   wrong:
     a: Hot has the highest storage cost and suits data read often.
-    b: Cool is cheaper than hot but costs more to store than archive. It suits data read occasionally.
     c: Cold costs more to store than archive. It fits rarely read data that must stay online.
+    d: Cool is cheaper than hot but costs more to store than archive. It suits data read occasionally.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview

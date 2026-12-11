@@ -6,8 +6,8 @@ type: multi
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "placeholder scenario"
-question: "placeholder? (Choose two.)"
+scenario: "A team is sizing one platform for both model training runs and the service that answers user requests. Budgets are tight, so the design must size each workload for what it actually demands."
+question: "Which two sizing statements are correct? (Choose two.)"
 options:
   - { id: a, text: "Training should be sized for full training state and checkpoint storage" }
   - { id: b, text: "Inference should reuse the training checkpoint format without conversion" }
@@ -15,7 +15,7 @@ options:
   - { id: d, text: "Inference replicas should be sized from measured request rates with headroom" }
 answer: [a, d]
 explanation:
-  correct: "placeholder correct"
+  correct: "Training must be sized for full training state and checkpoint storage, while inference replicas are sized from measured request rates with headroom. Reusing the raw training checkpoint format for serving, or sizing training for single request latency, sizes for the wrong workload."
   wrong:
     b: "Serving normally uses a converted and validated engine format, not the raw training checkpoint."
     c: "Training optimises throughput over long runs, not single request latency."

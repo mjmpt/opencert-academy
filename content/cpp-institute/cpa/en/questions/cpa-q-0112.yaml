@@ -9,17 +9,17 @@ lang: en
 scenario: "A long namespace name is shortened by an alias used at a call site."
 question: "Type the alias name declared by namespace vb = vendor_beta_long_name; as used in vb::polish(5)."
 options:
-  - { id: a, text: "vendor_beta_long_name" }
-  - { id: b, text: "vb" }
+  - { id: a, text: "vb" }
+  - { id: b, text: "std" }
   - { id: c, text: "polish" }
-  - { id: d, text: "std" }
-answer: [b]
+  - { id: d, text: "vendor_beta_long_name" }
+answer: [a]
 explanation:
   correct: "The alias declaration binds vb to the long namespace, and vb::polish qualifies through that alias."
   wrong:
-    a: "That is the original long namespace name, not the alias abbreviation declared for the call."
+    b: "std names the standard library namespace, not the alias declared in this code."
     c: "polish is the member function name after the qualifier, not the alias name itself."
-    d: "std names the standard library namespace, not the alias declared in this code."
+    d: "That is the original long namespace name, not the alias abbreviation declared for the call."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/namespaces-cpp
     title: "Namespaces (Microsoft Learn)"

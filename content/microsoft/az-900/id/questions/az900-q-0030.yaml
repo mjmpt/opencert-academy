@@ -6,14 +6,14 @@ scenario: >
 question: >
   Alat mana yang harus digunakan oleh manajer proyek tersebut?
 options:
-  - { id: a, text: "Kalkulator harga Azure (pricing calculator)" }
-  - { id: b, text: "Analisis biaya di Microsoft Cost Management" }
-  - { id: c, text: "Anggaran (budget) dengan peringatan (alerts)" }
-  - { id: d, text: "Azure Advisor" }
+  - { id: a, text: "Anggaran (budget) dengan peringatan (alerts)" }
+  - { id: b, text: "Kalkulator harga Azure (pricing calculator)" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Analisis biaya di Microsoft Cost Management" }
 explanation:
   correct: >
     Kalkulator harga memperkirakan biaya sumber daya sebelum disebarkan, menggunakan region, tier, dan penggunaan yang Anda masukkan.
   wrong:
-    b: Analisis biaya menunjukkan pengeluaran pada sumber daya yang sudah ada. Tanpa adanya sumber daya yang disebarkan, tidak ada yang dapat dianalisis.
-    c: Anggaran memberi peringatan tentang pengeluaran aktual atau perkiraan dari sumber daya yang disebarkan; ini tidak memperkirakan suatu desain.
-    d: Advisor memberikan rekomendasi tentang sumber daya yang sudah Anda jalankan.
+    a: Anggaran memberi peringatan tentang pengeluaran aktual atau perkiraan dari sumber daya yang disebarkan; ini tidak memperkirakan suatu desain.
+    c: Advisor memberikan rekomendasi tentang sumber daya yang sudah Anda jalankan.
+    d: Analisis biaya menunjukkan pengeluaran pada sumber daya yang sudah ada. Tanpa adanya sumber daya yang disebarkan, tidak ada yang dapat dianalisis.

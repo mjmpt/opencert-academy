@@ -5,12 +5,12 @@ scenario: "200명의 콜센터 직원이 집에서 접근할 수 있는 Windows 
 question: "어떤 서비스가 적합합니까?"
 options:
   - { id: a, text: "Virtual Machine Scale Sets" }
-  - { id: b, text: "가용성 집합" }
-  - { id: c, text: "Azure Functions" }
-  - { id: d, text: "Windows 다중 세션을 지원하는 Azure Virtual Desktop" }
+  - { id: b, text: "Windows 다중 세션을 지원하는 Azure Virtual Desktop" }
+  - { id: c, text: "가용성 집합" }
+  - { id: d, text: "Azure Functions" }
 explanation:
   correct: "Azure Virtual Desktop은 Windows 다중 세션을 포함하여 가상 데스크톱과 앱을 제공합니다."
   wrong:
     a: "서버 워크로드용입니다."
-    b: "VM의 고가용성을 위한 것입니다."
-    c: "서버리스 코드용입니다."
+    c: "VM의 고가용성을 위한 것입니다."
+    d: "서버리스 코드용입니다."

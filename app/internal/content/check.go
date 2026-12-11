@@ -178,6 +178,11 @@ func (lib *Library) Check() []Problem {
 		if strings.HasPrefix(l.Title, `"`) && strings.HasSuffix(l.Title, `"`) {
 			add(l.Path, "title is wrapped in literal quote marks")
 		}
+		// A summary stored as a list literal ("['...', '...']") renders its
+		// brackets and quote marks verbatim on the lesson page and course outline.
+		if strings.HasPrefix(strings.TrimSpace(l.Summary), "[") {
+			add(l.Path, "summary is a list literal, join the sentences into plain text")
+		}
 	}
 
 	for _, q := range lib.Questions {
@@ -187,6 +192,17 @@ func (lib *Library) Check() []Problem {
 		}
 		if q.Question == "" {
 			add(q.Path, "missing question text")
+		}
+		// Generator stubs that slip past the other rules ship a literal
+		// placeholder stem or explanation to learners.
+		if strings.EqualFold(strings.TrimSpace(q.Scenario), "placeholder scenario") {
+			add(q.Path, "scenario is a placeholder stub")
+		}
+		if strings.HasPrefix(strings.ToLower(strings.TrimSpace(q.Question)), "placeholder?") {
+			add(q.Path, "question text is a placeholder stub")
+		}
+		if strings.EqualFold(strings.TrimSpace(q.Explanation.Correct), "placeholder correct") {
+			add(q.Path, "correct explanation is a placeholder stub")
 		}
 		opts := map[string]bool{}
 		for _, o := range q.Options {

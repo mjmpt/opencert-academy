@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-4.3]
 lang: en
 title: "Documenting control implementation: summaries, evidence and traceability"
-summary: "['Implementation records must survive staff turnover.', 'Summaries index evidence across its sources.', 'Version and dating make period claims testable.', 'Honest gap labeling protects credibility.', 'Routine evidence sampling prevents audit surprises.']"
+summary: "Implementation records must survive staff turnover. Summaries index evidence across its sources. Version and dating make period claims testable. Honest gap labeling protects credibility. Routine evidence sampling prevents audit surprises."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final

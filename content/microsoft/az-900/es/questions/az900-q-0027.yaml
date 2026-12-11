@@ -8,16 +8,16 @@ scenario: >
 question: >
   ¿Qué capacidad lo permite?
 options:
-  - { id: a, text: "Colaboración B2B de Microsoft Entra (External ID)" }
-  - { id: b, text: "Microsoft Entra Domain Services" }
-  - { id: c, text: "Control de acceso basado en roles de Azure en la suscripción" }
-  - { id: d, text: "Una VPN de sitio a sitio" }
+  - { id: a, text: "Control de acceso basado en roles de Azure en la suscripción" }
+  - { id: b, text: "Una VPN de sitio a sitio" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Colaboración B2B de Microsoft Entra (External ID)" }
 explanation:
   correct: >
     La colaboración B2B permite que usuarios externos inicien sesión con sus propias
     identidades y aparezcan como invitados en su directorio, con un acceso que usted
     controla y puede retirar.
   wrong:
-    b: "Domain Services ofrece unión a dominio, LDAP y Kerberos administrados. No sirve para invitar a usuarios externos."
-    c: "RBAC en una suscripción controla la gestión de recursos de Azure, no el acceso a un sitio de SharePoint, y no resuelve el inicio de sesión con cuentas externas."
-    d: "Una VPN conecta redes. No hace nada por las identidades de los auditores."
+    a: "RBAC en una suscripción controla la gestión de recursos de Azure, no el acceso a un sitio de SharePoint, y no resuelve el inicio de sesión con cuentas externas."
+    b: "Una VPN conecta redes. No hace nada por las identidades de los auditores."
+    c: "Domain Services ofrece unión a dominio, LDAP y Kerberos administrados. No sirve para invitar a usuarios externos."

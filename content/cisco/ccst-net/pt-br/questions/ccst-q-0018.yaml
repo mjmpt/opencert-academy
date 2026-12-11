@@ -4,12 +4,12 @@ lang: pt-br
 scenario: "Duas filiais usam 192.168.1.0/24 e precisam se comunicar entre si por túneis VPN."
 question: "Quais duas consequências decorrem das faixas privadas sobrepostas? (Escolha duas.)"
 options:
-  - { id: a, text: "O tráfego roteado não consegue distinguir as duas sub-redes idênticas" }
-  - { id: b, text: "Uma das filiais precisa ser renumerada para uma faixa exclusiva" }
-  - { id: c, text: "O tráfego local dentro de cada filial também falha por causa da sobreposição" }
-  - { id: d, text: "Firewalls conseguem resolver a sobreposição sem alterações de endereço em um projeto comum de VPN roteada" }
+  - { id: a, text: "O tráfego local dentro de cada filial também falha por causa da sobreposição" }
+  - { id: b, text: "Firewalls conseguem resolver a sobreposição sem alterações de endereço em um projeto comum de VPN roteada" }
+  - { id: c, text: "Uma das filiais precisa ser renumerada para uma faixa exclusiva" }
+  - { id: d, text: "O tráfego roteado não consegue distinguir as duas sub-redes idênticas" }
 explanation:
   correct: "Sub-redes idênticas em dois locais roteados geram ambiguidade, portanto é necessária numeração exclusiva, enquanto a entrega local dentro de cada unidade continua funcionando."
   wrong:
-    c: "A entrega local continua funcionando dentro de cada unidade porque cada uma enxerga apenas seu próprio domínio de broadcast; logo, falha local não é consequência da sobreposição."
-    d: "Um projeto comum de VPN roteada não consegue distinguir sub-redes de destino idênticas apenas com regras de firewall."
+    a: "A entrega local continua funcionando dentro de cada unidade porque cada uma enxerga apenas seu próprio domínio de broadcast; logo, falha local não é consequência da sobreposição."
+    b: "Um projeto comum de VPN roteada não consegue distinguir sub-redes de destino idênticas apenas com regras de firewall."

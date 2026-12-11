@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "右尺寸实例稳态基线两年不变运行。财务问为何仍付全 On-Demand 价。计划迁移下年可能改家族。"
 question: "哪采购模型折扣已证明基线同时保留形态灵活？"
 options:
-  - { id: a, text: "三年 Reserved Instances 固定现实例形态" }
-  - { id: b, text: "Savings Plans 承诺合格计算跨家族尺寸每小时金额" }
+  - { id: a, text: "Savings Plans 承诺合格计算跨家族尺寸每小时金额" }
+  - { id: b, text: "三年 Reserved Instances 固定现实例形态" }
   - { id: c, text: "全基线机队 Spot Instances" }
   - { id: d, text: "持续 On-Demand 采购月重谈" }
 explanation:
   correct: "Savings Plans 承诺支出而非固定形态，折扣稳态基线，同时计划迁移改形态时允许家族尺寸移动。"
   wrong:
-    a: "固定形态 Reserved 折扣基线，却锁路线图可能改的形态。"
+    b: "固定形态 Reserved 折扣基线，却锁路线图可能改的形态。"
     c: "Spot 中断风险不适合所述可预测基线服务。"
     d: "持续 On-Demand 留已证明折扣机会未实现。"

@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un propriétaire (Owner) essaie de supprimer un groupe de ressources qui possède un verrou CanNotDelete."
 question: "Que se passe-t-il ?"
 options:
-  - { id: a, text: "Les propriétaires contournent les verrous" }
-  - { id: b, text: "Le groupe est supprimé après 7 jours" }
-  - { id: c, text: "Seules les ressources sans balises sont supprimées" }
-  - { id: d, text: "La suppression échoue jusqu'à ce qu'une personne disposant des permissions supprime le verrou" }
+  - { id: a, text: "Seules les ressources sans balises sont supprimées" }
+  - { id: b, text: "La suppression échoue jusqu'à ce qu'une personne disposant des permissions supprime le verrou" }
+  - { id: c, text: "Le groupe est supprimé après 7 jours" }
+  - { id: d, text: "Les propriétaires contournent les verrous" }
 explanation:
   correct: "Les verrous s'appliquent à tous les utilisateurs, y compris aux propriétaires, et doivent être supprimés au préalable."
   wrong:
-    a: "Les verrous s'appliquent à tout le monde."
-    b: "Aucun délai de ce type."
-    c: "Ce n'est pas ainsi que fonctionnent les verrous."
+    a: "Ce n'est pas ainsi que fonctionnent les verrous."
+    c: "Aucun délai de ce type."
+    d: "Les verrous s'appliquent à tout le monde."

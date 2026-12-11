@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-2.3]
 lang: en
 title: "Tracking experiments with Agent Platform Experiments"
-summary: "['Experiments group runs with parameters, metrics and artefacts.', 'Init names the experiment for the session.', 'Autologging covers supported frameworks, manual logging covers the rest.', 'Data identifiers make metrics auditable.', 'Promotion cites the winning run record.']"
+summary: "Experiments group runs with parameters, metrics and artefacts. Init names the experiment for the session. Autologging covers supported frameworks, manual logging covers the rest. Data identifiers make metrics auditable. Promotion cites the winning run record."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/intro-vertex-ai-experiments

@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-2.2]
 lang: en
 title: "GRE and IPsec tunnels for data path virtualization"
-summary: "['GRE encapsulates inner packets for carriage across an underlay network.', 'IPsec adds confidentiality, integrity and authentication on top of carriage.', 'Tunnel interfaces join a VRF while sources resolve in the underlay.', 'Tunnel MTU must budget for GRE, IPsec and outer IP overhead.', 'Verification proceeds from underlay path to tunnel to tenant routes.']"
+summary: "GRE encapsulates inner packets for carriage across an underlay network. IPsec adds confidentiality, integrity and authentication on top of carriage. Tunnel interfaces join a VRF while sources resolve in the underlay. Tunnel MTU must budget for GRE, IPsec and outer IP overhead. Verification proceeds from underlay path to tunnel to tenant routes."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc2784.txt

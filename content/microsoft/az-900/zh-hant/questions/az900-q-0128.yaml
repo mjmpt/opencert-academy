@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "員工應在早晨登入一次，即可存取電子郵件、HR 應用程式和工單系統，而無需再次輸入密碼。"
 question: "這是哪一項功能？"
 options:
-  - { id: a, text: "多重要素驗證 (MFA)" }
-  - { id: b, text: "單一登入 (SSO)" }
-  - { id: c, text: "資源鎖定" }
-  - { id: d, text: "Azure Advisor" }
+  - { id: a, text: "資源鎖定" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "多重要素驗證 (MFA)" }
+  - { id: d, text: "單一登入 (SSO)" }
 explanation:
   correct: "單一登入 (SSO) 讓使用者只需登入一次即可存取多個應用程式。"
   wrong:
-    a: "增加驗證要素，而非減少提示。"
-    c: "與此無關。"
-    d: "與此無關。"
+    a: "與此無關。"
+    b: "與此無關。"
+    c: "增加驗證要素，而非減少提示。"

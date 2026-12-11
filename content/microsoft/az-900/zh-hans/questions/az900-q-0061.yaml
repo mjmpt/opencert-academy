@@ -5,12 +5,12 @@ scenario: "安全分析师需要查找过去 24 小时内对一组服务器的�
 question: "分析师应当使用哪个工具来编写此查询？"
 options:
   - { id: a, text: "Log Analytics，使用 Kusto 查询语言 (KQL) 查询" }
-  - { id: b, text: "Azure 定价计算器" }
+  - { id: b, text: "Azure Storage Explorer" }
   - { id: c, text: "Azure Service Health" }
-  - { id: d, text: "Azure Storage Explorer" }
+  - { id: d, text: "Azure 定价计算器" }
 explanation:
   correct: "Log Analytics 是 Azure 门户中用于针对 Azure Monitor Logs 中的数据编辑和运行日志查询的工具。查询使用 KQL 编写。"
   wrong:
-    b: "Pricing calculator 估算成本。它无法查询日志。"
+    b: "Storage Explorer 浏览存储账户。它不运行日志查询。"
     c: "Service Health 显示 Azure 事件，而不是您自己的登录事件。"
-    d: "Storage Explorer 浏览存储账户。它不运行日志查询。"
+    d: "Pricing calculator 估算成本。它无法查询日志。"

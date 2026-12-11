@@ -4,13 +4,13 @@ lang: de
 scenario: "Pipelinebelege (automatisierte Tests, Prüfungen, Bereitstellungshistorie) werden der Änderungsautorität statt Unterschriftenformularen vorgelegt. Die Prüfqualität verbessert sich und die Vorlaufzeit sinkt."
 question: "Welcher Ineinandergreifpunkt wird gezeigt?"
 options:
-  - { id: a, text: "Die Änderungsermöglichung in ITIL konsumiert DevOps Pipelinebelege für schnellere, gesteuerte Entscheidungen" }
+  - { id: a, text: "Vorfallsmanagement besitzt die Bereitstellungen" }
   - { id: b, text: "Die Beseitigung der Änderungsgouvernance" }
-  - { id: c, text: "Vorfallsmanagement besitzt die Bereitstellungen" }
-  - { id: d, text: "Problemmanagement genehmigt Bereitstellungen" }
+  - { id: c, text: "Problemmanagement genehmigt Bereitstellungen" }
+  - { id: d, text: "Die Änderungsermöglichung in ITIL konsumiert DevOps Pipelinebelege für schnellere, gesteuerte Entscheidungen" }
 explanation:
   correct: "Die Änderungsermöglichung nutzt Pipelinebelege, um Risiko zu beurteilen und mit Liefergeschwindigkeit zu autorisieren, während die Prüfqualität erhalten bleibt."
   wrong:
+    a: "Vorfälle stellen den Service wieder her. Sie besitzen keine Bereitstellungsentscheidungen."
     b: "Belegbasierte Autorisierung ist Governance in Tätigkeit und keine entfernte Governance."
-    c: "Vorfälle stellen den Service wieder her. Sie besitzen keine Bereitstellungsentscheidungen."
-    d: "Problemmanagement untersucht Ursachen. Es genehmigt keine Bereitstellungen."
+    c: "Problemmanagement untersucht Ursachen. Es genehmigt keine Bereitstellungen."

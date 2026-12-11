@@ -4,13 +4,13 @@ lang: es
 scenario: "Las personas desarrolladoras pueden crear roles de ejecución Lambda para sus propios servicios. Una persona desarrolladora crea un rol y le adjunta la política administrada de administradora, luego usa el rol libremente."
 question: "¿Qué control evita la escalada preservando la creación delegada de roles?"
 options:
-  - { id: a, text: "Retirar toda capacidad de las personas desarrolladoras para crear roles" }
-  - { id: b, text: "Dar a quienes crean roles un límite de permisos que limite los roles creados a acciones de carga sobre recursos etiquetados, usando la condición iam:PermissionsBoundary" }
+  - { id: a, text: "Exigir aprobación del raíz para cada despliegue Lambda" }
+  - { id: b, text: "Retirar toda capacidad de las personas desarrolladoras para crear roles" }
   - { id: c, text: "Auditar mensualmente la creación de roles y retirar después roles abusivos" }
-  - { id: d, text: "Exigir aprobación del raíz para cada despliegue Lambda" }
+  - { id: d, text: "Dar a quienes crean roles un límite de permisos que limite los roles creados a acciones de carga sobre recursos etiquetados, usando la condición iam:PermissionsBoundary" }
 explanation:
   correct: "Un límite de permisos fija cualquier política adjunta a un rol creado, así que la creación delegada no puede acuñar derechos de administradora más allá del límite."
   wrong:
-    a: "Retirar la creación por completo puede ser seguro pero abandona el requisito indicado de delegación."
+    a: "La aprobación del raíz para despliegues no restringe los derechos de creación de roles."
+    b: "Retirar la creación por completo puede ser seguro pero abandona el requisito indicado de delegación."
     c: "La auditoría mensual detecta la escalada después de obtenido ya el acceso."
-    d: "La aprobación del raíz para despliegues no restringe los derechos de creación de roles."

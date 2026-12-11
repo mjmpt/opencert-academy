@@ -5,13 +5,13 @@ lang: fr
 scenario: "Une preuve de pipeline (des tests automatisés, des revues, un historique de déploiement) est présentée à l'autorité de changement au lieu de formulaires de signature. La qualité d'audit s'améliore et le délai diminue."
 question: "Quel emboîtement est démontré ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "L'habilitation des changements ITIL consomme une preuve de pipeline DevOps pour des décisions gouvernées plus rapides" }
+  - { id: a, text: "La gestion des incidents possède les déploiements" }
   - { id: b, text: "La suppression de la gouvernance des changements" }
-  - { id: c, text: "La gestion des incidents possède les déploiements" }
-  - { id: d, text: "La gestion des problèmes approuve les publications" }
+  - { id: c, text: "La gestion des problèmes approuve les publications" }
+  - { id: d, text: "L'habilitation des changements ITIL consomme une preuve de pipeline DevOps pour des décisions gouvernées plus rapides" }
 explanation:
   correct: "L'habilitation des changements utilise la preuve de pipeline pour juger le risque et autoriser à la vitesse de fourniture tout en gardant la qualité d'audit."
   wrong:
+    a: "Les incidents rétablissent le service. Ils ne possèdent pas les décisions de publication."
     b: "Une autorisation fondée sur la preuve est la gouvernance en fonctionnement, et non une gouvernance supprimée."
-    c: "Les incidents rétablissent le service. Ils ne possèdent pas les décisions de publication."
-    d: "La gestion des problèmes enquête sur les causes. Elle n'approuve pas les publications."
+    c: "La gestion des problèmes enquête sur les causes. Elle n'approuve pas les publications."

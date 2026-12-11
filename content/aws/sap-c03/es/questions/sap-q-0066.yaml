@@ -4,13 +4,13 @@ lang: es
 scenario: "Un tráfico DynamoDB estable y pesado paga tarifas bajo demanda por solicitud. El equipo también enfrenta picos estacionales impredecibles de dos días por trimestre."
 question: "¿Qué diseño de facturación encaja mejor en la forma medida?"
 options:
-  - { id: a, text: "Capacidad aprovisionada con escalado automático para tráfico estable, evaluando reservas de capacidad para la línea base, con comportamiento de margen probado para picos" }
+  - { id: a, text: "Un ajuste aprovisionado fijo al nivel de tráfico pico todo el año" }
   - { id: b, text: "Facturación bajo demanda para siempre porque existen picos" }
-  - { id: c, text: "Un ajuste aprovisionado fijo al nivel de tráfico pico todo el año" }
+  - { id: c, text: "Capacidad aprovisionada con escalado automático para tráfico estable, evaluando reservas de capacidad para la línea base, con comportamiento de margen probado para picos" }
   - { id: d, text: "Mover la tabla a una instancia relacional dimensionada para picos" }
 explanation:
   correct: "El volumen estable favorece la economía aprovisionada con escalado, mientras el comportamiento en picos debe probarse con margen en lugar de forzar capacidad pico permanentemente."
   wrong:
+    a: "El aprovisionamiento fijo al pico desperdicia capacidad en los trimestres restantes."
     b: "El bajo demanda puro ignora el cruce por volumen estable donde ganan los precios aprovisionados."
-    c: "El aprovisionamiento fijo al pico desperdicia capacidad en los trimestres restantes."
     d: "Cambiar de categoría de base de datos evita la decisión de modo de precios y probablemente empeora el encaje."

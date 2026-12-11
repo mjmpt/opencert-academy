@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "一家物流公司將其路線規劃應用程式遷移至 Azure 虛擬機器。安全掃描回報該虛擬機器上缺少作業系統更新。"
 question: "請問誰負責安裝此更新？"
 options:
-  - { id: a, text: "Microsoft，因為虛擬機器是在 Azure 資料中心執行" }
-  - { id: b, text: "該公司，因為 IaaS 虛擬機器的客體作業系統是客戶的責任" }
-  - { id: c, text: "Microsoft，因為 Azure 預設會自動修補每部虛擬機器" }
-  - { id: d, text: "供應實體主機的硬體廠商" }
+  - { id: a, text: "該公司，因為 IaaS 虛擬機器的客體作業系統是客戶的責任" }
+  - { id: b, text: "供應實體主機的硬體廠商" }
+  - { id: c, text: "Microsoft，因為虛擬機器是在 Azure 資料中心執行" }
+  - { id: d, text: "Microsoft，因為 Azure 預設會自動修補每部虛擬機器" }
 explanation:
   correct: "虛擬機器是基礎設施即服務（IaaS）。在 IaaS 中，Microsoft 負責執行實體主機、網路與資料中心，而客戶則負責管理客體作業系統，包括更新。"
   wrong:
-    a: Microsoft 擁有實體層，但不擁有 IaaS 虛擬機器內部的作業系統。
-    c: Azure 提供更新工具，但修補虛擬機器的客體作業系統仍然是客戶的責任。
-    d: "在 Azure 中，客戶與硬體廠商之間沒有直接關係。Microsoft 擁有實體主機。"
+    b: "在 Azure 中，客戶與硬體廠商之間沒有直接關係。Microsoft 擁有實體主機。"
+    c: Microsoft 擁有實體層，但不擁有 IaaS 虛擬機器內部的作業系統。
+    d: Azure 提供更新工具，但修補虛擬機器的客體作業系統仍然是客戶的責任。

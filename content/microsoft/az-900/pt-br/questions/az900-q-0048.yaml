@@ -9,9 +9,9 @@ scenario: >
 question: >
   Qual serviço de armazenamento do Azure se encaixa melhor?
 options:
-  - { id: a, text: "Azure Files" }
-  - { id: b, text: "Azure Queue Storage" }
-  - { id: c, text: "Azure Table Storage" }
+  - { id: a, text: "Azure Table Storage" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queue Storage" }
   - { id: d, text: "Azure Disk Storage" }
 explanation:
   correct: >
@@ -19,6 +19,6 @@ explanation:
     os clientes montam via SMB ou NFS, como um compartilhamento de servidor de
     arquivos, inclusive como unidade mapeada no Windows.
   wrong:
-    b: "O Queue Storage guarda mensagens entre partes de uma aplicação, não arquivos de usuários."
-    c: "O Table Storage guarda dados NoSQL de chave e atributo, não arquivos e pastas."
+    a: "O Table Storage guarda dados NoSQL de chave e atributo, não arquivos e pastas."
+    c: "O Queue Storage guarda mensagens entre partes de uma aplicação, não arquivos de usuários."
     d: "Discos gerenciados se ligam a uma única VM. Uma unidade compartilhada ainda precisaria de um servidor."

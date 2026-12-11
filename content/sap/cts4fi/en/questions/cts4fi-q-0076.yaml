@@ -10,17 +10,17 @@ lang: en
 scenario: "Month end requires depreciation for hundreds of assets."
 question: "How is depreciation posted in SAP S/4HANA asset accounting?"
 options:
-  - { id: a, text: "Each asset is posted daily by the accountant" }
-  - { id: b, text: "Depreciation posts only when each asset retires" }
-  - { id: c, text: "At year end in one manual journal for all assets" }
-  - { id: d, text: "Periodically in batch, calculating planned depreciation per period" }
-answer: [d]
+  - { id: a, text: "Depreciation posts only when each asset retires" }
+  - { id: b, text: "Periodically in batch, calculating planned depreciation per period" }
+  - { id: c, text: "Each asset is posted daily by the accountant" }
+  - { id: d, text: "At year end in one manual journal for all assets" }
+answer: [b]
 explanation:
   correct: "Depreciation is always posted on a periodic basis, using batch execution that calculates from keys, areas, useful lives, and capitalization dates."
   wrong:
-    a: "Daily manual posting for every asset contradicts periodic batch design."
-    b: "Retirement clears remaining values, while periodic runs post consumption during life."
-    c: "Period posting matches accounting calendars instead of one year end manual effort."
+    a: "Retirement clears remaining values, while periodic runs post consumption during life."
+    c: "Daily manual posting for every asset contradicts periodic batch design."
+    d: "Period posting matches accounting calendars instead of one year end manual effort."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
     title: "Processing Acquisitions (SAP Learning)"

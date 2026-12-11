@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-3.5]
 lang: en
 title: "Human data collection and RLHF participation"
-summary: "['RLHF converts human judgement into model behaviour, so collection ethics shape model quality.', 'Consent, purpose limitation, minimisation, and retention govern all human data.', 'Rater welfare and fair pay are operational requirements, not decoration.', 'Double rating, agreement metrics, and adjudication make labels measurable.', 'Supervised participation means auditing vendors against written duties before purchase.']"
+summary: "RLHF converts human judgement into model behaviour, so collection ethics shape model quality. Consent, purpose limitation, minimisation, and retention govern all human data. Rater welfare and fair pay are operational requirements, not decoration. Double rating, agreement metrics, and adjudication make labels measurable. Supervised participation means auditing vendors against written duties before purchase."
 origin: ai-draft
 sources:
   - url: https://www.nist.gov/itl/ai-risk-management-framework

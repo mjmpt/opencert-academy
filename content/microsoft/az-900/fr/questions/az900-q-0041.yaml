@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quel concept Azure utilise-t-elle ?
 options:
-  - { id: a, text: "Les paires de régions (Region pairs)" }
-  - { id: b, text: "Les groupes de disponibilité" }
-  - { id: c, text: "Les régions souveraines" }
-  - { id: d, text: "Les groupes d'administration" }
+  - { id: a, text: "Les régions souveraines" }
+  - { id: b, text: "Les paires de régions (Region pairs)" }
+  - { id: c, text: "Les groupes d'administration" }
+  - { id: d, text: "Les groupes de disponibilité" }
 explanation:
   correct: >
     De nombreuses régions Azure sont associées à une autre région de la même zone géographique. Les mises à jour planifiées sont déployées sur une seule région d'une paire à la fois, et certains services utilisent la paire pour la réplication et la récupération.
   wrong:
-    b: Les groupes de disponibilité répartissent les machines virtuelles à l'intérieur d'un centre de données. Ils ne relient pas deux régions.
-    c: Les régions souveraines sont des instances Azure isolées pour des besoins de conformité spécifiques, tels que l'utilisation gouvernementale.
-    d: Les groupes d'administration organisent les abonnements pour la gouvernance. Ils n'ont rien à voir avec les régions physiques.
+    a: Les régions souveraines sont des instances Azure isolées pour des besoins de conformité spécifiques, tels que l'utilisation gouvernementale.
+    c: Les groupes d'administration organisent les abonnements pour la gouvernance. Ils n'ont rien à voir avec les régions physiques.
+    d: Les groupes de disponibilité répartissent les machines virtuelles à l'intérieur d'un centre de données. Ils ne relient pas deux régions.

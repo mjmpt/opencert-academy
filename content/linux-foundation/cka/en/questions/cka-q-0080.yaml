@@ -10,17 +10,17 @@ lang: en
 scenario: "A Bound claim exists but the pod stays Pending with attach errors."
 question: "Which layer moved beyond binding into failure?"
 options:
-  - { id: a, text: "PVC selector matching" }
+  - { id: a, text: "PV reclaim policy evaluation" }
   - { id: b, text: "CSI node plugin volume attach and mount operations" }
   - { id: c, text: "StorageClass default annotation" }
-  - { id: d, text: "PV reclaim policy evaluation" }
+  - { id: d, text: "PVC selector matching" }
 answer: [b]
 explanation:
   correct: "Post-bind pendings implicate driver attach or mount stages reported in pod and volume events."
   wrong:
-    a: "Matching already succeeded by producing Bound status."
+    a: "Reclaim evaluation happens at claim deletion, not pod startup."
     c: "Default annotations selected the class at claim creation time."
-    d: "Reclaim evaluation happens at claim deletion, not pod startup."
+    d: "Matching already succeeded by producing Bound status."
 sources:
   - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
     title: "Persistent Volumes (Kubernetes)"

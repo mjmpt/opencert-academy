@@ -10,16 +10,16 @@ scenario: "An app must survive the failure of one datacenter in its region witho
 question: "What should the architect use?"
 options:
   - { id: a, text: "A single VM with premium disks" }
-  - { id: b, text: "Instances spread across availability zones" }
+  - { id: b, text: "A larger VM size" }
   - { id: c, text: "A resource lock" }
-  - { id: d, text: "A larger VM size" }
-answer: [b]
+  - { id: d, text: "Instances spread across availability zones" }
+answer: [d]
 explanation:
   correct: "Availability zones are separate datacenters in a region with independent power, cooling and networking."
   wrong:
     a: "One datacenter."
+    b: "Still one location."
     c: "Prevents deletion, not outages."
-    d: "Still one location."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview
     title: "What are availability zones? (Microsoft Learn)"

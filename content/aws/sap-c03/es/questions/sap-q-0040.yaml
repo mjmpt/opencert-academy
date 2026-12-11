@@ -4,13 +4,13 @@ lang: es
 scenario: "Una SCP deniega una acción, pero una persona desarrolladora con una política amplia Allow aun así espera acceso y propone añadir otra política Allow en la cuenta de carga para anularla."
 question: "¿Cómo se comportará realmente la solicitud?"
 options:
-  - { id: a, text: "El acceso se permite porque gana la política Allow más reciente" }
-  - { id: b, text: "El acceso permanece denegado porque un límite SCP y cualquier denegación explícita no pueden anularse con un Allow de identidad" }
-  - { id: c, text: "El acceso se permite solo desde la cuenta de gestión" }
-  - { id: d, text: "La SCP se ignora para roles creados después de adjuntarla" }
+  - { id: a, text: "La SCP se ignora para roles creados después de adjuntarla" }
+  - { id: b, text: "El acceso se permite porque gana la política Allow más reciente" }
+  - { id: c, text: "El acceso permanece denegado porque un límite SCP y cualquier denegación explícita no pueden anularse con un Allow de identidad" }
+  - { id: d, text: "El acceso se permite solo desde la cuenta de gestión" }
 explanation:
   correct: "Los permisos efectivos son la intersección con los límites, y las denegaciones explícitas ganan, así que añadir un permiso dentro de la cuenta no puede anular el límite de la organización."
   wrong:
-    a: "Los permisos no anulan límites ni denegaciones explícitas en la evaluación de políticas."
-    c: "El contexto de la cuenta de gestión no crea una elusión para principales de carga."
-    d: "Las SCP aplican a principales en ámbito sin importar cuándo se creó el rol."
+    a: "Las SCP aplican a principales en ámbito sin importar cuándo se creó el rol."
+    b: "Los permisos no anulan límites ni denegaciones explícitas en la evaluación de políticas."
+    d: "El contexto de la cuenta de gestión no crea una elusión para principales de carga."

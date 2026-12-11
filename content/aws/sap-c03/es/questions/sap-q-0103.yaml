@@ -4,13 +4,13 @@ lang: es
 scenario: "Un despliegue canary progresa con un temporizador fijo. Los errores suben en la versión canary, pero la promoción continúa al tráfico completo antes de notar el incidente."
 question: "¿Cómo debe gobernarse la progresión canary?"
 options:
-  - { id: a, text: "Acortar el temporizador para que las versiones malas lleguen más rápido al tráfico completo en busca de retroalimentación más rápida" }
-  - { id: b, text: "Someter la progresión a puertas de alarmas de tasa de errores y latencia para la versión canary, con parada y reversión automáticas cuando se incumplen umbrales" }
+  - { id: a, text: "Someter la progresión a puertas de alarmas de tasa de errores y latencia para la versión canary, con parada y reversión automáticas cuando se incumplen umbrales" }
+  - { id: b, text: "Acortar el temporizador para que las versiones malas lleguen más rápido al tráfico completo en busca de retroalimentación más rápida" }
   - { id: c, text: "Retirar las alarmas durante liberaciones para reducir ruido" }
   - { id: d, text: "Promover canaries solo los viernes cuando el tráfico es menor" }
 explanation:
   correct: "La progresión sometida a alarmas convierte las observaciones canary en evidencia de promoción, y la reversión automática acota la exposición cuando la versión nueva se comporta mal."
   wrong:
-    a: "La promoción por temporizador ignora por completo la salud medida de la canary."
+    b: "La promoción por temporizador ignora por completo la salud medida de la canary."
     c: "Retirar alarmas durante una liberación ciega la operación de mayor riesgo."
     d: "El momento de calendario no sustituye señales de salud de la versión."

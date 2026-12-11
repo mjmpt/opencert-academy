@@ -16,9 +16,9 @@ question: >
   Which cloud benefit is she relying on?
 options:
   - { id: a, text: "Cost predictability" }
-  - { id: b, text: "Elasticity" }
+  - { id: b, text: "Management in the cloud" }
   - { id: c, text: "Geo-distribution" }
-  - { id: d, text: "Management in the cloud" }
+  - { id: d, text: "Elasticity" }
 answer: [a]
 explanation:
   correct: >
@@ -26,9 +26,9 @@ explanation:
     predictability means you can forecast spending with tools such as the pricing
     calculator and track it with Cost Management and budgets.
   wrong:
-    b: Elasticity is automatic scaling with demand. It changes capacity, not the ability to forecast a budget.
+    b: Management in the cloud is about the tools used to work with resources, such as the portal and CLI.
     c: Geo-distribution is about running in several regions close to users.
-    d: Management in the cloud is about the tools used to work with resources, such as the portal and CLI.
+    d: Elasticity is automatic scaling with demand. It changes capacity, not the ability to forecast a budget.
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/3-reliability-predictability-cloud
     title: "Describe the benefits of using cloud services (Microsoft Learn training module)"

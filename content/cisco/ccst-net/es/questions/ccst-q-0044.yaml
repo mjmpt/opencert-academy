@@ -5,12 +5,12 @@ scenario: "Un técnico conecta cableado de cobre en ambas mitades de un par de p
 question: "¿Por qué solo funcionará una ruta?"
 options:
   - { id: a, text: "Los diseños de doble propósito activan el conector de cobre o la ranura de fibra, no ambos" }
-  - { id: b, text: "Los switches prohíben puertos adyacentes" }
+  - { id: b, text: "Los conectores RJ-45 dañan las ranuras SFP" }
   - { id: c, text: "PoE deshabilita las ranuras de fibra" }
-  - { id: d, text: "Los conectores RJ-45 dañan las ranuras SFP" }
+  - { id: d, text: "Los switches prohíben puertos adyacentes" }
 explanation:
   correct: "Los pares de puertos de doble propósito comparten un único puerto lógico entre un conector de cobre y una ranura de fibra."
   wrong:
-    b: "Los puertos ordinarios adyacentes funcionan de forma independiente."
+    b: "Los conectores adecuados en sus tomas correspondientes no dañan las ranuras."
     c: "El suministro de PoE no controla la lógica de activación de puertos de doble propósito."
-    d: "Los conectores adecuados en sus tomas correspondientes no dañan las ranuras."
+    d: "Los puertos ordinarios adyacentes funcionan de forma independiente."

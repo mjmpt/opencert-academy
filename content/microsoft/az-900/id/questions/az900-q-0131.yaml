@@ -4,13 +4,13 @@ lang: id
 scenario: "Upaya masuk (sign-in) dari luar jaringan kantor harus memerlukan MFA, tetapi tidak untuk upaya masuk dari dalam."
 question: "Fitur manakah yang membuat keputusan ini?"
 options:
-  - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Resource Health" }
-  - { id: c, text: "Conditional Access" }
-  - { id: d, text: "Storage firewall" }
+  - { id: a, text: "Conditional Access" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "Storage firewall" }
+  - { id: d, text: "Resource Health" }
 explanation:
   correct: "Conditional Access menggunakan sinyal seperti lokasi untuk mewajibkan MFA atau memblokir."
   wrong:
-    a: "Mengatur sumber daya."
-    b: "Status sumber daya."
-    d: "Melindungi penyimpanan."
+    b: "Mengatur sumber daya."
+    c: "Melindungi penyimpanan."
+    d: "Status sumber daya."

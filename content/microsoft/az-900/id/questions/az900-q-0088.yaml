@@ -4,13 +4,13 @@ lang: id
 scenario: "Tim membutuhkan lab pengujian tempat mereka menginstal driver kustom dan versi OS tertentu setiap minggu."
 question: "Jenis layanan mana yang paling cocok?"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
-  - { id: c, text: "PaaS" }
-  - { id: d, text: "Serverless functions" }
+  - { id: a, text: "Serverless functions" }
+  - { id: b, text: "PaaS" }
+  - { id: c, text: "SaaS" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "IaaS cocok untuk beban kerja yang memerlukan kontrol penuh atas sistem operasi."
   wrong:
-    b: "Tidak ada akses OS."
-    c: "OS dikelola dan dikunci."
-    d: "Tidak ada kontrol OS."
+    a: "Tidak ada kontrol OS."
+    b: "OS dikelola dan dikunci."
+    c: "Tidak ada akses OS."

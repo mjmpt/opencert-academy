@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-1.2]
 lang: en
 title: "Integrating managed AI and ML services into production architectures"
-summary: "['Managed AI services turn standard extraction and analysis tasks into API calls.', 'SageMaker is for custom models trained on your data and deployed as endpoints.', 'Confidence thresholds and human review queues protect quality on uncertain inputs.', 'Storing outputs once avoids repeat call cost and makes results reproducible.', 'Cost and privacy design belong in the integration, not after it.']"
+summary: "Managed AI services turn standard extraction and analysis tasks into API calls. SageMaker is for custom models trained on your data and deployed as endpoints. Confidence thresholds and human review queues protect quality on uncertain inputs. Storing outputs once avoids repeat call cost and makes results reproducible. Cost and privacy design belong in the integration, not after it."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html

@@ -6,14 +6,14 @@ scenario: >
 question: >
   Bagaimana seharusnya tim mengatur sumber daya tersebut sejak awal?
 options:
-  - { id: a, text: "Menempatkan semua sumber daya proyek dalam satu resource group, lalu menghapus resource group tersebut" }
-  - { id: b, text: "Menempatkan sumber daya di region yang sama, lalu menghapus region tersebut" }
-  - { id: c, text: "Menerapkan tag yang sama ke sumber daya, lalu menghapus tag tersebut" }
-  - { id: d, text: "Membuat management group untuk proyek tersebut, lalu menghapus management group tersebut" }
+  - { id: a, text: "Membuat management group untuk proyek tersebut, lalu menghapus management group tersebut" }
+  - { id: b, text: "Menerapkan tag yang sama ke sumber daya, lalu menghapus tag tersebut" }
+  - { id: c, text: "Menempatkan semua sumber daya proyek dalam satu resource group, lalu menghapus resource group tersebut" }
+  - { id: d, text: "Menempatkan sumber daya di region yang sama, lalu menghapus region tersebut" }
 explanation:
   correct: >
     Resource group menampung sumber daya yang berbagi siklus hidup. Menghapus resource group akan menghapus semua sumber daya di dalamnya.
   wrong:
-    b: Anda tidak dapat menghapus region Azure, dan sumber daya pelanggan lain ikut membagikannya.
-    c: Menghapus tag hanya menghapus labelnya. Sumber dayanya tetap ada.
-    d: Management group menampung langganan, bukan sumber daya individual, dan menghapusnya tidak menghapus sumber daya.
+    a: Management group menampung langganan, bukan sumber daya individual, dan menghapusnya tidak menghapus sumber daya.
+    b: Menghapus tag hanya menghapus labelnya. Sumber dayanya tetap ada.
+    d: Anda tidak dapat menghapus region Azure, dan sumber daya pelanggan lain ikut membagikannya.

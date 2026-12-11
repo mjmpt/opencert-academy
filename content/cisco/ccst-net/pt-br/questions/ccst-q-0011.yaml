@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma empresa aluga servidores virtuais. A equipe instala e aplica correções nos sistemas operacionais convidados. O provedor opera as instalações físicas e os hypervisors."
 question: "Qual divisão de responsabilidade se aplica à aplicação de correções nos sistemas operacionais convidados?"
 options:
-  - { id: a, text: "O cliente aplica correções nos sistemas convidados em IaaS" }
+  - { id: a, text: "O cliente aplica correções no hypervisor do provedor" }
   - { id: b, text: "O provedor aplica correções nos sistemas convidados em IaaS" }
-  - { id: c, text: "O cliente aplica correções no hypervisor do provedor" }
+  - { id: c, text: "O cliente aplica correções nos sistemas convidados em IaaS" }
   - { id: d, text: "O provedor aplica correções nos dados da aplicação do cliente" }
 explanation:
   correct: "O modelo IaaS deixa as tarefas de sistema operacional convidado e aplicações com o cliente, enquanto o provedor administra a plataforma."
   wrong:
+    a: "Clientes nunca aplicam correções nos hypervisors do provedor."
     b: "A aplicação de correções no sistema convidado é responsabilidade do cliente no modelo IaaS."
-    c: "Clientes nunca aplicam correções nos hypervisors do provedor."
     d: "O conteúdo dos dados permanece sob responsabilidade do cliente em todos os modelos."

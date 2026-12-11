@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um switch recém-ligado aprende o endereço de uma impressora depois que ela envia tráfego. Quadros posteriores para a impressora saem apenas pela porta da impressora."
 question: "Qual comportamento de comutação está descrito?"
 options:
-  - { id: a, text: "O aprendizado de MAC de origem constrói uma entrada na tabela de encaminhamento" }
-  - { id: b, text: "O roteamento IP seleciona um gateway padrão" }
-  - { id: c, text: "O DHCP atribui o endereço da impressora" }
-  - { id: d, text: "O Spanning Tree bloqueia a porta" }
+  - { id: a, text: "O DHCP atribui o endereço da impressora" }
+  - { id: b, text: "O Spanning Tree bloqueia a porta" }
+  - { id: c, text: "O aprendizado de MAC de origem constrói uma entrada na tabela de encaminhamento" }
+  - { id: d, text: "O roteamento IP seleciona um gateway padrão" }
 explanation:
   correct: "Switches aprendem endereços MAC de origem por porta e VLAN e, em seguida, encaminham unicast conhecido para a porta aprendida."
   wrong:
-    b: "Switches puros de camada 2 não roteiam pacotes de hosts entre sub-redes."
-    c: "O DHCP fornece parâmetros IP, não entradas da tabela de encaminhamento do switch."
-    d: "Portas bloqueadas não entregam os quadros da impressora descritos."
+    a: "O DHCP fornece parâmetros IP, não entradas da tabela de encaminhamento do switch."
+    b: "Portas bloqueadas não entregam os quadros da impressora descritos."
+    d: "Switches puros de camada 2 não roteiam pacotes de hosts entre sub-redes."

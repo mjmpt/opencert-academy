@@ -20,18 +20,18 @@ scenario: |
   ```
 question: What does this code print?
 options:
-  - { id: a, text: "`AB`" }
-  - { id: b, text: "`BB`" }
-  - { id: c, text: "`AA`" }
-  - { id: d, text: "It fails to compile because `inspect(nullptr)` is ambiguous." }
+  - { id: a, text: "`BB`" }
+  - { id: b, text: "`AB`" }
+  - { id: c, text: "It fails to compile because `inspect(nullptr)` is ambiguous." }
+  - { id: d, text: "`AA`" }
 answer:
-  - a
+  - b
 explanation:
   correct: "`0` has type `int`, so `inspect(0)` is an exact match for `inspect(int)` and prints `A`. `nullptr` has type `std::nullptr_t` and converts to `int*` (not `int`), so `inspect(nullptr)` calls `inspect(int*)` and prints `B`."
   wrong:
-    b: "`0` matches `inspect(int)` directly rather than converting to `int*`."
-    c: "`nullptr` does not convert to `int`, so it never calls `inspect(int)`."
-    d: "`nullptr` is specifically designed to resolve this ambiguity by matching only pointer overloads."
+    a: "`0` matches `inspect(int)` directly rather than converting to `int*`."
+    c: "`nullptr` is specifically designed to resolve this ambiguity by matching only pointer overloads."
+    d: "`nullptr` does not convert to `int`, so it never calls `inspect(int)`."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: Microsoft Learn Pointers (C++) reference

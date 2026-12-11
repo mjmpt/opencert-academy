@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "團隊使用 Azure SQL Database。"
 question: "哪一項工作仍由團隊負責？"
 options:
-  - { id: a, text: "安裝資料庫引擎更新" }
-  - { id: b, text: "更換故障的磁碟" }
-  - { id: c, text: "修補伺服器作業系統" }
-  - { id: d, text: "設計結構描述並控制誰能存取資料" }
+  - { id: a, text: "設計結構描述並控制誰能存取資料" }
+  - { id: b, text: "修補伺服器作業系統" }
+  - { id: c, text: "更換故障的磁碟" }
+  - { id: d, text: "安裝資料庫引擎更新" }
 explanation:
   correct: "在 PaaS 中，客戶仍然擁有資料、存取權與應用程式設計。"
   wrong:
-    a: "在 PaaS 中由 Azure 管理。"
     b: "提供者的工作。"
     c: "提供者的工作。"
+    d: "在 PaaS 中由 Azure 管理。"

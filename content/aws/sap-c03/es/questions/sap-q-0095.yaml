@@ -4,13 +4,13 @@ lang: es
 scenario: "Tras un ejercicio de evacuación de zona, la zona superviviente corre al 95 por ciento de utilización y la latencia incumple objetivos aunque cada componente es técnicamente redundante."
 question: "¿Qué requisito de resiliencia perdió el diseño?"
 options:
-  - { id: a, text: "La redundancia de Availability Zone sola garantiza capacidad superviviente" }
-  - { id: b, text: "El margen debe dimensionarse para que la carga máxima corra dentro de objetivos tras perder la zona mayor, probado con pruebas de carga a configuración superviviente" }
-  - { id: c, text: "Aumentar a seis el número de zonas corrige automáticamente la utilización" }
-  - { id: d, text: "Desactivar las comprobaciones de estado en la zona superviviente restaura la latencia" }
+  - { id: a, text: "El margen debe dimensionarse para que la carga máxima corra dentro de objetivos tras perder la zona mayor, probado con pruebas de carga a configuración superviviente" }
+  - { id: b, text: "Aumentar a seis el número de zonas corrige automáticamente la utilización" }
+  - { id: c, text: "Desactivar las comprobaciones de estado en la zona superviviente restaura la latencia" }
+  - { id: d, text: "La redundancia de Availability Zone sola garantiza capacidad superviviente" }
 explanation:
   correct: "La redundancia sin margen superviviente sobrecarga la capacidad restante, así que el dimensionamiento mínimo de la flota debe seguir al escenario de fallo y probarse con carga."
   wrong:
-    a: "Estar presente en dos zonas no asegura que ninguna zona pueda cargar sola el pico completo."
-    c: "Más zonas sin dimensionamiento aún dejan indefinida la capacidad superviviente por zona."
-    d: "Las comprobaciones de estado protegen el enrutamiento a capacidad sana y no son la causa de la utilización."
+    b: "Más zonas sin dimensionamiento aún dejan indefinida la capacidad superviviente por zona."
+    c: "Las comprobaciones de estado protegen el enrutamiento a capacidad sana y no son la causa de la utilización."
+    d: "Estar presente en dos zonas no asegura que ninguna zona pueda cargar sola el pico completo."

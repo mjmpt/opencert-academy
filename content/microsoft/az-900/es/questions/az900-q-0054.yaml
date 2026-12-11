@@ -9,15 +9,15 @@ question: >
   ¿Qué debe configurar el administrador?
 options:
   - { id: a, text: "Un presupuesto con condiciones de alerta en Microsoft Cost Management" }
-  - { id: b, text: "Un bloqueo ReadOnly en la suscripción" }
-  - { id: c, text: "Una directiva de Azure Policy que deniegue tamaños de VM caros" }
-  - { id: d, text: "Una estimación en la calculadora de precios" }
+  - { id: b, text: "Una directiva de Azure Policy que deniegue tamaños de VM caros" }
+  - { id: c, text: "Una estimación en la calculadora de precios" }
+  - { id: d, text: "Un bloqueo ReadOnly en la suscripción" }
 explanation:
   correct: >
     Los presupuestos de Cost Management siguen el gasto de un ámbito y envían alertas
     cuando el coste real o previsto supera los umbrales que fije, como el 80 y el 100
     por ciento.
   wrong:
-    b: "Un bloqueo ReadOnly impide cambios en los recursos. No vigila el gasto."
-    c: "Una directiva puede limitar lo que se crea, pero no envía alertas de gasto."
-    d: "La calculadora de precios estima costes antes del despliegue. No sigue el gasto real."
+    b: "Una directiva puede limitar lo que se crea, pero no envía alertas de gasto."
+    c: "La calculadora de precios estima costes antes del despliegue. No sigue el gasto real."
+    d: "Un bloqueo ReadOnly impide cambios en los recursos. No vigila el gasto."

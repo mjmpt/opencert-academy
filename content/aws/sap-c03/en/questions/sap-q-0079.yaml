@@ -9,17 +9,17 @@ lang: en
 scenario: "Objects are transitioned to a cold class at thirty days, then retrieved heavily at day thirty five. Retrieval fees now exceed the storage savings."
 question: "What went wrong in lifecycle design?"
 options:
-  - { id: a, text: "The transition used too large a bucket prefix" }
-  - { id: b, text: "Lifecycle transitions ignored actual access patterns and minimum duration or retrieval economics, moving still active data to a costly retrieval class" }
-  - { id: c, text: "S3 Standard should never be used for any object" }
-  - { id: d, text: "Versioning must be disabled before lifecycle rules work" }
-answer: [b]
+  - { id: a, text: "Versioning must be disabled before lifecycle rules work" }
+  - { id: b, text: "S3 Standard should never be used for any object" }
+  - { id: c, text: "Lifecycle transitions ignored actual access patterns and minimum duration or retrieval economics, moving still active data to a costly retrieval class" }
+  - { id: d, text: "The transition used too large a bucket prefix" }
+answer: [c]
 explanation:
   correct: "Lifecycle rules need measured access ages and total cost arithmetic including retrieval fees and minimum durations, not guessed schedules."
   wrong:
-    a: "Prefix size is not the governing economics in the failure described."
-    c: "Standard remains correct for genuinely hot data in the same estate."
-    d: "Versioning operates independently of lifecycle transition design."
+    a: "Versioning operates independently of lifecycle transition design."
+    b: "Standard remains correct for genuinely hot data in the same estate."
+    d: "Prefix size is not the governing economics in the failure described."
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
     title: "Understanding and managing Amazon S3 storage classes (AWS)"

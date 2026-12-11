@@ -3,7 +3,7 @@ id: dbx-l-6.6
 exam: dbx-genai
 lang: pt-br
 title: "Acompanhar um endpoint LLM ao vivo com tabelas de inferência e Agent Monitoring"
-summary: "['Tabelas de inferência fornecem evidência governada de payload para endpoints ao vivo.', 'O Agent Monitoring interpreta tráfego amostrado em sinais de qualidade e operação.', 'A economia da amostragem torna o julgamento contínuo acessível e honesto.', 'Tendências alinhadas à versão atribuem quebras a lançamentos e atualizações.', 'Propriedade de alertas transforma sinais em resposta operacional.']"
+summary: "Tabelas de inferência fornecem evidência governada de payload para endpoints ao vivo. O Agent Monitoring interpreta tráfego amostrado em sinais de qualidade e operação. A economia da amostragem torna o julgamento contínuo acessível e honesto. Tendências alinhadas à versão atribuem quebras a lançamentos e atualizações. Propriedade de alertas transforma sinais em resposta operacional."
 ---
 ## Cenário
 

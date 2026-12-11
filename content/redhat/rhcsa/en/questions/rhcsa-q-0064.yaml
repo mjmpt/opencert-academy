@@ -10,17 +10,17 @@ lang: en
 scenario: "An indirect autofs map exists, but browsing the parent directory does not materialise any share and the autofs service is inactive."
 question: "Which enabling step was missed?"
 options:
-  - { id: a, text: "Restarting the NFS server" }
+  - { id: a, text: "Increasing the inactivity timeout" }
   - { id: b, text: "Enabling and starting autofs, then reloading maps" }
-  - { id: c, text: "Adding the share to fstab as well" }
-  - { id: d, text: "Increasing the inactivity timeout" }
+  - { id: c, text: "Restarting the NFS server" }
+  - { id: d, text: "Adding the share to fstab as well" }
 answer: [b]
 explanation:
   correct: "Autofs must run for maps to trigger mounts. Service enablement plus map reload activates the mechanism."
   wrong:
-    a: "Server restart does not start the client automounter."
-    c: "Permanent fstab mounts bypass the autofs design rather than enabling it."
-    d: "Timeout governs release timing, not initial materialisation."
+    a: "Timeout governs release timing, not initial materialisation."
+    c: "Server restart does not start the client automounter."
+    d: "Permanent fstab mounts bypass the autofs design rather than enabling it."
 sources:
   - url: https://man7.org/linux/man-pages/man8/mount.8.html
     title: "mount manual page (man7.org)"

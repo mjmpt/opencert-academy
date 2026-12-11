@@ -9,17 +9,17 @@ lang: en
 scenario: "A switch should uplink to another switch. CDP output from the first switch lists a desktop model on the expected local port."
 question: "What does neighbour evidence prove?"
 options:
-  - { id: a, text: "Physical cabling connects this port to a desktop, not the expected switch" }
-  - { id: b, text: "IP routing to the desktop is proven" }
+  - { id: a, text: "IP routing to the desktop is proven" }
+  - { id: b, text: "CDP proves internet reachability" }
   - { id: c, text: "The desktop DHCP lease is valid" }
-  - { id: d, text: "CDP proves internet reachability" }
-answer: [a]
+  - { id: d, text: "Physical cabling connects this port to a desktop, not the expected switch" }
+answer: [d]
 explanation:
   correct: "CDP neighbours identify directly connected devices and ports, auditing physical patching claims."
   wrong:
-    b: "CDP is layer 2 adjacency evidence, not routed IP proof."
+    a: "CDP is layer 2 adjacency evidence, not routed IP proof."
+    b: "Internet reachability is beyond local discovery scope."
     c: "Lease validity needs DHCP evidence, not neighbour lists."
-    d: "Internet reachability is beyond local discovery scope."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

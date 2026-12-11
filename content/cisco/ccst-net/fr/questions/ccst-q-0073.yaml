@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un routeur domestique propose WPA, WPA2 Personal et WPA3 Personal. Tous les appareils du foyer sont modernes."
 question: "Quel choix initial concilie le mieux la protection actuelle et la simplicité ?"
 options:
-  - { id: a, text: "WPA3 Personal avec une longue phrase secrète unique" }
+  - { id: a, text: "L'enrôlement par code PIN WPS pour chaque appareil" }
   - { id: b, text: "L'ancien WPA pour la compatibilité" }
-  - { id: c, text: "Un réseau ouvert avec un SSID masqué" }
-  - { id: d, text: "L'enrôlement par code PIN WPS pour chaque appareil" }
+  - { id: c, text: "WPA3 Personal avec une longue phrase secrète unique" }
+  - { id: d, text: "Un réseau ouvert avec un SSID masqué" }
 explanation:
   correct: "WPA3 Personal offre une protection moderne basée sur SAE lorsque les clients la prennent en charge."
   wrong:
+    a: "L'enrôlement par code PIN WPS présente un historique d'attaques connu et doit être désactivé."
     b: "L'ancien WPA est une conception transitoire obsolète à éviter pour les nouvelles installations."
-    c: "Les SSID masqués n'authentifient ni ne chiffrent les clients."
-    d: "L'enrôlement par code PIN WPS présente un historique d'attaques connu et doit être désactivé."
+    d: "Les SSID masqués n'authentifient ni ne chiffrent les clients."

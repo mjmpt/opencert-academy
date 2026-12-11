@@ -9,17 +9,17 @@ lang: en
 scenario: "A trainer lists the three parts of an Azure role assignment."
 question: "Which set is correct?"
 options:
-  - { id: a, text: "Region, zone and datacenter" }
-  - { id: b, text: "Tag, lock and policy" }
-  - { id: c, text: "Budget, alert and forecast" }
+  - { id: a, text: "Tag, lock and policy" }
+  - { id: b, text: "Budget, alert and forecast" }
+  - { id: c, text: "Region, zone and datacenter" }
   - { id: d, text: "Security principal, role definition and scope" }
 answer: [d]
 explanation:
   correct: "A role assignment ties who (principal) to what (role) at where (scope)."
   wrong:
-    a: "Physical infrastructure."
-    b: "Governance tools."
-    c: "Cost tools."
+    a: "Governance tools."
+    b: "Cost tools."
+    c: "Physical infrastructure."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/role-based-access-control/overview
     title: "What is Azure role-based access control (Azure RBAC)? (Microsoft Learn)"

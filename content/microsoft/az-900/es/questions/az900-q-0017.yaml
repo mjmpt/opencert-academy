@@ -10,15 +10,15 @@ question: >
   ¿Qué servicio debe hacerlo cumplir?
 options:
   - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Control de acceso basado en roles de Azure" }
+  - { id: b, text: "Azure Service Health" }
   - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: d, text: "Control de acceso basado en roles de Azure" }
 explanation:
   correct: >
     Azure Policy evalúa los recursos según reglas. Una directiva de ubicación con el
     efecto deny rechaza las solicitudes de creación en regiones no permitidas, y la
     vista de cumplimiento enumera los recursos existentes que incumplen la regla.
   wrong:
-    b: "RBAC controla quién puede actuar sobre los recursos, no qué regiones pueden usar los recursos."
+    b: "Service Health informa de incidencias y mantenimientos de Azure. No hace cumplir nada."
     c: "Defender for Cloud evalúa la postura de seguridad y las amenazas. No es la herramienta para reglas de región."
-    d: "Service Health informa de incidencias y mantenimientos de Azure. No hace cumplir nada."
+    d: "RBAC controla quién puede actuar sobre los recursos, no qué regiones pueden usar los recursos."

@@ -4,13 +4,13 @@ lang: it
 scenario: "Un provider ha pratiche forti e una value chain indaffarata, ma nessun principio guida nelle decisioni e nessuna soglia di governance. Strumenti duplicati si moltiplicano e i rischi emergono tardi."
 question: "Quali componenti del sistema di valore sono mancanti o deboli?"
 options:
-  - { id: a, text: "Le pratiche di gestione, poiché gli strumenti esistono" }
-  - { id: b, text: "Principi guida e governance, che indirizzano le decisioni e fissano regole e soglie entro cui la chain opera" }
-  - { id: c, text: "Solo il miglioramento continuo, poiché l'apprendimento è opzionale" }
-  - { id: d, text: "Nessuno. Le sole pratiche compongono il sistema di valore" }
+  - { id: a, text: "Solo il miglioramento continuo, poiché l'apprendimento è opzionale" }
+  - { id: b, text: "Le pratiche di gestione, poiché gli strumenti esistono" }
+  - { id: c, text: "Nessuno. Le sole pratiche compongono il sistema di valore" }
+  - { id: d, text: "Principi guida e governance, che indirizzano le decisioni e fissano regole e soglie entro cui la chain opera" }
 explanation:
   correct: "Senza principi guida le decisioni mancano di direzione, e senza governance non ci sono regole concordate, soglie o percorsi di escalation. Le pratiche non possono sostituire né gli uni né le altre."
   wrong:
-    a: "Gli strumenti appartengono a pratiche e dimensioni. La loro presenza non copre principi o governance."
-    c: "L'apprendimento conta, ma i difetti immediati sono direzione e controllo."
-    d: "Il sistema di valore ha cinque componenti. Le pratiche sono una di esse."
+    a: "L'apprendimento conta, ma i difetti immediati sono direzione e controllo."
+    b: "Gli strumenti appartengono a pratiche e dimensioni. La loro presenza non copre principi o governance."
+    c: "Il sistema di valore ha cinque componenti. Le pratiche sono una di esse."

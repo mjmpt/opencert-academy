@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-2.4]
 lang: en
 title: "Writing chunked text into Delta Lake tables in Unity Catalog"
-summary: "['Chunk tables in Unity Catalog replace divergent notebook copies.', 'Stable keys make document refresh and withdrawal safe operations.', 'Validation belongs before the write, not after consumers complain.', 'Write mode is a consequence of key design and job scope.', 'Chunks inherit the sensitivity of their source documents.']"
+summary: "Chunk tables in Unity Catalog replace divergent notebook copies. Stable keys make document refresh and withdrawal safe operations. Validation belongs before the write, not after consumers complain. Write mode is a consequence of key design and job scope. Chunks inherit the sensitivity of their source documents."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/delta/

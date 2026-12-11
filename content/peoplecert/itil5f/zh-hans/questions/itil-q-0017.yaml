@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "一份合同附表要求每项服务水平都有可衡量的承诺。分析人员必须填写记录提供方与消费者之间商定服务水平的文件名称。"
 question: "请填写记录服务水平的协议缩写：____"
 options:
-  - { id: a, text: "SLA" }
+  - { id: a, text: "UC" }
   - { id: b, text: "OLA" }
-  - { id: c, text: "UC" }
-  - { id: d, text: "KPI" }
+  - { id: c, text: "KPI" }
+  - { id: d, text: "SLA" }
 explanation:
   correct: "SLA 记录服务提供方与消费者之间商定的服务水平。"
   wrong:
+    a: "支撑合同与供应商签订。它支持消费者协议，但本身不是消费者协议。"
     b: "运营级别协议是提供方团队内部的。问题要求的是消费者协议。"
-    c: "支撑合同与供应商签订。它支持消费者协议，但本身不是消费者协议。"
-    d: "KPI 衡量绩效。协议文件是 SLA。"
+    c: "KPI 衡量绩效。协议文件是 SLA。"

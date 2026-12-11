@@ -4,13 +4,13 @@ lang: it
 scenario: "Un amministratore crea una VM nel portale e successivamente la modifica utilizzando Azure PowerShell."
 question: "Per quale motivo questa operazione funziona correttamente?"
 options:
-  - { id: a, text: "Il portale esporta automaticamente uno script" }
-  - { id: b, text: "PowerShell crea una copia della VM" }
+  - { id: a, text: "PowerShell crea una copia della VM" }
+  - { id: b, text: "Le VM create nel portale sono di sola lettura altrove" }
   - { id: c, text: "Entrambi gli strumenti inviano le richieste tramite Azure Resource Manager" }
-  - { id: d, text: "Le VM create nel portale sono di sola lettura altrove" }
+  - { id: d, text: "Il portale esporta automaticamente uno script" }
 explanation:
   correct: "Tutti gli strumenti utilizzano lo stesso livello di gestione ARM, garantendo risultati coerenti indipendentemente dallo strumento utilizzato."
   wrong:
-    a: "Non è questo il motivo."
-    b: "No."
-    d: "Falso."
+    a: "No."
+    b: "Falso."
+    d: "Non è questo il motivo."

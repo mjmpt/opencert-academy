@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.14]
 lang: en
 title: "Applying prompt version control and managing the prompt lifecycle"
-summary: "['Prompts become versioned artefacts in a governed registry.', 'Environment aliases point at evaluated versions for deployment.', 'Evaluation gates promotion exactly as it gates model releases.', 'Lineage ties prompt versions to application behaviour and incidents.', 'Superseded versions retire for audit instead of vanishing.']"
+summary: "Prompts become versioned artefacts in a governed registry. Environment aliases point at evaluated versions for deployment. Evaluation gates promotion exactly as it gates model releases. Lineage ties prompt versions to application behaviour and incidents. Superseded versions retire for audit instead of vanishing."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/prompt-version-mgmt/prompt-registry

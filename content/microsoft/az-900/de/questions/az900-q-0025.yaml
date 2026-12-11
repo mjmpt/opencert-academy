@@ -4,13 +4,13 @@ lang: de
 scenario: "VMs in einem virtuellen Netzwerk müssen auf eine Azure SQL-Datenbank zugreifen können. Die Sicherheit verlangt, dass der Datenverkehr niemals eine öffentliche IP-Adresse verwendet und dass der öffentliche Zugriff auf die Datenbank deaktiviert werden kann."
 question: "Was sollte das Team hinzufügen?"
 options:
-  - { id: a, text: "Einen privaten Endpunkt für die Datenbank im virtuellen Netzwerk" }
-  - { id: b, text: "Eine öffentliche IP-Adresse auf jeder VM" }
+  - { id: a, text: "Eine öffentliche IP-Adresse auf jeder VM" }
+  - { id: b, text: "Ein zweites virtuelles Netzwerk mit Peering" }
   - { id: c, text: "Azure DNS" }
-  - { id: d, text: "Ein zweites virtuelles Netzwerk mit Peering" }
+  - { id: d, text: "Einen privaten Endpunkt für die Datenbank im virtuellen Netzwerk" }
 explanation:
   correct: "Ein privater Endpunkt verleiht der Datenbank über Azure Private Link eine private IP-Adresse innerhalb des VNet. Der Datenverkehr verbleibt im Microsoft-Netzwerk und der öffentliche Zugriff kann deaktiviert werden."
   wrong:
-    b: Öffentliche IP-Adressen auf den VMs würden die Internetexposition erhöhen, was das Gegenteil der Anforderung ist.
+    a: Öffentliche IP-Adressen auf den VMs würden die Internetexposition erhöhen, was das Gegenteil der Anforderung ist.
+    b: Peering verbindet zwei virtuelle Netzwerke. Es verleiht einer PaaS-Datenbank keine private Adresse.
     c: Azure DNS hostet DNS-Zonen; es erstellt keinen privaten Pfad zur Datenbank.
-    d: Peering verbindet zwei virtuelle Netzwerke. Es verleiht einer PaaS-Datenbank keine private Adresse.

@@ -5,12 +5,12 @@ scenario: "Dos trabajadoras consultan una tabla de pedidos cada minuto. Ambas le
 question: "¿Qué rediseño elimina el procesamiento duplicado y absorbe la ráfaga?"
 options:
   - { id: a, text: "Aumentar la frecuencia de consulta y añadir una columna de bloqueo en la base de datos comprobada por ambas trabajadoras" }
-  - { id: b, text: "Publicar cada pedido una vez en una cola FIFO con un identificador de pedido estable, y volver idempotentes a los consumidores con una dead letter queue" }
-  - { id: c, text: "Mover la tabla a una instancia mayor para que la consulta termine antes" }
-  - { id: d, text: "Hacer que cada trabajadora consulte una partición distinta de la tabla por hora del día" }
+  - { id: b, text: "Hacer que cada trabajadora consulte una partición distinta de la tabla por hora del día" }
+  - { id: c, text: "Publicar cada pedido una vez en una cola FIFO con un identificador de pedido estable, y volver idempotentes a los consumidores con una dead letter queue" }
+  - { id: d, text: "Mover la tabla a una instancia mayor para que la consulta termine antes" }
 explanation:
   correct: "Una cola desacopla la admisión del procesamiento, el identificador vuelve segura la reentrega mediante consumidores idempotentes, y una dead letter queue aísla los fallos repetidos."
   wrong:
     a: "Consultar más rápido empeora la contención y aún permite que dos trabajadoras lean la misma fila."
-    c: "Una instancia mayor no corrige las lecturas duplicadas ni el acoplamiento síncrono entre pasos."
-    d: "Particionar por tiempo mantiene un pedido visible para una consultora solo por suerte y se rompe en los límites."
+    b: "Particionar por tiempo mantiene un pedido visible para una consultora solo por suerte y se rompe en los límites."
+    d: "Una instancia mayor no corrige las lecturas duplicadas ni el acoplamiento síncrono entre pasos."

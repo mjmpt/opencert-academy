@@ -10,17 +10,17 @@ lang: en
 scenario: "A contractor account must lose login ability today while preserving the account record for investigation."
 question: "Which sequence fits?"
 options:
-  - { id: a, text: "userdel -r immediately" }
-  - { id: b, text: "Lock the password with passwd -l, expire the account, handle sessions, then delete per retention later" }
-  - { id: c, text: "Change the shell to /bin/false only and forget it" }
-  - { id: d, text: "Remove the account from wheel only" }
-answer: [b]
+  - { id: a, text: "Lock the password with passwd -l, expire the account, handle sessions, then delete per retention later" }
+  - { id: b, text: "userdel -r immediately" }
+  - { id: c, text: "Remove the account from wheel only" }
+  - { id: d, text: "Change the shell to /bin/false only and forget it" }
+answer: [a]
 explanation:
   correct: "Locking plus expiry preserves records and denies login during investigation. Deletion follows retention decisions."
   wrong:
-    a: "Immediate recursive deletion destroys home evidence the investigation may need."
-    c: "Shell-only changes leave password authentication paths and records unclear."
-    d: "Wheel removal addresses privilege, not login ability itself."
+    b: "Immediate recursive deletion destroys home evidence the investigation may need."
+    c: "Wheel removal addresses privilege, not login ability itself."
+    d: "Shell-only changes leave password authentication paths and records unclear."
 sources:
   - url: https://man7.org/linux/man-pages/man8/useradd.8.html
     title: "useradd manual page (man7.org)"

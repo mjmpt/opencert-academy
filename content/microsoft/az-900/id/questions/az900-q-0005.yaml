@@ -6,14 +6,14 @@ scenario: >
 question: >
   Layanan Azure mana yang harus menjalankan skrip tersebut?
 options:
-  - { id: a, text: "Azure Functions" }
-  - { id: b, text: "Virtual machine yang berjalan sepanjang hari" }
-  - { id: c, text: "Azure Virtual Machine Scale Sets" }
-  - { id: d, text: "Azure ExpressRoute" }
+  - { id: a, text: "Azure Virtual Machine Scale Sets" }
+  - { id: b, text: "Azure Functions" }
+  - { id: c, text: "Azure ExpressRoute" }
+  - { id: d, text: "Virtual machine yang berjalan sepanjang hari" }
 explanation:
   correct: >
     Azure Functions adalah layanan komputasi serverless. Kode berjalan sebagai respons terhadap suatu peristiwa, seperti blob baru, dan pada paket konsumsi Anda membayar eksekusi alih-alih server yang menganggur.
   wrong:
-    b: VM yang berjalan sepanjang hari mengenakan biaya komputasi bahkan ketika tidak ada formulir yang tiba.
-    c: Scale sets menambah dan menghapus VM, tetapi masih ada setidaknya satu VM yang harus dibayar dan dikelola.
-    d: ExpressRoute adalah koneksi jaringan privat, bukan tempat untuk menjalankan kode.
+    a: Scale sets menambah dan menghapus VM, tetapi masih ada setidaknya satu VM yang harus dibayar dan dikelola.
+    c: ExpressRoute adalah koneksi jaringan privat, bukan tempat untuk menjalankan kode.
+    d: VM yang berjalan sepanjang hari mengenakan biaya komputasi bahkan ketika tidak ada formulir yang tiba.

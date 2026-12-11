@@ -7,13 +7,13 @@ question: >
   Azure 監視器的哪一項功能最適合？
 options:
   - { id: a, text: "應用程式見解 (Application Insights)" }
-  - { id: b, text: "Azure 服務健康狀態 (Azure Service Health)" }
-  - { id: c, text: "Azure 建議 (Azure Advisor)" }
-  - { id: d, text: "資源健康狀態 (Resource Health)" }
+  - { id: b, text: "Azure 建議 (Azure Advisor)" }
+  - { id: c, text: "資源健康狀態 (Resource Health)" }
+  - { id: d, text: "Azure 服務健康狀態 (Azure Service Health)" }
 explanation:
   correct: >
     應用程式見解監控應用程式效能：要求速率、回應時間、失敗率、諸如資料庫呼叫等相依性，以及例外狀況。
   wrong:
-    b: 服務健康狀態回報 Azure 平臺 incident 與維護，而非您的應用程式行為。
-    c: Advisor 提供組態建議事項，而非要求層級的遙測。
-    d: 資源健康狀態顯示 Azure 資源是否可用，而不是您的應用程式哪一個頁面失敗。
+    b: Advisor 提供組態建議事項，而非要求層級的遙測。
+    c: 資源健康狀態顯示 Azure 資源是否可用，而不是您的應用程式哪一個頁面失敗。
+    d: 服務健康狀態回報 Azure 平臺 incident 與維護，而非您的應用程式行為。

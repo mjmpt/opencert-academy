@@ -9,16 +9,16 @@ lang: en
 scenario: "A manager thinks Azure Arc will move their AWS Kubernetes clusters into Azure."
 question: "What is correct?"
 options:
-  - { id: a, text: "Arc migrates clusters to AKS" }
+  - { id: a, text: "Arc manages the clusters where they run, using Azure tools" }
   - { id: b, text: "Arc works only on-premises" }
-  - { id: c, text: "Arc manages the clusters where they run, using Azure tools" }
+  - { id: c, text: "Arc migrates clusters to AKS" }
   - { id: d, text: "Arc only supports Windows servers" }
-answer: [c]
+answer: [a]
 explanation:
   correct: "Arc extends Azure management to resources in other clouds and on-premises without moving them."
   wrong:
-    a: "It does not migrate."
     b: "It also covers other clouds."
+    c: "It does not migrate."
     d: "It supports Linux and Kubernetes too."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-arc/overview

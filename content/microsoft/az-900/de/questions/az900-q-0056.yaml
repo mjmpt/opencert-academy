@@ -8,16 +8,16 @@ scenario: >
 question: >
   Was sollte das Team erstellen?
 options:
-  - { id: a, text: "Eine Azure Policy-Initiative" }
-  - { id: b, text: "Eine Verwaltungsgruppe für jede Richtlinie" }
+  - { id: a, text: "Eine CanNotDelete-Sperre" }
+  - { id: b, text: "Eine Azure Policy-Initiative" }
   - { id: c, text: "Eine benutzerdefinierte RBAC-Rolle" }
-  - { id: d, text: "Eine CanNotDelete-Sperre" }
-answer: [a]
+  - { id: d, text: "Eine Verwaltungsgruppe für jede Richtlinie" }
+answer: [b]
 explanation:
   correct: >
     Eine Initiative ist eine Sammlung von Richtliniendefinitionen, die auf ein Ziel ausgerichtet sind.
     Sie weisen sie einmal zu, und die Compliance-Ansicht verfolgt alle ihre Richtlinien zusammen nach.
   wrong:
-    b: Verwaltungsgruppen organisieren Abonnements. Eine pro Richtlinie würde Arbeit hinzufügen, statt sie zu reduzieren.
+    a: Eine Sperre verhindert das Löschen. Sie bewertet keine Verschlüsselung, Regionen oder Tags.
     c: Eine benutzerdefinierte Rolle steuert, was Personen tun dürfen, nicht welchen Regeln Ressourcen folgen müssen.
-    d: Eine Sperre verhindert das Löschen. Sie bewertet keine Verschlüsselung, Regionen oder Tags.
+    d: Verwaltungsgruppen organisieren Abonnements. Eine pro Richtlinie würde Arbeit hinzufügen, statt sie zu reduzieren.

@@ -4,13 +4,13 @@ lang: it
 scenario: "Un partecipante a un workshop chiede a quale gruppo appartengano miglioramento continuo, abilitazione dei cambiamenti e gestione degli incidenti in ITIL (Version 5)."
 question: "Quale classificazione è corretta?"
 options:
-  - { id: a, text: "Sono strumenti, non pratiche" }
-  - { id: b, text: "Sono pratiche di gestione, raggruppate come pratiche generali di gestione e pratiche di gestione di prodotto e servizio" }
-  - { id: c, text: "Sono attività della value chain e non possono essere pratiche" }
-  - { id: d, text: "Appartengono solo ai fornitori" }
+  - { id: a, text: "Sono pratiche di gestione, raggruppate come pratiche generali di gestione e pratiche di gestione di prodotto e servizio" }
+  - { id: b, text: "Sono attività della value chain e non possono essere pratiche" }
+  - { id: c, text: "Appartengono solo ai fornitori" }
+  - { id: d, text: "Sono strumenti, non pratiche" }
 explanation:
   correct: "Le pratiche di gestione sono capacità organizzative per svolgere il lavoro di gestione dei servizi. ITIL (Version 5) le raggruppa come pratiche generali di gestione e pratiche di gestione di prodotto e servizio."
   wrong:
-    a: "Gli strumenti supportano le pratiche. Gli elementi nominati sono le pratiche stesse."
-    c: "Le attività della value chain usano pratiche. Le categorie sono componenti distinte del sistema di valore."
-    d: "Le pratiche sono capacità del provider, applicate con i partner dove rilevante."
+    b: "Le attività della value chain usano pratiche. Le categorie sono componenti distinte del sistema di valore."
+    c: "Le pratiche sono capacità del provider, applicate con i partner dove rilevante."
+    d: "Gli strumenti supportano le pratiche. Gli elementi nominati sono le pratiche stesse."

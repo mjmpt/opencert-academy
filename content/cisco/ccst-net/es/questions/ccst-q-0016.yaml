@@ -4,13 +4,13 @@ lang: es
 scenario: "Un proveedor solicita la dirección pública de una computadora portátil detrás de un router doméstico. Doce computadoras portátiles comparten la conexión a internet del router."
 question: "¿Qué respuesta es técnicamente correcta?"
 options:
-  - { id: a, text: "Todas las computadoras portátiles comparten la dirección pública del router mediante NAT" }
-  - { id: b, text: "Cada computadora portátil posee una dirección IPv4 pública única" }
-  - { id: c, text: "Las direcciones privadas de las portátiles se enrutan por internet" }
-  - { id: d, text: "El proveedor debe usar directamente las direcciones 192.168" }
+  - { id: a, text: "Cada computadora portátil posee una dirección IPv4 pública única" }
+  - { id: b, text: "Las direcciones privadas de las portátiles se enrutan por internet" }
+  - { id: c, text: "El proveedor debe usar directamente las direcciones 192.168" }
+  - { id: d, text: "Todas las computadoras portátiles comparten la dirección pública del router mediante NAT" }
 explanation:
   correct: "La sobrecarga NAT (NAT overload) asigna muchos hosts privados a una sola dirección pública del router con puertos de origen distintos."
   wrong:
-    b: "Los hosts privados detrás de un mismo router no poseen direcciones públicas individuales."
-    c: "Los rangos privados nunca se enrutan a través de la red pública de internet como tales."
-    d: "Las direcciones 192.168 son privadas y no son alcanzables desde el lado de internet del proveedor."
+    a: "Los hosts privados detrás de un mismo router no poseen direcciones públicas individuales."
+    b: "Los rangos privados nunca se enrutan a través de la red pública de internet como tales."
+    c: "Las direcciones 192.168 son privadas y no son alcanzables desde el lado de internet del proveedor."

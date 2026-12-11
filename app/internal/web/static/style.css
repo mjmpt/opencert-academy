@@ -1304,7 +1304,7 @@ form.quiz > .qbar { position: sticky; top: 63px; z-index: 30; background: var(--
 @media (max-width: 1180px) { .navkbd { display: none; } }
 
 .hero-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: .82rem; color: var(--hero-muted); }
-.hchip { font-size: .78rem; color: var(--hero-ink); background: rgba(255,255,255,.08); border: 1px solid var(--hero-line); border-radius: 99px; padding: .3em .8em; text-decoration: none; }
+.hchip { font-size: .78rem; color: var(--hero-ink); background: rgba(255,255,255,.08); border: 1px solid var(--hero-line); border-radius: 99px; padding: .3em .8em; text-decoration: none; direction: ltr; unicode-bidi: isolate; }
 .hchip:hover { background: rgba(255,255,255,.16); border-color: var(--hero-accent); color: #ffffff; }
 .hero-try { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hero-line); }
 .ht-eyebrow { font-size: .7rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; color: var(--hero-accent); margin: 0 0 .5em; }
@@ -1421,8 +1421,8 @@ form.quiz > .qbar { position: sticky; top: 63px; z-index: 30; background: var(--
 .seglegend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-inline-end: 6px; }
 .seglegend i.segdot1 { background: #2563eb; } .seglegend i.segdot2 { background: #0284c7; } .seglegend i.segdot3 { background: #0d9488; }
 
-.weekdots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
-.weekdots span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .62rem; font-weight: 750; border: 1.5px solid var(--line-2); color: var(--muted); background: var(--surface-2); }
+.weekdots { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.weekdots span { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: .62rem; font-weight: 750; border: 1.5px solid var(--line-2); color: var(--muted); background: var(--surface-2); }
 .weekdots span.done { background: var(--ok); border-color: var(--ok); color: #fff; }
 .weekdots span.today { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
 .weekdots .wd-label { border: 0; background: none; width: auto; font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding-inline-end: 4px; }
@@ -1438,7 +1438,7 @@ form.quiz > .qbar { position: sticky; top: 63px; z-index: 30; background: var(--
 .objectives li { display: inline-flex; gap: .55em; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: .35em .85em .35em .5em; font-size: .82rem; }
 [dir="rtl"] .objectives li { padding: .35em .5em .35em .85em; }
 .objectives li + li { border-top: 1px solid var(--line); }
-.objectives .oid { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: 99px; padding: .2em .55em; }
+.objectives .oid { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: 99px; padding: .2em .55em; white-space: nowrap; flex: none; }
 
 .will-reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s cubic-bezier(.22,.61,.36,1); transition-delay: var(--d, 0ms); }
 .will-reveal.in-view { opacity: 1; transform: none; }

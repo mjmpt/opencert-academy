@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-3.4]
 lang: en
 title: "Operating security monitoring platforms continuously"
-summary: "['Continuous monitoring collects logs, metrics and alerts from systems, networks and identities.', 'Platform choices balance coverage, fidelity, retention, cost and analyst capacity.', 'Detection content needs tuning, testing and ownership or alerts become noise.', 'Time synchronisation and log integrity make evidence correlate across sources.', 'Monitoring operations include triage queues, escalation paths and health checks for the platform itself.']"
+summary: "Continuous monitoring collects logs, metrics and alerts from systems, networks and identities. Platform choices balance coverage, fidelity, retention, cost and analyst capacity. Detection content needs tuning, testing and ownership or alerts become noise. Time synchronisation and log integrity make evidence correlate across sources. Monitoring operations include triage queues, escalation paths and health checks for the platform itself."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/92/final

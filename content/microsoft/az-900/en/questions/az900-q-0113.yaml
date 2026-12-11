@@ -9,17 +9,17 @@ lang: en
 scenario: "A web front end must hand off order jobs to a background worker without waiting for it."
 question: "Which storage service fits?"
 options:
-  - { id: a, text: "Azure Disks" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Archive tier blobs" }
-answer: [c]
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queues" }
+  - { id: c, text: "Archive tier blobs" }
+  - { id: d, text: "Azure Disks" }
+answer: [b]
 explanation:
   correct: "Queue Storage holds messages so components can work asynchronously."
   wrong:
-    a: "Block storage for VMs."
-    b: "File shares."
-    d: "Offline storage."
+    a: "File shares."
+    c: "Offline storage."
+    d: "Block storage for VMs."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction
     title: "Introduction to Azure Storage (Microsoft Learn)"

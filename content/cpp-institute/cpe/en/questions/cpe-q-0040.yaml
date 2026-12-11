@@ -12,17 +12,17 @@ scenario: >
 question: >
   Which declaration is a valid overload of compute in the same scope?
 options:
-  - { id: a, text: "double compute(int a);" }
-  - { id: b, text: "int compute(int x);" }
-  - { id: c, text: "int compute(double a);" }
+  - { id: a, text: "int compute(int x);" }
+  - { id: b, text: "int compute(double a);" }
+  - { id: c, text: "double compute(int a);" }
   - { id: d, text: "void compute(int a);" }
-answer: [c]
+answer: [b]
 explanation:
   correct: >
     Function overloading requires a different parameter list (different parameter types or a different number of parameters). int compute(double a); changes the parameter type from int to double, so it is a valid overload.
   wrong:
-    a: Changing only the return type while keeping int a is a compilation error, not a valid overload.
-    b: Parameter names are ignored in function signatures; int compute(int x); is a redeclaration of the same function.
+    a: Parameter names are ignored in function signatures; int compute(int x); is a redeclaration of the same function.
+    c: Changing only the return type while keeping int a is a compilation error, not a valid overload.
     d: Changing the return type to void without changing the parameter list is illegal.
 
 sources:

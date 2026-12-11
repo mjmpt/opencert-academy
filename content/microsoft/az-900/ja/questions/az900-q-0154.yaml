@@ -4,13 +4,13 @@ lang: ja
 scenario: "既存のWindows PowerShellスクリプトを多く持っている管理者が、同じスタイルでAzureを管理したいと考えています。"
 question: "どのツールが適していますか。"
 options:
-  - { id: a, text: "Azure CLI" }
-  - { id: b, text: "Azureポータル" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "Azure PowerShell (Azモジュール)" }
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure CLI" }
+  - { id: c, text: "Azure PowerShell (Azモジュール)" }
+  - { id: d, text: "Azureポータル" }
 explanation:
   correct: "Azure PowerShellは、Azure用の動詞-名詞の形式のコマンドレットを提供します。"
   wrong:
-    a: "機能しますが、コマンドレットではなくazコマンドを使用します。"
-    b: "スクリプト化されていません。"
-    c: "推奨事項を提供するサービスです。"
+    a: "推奨事項を提供するサービスです。"
+    b: "機能しますが、コマンドレットではなくazコマンドを使用します。"
+    d: "スクリプト化されていません。"

@@ -4,13 +4,13 @@ lang: ko
 scenario: "IT 관리자가 온프레미스 서버를 검색하고, Azure에 대한 준비 상태와 비용을 평가한 후 마이그레이션하려고 합니다."
 question: "이 작업을 위한 중앙 허브 역할을 하는 서비스는 무엇입니까?"
 options:
-  - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Migrate" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Azure Policy" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "Azure Migrate는 검색, 평가 및 마이그레이션 도구를 한곳에서 제공합니다."
   wrong:
-    a: "기존 Azure 리소스에 대한 권장 사항을 제공합니다."
-    c: "이동하지 않고 Azure 외부의 리소스를 관리합니다."
-    d: "거버넌스 규칙입니다."
+    b: "기존 Azure 리소스에 대한 권장 사항을 제공합니다."
+    c: "거버넌스 규칙입니다."
+    d: "이동하지 않고 Azure 외부의 리소스를 관리합니다."

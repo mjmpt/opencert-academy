@@ -4,13 +4,13 @@ lang: es
 scenario: "Un router de producción debe administrarse desde la LAN de la oficina. Se requiere acceso seguro y cifrado por línea de comandos."
 question: "¿Qué método de acceso debe seleccionarse?"
 options:
-  - { id: a, text: "SSH sobre el puerto TCP 22" }
-  - { id: b, text: "Telnet sobre el puerto TCP 23" }
-  - { id: c, text: "Sesión FTP sin cifrar" }
-  - { id: d, text: "Página HTTP del dispositivo sin autenticación de forma predeterminada" }
+  - { id: a, text: "Página HTTP del dispositivo sin autenticación de forma predeterminada" }
+  - { id: b, text: "SSH sobre el puerto TCP 22" }
+  - { id: c, text: "Telnet sobre el puerto TCP 23" }
+  - { id: d, text: "Sesión FTP sin cifrar" }
 explanation:
   correct: "SSH proporciona acceso por comandos cifrado y autenticado y es la vía estándar en producción."
   wrong:
-    b: "Telnet envía credenciales y comandos en texto sin cifrar."
-    c: "FTP transfiere archivos y no proporciona administración segura."
-    d: "Las páginas de administración sin cifrar exponen las sesiones a menos que estén protegidas por diseño y TLS."
+    a: "Las páginas de administración sin cifrar exponen las sesiones a menos que estén protegidas por diseño y TLS."
+    c: "Telnet envía credenciales y comandos en texto sin cifrar."
+    d: "FTP transfiere archivos y no proporciona administración segura."

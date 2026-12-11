@@ -3,7 +3,7 @@ id: sap-l-2.1
 exam: sap-c03
 lang: pt-br
 title: "Projetar arquiteturas de segurança de identidade: principais, federação e privilégio mínimo"
-summary: "['Pessoas se federam, cargas assumem funções, chaves são exceções.', 'Credenciais temporárias expiram e limitam o dano de um vazamento.', 'Conjuntos de permissões mapeiam funções de trabalho para contas centralmente.', 'Limites impedem administradores delegados de cunhar direitos excessivos.', 'Acesso não usado encontrado pelo Access Analyzer deve ser removido, e não arquivado.']"
+summary: "Pessoas se federam, cargas assumem funções, chaves são exceções. Credenciais temporárias expiram e limitam o dano de um vazamento. Conjuntos de permissões mapeiam funções de trabalho para contas centralmente. Limites impedem administradores delegados de cunhar direitos excessivos. Acesso não usado encontrado pelo Access Analyzer deve ser removido, e não arquivado."
 ---
 
 ## Cenário

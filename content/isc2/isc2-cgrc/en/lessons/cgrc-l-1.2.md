@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-1.2]
 lang: en
 title: "Compliance program processes: policies, assessments and evidence"
-summary: "['Compliance programs trace obligations to controls, owners and evidence.', 'Policy layers must stay distinct and current.', 'Evidence quality determines audit outcomes.', 'Metrics are useful only when they trigger action.', 'Enterprise templates still need system level tailoring.']"
+summary: "Compliance programs trace obligations to controls, owners and evidence. Policy layers must stay distinct and current. Evidence quality determines audit outcomes. Metrics are useful only when they trigger action. Enterprise templates still need system level tailoring."
 origin: ai-draft
 sources:
   - url: https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline

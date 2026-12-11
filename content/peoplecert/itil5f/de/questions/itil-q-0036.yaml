@@ -4,13 +4,13 @@ lang: de
 scenario: "Nach der Einführung erklärt das Team den Lebenszyklus bei der Lieferung für beendet. Ein Jahr später besitzt niemand Verbesserungsideen aus Supporttickets."
 question: "Welcher Fehler im Lebenszyklus wird gezeigt?"
 options:
-  - { id: a, text: "Keiner. Lieferung beendet den Lebenszyklus" }
+  - { id: a, text: "Verbesserung gehört nur zum ursprünglichen Projekt" }
   - { id: b, text: "Betreiben, liefern und unterstützen führen den Lebenszyklus fort und speisen die Verbesserung. Bei der Lieferung zu stoppen gibt die Lernschleife auf" }
   - { id: c, text: "Supporttickets sind für Aktivitäten im Lebenszyklus irrelevant" }
-  - { id: d, text: "Verbesserung gehört nur zum ursprünglichen Projekt" }
+  - { id: d, text: "Keiner. Lieferung beendet den Lebenszyklus" }
 explanation:
   correct: "Services gehen durch betreiben, liefern und unterstützen weiter und erzeugen Belege für kontinuierliche Verbesserung und eventuelle Neugestaltung oder Stilllegung."
   wrong:
-    a: "Lieferung ist eine Übergabe in fortlaufenden Wert und nicht das Ende der Verantwortung."
+    a: "Verbesserung ist ein dauerhafter Bestandteil des Wertsystems und keine Projektphase."
     c: "Supportbelege sind erstklassiger Input für Verbesserung und erneute Entdeckung im Lebenszyklus."
-    d: "Verbesserung ist ein dauerhafter Bestandteil des Wertsystems und keine Projektphase."
+    d: "Lieferung ist eine Übergabe in fortlaufenden Wert und nicht das Ende der Verantwortung."

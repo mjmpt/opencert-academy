@@ -7,13 +7,13 @@ question: >
   Apa yang harus dilakukan oleh administrator?
 options:
   - { id: a, text: "Menetapkan peran Owner kepada kontraktor pada cakupan langganan (subscription scope)" }
-  - { id: b, text: "Menetapkan peran Virtual Machine Contributor kepada kontraktor pada cakupan rg-warehouse" }
-  - { id: c, text: "Membuat Azure Policy yang mengizinkan kontraktor mengubah VM" }
-  - { id: d, text: "Menempatkan kunci ReadOnly pada setiap resource group lainnya" }
+  - { id: b, text: "Membuat Azure Policy yang mengizinkan kontraktor mengubah VM" }
+  - { id: c, text: "Menempatkan kunci ReadOnly pada setiap resource group lainnya" }
+  - { id: d, text: "Menetapkan peran Virtual Machine Contributor kepada kontraktor pada cakupan rg-warehouse" }
 explanation:
   correct: >
     Azure role-based access control memberikan peran pada suatu cakupan (scope). Peran yang ditetapkan pada resource group berlaku untuk grup tersebut dan sumber dayanya saja. Virtual Machine Contributor memungkinkan kontraktor mengelola VM tanpa kontrol penuh.
   wrong:
     a: Owner pada langganan memberikan kontrol penuh atas segala sesuatu di dalamnya, bertolak belakang dengan prinsip hak istimewa terendah (least privilege).
-    c: Azure Policy mengevaluasi properti sumber daya. Ini tidak memberikan akses kepada orang.
-    d: Kunci (locks) membatasi semua orang, termasuk admin perusahaan sendiri, dan tidak memberikan akses apa pun kepada kontraktor.
+    b: Azure Policy mengevaluasi properti sumber daya. Ini tidak memberikan akses kepada orang.
+    c: Kunci (locks) membatasi semua orang, termasuk admin perusahaan sendiri, dan tidak memberikan akses apa pun kepada kontraktor.

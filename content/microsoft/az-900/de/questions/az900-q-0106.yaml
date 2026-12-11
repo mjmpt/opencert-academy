@@ -5,13 +5,13 @@ scenario: "200 Callcenter-Mitarbeiter benoetigen Windows-Desktops, auf die sie v
 question: "Welcher Dienst passt?"
 options:
   - { id: a, text: "Virtual Machine Scale Sets" }
-  - { id: b, text: "Verfuegbarkeitsgruppen" }
-  - { id: c, text: "Azure Functions" }
-  - { id: d, text: "Azure Virtual Desktop mit Windows Multi-Session" }
-answer: [d]
+  - { id: b, text: "Azure Virtual Desktop mit Windows Multi-Session" }
+  - { id: c, text: "Verfuegbarkeitsgruppen" }
+  - { id: d, text: "Azure Functions" }
+answer: [b]
 explanation:
   correct: "Azure Virtual Desktop stellt virtuelle Desktops und Apps bereit, einschliesslich Windows Multi-Session."
   wrong:
     a: "Server-Workloads."
-    b: "Ausfallsicherheit fuer VMs."
-    c: "Serverless-Code."
+    c: "Ausfallsicherheit fuer VMs."
+    d: "Serverless-Code."

@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-1.2]
 lang: en
 title: "Program processes in depth: authorization, monitoring and exceptions"
-summary: "['Authorization is a conditional risk decision that must be maintained.', 'Monitoring provides the current status that sustains authorization.', 'Exceptions need interim protection and an end date.', 'Independent assessment protects the authorizer decision.', 'Material change weakens the old decision until reviewed.']"
+summary: "Authorization is a conditional risk decision that must be maintained. Monitoring provides the current status that sustains authorization. Exceptions need interim protection and an end date. Independent assessment protects the authorizer decision. Material change weakens the old decision until reviewed."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final

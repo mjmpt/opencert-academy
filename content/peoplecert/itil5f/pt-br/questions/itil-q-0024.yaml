@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma revisão lista uma onda de ataques cibernéticos, uma oscilação cambial e uma reorganização interna como causas iguais do aumento de custos de serviço, sem nenhuma distinção feita."
 question: "Qual correção melhora a análise? (Escolha uma.)"
 options:
-  - { id: a, text: "As três são fatores externos e não precisam de separação" }
-  - { id: b, text: "A onda de ataques e a oscilação cambial são fatores externos, enquanto a reorganização é um fator interno, e cada um precisa de um caminho de resposta diferente" }
-  - { id: c, text: "Fatores internos são mais importantes, então ignore os externos" }
-  - { id: d, text: "Custos causados externamente não podem ser gerenciados de forma alguma" }
+  - { id: a, text: "Fatores internos são mais importantes, então ignore os externos" }
+  - { id: b, text: "Custos causados externamente não podem ser gerenciados de forma alguma" }
+  - { id: c, text: "As três são fatores externos e não precisam de separação" }
+  - { id: d, text: "A onda de ataques e a oscilação cambial são fatores externos, enquanto a reorganização é um fator interno, e cada um precisa de um caminho de resposta diferente" }
 explanation:
   correct: "A análise no estilo PESTLE separa influências externas do estado interno. A responsabilidade pela resposta difere: adaptar e influenciar externamente, decidir e redesenhar internamente."
   wrong:
-    a: "Agrupar causas diferentes esconde quais a organização pode controlar diretamente."
-    c: "Ambas as categorias importam. A correção é classificação, e não ordenação apenas pela origem."
-    d: "Fatores externos exigem adaptação, contingência e estratégias de influência. Eles são gerenciáveis, de forma diferente."
+    a: "Ambas as categorias importam. A correção é classificação, e não ordenação apenas pela origem."
+    b: "Fatores externos exigem adaptação, contingência e estratégias de influência. Eles são gerenciáveis, de forma diferente."
+    c: "Agrupar causas diferentes esconde quais a organização pode controlar diretamente."

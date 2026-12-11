@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "講師說明了條件式存取的運作方式。"
 question: "下列哪一項描述是正確的？"
 options:
-  - { id: a, text: "它會掃描儲存體中的敏感資料" }
+  - { id: a, text: "它會用標籤取代密碼" }
   - { id: b, text: "它會評估使用者、位置、裝置和應用程式等訊號，然後決定允許、要求更多驗證或封鎖" }
-  - { id: c, text: "它會設定資源的價格" }
-  - { id: d, text: "它會用標籤取代密碼" }
+  - { id: c, text: "它會掃描儲存體中的敏感資料" }
+  - { id: d, text: "它會設定資源的價格" }
 explanation:
   correct: "條件式存取原則是針對登入訊號的「如果-那麼」(if-then) 規則。"
   wrong:
-    a: "那是 Purview 的功能。"
-    c: "與此無關。"
-    d: "毫無意義。"
+    a: "毫無意義。"
+    c: "那是 Purview 的功能。"
+    d: "與此無關。"

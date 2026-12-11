@@ -5,12 +5,12 @@ scenario: "Un'azienda desidera ospitare un'applicazione web .NET con scalabilit�
 question: "Quale opzione di hosting è adatta?"
 options:
   - { id: a, text: "Una VM con IIS" }
-  - { id: b, text: "Azure App Service" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Azure Data Box" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure App Service" }
 explanation:
   correct: "App Service è una piattaforma PaaS gestita per applicazioni web e API."
   wrong:
     a: "Il cliente gestisce gli aggiornamenti del sistema operativo."
-    c: "Desktop virtuali."
-    d: "Trasferimento dati."
+    b: "Desktop virtuali."
+    c: "Trasferimento dati."

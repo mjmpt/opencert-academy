@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-1.1]
 lang: en
 title: "Risk management principles: identify, analyze, respond and monitor"
-summary: "['Risk combines likelihood, vulnerability and mission impact.', 'Responses change risk in different ways and carry different costs.', 'Residual risk always needs a named acceptor.', 'Monitoring and triggers keep assessments current.', 'Qualitative and quantitative methods both need stated assumptions.']"
+summary: "Risk combines likelihood, vulnerability and mission impact. Responses change risk in different ways and carry different costs. Residual risk always needs a named acceptor. Monitoring and triggers keep assessments current. Qualitative and quantitative methods both need stated assumptions."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final

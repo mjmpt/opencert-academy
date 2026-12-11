@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "团队希望在部署前估算计划中的 App Service 和 SQL 数据库的每月成本。"
 question: "哪种工具符合要求？"
 options:
-  - { id: a, text: "成本分析" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Service Health" }
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Service Health" }
+  - { id: c, text: "成本分析" }
   - { id: d, text: "Azure 定价计算器" }
 explanation:
   correct: "定价计算器用于估算您计划使用的服务的成本。"
   wrong:
-    a: "显示部署后的实际成本。"
-    b: "针对现有资源的建议。"
-    c: "平台状态。"
+    a: "针对现有资源的建议。"
+    b: "平台状态。"
+    c: "显示部署后的实际成本。"

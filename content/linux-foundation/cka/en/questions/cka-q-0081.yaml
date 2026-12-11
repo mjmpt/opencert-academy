@@ -10,19 +10,19 @@ lang: en
 scenario: "The bound state proving claim to volume matching completed is read from PVC status."
 question: "Type the status phase value for a successfully bound claim: ____"
 options:
-  - { id: a, text: "Bound" }
+  - { id: a, text: "Available" }
   - { id: b, text: "Ready" }
   - { id: c, text: "Attached" }
-  - { id: d, text: "Available" }
-answer: [a]
+  - { id: d, text: "Bound" }
+answer: [d]
 accept:
   - "Bound"
 explanation:
   correct: "PVC status phase Bound confirms the binder matched or provisioned a volume for the claim."
   wrong:
+    a: "Available is PV phase before binding, not the claim result."
     b: "Ready is node condition vocabulary, not PVC phase."
     c: "Attached describes volume node attachment stage, not claim binding phase."
-    d: "Available is PV phase before binding, not the claim result."
 sources:
   - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
     title: "Persistent Volumes (Kubernetes)"

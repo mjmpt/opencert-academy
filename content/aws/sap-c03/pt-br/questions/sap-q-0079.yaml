@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Objetos são transicionados para uma classe fria aos trinta dias, e depois recuperados pesadamente no dia trinta e cinco. As taxas de recuperação agora excedem a economia de armazenamento."
 question: "O que deu errado no projeto de ciclo de vida?"
 options:
-  - { id: a, text: "A transição usou um prefixo de bucket grande demais" }
-  - { id: b, text: "As transições de ciclo de vida ignoraram os padrões reais de acesso e a economia de duração mínima ou de recuperação, movendo dados ainda ativos para uma classe cara de recuperação" }
-  - { id: c, text: "O S3 Standard nunca deve ser usado para objeto algum" }
-  - { id: d, text: "O versionamento deve ser desativado antes que regras de ciclo de vida funcionem" }
+  - { id: a, text: "O versionamento deve ser desativado antes que regras de ciclo de vida funcionem" }
+  - { id: b, text: "O S3 Standard nunca deve ser usado para objeto algum" }
+  - { id: c, text: "As transições de ciclo de vida ignoraram os padrões reais de acesso e a economia de duração mínima ou de recuperação, movendo dados ainda ativos para uma classe cara de recuperação" }
+  - { id: d, text: "A transição usou um prefixo de bucket grande demais" }
 explanation:
   correct: "Regras de ciclo de vida precisam de idades de acesso medidas, e de aritmética de custo total, incluindo taxas de recuperação e durações mínimas, e não de cronogramas presumidos."
   wrong:
-    a: "O tamanho do prefixo não é a economia governante na falha descrita."
-    c: "O Standard continua correto para dados genuinamente quentes no mesmo ambiente."
-    d: "O versionamento opera independentemente do projeto de transições de ciclo de vida."
+    a: "O versionamento opera independentemente do projeto de transições de ciclo de vida."
+    b: "O Standard continua correto para dados genuinamente quentes no mesmo ambiente."
+    d: "O tamanho do prefixo não é a economia governante na falha descrita."

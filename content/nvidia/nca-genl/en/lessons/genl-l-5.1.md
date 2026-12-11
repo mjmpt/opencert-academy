@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-5.1]
 lang: en
 title: "Ethical principles of trustworthy AI"
-summary: "['Trustworthiness describes the system in use, not the model alone.', 'Fairness, transparency, privacy, safety, and accountability each need produced evidence.', 'Principles trade off, and professional work records the balance and its owner.', 'Accountability requires a named owner with a working review and override path.', 'Associates contribute documentation, disaggregated measurement, and early escalation.']"
+summary: "Trustworthiness describes the system in use, not the model alone. Fairness, transparency, privacy, safety, and accountability each need produced evidence. Principles trade off, and professional work records the balance and its owner. Accountability requires a named owner with a working review and override path. Associates contribute documentation, disaggregated measurement, and early escalation."
 origin: ai-draft
 sources:
   - url: https://www.nist.gov/itl/ai-risk-management-framework

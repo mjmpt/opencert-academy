@@ -10,16 +10,16 @@ scenario: "A new admin wants a graphical, browser-based way to create resources 
 question: "Which tool fits?"
 options:
   - { id: a, text: "Azure CLI" }
-  - { id: b, text: "The Azure portal" }
-  - { id: c, text: "ARM template JSON" }
-  - { id: d, text: "AzCopy" }
-answer: [b]
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "The Azure portal" }
+  - { id: d, text: "ARM template JSON" }
+answer: [c]
 explanation:
   correct: "The Azure portal is a web-based graphical console with dashboards."
   wrong:
     a: "Command line."
-    c: "Code."
-    d: "Data copy."
+    b: "Data copy."
+    d: "Code."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
     title: "What is Azure Resource Manager? (Microsoft Learn)"

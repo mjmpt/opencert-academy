@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-2.1]
 lang: en
 title: "Authentication methods and their strengths"
-summary: "['Authentication proves an identity claim using knowledge, possession, inherence or context.', 'Multifactor authentication combines independent factors so one theft is not enough.', 'Password policy and throttling limit guessing, while password managers support unique secrets.', 'Biometrics and tokens need fall back design that does not quietly weaken the whole system.', 'Authentication logs and lockout behaviour reveal attacks against accounts.']"
+summary: "Authentication proves an identity claim using knowledge, possession, inherence or context. Multifactor authentication combines independent factors so one theft is not enough. Password policy and throttling limit guessing, while password managers support unique secrets. Biometrics and tokens need fall back design that does not quietly weaken the whole system. Authentication logs and lockout behaviour reveal attacks against accounts."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/63/b/final

@@ -4,13 +4,13 @@ lang: id
 scenario: "Direktur keuangan bertanya bagaimana penagihan pay-as-you-go Azure dilakukan."
 question: "Pernyataan mana yang benar?"
 options:
-  - { id: a, text: "Biaya tetap per tahun terlepas dari penggunaan" }
+  - { id: a, text: "Anda membayar sumber daya yang Anda gunakan, saat Anda menggunakannya" }
   - { id: b, text: "Pembayaran di muka untuk perangkat keras" }
-  - { id: c, text: "Biaya per karyawan" }
-  - { id: d, text: "Anda membayar sumber daya yang Anda gunakan, saat Anda menggunakannya" }
+  - { id: c, text: "Biaya tetap per tahun terlepas dari penggunaan" }
+  - { id: d, text: "Biaya per karyawan" }
 explanation:
   correct: "Model berbasis konsumsi mengenakan biaya untuk penggunaan aktual tanpa biaya di muka."
   wrong:
-    a: "Itu adalah model lisensi langganan."
     b: "Itu adalah pengeluaran modal di tempat."
-    c: "Bukan cara penagihan sumber daya Azure."
+    c: "Itu adalah model lisensi langganan."
+    d: "Bukan cara penagihan sumber daya Azure."

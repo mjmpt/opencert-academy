@@ -4,13 +4,13 @@ lang: de
 scenario: "Alternde Belegschafts Demografien machen erfahrene Service Desk Mitarbeitende knapp, während Automatisierungsanbieter versprechen, die Lücke zu schließen. Die Personalplanung muss reagieren."
 question: "Welche Analyse ist korrekt?"
 options:
-  - { id: a, text: "Demografien sind ein Technologiefaktor, also kaufen Sie mehr Automatisierung" }
-  - { id: b, text: "Sozialer und demografischer Wandel ist ein externer Faktor, der Organisationen und Menschen betrifft, und die Reaktion kann Einstellung, Schulung, Automatisierung und Lieferantenentscheidungen verbinden" }
-  - { id: c, text: "Externe Faktoren wirken sich niemals auf interne Personalbesetzung aus" }
-  - { id: d, text: "Automatisierung entfernt die Menschendimension aus der Planung" }
+  - { id: a, text: "Externe Faktoren wirken sich niemals auf interne Personalbesetzung aus" }
+  - { id: b, text: "Automatisierung entfernt die Menschendimension aus der Planung" }
+  - { id: c, text: "Demografien sind ein Technologiefaktor, also kaufen Sie mehr Automatisierung" }
+  - { id: d, text: "Sozialer und demografischer Wandel ist ein externer Faktor, der Organisationen und Menschen betrifft, und die Reaktion kann Einstellung, Schulung, Automatisierung und Lieferantenentscheidungen verbinden" }
 explanation:
   correct: "Demografien sind externe soziale Faktoren. Sie setzen die Menschendimension unter Druck und können mit mehreren Hebeln über Dimensionen hinweg beantwortet werden."
   wrong:
-    a: "Werkzeuge ohne Fähigkeiten, Rollen und Prozessänderung zu kaufen wiederholt den klassischen Fehler nur Technologie."
-    c: "Externe Verschiebungen formen die interne Fähigkeitsplanung routinemäßig neu."
-    d: "Automatisierung verändert die Arbeit von Menschen. Sie beseitigt nicht den Bedarf, sie zu planen."
+    a: "Externe Verschiebungen formen die interne Fähigkeitsplanung routinemäßig neu."
+    b: "Automatisierung verändert die Arbeit von Menschen. Sie beseitigt nicht den Bedarf, sie zu planen."
+    c: "Werkzeuge ohne Fähigkeiten, Rollen und Prozessänderung zu kaufen wiederholt den klassischen Fehler nur Technologie."

@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "某数据库管理员每个月在家工作几天。她需要从她的笔记本电脑到 Azure 中的虚拟网络建立加密连接。公司不希望为此更改其办公室防火墙。"
 question: "哪种连接类型合适？"
 options:
-  - { id: a, text: "通过 Azure VPN Gateway 的点到站点 VPN" }
-  - { id: b, text: "通过 Azure VPN Gateway 的站点到站点 VPN" }
-  - { id: c, text: "Azure ExpressRoute" }
-  - { id: d, text: "虚拟网络对等互连" }
+  - { id: a, text: "Azure ExpressRoute" }
+  - { id: b, text: "虚拟网络对等互连" }
+  - { id: c, text: "通过 Azure VPN Gateway 的点到站点 VPN" }
+  - { id: d, text: "通过 Azure VPN Gateway 的站点到站点 VPN" }
 explanation:
   correct: "点到站点 VPN 从单个设备到 Azure 虚拟网络创建加密隧道。它适合单个远程用户，并且不需要本地 VPN 设备。"
   wrong:
-    b: "站点到站点通过本地 VPN 设备（例如办公室防火墙）连接整个网络。"
-    c: "ExpressRoute 是通过连接提供商的专用电路，远超一台笔记本电脑的需求。"
-    d: "对等互连将 Azure 虚拟网络相互连接，而不是将笔记本电脑连接到 Azure。"
+    a: "ExpressRoute 是通过连接提供商的专用电路，远超一台笔记本电脑的需求。"
+    b: "对等互连将 Azure 虚拟网络相互连接，而不是将笔记本电脑连接到 Azure。"
+    d: "站点到站点通过本地 VPN 设备（例如办公室防火墙）连接整个网络。"

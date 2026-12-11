@@ -3,7 +3,7 @@ id: sscp-l-6.2
 exam: isc2-sscp
 lang: es
 title: "Ataques de red: reconocimiento, suplantación, denegación de servicio e interceptación"
-summary: "['Los ataques de red siguen rutas desde el reconocimiento hasta la explotación y el daño sostenido.', 'La suplantación y los ataques de intermediario subvierten la confianza de direcciones, nombres o sesiones.', 'La denegación de servicio agota ancho de banda, conexiones o recursos de aplicación.', 'La escucha clandestina prospera donde el tráfico carece de cifrado o protección física.', 'La defensa combina comprensión del ataque con segmentación, filtrado, monitorización y límites de ritmo.']"
+summary: "Los ataques de red siguen rutas desde el reconocimiento hasta la explotación y el daño sostenido. La suplantación y los ataques de intermediario subvierten la confianza de direcciones, nombres o sesiones. La denegación de servicio agota ancho de banda, conexiones o recursos de aplicación. La escucha clandestina prospera donde el tráfico carece de cifrado o protección física. La defensa combina comprensión del ataque con segmentación, filtrado, monitorización y límites de ritmo."
 ---
 
 ## Escenario

@@ -7,13 +7,13 @@ question: >
   Pernyataan mana yang paling baik mendeskripsikan komputasi cloud?
 options:
   - { id: a, text: "Penyediaan layanan komputasi, seperti server, penyimpanan, dan database, melalui internet" }
-  - { id: b, text: "Membeli server yang lebih baru dan menempatkannya di rak yang disewa" }
+  - { id: b, text: "Menjalankan setiap aplikasi di web browser, tanpa server di mana pun" }
   - { id: c, text: "Mengganti semua server dengan laptop yang menyinkronkan file satu sama lain" }
-  - { id: d, text: "Menjalankan setiap aplikasi di web browser, tanpa server di mana pun" }
+  - { id: d, text: "Membeli server yang lebih baru dan menempatkannya di rak yang disewa" }
 explanation:
   correct: >
     Komputasi cloud adalah penyediaan layanan komputasi melalui internet: server, penyimpanan, database, jaringan, perangkat lunak, dan analitik. Penyedia memiliki dan menjalankan perangkat keras dan Anda menggunakannya sesuai permintaan.
   wrong:
-    b: Menyewa ruang rak untuk server yang Anda beli adalah colocation. Anda tetap membeli dan menjalankan perangkat keras tersebut.
+    b: Layanan cloud tetap berjalan di atas server. Anda hanya tidak memiliki atau mengelolanya.
     c: Laptop yang menyinkronkan file tidak menyediakan server, database, atau layanan lain yang ditawarkan cloud.
-    d: Layanan cloud tetap berjalan di atas server. Anda hanya tidak memiliki atau mengelolanya.
+    d: Menyewa ruang rak untuk server yang Anda beli adalah colocation. Anda tetap membeli dan menjalankan perangkat keras tersebut.

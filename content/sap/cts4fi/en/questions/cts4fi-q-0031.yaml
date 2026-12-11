@@ -10,16 +10,16 @@ lang: en
 scenario: "Direct posting to a vendor reconciliation account is refused by the system."
 question: "Why is that protection desirable?"
 options:
-  - { id: a, text: "Reconciliation accounts are display only objects" }
+  - { id: a, text: "Vendors own reconciliation accounts externally" }
   - { id: b, text: "Subledger driven postings only may update them, preserving G/L agreement" }
-  - { id: c, text: "Vendors own reconciliation accounts externally" }
+  - { id: c, text: "Reconciliation accounts are display only objects" }
   - { id: d, text: "Periods lock reconciliation accounts permanently" }
 answer: [b]
 explanation:
   correct: "Refusing direct entries forces partner documents through subledgers so G/L and subledger balances always agree."
   wrong:
-    a: "Reconciliation accounts carry real balances from subledger postings."
-    c: "Ownership sits with the company ledger structure."
+    a: "Ownership sits with the company ledger structure."
+    c: "Reconciliation accounts carry real balances from subledger postings."
     d: "Period controls are separate from account kind protections."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing

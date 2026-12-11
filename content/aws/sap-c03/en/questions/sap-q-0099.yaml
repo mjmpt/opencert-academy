@@ -11,15 +11,15 @@ question: "Which IaC operation must precede production application?"
 options:
   - { id: a, text: "Create a change set and review per resource actions, with snapshot and replace policies decided for stateful resources" }
   - { id: b, text: "Apply directly because template validation passed" }
-  - { id: c, text: "Delete and recreate the stack during business hours" }
-  - { id: d, text: "Disable rollback so the update commits faster" }
+  - { id: c, text: "Disable rollback so the update commits faster" }
+  - { id: d, text: "Delete and recreate the stack during business hours" }
 answer: [a]
 explanation:
   correct: "Change sets preview replacement behaviour before execution, and deliberate snapshot or retain policies protect stateful data during updates."
   wrong:
     b: "Syntax validation does not reveal resource replacement impact."
-    c: "Delete and recreate risks data pathways and downtime without review."
-    d: "Disabling rollback removes protection without addressing replacement risk."
+    c: "Disabling rollback removes protection without addressing replacement risk."
+    d: "Delete and recreate risks data pathways and downtime without review."
 sources:
   - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
     title: "What is CloudFormation (AWS)"

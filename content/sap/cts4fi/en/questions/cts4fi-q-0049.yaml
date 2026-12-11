@@ -10,17 +10,17 @@ lang: en
 scenario: "A billing invoice posts from the sales process into AR."
 question: "Which effect appears on the customer account?"
 options:
-  - { id: a, text: "A receivable open item debiting the customer reconciliation account" }
-  - { id: b, text: "A payable credit on a vendor account" }
-  - { id: c, text: "A parked entry with no balances" }
-  - { id: d, text: "A cleared item with payment reference" }
-answer: [a]
+  - { id: a, text: "A parked entry with no balances" }
+  - { id: b, text: "A cleared item with payment reference" }
+  - { id: c, text: "A receivable open item debiting the customer reconciliation account" }
+  - { id: d, text: "A payable credit on a vendor account" }
+answer: [c]
 explanation:
   correct: "Customer invoices debit reconciliation accounts creating receivable open items awaiting payment."
   wrong:
-    b: "Payables arise from vendor invoices on the opposite side."
-    c: "Parked documents move no balances."
-    d: "Clearing references appear only after payments allocate."
+    a: "Parked documents move no balances."
+    b: "Clearing references appear only after payments allocate."
+    d: "Payables arise from vendor invoices on the opposite side."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

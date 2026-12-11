@@ -10,17 +10,17 @@ lang: en
 scenario: "Pods are stuck in ContainerCreating with network setup errors while kubelet logs look normal."
 question: "Which interface failure fits best?"
 options:
-  - { id: a, text: "CRI container runtime socket failure" }
+  - { id: a, text: "Ingress controller failure routing hosts" }
   - { id: b, text: "CNI plugin failure programming pod networking" }
-  - { id: c, text: "CSI provisioner failure creating volumes" }
-  - { id: d, text: "Ingress controller failure routing hosts" }
+  - { id: c, text: "CRI container runtime socket failure" }
+  - { id: d, text: "CSI provisioner failure creating volumes" }
 answer: [b]
 explanation:
   correct: "Network setup errors during pod creation localise to the CNI plugin responsible for pod networking interfaces."
   wrong:
-    a: "CRI failures prevent container creation with runtime errors rather than network programming errors."
-    c: "CSI failures affect volume provisioning and PVC binding, not pod network interfaces."
-    d: "Ingress failures happen after pods exist at the traffic edge."
+    a: "Ingress failures happen after pods exist at the traffic edge."
+    c: "CRI failures prevent container creation with runtime errors rather than network programming errors."
+    d: "CSI failures affect volume provisioning and PVC binding, not pod network interfaces."
 sources:
   - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
     title: "Cluster Networking (Kubernetes)"

@@ -14,20 +14,20 @@ scenario: >
 question: >
   Which Azure service should run the script?
 options:
-  - { id: a, text: "Azure Functions" }
-  - { id: b, text: "A virtual machine that runs all day" }
-  - { id: c, text: "Azure Virtual Machine Scale Sets" }
-  - { id: d, text: "Azure ExpressRoute" }
-answer: [a]
+  - { id: a, text: "Azure Virtual Machine Scale Sets" }
+  - { id: b, text: "Azure Functions" }
+  - { id: c, text: "Azure ExpressRoute" }
+  - { id: d, text: "A virtual machine that runs all day" }
+answer: [b]
 explanation:
   correct: >
     Azure Functions is a serverless compute service. Code runs in response to an
     event, such as a new blob, and on the consumption plan you pay for executions
     rather than for idle servers.
   wrong:
-    b: A VM that runs all day bills for compute even when no forms arrive.
-    c: Scale sets add and remove VMs, but there is still at least one VM to pay for and manage.
-    d: ExpressRoute is a private network connection, not a place to run code.
+    a: Scale sets add and remove VMs, but there is still at least one VM to pay for and manage.
+    c: ExpressRoute is a private network connection, not a place to run code.
+    d: A VM that runs all day bills for compute even when no forms arrive.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview

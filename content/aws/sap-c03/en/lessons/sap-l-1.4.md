@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-1.4]
 lang: en
 title: "Designing VPC network architecture: CIDR, subnets and routing"
-summary: "['A subnet is public only when its route table reaches an internet gateway.', 'Repeatable per zone CIDR carving prevents growth and overlap failures.', 'NAT gateways are zonal, so private tiers need one per zone used.', 'Data tiers belong on routes with no internet path at all.', 'Route tables, not names, decide where traffic actually goes.']"
+summary: "A subnet is public only when its route table reaches an internet gateway. Repeatable per zone CIDR carving prevents growth and overlap failures. NAT gateways are zonal, so private tiers need one per zone used. Data tiers belong on routes with no internet path at all. Route tables, not names, decide where traffic actually goes."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html

@@ -4,13 +4,13 @@ lang: es
 scenario: "Un CISO quiere una puntuación de la postura de seguridad de Azure con recomendaciones priorizadas."
 question: "¿Qué servicio ofrece esto?"
 options:
-  - { id: a, text: "Azure Service Health" }
-  - { id: b, text: "Alertas de Azure Monitor" }
-  - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Migrate" }
+  - { id: a, text: "Alertas de Azure Monitor" }
+  - { id: b, text: "Microsoft Defender for Cloud" }
+  - { id: c, text: "Azure Migrate" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "Defender for Cloud muestra una puntuación de seguridad y recomendaciones de seguridad."
   wrong:
-    a: "Salud de la plataforma."
-    b: "Alertas de métricas y registros."
-    d: "Migración."
+    a: "Alertas de métricas y registros."
+    c: "Migración."
+    d: "Salud de la plataforma."

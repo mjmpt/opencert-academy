@@ -10,17 +10,17 @@ lang: en
 scenario: "Namespace quota rejects pod creation even though nodes have free capacity."
 question: "Which mechanism is enforcing the rejection?"
 options:
-  - { id: a, text: "Scheduler placement failure" }
+  - { id: a, text: "Node taints repelling the pod" }
   - { id: b, text: "ResourceQuota aggregate caps in the namespace admission layer" }
   - { id: c, text: "LimitRange max bounds on a single container" }
-  - { id: d, text: "Node taints repelling the pod" }
+  - { id: d, text: "Scheduler placement failure" }
 answer: [b]
 explanation:
   correct: "ResourceQuota admission rejects creations exceeding namespace aggregate hard limits irrespective of node capacity."
   wrong:
-    a: "Scheduler placement happens after admission acceptance."
+    a: "Taints influence scheduling, not admission rejections."
     c: "LimitRange bounds individual pod specs rather than namespace aggregates."
-    d: "Taints influence scheduling, not admission rejections."
+    d: "Scheduler placement happens after admission acceptance."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"

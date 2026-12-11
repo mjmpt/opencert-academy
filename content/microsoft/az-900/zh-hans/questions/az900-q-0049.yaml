@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "某学校在三个校区中的每一个校区都保留了一个 Windows 文件服务器。它希望将所有文件集中存储在 Azure 中，而每个校区服务器仅在本地保留最常用的文件以提高速度。教师应继续像今天一样从同一台服务器打开文件。"
 question: "哪项服务满足这些需求？"
 options:
-  - { id: a, text: "支持云分层的 Azure File Sync" }
-  - { id: b, text: "从每个校区运行一次 AzCopy" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Azure Storage Explorer" }
+  - { id: a, text: "Azure Storage Explorer" }
+  - { id: b, text: "Azure Data Box" }
+  - { id: c, text: "从每个校区运行一次 AzCopy" }
+  - { id: d, text: "支持云分层的 Azure File Sync" }
 explanation:
   correct: "Azure File Sync 使 Windows 文件服务器与 Azure 文件共享保持同步。云分层（cloud tiering）将频繁使用的文件保留在本地服务器上，其余文件仅保留在 Azure 中，同时用户保留熟悉的服务器。"
   wrong:
-    b: "AzCopy 复制数据，但一次性复制无法使三个服务器保持同步。"
-    c: "Data Box 离线运送一次数据。此后它不会使服务器保持同步。"
-    d: "Storage Explorer 是用于管理存储的图形工具。它不同步文件服务器。"
+    a: "Storage Explorer 是用于管理存储的图形工具。它不同步文件服务器。"
+    b: "Data Box 离线运送一次数据。此后它不会使服务器保持同步。"
+    c: "AzCopy 复制数据，但一次性复制无法使三个服务器保持同步。"

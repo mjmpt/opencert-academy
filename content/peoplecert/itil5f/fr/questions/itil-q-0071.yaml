@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un copilote d'exploitation prédit des échecs et applique automatiquement des redémarrages. Les prédictions sont souvent fausses et les redémarrages bouclent parfois. Les ingénieurs proposent de garder une automatisation complète, car elle est plus rapide."
 question: "Quel jeu de garde-fous du cycle de vie est correct ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Retirer entièrement les humains des décisions de redémarrage" }
+  - { id: a, text: "Mesurer seulement la vitesse de redémarrage" }
   - { id: b, text: "Des seuils selon la confiance et l'impact, des files de revue pour les cas incertains, des traces d'audit, une exactitude échantillonnée et un interrupteur d'arrêt détenu par une personne nommée" }
-  - { id: c, text: "Mesurer seulement la vitesse de redémarrage" }
-  - { id: d, text: "Laisser le copilote noter ses propres prédictions" }
+  - { id: c, text: "Laisser le copilote noter ses propres prédictions" }
+  - { id: d, text: "Retirer entièrement les humains des décisions de redémarrage" }
 explanation:
   correct: "Les assistances d'IA intégrées à l'exploitation et au support exigent des garde-fous proportionnés à l'impact : seuils, revue, audit, qualité échantillonnée et propriété du contournement."
   wrong:
-    a: "Une automatisation complète d'actions en boucle et sujettes aux erreurs exporte les erreurs du modèle dans le service réel à vitesse de machine."
-    c: "La vitesse sans mesures d'exactitude et d'impact récompense une action nuisible."
-    d: "L'auto-notation ne peut pas détecter une erreur systématique du modèle. Un échantillonnage indépendant est requis."
+    a: "La vitesse sans mesures d'exactitude et d'impact récompense une action nuisible."
+    c: "L'auto-notation ne peut pas détecter une erreur systématique du modèle. Un échantillonnage indépendant est requis."
+    d: "Une automatisation complète d'actions en boucle et sujettes aux erreurs exporte les erreurs du modèle dans le service réel à vitesse de machine."

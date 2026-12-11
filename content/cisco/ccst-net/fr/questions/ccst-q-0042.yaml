@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une liaison montante fibre reste éteinte. Les modules installés sont multimode LC à une extrémité et des composants monomode se trouvent dans la boîte de rechange."
 question: "Quelle règle de manipulation prévient l'erreur probable ?"
 options:
-  - { id: a, text: "Faire correspondre le mode de fibre et le type de connecteur aux deux extrémités et respecter la polarité" }
-  - { id: b, text: "N'importe quel cordon LC fonctionne avec n'importe quel module" }
-  - { id: c, text: "Plier fortement la fibre pour raccourcir le parcours" }
-  - { id: d, text: "Toucher les faces des connecteurs pour vérifier leur propreté" }
+  - { id: a, text: "N'importe quel cordon LC fonctionne avec n'importe quel module" }
+  - { id: b, text: "Plier fortement la fibre pour raccourcir le parcours" }
+  - { id: c, text: "Toucher les faces des connecteurs pour vérifier leur propreté" }
+  - { id: d, text: "Faire correspondre le mode de fibre et le type de connecteur aux deux extrémités et respecter la polarité" }
 explanation:
   correct: "Le mode, le connecteur et la polarité doivent concorder de bout en bout pour qu'une liaison fibre transporte correctement la lumière."
   wrong:
-    b: "La forme LC seule ne garantit pas la compatibilité de mode."
-    c: "Les courbures serrées provoquent des pertes et peuvent endommager la fibre."
-    d: "Les faces des connecteurs doivent rester propres et sans contact avec les huiles de la peau."
+    a: "La forme LC seule ne garantit pas la compatibilité de mode."
+    b: "Les courbures serrées provoquent des pertes et peuvent endommager la fibre."
+    c: "Les faces des connecteurs doivent rester propres et sans contact avec les huiles de la peau."

@@ -3,7 +3,7 @@ id: sap-l-3.4b
 exam: sap-c03
 lang: pt-br
 title: "Arquitetura de custo de armazenamento e de banco de dados: sistemas de camadas de ponta a ponta"
-summary: "['O escalonamento em camadas une o tempo de retenção à frequência de acesso.', 'Toda localização de cópia pertence à mesma matriz.', 'Warehouse ocioso e capacidade dev são desperdício de agendamento.', 'Cópias de backup precisam de ciclo de vida e expiração como as primárias.', 'A exclusão em cronograma é um controle de custo e de risco.']"
+summary: "O escalonamento em camadas une o tempo de retenção à frequência de acesso. Toda localização de cópia pertence à mesma matriz. Warehouse ocioso e capacidade dev são desperdício de agendamento. Cópias de backup precisam de ciclo de vida e expiração como as primárias. A exclusão em cronograma é um controle de custo e de risco."
 ---
 
 ## Cenário

@@ -6,14 +6,14 @@ scenario: >
 question: >
   Opsi redundansi mana yang memenuhi kedua kebutuhan tersebut?
 options:
-  - { id: a, text: "Locally redundant storage (LRS)" }
-  - { id: b, text: "Zone-redundant storage (ZRS)" }
-  - { id: c, text: "Geo-redundant storage (GRS)" }
+  - { id: a, text: "Geo-redundant storage (GRS)" }
+  - { id: b, text: "Locally redundant storage (LRS)" }
+  - { id: c, text: "Zone-redundant storage (ZRS)" }
   - { id: d, text: "Read-access geo-redundant storage (RA-GRS)" }
 explanation:
   correct: >
     RA-GRS menyalin data ke region sekunder, sehingga dapat bertahan dari pemadaman region, dan memungkinkan pembacaan dari region sekunder kapan saja.
   wrong:
-    a: LRS menyimpan semua salinan di satu pusat data, sehingga pemadaman region menghapus semuanya.
-    b: ZRS menyebarkan salinan di zona-zona dari satu region saja.
-    c: GRS mereplikasi ke region sekunder, tetapi region sekunder hanya dapat dibaca setelah failover.
+    a: GRS mereplikasi ke region sekunder, tetapi region sekunder hanya dapat dibaca setelah failover.
+    b: LRS menyimpan semua salinan di satu pusat data, sehingga pemadaman region menghapus semuanya.
+    c: ZRS menyebarkan salinan di zona-zona dari satu region saja.

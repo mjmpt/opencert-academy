@@ -9,16 +9,16 @@ lang: en
 scenario: "A company rents virtual servers. Staff install and patch the guest operating systems. The provider operates facilities and hypervisors."
 question: "Which responsibility line applies to guest operating system patching?"
 options:
-  - { id: a, text: "Customer patches guest systems on IaaS" }
+  - { id: a, text: "Customer patches the provider hypervisor" }
   - { id: b, text: "Provider patches guest systems on IaaS" }
-  - { id: c, text: "Customer patches the provider hypervisor" }
+  - { id: c, text: "Customer patches guest systems on IaaS" }
   - { id: d, text: "Provider patches customer application data" }
-answer: [a]
+answer: [c]
 explanation:
   correct: "IaaS leaves guest operating system and application duties with the customer while the provider runs the platform."
   wrong:
+    a: "Customers never patch provider hypervisors."
     b: "Guest patching is a customer duty in the IaaS model."
-    c: "Customers never patch provider hypervisors."
     d: "Data content remains a customer responsibility in every model."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc4251.txt

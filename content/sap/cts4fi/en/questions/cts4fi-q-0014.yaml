@@ -11,16 +11,16 @@ scenario: "Two document types in one company code share overlapping number inter
 question: "What risk follows?"
 options:
   - { id: a, text: "Faster number proposal at entry" }
-  - { id: b, text: "Document identity collisions because numbering must be unique in context" }
-  - { id: c, text: "Automatic number range expansion" }
-  - { id: d, text: "Types merge into one definition" }
-answer: [b]
+  - { id: b, text: "Automatic number range expansion" }
+  - { id: c, text: "Types merge into one definition" }
+  - { id: d, text: "Document identity collisions because numbering must be unique in context" }
+answer: [d]
 explanation:
   correct: "Overlapping intervals let different types propose identical numbers, corrupting document identity."
   wrong:
     a: "Overlap creates collision risk rather than speed benefits."
-    c: "Systems do not auto expand configured intervals safely."
-    d: "Type definitions remain distinct while identity breaks."
+    b: "Systems do not auto expand configured intervals safely."
+    c: "Type definitions remain distinct while identity breaks."
 sources:
   - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting
     title: "Explaining Document Types in FI (SAP Learning)"

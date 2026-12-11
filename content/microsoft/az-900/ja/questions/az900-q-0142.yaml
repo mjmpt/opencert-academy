@@ -4,13 +4,13 @@ lang: ja
 scenario: "チームは、デプロイ前に予定しているApp ServiceとSQL Databaseの月額コストを見積もりたいと考えています。"
 question: "どのツールが適していますか。"
 options:
-  - { id: a, text: "Cost analysis" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Service Health" }
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Service Health" }
+  - { id: c, text: "Cost analysis" }
   - { id: d, text: "The Azure pricing calculator" }
 explanation:
   correct: "価格計算ツール（pricing calculator）は、使用予定のサービスのコストを見積もります。"
   wrong:
-    a: "デプロイ後の実際のコストを表示します。"
-    b: "既存リソース向けの推奨事項です。"
-    c: "プラットフォームの状態を示します。"
+    a: "既存リソース向けの推奨事項です。"
+    b: "プラットフォームの状態を示します。"
+    c: "デプロイ後の実際のコストを表示します。"

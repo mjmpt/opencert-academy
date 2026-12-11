@@ -10,17 +10,17 @@ lang: en
 scenario: "An HTTPRoute in a team namespace refuses attachment to the platform Gateway."
 question: "Which Gateway API object is missing?"
 options:
-  - { id: a, text: "A second GatewayClass cluster wide" }
-  - { id: b, text: "A ReferenceGrant in the Gateway namespace permitting the reference" }
-  - { id: c, text: "An IngressClass for the namespace" }
-  - { id: d, text: "A LoadBalancer Service for routes" }
-answer: [b]
+  - { id: a, text: "A ReferenceGrant in the Gateway namespace permitting the reference" }
+  - { id: b, text: "A LoadBalancer Service for routes" }
+  - { id: c, text: "A second GatewayClass cluster wide" }
+  - { id: d, text: "An IngressClass for the namespace" }
+answer: [a]
 explanation:
   correct: "Cross namespace references require ReferenceGrant permission in the granting namespace, reported in route status."
   wrong:
-    a: "GatewayClasses select implementations and do not grant attachment."
-    c: "IngressClasses belong to the Ingress API model."
-    d: "Services serve as backends, not attachment grants."
+    b: "Services serve as backends, not attachment grants."
+    c: "GatewayClasses select implementations and do not grant attachment."
+    d: "IngressClasses belong to the Ingress API model."
 sources:
   - url: https://gateway-api.sigs.k8s.io/
     title: "Gateway API"

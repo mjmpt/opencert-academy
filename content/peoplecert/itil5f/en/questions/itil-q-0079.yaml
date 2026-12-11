@@ -10,16 +10,16 @@ lang: en
 scenario: "A stage gate review must decide whether to continue a service change project. Evidence shows training incomplete and support rotas unfilled, although build milestones are green."
 question: "Which decision follows PRINCE2 and ITIL logic together?"
 options:
-  - { id: a, text: "Continue, since build is green" }
-  - { id: b, text: "Escalate within tolerances or pause at the gate, because operational readiness is part of delivering a viable service change" }
-  - { id: c, text: "Transfer risks silently to the service team" }
+  - { id: a, text: "Transfer risks silently to the service team" }
+  - { id: b, text: "Continue, since build is green" }
+  - { id: c, text: "Escalate within tolerances or pause at the gate, because operational readiness is part of delivering a viable service change" }
   - { id: d, text: "Cut the readiness work to protect the date" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Stage governance exists to stop or correct work on evidence. Readiness determines whether transition will succeed, so green build alone cannot justify continuation."
   wrong:
-    a: "Milestone colour ignores the go live risks stage gates exist to catch."
-    c: "Silent risk transfer exports project defects into operations."
+    a: "Silent risk transfer exports project defects into operations."
+    b: "Milestone colour ignores the go live risks stage gates exist to catch."
     d: "Cutting readiness protects a date by sacrificing the outcome."
 sources:
   - url: https://www.peoplecert.org/help-and-support/faq-itil

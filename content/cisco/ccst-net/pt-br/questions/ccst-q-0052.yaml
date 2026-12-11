@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um usuário liga dizendo que a rede está fora do ar. Nenhum dispositivo, erro ou horário foi registrado ainda."
 question: "Qual é a melhor primeira ação do service desk?"
 options:
-  - { id: a, text: "Identificar exatamente a tarefa que falha, o usuário, o dispositivo e o texto do erro" }
+  - { id: a, text: "Encerrar o chamado como erro do usuário" }
   - { id: b, text: "Substituir o switch core imediatamente" }
-  - { id: c, text: "Reiniciar todos os servidores do prédio" }
-  - { id: d, text: "Encerrar o chamado como erro do usuário" }
+  - { id: c, text: "Identificar exatamente a tarefa que falha, o usuário, o dispositivo e o texto do erro" }
+  - { id: d, text: "Reiniciar todos os servidores do prédio" }
 explanation:
   correct: "A identificação precisa do problema cria um chamado testável antes de iniciar hipóteses ou alterações."
   wrong:
+    a: "Culpar sem evidências prejudica a confiança e deixa falhas reais passarem."
     b: "Substituir hardware sem evidência de escopo desperdiça peças e tempo."
-    c: "Reinicializações em massa destroem evidências e colocam outros serviços em risco."
-    d: "Culpar sem evidências prejudica a confiança e deixa falhas reais passarem."
+    d: "Reinicializações em massa destroem evidências e colocam outros serviços em risco."

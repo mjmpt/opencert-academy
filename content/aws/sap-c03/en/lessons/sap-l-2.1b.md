@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-2.1]
 lang: en
 title: "Policy evaluation, boundaries and service control policies in depth"
-summary: "['Explicit deny always wins over any allow.', 'Boundaries and SCPs cap permissions, they never grant them.', 'Cross account access usually needs allows on both sides.', 'Conditions can turn a matching allow into a denial.', 'Guardrails need testing and protected exception paths.']"
+summary: "Explicit deny always wins over any allow. Boundaries and SCPs cap permissions, they never grant them. Cross account access usually needs allows on both sides. Conditions can turn a matching allow into a denial. Guardrails need testing and protected exception paths."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html

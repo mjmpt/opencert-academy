@@ -3,7 +3,7 @@ id: sscp-l-2.3
 exam: isc2-sscp
 lang: es
 title: "Ciclo de vida de gestión de identidad desde la incorporación hasta la salida"
-summary: "['El ciclo de vida de identidad cubre petición, aprobación, provisión, cambios, revisión y retirada.', 'Los eventos de incorporación, movimiento y salida impulsan cambios de cuenta y acceso dentro de tiempos definidos.', 'Los registros de recursos humanos y contratos son fuentes autorizadas para cambios de identidad.', 'Las revisiones de acceso retiran derechos que los roles ya no necesitan, incluidos derechos dormidos.', 'Las cuentas de servicio y compartidas necesitan responsables, custodia y rotación como las identidades humanas.']"
+summary: "El ciclo de vida de identidad cubre petición, aprobación, provisión, cambios, revisión y retirada. Los eventos de incorporación, movimiento y salida impulsan cambios de cuenta y acceso dentro de tiempos definidos. Los registros de recursos humanos y contratos son fuentes autorizadas para cambios de identidad. Las revisiones de acceso retiran derechos que los roles ya no necesitan, incluidos derechos dormidos. Las cuentas de servicio y compartidas necesitan responsables, custodia y rotación como las identidades humanas."
 ---
 
 ## Escenario

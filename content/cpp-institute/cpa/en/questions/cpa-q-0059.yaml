@@ -9,17 +9,17 @@ lang: en
 scenario: "A strict helper declares a mutable reference parameter and a caller passes a literal."
 question: "What happens for strict(42) when strict takes int&?"
 options:
-  - { id: a, text: "42 binds as a temporary copy" }
-  - { id: b, text: "The call is ill formed" }
-  - { id: c, text: "42 is incremented in place" }
-  - { id: d, text: "It binds to a global default" }
-answer: [b]
+  - { id: a, text: "The call is ill formed" }
+  - { id: b, text: "42 binds as a temporary copy" }
+  - { id: c, text: "It binds to a global default" }
+  - { id: d, text: "42 is incremented in place" }
+answer: [a]
 explanation:
   correct: "Mutable lvalue reference parameters require lvalue arguments, so a literal cannot bind."
   wrong:
-    a: "A non const lvalue reference cannot bind to a literal temporary argument."
-    c: "No object exists at the call site for the reference to alias, so no in place update can occur."
-    d: "Reference parameters have no default object; they must be initialised by a caller lvalue."
+    b: "A non const lvalue reference cannot bind to a literal temporary argument."
+    c: "Reference parameters have no default object; they must be initialised by a caller lvalue."
+    d: "No object exists at the call site for the reference to alias, so no in place update can occur."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"

@@ -14,20 +14,20 @@ scenario: >
 question: >
   What is the quickest way to run the commands?
 options:
-  - { id: a, text: "Azure Cloud Shell in the browser" }
+  - { id: a, text: "Open Azure Advisor" }
   - { id: b, text: "Install the Azure CLI on the borrowed computer" }
   - { id: c, text: "Create an ARM template and wait for the next deployment window" }
-  - { id: d, text: "Open Azure Advisor" }
-answer: [a]
+  - { id: d, text: "Azure Cloud Shell in the browser" }
+answer: [d]
 explanation:
   correct: >
     Azure Cloud Shell is a browser-based shell, already authenticated, with Bash or
     PowerShell and the Azure CLI and Azure PowerShell preinstalled. Nothing is
     installed on the local machine.
   wrong:
+    a: Advisor shows recommendations. It does not run commands.
     b: The scenario says she cannot install software on that computer.
     c: A template deploys resources. It is not a fast way to run a one-off command.
-    d: Advisor shows recommendations. It does not run commands.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/cloud-shell/overview
     title: What is Azure Cloud Shell? (Microsoft Learn)

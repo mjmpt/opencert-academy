@@ -6,11 +6,11 @@ question: "¿Qué emparejamiento de tecnologías y comportamientos es correcto?"
 options:
   - { id: a, text: "Wi-Fi es un servicio de radio LAN afectado por interferencias, la red celular es movilidad WAN de operador" }
   - { id: b, text: "Wi-Fi es WAN y la red celular es PAN" }
-  - { id: c, text: "Los microondas afectan principalmente al Ethernet cableado" }
-  - { id: d, text: "La red celular es un servicio LAN cableado" }
+  - { id: c, text: "La red celular es un servicio LAN cableado" }
+  - { id: d, text: "Los microondas afectan principalmente al Ethernet cableado" }
 explanation:
   correct: "Wi-Fi comparte el espectro de 2.4 GHz con electrodomésticos, mientras que la red celular proporciona movilidad de área amplia de operador."
   wrong:
     b: "Los alcances están invertidos y son incorrectos."
-    c: "El cobre guiado y blindado está en gran medida aislado de las fugas de microondas."
-    d: "La señal celular llega por radio desde las celdas del operador, no por cables del edificio."
+    c: "La señal celular llega por radio desde las celdas del operador, no por cables del edificio."
+    d: "El cobre guiado y blindado está en gran medida aislado de las fugas de microondas."

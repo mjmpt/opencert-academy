@@ -14,20 +14,20 @@ scenario: >
 question: >
   Which service fits best?
 options:
-  - { id: a, text: "Azure Container Instances" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Kubernetes Service (AKS)" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "An availability set with two VMs" }
-answer: [a]
+  - { id: c, text: "An availability set with two VMs" }
+  - { id: d, text: "Azure Container Instances" }
+answer: [d]
 explanation:
   correct: >
     Azure Container Instances runs containers on demand without managing servers
     or an orchestrator. It suits simple, isolated containers and jobs, and you pay
     while the container runs.
   wrong:
+    a: Azure Virtual Desktop delivers desktops and apps to users. It does not run batch containers.
     b: AKS orchestrates many containers across a cluster. It is more than this one job needs.
-    c: Azure Virtual Desktop delivers desktops and apps to users. It does not run batch containers.
-    d: VMs in an availability set would have to be managed and paid for all day.
+    c: VMs in an availability set would have to be managed and paid for all day.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview
     title: What is Azure Container Instances? (Microsoft Learn)

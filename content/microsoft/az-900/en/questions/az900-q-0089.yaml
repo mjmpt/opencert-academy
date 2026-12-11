@@ -9,17 +9,17 @@ lang: en
 scenario: "A development team wants to focus only on code for a new web API and have scaling handled for them."
 question: "Which service type fits best?"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "On-premises" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "On-premises" }
+  - { id: d, text: "IaaS" }
 answer: [c]
 explanation:
   correct: "PaaS is suited to development where the platform is managed by the provider."
   wrong:
-    a: "They would manage VMs."
-    b: "They are building their own app."
-    d: "Most work."
+    a: "They are building their own app."
+    b: "Most work."
+    d: "They would manage VMs."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/
     title: "Describe cloud service types (Microsoft Learn training module)"

@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-7.4]
 lang: en
 title: "Decommissioning systems: data disposition, access removal and authorization closure"
-summary: "['Decommissioning is an approved lifecycle phase, not switch off.', 'Data disposition follows retention, privacy and hold duties.', 'Access and trust end with verified checklist evidence.', 'Backups and replicas are included in closure scope.', 'Formal authorization closure prevents zombie systems.']"
+summary: "Decommissioning is an approved lifecycle phase, not switch off. Data disposition follows retention, privacy and hold duties. Access and trust end with verified checklist evidence. Backups and replicas are included in closure scope. Formal authorization closure prevents zombie systems."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/88/r2/final

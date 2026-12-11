@@ -9,17 +9,17 @@ lang: en
 scenario: "Engineering PCs must map a network drive in Azure using SMB."
 question: "Which storage service fits?"
 options:
-  - { id: a, text: "Azure Blobs" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Azure Tables" }
-answer: [b]
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Tables" }
+  - { id: c, text: "Azure Blobs" }
+  - { id: d, text: "Azure Queues" }
+answer: [a]
 explanation:
   correct: "Azure Files offers managed file shares over SMB and NFS."
   wrong:
-    a: "Object storage over HTTPS."
-    c: "Messages."
-    d: "NoSQL records."
+    b: "NoSQL records."
+    c: "Object storage over HTTPS."
+    d: "Messages."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction
     title: "Introduction to Azure Storage (Microsoft Learn)"

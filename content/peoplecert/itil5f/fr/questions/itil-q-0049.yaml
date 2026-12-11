@@ -6,12 +6,12 @@ scenario: "Un incident impliquant un nouveau fournisseur enfreint deux contrats.
 question: "Quelle amélioration de gouvernance traite la cause racine ? (Choisissez une réponse.)"
 options:
   - { id: a, text: "Ajouter plus de tableaux de bord" }
-  - { id: b, text: "Définir à l'avance des structures de gouvernance, des droits de décision, des parcours d'escalade et des seuils, en utilisant les actifs de processus organisationnels" }
+  - { id: b, text: "Retirer l'implication des fournisseurs des décisions" }
   - { id: c, text: "Former le personnel à être plus courageux" }
-  - { id: d, text: "Retirer l'implication des fournisseurs des décisions" }
+  - { id: d, text: "Définir à l'avance des structures de gouvernance, des droits de décision, des parcours d'escalade et des seuils, en utilisant les actifs de processus organisationnels" }
 explanation:
   correct: "L'échec est une conception de gouvernance manquante : qui décide, quand les problèmes escaladent et selon quels seuils. Les tableaux de bord et le courage ne remplacent pas les droits de décision."
   wrong:
     a: "La visibilité sans droits de décision laisse tout le monde informé et personne de responsable."
+    b: "L'apport du fournisseur est nécessaire. La gouvernance assigne la manière dont les décisions obligent toutes les parties."
     c: "Le courage individuel est peu fiable. Les parcours d'escalade rendent l'escalade une procédure normale."
-    d: "L'apport du fournisseur est nécessaire. La gouvernance assigne la manière dont les décisions obligent toutes les parties."

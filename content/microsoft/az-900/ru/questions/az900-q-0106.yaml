@@ -5,12 +5,12 @@ scenario: "200 сотрудников колл-центра нуждаются �
 question: "Какая служба подходит?"
 options:
   - { id: a, text: "Virtual Machine Scale Sets" }
-  - { id: b, text: "Наборы доступности" }
-  - { id: c, text: "Azure Functions" }
-  - { id: d, text: "Azure Virtual Desktop с поддержкой многопользовательского режима Windows" }
+  - { id: b, text: "Azure Virtual Desktop с поддержкой многопользовательского режима Windows" }
+  - { id: c, text: "Наборы доступности" }
+  - { id: d, text: "Azure Functions" }
 explanation:
   correct: "Azure Virtual Desktop предоставляет виртуальные рабочие столы и приложения, включая многопользовательский режим Windows."
   wrong:
     a: "Серверные рабочие нагрузки."
-    b: "Отказоустойчивость для виртуальных машин."
-    c: "Бессерверный код."
+    c: "Отказоустойчивость для виртуальных машин."
+    d: "Бессерверный код."

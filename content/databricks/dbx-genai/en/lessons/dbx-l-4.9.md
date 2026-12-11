@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.9]
 lang: en
 title: "Identifying batch inference workloads and applying ai_query correctly"
-summary: "['Batch inference applies models to tables within a completion window.', 'ai_query invokes governed endpoints per SQL row expression.', 'Foundation style calls use the documented endpoint and request form.', 'Sampling, cost, permissions, and failure recording complete the design.', 'Interactive chat and overnight batch are different workload shapes.']"
+summary: "Batch inference applies models to tables within a completion window. ai_query invokes governed endpoints per SQL row expression. Foundation style calls use the documented endpoint and request form. Sampling, cost, permissions, and failure recording complete the design. Interactive chat and overnight batch are different workload shapes."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_query

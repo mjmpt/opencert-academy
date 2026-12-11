@@ -4,14 +4,14 @@ lang: de
 scenario: "Ein Administrator versucht, ein Speicherkonto \"Finance-Data-2026\" zu benennen."
 question: "Warum schlaegt dies fehl?"
 options:
-  - { id: a, text: "Namen muessen mit \"st\" beginnen" }
+  - { id: a, text: "Namen erlauben nur Kleinbuchstaben und Ziffern, 3 bis 24 Zeichen, eindeutig in ganz Azure" }
   - { id: b, text: "Namen muessen laenger als 30 Zeichen sein" }
   - { id: c, text: "Namen duerfen nur Grossbuchstaben enthalten" }
-  - { id: d, text: "Namen erlauben nur Kleinbuchstaben und Ziffern, 3 bis 24 Zeichen, eindeutig in ganz Azure" }
-answer: [d]
+  - { id: d, text: "Namen muessen mit \"st\" beginnen" }
+answer: [a]
 explanation:
   correct: "Speicherkontonamen bestehen aus 3 bis 24 Kleinbuchstaben und Ziffern und muessen weltweit eindeutig sein."
   wrong:
-    a: "Eine Konvention, keine Regel."
     b: "Das Maximum ist 24."
     c: "Das Gegenteil."
+    d: "Eine Konvention, keine Regel."

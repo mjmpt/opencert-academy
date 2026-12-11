@@ -4,13 +4,13 @@ lang: it
 scenario: "Un team finanziario desidera prevedere la spesa cloud per il prossimo anno e ottenere prestazioni applicative coerenti."
 question: "Quale vantaggio del cloud copre sia la previsione dei costi che quella delle prestazioni?"
 options:
-  - { id: a, text: "Prevedibilità" }
-  - { id: b, text: "Agilità" }
-  - { id: c, text: "Distribuzione geografica" }
-  - { id: d, text: "Tolleranza agli errori" }
+  - { id: a, text: "Tolleranza agli errori" }
+  - { id: b, text: "Prevedibilità" }
+  - { id: c, text: "Agilità" }
+  - { id: d, text: "Distribuzione geografica" }
 explanation:
   correct: "La prevedibilità copre sia prestazioni prevedibili che costi prevedibili."
   wrong:
-    b: "Riguarda la velocità di cambiamento."
-    c: "Riguarda la posizione."
-    d: "Riguarda la sopravvivenza ai guasti."
+    a: "Riguarda la sopravvivenza ai guasti."
+    c: "Riguarda la velocità di cambiamento."
+    d: "Riguarda la posizione."

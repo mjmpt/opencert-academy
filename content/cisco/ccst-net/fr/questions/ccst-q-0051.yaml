@@ -4,12 +4,12 @@ lang: fr
 scenario: "Un PC utilisateur brassé sur un port du VLAN imprimante reçoit un adressage de la plage imprimante et ne peut pas joindre les partages du bureau."
 question: "Quels deux faits de conception expliquent ce symptôme ? (Choisissez-en deux.)"
 options:
-  - { id: a, text: "Les ports d'accès appartiennent à un seul domaine de diffusion VLAN" }
+  - { id: a, text: "L'apprentissage MAC attribue les adresses IP" }
   - { id: b, text: "Des routeurs ou équipements de couche 3 sont nécessaires entre les VLAN" }
   - { id: c, text: "Les commutateurs routent chaque port d'accès vers Internet" }
-  - { id: d, text: "L'apprentissage MAC attribue les adresses IP" }
+  - { id: d, text: "Les ports d'accès appartiennent à un seul domaine de diffusion VLAN" }
 explanation:
   correct: "Une mauvaise appartenance VLAN place le PC dans le mauvais domaine de diffusion et d'adressage, séparé des ressources utilisateur par la politique de routage."
   wrong:
+    a: "DHCP attribue les adresses, l'apprentissage MAC transfère les trames."
     c: "Les commutateurs d'accès ne routent pas chaque port vers Internet par défaut."
-    d: "DHCP attribue les adresses, l'apprentissage MAC transfère les trames."

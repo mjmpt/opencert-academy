@@ -6,12 +6,12 @@ scenario: "Des unités d'une banque veulent élargir l'usage de l'IA. L'évaluat
 question: "Qu'est-ce que le modèle de capacité de l'IA dirige ? (Choisissez une réponse.)"
 options:
   - { id: a, text: "Procéder partout, car l'outillage est fort" }
-  - { id: b, text: "Corriger les éléments de capacité les plus faibles (règles de données et échantillonnage de la qualité) avant d'élargir le périmètre" }
+  - { id: b, text: "Évaluer seulement la dimension technologique" }
   - { id: c, text: "Interdire l'IA jusqu'à ce que chaque élément soit parfait" }
-  - { id: d, text: "Évaluer seulement la dimension technologique" }
+  - { id: d, text: "Corriger les éléments de capacité les plus faibles (règles de données et échantillonnage de la qualité) avant d'élargir le périmètre" }
 explanation:
   correct: "L'évaluation de capacité trouve l'élément le plus faible. Élargir l'usage avant de corriger les données et la mesure met un risque non géré à l'échelle."
   wrong:
     a: "Un outillage fort ne peut pas compenser des données non contrôlées et un extrant non mesuré."
+    b: "La capacité couvre ensemble la responsabilité, les données, l'outillage, les compétences et la mesure."
     c: "Un séquencement proportionné bat à la fois l'imprudence et les interdictions générales."
-    d: "La capacité couvre ensemble la responsabilité, les données, l'outillage, les compétences et la mesure."

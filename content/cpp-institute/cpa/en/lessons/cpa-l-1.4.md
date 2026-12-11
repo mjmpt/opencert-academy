@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-1.4]
 lang: en
 title: "Predefined standard types, ranges and internal representations"
-summary: "['Built in types fall into integral, floating point and void families defined by the standard.', 'Minimum ranges are guaranteed while exact sizes beyond char vary by implementation.', 'Signed integer negative values use a two complement representation on current implementations.', 'Floating point types approximate fractional values with the IEEE representation on common targets.', 'Type synonyms such as signed and signed int name the same type.']"
+summary: "Built in types fall into integral, floating point and void families defined by the standard. Minimum ranges are guaranteed while exact sizes beyond char vary by implementation. Signed integer negative values use a two complement representation on current implementations. Floating point types approximate fractional values with the IEEE representation on common targets. Type synonyms such as signed and signed int name the same type."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

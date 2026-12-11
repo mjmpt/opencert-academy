@@ -4,13 +4,13 @@ lang: es
 scenario: "Un servidor de base de datos funcionará las 24 horas, todos los días, durante al menos tres años y siempre con el mismo tamaño."
 question: "¿Qué opción de precio suele dar el mayor ahorro frente al pago por uso?"
 options:
-  - { id: a, text: "Precio Spot" }
-  - { id: b, text: "Una reserva de tres años" }
-  - { id: c, text: "Pago por uso con apagado manual" }
-  - { id: d, text: "Una cuenta gratuita" }
+  - { id: a, text: "Una reserva de tres años" }
+  - { id: b, text: "Pago por uso con apagado manual" }
+  - { id: c, text: "Una cuenta gratuita" }
+  - { id: d, text: "Precio Spot" }
 explanation:
   correct: "Las reservas de uno o tres años dan grandes descuentos para un uso estable y predecible."
   wrong:
-    a: "Puede ser desalojado; no sirve para una base de datos que funciona las 24 horas."
-    c: "Un servidor que funciona las 24 horas no puede apagarse."
-    d: "Créditos y servicios limitados."
+    b: "Un servidor que funciona las 24 horas no puede apagarse."
+    c: "Créditos y servicios limitados."
+    d: "Puede ser desalojado; no sirve para una base de datos que funciona las 24 horas."

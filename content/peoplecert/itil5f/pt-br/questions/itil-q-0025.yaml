@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma equipe insiste que o ciclo de vida significa que descobrir deve terminar antes que desenhar comece, desenhar antes de construir e construir antes de operar, sem retornos a atividades anteriores."
 question: "Qual correção reflete o ITIL (Version 5)? (Escolha uma.)"
 options:
-  - { id: a, text: "A equipe está certa. O ciclo de vida é uma cascata rígida" }
-  - { id: b, text: "As atividades do ciclo de vida são iterativas e não sequenciais. O trabalho pode retornar à medida que o aprendizado chega, e as atividades se sobrepõem na prática" }
-  - { id: c, text: "O ciclo de vida se aplica somente após a entrada em produção" }
-  - { id: d, text: "Iteração significa que as atividades não têm propósito algum" }
+  - { id: a, text: "Iteração significa que as atividades não têm propósito algum" }
+  - { id: b, text: "O ciclo de vida se aplica somente após a entrada em produção" }
+  - { id: c, text: "As atividades do ciclo de vida são iterativas e não sequenciais. O trabalho pode retornar à medida que o aprendizado chega, e as atividades se sobrepõem na prática" }
+  - { id: d, text: "A equipe está certa. O ciclo de vida é uma cascata rígida" }
 explanation:
   correct: "O ciclo de vida de produto e serviço lista descobrir, desenhar, adquirir, construir, fazer a transição, operar, entregar e dar suporte. As atividades iteram em vez de marchar em uma sequência fixa."
   wrong:
-    a: "Uma cascata rígida ignora o retorno da operação e dos consumidores que rotineiramente remodela desenho e construção."
-    c: "O ciclo de vida cobre a criação até o encerramento de produtos e serviços, e não apenas a vida após o lançamento."
-    d: "Cada atividade tem um propósito definido. A iteração muda o sequenciamento, e não o propósito."
+    a: "Cada atividade tem um propósito definido. A iteração muda o sequenciamento, e não o propósito."
+    b: "O ciclo de vida cobre a criação até o encerramento de produtos e serviços, e não apenas a vida após o lançamento."
+    d: "Uma cascata rígida ignora o retorno da operação e dos consumidores que rotineiramente remodela desenho e construção."

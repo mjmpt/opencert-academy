@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-7.3]
 lang: en
 title: "Audit activities over the lifecycle: internal, customer and regulatory audits"
-summary: "['Audit authority determines consequence, never the facts presented.', 'Readiness is daily evidence discipline, tested by mock requests.', 'Findings enter one corrective system with root cause spread.', 'Interview honesty protects credibility with every auditor.', 'Repeat themes across audits reveal program level fixes.']"
+summary: "Audit authority determines consequence, never the facts presented. Readiness is daily evidence discipline, tested by mock requests. Findings enter one corrective system with root cause spread. Interview honesty protects credibility with every auditor. Repeat themes across audits reveal program level fixes."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final

@@ -5,12 +5,12 @@ scenario: "Sebuah perusahaan memindahkan aplikasi SDM-nya dari VM Azure ke produ
 question: "Di bawah model tanggung jawab bersama, tanggung jawab mana yang selalu ada pada perusahaan?"
 options:
   - { id: a, text: "Memperbarui sistem operasi" }
-  - { id: b, text: "Keamanan fisik pusat data" }
-  - { id: c, text: "Memelihara kode aplikasi" }
+  - { id: b, text: "Memelihara kode aplikasi" }
+  - { id: c, text: "Keamanan fisik pusat data" }
   - { id: d, text: "Data, perangkat, akun, dan identitas yang digunakannya" }
 explanation:
   correct: "Informasi dan data, perangkat, akun, dan identitas tetap berada pada pelanggan dalam setiap model."
   wrong:
     a: "Penyedia SaaS menjalankan OS."
-    b: "Selalu menjadi tugas penyedia."
-    c: "Penyedia SaaS memeliharanya."
+    b: "Penyedia SaaS memeliharanya."
+    c: "Selalu menjadi tugas penyedia."

@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-5.1]
 lang: en
 title: "Assessment planning in detail: sampling, methods and evidence requests"
-summary: "['Sampling logic determines what conclusions are worth.', 'Risk strata and randomness defeat favorable selection.', 'Methods must match the assertion under test.', 'Specific requests respect owner time and assessor needs.', 'Sample handling protects sensitive personal data.']"
+summary: "Sampling logic determines what conclusions are worth. Risk strata and randomness defeat favorable selection. Methods must match the assertion under test. Specific requests respect owner time and assessor needs. Sample handling protects sensitive personal data."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final

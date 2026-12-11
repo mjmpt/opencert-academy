@@ -3,7 +3,7 @@ id: sap-l-2.3b
 exam: sap-c03
 lang: zh-hans
 title: "治理运维：Config、Security Hub、Audit Manager 与委派管理"
-summary: "['Config 记录状态历史，CloudTrail 记录 API 活动。', 'Security Hub 统一发现并按标准给账户评分。', '委派管理使日常治理脱离管理账户。', '证据须保留在工作负载管理员无法篡改处。', '发现归属和到期日把仪表板转为修复。']"
+summary: "Config 记录状态历史，CloudTrail 记录 API 活动。 Security Hub 统一发现并按标准给账户评分。 委派管理使日常治理脱离管理账户。 证据须保留在工作负载管理员无法篡改处。 发现归属和到期日把仪表板转为修复。"
 ---
 
 ## 场景

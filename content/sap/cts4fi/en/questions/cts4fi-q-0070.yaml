@@ -10,15 +10,15 @@ lang: en
 scenario: "A controlled payment run is being prepared."
 question: "Which two reviews protect disbursement integrity? (Select two.)"
 options:
-  - { id: a, text: "Proposal totals and exception list investigated before execution" }
+  - { id: a, text: "Execution run blindly from parameter defaults" }
   - { id: b, text: "Payment blocks respected or released only after cause clearance" }
-  - { id: c, text: "Execution run blindly from parameter defaults" }
+  - { id: c, text: "Proposal totals and exception list investigated before execution" }
   - { id: d, text: "Vendor bank masters assumed current without checks" }
-answer: [a, b]
+answer: [b, c]
 explanation:
   correct: "Proposal review with exception handling and governed block release are the integrity controls before money moves."
   wrong:
-    c: "Blind execution converts selection errors into payments."
+    a: "Blind execution converts selection errors into payments."
     d: "Stale recipient data creates media failures at scale."
 sources:
   - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program

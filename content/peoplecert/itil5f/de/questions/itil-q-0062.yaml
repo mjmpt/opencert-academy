@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Verbesserungsregister zeigt abgeschlossene Handlungen, aber Konsumentenergebnisse bleiben flach. Der Prüfungsvorstand muss entscheiden, was in Modellbegriffen schiefging."
 question: "Welche Diagnose passt?"
 options:
-  - { id: a, text: "Ausführung allein beweist Verbesserung" }
-  - { id: b, text: "Handlungen wurden ausgeführt, ohne Ergebnisse gegen die Baseline zu messen, sodass die Prüfphase die Verbesserung niemals testete" }
-  - { id: c, text: "Ziele sollten nach dem Abschluss immer steigen" }
-  - { id: d, text: "Konsumentenergebnisse liegen außerhalb des Verbesserungsmodells" }
+  - { id: a, text: "Handlungen wurden ausgeführt, ohne Ergebnisse gegen die Baseline zu messen, sodass die Prüfphase die Verbesserung niemals testete" }
+  - { id: b, text: "Konsumentenergebnisse liegen außerhalb des Verbesserungsmodells" }
+  - { id: c, text: "Ausführung allein beweist Verbesserung" }
+  - { id: d, text: "Ziele sollten nach dem Abschluss immer steigen" }
 explanation:
   correct: "Handlungen abzuschließen ist Ausführung. Verbesserung wird nur bewiesen, wenn sich Kennzahlen unter Livebedingungen dem Ziel annähern."
   wrong:
-    a: "Der Abschluss von Aktivitäten ist keine Ergebnisbewegung."
-    c: "Ziele ohne Belege zu erhöhen verbirgt Versagen."
-    d: "Ergebnisse für Konsumenten sind der Punkt des Modells."
+    b: "Ergebnisse für Konsumenten sind der Punkt des Modells."
+    c: "Der Abschluss von Aktivitäten ist keine Ergebnisbewegung."
+    d: "Ziele ohne Belege zu erhöhen verbirgt Versagen."

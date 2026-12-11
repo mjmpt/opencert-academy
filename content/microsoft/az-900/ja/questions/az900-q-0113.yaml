@@ -4,13 +4,13 @@ lang: ja
 scenario: "Webフロントエンドは、バックグラウンドワーカーの完了を待たずに、そこに注文ジョブを引き渡す必要があります。"
 question: "どのストレージサービスが適合しますか。"
 options:
-  - { id: a, text: "Azure Disks" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "アーカイブ層Blob" }
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queues" }
+  - { id: c, text: "アーカイブ層Blob" }
+  - { id: d, text: "Azure Disks" }
 explanation:
   correct: "Queue Storageはメッセージを保持し、コンポーネントが非同期で作業できるようにします。"
   wrong:
-    a: "VM用ブロックストレージです。"
-    b: "ファイル共有です。"
-    d: "オフラインストレージです。"
+    a: "ファイル共有です。"
+    c: "オフラインストレージです。"
+    d: "VM用ブロックストレージです。"

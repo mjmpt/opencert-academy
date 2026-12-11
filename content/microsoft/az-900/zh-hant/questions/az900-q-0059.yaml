@@ -6,14 +6,14 @@ scenario: >
 question: >
   哪一項 Azure 服務接收並處理所有這三個要求？
 options:
-  - { id: a, text: "Azure Resource Manager" }
-  - { id: b, text: "Azure Monitor" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Azure Resource Manager" }
+  - { id: d, text: "Azure Monitor" }
 explanation:
   correct: >
     Azure Resource Manager 是 Azure 的部署與管理層。入口網站、PowerShell、CLI、REST API 和範本全都會將其要求傳送給它，因此無論使用哪種工具，結果與存取檢查都是一致的。
   wrong:
-    b: Azure Monitor 收集計量與記錄，它不處理部署要求。
-    c: Domain Services 提供受管理的網域功能，而非資源部署。
-    d: Service Health 回報 Azure 事故，它不處理要求。
+    a: Service Health 回報 Azure 事故，它不處理要求。
+    b: Domain Services 提供受管理的網域功能，而非資源部署。
+    d: Azure Monitor 收集計量與記錄，它不處理部署要求。

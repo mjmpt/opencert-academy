@@ -3,7 +3,7 @@ id: sscp-l-3.1
 exam: isc2-sscp
 lang: es
 title: "Gestión de riesgos: evaluación, tratamiento y aceptación"
-summary: "['La gestión de riesgos identifica amenazas y vulnerabilidades y después las clasifica por probabilidad e impacto.', 'Las opciones de tratamiento son mitigación, transferencia, evitación y aceptación, elegidas por riesgo.', 'La clasificación cualitativa conviene a juicios, mientras las estimaciones cuantitativas apoyan decisiones de costo.', 'El riesgo residual tras el tratamiento necesita una persona responsable nombrada y revisión periódica.', 'Los registros de riesgos mantienen amenazas, controles, responsables y fechas de revisión en un registro vivo.']"
+summary: "La gestión de riesgos identifica amenazas y vulnerabilidades y después las clasifica por probabilidad e impacto. Las opciones de tratamiento son mitigación, transferencia, evitación y aceptación, elegidas por riesgo. La clasificación cualitativa conviene a juicios, mientras las estimaciones cuantitativas apoyan decisiones de costo. El riesgo residual tras el tratamiento necesita una persona responsable nombrada y revisión periódica. Los registros de riesgos mantienen amenazas, controles, responsables y fechas de revisión en un registro vivo."
 ---
 
 ## Escenario

@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-6.1]
 lang: en
 title: "802.11 standards and amendments"
-summary: "['n, ac, ax and be correspond to WiFi 4, 5, 6 and 7.', '6E carries ax features into the 6 GHz band.', 'Channel widths grew from bonding to 320 MHz.', 'OFDMA defines ax efficiency for dense cells.', 'Client capability limits usable generation features.']"
+summary: "n, ac, ax and be correspond to WiFi 4, 5, 6 and 7. 6E carries ax features into the 6 GHz band. Channel widths grew from bonding to 320 MHz. OFDMA defines ax efficiency for dense cells. Client capability limits usable generation features."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.11/7028/

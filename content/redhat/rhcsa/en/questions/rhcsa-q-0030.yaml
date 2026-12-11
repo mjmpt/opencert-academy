@@ -10,20 +10,20 @@ lang: en
 scenario: "A repaired system must boot to multi-user at every start. The candidate types the systemctl verb phrase for the persistent default."
 question: "Type the set-default command form that sets multi-user as default: ____"
 options:
-  - { id: a, text: "set-default multi-user.target" }
-  - { id: b, text: "isolate multi-user.target" }
-  - { id: c, text: "enable multi-user.target" }
-  - { id: d, text: "get-default multi-user.target" }
-answer: [a]
+  - { id: a, text: "enable multi-user.target" }
+  - { id: b, text: "set-default multi-user.target" }
+  - { id: c, text: "get-default multi-user.target" }
+  - { id: d, text: "isolate multi-user.target" }
+answer: [b]
 accept:
   - "set-default multi-user.target"
   - "systemctl set-default multi-user.target"
 explanation:
   correct: "set-default writes the persistent default target symlink. Isolate acts at runtime instead."
   wrong:
-    b: "isolate switches the running system now without changing the boot default."
-    c: "enable applies to units, not targets as a boot default setting in this form."
-    d: "get-default reads the current default rather than setting it."
+    a: "enable applies to units, not targets as a boot default setting in this form."
+    c: "get-default reads the current default rather than setting it."
+    d: "isolate switches the running system now without changing the boot default."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
     title: "systemctl manual page (man7.org)"

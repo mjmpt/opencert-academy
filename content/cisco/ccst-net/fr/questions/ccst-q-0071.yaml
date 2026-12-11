@@ -5,12 +5,12 @@ scenario: "Les utilisateurs signalent que d'excellents mots de passe seuls n'emp
 question: "Quel concept de contrôle est ajouté ?"
 options:
   - { id: a, text: "L'authentification multifacteur avec une seconde classe de preuve" }
-  - { id: b, text: "Des noms d'utilisateur plus longs uniquement" }
-  - { id: c, text: "Des rituels d'expiration de mot de passe plus fréquents" }
+  - { id: b, text: "Des rituels d'expiration de mot de passe plus fréquents" }
+  - { id: c, text: "Des noms d'utilisateur plus longs uniquement" }
   - { id: d, text: "Des comptes de service partagés" }
 explanation:
   correct: "Une seconde classe de facteur telle qu'une application d'authentification ou un jeton limite la valeur d'un mot de passe volé."
   wrong:
-    b: "Les noms d'utilisateur sont des identifiants, pas des classes de preuve secrète supplémentaires."
-    c: "La rotation forcée seule entraîne des habitudes de réutilisation et ne constitue pas un second facteur."
+    b: "La rotation forcée seule entraîne des habitudes de réutilisation et ne constitue pas un second facteur."
+    c: "Les noms d'utilisateur sont des identifiants, pas des classes de preuve secrète supplémentaires."
     d: "Les comptes partagés détruisent la responsabilité individuelle."

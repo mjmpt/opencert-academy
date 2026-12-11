@@ -9,16 +9,16 @@ lang: en
 scenario: "Private subnet instances read and write S3 constantly. Their route table sends the default route through NAT gateways, and NAT processing charges are large."
 question: "Which path removes S3 traffic from NAT processing?"
 options:
-  - { id: a, text: "Add a gateway VPC endpoint for S3 to the private route tables" }
+  - { id: a, text: "Add more NAT gateways in each zone" }
   - { id: b, text: "Add an interface endpoint for S3 in every subnet" }
-  - { id: c, text: "Add more NAT gateways in each zone" }
+  - { id: c, text: "Add a gateway VPC endpoint for S3 to the private route tables" }
   - { id: d, text: "Route S3 traffic through the transit gateway hub" }
-answer: [a]
+answer: [c]
 explanation:
   correct: "A gateway endpoint places S3 traffic on the AWS network through the route table with no endpoint hourly toll and no NAT traversal."
   wrong:
+    a: "More NAT gateways scale the expensive path instead of removing traffic from it."
     b: "Interface endpoints are unnecessary here and add hourly plus processing charges for S3."
-    c: "More NAT gateways scale the expensive path instead of removing traffic from it."
     d: "Hub routing adds transit processing for traffic that should stay on the service path."
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html

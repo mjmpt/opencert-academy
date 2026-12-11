@@ -8,12 +8,12 @@ question: >
 options:
   - { id: a, text: "Azure VPN Gateway avec une connexion de site à site" }
   - { id: b, text: "Azure ExpressRoute" }
-  - { id: c, text: "Le peering de réseaux virtuels" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Le peering de réseaux virtuels" }
 explanation:
   correct: >
     ExpressRoute fournit une connexion privée entre les réseaux locaux et les services cloud Microsoft via un fournisseur de connectivité. Le trafic ne traverse pas l'Internet public.
   wrong:
     a: Un VPN de site à site chiffre le trafic, mais le tunnel emprunte toujours l'Internet public.
-    c: Le peering connecte les réseaux virtuels Azure entre eux, et non un centre de données local à Azure.
-    d: Azure DNS résout les noms. Il ne transporte pas le trafic de la banque.
+    c: Azure DNS résout les noms. Il ne transporte pas le trafic de la banque.
+    d: Le peering connecte les réseaux virtuels Azure entre eux, et non un centre de données local à Azure.

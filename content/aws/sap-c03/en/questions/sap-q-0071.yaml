@@ -9,17 +9,17 @@ lang: en
 scenario: "A VPC design review needs the endpoint type for S3 and DynamoDB that works through route tables without hourly endpoint charges."
 question: "Which endpoint type is inserted by a route table entry and serves Amazon S3 and DynamoDB without hourly endpoint charges?"
 options:
-  - { id: a, text: "Gateway VPC endpoint" }
-  - { id: b, text: "Interface VPC endpoint" }
-  - { id: c, text: "NAT gateway" }
-  - { id: d, text: "Transit gateway attachment" }
-answer: [a]
+  - { id: a, text: "NAT gateway" }
+  - { id: b, text: "Transit gateway attachment" }
+  - { id: c, text: "Interface VPC endpoint" }
+  - { id: d, text: "Gateway VPC endpoint" }
+answer: [d]
 explanation:
   correct: "Gateway endpoints use route table entries for S3 and DynamoDB and carry no per hour endpoint charge pattern of interface endpoints."
   wrong:
-    b: "Interface endpoints create network interfaces with hourly and processing charges."
-    c: "NAT gateways provide egress translation, not service endpoint routing."
-    d: "Transit attachments route between networks, not gateway service paths."
+    a: "NAT gateways provide egress translation, not service endpoint routing."
+    b: "Transit attachments route between networks, not gateway service paths."
+    c: "Interface endpoints create network interfaces with hourly and processing charges."
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints-access.html
     title: "Controlling access to VPC endpoints (Amazon VPC)"

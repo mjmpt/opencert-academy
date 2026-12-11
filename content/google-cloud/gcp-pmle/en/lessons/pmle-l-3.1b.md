@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-3.1]
 lang: en
 title: "Cost, complexity and latency trade offs in model design"
-summary: "['Unit cost at volume beats hourly price comparisons.', 'Minimum replicas set a cost floor.', 'Latency budgets come from the caller shape.', 'Larger machines can lower cost per outcome.', 'Complexity must buy measured quality.']"
+summary: "Unit cost at volume beats hourly price comparisons. Minimum replicas set a cost floor. Latency budgets come from the caller shape. Larger machines can lower cost per outcome. Complexity must buy measured quality."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute

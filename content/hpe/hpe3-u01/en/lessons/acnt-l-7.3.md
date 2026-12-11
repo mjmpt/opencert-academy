@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-7.3]
 lang: en
 title: "Aruba Central as cloud management"
-summary: "['Aruba Central manages Aruba devices from the cloud.', 'Sites and groups organise devices and policy.', 'Configuration, coordination and telemetry flow centrally.', 'User traffic forwards locally at the site.', 'Reachability and entitlements are the preconditions.']"
+summary: "Aruba Central manages Aruba devices from the cloud. Sites and groups organise devices and policy. Configuration, coordination and telemetry flow centrally. User traffic forwards locally at the site. Reachability and entitlements are the preconditions."
 origin: ai-draft
 sources:
   - url: https://developer.arubanetworks.com/new-central/docs/about.md

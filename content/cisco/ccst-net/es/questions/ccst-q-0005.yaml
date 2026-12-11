@@ -4,13 +4,13 @@ lang: es
 scenario: "Una llamada de voz se escucha entrecortada mientras una prueba de velocidad en el navegador informa un throughput de descarga alto. Los tiempos de ping oscilan entre 8 ms y 140 ms."
 question: "¿Qué métrica adicional explica mejor la voz entrecortada?"
 options:
-  - { id: a, text: "Variación del jitter en el retardo" }
+  - { id: a, text: "Throughput mejorado" }
   - { id: b, text: "Mayor ancho de banda del enlace" }
-  - { id: c, text: "Menor tamaño de paquete" }
-  - { id: d, text: "Throughput mejorado" }
+  - { id: c, text: "Variación del jitter en el retardo" }
+  - { id: d, text: "Menor tamaño de paquete" }
 explanation:
   correct: "El retardo oscilante es el jitter, el cual afecta la voz interactiva incluso cuando el throughput masivo sigue siendo alto."
   wrong:
+    a: "La prueba de velocidad ya sugiere que el throughput no es la causa limitante del problema."
     b: "Un ancho de banda alto no explica la variación de tiempos y la prueba ya muestra capacidad."
-    c: "El tamaño de paquete no describe las oscilaciones de tiempo entre paquetes sucesivos."
-    d: "La prueba de velocidad ya sugiere que el throughput no es la causa limitante del problema."
+    d: "El tamaño de paquete no describe las oscilaciones de tiempo entre paquetes sucesivos."

@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "办公室需要在会议室增加信道并提高速率。墙壁很近，客户端支持现代频段。"
 question: "哪种 Wi-Fi 频段策略最适合密集房间？"
 options:
-  - { id: a, text: "5 GHz 或 6 GHz，短距离换容量" }
+  - { id: a, text: "使用电视同轴信道" }
   - { id: b, text: "仅用 2.4 GHz 以求信道最多" }
   - { id: c, text: "禁用 5 GHz 以减少干扰" }
-  - { id: d, text: "使用电视同轴信道" }
+  - { id: d, text: "5 GHz 或 6 GHz，短距离换容量" }
 explanation:
   correct: "更高频段为密集近距离覆盖提供更多信道和更宽容量。"
   wrong:
+    a: "电视信道概念不配置 Wi-Fi 小区。"
     b: "2.4 GHz 尽管范围更远，非重叠信道却很少。"
     c: "禁用更满的频段会去掉房间所需的容量。"
-    d: "电视信道概念不配置 Wi-Fi 小区。"

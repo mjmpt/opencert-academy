@@ -9,16 +9,16 @@ lang: en
 scenario: "A phone is dead at a desk. The switch port serving it shows no link and no PoE indication while neighbouring ports are green."
 question: "Which two first checks follow from the lights? (Choose two.)"
 options:
-  - { id: a, text: "Cable seating and pair condition on the phone drop" }
-  - { id: b, text: "PoE state and power budget for the port" }
-  - { id: c, text: "Web browser certificate validity" }
-  - { id: d, text: "DNS server response time" }
-answer: [a, b]
+  - { id: a, text: "Web browser certificate validity" }
+  - { id: b, text: "DNS server response time" }
+  - { id: c, text: "PoE state and power budget for the port" }
+  - { id: d, text: "Cable seating and pair condition on the phone drop" }
+answer: [c, d]
 explanation:
   correct: "Dark link plus dark PoE points at cable path and power delivery before higher layer services."
   wrong:
-    c: "Browser certificates are irrelevant until link and power exist."
-    d: "DNS timing cannot be tested or blamed while the endpoint has no link."
+    a: "Browser certificates are irrelevant until link and power exist."
+    b: "DNS timing cannot be tested or blamed while the endpoint has no link."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

@@ -6,14 +6,14 @@ scenario: >
 question: >
   세 가지 요청을 모두 수신하고 처리하는 Azure 서비스는 무엇입니까?
 options:
-  - { id: a, text: "Azure Resource Manager" }
-  - { id: b, text: "Azure Monitor" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Azure Resource Manager" }
+  - { id: d, text: "Azure Monitor" }
 explanation:
   correct: >
     Azure Resource Manager는 Azure의 배포 및 관리 계층입니다. 포털, PowerShell, CLI, REST API 및 템플릿 모두 요청을 여기에 보내므로 어떤 도구를 사용하든 결과와 액세스 검사가 일관됩니다.
   wrong:
-    b: Azure Monitor는 메트릭과 로그를 수집합니다. 배포 요청을 처리하지 않습니다.
-    c: Domain Services는 관리형 도메인 기능을 제공하며 리소스를 배포하지 않습니다.
-    d: Service Health는 Azure 인시던트에 대해 보고합니다. 요청을 처리하지 않습니다.
+    a: Service Health는 Azure 인시던트에 대해 보고합니다. 요청을 처리하지 않습니다.
+    b: Domain Services는 관리형 도메인 기능을 제공하며 리소스를 배포하지 않습니다.
+    d: Azure Monitor는 메트릭과 로그를 수집합니다. 배포 요청을 처리하지 않습니다.

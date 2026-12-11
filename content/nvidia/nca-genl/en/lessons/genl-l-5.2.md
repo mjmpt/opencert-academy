@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-5.2]
 lang: en
 title: "Balancing data privacy and the importance of data consent"
-summary: "['Privacy follows personal data through collection, training, indexing, prompting, logging, and deletion.', 'Consent is informed, specific, freely given, and revocable, and it is recorded per purpose.', 'Missing basis means changing the dataset or purpose, not diluting the requirement.', 'De-identification helps with limits, so cleaned text stays sensitive until tested.', 'Deletion must propagate to indexes, caches, backups, and logs with a named owner.']"
+summary: "Privacy follows personal data through collection, training, indexing, prompting, logging, and deletion. Consent is informed, specific, freely given, and revocable, and it is recorded per purpose. Missing basis means changing the dataset or purpose, not diluting the requirement. De-identification helps with limits, so cleaned text stays sensitive until tested. Deletion must propagate to indexes, caches, backups, and logs with a named owner."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/glossary/term/privacy

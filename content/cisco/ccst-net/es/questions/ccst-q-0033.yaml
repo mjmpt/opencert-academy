@@ -4,12 +4,12 @@ lang: es
 scenario: "Una cola de impresión falla para muchos usuarios mientras la navegación web funciona. La página web de la impresora muestra falta de papel después de haberlo recargado."
 question: "¿Qué dos ubicaciones deben comprobarse primero? (Elija dos.)"
 options:
-  - { id: a, text: "Estado del dispositivo de impresión y ruta del papel" }
-  - { id: b, text: "Cola y administrador de impresión (spooler) en el servidor de impresión o en los clientes" }
-  - { id: c, text: "Enrutamiento WAN hacia internet" }
-  - { id: d, text: "Emparejamiento Bluetooth en teléfonos" }
+  - { id: a, text: "Enrutamiento WAN hacia internet" }
+  - { id: b, text: "Estado del dispositivo de impresión y ruta del papel" }
+  - { id: c, text: "Emparejamiento Bluetooth en teléfonos" }
+  - { id: d, text: "Cola y administrador de impresión (spooler) en el servidor de impresión o en los clientes" }
 explanation:
   correct: "La disponibilidad del dispositivo y las colas del administrador de impresión son las dos etapas específicas de la impresora donde ocurren dichos fallos."
   wrong:
-    c: "El enrutamiento hacia internet queda descartado por la navegación funcional y no controla la impresión local."
-    d: "El emparejamiento Bluetooth de teléfonos no afecta los trabajos de impresión en red."
+    a: "El enrutamiento hacia internet queda descartado por la navegación funcional y no controla la impresión local."
+    c: "El emparejamiento Bluetooth de teléfonos no afecta los trabajos de impresión en red."

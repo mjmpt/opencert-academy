@@ -7,14 +7,14 @@ question: >
   Quelles sont les deux options de méthode de connexion sans mot de passe (passwordless) ? Choisissez deux réponses.
 options:
   - { id: a, text: "Windows Hello for Business" }
-  - { id: b, text: "Les clés de sécurité FIDO2" }
-  - { id: c, text: "Un mot de passe plus long qui change tous les 30 jours" }
-  - { id: d, text: "La réinitialisation de mot de passe en libre-service (Self-service password reset)" }
-  - { id: e, text: "Les questions de sécurité" }
+  - { id: b, text: "Les questions de sécurité" }
+  - { id: c, text: "La réinitialisation de mot de passe en libre-service (Self-service password reset)" }
+  - { id: d, text: "Un mot de passe plus long qui change tous les 30 jours" }
+  - { id: e, text: "Les clés de sécurité FIDO2" }
 explanation:
   correct: >
     Les méthodes sans mot de passe remplacent le mot de passe par quelque chose que l'utilisateur possède, tel qu'un appareil ou une clé de sécurité, combiné à une biométrie ou un code PIN. Windows Hello for Business et les clés de sécurité FIDO2 sont toutes deux des options sans mot de passe dans Microsoft Entra ID.
   wrong:
-    c: Un mot de passe plus long reste un mot de passe et peut toujours faire l'objet de phishing.
-    d: La réinitialisation de mot de passe en libre-service aide les utilisateurs à changer un mot de passe. Elle ne le supprime pas.
-    e: Les questions de sécurité sont un facteur de connaissance faible, et non une méthode de connexion sans mot de passe.
+    b: Les questions de sécurité sont un facteur de connaissance faible, et non une méthode de connexion sans mot de passe.
+    c: La réinitialisation de mot de passe en libre-service aide les utilisateurs à changer un mot de passe. Elle ne le supprime pas.
+    d: Un mot de passe plus long reste un mot de passe et peut toujours faire l'objet de phishing.

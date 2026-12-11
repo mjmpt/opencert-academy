@@ -10,16 +10,16 @@ scenario: "A shop till talks to a card terminal in the same building without usi
 question: "How should the two scopes be named?"
 options:
   - { id: a, text: "Shop traffic is LAN traffic and warehouse traffic crosses a WAN path" }
-  - { id: b, text: "Both are PAN traffic" }
-  - { id: c, text: "Both are MAN traffic only" }
-  - { id: d, text: "Shop traffic is WAN and warehouse traffic is PAN" }
+  - { id: b, text: "Both are MAN traffic only" }
+  - { id: c, text: "Shop traffic is WAN and warehouse traffic is PAN" }
+  - { id: d, text: "Both are PAN traffic" }
 answer: [a]
 explanation:
   correct: "One building under one administration is a LAN, while cross town provider or VPN reach is WAN scope."
   wrong:
-    b: "PAN covers metres around one person, not shop systems."
-    c: "MAN spans a city network service and does not name the in shop LAN."
-    d: "The scopes are reversed in that option."
+    b: "MAN spans a city network service and does not name the in shop LAN."
+    c: "The scopes are reversed in that option."
+    d: "PAN covers metres around one person, not shop systems."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc894.txt
     title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"

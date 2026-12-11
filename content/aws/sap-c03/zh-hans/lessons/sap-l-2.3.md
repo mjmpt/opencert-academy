@@ -3,7 +3,7 @@ id: sap-l-2.3
 exam: sap-c03
 lang: zh-hans
 title: "用 AWS Organizations 与 Control Tower 落地多账户治理"
-summary: "['AWS Organizations 把账户置于受 SCP 治理的 OU 下分组。', 'Control Tower 自动化落地基线护栏和基线配置。', '预防控制拒绝，检测控制报告漂移。', '账户供应必须自动应用日志、身份和标签。', '管理账户是组织中最敏感的账户。']"
+summary: "AWS Organizations 把账户置于受 SCP 治理的 OU 下分组。 Control Tower 自动化落地基线护栏和基线配置。 预防控制拒绝，检测控制报告漂移。 账户供应必须自动应用日志、身份和标签。 管理账户是组织中最敏感的账户。"
 ---
 
 ## 场景

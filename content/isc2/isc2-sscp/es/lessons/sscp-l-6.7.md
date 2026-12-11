@@ -3,7 +3,7 @@ id: sscp-l-6.7
 exam: isc2-sscp
 lang: es
 title: "Seguridad y monitorización de dispositivos del Internet de las Cosas"
-summary: "['El inventario IoT identifica dispositivos, responsables, flujos de datos y vías de actualización antes de fijar controles.', 'Los valores por defecto débiles, el firmware sin parche y las dependencias en la nube crean los principales riesgos IoT.', 'La segmentación confina los dispositivos limitados a rutas estrechas sin alcanzabilidad general de red.', 'La monitorización vigila el comportamiento porque muchos endpoints IoT no pueden ejecutar agentes.', 'La responsabilidad de ciclo de vida cubre comprobaciones de adquisición, cambios de credenciales, actualizaciones y eliminación.']"
+summary: "El inventario IoT identifica dispositivos, responsables, flujos de datos y vías de actualización antes de fijar controles. Los valores por defecto débiles, el firmware sin parche y las dependencias en la nube crean los principales riesgos IoT. La segmentación confina los dispositivos limitados a rutas estrechas sin alcanzabilidad general de red. La monitorización vigila el comportamiento porque muchos endpoints IoT no pueden ejecutar agentes. La responsabilidad de ciclo de vida cubre comprobaciones de adquisición, cambios de credenciales, actualizaciones y eliminación."
 ---
 
 ## Escenario

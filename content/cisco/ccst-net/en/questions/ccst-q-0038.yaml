@@ -9,17 +9,17 @@ lang: en
 scenario: "An engineer asks for a port fault report. The site contact can only say the light looks funny."
 question: "Which report gives the engineer actionable evidence?"
 options:
-  - { id: a, text: "Device model, port label, colour, pattern, and timing with a straight on photo" }
-  - { id: b, text: "The switch closet is messy" }
-  - { id: c, text: "The network feels slow" }
-  - { id: d, text: "All lights seem mostly okay" }
-answer: [a]
+  - { id: a, text: "All lights seem mostly okay" }
+  - { id: b, text: "The network feels slow" }
+  - { id: c, text: "The switch closet is messy" }
+  - { id: d, text: "Device model, port label, colour, pattern, and timing with a straight on photo" }
+answer: [d]
 explanation:
   correct: "Named label, colour, pattern, timing, and a legible photo let the engineer map the indication to the model legend."
   wrong:
-    b: "Housekeeping does not describe device state."
-    c: "Feelings are not front panel evidence."
-    d: "Vague reassurance cannot support remote diagnosis."
+    a: "Vague reassurance cannot support remote diagnosis."
+    b: "Feelings are not front panel evidence."
+    c: "Housekeeping does not describe device state."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

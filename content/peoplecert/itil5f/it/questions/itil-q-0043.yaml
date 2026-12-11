@@ -5,12 +5,12 @@ scenario: "Un service desk misura la prima risposta in minuti e celebra la veloc
 question: "Quali principi dovrebbero correggere l'insieme di misure?"
 options:
   - { id: a, text: "Concentrarsi sul valore e progredire iterativamente con feedback, giudicati dagli esiti del cliente e dal feedback invece che dalla sola velocità interna" }
-  - { id: b, text: "Ottimizzare e automatizzare tutto ciò che il desk tocca" }
-  - { id: c, text: "Solo collaborare e promuovere la visibilità" }
-  - { id: d, text: "Mantenere semplice misurando un solo numero" }
+  - { id: b, text: "Solo collaborare e promuovere la visibilità" }
+  - { id: c, text: "Mantenere semplice misurando un solo numero" }
+  - { id: d, text: "Ottimizzare e automatizzare tutto ciò che il desk tocca" }
 explanation:
   correct: "Concentrarsi sul valore ricentra sugli esiti del consumatore. Il feedback iterativo con i clienti espone i contatti ripetuti che le metriche di velocità nascondono."
   wrong:
-    b: "L'automazione senza focus sul valore produce solo comportamenti sbagliati più veloci."
-    c: "La collaborazione aiuta, ma la correzione della misurazione viene dal focus sul valore e dai cicli di feedback."
-    d: "Un solo numero semplice che misura la cosa sbagliata è semplicità dannosa."
+    b: "La collaborazione aiuta, ma la correzione della misurazione viene dal focus sul valore e dai cicli di feedback."
+    c: "Un solo numero semplice che misura la cosa sbagliata è semplicità dannosa."
+    d: "L'automazione senza focus sul valore produce solo comportamenti sbagliati più veloci."

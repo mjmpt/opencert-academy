@@ -15,20 +15,20 @@ scenario: >
 question: >
   Which service meets these needs?
 options:
-  - { id: a, text: "Azure File Sync with cloud tiering" }
-  - { id: b, text: "AzCopy run once from each campus" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Azure Storage Explorer" }
-answer: [a]
+  - { id: a, text: "Azure Storage Explorer" }
+  - { id: b, text: "Azure Data Box" }
+  - { id: c, text: "AzCopy run once from each campus" }
+  - { id: d, text: "Azure File Sync with cloud tiering" }
+answer: [d]
 explanation:
   correct: >
     Azure File Sync keeps Windows file servers in sync with an Azure file share.
     Cloud tiering keeps frequently used files on the local server and leaves the
     rest only in Azure, while users keep the familiar server.
   wrong:
-    b: AzCopy copies data, but a one-time copy does not keep three servers in sync.
-    c: Data Box ships data offline once. It does not keep servers in sync afterwards.
-    d: Storage Explorer is a graphical tool for managing storage. It does not sync file servers.
+    a: Storage Explorer is a graphical tool for managing storage. It does not sync file servers.
+    b: Data Box ships data offline once. It does not keep servers in sync afterwards.
+    c: AzCopy copies data, but a one-time copy does not keep three servers in sync.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction
     title: What is Azure File Sync? (Microsoft Learn)

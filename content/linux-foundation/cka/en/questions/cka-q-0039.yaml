@@ -10,19 +10,19 @@ lang: en
 scenario: "HTTP readiness must poll path ready on port 8080 every five seconds."
 question: "Type the readinessProbe httpGet port field core value: ____"
 options:
-  - { id: a, text: "port: 8080" }
-  - { id: b, text: "path: /ready" }
-  - { id: c, text: "periodSeconds: 5" }
-  - { id: d, text: "httpGet: ready" }
-answer: [a]
+  - { id: a, text: "httpGet: ready" }
+  - { id: b, text: "periodSeconds: 5" }
+  - { id: c, text: "path: /ready" }
+  - { id: d, text: "port: 8080" }
+answer: [d]
 accept:
   - "port: 8080"
 explanation:
   correct: "httpGet port names the container port the readiness HTTP check dials, here 8080 paired with the path in full specs."
   wrong:
-    b: "path is the URL path field paired beside port in complete probe blocks."
-    c: "periodSeconds controls interval rather than the probed port."
-    d: "httpGet value is a mapping, not the bare word ready."
+    a: "httpGet value is a mapping, not the bare word ready."
+    b: "periodSeconds controls interval rather than the probed port."
+    c: "path is the URL path field paired beside port in complete probe blocks."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"

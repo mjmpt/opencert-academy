@@ -4,13 +4,13 @@ lang: id
 scenario: "Sebuah tim diberitahu bahwa aplikasi function baru mereka adalah \"serverless\"."
 question: "Apa arti dari hal tersebut?"
 options:
-  - { id: a, text: "Kode berjalan tanpa server sama sekali" }
-  - { id: b, text: "Kode harus berjalan secara lokal" }
-  - { id: c, text: "Penyedia mengelola server dan penskalaan, dan Anda ditagih untuk eksekusi" }
-  - { id: d, text: "Aplikasi tidak dapat berskala" }
+  - { id: a, text: "Aplikasi tidak dapat berskala" }
+  - { id: b, text: "Kode berjalan tanpa server sama sekali" }
+  - { id: c, text: "Kode harus berjalan secara lokal" }
+  - { id: d, text: "Penyedia mengelola server dan penskalaan, dan Anda ditagih untuk eksekusi" }
 explanation:
   correct: "Dalam komputasi serverless, penyedia menjalankan dan menskalakan infrastruktur; Anda berfokus pada kode."
   wrong:
-    a: "Server tetap ada; penyedia yang mengelolanya."
-    b: "Tidak terkait."
-    d: "Serverless menskalakan secara otomatis."
+    a: "Serverless menskalakan secara otomatis."
+    b: "Server tetap ada; penyedia yang mengelolanya."
+    c: "Tidak terkait."

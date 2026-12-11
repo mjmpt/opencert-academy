@@ -11,18 +11,18 @@ scenario: "Cluster events must be ordered chronologically for an incident timeli
 question: "Type the kubectl event listing continuation sorting by creation time core: ____"
 options:
   - { id: a, text: "--sort-by=.metadata.creationTimestamp" }
-  - { id: b, text: "--sort-by=creation" }
+  - { id: b, text: "--timeline" }
   - { id: c, text: "--order=time" }
-  - { id: d, text: "--timeline" }
+  - { id: d, text: "--sort-by=creation" }
 answer: [a]
 accept:
   - "--sort-by=.metadata.creationTimestamp"
 explanation:
   correct: "kubectl get events --sort-by=.metadata.creationTimestamp produces the chronological incident timeline."
   wrong:
-    b: "--sort-by=creation targets a nonexistent field path here."
+    b: "--timeline is not a kubectl get events flag."
     c: "--order=time is not the events sorting flag form."
-    d: "--timeline is not a kubectl get events flag."
+    d: "--sort-by=creation targets a nonexistent field path here."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
     title: "Debugging Clusters (Kubernetes)"

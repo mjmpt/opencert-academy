@@ -5,12 +5,12 @@ scenario: "Un incidente che coinvolge un nuovo fornitore viola due contratti. La
 question: "Quale miglioramento di governance affronta la causa alla radice?"
 options:
   - { id: a, text: "Aggiungere più dashboard" }
-  - { id: b, text: "Definire in anticipo strutture di governance, diritti decisionali, percorsi di escalation e soglie, usando gli asset organizzativi di processo" }
+  - { id: b, text: "Rimuovere il coinvolgimento dei fornitori dalle decisioni" }
   - { id: c, text: "Formare il personale a essere più coraggioso" }
-  - { id: d, text: "Rimuovere il coinvolgimento dei fornitori dalle decisioni" }
+  - { id: d, text: "Definire in anticipo strutture di governance, diritti decisionali, percorsi di escalation e soglie, usando gli asset organizzativi di processo" }
 explanation:
   correct: "Il fallimento è progettazione di governance mancante: chi decide, quando le questioni escalano e a quali soglie. Dashboard e coraggio non sostituiscono i diritti decisionali."
   wrong:
     a: "La visibilità senza diritti decisionali lascia tutti informati e nessuno responsabile."
+    b: "L'input dei fornitori è necessario. La governance assegna come le decisioni vincolano tutte le parti."
     c: "Il coraggio individuale è inaffidabile. I percorsi di escalation rendono l'escalation procedura normale."
-    d: "L'input dei fornitori è necessario. La governance assegna come le decisioni vincolano tutte le parti."

@@ -12,8 +12,8 @@ question: "Type the standard containerd CRI socket path: ____"
 options:
   - { id: a, text: "/run/containerd/containerd.sock" }
   - { id: b, text: "/var/run/docker.sock" }
-  - { id: c, text: "/run/crio/crio.sock" }
-  - { id: d, text: "/etc/kubernetes/kubelet.conf" }
+  - { id: c, text: "/etc/kubernetes/kubelet.conf" }
+  - { id: d, text: "/run/crio/crio.sock" }
 answer: [a]
 accept:
   - "/run/containerd/containerd.sock"
@@ -21,8 +21,8 @@ explanation:
   correct: "containerd exposes its CRI socket at /run/containerd/containerd.sock by default."
   wrong:
     b: "docker.sock is the legacy Docker daemon socket, not the containerd CRI endpoint here."
-    c: "crio.sock belongs to CRI-O runtime installations."
-    d: "kubelet.conf is a kubelet configuration file path, not a runtime socket."
+    c: "kubelet.conf is a kubelet configuration file path, not a runtime socket."
+    d: "crio.sock belongs to CRI-O runtime installations."
 sources:
   - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
     title: "Cluster Networking (Kubernetes)"

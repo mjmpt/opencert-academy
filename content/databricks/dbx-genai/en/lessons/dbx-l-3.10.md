@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.10]
 lang: en
 title: "Selecting the best model from experiment metrics"
-summary: "['Model selection from experiments is threshold filtering over a metric panel.', 'Safety, format, and latency contracts are hard lines for many applications.', 'Quality leadership decides only among candidates that pass hard lines.', 'Fair comparison requires identical inputs and configurations.', 'The selection record names deciding metrics for future revisiting.']"
+summary: "Model selection from experiments is threshold filtering over a metric panel. Safety, format, and latency contracts are hard lines for many applications. Quality leadership decides only among candidates that pass hard lines. Fair comparison requires identical inputs and configurations. The selection record names deciding metrics for future revisiting."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/

@@ -9,17 +9,17 @@ lang: en
 scenario: "An iPhone reaches office email on cellular data but fails on office Wi-Fi. Android phones on the same Wi-Fi work."
 question: "Which scope conclusion is best?"
 options:
-  - { id: a, text: "Fault follows the iPhone wireless profile or client settings" }
-  - { id: b, text: "Office servers are down" }
-  - { id: c, text: "All mobile devices lack support" }
-  - { id: d, text: "Cellular proves Wi-Fi is healthy" }
-answer: [a]
+  - { id: a, text: "All mobile devices lack support" }
+  - { id: b, text: "Fault follows the iPhone wireless profile or client settings" }
+  - { id: c, text: "Cellular proves Wi-Fi is healthy" }
+  - { id: d, text: "Office servers are down" }
+answer: [b]
 explanation:
   correct: "Other clients working on the same Wi-Fi isolates the fault to this device profile, certificates, private address handling, or settings."
   wrong:
-    b: "Server health is proven by other clients reaching services."
-    c: "Android success on the same network contradicts a blanket claim."
-    d: "Cellular bypasses office Wi-Fi and proves nothing about its health for this client."
+    a: "Android success on the same network contradicts a blanket claim."
+    c: "Cellular bypasses office Wi-Fi and proves nothing about its health for this client."
+    d: "Server health is proven by other clients reaching services."
 sources:
   - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
     title: "ipconfig (Windows Commands)"

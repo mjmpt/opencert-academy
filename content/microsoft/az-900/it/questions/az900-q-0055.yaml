@@ -8,16 +8,16 @@ scenario: >
 question: >
   Qual è la spiegazione di questa differenza?
 options:
-  - { id: a, text: "Geografia: i prezzi per lo stesso servizio possono variare tra le aree geografiche" }
-  - { id: b, text: "Il calcolatore dei prezzi aggiunge un margine casuale a ogni stima" }
+  - { id: a, text: "Il calcolatore dei prezzi aggiunge un margine casuale a ogni stima" }
+  - { id: b, text: "I gruppi di risorse in alcune aree geografiche prevedono una tariffa mensile" }
   - { id: c, text: "Un'area geografica addebita il traffico dati in entrata e l'altra no" }
-  - { id: d, text: "I gruppi di risorse in alcune aree geografiche prevedono una tariffa mensile" }
+  - { id: d, text: "Geografia: i prezzi per lo stesso servizio possono variare tra le aree geografiche" }
 explanation:
   correct: >
     La geografia è uno dei fattori che influiscono sui costi. Energia, manodopera,
     tasse e domanda differiscono tra le località, quindi la stessa risorsa può
     costare di più in un'area geografica rispetto a un'altra.
   wrong:
-    b: Il calcolatore utilizza prezzi pubblicati. Non aggiunge margini casuali.
+    a: Il calcolatore utilizza prezzi pubblicati. Non aggiunge margini casuali.
+    b: I gruppi di risorse sono contenitori gratuiti in ogni area geografica.
     c: Il trasferimento dei dati in entrata è generalmente gratuito in tutte le aree geografiche.
-    d: I gruppi di risorse sono contenitori gratuiti in ogni area geografica.

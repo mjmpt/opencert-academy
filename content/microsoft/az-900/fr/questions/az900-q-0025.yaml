@@ -6,14 +6,14 @@ scenario: >
 question: >
   Que l'équipe doit-elle ajouter ?
 options:
-  - { id: a, text: "Un point de terminaison privé (private endpoint) pour la base de données dans le réseau virtuel" }
-  - { id: b, text: "Une adresse IP publique sur chaque machine virtuelle" }
+  - { id: a, text: "Une adresse IP publique sur chaque machine virtuelle" }
+  - { id: b, text: "Un deuxième réseau virtuel avec peering" }
   - { id: c, text: "Azure DNS" }
-  - { id: d, text: "Un deuxième réseau virtuel avec peering" }
+  - { id: d, text: "Un point de terminaison privé (private endpoint) pour la base de données dans le réseau virtuel" }
 explanation:
   correct: >
     Un point de terminaison privé attribue à la base de données une adresse IP privée à l'intérieur du réseau virtuel via Azure Private Link. Le trafic reste sur le réseau Microsoft et l'accès public peut être désactivé.
   wrong:
-    b: Des adresses IP publiques sur les machines virtuelles ajouteraient une exposition à Internet, ce qui est l'exact opposé de l'exigence.
+    a: Des adresses IP publiques sur les machines virtuelles ajouteraient une exposition à Internet, ce qui est l'exact opposé de l'exigence.
+    b: Le peering connecte deux réseaux virtuels. Il ne donne pas à une base de données PaaS une adresse privée.
     c: Azure DNS héberge des zones DNS ; il ne crée pas de chemin privé vers la base de données.
-    d: Le peering connecte deux réseaux virtuels. Il ne donne pas à une base de données PaaS une adresse privée.

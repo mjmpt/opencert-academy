@@ -4,13 +4,13 @@ lang: es
 scenario: "El enrutamiento híbrido falla cuando se adjunta el primer transit gateway porque la red local y dos VPC usan rangos solapados de direcciones privadas."
 question: "¿Cuál es el remedio correcto?"
 options:
-  - { id: a, text: "Activar una MTU mayor en el transit gateway para permitir solapes" }
-  - { id: b, text: "Renumerar un lado a una asignación CIDR planeada sin solapes antes de construir rutas de peering o transit" }
-  - { id: c, text: "Enrutar los rangos solapados mediante un balanceador público" }
+  - { id: a, text: "Enrutar los rangos solapados mediante un balanceador público" }
+  - { id: b, text: "Activar una MTU mayor en el transit gateway para permitir solapes" }
+  - { id: c, text: "Renumerar un lado a una asignación CIDR planeada sin solapes antes de construir rutas de peering o transit" }
   - { id: d, text: "Ignorar solapes porque NAT los traducirá automáticamente" }
 explanation:
   correct: "Los routers no pueden distinguir prefijos idénticos en redes distintas, así que la planificación CIDR sin solapes debe preceder los adjuntos híbridos."
   wrong:
-    a: "La MTU afecta el tamaño de paquetes, no la ambigüedad de prefijos."
-    c: "El balanceo público no repara solapes de enrutamiento privado entre redes."
+    a: "El balanceo público no repara solapes de enrutamiento privado entre redes."
+    b: "La MTU afecta el tamaño de paquetes, no la ambigüedad de prefijos."
     d: "La traducción NAT para rutas híbridas VPC enrutadas no es automática y no resuelve el rechazo de adjuntos."

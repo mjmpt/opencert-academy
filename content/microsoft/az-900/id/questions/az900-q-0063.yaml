@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang manajer meminta definisi satu baris tentang komputasi awan untuk slide dewan direksi."
 question: "Definisi mana yang paling akurat?"
 options:
-  - { id: a, text: "Menghosting server di rak kolokasi sewaan" }
-  - { id: b, text: "Perangkat lunak apa pun yang dijual sebagai lisensi tahunan" }
-  - { id: c, text: "Menyediakan layanan komputasi seperti server, penyimpanan, database, dan jaringan melalui internet, yang dibayar sesuai penggunaan" }
-  - { id: d, text: "Menjalankan mesin virtual di hypervisor Anda sendiri" }
+  - { id: a, text: "Menyediakan layanan komputasi seperti server, penyimpanan, database, dan jaringan melalui internet, yang dibayar sesuai penggunaan" }
+  - { id: b, text: "Menghosting server di rak kolokasi sewaan" }
+  - { id: c, text: "Menjalankan mesin virtual di hypervisor Anda sendiri" }
+  - { id: d, text: "Perangkat lunak apa pun yang dijual sebagai lisensi tahunan" }
 explanation:
   correct: "Komputasi awan adalah penyediaan layanan komputasi melalui internet, biasanya dengan penetapan harga berbasis konsumsi."
   wrong:
-    a: "Pelanggan tetap membeli dan menjalankan perangkat keras."
-    b: "Model lisensi, bukan penyediaan komputasi."
-    d: "Itu adalah virtualisasi lokal."
+    b: "Pelanggan tetap membeli dan menjalankan perangkat keras."
+    c: "Itu adalah virtualisasi lokal."
+    d: "Model lisensi, bukan penyediaan komputasi."

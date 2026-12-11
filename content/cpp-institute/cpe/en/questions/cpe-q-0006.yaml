@@ -9,16 +9,16 @@ lang: en
 scenario: "A programmer wants to initialize a char variable with the letter A."
 question: "Which declaration is valid in C++?"
 options:
-  - { id: a, text: "char grade = \"A\";" }
+  - { id: a, text: "void grade = 'A';" }
   - { id: b, text: "char grade = 'A';" }
-  - { id: c, text: "void grade = 'A';" }
+  - { id: c, text: "char grade = \"A\";" }
   - { id: d, text: "char grade = true;" }
 answer: [b]
 explanation:
   correct: "Single quotes 'A' create a char literal, which initializes a char variable directly."
   wrong:
-    a: "\"A\" in double quotes is a string literal (const char[2]), which cannot initialize a single char."
-    c: "You cannot declare a variable of type void."
+    a: "You cannot declare a variable of type void."
+    c: "\"A\" in double quotes is a string literal (const char[2]), which cannot initialize a single char."
     d: "true is a bool literal (value 1), not the letter 'A'."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp

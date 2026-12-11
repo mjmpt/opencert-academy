@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Ex-terceiros mantiveram acesso funcional semanas depois de sair, porque as contas foram criadas manualmente por conta da AWS. A liderança quer uma única ação de desprovisionamento para remover o acesso em todo lugar."
 question: "Qual projeto oferece controle central de acesso humano?"
 options:
-  - { id: a, text: "IAM Identity Center, conectado ao provedor de identidade corporativo, com conjuntos de permissões por conta e função" }
-  - { id: b, text: "Um usuário do IAM por pessoa, em cada conta, auditado trimestralmente" }
-  - { id: c, text: "Chaves compartilhadas de administrador guardadas num cofre da equipe, com logs de retirada" }
-  - { id: d, text: "Credenciais do usuário root distribuídas aos líderes das equipes" }
+  - { id: a, text: "Credenciais do usuário root distribuídas aos líderes das equipes" }
+  - { id: b, text: "IAM Identity Center, conectado ao provedor de identidade corporativo, com conjuntos de permissões por conta e função" }
+  - { id: c, text: "Um usuário do IAM por pessoa, em cada conta, auditado trimestralmente" }
+  - { id: d, text: "Chaves compartilhadas de administrador guardadas num cofre da equipe, com logs de retirada" }
 explanation:
   correct: "A federação pelo Identity Center autentica uma vez pelo provedor e concede sessões de conjunto de permissões por conta, então desativar a identidade no provedor remove o acesso centralmente."
   wrong:
-    b: "Usuários manuais por conta recriam o atraso de desprovisionamento descrito."
-    c: "Logs de retirada do cofre não impedem o abuso enquanto uma chave está retirada."
-    d: "Distribuir o root é o oposto do privilégio mínimo e da atribuição."
+    a: "Distribuir o root é o oposto do privilégio mínimo e da atribuição."
+    c: "Usuários manuais por conta recriam o atraso de desprovisionamento descrito."
+    d: "Logs de retirada do cofre não impedem o abuso enquanto uma chave está retirada."

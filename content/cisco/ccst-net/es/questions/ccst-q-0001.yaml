@@ -4,13 +4,13 @@ lang: es
 scenario: "Una computadora portátil en 192.168.10.40 debe comunicarse con un servidor en 192.168.10.25 en la misma LAN de la oficina. El switch reenvía el tráfico correctamente."
 question: "¿En qué capa reenvía tramas el switch entre estos hosts?"
 options:
-  - { id: a, text: "Capa 2 usando direcciones MAC" }
-  - { id: b, text: "Capa 3 usando tablas de enrutamiento IP" }
-  - { id: c, text: "Capa 4 usando puertos TCP" }
-  - { id: d, text: "Capa 7 usando encabezados HTTP" }
+  - { id: a, text: "Capa 4 usando puertos TCP" }
+  - { id: b, text: "Capa 2 usando direcciones MAC" }
+  - { id: c, text: "Capa 7 usando encabezados HTTP" }
+  - { id: d, text: "Capa 3 usando tablas de enrutamiento IP" }
 explanation:
   correct: "Los switches reenvían tramas Ethernet dentro de una misma LAN utilizando direcciones MAC aprendidas en la capa de Enlace de Datos."
   wrong:
-    b: "El enrutamiento de Capa 3 decide entre redes, mientras que la entrega en la misma subred requiere reenvío de tramas dentro de la LAN."
-    c: "Los puertos TCP identifican procesos en los hosts y no son utilizados por un switch puro para reenviar tramas."
-    d: "Los encabezados HTTP pertenecen a la capa de Aplicación y los switches no los inspeccionan para reenviar tramas."
+    a: "Los puertos TCP identifican procesos en los hosts y no son utilizados por un switch puro para reenviar tramas."
+    c: "Los encabezados HTTP pertenecen a la capa de Aplicación y los switches no los inspeccionan para reenviar tramas."
+    d: "El enrutamiento de Capa 3 decide entre redes, mientras que la entrega en la misma subred requiere reenvío de tramas dentro de la LAN."

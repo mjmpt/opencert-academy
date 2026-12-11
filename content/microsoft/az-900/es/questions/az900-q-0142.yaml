@@ -4,13 +4,13 @@ lang: es
 scenario: "Un equipo quiere estimar el costo mensual de un App Service y una SQL Database planificados antes de desplegarlos."
 question: "¿Qué herramienta encaja?"
 options:
-  - { id: a, text: "El análisis de costos" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Service Health" }
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Service Health" }
+  - { id: c, text: "El análisis de costos" }
   - { id: d, text: "La calculadora de precios de Azure" }
 explanation:
   correct: "La calculadora de precios estima los costos de los servicios que planea usar."
   wrong:
-    a: "Muestra los costos reales después del despliegue."
-    b: "Recomendaciones para recursos existentes."
-    c: "Estado de la plataforma."
+    a: "Recomendaciones para recursos existentes."
+    b: "Estado de la plataforma."
+    c: "Muestra los costos reales después del despliegue."

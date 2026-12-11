@@ -13,19 +13,19 @@ scenario: >
 question: >
   Which cloud service type fits best?
 options:
-  - { id: a, text: "Infrastructure as a service (IaaS)" }
-  - { id: b, text: "Platform as a service (PaaS)" }
-  - { id: c, text: "Software as a service (SaaS)" }
-  - { id: d, text: "A private cloud" }
-answer: [c]
+  - { id: a, text: "Platform as a service (PaaS)" }
+  - { id: b, text: "A private cloud" }
+  - { id: c, text: "Infrastructure as a service (IaaS)" }
+  - { id: d, text: "Software as a service (SaaS)" }
+answer: [d]
 explanation:
   correct: >
     SaaS delivers a finished application, such as Microsoft 365 email and
     meetings, that users sign in to. The provider runs everything else.
   wrong:
-    a: IaaS would mean installing and patching mail servers on VMs, which the team cannot do.
-    b: PaaS is for running your own code on a managed platform, not for buying finished email.
-    d: A private cloud is a deployment model, and it would need the most in-house management.
+    a: PaaS is for running your own code on a managed platform, not for buying finished email.
+    b: A private cloud is a deployment model, and it would need the most in-house management.
+    c: IaaS would mean installing and patching mail servers on VMs, which the team cannot do.
 
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/

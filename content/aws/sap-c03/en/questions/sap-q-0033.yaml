@@ -9,17 +9,17 @@ lang: en
 scenario: "Twenty application instances must mount one shared POSIX file system with file locking for a document workflow. Whole object APIs would require rewriting the application."
 question: "Which storage interface matches the requirement?"
 options:
-  - { id: a, text: "Amazon S3 objects accessed by key" }
+  - { id: a, text: "Amazon EFS mounted by all instances over NFS" }
   - { id: b, text: "A single EBS volume attached to every instance" }
-  - { id: c, text: "Amazon EFS mounted by all instances over NFS" }
-  - { id: d, text: "Instance store disks synchronized by a nightly script" }
-answer: [c]
+  - { id: c, text: "Instance store disks synchronized by a nightly script" }
+  - { id: d, text: "Amazon S3 objects accessed by key" }
+answer: [a]
 explanation:
   correct: "EFS provides shared file semantics over NFS for many concurrent mounts, matching POSIX style locking and sharing needs."
   wrong:
-    a: "Object storage lacks native POSIX file locking and directory semantics for this workflow."
     b: "An EBS volume attaches to one instance at a time and cannot be shared this way."
-    d: "Script synchronization of ephemeral disks is fragile and loses locking guarantees."
+    c: "Script synchronization of ephemeral disks is fragile and loses locking guarantees."
+    d: "Object storage lacks native POSIX file locking and directory semantics for this workflow."
 sources:
   - url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
     title: "What is Amazon Elastic File System (AWS)"

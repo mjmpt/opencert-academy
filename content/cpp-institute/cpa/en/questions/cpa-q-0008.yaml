@@ -9,16 +9,16 @@ lang: en
 scenario: "A fee label chooses between two values from one stock test."
 question: "What fee is stored by this code when stock is 6?\n\n```cpp\nint stock = 6;\nint fee = stock >= 10 ? 2 : 5;\n```"
 options:
-  - { id: a, text: "2" }
+  - { id: a, text: "7" }
   - { id: b, text: "5" }
-  - { id: c, text: "7" }
+  - { id: c, text: "2" }
   - { id: d, text: "0" }
 answer: [b]
 explanation:
   correct: "The condition is false, so the third operand value 5 is the result of the conditional."
   wrong:
-    a: "2 is the true branch value, but stock>=10 is false at stock 6, so the false branch is selected."
-    c: "7 would add the two branch values, but a conditional selects exactly one branch value."
+    a: "7 would add the two branch values, but a conditional selects exactly one branch value."
+    c: "2 is the true branch value, but stock>=10 is false at stock 6, so the false branch is selected."
     d: "0 is not either branch value and no branch produces it."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/conditional-operator-q

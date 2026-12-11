@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Einrichtungsanbieter gewährt einem Kunden Zugang zu Buchungssystemen, übergibt gedruckte Ausweise an der Rezeption und führt Schulungen für Standortpersonal durch. Eine prüfende Person muss jedes Element einstufen."
 question: "Welche Einstufung ist korrekt?"
 options:
-  - { id: a, text: "Alle drei sind interne Werkzeuge ohne Servicebedeutung" }
-  - { id: b, text: "Zugang zu Ressourcen, Transfer von Waren und Servicehandlungen sind die drei Interaktionstypen, die ein Serviceangebot verbinden kann" }
-  - { id: c, text: "Schulung liegt per Definition außerhalb jedes Serviceangebots" }
-  - { id: d, text: "Gedruckte Ausweise sind der Service selbst" }
+  - { id: a, text: "Schulung liegt per Definition außerhalb jedes Serviceangebots" }
+  - { id: b, text: "Gedruckte Ausweise sind der Service selbst" }
+  - { id: c, text: "Alle drei sind interne Werkzeuge ohne Servicebedeutung" }
+  - { id: d, text: "Zugang zu Ressourcen, Transfer von Waren und Servicehandlungen sind die drei Interaktionstypen, die ein Serviceangebot verbinden kann" }
 explanation:
   correct: "Serviceinteraktionen verbinden Servicehandlungen, den Transfer von Waren und den Zugang zu Ressourcen. Das Szenario enthält je eine davon."
   wrong:
-    a: "Jedes Element nimmt an der Servicebeziehung teil. Keines ist bedeutungslos."
-    c: "Schulung ist eine Servicehandlung, wenn sie Teil dessen ist, was der Anbieter für den Konsumenten tut."
-    d: "Ein Ausweis ist eine Ware, die während der Interaktion übertragen wird. Der Service ist der ermöglichte Wert und nicht die Karte."
+    a: "Schulung ist eine Servicehandlung, wenn sie Teil dessen ist, was der Anbieter für den Konsumenten tut."
+    b: "Ein Ausweis ist eine Ware, die während der Interaktion übertragen wird. Der Service ist der ermöglichte Wert und nicht die Karte."
+    c: "Jedes Element nimmt an der Servicebeziehung teil. Keines ist bedeutungslos."

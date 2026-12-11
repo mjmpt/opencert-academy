@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "从办公网络外部登录时必须要求进行 MFA，而从内部登录则不需要。"
 question: "哪项功能可以做出此决策？"
 options:
-  - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Resource Health" }
-  - { id: c, text: "Conditional Access" }
-  - { id: d, text: "存储防火墙" }
+  - { id: a, text: "Conditional Access" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "存储防火墙" }
+  - { id: d, text: "Resource Health" }
 explanation:
   correct: "Conditional Access 使用位置等信号来要求进行 MFA 或阻止访问。"
   wrong:
-    a: "用于管理资源。"
-    b: "用于资源状态。"
-    d: "用于保护存储。"
+    b: "用于管理资源。"
+    c: "用于保护存储。"
+    d: "用于资源状态。"

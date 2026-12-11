@@ -4,13 +4,13 @@ lang: fr
 scenario: "Le panneau avant d'un commutateur affiche PWR vert fixe et SYS vert fixe. Un port occupé est complètement éteint et le PC connecté n'indique aucune liaison."
 question: "Qu'indiquent ces indices combinés ?"
 options:
-  - { id: a, text: "L'alimentation et le système sont sains tandis que le chemin de ce port n'a pas de liaison" }
-  - { id: b, text: "L'ensemble du commutateur a échoué au POST" }
-  - { id: c, text: "Les paramètres IP du PC sont erronés" }
-  - { id: d, text: "Le commutateur est encore en train de démarrer" }
+  - { id: a, text: "L'ensemble du commutateur a échoué au POST" }
+  - { id: b, text: "Les paramètres IP du PC sont erronés" }
+  - { id: c, text: "Le commutateur est encore en train de démarrer" }
+  - { id: d, text: "L'alimentation et le système sont sains tandis que le chemin de ce port n'a pas de liaison" }
 explanation:
   correct: "Les voyants d'alimentation et système fixes innocentent l'équipement, tandis qu'un port éteint aux deux extrémités localise la panne au cordon, au câblage ou au chemin du port."
   wrong:
-    b: "Un voyant système vert fixe suit un démarrage réussi sur les modèles courants."
-    c: "Les paramètres IP ne peuvent pas être jugés tant qu'aucune liaison n'existe."
-    d: "La fin du démarrage est indiquée par l'état système fixe décrit."
+    a: "Un voyant système vert fixe suit un démarrage réussi sur les modèles courants."
+    b: "Les paramètres IP ne peuvent pas être jugés tant qu'aucune liaison n'existe."
+    c: "La fin du démarrage est indiquée par l'état système fixe décrit."

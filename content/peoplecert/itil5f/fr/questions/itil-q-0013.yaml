@@ -5,13 +5,13 @@ lang: fr
 scenario: "Une revue de service distingue ce que le fournisseur a produit (des rapports émis) de ce que l'organisation a gagné (des décisions plus rapides). Le deuxième élément doit être nommé dans le modèle."
 question: "Tapez le terme qui désigne le résultat que le consommateur gagne grâce au service : ____"
 options:
-  - { id: a, text: "Output" }
-  - { id: b, text: "Warranty" }
-  - { id: c, text: "Outcome" }
+  - { id: a, text: "Outcome" }
+  - { id: b, text: "Output" }
+  - { id: c, text: "Warranty" }
   - { id: d, text: "Utility" }
 explanation:
   correct: "Un résultat est l'effet vécu par le consommateur, distinct des extrants produits en chemin."
   wrong:
-    a: "Les extrants sont des livrables d'activité, comme des rapports émis. Le résultat gagné est l'outcome."
-    b: "La garantie est l'assurance de performance. Elle ne nomme pas le résultat du consommateur."
+    b: "Les extrants sont des livrables d'activité, comme des rapports émis. Le résultat gagné est l'outcome."
+    c: "La garantie est l'assurance de performance. Elle ne nomme pas le résultat du consommateur."
     d: "L'utilité décrit l'adéquation à l'objectif. Le terme du résultat vécu est l'outcome."

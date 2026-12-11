@@ -16,9 +16,9 @@ question: >
   Which approach is the architect describing?
 options:
   - { id: a, text: "Defense in depth" }
-  - { id: b, text: "The shared responsibility model" }
+  - { id: b, text: "Single sign-on" }
   - { id: c, text: "The consumption-based model" }
-  - { id: d, text: "Single sign-on" }
+  - { id: d, text: "The shared responsibility model" }
 answer: [a]
 explanation:
   correct: >
@@ -26,9 +26,9 @@ explanation:
     compute, application and data, so that if one layer is breached the next one
     still protects the data.
   wrong:
-    b: The shared responsibility model splits duties between Microsoft and the customer. It is not a layered security design.
+    b: Single sign-on is one identity feature, not a layered design.
     c: The consumption-based model is about paying for what you use.
-    d: Single sign-on is one identity feature, not a layered design.
+    d: The shared responsibility model splits duties between Microsoft and the customer. It is not a layered security design.
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/8-describe-defense-depth
     title: "Describe Azure identity, access, and security (Microsoft Learn training module)"

@@ -3,7 +3,7 @@ id: sap-l-4.2
 exam: sap-c03
 lang: ja
 title: "災害復旧アーキテクチャの設計：RTO、RPO、4 つの DR 戦略"
-summary: "['RTO はダウンタイムを制限し、RPO はデータ損失を制限します。', '安い戦略はより低い稼働コストと引き換えに長い復旧をトレードオフします。', 'Pilot Light、Warm Standby、Active-Active がコストスペクトルを形成します。', '遅延測定が正直な RPO を設定します。', 'テストされていない DR は仮定された DR であり、全く DR ではありません。']"
+summary: "RTO はダウンタイムを制限し、RPO はデータ損失を制限します。 安い戦略はより低い稼働コストと引き換えに長い復旧をトレードオフします。 Pilot Light、Warm Standby、Active-Active がコストスペクトルを形成します。 遅延測定が正直な RPO を設定します。 テストされていない DR は仮定された DR であり、全く DR ではありません。"
 ---
 ## シナリオ
 

@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un appel au support Windows nécessite la preuve du réseau Wi-Fi rejoint, de la bande, du canal et du signal."
 question: "Complétez le blanc avec la commande Windows affichant le détail de l'interface sans fil : ____"
 options:
-  - { id: a, text: "netsh wlan show interfaces" }
+  - { id: a, text: "nslookup" }
   - { id: b, text: "ipconfig" }
-  - { id: c, text: "arp -a" }
-  - { id: d, text: "nslookup" }
+  - { id: c, text: "netsh wlan show interfaces" }
+  - { id: d, text: "arp -a" }
 explanation:
   correct: "netsh wlan show interfaces signale le réseau connecté, la bande, le canal, le signal et les débits."
   wrong:
+    a: "nslookup interroge les serveurs DNS."
     b: "ipconfig affiche les adresses et passerelles plutôt que les détails radio sans fil."
-    c: "arp -a liste les correspondances d'adresses des voisins."
-    d: "nslookup interroge les serveurs DNS."
+    d: "arp -a liste les correspondances d'adresses des voisins."

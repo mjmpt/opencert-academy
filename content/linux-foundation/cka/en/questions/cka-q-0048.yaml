@@ -11,16 +11,16 @@ scenario: "New pods on one node cannot reach pods on other nodes, while same nod
 question: "Which layer is most implicated?"
 options:
   - { id: a, text: "Service selectors" }
-  - { id: b, text: "CNI programming of cross node pod networking" }
-  - { id: c, text: "CoreDNS records for Services" }
-  - { id: d, text: "Ingress path rules" }
-answer: [b]
+  - { id: b, text: "CoreDNS records for Services" }
+  - { id: c, text: "Ingress path rules" }
+  - { id: d, text: "CNI programming of cross node pod networking" }
+answer: [d]
 explanation:
   correct: "Cross node pod IP failure with local success localises to CNI routing or overlay programming."
   wrong:
     a: "Selectors affect Service endpoints, not direct pod IP reachability."
-    c: "DNS resolves names after IP networking exists."
-    d: "Ingress operates at external HTTP edge beyond pod fabric."
+    b: "DNS resolves names after IP networking exists."
+    c: "Ingress operates at external HTTP edge beyond pod fabric."
 sources:
   - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
     title: "Cluster Networking (Kubernetes)"

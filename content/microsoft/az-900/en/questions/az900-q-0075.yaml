@@ -9,17 +9,17 @@ lang: en
 scenario: "A ticketing site's traffic grows tenfold on the day concert tickets go on sale."
 question: "Which cloud benefit handles this?"
 options:
-  - { id: a, text: "Predictability of cost" }
-  - { id: b, text: "Governance" }
-  - { id: c, text: "Manageability" }
-  - { id: d, text: "Scalability" }
-answer: [d]
+  - { id: a, text: "Governance" }
+  - { id: b, text: "Manageability" }
+  - { id: c, text: "Scalability" }
+  - { id: d, text: "Predictability of cost" }
+answer: [c]
 explanation:
   correct: "Scalability adds or removes resources to match demand."
   wrong:
-    a: "Not about handling load."
-    b: "About rules and compliance."
-    c: "About how resources are managed."
+    a: "About rules and compliance."
+    b: "About how resources are managed."
+    d: "Not about handling load."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/
     title: "Describe the benefits of using cloud services (Microsoft Learn training module)"

@@ -7,13 +7,13 @@ question: >
   哪一項服務提供此功能？
 options:
   - { id: a, text: "Microsoft Defender 雲端安全中心 (Microsoft Defender for Cloud)" }
-  - { id: b, text: "Azure 建議 (Azure Advisor)" }
-  - { id: c, text: "Azure 服務健康狀態 (Azure Service Health)" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Microsoft Purview" }
+  - { id: c, text: "Azure 建議 (Azure Advisor)" }
+  - { id: d, text: "Azure 服務健康狀態 (Azure Service Health)" }
 explanation:
   correct: >
     Defender 雲端安全中心評估安全性狀態、提供附帶建議事項的安全分數，並保護 Azure、內部部署以及 AWS 與 Google Cloud 等其他雲端中的工作負載。
   wrong:
-    b: Advisor 提供建議事項 (包含部分安全性建議)，但它涵蓋 Azure 資源且沒有多雲安全分數。
-    c: 服務健康狀態回報 Azure incident 與維護，而非您的安全性狀態。
-    d: Purview 管轄與保護資料 (例如分類與資料外洩防護)，而非工作負載安全性狀態。
+    b: Purview 管轄與保護資料 (例如分類與資料外洩防護)，而非工作負載安全性狀態。
+    c: Advisor 提供建議事項 (包含部分安全性建議)，但它涵蓋 Azure 資源且沒有多雲安全分數。
+    d: 服務健康狀態回報 Azure incident 與維護，而非您的安全性狀態。

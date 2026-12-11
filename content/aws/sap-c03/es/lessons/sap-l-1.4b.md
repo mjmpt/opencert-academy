@@ -3,7 +3,7 @@ id: sap-l-1.4b
 exam: sap-c03
 lang: es
 title: "Diseño seguro de red: segmentación, balanceo de carga y DNS"
-summary: "['Los security groups referencian grupos; las NACL filtran subredes en orden.', 'ALB enruta HTTP con inteligencia; NLB reenvía TCP y UDP a escala.', 'Las rutas de pruebas de carga y comprobaciones de estado deben reflejar la condición real de preparación de la aplicación.', 'El enrutamiento de conmutación solo ayuda cuando los valores TTL permiten mover clientes rápido.', 'La administración pertenece tras acceso de sesión administrado, no tras puertos abiertos.']"
+summary: "Los security groups referencian grupos; las NACL filtran subredes en orden. ALB enruta HTTP con inteligencia; NLB reenvía TCP y UDP a escala. Las rutas de pruebas de carga y comprobaciones de estado deben reflejar la condición real de preparación de la aplicación. El enrutamiento de conmutación solo ayuda cuando los valores TTL permiten mover clientes rápido. La administración pertenece tras acceso de sesión administrado, no tras puertos abiertos."
 ---
 
 ## Escenario

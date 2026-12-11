@@ -5,12 +5,12 @@ scenario: "A liderança de suporte quer verificações amostrais de qualidade em
 question: "Qual prática operacional detecta esta classe de falha?"
 options:
   - { id: a, text: "Armazenar as saídas do modelo com a versão do serviço, amostrar as saídas quanto à precisão, acompanhar as taxas de rejeição por tipo de documento, e alarmar sobre movimentação" }
-  - { id: b, text: "Partir do princípio de que serviços gerenciados nunca mudam de comportamento" }
-  - { id: c, text: "Excluir as saídas brutas depois de cada relatório, para economizar armazenamento" }
-  - { id: d, text: "Revisar as saídas apenas durante a auditoria anual" }
+  - { id: b, text: "Excluir as saídas brutas depois de cada relatório, para economizar armazenamento" }
+  - { id: c, text: "Revisar as saídas apenas durante a auditoria anual" }
+  - { id: d, text: "Partir do princípio de que serviços gerenciados nunca mudam de comportamento" }
 explanation:
   correct: "O armazenamento versionado de saídas, mais métricas amostradas de qualidade por classe de entrada, torna a degradação silenciosa visível dentro do ciclo operacional."
   wrong:
-    b: "Mudanças de serviço gerenciado e de entrada mudam as saídas, então operar com base em premissas perde as falhas."
-    c: "Excluir as saídas remove a evidência necessária para detectar e reprocessar regressões de qualidade."
-    d: "A revisão anual é muito mais lenta do que a falha descrita."
+    b: "Excluir as saídas remove a evidência necessária para detectar e reprocessar regressões de qualidade."
+    c: "A revisão anual é muito mais lenta do que a falha descrita."
+    d: "Mudanças de serviço gerenciado e de entrada mudam as saídas, então operar com base em premissas perde as falhas."

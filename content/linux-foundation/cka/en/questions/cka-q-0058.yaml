@@ -10,16 +10,16 @@ lang: en
 scenario: "Application teams must attach routes to a shared platform entry point declared by the platform team."
 question: "Which Gateway API resource declares listeners and hostnames for that entry point?"
 options:
-  - { id: a, text: "HTTPRoute with parentRefs only" }
-  - { id: b, text: "Gateway attached to a GatewayClass with listeners" }
-  - { id: c, text: "Ingress class annotation on Services" }
+  - { id: a, text: "Ingress class annotation on Services" }
+  - { id: b, text: "HTTPRoute with parentRefs only" }
+  - { id: c, text: "Gateway attached to a GatewayClass with listeners" }
   - { id: d, text: "ReferenceGrant permission object" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Gateways define listeners, ports, protocols, and hostnames implementations programme, shared across attached routes."
   wrong:
-    a: "HTTPRoutes attach to Gateways rather than declaring entry listeners."
-    c: "Ingress annotations belong to the older Ingress model."
+    a: "Ingress annotations belong to the older Ingress model."
+    b: "HTTPRoutes attach to Gateways rather than declaring entry listeners."
     d: "ReferenceGrants permit references but declare no listeners."
 sources:
   - url: https://gateway-api.sigs.k8s.io/

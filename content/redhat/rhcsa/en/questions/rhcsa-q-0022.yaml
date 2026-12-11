@@ -10,17 +10,17 @@ lang: en
 scenario: "An application is installed system-wide. A second user cannot find it in their session."
 question: "What scope fact explains this?"
 options:
-  - { id: a, text: "Applications are per-user always" }
-  - { id: b, text: "The install went to the system installation while the second user expects a user installation, or the reverse scope mismatch needs checking with flatpak list --all" }
-  - { id: c, text: "Flatpak applications cannot be shared" }
-  - { id: d, text: "The second user needs a reboot" }
-answer: [b]
+  - { id: a, text: "The second user needs a reboot" }
+  - { id: b, text: "Applications are per-user always" }
+  - { id: c, text: "The install went to the system installation while the second user expects a user installation, or the reverse scope mismatch needs checking with flatpak list --all" }
+  - { id: d, text: "Flatpak applications cannot be shared" }
+answer: [c]
 explanation:
   correct: "Scope decides visibility: system installs serve all users, user installs serve one. Listing all installations names which scope holds the app."
   wrong:
-    a: "System installations exist precisely to serve every user."
-    c: "Sharing works within the correct scope."
-    d: "Reboots do not change installation scope."
+    a: "Reboots do not change installation scope."
+    b: "System installations exist precisely to serve every user."
+    d: "Sharing works within the correct scope."
 sources:
   - url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
     title: "RHCSA exam EX200 (Red Hat)"

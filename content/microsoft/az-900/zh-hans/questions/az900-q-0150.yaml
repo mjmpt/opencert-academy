@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "某 Owner 尝试删除带有 CanNotDelete 锁的资源组。"
 question: "会发生什么？"
 options:
-  - { id: a, text: "Owner 可以绕过锁" }
-  - { id: b, text: "该组将在 7 天后被删除" }
-  - { id: c, text: "仅删除没有标记的资源" }
-  - { id: d, text: "删除操作会失败，直到有权限的人员移除该锁" }
+  - { id: a, text: "仅删除没有标记的资源" }
+  - { id: b, text: "删除操作会失败，直到有权限的人员移除该锁" }
+  - { id: c, text: "该组将在 7 天后被删除" }
+  - { id: d, text: "Owner 可以绕过锁" }
 explanation:
   correct: "锁适用于所有用户（包括 Owner），必须先将其移除。"
   wrong:
-    a: "锁适用于每个人。"
-    b: "没有这种延迟。"
-    c: "锁的工作方式并非如此。"
+    a: "锁的工作方式并非如此。"
+    c: "没有这种延迟。"
+    d: "锁适用于每个人。"

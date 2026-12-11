@@ -9,17 +9,17 @@ lang: en
 scenario: "Developers must never be able to touch production resources."
 question: "Which boundary helps separate access most clearly?"
 options:
-  - { id: a, text: "A tag Environment=Prod" }
-  - { id: b, text: "A larger VM" }
-  - { id: c, text: "A single shared subscription" }
-  - { id: d, text: "Separate subscriptions for production and development, with different role assignments" }
-answer: [d]
+  - { id: a, text: "A larger VM" }
+  - { id: b, text: "A single shared subscription" }
+  - { id: c, text: "Separate subscriptions for production and development, with different role assignments" }
+  - { id: d, text: "A tag Environment=Prod" }
+answer: [c]
 explanation:
   correct: "Subscriptions are an access control boundary as well as a billing boundary."
   wrong:
-    a: "Tags do not restrict access."
-    b: "Unrelated."
-    c: "Mixes both."
+    a: "Unrelated."
+    b: "Mixes both."
+    d: "Tags do not restrict access."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
     title: "What is Azure Resource Manager? (Microsoft Learn)"

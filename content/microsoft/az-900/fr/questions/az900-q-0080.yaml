@@ -5,12 +5,12 @@ scenario: "Un administrateur souhaite déployer et gérer des ressources à part
 question: "Quel est cet avantage du cloud ?"
 options:
   - { id: a, text: "Gérabilité" }
-  - { id: b, text: "Fiabilité" }
+  - { id: b, text: "Évolutivité" }
   - { id: c, text: "Prévisibilité" }
-  - { id: d, text: "Évolutivité" }
+  - { id: d, text: "Fiabilité" }
 explanation:
   correct: "La gérabilité couvre la gestion du cloud (mise à l'échelle, surveillance, modèles) et la gestion dans le cloud (portail, interface CLI, API)."
   wrong:
-    b: "Concerne la récupération après une panne."
+    b: "Concerne la capacité."
     c: "Concerne les prévisions."
-    d: "Concerne la capacité."
+    d: "Concerne la récupération après une panne."

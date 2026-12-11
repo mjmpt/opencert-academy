@@ -10,17 +10,17 @@ lang: en
 scenario: "Volumes provision in the wrong zone and fail attaching to scheduled pods."
 question: "Which binding mode prevents this class of failure?"
 options:
-  - { id: a, text: "Immediate binding for all classes" }
-  - { id: b, text: "WaitForFirstConsumer delaying provisioning until pod placement is known" }
-  - { id: c, text: "Retain reclaim policy on the class" }
-  - { id: d, text: "Manual binding mode selector labels" }
-answer: [b]
+  - { id: a, text: "WaitForFirstConsumer delaying provisioning until pod placement is known" }
+  - { id: b, text: "Immediate binding for all classes" }
+  - { id: c, text: "Manual binding mode selector labels" }
+  - { id: d, text: "Retain reclaim policy on the class" }
+answer: [a]
 explanation:
   correct: "Delayed binding provisions after scheduling selects a zone, avoiding stranded cross zone volumes for zonal drivers."
   wrong:
-    a: "Immediate provisioning is the behaviour causing wrong zone creation."
-    c: "Reclaim governs deletion fate, not placement timing."
-    d: "Selector labels match static volumes and do not delay provisioning."
+    b: "Immediate provisioning is the behaviour causing wrong zone creation."
+    c: "Selector labels match static volumes and do not delay provisioning."
+    d: "Reclaim governs deletion fate, not placement timing."
 sources:
   - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
     title: "Storage Classes (Kubernetes)"

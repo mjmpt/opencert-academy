@@ -8,16 +8,16 @@ scenario: >
 question: >
   Welcher Azure-Dienst empfängt und verarbeitet alle drei Anforderungen?
 options:
-  - { id: a, text: "Azure Resource Manager" }
-  - { id: b, text: "Azure Monitor" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Azure Resource Manager" }
+  - { id: d, text: "Azure Monitor" }
 explanation:
   correct: >
     Azure Resource Manager ist die Bereitstellungs- und Verwaltungsschicht für Azure. Das Portal,
     PowerShell, die CLI, REST-APIs und Vorlagen senden alle ihre Anforderungen dorthin, sodass Ergebnisse
     und Zugriffskontrollen unabhängig vom verwendeten Tool konsistent sind.
   wrong:
-    b: Azure Monitor sammelt Metriken und Protokolle. Es verarbeitet keine Bereitstellungsanforderungen.
-    c: Domain Services bietet verwaltete Domänenfunktionen, keine Ressourcenbereitstellung.
-    d: Service Health berichtet über Azure-Vorfälle. Es verarbeitet keine Anforderungen.
+    a: Service Health berichtet über Azure-Vorfälle. Es verarbeitet keine Anforderungen.
+    b: Domain Services bietet verwaltete Domänenfunktionen, keine Ressourcenbereitstellung.
+    d: Azure Monitor sammelt Metriken und Protokolle. Es verarbeitet keine Bereitstellungsanforderungen.

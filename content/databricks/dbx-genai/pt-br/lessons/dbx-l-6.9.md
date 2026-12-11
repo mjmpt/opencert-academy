@@ -3,7 +3,7 @@ id: dbx-l-6.9
 exam: dbx-genai
 lang: pt-br
 title: "Usar pontuadores personalizados para avaliar agentes e LLMs"
-summary: "['Pontuadores personalizados codificam regras locais que juízes gerais não podem declarar.', 'Traces armazenados tornam a iteração de pontuadores barata e reproduzível.', 'Verificações determinísticas pertencem a pontuadores de código; julgamentos semânticos, a juízes.', 'Versões de pontuadores são artefatos de lançamento que protegem a comparabilidade de pontuações.', 'Amostras revisadas por pessoas ancoram pontuadores novos antes de bloquearem lançamentos.']"
+summary: "Pontuadores personalizados codificam regras locais que juízes gerais não podem declarar. Traces armazenados tornam a iteração de pontuadores barata e reproduzível. Verificações determinísticas pertencem a pontuadores de código; julgamentos semânticos, a juízes. Versões de pontuadores são artefatos de lançamento que protegem a comparabilidade de pontuações. Amostras revisadas por pessoas ancoram pontuadores novos antes de bloquearem lançamentos."
 ---
 ## Cenário
 

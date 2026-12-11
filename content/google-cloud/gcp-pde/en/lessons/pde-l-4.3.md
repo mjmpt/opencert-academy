@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-4.3]
 lang: en
 title: "Sharing data inside the organization: BigQuery sharing, views and secure access"
-summary: "['Referenced sharing keeps ownership and updates with the publisher.', 'Authorised views expose safe columns without base table grants.', 'Listings make shared assets findable, owned, and contracted.', 'Revocation works instantly when subscribers hold references.', 'Minimise what is shared to the shape the question needs.']"
+summary: "Referenced sharing keeps ownership and updates with the publisher. Authorised views expose safe columns without base table grants. Listings make shared assets findable, owned, and contracted. Revocation works instantly when subscribers hold references. Minimise what is shared to the shape the question needs."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/bigquery/docs/analytics-hub-introduction

@@ -5,13 +5,13 @@ scenario: "Ein Startup benötigt 50 Server für einen zweiwöchigen Produkttest 
 question: "Welches Cloud-Merkmal hilft am meisten?"
 options:
   - { id: a, text: "Feste dreijährige Hardware-Leasingverträge" }
-  - { id: b, text: "Schnelle Bereitstellung und Freigabe von Ressourcen bei Bedarf" }
-  - { id: c, text: "Zwingender physischer Zugriff auf das Rechenzentrum" }
+  - { id: b, text: "Zwingender physischer Zugriff auf das Rechenzentrum" }
+  - { id: c, text: "Schnelle Bereitstellung und Freigabe von Ressourcen bei Bedarf" }
   - { id: d, text: "Manuelle Kapazitätsplanung ein Jahr im Voraus" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "In der Cloud können Sie Ressourcen in wenigen Minuten bereitstellen und freigeben, wenn sie nicht mehr benötigt werden."
   wrong:
     a: "Das Gegenteil von kurzfristiger Nutzung."
-    c: "Kein Cloud-Merkmal."
+    b: "Kein Cloud-Merkmal."
     d: "Wird lokal benötigt, nicht in der Cloud."

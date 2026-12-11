@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-2.2]
 lang: en
 title: "Internetwork trust architectures and federation"
-summary: "['Trust architectures decide which external identities a system will accept and under what conditions.', 'Single sign on concentrates convenience and risk in one authenticated session.', 'Federation lets a partner assert identity while the relying service enforces its own authorisation.', 'Trust must be scoped, time limited and revocable, with agreed signals for incidents.', 'Directory synchronisation and guest access need lifecycle control like any other identity path.']"
+summary: "Trust architectures decide which external identities a system will accept and under what conditions. Single sign on concentrates convenience and risk in one authenticated session. Federation lets a partner assert identity while the relying service enforces its own authorisation. Trust must be scoped, time limited and revocable, with agreed signals for incidents. Directory synchronisation and guest access need lifecycle control like any other identity path."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/63/b/final

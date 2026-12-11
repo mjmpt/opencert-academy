@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-4.3]
 lang: en
 title: "SPAN, RSPAN and ERSPAN packet capture configuration"
-summary: "['SPAN copies selected source traffic to a dedicated monitor port.', 'RSPAN carries copies in a reserved VLAN across trunk links.', 'ERSPAN encapsulates copies in GRE across routed networks.', 'Destination capacity and filters decide whether a capture proves absence.', 'Session records must name source, filter, destination and collection window.']"
+summary: "SPAN copies selected source traffic to a dedicated monitor port. RSPAN carries copies in a reserved VLAN across trunk links. ERSPAN encapsulates copies in GRE across routed networks. Destination capacity and filters decide whether a capture proves absence. Session records must name source, filter, destination and collection window."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc3176.txt

@@ -8,16 +8,16 @@ scenario: >
 question: >
   Qual é a forma mais rápida de rodar os comandos?
 options:
-  - { id: a, text: "Azure Cloud Shell no navegador" }
+  - { id: a, text: "Abrir o Azure Advisor" }
   - { id: b, text: "Instalar a Azure CLI no computador emprestado" }
   - { id: c, text: "Criar um modelo do ARM e esperar a próxima janela de implantação" }
-  - { id: d, text: "Abrir o Azure Advisor" }
+  - { id: d, text: "Azure Cloud Shell no navegador" }
 explanation:
   correct: >
     O Azure Cloud Shell é um shell no navegador, já autenticado, com Bash ou
     PowerShell e com a Azure CLI e o Azure PowerShell pré-instalados. Nada é instalado
     na máquina local.
   wrong:
+    a: "O Advisor mostra recomendações. Ele não executa comandos."
     b: "O cenário diz que ela não pode instalar software nesse computador."
     c: "Um modelo implanta recursos. Não é uma forma rápida de rodar um comando pontual."
-    d: "O Advisor mostra recomendações. Ele não executa comandos."

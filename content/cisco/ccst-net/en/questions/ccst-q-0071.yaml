@@ -10,15 +10,15 @@ scenario: "Users report excellent passwords alone no longer stop account takeove
 question: "Which control concept is being added?"
 options:
   - { id: a, text: "Multi factor authentication with a second proof class" }
-  - { id: b, text: "Longer usernames only" }
-  - { id: c, text: "More frequent password expiry rituals" }
+  - { id: b, text: "More frequent password expiry rituals" }
+  - { id: c, text: "Longer usernames only" }
   - { id: d, text: "Shared departmental accounts" }
 answer: [a]
 explanation:
   correct: "A second factor class such as an authenticator app or token limits the value of a stolen password."
   wrong:
-    b: "Usernames are identifiers, not additional secret proof classes."
-    c: "Forced rotation alone drives reuse patterns and is not a second factor."
+    b: "Forced rotation alone drives reuse patterns and is not a second factor."
+    c: "Usernames are identifiers, not additional secret proof classes."
     d: "Shared accounts destroy individual accountability."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8446.txt

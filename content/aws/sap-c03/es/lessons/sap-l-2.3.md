@@ -3,7 +3,7 @@ id: sap-l-2.3
 exam: sap-c03
 lang: es
 title: "Gobernanza multicuenta con AWS Organizations y landing zones con Control Tower"
-summary: "['AWS Organizations agrupa cuentas bajo UO gobernadas por SCP.', 'Control Tower automatiza barandillas y líneas base de landing zone.', 'Los controles preventivos deniegan; los detectivos informan deriva.', 'La creación de cuentas debe aplicar registro, identidad y etiquetas automáticamente.', 'La cuenta de gestión es la cuenta más sensible de la organización.']"
+summary: "AWS Organizations agrupa cuentas bajo UO gobernadas por SCP. Control Tower automatiza barandillas y líneas base de landing zone. Los controles preventivos deniegan; los detectivos informan deriva. La creación de cuentas debe aplicar registro, identidad y etiquetas automáticamente. La cuenta de gestión es la cuenta más sensible de la organización."
 ---
 
 ## Escenario

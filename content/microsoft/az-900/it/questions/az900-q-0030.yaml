@@ -4,13 +4,13 @@ lang: it
 scenario: "Prima di firmare un contratto, un project manager necessita di una stima dei costi mensili per due VM, un account di archiviazione e il traffico in uscita in West Europe. Non è ancora distribuito nulla."
 question: "Quale strumento dovrebbe utilizzare il project manager?"
 options:
-  - { id: a, text: "The Azure pricing calculator" }
-  - { id: b, text: "L'analisi dei costi in Microsoft Cost Management" }
-  - { id: c, text: "Un budget con avvisi" }
-  - { id: d, text: "Azure Advisor" }
+  - { id: a, text: "Un budget con avvisi" }
+  - { id: b, text: "The Azure pricing calculator" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "L'analisi dei costi in Microsoft Cost Management" }
 explanation:
   correct: "Il calcolatore dei prezzi (pricing calculator) stima il costo delle risorse prima che vengano distribuite, utilizzando l'area geografica, il livello e l'utilizzo inseriti dall'utente."
   wrong:
-    b: L'analisi dei costi mostra la spesa per risorse già esistenti. Senza nulla distribuito non c'è nulla da analizzare.
-    c: I budget inviano avvisi sulla spesa effettiva o prevista delle risorse distribuite; non stimano un progetto.
-    d: Advisor fornisce raccomandazioni sulle risorse già in esecuzione.
+    a: I budget inviano avvisi sulla spesa effettiva o prevista delle risorse distribuite; non stimano un progetto.
+    c: Advisor fornisce raccomandazioni sulle risorse già in esecuzione.
+    d: L'analisi dei costi mostra la spesa per risorse già esistenti. Senza nulla distribuito non c'è nulla da analizzare.

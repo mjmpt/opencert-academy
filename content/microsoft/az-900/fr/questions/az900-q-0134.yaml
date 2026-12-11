@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un formateur énumère les trois éléments d'une attribution de rôle Azure."
 question: "Quel ensemble est correct ?"
 options:
-  - { id: a, text: "Région, zone et centre de données" }
-  - { id: b, text: "Balise, verrou et stratégie" }
-  - { id: c, text: "Budget, alerte et prévision" }
+  - { id: a, text: "Balise, verrou et stratégie" }
+  - { id: b, text: "Budget, alerte et prévision" }
+  - { id: c, text: "Région, zone et centre de données" }
   - { id: d, text: "Principal de sécurité, définition de rôle et étendue" }
 explanation:
   correct: "Une attribution de rôle associe qui (principal) à quoi (rôle) et où (étendue)."
   wrong:
-    a: "Infrastructure physique."
-    b: "Outils de gouvernance."
-    c: "Outils de coût."
+    a: "Outils de gouvernance."
+    b: "Outils de coût."
+    c: "Infrastructure physique."

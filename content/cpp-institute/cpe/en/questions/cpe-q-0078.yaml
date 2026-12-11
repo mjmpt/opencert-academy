@@ -11,17 +11,17 @@ scenario: "You need to access a field of a structure inside a std::vector<Record
 question: "Which expression safely checks bounds and throws std::out_of_range if index i is greater than or equal to records.size()?"
 options:
   - { id: a, text: "records.at(i).id" }
-  - { id: b, text: "records[i].id" }
+  - { id: b, text: "records->at(i).id" }
   - { id: c, text: "records.data(i).id" }
-  - { id: d, text: "records->at(i).id" }
+  - { id: d, text: "records[i].id" }
 answer:
   - a
 explanation:
   correct: "std::vector::at(i) performs bounds checking and throws std::out_of_range when i >= records.size(), then .id accesses the member on the returned reference."
   wrong:
-    b: "operator[] does not perform bounds checking; an out-of-range index causes undefined behavior."
+    b: "records is a std::vector object, not a pointer, so -> cannot be used on it."
     c: "std::vector::data() takes no arguments and returns a raw pointer to the underlying array."
-    d: "records is a std::vector object, not a pointer, so -> cannot be used on it."
+    d: "operator[] does not perform bounds checking; an out-of-range index causes undefined behavior."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
     title: "vector class | Microsoft Learn"

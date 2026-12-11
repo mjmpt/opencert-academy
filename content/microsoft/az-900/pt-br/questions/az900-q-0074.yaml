@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma equipe ouve que seu novo function app é \"serverless\"."
 question: "O que isso significa?"
 options:
-  - { id: a, text: "O código roda sem nenhum servidor" }
-  - { id: b, text: "O código precisa rodar no ambiente local" }
-  - { id: c, text: "O provedor gerencia os servidores e a escala, e você é cobrado pela execução" }
-  - { id: d, text: "O app não consegue escalar" }
+  - { id: a, text: "O app não consegue escalar" }
+  - { id: b, text: "O código roda sem nenhum servidor" }
+  - { id: c, text: "O código precisa rodar no ambiente local" }
+  - { id: d, text: "O provedor gerencia os servidores e a escala, e você é cobrado pela execução" }
 explanation:
   correct: "Na computação serverless o provedor opera e escala a infraestrutura; você se concentra no código."
   wrong:
-    a: "Os servidores existem; o provedor os gerencia."
-    b: "Não tem relação."
-    d: "O serverless escala automaticamente."
+    a: "O serverless escala automaticamente."
+    b: "Os servidores existem; o provedor os gerencia."
+    c: "Não tem relação."

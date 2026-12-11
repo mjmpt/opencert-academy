@@ -5,12 +5,12 @@ scenario: "請求書がスキャン画像として到着します。会計担当
 question: "この要件に合うマネージドサービスとパターンはどれですか？"
 options:
   - { id: a, text: "スキャン画像ファイルのセンチメント検出向け Amazon Comprehend" }
-  - { id: b, text: "財務チームが請求書画像からゼロから学習したカスタム SageMaker エンドポイント" }
-  - { id: c, text: "FORMS と TABLES 機能を持つ Amazon Textract analyze-document。出力を保存し、信頼度の低いフィールドをレビューへルーティングする" }
-  - { id: d, text: "請求書スキャン内の顔検出向け Amazon Rekognition" }
+  - { id: b, text: "請求書スキャン内の顔検出向け Amazon Rekognition" }
+  - { id: c, text: "財務チームが請求書画像からゼロから学習したカスタム SageMaker エンドポイント" }
+  - { id: d, text: "FORMS と TABLES 機能を持つ Amazon Textract analyze-document。出力を保存し、信頼度の低いフィールドをレビューへルーティングする" }
 explanation:
   correct: "Textract は文書からキー値ペアと表を抽出します。信頼度でルーティングされるレビューキューにより、モデルを構築せずに不確かなフィールドを扱えます。"
   wrong:
     a: "Comprehend はテキストセンチメントとエンティティを分析しますが、スキャン文書レイアウト抽出ではありません。"
-    b: "マネージド文書抽出サービスがタスクに合う場合、カスタムモデル学習は不要です。"
-    d: "Rekognition は画像と動画シーンを分析しますが、フォームフィールドや請求書表ではありません。"
+    b: "Rekognition は画像と動画シーンを分析しますが、フォームフィールドや請求書表ではありません。"
+    c: "マネージド文書抽出サービスがタスクに合う場合、カスタムモデル学習は不要です。"

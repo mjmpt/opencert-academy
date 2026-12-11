@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une entreprise souhaite un service cloud pour stocker les utilisateurs et les groupes et les connecter à Microsoft 365 et aux applications SaaS."
 question: "Quel service convient ?"
 options:
-  - { id: a, text: "Microsoft Entra ID" }
+  - { id: a, text: "Azure Policy" }
   - { id: b, text: "Azure Key Vault" }
-  - { id: c, text: "Azure Policy" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Microsoft Entra ID" }
 explanation:
   correct: "Microsoft Entra ID est le service de gestion des identités et des accès dans le cloud de Microsoft."
   wrong:
+    a: "Règles de ressources."
     b: "Stocke les secrets."
-    c: "Règles de ressources."
-    d: "Résolution de noms."
+    c: "Résolution de noms."

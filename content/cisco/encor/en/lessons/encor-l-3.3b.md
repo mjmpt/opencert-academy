@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-3.3]
 lang: en
 title: "Multicast services: RPF checks, PIM, IGMP, SSM, BIDIR and MSDP"
-summary: "['RPF forwarding requires arrival on the interface toward the source.', 'PIM sparse mode builds shared trees at an RP and can switch to source trees.', 'IGMPv3 adds source lists needed by source specific multicast.', 'SSM removes the RP for known source applications.', 'MSDP shares active sources between independent PIM domains.']"
+summary: "RPF forwarding requires arrival on the interface toward the source. PIM sparse mode builds shared trees at an RP and can switch to source trees. IGMPv3 adds source lists needed by source specific multicast. SSM removes the RP for known source applications. MSDP shares active sources between independent PIM domains."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc7761.txt

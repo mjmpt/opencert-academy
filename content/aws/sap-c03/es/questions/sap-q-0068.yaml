@@ -4,13 +4,13 @@ lang: es
 scenario: "Los servidores privados de aplicación necesitan internet saliente solo para parches de sistema operativo y descargas de paquetes. No se pretende acceso alguno a internet en entrada."
 question: "¿Qué dispositivo ofrece esta ruta solo saliente desde subredes privadas?"
 options:
-  - { id: a, text: "Un internet gateway adjunto directo a la tabla de rutas privada" }
-  - { id: b, text: "Un NAT gateway en una subred pública de la misma zona" }
-  - { id: c, text: "Un Gateway Load Balancer en la subred privada" }
-  - { id: d, text: "Una conexión de peering de VPC a una VPC pública" }
+  - { id: a, text: "Una conexión de peering de VPC a una VPC pública" }
+  - { id: b, text: "Un internet gateway adjunto directo a la tabla de rutas privada" }
+  - { id: c, text: "Un NAT gateway en una subred pública de la misma zona" }
+  - { id: d, text: "Un Gateway Load Balancer en la subred privada" }
 explanation:
   correct: "Los NAT gateways traducen conexiones privadas iniciadas en salida a internet y devuelven respuestas, sin exponer el inicio en entrada a las instancias."
   wrong:
-    a: "Una ruta a internet gateway volvería pública la subred, contrario al diseño."
-    c: "Los Gateway Load Balancers insertan appliances y no ofrecen traducción NAT de egress."
-    d: "El peering a una VPC pública por sí solo no ofrece egress controlado a internet."
+    a: "El peering a una VPC pública por sí solo no ofrece egress controlado a internet."
+    b: "Una ruta a internet gateway volvería pública la subred, contrario al diseño."
+    d: "Los Gateway Load Balancers insertan appliances y no ofrecen traducción NAT de egress."

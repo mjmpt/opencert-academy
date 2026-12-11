@@ -4,13 +4,13 @@ lang: it
 scenario: "Una nuova legge sui dati alza il costo di conservare i record dei clienti all'estero. Una revisione del servizio deve classificare questa influenza sulle quattro dimensioni."
 question: "Come si classifica questa influenza?"
 options:
-  - { id: a, text: "Un fattore interno dentro le sole informazioni e tecnologia" }
-  - { id: b, text: "Un fattore esterno politico e legale che può influenzare più dimensioni, inclusi partner, tecnologia e processi" }
-  - { id: c, text: "Una preferenza personale del team di conformità" }
-  - { id: d, text: "Un fattore irrilevante perché i fornitori gestiscono la legge" }
+  - { id: a, text: "Un fattore irrilevante perché i fornitori gestiscono la legge" }
+  - { id: b, text: "Una preferenza personale del team di conformità" }
+  - { id: c, text: "Un fattore interno dentro le sole informazioni e tecnologia" }
+  - { id: d, text: "Un fattore esterno politico e legale che può influenzare più dimensioni, inclusi partner, tecnologia e processi" }
 explanation:
   correct: "I fattori PESTLE sono influenze esterne: politiche, economiche, sociali, tecnologiche, legali e ambientali. Una legge sui dati è legale e si propaga attraverso le dimensioni."
   wrong:
-    a: "I fattori esterni originano fuori dall'organizzazione. Non siedono dentro una dimensione."
-    c: "Le leggi vincolano l'organizzazione e limitano allo stesso modo fornitori e progettazioni."
-    d: "La gestione da parte dei fornitori non rimuove la responsabilità dell'organizzazione per la conformità legale."
+    a: "La gestione da parte dei fornitori non rimuove la responsabilità dell'organizzazione per la conformità legale."
+    b: "Le leggi vincolano l'organizzazione e limitano allo stesso modo fornitori e progettazioni."
+    c: "I fattori esterni originano fuori dall'organizzazione. Non siedono dentro una dimensione."

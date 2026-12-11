@@ -10,17 +10,17 @@ lang: en
 scenario: "A machine is posted for the first time and its master record needs a start date for depreciation."
 question: "How is the capitalization date set at first acquisition posting?"
 options:
-  - { id: a, text: "Manually from the delivery note date regardless of the asset value date" }
-  - { id: b, text: "Automatically, derived from the asset value date" }
-  - { id: c, text: "Copied from the fiscal year variant start date" }
-  - { id: d, text: "Set by the depreciation run at the first period end" }
-answer: [b]
+  - { id: a, text: "Copied from the fiscal year variant start date" }
+  - { id: b, text: "Set by the depreciation run at the first period end" }
+  - { id: c, text: "Automatically, derived from the asset value date" }
+  - { id: d, text: "Manually from the delivery note date regardless of the asset value date" }
+answer: [c]
 explanation:
   correct: "At first acquisition posting the date of asset capitalization is automatically set in the master record, derived from the asset value date."
   wrong:
-    a: "Accountants review the derived date against commissioning reality before saving."
-    c: "Fiscal variants govern period calendars, not individual capitalization dates."
-    d: "Runs calculate amounts from existing dates and do not create the capitalization date."
+    a: "Fiscal variants govern period calendars, not individual capitalization dates."
+    b: "Runs calculate amounts from existing dates and do not create the capitalization date."
+    d: "Accountants review the derived date against commissioning reality before saving."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
     title: "Processing Acquisitions (SAP Learning)"

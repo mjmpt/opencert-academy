@@ -10,17 +10,17 @@ lang: en
 scenario: "Mounting the same NFS share at boot delays startup badly whenever the file server is down."
 question: "Which mechanism avoids boot dependency while keeping access?"
 options:
-  - { id: a, text: "Add nofail and hope" }
-  - { id: b, text: "Use autofs indirect maps so shares mount on first access" }
-  - { id: c, text: "Mount the share manually after every boot by cron" }
-  - { id: d, text: "Raise the boot timeout" }
-answer: [b]
+  - { id: a, text: "Mount the share manually after every boot by cron" }
+  - { id: b, text: "Raise the boot timeout" }
+  - { id: c, text: "Add nofail and hope" }
+  - { id: d, text: "Use autofs indirect maps so shares mount on first access" }
+answer: [d]
 explanation:
   correct: "Autofs mounts on demand and releases when idle, removing boot-time dependence on server availability."
   wrong:
-    a: "nofail skips the mount, leaving the share unavailable rather than on-demand."
-    c: "Cron manual mounts recreate boot dependency with extra machinery."
-    d: "Timeouts extend waiting. They do not remove dependency."
+    a: "Cron manual mounts recreate boot dependency with extra machinery."
+    b: "Timeouts extend waiting. They do not remove dependency."
+    c: "nofail skips the mount, leaving the share unavailable rather than on-demand."
 sources:
   - url: https://man7.org/linux/man-pages/man8/mount.8.html
     title: "mount manual page (man7.org)"

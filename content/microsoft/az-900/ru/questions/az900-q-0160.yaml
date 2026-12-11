@@ -4,13 +4,13 @@ lang: ru
 scenario: "Команда хочет получать персонализированные рекомендации по надежности, безопасности, производительности, стоимости и операционной эффективности."
 question: "Какая служба предоставляет это?"
 options:
-  - { id: a, text: "Azure Service Health" }
+  - { id: a, text: "Azure Advisor" }
   - { id: b, text: "Azure Policy" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: c, text: "Microsoft Purview" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "Advisor дает рекомендации в пяти категориях."
   wrong:
-    a: "Проблемы с платформой."
     b: "Правила."
-    d: "Управление данными."
+    c: "Управление данными."
+    d: "Проблемы с платформой."

@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un utilisateur télécharge un fichier de 100 Mo sur un lien négocié à 100 Mbit/s. La copie prend environ dix secondes en incluant la surcharge protocolaire."
 question: "Quelle métrique décrit la valeur négociée de 100 Mbit/s ?"
 options:
-  - { id: a, text: "La bande passante en tant que capacité maximale" }
-  - { id: b, text: "Le débit réellement atteint" }
-  - { id: c, text: "La latence en millisecondes" }
-  - { id: d, text: "La variation de gigue" }
+  - { id: a, text: "Le débit réellement atteint" }
+  - { id: b, text: "La latence en millisecondes" }
+  - { id: c, text: "La variation de gigue" }
+  - { id: d, text: "La bande passante en tant que capacité maximale" }
 explanation:
   correct: "La vitesse négociée du lien indique sa capacité maximale, c'est-à-dire la bande passante. La vitesse mesurée pendant la copie correspond au débit."
   wrong:
-    b: "Le débit est la vitesse de transfert observée, pas le plafond négocié."
-    c: "La latence est une mesure de temps, pas un débit binaire."
-    d: "La gigue est la variation de délai entre les paquets, pas une vitesse de lien."
+    a: "Le débit est la vitesse de transfert observée, pas le plafond négocié."
+    b: "La latence est une mesure de temps, pas un débit binaire."
+    c: "La gigue est la variation de délai entre les paquets, pas une vitesse de lien."

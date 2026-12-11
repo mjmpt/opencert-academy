@@ -9,17 +9,17 @@ lang: en
 scenario: "An admin needs a general storage account for blobs, files, queues and tables with all redundancy options."
 question: "Which account type is recommended?"
 options:
-  - { id: a, text: "Standard general-purpose v2" }
-  - { id: b, text: "Premium page blobs" }
-  - { id: c, text: "Premium file shares" }
-  - { id: d, text: "Premium block blobs" }
-answer: [a]
+  - { id: a, text: "Premium page blobs" }
+  - { id: b, text: "Standard general-purpose v2" }
+  - { id: c, text: "Premium block blobs" }
+  - { id: d, text: "Premium file shares" }
+answer: [b]
 explanation:
   correct: "Standard general-purpose v2 supports all core storage services and is the usual choice."
   wrong:
-    b: "Page blobs only."
-    c: "Files only."
-    d: "Block blobs only."
+    a: "Page blobs only."
+    c: "Block blobs only."
+    d: "Files only."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview
     title: "Storage account overview (Microsoft Learn)"

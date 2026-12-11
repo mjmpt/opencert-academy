@@ -9,15 +9,15 @@ scenario: >
 question: >
   ¿Cuál es la forma más sencilla de hacerlo posible?
 options:
-  - { id: a, text: "Aplicar una etiqueta como department=sales a cada recurso" }
-  - { id: b, text: "Mover todos los recursos a un único grupo de recursos" }
+  - { id: a, text: "Aplicar un bloqueo ReadOnly por departamento" }
+  - { id: b, text: "Aplicar una etiqueta como department=sales a cada recurso" }
   - { id: c, text: "Crear una región de Azure distinta para cada departamento" }
-  - { id: d, text: "Aplicar un bloqueo ReadOnly por departamento" }
+  - { id: d, text: "Mover todos los recursos a un único grupo de recursos" }
 explanation:
   correct: >
     Las etiquetas son pares de nombre y valor en los recursos. Cost Management puede
     agrupar y filtrar costes por etiqueta, entre grupos de recursos y suscripciones.
   wrong:
-    b: "Un único grupo de recursos mezcla todos los departamentos, lo que complica el desglose."
+    a: "Los bloqueos impiden cambios. No intervienen en los informes de costes."
     c: "Los clientes no pueden crear regiones de Azure."
-    d: "Los bloqueos impiden cambios. No intervienen en los informes de costes."
+    d: "Un único grupo de recursos mezcla todos los departamentos, lo que complica el desglose."

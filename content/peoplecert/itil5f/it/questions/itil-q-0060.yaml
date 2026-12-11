@@ -4,13 +4,13 @@ lang: it
 scenario: "Un servizio migliora la velocità dei ticket dopo un'esplosione di formazione, poi regredisce entro un trimestre perché nessuna misura è stata mantenuta e nessun responsabile ha continuato il lavoro."
 question: "Quale principio di miglioramento spiega la regressione?"
 options:
-  - { id: a, text: "Miglioramento come componente permanente del sistema con responsabili, misure e cadenza, invece di esplosioni annuali" }
-  - { id: b, text: "I progetti producono sempre miglioramento permanente" }
-  - { id: c, text: "Le misure causano regressione" }
+  - { id: a, text: "Le misure causano regressione" }
+  - { id: b, text: "Miglioramento come componente permanente del sistema con responsabili, misure e cadenza, invece di esplosioni annuali" }
+  - { id: c, text: "I progetti producono sempre miglioramento permanente" }
   - { id: d, text: "La formazione esplosiva è il modello, applicato correttamente" }
 explanation:
   correct: "Il miglioramento continuo deve essere incorporato con proprietà e ritmo di revisione. Le esplosioni senza misure e responsabili decadono quando le condizioni cambiano."
   wrong:
-    b: "I progetti finiscono. Senza miglioramento incorporato, i guadagni dipendono dall'attenzione del progetto che è andata altrove."
-    c: "La misurazione espone il decadimento. Non lo causa."
+    a: "La misurazione espone il decadimento. Non lo causa."
+    c: "I progetti finiscono. Senza miglioramento incorporato, i guadagni dipendono dall'attenzione del progetto che è andata altrove."
     d: "Un'esplosione può avviare il cambiamento. Il modello richiede di controllarlo e sostenerlo."

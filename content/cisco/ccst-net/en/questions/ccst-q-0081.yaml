@@ -9,17 +9,17 @@ lang: en
 scenario: "A plan allocates 10.20.0.128/26 for support with usable hosts .129 to .190. Sales already holds 10.20.0.0/25."
 question: "Which verification statement is correct?"
 options:
-  - { id: a, text: "Support block starts at a multiple of 64 and ends before unallocated space beyond .191" }
+  - { id: a, text: "Usable range should include .128 and .191 as hosts" }
   - { id: b, text: "Support block overlaps sales broadcast at .127" }
   - { id: c, text: "Mixing /25 and /26 in one parent is always invalid" }
-  - { id: d, text: "Usable range should include .128 and .191 as hosts" }
-answer: [a]
+  - { id: d, text: "Support block starts at a multiple of 64 and ends before unallocated space beyond .191" }
+answer: [d]
 explanation:
   correct: "A /26 block size of 64 aligns .128 as a network start, with broadcast .191 and usable hosts between them."
   wrong:
+    a: "Network and broadcast addresses are not ordinary usable hosts."
     b: "Sales /25 broadcast is .127, so the /26 begins cleanly after it in this allocation."
     c: "Variable length allocations are valid when boundaries align and ranges do not overlap."
-    d: "Network and broadcast addresses are not ordinary usable hosts."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc1918.txt
     title: "Address Allocation for Private Internets (RFC 1918)"

@@ -3,7 +3,7 @@ id: sap-l-4.2b
 exam: sap-c03
 lang: pt-br
 title: "Implementação de recuperação de desastres: failover de DNS, dados entre Regions e runbooks de recuperação"
-summary: "['O TTL de DNS decide com que rapidez os clientes honram o failover.', 'Verificações de integridade devem sondar a prontidão real, e não a abertura da porta.', 'A promoção sem cerca arrisca dados de cérebro dividido.', 'Runbooks sob controle de mudanças vencem a recuperação improvisada.', 'O retorno à Region primária faz parte do projeto.']"
+summary: "O TTL de DNS decide com que rapidez os clientes honram o failover. Verificações de integridade devem sondar a prontidão real, e não a abertura da porta. A promoção sem cerca arrisca dados de cérebro dividido. Runbooks sob controle de mudanças vencem a recuperação improvisada. O retorno à Region primária faz parte do projeto."
 ---
 
 ## Cenário

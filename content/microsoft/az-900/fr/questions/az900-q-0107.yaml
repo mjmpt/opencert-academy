@@ -3,14 +3,14 @@ exam: az-900
 lang: fr
 scenario: "Un administrateur crée une machine virtuelle dans le portail."
 options:
-  - { id: a, text: "Un disque, une interface réseau et un réseau virtuel (avec sous-réseau), et souvent une adresse IP publique et un groupe de sécurité réseau (NSG)" }
-  - { id: b, text: "Uniquement la machine virtuelle, rien d'autre" }
+  - { id: a, text: "Uniquement la machine virtuelle, rien d'autre" }
+  - { id: b, text: "Un nouveau locataire Entra ID" }
   - { id: c, text: "Un groupe d'administration" }
-  - { id: d, text: "Un nouveau locataire Entra ID" }
+  - { id: d, text: "Un disque, une interface réseau et un réseau virtuel (avec sous-réseau), et souvent une adresse IP publique et un groupe de sécurité réseau (NSG)" }
 question: "Quelles ressources sont généralement créées en même temps ?"
 explanation:
   correct: "Une machine virtuelle nécessite un stockage (disques) et un réseau (carte réseau, réseau virtuel, sous-réseau), ainsi qu'une adresse IP publique et un groupe de sécurité réseau optionnels."
   wrong:
-    b: "Une machine virtuelle nécessite des ressources de support."
+    a: "Une machine virtuelle nécessite des ressources de support."
+    b: "Non créé par machine virtuelle."
     c: "Non créé par machine virtuelle."
-    d: "Non créé par machine virtuelle."

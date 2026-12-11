@@ -5,12 +5,12 @@ scenario: "Um auditor amostra uma conta e pergunta quais recursos estavam public
 question: "Qual serviço, mais agregação central, responde à pergunta ao longo do tempo?"
 options:
   - { id: a, text: "AWS Config, com agregação do histórico na conta de segurança, avaliando regras de criptografia e de acesso público" }
-  - { id: b, text: "Contagens de instâncias EC2 na página inicial do console" }
-  - { id: c, text: "Casos de suporte arquivados durante o trimestre" }
+  - { id: b, text: "Casos de suporte arquivados durante o trimestre" }
+  - { id: c, text: "Contagens de instâncias EC2 na página inicial do console" }
   - { id: d, text: "Nomes de AMI no registro da conta" }
 explanation:
   correct: "O Config registra o histórico de configuração e avalia regras continuamente, e a agregação torna a conta amostrada consultável centralmente."
   wrong:
-    b: "Contagens de instâncias não descrevem o histórico de estado de criptografia ou de exposição."
-    c: "Casos de suporte são correspondência operacional sem relação com a pergunta."
+    b: "Casos de suporte são correspondência operacional sem relação com a pergunta."
+    c: "Contagens de instâncias não descrevem o histórico de estado de criptografia ou de exposição."
     d: "Nomes de AMI não comprovam a configuração de buckets ou volumes ao longo do tempo."

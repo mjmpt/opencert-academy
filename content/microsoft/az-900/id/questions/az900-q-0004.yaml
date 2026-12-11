@@ -6,14 +6,14 @@ scenario: >
 question: >
   Jenis layanan apa yang sesuai dengan persyaratan ini?
 options:
-  - { id: a, text: "Infrastructure as a service, menggunakan virtual machine Windows" }
-  - { id: b, text: "Platform as a service, menggunakan Azure App Service" }
-  - { id: c, text: "Hosting on-premises pada server di kantor agensi" }
-  - { id: d, text: "Infrastructure as a service, menggunakan Azure Virtual Desktop" }
+  - { id: a, text: "Platform as a service, menggunakan Azure App Service" }
+  - { id: b, text: "Infrastructure as a service, menggunakan Azure Virtual Desktop" }
+  - { id: c, text: "Infrastructure as a service, menggunakan virtual machine Windows" }
+  - { id: d, text: "Hosting on-premises pada server di kantor agensi" }
 explanation:
   correct: >
     Platform as a service menjalankan sistem operasi dan runtime untuk Anda. Azure App Service menghosting aplikasi web tanpa pelanggan mengelola OS yang mendasarinya.
   wrong:
-    a: VM adalah IaaS, sehingga para pengembang harus menginstal dan menambal sistem operasi.
-    c: Hosting on-premises menyerahkan setiap lapisan, termasuk OS, kepada agensi.
-    d: Azure Virtual Desktop mengirimkan desktop ke pengguna. Ini bukan cara untuk menghosting aplikasi web.
+    b: Azure Virtual Desktop mengirimkan desktop ke pengguna. Ini bukan cara untuk menghosting aplikasi web.
+    c: VM adalah IaaS, sehingga para pengembang harus menginstal dan menambal sistem operasi.
+    d: Hosting on-premises menyerahkan setiap lapisan, termasuk OS, kepada agensi.

@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-2.1]
 lang: en
 title: "The OSI model layer by layer"
-summary: "['OSI has seven layers from physical bits to application services.', 'Layers 1 to 3 deliver across media, links and networks.', 'Layer 4 adds ports; layers 5 to 7 handle sessions, format and services.', 'Hubs, switches and routers sit at layers 1, 2 and 3.', 'Test from the bottom up and stop at the first failure.']"
+summary: "OSI has seven layers from physical bits to application services. Layers 1 to 3 deliver across media, links and networks. Layer 4 adds ports; layers 5 to 7 handle sessions, format and services. Hubs, switches and routers sit at layers 1, 2 and 3. Test from the bottom up and stop at the first failure."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc791.txt

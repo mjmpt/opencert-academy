@@ -8,13 +8,13 @@ question: >
   哪个定价选项最合适？
 options:
   - { id: a, text: "即用即付 (Pay-as-you-go)" }
-  - { id: b, text: "三年期的预留 (Reservation)" }
-  - { id: c, text: "竞价定价 (Spot pricing)" }
+  - { id: b, text: "竞价定价 (Spot pricing)" }
+  - { id: c, text: "三年期的预留 (Reservation)" }
   - { id: d, text: "免费帐户" }
 explanation:
   correct: >
     预留以一年或三年承诺为代价提供更低的价格。全天候运行多年的虚拟机是典型案例。
   wrong:
     a: 即用即付没有承诺，这也意味着没有承诺折扣。
-    c: 竞价容量可能会在短时间内被收回，这不适合必须保持运行的数据库。
+    b: 竞价容量可能会在短时间内被收回，这不适合必须保持运行的数据库。
     d: 免费帐户在短时间内提供有限的信用额度和服务，不适合长期的生产环境使用。

@@ -4,12 +4,12 @@ lang: pt-br
 scenario: "Um PC de usuário conectado a uma porta da VLAN de impressoras recebe endereçamento do escopo de impressoras e não consegue acessar compartilhamentos do escritório."
 question: "Quais dois fatos de projeto explicam o sintoma? (Escolha duas.)"
 options:
-  - { id: a, text: "Portas de acesso pertencem a um único domínio de broadcast de VLAN" }
+  - { id: a, text: "O aprendizado de MAC atribui endereços IP" }
   - { id: b, text: "Roteadores ou dispositivos de camada 3 são necessários entre VLANs" }
   - { id: c, text: "Switches roteiam todas as portas de acesso para a internet" }
-  - { id: d, text: "O aprendizado de MAC atribui endereços IP" }
+  - { id: d, text: "Portas de acesso pertencem a um único domínio de broadcast de VLAN" }
 explanation:
   correct: "A associação incorreta de VLAN coloca o PC no escopo errado de broadcast e endereçamento, separado dos recursos de usuário pela política de roteamento."
   wrong:
+    a: "O DHCP atribui endereços, enquanto o aprendizado de MAC encaminha quadros."
     c: "Switches de acesso não roteiam todas as portas para a internet por padrão."
-    d: "O DHCP atribui endereços, enquanto o aprendizado de MAC encaminha quadros."

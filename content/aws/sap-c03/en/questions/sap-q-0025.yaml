@@ -10,16 +10,16 @@ scenario: "A backup plan expects tape style vault handling on premises while the
 question: "Which Storage Gateway mode matches tape style operations?"
 options:
   - { id: a, text: "Volume Gateway in stored mode" }
-  - { id: b, text: "Tape Gateway presenting a virtual tape library backed by S3 Glacier storage classes" }
+  - { id: b, text: "Direct S3 object uploads from the backup software with no gateway" }
   - { id: c, text: "File Gateway with NFS shares" }
-  - { id: d, text: "Direct S3 object uploads from the backup software with no gateway" }
-answer: [b]
+  - { id: d, text: "Tape Gateway presenting a virtual tape library backed by S3 Glacier storage classes" }
+answer: [d]
 explanation:
   correct: "Tape Gateway emulates tape library operations for compatible backup software while storing vault data in Glacier classes in AWS."
   wrong:
     a: "Stored mode volumes present block storage with cloud snapshots, not tape library semantics."
+    b: "Direct uploads bypass the tape oriented interface the existing software expects."
     c: "File shares serve file protocols rather than tape device workflows."
-    d: "Direct uploads bypass the tape oriented interface the existing software expects."
 sources:
   - url: https://docs.aws.amazon.com/storagegateway/latest/userguide/Welcome.html
     title: "AWS Storage Gateway (AWS)"

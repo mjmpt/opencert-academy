@@ -9,16 +9,16 @@ lang: en
 scenario: "A small stack build is planned. Power, uplinks, and access links all need attention without downtime surprises."
 question: "Which two sequencing choices are sound? (Choose two.)"
 options:
-  - { id: a, text: "Power core devices first and verify boot before access patching" }
-  - { id: b, text: "Label both ends of cords and record the port map" }
-  - { id: c, text: "Patch everything at once to save time" }
-  - { id: d, text: "Remove stack cables to tidy the rack" }
-answer: [a, b]
+  - { id: a, text: "Patch everything at once to save time" }
+  - { id: b, text: "Remove stack cables to tidy the rack" }
+  - { id: c, text: "Label both ends of cords and record the port map" }
+  - { id: d, text: "Power core devices first and verify boot before access patching" }
+answer: [c, d]
 explanation:
   correct: "Ordered power restoration with verification and complete labelling give a build that can be audited and extended."
   wrong:
-    c: "Bulk patching removes verification gates and hides faults."
-    d: "Removing stack cables breaks the designed redundancy."
+    a: "Bulk patching removes verification gates and hides faults."
+    b: "Removing stack cables breaks the designed redundancy."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc894.txt
     title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"

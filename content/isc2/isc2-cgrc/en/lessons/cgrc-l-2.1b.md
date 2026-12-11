@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-2.1]
 lang: en
 title: "System categorization and impact levels: FIPS 199 thinking"
-summary: "['FIPS 199 impact levels describe potential harm, not current posture.', 'The high water mark rolls information types up to system level.', 'Separation must be proven before it lowers a category.', 'Category selects baselines and oversight intensity.', 'Triggers require recategorization as missions and data change.']"
+summary: "FIPS 199 impact levels describe potential harm, not current posture. The high water mark rolls information types up to system level. Separation must be proven before it lowers a category. Category selects baselines and oversight intensity. Triggers require recategorization as missions and data change."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/b/final

@@ -10,17 +10,17 @@ lang: en
 scenario: "Two suppliers offer the same help desk. One is cheaper but needs three extra staff from the buyer. The other costs more and needs none. Finance compares sticker prices only."
 question: "What is missing from the finance comparison?"
 options:
-  - { id: a, text: "Nothing. Price alone determines value" }
-  - { id: b, text: "Cost must include the resources the consumer expends to use the service, weighed against outcomes, risks, utility, warranty, experience, and sustainability" }
+  - { id: a, text: "Risk belongs only to the supplier" }
+  - { id: b, text: "Nothing. Price alone determines value" }
   - { id: c, text: "Value co-creation means the buyer should not count its own costs" }
-  - { id: d, text: "Risk belongs only to the supplier" }
-answer: [b]
+  - { id: d, text: "Cost must include the resources the consumer expends to use the service, weighed against outcomes, risks, utility, warranty, experience, and sustainability" }
+answer: [d]
 explanation:
   correct: "Value balances outcomes against total cost and risk for both parties. Consumer effort and risk exposure are part of the value picture."
   wrong:
-    a: "Sticker price ignores consumer cost, risk, and outcome quality, so it can select the worse value."
+    a: "Consumers carry risks such as disruption and data loss even when a supplier operates the service."
+    b: "Sticker price ignores consumer cost, risk, and outcome quality, so it can select the worse value."
     c: "Co-creation means both parties contribute resources and judge value. Buyer costs count."
-    d: "Consumers carry risks such as disruption and data loss even when a supplier operates the service."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

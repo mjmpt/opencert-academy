@@ -22,18 +22,18 @@ scenario: >
 question: >
   What happens when this code runs?
 options:
-  - { id: a, text: "It prints 013 and terminates" }
-  - { id: b, text: "It prints 0123 and terminates" }
+  - { id: a, text: "It prints 0123 and terminates" }
+  - { id: b, text: "It prints 0 and then enters an infinite loop" }
   - { id: c, text: "It prints 01 and then enters an infinite loop" }
-  - { id: d, text: "It prints 0 and then enters an infinite loop" }
+  - { id: d, text: "It prints 013 and terminates" }
 answer: [c]
 explanation:
   correct: >
     For i = 0 and i = 1, the loop prints 0 and 1 and increments i to 2. When i == 2, continue jumps directly to the while (i < 4) condition, skipping ++i. Because i stays 2 forever, the loop runs infinitely without printing anything further.
   wrong:
-    a: Unlike a for loop, a while loop has no separate update clause; continue skips ++i inside the body.
-    b: When i == 2, continue skips std::cout << i, so 2 is never printed.
-    d: i == 1 does not trigger continue, so 1 is printed before i reaches 2.
+    a: When i == 2, continue skips std::cout << i, so 2 is never printed.
+    b: i == 1 does not trigger continue, so 1 is printed before i reaches 2.
+    d: Unlike a for loop, a while loop has no separate update clause; continue skips ++i inside the body.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/continue-statement-cpp

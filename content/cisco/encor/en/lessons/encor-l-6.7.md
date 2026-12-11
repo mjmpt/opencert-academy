@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-6.7]
 lang: en
 title: "Agent and agentless orchestration tools compared"
-summary: "['Agent based tools install and maintain software on managed endpoints.', 'Agentless tools connect through SSH, NETCONF, RESTCONF and HTTPS APIs.', 'Network devices generally expose management channels rather than agent runtimes.', 'Credential handling and reachability assumptions differ sharply by pattern.', 'Outcome signatures reveal whether lifecycle or connection faults dominate a rollout.']"
+summary: "Agent based tools install and maintain software on managed endpoints. Agentless tools connect through SSH, NETCONF, RESTCONF and HTTPS APIs. Network devices generally expose management channels rather than agent runtimes. Credential handling and reachability assumptions differ sharply by pattern. Outcome signatures reveal whether lifecycle or connection faults dominate a rollout."
 origin: ai-draft
 sources:
   - url: https://docs.ansible.com/ansible/latest/getting_started/get_started_ansible.html

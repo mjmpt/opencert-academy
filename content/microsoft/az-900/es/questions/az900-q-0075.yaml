@@ -4,13 +4,13 @@ lang: es
 scenario: "El tráfico de un sitio de venta de entradas se multiplica por diez el día que salen a la venta las entradas de un concierto."
 question: "¿Qué beneficio de la nube maneja esto?"
 options:
-  - { id: a, text: "Previsibilidad del costo" }
-  - { id: b, text: "Gobernanza" }
-  - { id: c, text: "Capacidad de administración" }
-  - { id: d, text: "Escalabilidad" }
+  - { id: a, text: "Gobernanza" }
+  - { id: b, text: "Capacidad de administración" }
+  - { id: c, text: "Escalabilidad" }
+  - { id: d, text: "Previsibilidad del costo" }
 explanation:
   correct: "La escalabilidad agrega o quita recursos para ajustarse a la demanda."
   wrong:
-    a: "No trata de manejar la carga."
-    b: "Trata de reglas y cumplimiento."
-    c: "Trata de cómo se administran los recursos."
+    a: "Trata de reglas y cumplimiento."
+    b: "Trata de cómo se administran los recursos."
+    d: "No trata de manejar la carga."

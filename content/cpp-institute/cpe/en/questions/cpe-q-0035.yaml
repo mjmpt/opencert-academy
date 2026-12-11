@@ -12,18 +12,18 @@ scenario: >
 question: >
   Which statement is true regarding exiting all three loops with goto versus structured alternatives?
 options:
-  - { id: a, text: "A single break statement exits all three nested loops at once" }
+  - { id: a, text: "goto can jump directly to a label defined in main() from inside any helper function" }
   - { id: b, text: "goto can jump to a label outside all three loops within the same function, or you can extract the loops into a helper function and use return" }
-  - { id: c, text: "goto can jump directly to a label defined in main() from inside any helper function" }
-  - { id: d, text: "continue exits the innermost loop and jumps to the outer loop's exit" }
+  - { id: c, text: "continue exits the innermost loop and jumps to the outer loop's exit" }
+  - { id: d, text: "A single break statement exits all three nested loops at once" }
 answer: [b]
 explanation:
   correct: >
     goto can jump out of multiple nested loops to a label in the same function, and extracting the nested loops into a helper function that uses return is the preferred structured alternative.
   wrong:
-    a: break exits only the innermost enclosing loop, not all three loops.
-    c: Labels have function scope; goto cannot jump across function boundaries.
-    d: continue skips to the next iteration of the innermost loop; it does not exit any loop.
+    a: Labels have function scope; goto cannot jump across function boundaries.
+    c: continue skips to the next iteration of the innermost loop; it does not exit any loop.
+    d: break exits only the innermost enclosing loop, not all three loops.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/goto-statement-cpp

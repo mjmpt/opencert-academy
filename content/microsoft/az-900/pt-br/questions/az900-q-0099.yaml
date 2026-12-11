@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Os desenvolvedores nunca podem mexer nos recursos de produção."
 question: "Qual limite ajuda a separar o acesso de forma mais clara?"
 options:
-  - { id: a, text: "Uma tag Environment=Prod" }
-  - { id: b, text: "Uma VM maior" }
-  - { id: c, text: "Uma única assinatura compartilhada" }
-  - { id: d, text: "Assinaturas separadas para produção e desenvolvimento, com atribuições de função diferentes" }
+  - { id: a, text: "Uma VM maior" }
+  - { id: b, text: "Uma única assinatura compartilhada" }
+  - { id: c, text: "Assinaturas separadas para produção e desenvolvimento, com atribuições de função diferentes" }
+  - { id: d, text: "Uma tag Environment=Prod" }
 explanation:
   correct: "As assinaturas são um limite de controle de acesso, além de um limite de cobrança."
   wrong:
-    a: "As tags não restringem o acesso."
-    b: "Não tem relação."
-    c: "Mistura os dois."
+    a: "Não tem relação."
+    b: "Mistura os dois."
+    d: "As tags não restringem o acesso."

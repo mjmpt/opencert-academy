@@ -11,18 +11,18 @@ scenario: "A one-time reboot must be queued for 02:00 tonight with at."
 question: "Type the at submission form reading commands from stdin for 02:00: ____"
 options:
   - { id: a, text: "echo 'shutdown -h now' | at 02:00" }
-  - { id: b, text: "at 02:00 shutdown -h now" }
+  - { id: b, text: "echo shutdown | cron 02:00" }
   - { id: c, text: "crontab -e 02:00 shutdown" }
-  - { id: d, text: "echo shutdown | cron 02:00" }
+  - { id: d, text: "at 02:00 shutdown -h now" }
 answer: [a]
 accept:
   - "echo 'shutdown -h now' | at 02:00"
 explanation:
   correct: "at reads job commands from stdin at the specified time. The echo pipe form queues the shutdown one-shot."
   wrong:
-    b: "at with trailing command words does not take the command that way in this form."
+    b: "cron is not invoked with a time argument to schedule from stdin."
     c: "crontab -e edits recurring entries and takes no 02:00 argument like that."
-    d: "cron is not invoked with a time argument to schedule from stdin."
+    d: "at with trailing command words does not take the command that way in this form."
 sources:
   - url: https://man7.org/linux/man-pages/man1/crontab.1.html
     title: "crontab manual page (man7.org)"

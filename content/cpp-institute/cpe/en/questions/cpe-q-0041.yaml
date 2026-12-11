@@ -22,18 +22,18 @@ scenario: >
 question: >
   What is the result of compiling this program?
 options:
-  - { id: a, text: "It compiles and prints 12" }
-  - { id: b, text: "It compiles and prints 4" }
+  - { id: a, text: "It compiles and prints 4" }
+  - { id: b, text: "Compilation error: scale cannot be called with one argument" }
   - { id: c, text: "Compilation error: default argument for factor is redefined in the definition" }
-  - { id: d, text: "Compilation error: scale cannot be called with one argument" }
+  - { id: d, text: "It compiles and prints 12" }
 answer: [c]
 explanation:
   correct: >
     In C++, a default argument may be specified only once in a given scope. Repeating = 3 in both the prototype and the function definition causes a redefinition compile error. Removing = 3 from the definition fixes the code.
   wrong:
-    a: Although the logic intends 12, repeating the default argument in the definition prevents compilation.
-    b: The code does not compile due to the repeated default argument.
-    d: A function with a default second parameter can be called with one argument once the duplicate default is removed.
+    a: The code does not compile due to the repeated default argument.
+    b: A function with a default second parameter can be called with one argument once the duplicate default is removed.
+    d: Although the logic intends 12, repeating the default argument in the definition prevents compilation.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp

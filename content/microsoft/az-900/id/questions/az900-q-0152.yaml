@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang admin membuat VM di portal dan kemudian mengubahnya menggunakan Azure PowerShell."
 question: "Mengapa hal ini dapat berfungsi?"
 options:
-  - { id: a, text: "Portal mengekspor skrip secara otomatis" }
-  - { id: b, text: "PowerShell menyalin VM tersebut" }
+  - { id: a, text: "PowerShell menyalin VM tersebut" }
+  - { id: b, text: "VM yang dibuat di portal bersifat read-only di tempat lain" }
   - { id: c, text: "Kedua alat mengirimkan permintaan melalui Azure Resource Manager" }
-  - { id: d, text: "VM yang dibuat di portal bersifat read-only di tempat lain" }
+  - { id: d, text: "Portal mengekspor skrip secara otomatis" }
 explanation:
   correct: "Semua alat menggunakan lapisan manajemen ARM yang sama, sehingga hasilnya konsisten di berbagai alat."
   wrong:
-    a: "Bukan alasannya."
-    b: "Tidak."
-    d: "Salah."
+    a: "Tidak."
+    b: "Salah."
+    d: "Bukan alasannya."

@@ -5,12 +5,12 @@ scenario: "Snapshots de instâncias descomissionadas se acumularam por anos. O f
 question: "Qual processo identifica e remove o desperdício, sem excluir pontos de recuperação necessários?"
 options:
   - { id: a, text: "Inventariar volumes desanexados e snapshots antigos, aplicar políticas de expiração alinhadas à retenção, e testar restaurações dos pontos retidos antes da exclusão" }
-  - { id: b, text: "Excluir todo snapshot com mais de uma semana" }
-  - { id: c, text: "Manter todos os snapshots permanentemente, contra incertezas futuras" }
+  - { id: b, text: "Manter todos os snapshots permanentemente, contra incertezas futuras" }
+  - { id: c, text: "Excluir todo snapshot com mais de uma semana" }
   - { id: d, text: "Desativar backups até o inventário ser compreendido" }
 explanation:
   correct: "A expiração alinhada à retenção, com verificação de restauração, remove o armazenamento órfão, preservando os pontos comprovados de recuperação."
   wrong:
-    b: "A exclusão geral por pouca idade pode destruir snapshots ainda exigidos pelos objetivos de recuperação."
-    c: "A retenção permanente paga por pontos de recuperação que ninguém validou ou precisa."
+    b: "A retenção permanente paga por pontos de recuperação que ninguém validou ou precisa."
+    c: "A exclusão geral por pouca idade pode destruir snapshots ainda exigidos pelos objetivos de recuperação."
     d: "Desativar backups cria risco de recuperação para resolver um problema de relatórios."

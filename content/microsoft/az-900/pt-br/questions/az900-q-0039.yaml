@@ -9,16 +9,16 @@ scenario: >
 question: >
   Qual opção de preço se encaixa melhor?
 options:
-  - { id: a, text: "Máquinas Virtuais Spot do Azure" }
+  - { id: a, text: "Benefício Híbrido do Azure" }
   - { id: b, text: "Uma reserva de três anos" }
   - { id: c, text: "VMs pay-as-you-go sem desconto" }
-  - { id: d, text: "Benefício Híbrido do Azure" }
+  - { id: d, text: "Máquinas Virtuais Spot do Azure" }
 explanation:
   correct: >
     As VMs spot usam capacidade ociosa do Azure com grande desconto. O Azure pode
     removê-las quando precisar da capacidade de volta, então servem para trabalhos
     que aceitam interrupção, como jobs em lote e renderização que recomeçam.
   wrong:
+    a: "O Benefício Híbrido do Azure reaproveita licenças de Windows Server ou SQL Server. O cenário não fala de licenças."
     b: "Uma reserva serve para VMs que rodam o tempo todo por anos, não para jobs de madrugada."
     c: "O pay-as-you-go funciona, mas custa mais que o spot para trabalhos que aceitam interrupção."
-    d: "O Benefício Híbrido do Azure reaproveita licenças de Windows Server ou SQL Server. O cenário não fala de licenças."

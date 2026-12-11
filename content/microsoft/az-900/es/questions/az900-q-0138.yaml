@@ -4,13 +4,13 @@ lang: es
 scenario: "Un gerente pregunta por qué la defensa en profundidad usa varias capas."
 question: "¿Cuál es el propósito principal?"
 options:
-  - { id: a, text: "Bajar la factura" }
-  - { id: b, text: "Reemplazar los controles de identidad" }
-  - { id: c, text: "Hacer que baste con un solo firewall" }
-  - { id: d, text: "Frenar o detener a un atacante si falla una capa" }
+  - { id: a, text: "Frenar o detener a un atacante si falla una capa" }
+  - { id: b, text: "Hacer que baste con un solo firewall" }
+  - { id: c, text: "Bajar la factura" }
+  - { id: d, text: "Reemplazar los controles de identidad" }
 explanation:
   correct: "Cada capa protege a la siguiente, así que una falla no expone los datos."
   wrong:
-    a: "No es el objetivo."
-    b: "La identidad es una de las capas."
-    c: "Es lo contrario."
+    b: "Es lo contrario."
+    c: "No es el objetivo."
+    d: "La identidad es una de las capas."

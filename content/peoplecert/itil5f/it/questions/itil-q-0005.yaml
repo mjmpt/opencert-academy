@@ -5,12 +5,12 @@ scenario: "Un dettagliante misura con precisione il tempo di risposta del server
 question: "Quale affermazione spiega meglio la lacuna?"
 options:
   - { id: a, text: "Il tempo di risposta è l'unica misura di esperienza che conta" }
-  - { id: b, text: "L'esperienza copre esperienza utente, esperienza cliente e fiducia attraverso l'intera interazione, quindi misure verdi dell'infrastruttura possono nascondere un'esperienza scadente del consumatore" }
-  - { id: c, text: "I termini di esperienza si applicano solo alle indagini di marketing" }
-  - { id: d, text: "La fiducia sostituisce la misurazione quando il tempo di risposta è veloce" }
+  - { id: b, text: "La fiducia sostituisce la misurazione quando il tempo di risposta è veloce" }
+  - { id: c, text: "L'esperienza copre esperienza utente, esperienza cliente e fiducia attraverso l'intera interazione, quindi misure verdi dell'infrastruttura possono nascondere un'esperienza scadente del consumatore" }
+  - { id: d, text: "I termini di esperienza si applicano solo alle indagini di marketing" }
 explanation:
   correct: "L'esperienza in ITIL (Version 5) abbraccia esperienza utente, esperienza cliente e fiducia. La sola velocità di un componente non può provare una buona esperienza."
   wrong:
     a: "Una misura di un componente non può rappresentare l'intera esperienza su canali e momenti di verità."
-    c: "Le misure di esperienza sono strumenti operativi. Guidano progettazione e miglioramento dei servizi."
-    d: "La fiducia si costruisce con esiti coerenti e comunicazione onesta. Non rimuove il bisogno di misurazione."
+    b: "La fiducia si costruisce con esiti coerenti e comunicazione onesta. Non rimuove il bisogno di misurazione."
+    d: "Le misure di esperienza sono strumenti operativi. Guidano progettazione e miglioramento dei servizi."

@@ -10,17 +10,17 @@ lang: en
 scenario: "A manager asks why the lifecycle lists eight activities when the old value chain listed five. The team is confusing the two models in a workshop."
 question: "Which statement separates them correctly?"
 options:
-  - { id: a, text: "They are identical models with different names" }
+  - { id: a, text: "The value chain is only for suppliers, the lifecycle only for consumers" }
   - { id: b, text: "The lifecycle describes the stages a product or service passes through over its existence. The value chain describes activities that transform demand and opportunity into value" }
-  - { id: c, text: "The value chain is only for suppliers, the lifecycle only for consumers" }
-  - { id: d, text: "Neither model relates to operation" }
+  - { id: c, text: "Neither model relates to operation" }
+  - { id: d, text: "They are identical models with different names" }
 answer: [b]
 explanation:
   correct: "Lifecycle stages track an offering across its existence. Value chain activities transform inputs into value whenever demand arises. Overlap exists, but the models answer different questions."
   wrong:
-    a: "Similar vocabulary hides different purposes: ageing of an offering versus transformation of demand."
-    c: "Both models span provider and consumer perspectives."
-    d: "Operation is one lifecycle activity and receives value chain delivery and support work."
+    a: "Both models span provider and consumer perspectives."
+    c: "Operation is one lifecycle activity and receives value chain delivery and support work."
+    d: "Similar vocabulary hides different purposes: ageing of an offering versus transformation of demand."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

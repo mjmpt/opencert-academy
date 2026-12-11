@@ -10,16 +10,16 @@ lang: en
 scenario: "Audit finds a RoleBinding granting verbs * on secrets to a broad group."
 question: "What is the correct remediation posture?"
 options:
-  - { id: a, text: "Keep it because wildcard grants are efficient" }
-  - { id: b, text: "Replace wildcard verbs with named verbs and scope secrets access by resourceNames where possible" }
-  - { id: c, text: "Move the group into cluster-admin to simplify audits" }
+  - { id: a, text: "Move the group into cluster-admin to simplify audits" }
+  - { id: b, text: "Keep it because wildcard grants are efficient" }
+  - { id: c, text: "Replace wildcard verbs with named verbs and scope secrets access by resourceNames where possible" }
   - { id: d, text: "Delete the group and every pod it owns" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Wildcards grant future resources too. Named verbs with resourceNames restore least privilege."
   wrong:
-    a: "Wildcard verbs are audit findings because they silently expand with new resources."
-    c: "Cluster-admin widens the problem instead of fixing it."
+    a: "Cluster-admin widens the problem instead of fixing it."
+    b: "Wildcard verbs are audit findings because they silently expand with new resources."
     d: "Deleting workloads punishes users for a policy design fault."
 sources:
   - url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/

@@ -11,16 +11,16 @@ scenario: "A claim and an available PV appear identical yet no binding occurs."
 question: "Which pair of views exposes mismatch fastest?"
 options:
   - { id: a, text: "Pod logs and ingress logs" }
-  - { id: b, text: "kubectl get pv pvc side by side plus describe pvc binder events" }
-  - { id: c, text: "StorageClass list only" }
-  - { id: d, text: "Node conditions only" }
-answer: [b]
+  - { id: b, text: "StorageClass list only" }
+  - { id: c, text: "Node conditions only" }
+  - { id: d, text: "kubectl get pv pvc side by side plus describe pvc binder events" }
+answer: [d]
 explanation:
   correct: "Paired listing and binder events itemise class, mode, size, and selector comparisons causing Pending state."
   wrong:
     a: "Application and edge logs sit downstream of binding entirely."
-    c: "Class listing alone cannot prove claim side fields."
-    d: "Node conditions do not describe storage matching."
+    b: "Class listing alone cannot prove claim side fields."
+    c: "Node conditions do not describe storage matching."
 sources:
   - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
     title: "Persistent Volumes (Kubernetes)"

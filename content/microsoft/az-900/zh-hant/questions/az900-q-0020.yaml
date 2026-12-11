@@ -7,13 +7,13 @@ question: >
   團隊應該首先查看哪裡？
 options:
   - { id: a, text: "Azure 服務健康狀態 (Azure Service Health)" }
-  - { id: b, text: "Azure 建議 (Azure Advisor)" }
-  - { id: c, text: "Azure 定價計算機" }
+  - { id: b, text: "Azure 定價計算機" }
+  - { id: c, text: "Azure 建議 (Azure Advisor)" }
   - { id: d, text: "Azure 原則合規性" }
 explanation:
   correct: >
     Azure 服務健康狀態針對您所使用的服務與區域，提供服務事件、排定維護與健康狀態諮詢的個人化檢視，並可傳送警示。
   wrong:
-    b: Advisor 提供最佳做法建議，而非即時事件狀態。
-    c: 定價計算機用來估算成本。它沒有健康狀態資訊。
+    b: 定價計算機用來估算成本。它沒有健康狀態資訊。
+    c: Advisor 提供最佳做法建議，而非即時事件狀態。
     d: 原則合規性顯示哪些資源違反了您的規則，而非 Azure 停機事件。

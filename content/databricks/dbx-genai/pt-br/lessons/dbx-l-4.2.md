@@ -3,7 +3,7 @@ id: dbx-l-4.2
 exam: dbx-genai
 lang: pt-br
 title: "Controlar acesso a recursos a partir de endpoints de Model Serving"
-summary: "['Permissão de consulta ao endpoint controla quem pode invocar a aplicação.', 'Recursos a jusante impõem seus próprios privilégios por identidade.', 'Uma única identidade túnel poderosa vaza evidência restrita.', 'Credenciais pertencem a tratamento de segredos, nunca a literais em código.', 'Testes de negação com chamadores restritos provam o desenho.']"
+summary: "Permissão de consulta ao endpoint controla quem pode invocar a aplicação. Recursos a jusante impõem seus próprios privilégios por identidade. Uma única identidade túnel poderosa vaza evidência restrita. Credenciais pertencem a tratamento de segredos, nunca a literais em código. Testes de negação com chamadores restritos provam o desenho."
 ---
 ## Cenário
 

@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-5.3]
 lang: en
 title: "Initial assessment report: structure, findings and evidence traceability"
-summary: "['Initial reports combine executive risk view with traceable detail.', 'Findings must support corrective action and retest scoping.', 'Limitations define assurance and belong in the body.', 'Factual review improves accuracy without moving criteria.', 'Adjudication records preserve assessor independence.']"
+summary: "Initial reports combine executive risk view with traceable detail. Findings must support corrective action and retest scoping. Limitations define assurance and belong in the body. Factual review improves accuracy without moving criteria. Adjudication records preserve assessor independence."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final

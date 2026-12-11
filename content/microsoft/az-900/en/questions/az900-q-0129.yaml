@@ -9,17 +9,17 @@ lang: en
 scenario: "Contractors from a partner firm need access to one SharePoint site using their own company accounts."
 question: "What should be used?"
 options:
-  - { id: a, text: "A shared generic account" }
-  - { id: b, text: "New full employee accounts" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "B2B collaboration with guest users" }
-answer: [d]
+  - { id: a, text: "B2B collaboration with guest users" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "New full employee accounts" }
+  - { id: d, text: "A shared generic account" }
+answer: [a]
 explanation:
   correct: "External identities B2B collaboration lets partners sign in with their own credentials."
   wrong:
-    a: "Insecure and untraceable."
-    b: "Unnecessary overhead."
-    c: "For servers."
+    b: "For servers."
+    c: "Unnecessary overhead."
+    d: "Insecure and untraceable."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/
     title: "Describe Azure identity, access, and security (Microsoft Learn training module)"

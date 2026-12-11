@@ -4,13 +4,13 @@ lang: es
 scenario: "Un minorista debe salir de su centro de datos en dieciocho meses. El programa propone reescribir todas las aplicaciones en patrones nativos de la nube antes de cualquier movimiento."
 question: "¿Qué estrategia basada en MAP corrige el programa?"
 options:
-  - { id: a, text: "Evaluar la cartera, asignar un patrón por aplicación de las 7 R, movilizar la landing zone, pilotar olas, luego ejecutar olas financiadas" }
-  - { id: b, text: "Reescribir todo primero porque replatformar retrasa el valor" }
-  - { id: c, text: "Replicar todos los servidores de inmediato y descubrir dependencias durante el corte" }
-  - { id: d, text: "Retirar cada aplicación mayor de cinco años" }
+  - { id: a, text: "Replicar todos los servidores de inmediato y descubrir dependencias durante el corte" }
+  - { id: b, text: "Retirar cada aplicación mayor de cinco años" }
+  - { id: c, text: "Reescribir todo primero porque replatformar retrasa el valor" }
+  - { id: d, text: "Evaluar la cartera, asignar un patrón por aplicación de las 7 R, movilizar la landing zone, pilotar olas, luego ejecutar olas financiadas" }
 explanation:
   correct: "Las fases MAP combinan evidencia de evaluación, preparación de movilización y ejecución de olas, con selección de patrones por aplicación ajustada a plazo, diferenciación y realidad de dependencias."
   wrong:
-    b: "Reescribir todo maximiza riesgo y retraso frente a un plazo fijo de salida."
-    c: "Replicar antes del descubrimiento repite el modo de fallo de ola a escala del entorno."
-    d: "Retirar por edad descarta sistemas de negocio sin evaluación."
+    a: "Replicar antes del descubrimiento repite el modo de fallo de ola a escala del entorno."
+    b: "Retirar por edad descarta sistemas de negocio sin evaluación."
+    c: "Reescribir todo maximiza riesgo y retraso frente a un plazo fijo de salida."

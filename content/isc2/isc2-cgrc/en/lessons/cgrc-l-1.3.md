@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-1.3]
 lang: en
 title: "Compliance frameworks and regulations: choosing what applies"
-summary: "['Applicability analysis precedes control selection and spending.', 'Legal, contractual and voluntary duties have different consequences.', 'Crosswalks support reuse but do not prove equivalence.', 'Documented exclusions protect against scope creep and audit questions.', 'Regulatory change needs early impact assessment.']"
+summary: "Applicability analysis precedes control selection and spending. Legal, contractual and voluntary duties have different consequences. Crosswalks support reuse but do not prove equivalence. Documented exclusions protect against scope creep and audit questions. Regulatory change needs early impact assessment."
 origin: ai-draft
 sources:
   - url: https://www.isc2.org/certifications/cgrc/cgrc-certification-exam-outline

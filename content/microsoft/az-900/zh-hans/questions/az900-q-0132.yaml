@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "一位培训师描述了 Conditional Access 的工作原理。"
 question: "以下哪项描述是正确的？"
 options:
-  - { id: a, text: "它扫描存储中的敏感数据" }
+  - { id: a, text: "它用标记替换密码" }
   - { id: b, text: "它评估用户、位置、设备和应用等信号，然后允许访问、要求更多验证或阻止访问" }
-  - { id: c, text: "它为资源设定价格" }
-  - { id: d, text: "它用标记替换密码" }
+  - { id: c, text: "它扫描存储中的敏感数据" }
+  - { id: d, text: "它为资源设定价格" }
 explanation:
   correct: "Conditional Access 策略是基于登录信号的“如果-则”规则。"
   wrong:
-    a: "那是 Purview。"
-    c: "不相关。"
-    d: "无稽之谈。"
+    a: "无稽之谈。"
+    c: "那是 Purview。"
+    d: "不相关。"

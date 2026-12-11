@@ -5,12 +5,12 @@ scenario: "Sebuah aplikasi harus bertahan dari kegagalan satu pusat data di wila
 question: "Apa yang harus digunakan oleh arsitek?"
 options:
   - { id: a, text: "Satu VM dengan disk premium" }
-  - { id: b, text: "Instans yang tersebar di availability zones" }
+  - { id: b, text: "Ukuran VM yang lebih besar" }
   - { id: c, text: "Kunci sumber daya (resource lock)" }
-  - { id: d, text: "Ukuran VM yang lebih besar" }
+  - { id: d, text: "Instans yang tersebar di availability zones" }
 explanation:
   correct: "Availability zones adalah pusat data terpisah di suatu wilayah dengan daya, pendinginan, dan jaringan yang independen."
   wrong:
     a: "Satu pusat data."
+    b: "Masih satu lokasi."
     c: "Mencegah penghapusan, bukan pemadaman."
-    d: "Masih satu lokasi."

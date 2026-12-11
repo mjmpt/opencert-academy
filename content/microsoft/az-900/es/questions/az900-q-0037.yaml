@@ -9,16 +9,16 @@ scenario: >
 question: >
   ¿Qué ventaja de la nube responde a esta necesidad?
 options:
-  - { id: a, text: "Seguridad y gobernanza, con plantillas y directivas aplicadas en todas partes" }
+  - { id: a, text: "Escalabilidad, con conjuntos de escalado" }
   - { id: b, text: "Alta disponibilidad, con zonas de disponibilidad" }
-  - { id: c, text: "Escalabilidad, con conjuntos de escalado" }
-  - { id: d, text: "El modelo basado en el consumo, con pago por uso" }
+  - { id: c, text: "El modelo basado en el consumo, con pago por uso" }
+  - { id: d, text: "Seguridad y gobernanza, con plantillas y directivas aplicadas en todas partes" }
 explanation:
   correct: >
     La nube permite definir estándares una vez y aplicarlos en todos los despliegues.
     Las plantillas despliegan recursos siempre igual, y las directivas bloquean o
     señalan configuraciones que incumplen las normas de la empresa.
   wrong:
+    a: "Los conjuntos de escalado añaden y quitan instancias de VM. No comprueban que la configuración cumpla las normas."
     b: "Las zonas de disponibilidad mantienen un servicio activo cuando falla un centro de datos. No imponen configuraciones."
-    c: "Los conjuntos de escalado añaden y quitan instancias de VM. No comprueban que la configuración cumpla las normas."
-    d: "El pago por uso cambia la forma de pagar, no si los despliegues cumplen los estándares de seguridad."
+    c: "El pago por uso cambia la forma de pagar, no si los despliegues cumplen los estándares de seguridad."

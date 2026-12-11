@@ -9,17 +9,17 @@ lang: en
 scenario: "Two vendor namespaces each define load with different integer results."
 question: "Which call selects the beta load unambiguously without any using directive?"
 options:
-  - { id: a, text: "load()" }
-  - { id: b, text: "vendor_beta::load()" }
+  - { id: a, text: "vendor_beta::load()" }
+  - { id: b, text: "load::vendor_beta()" }
   - { id: c, text: "using vendor_alpha::load; load()" }
-  - { id: d, text: "load::vendor_beta()" }
-answer: [b]
+  - { id: d, text: "load()" }
+answer: [a]
 explanation:
   correct: "Qualified lookup with the scope resolution operator names the beta member directly."
   wrong:
-    a: "An unqualified call with no import does not find either vendor member from ordinary scope."
+    b: "Qualification writes the namespace first and the member after ::, not the reverse order."
     c: "That imports the alpha member, selecting alpha rather than beta."
-    d: "Qualification writes the namespace first and the member after ::, not the reverse order."
+    d: "An unqualified call with no import does not find either vendor member from ordinary scope."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/namespaces-cpp
     title: "Namespaces (Microsoft Learn)"

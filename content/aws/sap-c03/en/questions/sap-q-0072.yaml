@@ -9,17 +9,17 @@ lang: en
 scenario: "Finance receives one blended bill for forty accounts. Teams estimate their share by opinion and untagged resources cannot be attributed at all."
 question: "Which foundation makes chargeback possible?"
 options:
-  - { id: a, text: "Enforced tag taxonomy through Organizations tag policies with cost allocation activation, plus CUR line items carrying tags per resource" }
-  - { id: b, text: "A monthly spreadsheet where teams self report estimates" }
-  - { id: c, text: "Grouping the bill by service only in Cost Explorer" }
-  - { id: d, text: "One account per company goal with no tags" }
-answer: [a]
+  - { id: a, text: "Grouping the bill by service only in Cost Explorer" }
+  - { id: b, text: "One account per company goal with no tags" }
+  - { id: c, text: "A monthly spreadsheet where teams self report estimates" }
+  - { id: d, text: "Enforced tag taxonomy through Organizations tag policies with cost allocation activation, plus CUR line items carrying tags per resource" }
+answer: [d]
 explanation:
   correct: "Enforced tags activated for allocation and carried in CUR line items attribute each charge to an owner and product from the data itself."
   wrong:
-    b: "Self reported estimates cannot reconcile to line items and invite dispute."
-    c: "Service grouping shows what was bought, not who owns the cost."
-    d: "Account sprawl without tags still leaves resources unattributed."
+    a: "Service grouping shows what was bought, not who owns the cost."
+    b: "Account sprawl without tags still leaves resources unattributed."
+    c: "Self reported estimates cannot reconcile to line items and invite dispute."
 sources:
   - url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
     title: "Cost and usage reports (AWS Data Exports)"

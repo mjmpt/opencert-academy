@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-2.3]
 lang: en
 title: "Comparing runs, registering versions and keeping lineage straight"
-summary: "['Fair comparison needs identical evaluation data.', 'Segment evidence belongs in promotion decisions.', 'Registry versions freeze the promoted artefact.', 'Lineage links dataset, run, version and endpoint.', 'Checklists keep identifiers unbroken.']"
+summary: "Fair comparison needs identical evaluation data. Segment evidence belongs in promotion decisions. Registry versions freeze the promoted artefact. Lineage links dataset, run, version and endpoint. Checklists keep identifiers unbroken."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction

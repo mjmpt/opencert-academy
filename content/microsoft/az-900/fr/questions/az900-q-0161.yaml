@@ -5,12 +5,12 @@ scenario: "Advisor recommande d'arrêter une machine virtuelle dont l'utilisatio
 question: "À quelle catégorie d'Advisor cela appartient-il ?"
 options:
   - { id: a, text: "Coût (Cost)" }
-  - { id: b, text: "Fiabilité (Reliability)" }
-  - { id: c, text: "Sécurité (Security)" }
-  - { id: d, text: "Excellence opérationnelle (Operational excellence)" }
+  - { id: b, text: "Sécurité (Security)" }
+  - { id: c, text: "Excellence opérationnelle (Operational excellence)" }
+  - { id: d, text: "Fiabilité (Reliability)" }
 explanation:
   correct: "Le redimensionnement ou l'arrêt des ressources sous-utilisées relève des recommandations de coût."
   wrong:
-    b: "Concerne la continuité."
-    c: "Concerne les menaces."
-    d: "Concerne l'efficacité des processus."
+    b: "Concerne les menaces."
+    c: "Concerne l'efficacité des processus."
+    d: "Concerne la continuité."

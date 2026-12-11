@@ -5,12 +5,12 @@ scenario: "Un team desidera pacchettizzare un'applicazione con le relative dipen
 question: "Quale tipologia di calcolo risulta idonea?"
 options:
   - { id: a, text: "Una macchina virtuale completa" }
-  - { id: b, text: "Un server fisico" }
-  - { id: c, text: "Contenitori (Containers)" }
-  - { id: d, text: "Azure Virtual Desktop" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Un server fisico" }
+  - { id: d, text: "Contenitori (Containers)" }
 explanation:
   correct: "I contenitori pacchettizzano un'applicazione e le sue dipendenze, sono leggeri e si avviano rapidamente."
   wrong:
     a: "Più lenti da avviare e più pesanti."
-    b: "Non portabili."
-    d: "Un servizio desktop."
+    b: "Un servizio desktop."
+    c: "Non portabili."

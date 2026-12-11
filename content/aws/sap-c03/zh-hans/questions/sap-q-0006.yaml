@@ -5,12 +5,12 @@ scenario: "发票以扫描图片到达。会计需要供应商名、发票号、
 question: "哪托管服务和模式符合此需求？"
 options:
   - { id: a, text: "Amazon Comprehend 检测扫描图片文件情感" }
-  - { id: b, text: "财务团队自创训练发票图片自定义 SageMaker 端点" }
-  - { id: c, text: "Amazon Textract analyze-document 带 FORMS 和 TABLES 功能，存储输出并把低置信度字段路由复核" }
-  - { id: d, text: "Amazon Rekognition 检测发票扫描人脸" }
+  - { id: b, text: "Amazon Rekognition 检测发票扫描人脸" }
+  - { id: c, text: "财务团队自创训练发票图片自定义 SageMaker 端点" }
+  - { id: d, text: "Amazon Textract analyze-document 带 FORMS 和 TABLES 功能，存储输出并把低置信度字段路由复核" }
 explanation:
   correct: "Textract 从文档提取键值对和表，按置信度路由复核队列处理不确定字段，无需建模型。"
   wrong:
     a: "Comprehend 分析文本情感和实体，不是扫描文档版式提取。"
-    b: "托管文档提取服务合任务时自定义训练多余。"
-    d: "Rekognition 分析图片和视频场景，不是表单字段或发票表。"
+    b: "Rekognition 分析图片和视频场景，不是表单字段或发票表。"
+    c: "托管文档提取服务合任务时自定义训练多余。"

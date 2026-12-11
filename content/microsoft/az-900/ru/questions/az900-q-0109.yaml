@@ -5,12 +5,12 @@ scenario: "Компания хочет разместить веб-прилож�
 question: "Какой вариант размещения подходит?"
 options:
   - { id: a, text: "Виртуальная машина с IIS" }
-  - { id: b, text: "Azure App Service" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Azure Data Box" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure App Service" }
 explanation:
   correct: "App Service представляет собой управляемую платформу PaaS для веб-приложений и API."
   wrong:
     a: "Клиент самостоятельно обновляет ОС."
-    c: "Рабочие столы."
-    d: "Передача данных."
+    b: "Рабочие столы."
+    c: "Передача данных."

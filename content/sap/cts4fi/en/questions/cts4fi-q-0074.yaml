@@ -10,17 +10,17 @@ lang: en
 scenario: "Machinery and vehicle asset classes are created for a group company code."
 question: "Creating an asset master record by asset class does what?"
 options:
-  - { id: a, text: "Copies a capitalization date from a reference asset without any review need" }
-  - { id: b, text: "Creates a separate company code for each asset class" }
-  - { id: c, text: "Pulls default values such as screen layout and depreciation data from the class" }
-  - { id: d, text: "Posts acquisition values to the general ledger at class creation" }
-answer: [c]
+  - { id: a, text: "Posts acquisition values to the general ledger at class creation" }
+  - { id: b, text: "Pulls default values such as screen layout and depreciation data from the class" }
+  - { id: c, text: "Copies a capitalization date from a reference asset without any review need" }
+  - { id: d, text: "Creates a separate company code for each asset class" }
+answer: [b]
 explanation:
   correct: "Asset classes store defaults for grouping, screen layout, depreciation keys, and account determination relevance that master records inherit at creation."
   wrong:
-    a: "Reference creation can copy fields such as capitalization date, which still needs review."
-    b: "Asset classes group assets inside a company code rather than creating legal units."
-    d: "Classes store defaults only, and postings to the ledger happen through transactions."
+    a: "Classes store defaults only, and postings to the ledger happen through transactions."
+    c: "Reference creation can copy fields such as capitalization date, which still needs review."
+    d: "Asset classes group assets inside a company code rather than creating legal units."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
     title: "Processing Acquisitions (SAP Learning)"

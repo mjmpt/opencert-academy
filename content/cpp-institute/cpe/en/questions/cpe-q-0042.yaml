@@ -12,18 +12,18 @@ scenario: >
 question: >
   Where should the function prototype and the function definition be placed?
 options:
-  - { id: a, text: "Put the prototype in math_utils.h and the definition in math_utils.cpp" }
-  - { id: b, text: "Put the definition in math_utils.h and the prototype in math_utils.cpp" }
-  - { id: c, text: "Put both the prototype and definition in math_utils.h without using math_utils.cpp" }
-  - { id: d, text: "Put the prototype inside main() in every file that calls clamp" }
-answer: [a]
+  - { id: a, text: "Put both the prototype and definition in math_utils.h without using math_utils.cpp" }
+  - { id: b, text: "Put the prototype inside main() in every file that calls clamp" }
+  - { id: c, text: "Put the prototype in math_utils.h and the definition in math_utils.cpp" }
+  - { id: d, text: "Put the definition in math_utils.h and the prototype in math_utils.cpp" }
+answer: [c]
 explanation:
   correct: >
     Header files (.h) hold function declarations (prototypes) so any .cpp file that includes them knows the signature, while the single definition lives in the corresponding .cpp file to satisfy the One Definition Rule.
   wrong:
-    b: Putting a non-inline function definition in a header causes multiple-definition linker errors if two .cpp files include it.
-    c: Putting a normal function definition in a header included by multiple .cpp files violates the One Definition Rule.
-    d: Standard practice is to declare shared functions in a header file rather than duplicating local declarations inside main().
+    a: Putting a normal function definition in a header included by multiple .cpp files violates the One Definition Rule.
+    b: Standard practice is to declare shared functions in a header file rather than duplicating local declarations inside main().
+    d: Putting a non-inline function definition in a header causes multiple-definition linker errors if two .cpp files include it.
 
 sources:
   - url: https://cppinstitute.org/cpe

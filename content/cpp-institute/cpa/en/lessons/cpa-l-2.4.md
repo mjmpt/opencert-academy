@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-2.4]
 lang: en
 title: "Exception handling with try, catch and throw"
-summary: "['A try block guards statements that may throw, and throw raises an exception object.', 'Execution transfers to the first matching catch handler in written order.', 'A catch-all handler written with ellipsis must be last.', 'Catch handlers match by type compatibility, including base class handlers for derived throws.', 'An uncaught exception terminates the program, so handlers must match real failure modes.']"
+summary: "A try block guards statements that may throw, and throw raises an exception object. Execution transfers to the first matching catch handler in written order. A catch-all handler written with ellipsis must be last. Catch handlers match by type compatibility, including base class handlers for derived throws. An uncaught exception terminates the program, so handlers must match real failure modes."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

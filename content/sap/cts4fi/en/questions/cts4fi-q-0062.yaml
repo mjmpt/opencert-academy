@@ -10,17 +10,17 @@ lang: en
 scenario: "A house bank record is created for the operating euro account."
 question: "What relationship does the house bank model?"
 options:
-  - { id: a, text: "A vendor payment term agreement" }
+  - { id: a, text: "A customer credit limit facility" }
   - { id: b, text: "The company bank relationship holding currency bank accounts" }
-  - { id: c, text: "A customer credit limit facility" }
-  - { id: d, text: "A depreciation chart assignment" }
+  - { id: c, text: "A depreciation chart assignment" }
+  - { id: d, text: "A vendor payment term agreement" }
 answer: [b]
 explanation:
   correct: "House banks represent company to bank relationships with accounts per currency and method."
   wrong:
-    a: "Terms condition settlement timing between partners."
-    c: "Credit facilities evaluate customer exposure."
-    d: "Depreciation charts organise asset valuation areas."
+    a: "Credit facilities evaluate customer exposure."
+    c: "Depreciation charts organise asset valuation areas."
+    d: "Terms condition settlement timing between partners."
 sources:
   - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
     title: "Configuring the Payment Program (SAP Learning)"

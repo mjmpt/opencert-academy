@@ -9,15 +9,15 @@ scenario: >
 question: >
   ¿Cómo debe organizar el equipo los recursos desde el principio?
 options:
-  - { id: a, text: "Poner todos los recursos del proyecto en un grupo de recursos y después eliminar el grupo" }
-  - { id: b, text: "Poner los recursos en la misma región y después eliminar la región" }
-  - { id: c, text: "Aplicar la misma etiqueta a los recursos y después eliminar la etiqueta" }
-  - { id: d, text: "Crear un grupo de administración para el proyecto y después eliminarlo" }
+  - { id: a, text: "Crear un grupo de administración para el proyecto y después eliminarlo" }
+  - { id: b, text: "Aplicar la misma etiqueta a los recursos y después eliminar la etiqueta" }
+  - { id: c, text: "Poner todos los recursos del proyecto en un grupo de recursos y después eliminar el grupo" }
+  - { id: d, text: "Poner los recursos en la misma región y después eliminar la región" }
 explanation:
   correct: >
     Un grupo de recursos reúne recursos que comparten ciclo de vida. Eliminar un grupo
     de recursos elimina todos los recursos que contiene.
   wrong:
-    b: "No se puede eliminar una región de Azure, y en ella hay recursos de otros clientes."
-    c: "Eliminar una etiqueta quita solo la etiqueta. Los recursos siguen ahí."
-    d: "Los grupos de administración contienen suscripciones, no recursos sueltos, y eliminar uno no elimina recursos."
+    a: "Los grupos de administración contienen suscripciones, no recursos sueltos, y eliminar uno no elimina recursos."
+    b: "Eliminar una etiqueta quita solo la etiqueta. Los recursos siguen ahí."
+    d: "No se puede eliminar una región de Azure, y en ella hay recursos de otros clientes."

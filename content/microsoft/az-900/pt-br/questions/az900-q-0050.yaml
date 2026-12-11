@@ -10,15 +10,15 @@ question: >
   Qual serviço a empresa deve usar?
 options:
   - { id: a, text: "Microsoft Entra Domain Services" }
-  - { id: b, text: "Acesso Condicional do Microsoft Entra" }
-  - { id: c, text: "Controle de acesso baseado em função do Azure" }
-  - { id: d, text: "Colaboração B2B do Microsoft Entra" }
+  - { id: b, text: "Controle de acesso baseado em função do Azure" }
+  - { id: c, text: "Colaboração B2B do Microsoft Entra" }
+  - { id: d, text: "Acesso Condicional do Microsoft Entra" }
 explanation:
   correct: >
     O Microsoft Entra Domain Services oferece serviços de domínio gerenciados, como
     ingresso em domínio, Política de Grupo, LDAP e autenticação Kerberos ou NTLM, sem
     você operar os próprios controladores de domínio.
   wrong:
-    b: "O Acesso Condicional define condições de entrada. Ele não oferece um domínio nem Kerberos."
-    c: "O RBAC do Azure controla quem pode gerenciar recursos do Azure. Não é um serviço de domínio."
-    d: "A colaboração B2B convida usuários externos como convidados. Ela não ingressa servidores em um domínio."
+    b: "O RBAC do Azure controla quem pode gerenciar recursos do Azure. Não é um serviço de domínio."
+    c: "A colaboração B2B convida usuários externos como convidados. Ela não ingressa servidores em um domínio."
+    d: "O Acesso Condicional define condições de entrada. Ele não oferece um domínio nem Kerberos."

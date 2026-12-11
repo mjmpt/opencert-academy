@@ -4,13 +4,13 @@ lang: "ar"
 scenario: "يجب على فني نظام Windows كشف القفزات الموجهة (routed hops) نحو خادم بعيد."
 question: "املأ الفراغ بأمر اكتشاف المسار في Windows: ____"
 options:
-  - { id: a, text: "tracert" }
+  - { id: a, text: "ipconfig" }
   - { id: b, text: "ping" }
   - { id: c, text: "nslookup" }
-  - { id: d, text: "ipconfig" }
+  - { id: d, text: "tracert" }
 explanation:
   correct: "يكتشف الأمر tracert القفزات الموجهة باستخدام مجسات بأسلوب ICMP على نظام Windows."
   wrong:
+    a: "يعرض الأمر ipconfig إعدادات العنوان المحلية."
     b: "يختبر الأمر ping قابلية الوصول بالصدى إلى الأهداف دون سرد قائمة القفزات."
     c: "يستعلم الأمر nslookup من خوادم DNS عن السجلات."
-    d: "يعرض الأمر ipconfig إعدادات العنوان المحلية."

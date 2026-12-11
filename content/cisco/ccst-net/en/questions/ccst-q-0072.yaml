@@ -9,16 +9,16 @@ lang: en
 scenario: "A polished invoice lure harvests credentials. Staff ask what preserves evidence and contains risk first."
 question: "Which two first moves are correct? (Choose two.)"
 options:
-  - { id: a, text: "Report through the approved phishing path and preserve headers and timing" }
-  - { id: b, text: "Contain suspected compromise under security direction and reset exposed credentials through approved paths" }
+  - { id: a, text: "Contain suspected compromise under security direction and reset exposed credentials through approved paths" }
+  - { id: b, text: "Forward credentials to the sender for verification" }
   - { id: c, text: "Delete the message and all gateway logs at once" }
-  - { id: d, text: "Forward credentials to the sender for verification" }
-answer: [a, b]
+  - { id: d, text: "Report through the approved phishing path and preserve headers and timing" }
+answer: [a, d]
 explanation:
   correct: "Reporting preserves headers for takedown, and directed containment plus approved resets limit account misuse."
   wrong:
+    b: "Sending credentials to an attacker address is the lure succeeding."
     c: "Deleting evidence destroys investigation material."
-    d: "Sending credentials to an attacker address is the lure succeeding."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8446.txt
     title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"

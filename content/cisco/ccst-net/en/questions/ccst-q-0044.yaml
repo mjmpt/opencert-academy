@@ -10,16 +10,16 @@ scenario: "A technician patches copper into both halves of a dual purpose port p
 question: "Why will only one path work?"
 options:
   - { id: a, text: "Dual purpose designs activate either the copper jack or the fibre slot, not both" }
-  - { id: b, text: "Switches forbid adjacent ports" }
+  - { id: b, text: "RJ-45 plugs damage SFP cages" }
   - { id: c, text: "PoE disables fibre slots" }
-  - { id: d, text: "RJ-45 plugs damage SFP cages" }
+  - { id: d, text: "Switches forbid adjacent ports" }
 answer: [a]
 explanation:
   correct: "Dual purpose port pairings share one logical port between a copper jack and a fibre slot."
   wrong:
-    b: "Adjacent ordinary ports operate independently."
+    b: "Correct plugs in correct sockets do not damage cages."
     c: "PoE delivery does not control dual purpose activation logic."
-    d: "Correct plugs in correct sockets do not damage cages."
+    d: "Adjacent ordinary ports operate independently."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

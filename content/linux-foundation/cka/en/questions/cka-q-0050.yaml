@@ -10,17 +10,17 @@ lang: en
 scenario: "A policy with an empty ingress list and policyTypes Ingress is applied to database pods."
 question: "What traffic behaviour results where the CNI enforces policies?"
 options:
-  - { id: a, text: "All ingress remains allowed by default" }
-  - { id: b, text: "All ingress to selected pods is denied until allow rules are added" }
-  - { id: c, text: "Only egress is denied instead" }
-  - { id: d, text: "Pods lose their IP addresses" }
-answer: [b]
+  - { id: a, text: "All ingress to selected pods is denied until allow rules are added" }
+  - { id: b, text: "All ingress remains allowed by default" }
+  - { id: c, text: "Pods lose their IP addresses" }
+  - { id: d, text: "Only egress is denied instead" }
+answer: [a]
 explanation:
   correct: "An ingress type policy with no allow rules defaults selected pods to deny all ingress."
   wrong:
-    a: "PolicyTypes Ingress with empty rules is the default deny construction."
-    c: "Direction follows policyTypes, so egress is unaffected by this policy."
-    d: "Policies filter traffic and do not alter pod addressing."
+    b: "PolicyTypes Ingress with empty rules is the default deny construction."
+    c: "Policies filter traffic and do not alter pod addressing."
+    d: "Direction follows policyTypes, so egress is unaffected by this policy."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
     title: "Network Policies (Kubernetes)"

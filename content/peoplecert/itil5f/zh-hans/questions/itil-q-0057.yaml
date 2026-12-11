@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "一张衡量指标模板要求填写表示衡量指标的术语，它涵盖显示一项实践是否成功的衡量指标，并与原始衡量指标本身并列。"
 question: "请填写与衡量指标配对以表示实践成功因素的术语：____"
 options:
-  - { id: a, text: "Critical success factor" }
-  - { id: b, text: "Incident" }
+  - { id: a, text: "Incident" }
+  - { id: b, text: "Critical success factor" }
   - { id: c, text: "Prototype" }
   - { id: d, text: "Warranty" }
 explanation:
   correct: "衡量指标是一项测量。关键成功因素是表明实践目标正在实现的状况或衡量指标。"
   wrong:
-    b: "事件是一次运营故障事件，而不是成功衡量指标。"
+    a: "事件是一次运营故障事件，而不是成功衡量指标。"
     c: "原型证明一项设计。它不是实践衡量指标术语。"
     d: "保证关乎服务保障。与衡量指标配对的术语是关键成功因素。"

@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-2.1]
 lang: en
 title: "Pipeline planning: schemas, contracts, partitioning and incremental loads"
-summary: "['Incremental loads stand or fall on the watermark design.', 'Overlap windows absorb late commits that strict watermarks miss.', 'Schema contracts turn source changes into managed migrations.', 'Event date partitioning enables pruning, expiry, and slice reruns.', 'Backfill is a designed capability, not an improvised reload.']"
+summary: "Incremental loads stand or fall on the watermark design. Overlap windows absorb late commits that strict watermarks miss. Schema contracts turn source changes into managed migrations. Event date partitioning enables pruning, expiry, and slice reruns. Backfill is a designed capability, not an improvised reload."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/bigquery/docs/schemas

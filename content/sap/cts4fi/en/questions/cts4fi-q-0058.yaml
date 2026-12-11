@@ -11,15 +11,15 @@ scenario: "Incoming payment processing standards are reviewed."
 question: "Which two practices keep customer balances truthful? (Select two.)"
 options:
   - { id: a, text: "Allocate receipts to exact nominated invoices" }
-  - { id: b, text: "Post accepted deductions as differences with reason codes" }
+  - { id: b, text: "Leave disputed remainders without ownership" }
   - { id: c, text: "Clear any invoice of equal amount regardless of reference" }
-  - { id: d, text: "Leave disputed remainders without ownership" }
-answer: [a, b]
+  - { id: d, text: "Post accepted deductions as differences with reason codes" }
+answer: [a, d]
 explanation:
   correct: "Exact allocation and explicit difference handling preserve balance truth for collections and valuation."
   wrong:
+    b: "Ownerless remainders age into uncollectable confusion."
     c: "Amount-only matching misallocates settlements across customers and periods."
-    d: "Ownerless remainders age into uncollectable confusion."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

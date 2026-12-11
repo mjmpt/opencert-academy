@@ -4,13 +4,13 @@ lang: es
 scenario: "Los NAT gateways y balanceadores compartidos sirven a cinco productos. Finanzas e ingeniería discuten mensualmente porque las divisiones de asignación se deciden ad hoc."
 question: "¿Qué resuelve la disputa duraderamente?"
 options:
-  - { id: a, text: "Asignar costes compartidos según un impulsor documentado de uso como GB procesados o conteos de solicitudes, registrado en la arquitectura y el acuerdo financiero" }
+  - { id: a, text: "Permitir que cada equipo informe su propia estimación de la división compartida" }
   - { id: b, text: "Asignar todo el coste compartido al producto mayor por opinión sobre ingresos" }
   - { id: c, text: "Excluir permanentemente el coste compartido de red de la facturación interna" }
-  - { id: d, text: "Permitir que cada equipo informe su propia estimación de la división compartida" }
+  - { id: d, text: "Asignar costes compartidos según un impulsor documentado de uso como GB procesados o conteos de solicitudes, registrado en la arquitectura y el acuerdo financiero" }
 explanation:
   correct: "Un impulsor documentado ligado a uso medible vuelve reproducible la asignación compartida y elimina la renegociación mensual."
   wrong:
+    a: "Las autoestimaciones recrean la disputa que el sistema de asignación existe para terminar."
     b: "La opinión sobre ingresos no es un impulsor de uso y desplaza el coste injustamente entre productos."
     c: "Excluir el coste compartido oculta un medidor grande y rompe la conciliación con la factura."
-    d: "Las autoestimaciones recrean la disputa que el sistema de asignación existe para terminar."

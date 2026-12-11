@@ -9,17 +9,17 @@ lang: en
 scenario: "A student writes 2001:db8::1::2 as an IPv6 address for an exam item."
 question: "Why is that writing invalid?"
 options:
-  - { id: a, text: "Double colon may appear only once in an address" }
-  - { id: b, text: "IPv6 groups must be decimal" }
+  - { id: a, text: "Colon separators are optional" }
+  - { id: b, text: "Double colon may appear only once in an address" }
   - { id: c, text: "Addresses need four groups only" }
-  - { id: d, text: "Colon separators are optional" }
-answer: [a]
+  - { id: d, text: "IPv6 groups must be decimal" }
+answer: [b]
 explanation:
   correct: "A double colon compresses one run of zero groups and may be used only once to stay unambiguous."
   wrong:
-    b: "IPv6 groups are hexadecimal, not decimal."
+    a: "Colons separate the eight hexadecimal groups."
     c: "A full address has eight groups before compression."
-    d: "Colons separate the eight hexadecimal groups."
+    d: "IPv6 groups are hexadecimal, not decimal."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8200.txt
     title: "Internet Protocol Version 6 Specification (RFC 8200)"

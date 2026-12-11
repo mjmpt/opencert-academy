@@ -4,13 +4,13 @@ lang: ja
 scenario: "運用チームは、自分たちのリージョンで使用しているサービスに対してMicrosoftが計画メンテナンスを発表したときにアラートを受信したいと考えています。"
 question: "何を構成する必要がありますか。"
 options:
-  - { id: a, text: "Advisorの推奨事項" }
-  - { id: b, text: "タグ" }
+  - { id: a, text: "タグ" }
+  - { id: b, text: "Service Healthのアラート" }
   - { id: c, text: "アプリログに対するLog Analyticsクエリ" }
-  - { id: d, text: "Service Healthのアラート" }
+  - { id: d, text: "Advisorの推奨事項" }
 explanation:
   correct: "Service Healthは、サービスの問題、計画メンテナンス、およびアドバイザリをカバーし、アラート機能を提供します。"
   wrong:
-    a: "メンテナンスのアラートではありません。"
-    b: "ラベルのみです。"
+    a: "ラベルのみです。"
     c: "Azureの通知ではなくアプリのテレメトリです。"
+    d: "メンテナンスのアラートではありません。"

@@ -3,7 +3,7 @@ id: dbx-l-3.8
 exam: dbx-genai
 lang: pt-br
 title: "Selecionar comprimento de contexto de modelo de embedding de documentos, consultas e otimização"
-summary: "['Limites de contexto de embedding delimitam o texto de fragmento que um vetor pode representar fielmente.', 'Estrutura de origem sugere unidades e consultas sugerem granularidade de combinação.', 'Desenhos pai-filho reconciliam consultas curtas com necessidades de contexto mais amplo.', 'A estratégia de otimização muda qual escolha de contexto é acessível.', 'Limites são fatos específicos de modelo a ler e depois verificar por medição.']"
+summary: "Limites de contexto de embedding delimitam o texto de fragmento que um vetor pode representar fielmente. Estrutura de origem sugere unidades e consultas sugerem granularidade de combinação. Desenhos pai-filho reconciliam consultas curtas com necessidades de contexto mais amplo. A estratégia de otimização muda qual escolha de contexto é acessível. Limites são fatos específicos de modelo a ler e depois verificar por medição."
 ---
 ## Cenário
 

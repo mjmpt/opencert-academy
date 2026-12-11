@@ -4,13 +4,13 @@ lang: ja
 scenario: "管理者が、Blobコンテナーをブラウズし、GUIを使用してフォルダをアップロードするための無料のデスクトップアプリを求めています。"
 question: "どのツールが適合しますか。"
 options:
-  - { id: a, text: "AzCopy" }
-  - { id: b, text: "Azure File Sync" }
-  - { id: c, text: "Azure Storage Explorer" }
-  - { id: d, text: "Azure Migrate" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Storage Explorer" }
+  - { id: c, text: "AzCopy" }
+  - { id: d, text: "Azure File Sync" }
 explanation:
   correct: "Storage Explorerは、ストレージデータを管理するためのグラフィカルツールです。"
   wrong:
-    a: "コマンドラインです。"
-    b: "サーバー同期です。"
-    d: "ワークロード移行です。"
+    a: "ワークロード移行です。"
+    c: "コマンドラインです。"
+    d: "サーバー同期です。"

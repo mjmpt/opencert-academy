@@ -5,12 +5,12 @@ scenario: "Gli sviluppatori vogliono visualizzare i tempi di risposta, i tassi d
 question: "Quale funzionalità di Azure Monitor si adatta meglio?"
 options:
   - { id: a, text: "Application Insights" }
-  - { id: b, text: "Azure Service Health" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "Resource Health" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Resource Health" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "Application Insights monitora le prestazioni delle applicazioni: tassi di richiesta, tempi di risposta, tassi di errore, dipendenze come le chiamate al database ed eccezioni."
   wrong:
-    b: Service Health segnala gli incidenti e la manutenzione della piattaforma Azure, non il comportamento dell'app.
-    c: Advisor fornisce raccomandazioni sulla configurazione, non telemetria a livello di richiesta.
-    d: Resource Health mostra se una risorsa di Azure è disponibile, non quali pagine dell'app falliscono.
+    b: Advisor fornisce raccomandazioni sulla configurazione, non telemetria a livello di richiesta.
+    c: Resource Health mostra se una risorsa di Azure è disponibile, non quali pagine dell'app falliscono.
+    d: Service Health segnala gli incidenti e la manutenzione della piattaforma Azure, non il comportamento dell'app.

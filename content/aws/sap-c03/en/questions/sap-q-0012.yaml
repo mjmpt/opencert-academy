@@ -9,17 +9,17 @@ lang: en
 scenario: "The assistant can check order status by calling an internal API. A tester prompts it to issue a refund by crafting tool arguments in chat text."
 question: "How should tool calling be secured?"
 options:
-  - { id: a, text: "Let the model call the internal API directly with an administrator key given in the prompt" }
-  - { id: b, text: "Validate tool arguments and caller permission in application code, execute tools under a scoped service role, and require explicit confirmation for mutating tools" }
-  - { id: c, text: "Block all tool calls and answer order questions from model memory" }
-  - { id: d, text: "Trust tool arguments that arrive already formatted as JSON" }
-answer: [b]
+  - { id: a, text: "Trust tool arguments that arrive already formatted as JSON" }
+  - { id: b, text: "Let the model call the internal API directly with an administrator key given in the prompt" }
+  - { id: c, text: "Validate tool arguments and caller permission in application code, execute tools under a scoped service role, and require explicit confirmation for mutating tools" }
+  - { id: d, text: "Block all tool calls and answer order questions from model memory" }
+answer: [c]
 explanation:
   correct: "The model proposes and the application disposes: schema and permission validation in code, scoped execution roles, and confirmation for mutating actions stop prompt driven abuse."
   wrong:
-    a: "Model supplied credentials and direct calls remove every enforcement point."
-    c: "Blocking tools entirely abandons the required capability instead of securing it."
-    d: "JSON formatting says nothing about caller permission or argument safety."
+    a: "JSON formatting says nothing about caller permission or argument safety."
+    b: "Model supplied credentials and direct calls remove every enforcement point."
+    d: "Blocking tools entirely abandons the required capability instead of securing it."
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
     title: "Amazon Bedrock Guardrails (AWS)"

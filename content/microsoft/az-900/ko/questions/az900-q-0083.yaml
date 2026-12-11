@@ -4,13 +4,13 @@ lang: ko
 scenario: "IaaS 환경에서 가상 머신의 운영 체제에 보안 패치가 필요합니다."
 question: "누가 패치를 적용합니까?"
 options:
-  - { id: a, text: "Microsoft" }
+  - { id: a, text: "고객" }
   - { id: b, text: "하드웨어 공급업체" }
-  - { id: c, text: "고객" }
-  - { id: d, text: "아무도 없음, 모든 가상 머신은 자동으로 패치됨" }
+  - { id: c, text: "아무도 없음, 모든 가상 머신은 자동으로 패치됨" }
+  - { id: d, text: "Microsoft" }
 explanation:
   correct: "IaaS에서는 고객이 게스트 운영 체제에 대한 책임이 있습니다."
   wrong:
-    a: "IaaS에서 Microsoft는 게스트 OS가 아닌 하드웨어를 관리합니다."
     b: "관련이 없습니다."
-    d: "IaaS에서는 기본적으로 자동으로 적용되지 않습니다."
+    c: "IaaS에서는 기본적으로 자동으로 적용되지 않습니다."
+    d: "IaaS에서 Microsoft는 게스트 OS가 아닌 하드웨어를 관리합니다."

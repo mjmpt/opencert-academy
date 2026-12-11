@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-3.1]
 lang: en
 title: "Baseline and inherited controls: leveraging shared services honestly"
-summary: "['Baselines set the floor that inheritance helps meet.', 'Inherited evidence must match scope, version and date.', 'Hybrid controls need explicit responsibility splits.', 'Consumers still prove local configuration and use.', 'Provider change and evidence expiry need central tracking.']"
+summary: "Baselines set the floor that inheritance helps meet. Inherited evidence must match scope, version and date. Hybrid controls need explicit responsibility splits. Consumers still prove local configuration and use. Provider change and evidence expiry need central tracking."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/b/final

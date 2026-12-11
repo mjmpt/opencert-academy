@@ -6,11 +6,11 @@ question: "Opsi manakah yang sesuai?"
 options:
   - { id: a, text: "LRS" }
   - { id: b, text: "ZRS" }
-  - { id: c, text: "GRS" }
-  - { id: d, text: "RA-GRS atau RA-GZRS" }
+  - { id: c, text: "RA-GRS atau RA-GZRS" }
+  - { id: d, text: "GRS" }
 explanation:
   correct: "Opsi geo-redundant dengan akses baca (read-access) memungkinkan pembacaan dari region sekunder kapan saja."
   wrong:
     a: "Satu datacenter."
     b: "Satu region."
-    c: "Region sekunder tidak dapat dibaca hingga failover."
+    d: "Region sekunder tidak dapat dibaca hingga failover."

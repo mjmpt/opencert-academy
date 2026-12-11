@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-5.7]
 lang: en
 title: "Virtual functions, overriding and const members"
-summary: "['A virtual base function dispatches to the derived override for the dynamic object type.', 'An overriding function must match the base signature to override it.', 'Hiding a virtual function with a different signature stops base dispatch for that name.', 'A virtual destructor ensures complete cleanup through a base pointer delete.', 'Const member functions cannot modify ordinary members of the object.']"
+summary: "A virtual base function dispatches to the derived override for the dynamic object type. An overriding function must match the base signature to override it. Hiding a virtual function with a different signature stops base dispatch for that name. A virtual destructor ensures complete cleanup through a base pointer delete. Const member functions cannot modify ordinary members of the object."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

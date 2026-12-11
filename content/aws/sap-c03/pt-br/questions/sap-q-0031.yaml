@@ -5,12 +5,12 @@ scenario: "Um provedor SaaS deve oferecer o seu aplicativo privadamente a VPCs c
 question: "Qual mecanismo oferece acesso privado provedor-consumidor?"
 options:
   - { id: a, text: "Endpoints de interface do AWS PrivateLink nas VPCs consumidoras, tendo como destino o serviço de endpoint do provedor" }
-  - { id: b, text: "Um endpoint de VPC de gateway para o aplicativo SaaS" }
-  - { id: c, text: "Peering de VPC de cada consumidor diretamente para a VPC de produção do provedor, com rotas permissivas" }
-  - { id: d, text: "Endpoints HTTPS públicos, com chaves de API de longa duração" }
+  - { id: b, text: "Endpoints HTTPS públicos, com chaves de API de longa duração" }
+  - { id: c, text: "Um endpoint de VPC de gateway para o aplicativo SaaS" }
+  - { id: d, text: "Peering de VPC de cada consumidor diretamente para a VPC de produção do provedor, com rotas permissivas" }
 explanation:
   correct: "O PrivateLink cria interfaces de rede de endpoint nas VPCs consumidoras, até o serviço do provedor, pela backbone da AWS, com controle por política de endpoint e nenhum roteamento central."
   wrong:
-    b: "Endpoints de gateway atendem apenas S3 e DynamoDB por tabelas de rotas, e não serviços arbitrários do provedor."
-    c: "Uma malha completa de peering concede alcançabilidade de rede muito além de um único serviço, e escala mal."
-    d: "Endpoints públicos, com chaves, expõem o serviço aos caminhos de internet que o requisito proíbe."
+    b: "Endpoints públicos, com chaves, expõem o serviço aos caminhos de internet que o requisito proíbe."
+    c: "Endpoints de gateway atendem apenas S3 e DynamoDB por tabelas de rotas, e não serviços arbitrários do provedor."
+    d: "Uma malha completa de peering concede alcançabilidade de rede muito além de um único serviço, e escala mal."

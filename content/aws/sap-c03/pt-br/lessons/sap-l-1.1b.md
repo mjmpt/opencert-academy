@@ -3,7 +3,7 @@ id: sap-l-1.1b
 exam: sap-c03
 lang: pt-br
 title: "Arquiteturas escaláveis e com baixo acoplamento: elasticidade, desacoplamento e projeto sem estado"
-summary: "['Instâncias sem estado podem ser substituídas e adicionadas sem perder o trabalho dos usuários.', 'Filas transformam rajadas em trabalho pendente que os consumidores eliminam no próprio ritmo.', 'A entrega pelo menos uma vez exige que cada consumidor trate duplicatas com segurança.', 'Dead letter queues impedem que mensagens problemáticas parem o fluxo.', 'A idade e a profundidade da fila são sinais de escalonamento, e não só a CPU.']"
+summary: "Instâncias sem estado podem ser substituídas e adicionadas sem perder o trabalho dos usuários. Filas transformam rajadas em trabalho pendente que os consumidores eliminam no próprio ritmo. A entrega pelo menos uma vez exige que cada consumidor trate duplicatas com segurança. Dead letter queues impedem que mensagens problemáticas parem o fluxo. A idade e a profundidade da fila são sinais de escalonamento, e não só a CPU."
 ---
 
 ## Cenário

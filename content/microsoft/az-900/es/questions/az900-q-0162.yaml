@@ -4,13 +4,13 @@ lang: es
 scenario: "El equipo de operaciones quiere una alerta cuando Microsoft anuncie un mantenimiento planificado para los servicios que usa en sus regiones."
 question: "¿Qué debería configurar?"
 options:
-  - { id: a, text: "Una recomendación de Advisor" }
-  - { id: b, text: "Una etiqueta" }
+  - { id: a, text: "Una etiqueta" }
+  - { id: b, text: "Una alerta de Service Health" }
   - { id: c, text: "Una consulta de Log Analytics en los registros de la app" }
-  - { id: d, text: "Una alerta de Service Health" }
+  - { id: d, text: "Una recomendación de Advisor" }
 explanation:
   correct: "Service Health cubre los problemas del servicio, el mantenimiento planificado y los avisos, con alertas."
   wrong:
-    a: "No es una alerta de mantenimiento."
-    b: "Solo etiquetas."
+    a: "Solo etiquetas."
     c: "Telemetría de la app, no anuncios de Azure."
+    d: "No es una alerta de mantenimiento."

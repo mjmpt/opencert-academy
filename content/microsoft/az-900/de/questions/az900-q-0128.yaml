@@ -4,14 +4,14 @@ lang: de
 scenario: "Mitarbeiter sollen sich morgens einmal anmelden und ohne weitere Aufforderungen auf E-Mails, die HR-App und das Ticketsystem zugreifen koennen."
 question: "Welches Feature ist dies?"
 options:
-  - { id: a, text: "Mehrstufige Authentifizierung" }
-  - { id: b, text: "Einmaliges Anmelden (SSO)" }
-  - { id: c, text: "Ressourcensperren" }
-  - { id: d, text: "Azure Advisor" }
-answer: [b]
+  - { id: a, text: "Ressourcensperren" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Mehrstufige Authentifizierung" }
+  - { id: d, text: "Einmaliges Anmelden (SSO)" }
+answer: [d]
 explanation:
   correct: "SSO ermoeglicht den Zugriff auf viele Anwendungen mit einer einzigen Anmeldung."
   wrong:
-    a: "Fuegt Faktoren hinzu, nicht weniger Aufforderungen."
-    c: "Unrelevant."
-    d: "Unrelevant."
+    a: "Unrelevant."
+    b: "Unrelevant."
+    c: "Fuegt Faktoren hinzu, nicht weniger Aufforderungen."

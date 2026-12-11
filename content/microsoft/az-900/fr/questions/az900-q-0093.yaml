@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un client demande s'il peut choisir dans quel bâtiment de centre de données Azure s'exécute sa machine virtuelle."
 options:
   - { id: a, text: "Oui, par le nom du centre de données dans le portail" }
-  - { id: b, text: "Oui, en appelant le support Microsoft" }
-  - { id: c, text: "Non, les clients choisissent une région (et éventuellement une zone), pas un centre de données spécifique" }
+  - { id: b, text: "Non, les clients choisissent une région (et éventuellement une zone), pas un centre de données spécifique" }
+  - { id: c, text: "Oui, en appelant le support Microsoft" }
   - { id: d, text: "Non, Azure choisit également la région" }
 question: "Qu'est-ce qui est vrai ?"
 explanation:
   correct: "Les centres de données ne sont pas directement sélectionnables ; ils sont regroupés en régions et en zones."
   wrong:
     a: "Non exposé."
-    b: "Non proposé."
+    c: "Non proposé."
     d: "Les clients choisissent la région."

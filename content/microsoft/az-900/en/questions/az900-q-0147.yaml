@@ -9,17 +9,17 @@ lang: en
 scenario: "An analyst wants to see how data flows from a source database through pipelines into a dashboard."
 question: "Which Purview capability shows this?"
 options:
-  - { id: a, text: "Resource locks" }
-  - { id: b, text: "Data lineage" }
+  - { id: a, text: "Pricing calculator" }
+  - { id: b, text: "Resource locks" }
   - { id: c, text: "Secure score" }
-  - { id: d, text: "Pricing calculator" }
-answer: [b]
+  - { id: d, text: "Data lineage" }
+answer: [d]
 explanation:
   correct: "Lineage in Purview shows where data comes from and how it moves."
   wrong:
-    a: "Unrelated."
+    a: "Cost estimates."
+    b: "Unrelated."
     c: "Defender for Cloud."
-    d: "Cost estimates."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/
     title: "Describe features and tools in Azure for governance and compliance (Microsoft Learn training module)"

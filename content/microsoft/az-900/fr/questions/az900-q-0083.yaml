@@ -4,13 +4,13 @@ lang: fr
 scenario: "Dans le cadre d'un service IaaS, le système d'exploitation d'une machine virtuelle nécessite un correctif de sécurité."
 question: "Qui l'applique ?"
 options:
-  - { id: a, text: "Microsoft" }
+  - { id: a, text: "Le client" }
   - { id: b, text: "Le fournisseur de matériel" }
-  - { id: c, text: "Le client" }
-  - { id: d, text: "Personne, les correctifs sont automatiques pour toutes les machines virtuelles" }
+  - { id: c, text: "Personne, les correctifs sont automatiques pour toutes les machines virtuelles" }
+  - { id: d, text: "Microsoft" }
 explanation:
   correct: "En IaaS, le client est responsable du système d'exploitation invité."
   wrong:
-    a: "Microsoft gère le matériel, et non le système d'exploitation invité en IaaS."
     b: "Non impliqué."
-    d: "Pas par défaut en IaaS."
+    c: "Pas par défaut en IaaS."
+    d: "Microsoft gère le matériel, et non le système d'exploitation invité en IaaS."

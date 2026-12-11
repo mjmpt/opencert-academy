@@ -5,12 +5,12 @@ scenario: "Ein Lohnservice bietet Zugang zu Lohnzetteln, Unterstützung bei der 
 question: "Wie heißt das Paket und wie heißen die Teile?"
 options:
   - { id: a, text: "Die Teile sind Services und das Paket ist eine Produktlizenz" }
-  - { id: b, text: "Das Paket ist ein Serviceangebot und seine Bestandteile werden durch Serviceinteraktionen konsumiert, die Handlungen, den Transfer von Waren und den Zugang zu Ressourcen umfassen" }
-  - { id: c, text: "Ein Serviceangebot existiert nur, wenn jeder Teil gemeinsam genutzt wird" }
-  - { id: d, text: "Zugang zu Ressourcen steht in keiner Beziehung zu Serviceangeboten" }
+  - { id: b, text: "Zugang zu Ressourcen steht in keiner Beziehung zu Serviceangeboten" }
+  - { id: c, text: "Das Paket ist ein Serviceangebot und seine Bestandteile werden durch Serviceinteraktionen konsumiert, die Handlungen, den Transfer von Waren und den Zugang zu Ressourcen umfassen" }
+  - { id: d, text: "Ein Serviceangebot existiert nur, wenn jeder Teil gemeinsam genutzt wird" }
 explanation:
   correct: "Ein Serviceangebot ist ein oder mehrere Services, die gepackt sind, um einen Konsumentenbedarf zu erfüllen. Interaktionen verbinden Handlungen, Transfers von Waren und Zugang zu Ressourcen."
   wrong:
     a: "Lizenzbedingungen beschreiben kommerzielle Rechte. Sie definieren weder das Angebot noch seine Interaktionen."
-    c: "Konsumenten können Teile eines Angebots nutzen. Paketierung erzwingt keine Alles oder Nichts Nutzung."
-    d: "Zugang zu Ressourcen wie dem Lohnzettelportal ist eine Kernform der Serviceinteraktion."
+    b: "Zugang zu Ressourcen wie dem Lohnzettelportal ist eine Kernform der Serviceinteraktion."
+    d: "Konsumenten können Teile eines Angebots nutzen. Paketierung erzwingt keine Alles oder Nichts Nutzung."

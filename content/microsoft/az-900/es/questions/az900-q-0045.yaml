@@ -8,16 +8,16 @@ scenario: >
 question: >
   ¿Qué servicio encaja mejor?
 options:
-  - { id: a, text: "Azure Container Instances" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Kubernetes Service (AKS)" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Un conjunto de disponibilidad con dos VM" }
+  - { id: c, text: "Un conjunto de disponibilidad con dos VM" }
+  - { id: d, text: "Azure Container Instances" }
 explanation:
   correct: >
     Azure Container Instances ejecuta contenedores a demanda sin gestionar servidores
     ni un orquestador. Encaja con contenedores y trabajos sencillos y aislados, y
     paga mientras el contenedor se ejecuta.
   wrong:
+    a: "Azure Virtual Desktop entrega escritorios y aplicaciones a los usuarios. No ejecuta contenedores por lotes."
     b: "AKS orquesta muchos contenedores en un clúster. Es más de lo que necesita este trabajo."
-    c: "Azure Virtual Desktop entrega escritorios y aplicaciones a los usuarios. No ejecuta contenedores por lotes."
-    d: "Las VM de un conjunto de disponibilidad habría que gestionarlas y pagarlas todo el día."
+    c: "Las VM de un conjunto de disponibilidad habría que gestionarlas y pagarlas todo el día."

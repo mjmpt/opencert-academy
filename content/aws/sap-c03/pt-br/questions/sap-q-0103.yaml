@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma implantação canário progride por um temporizador fixo. Os erros sobem na versão canário, mas a promoção continuou até o tráfego completo, antes que o incidente fosse notado."
 question: "Como a progressão canário deve ser governada?"
 options:
-  - { id: a, text: "Encurtar o temporizador, para que versões ruins alcancem o tráfego completo mais rápido, por feedback mais rápido" }
-  - { id: b, text: "Condicionar a progressão a alarmes de taxa de erro e latência da versão canário, com parada e reversão automáticas quando os limites são violados" }
+  - { id: a, text: "Condicionar a progressão a alarmes de taxa de erro e latência da versão canário, com parada e reversão automáticas quando os limites são violados" }
+  - { id: b, text: "Encurtar o temporizador, para que versões ruins alcancem o tráfego completo mais rápido, por feedback mais rápido" }
   - { id: c, text: "Remover alarmes durante liberações, para reduzir ruído" }
   - { id: d, text: "Promover canários apenas às sextas, quando o tráfego é menor" }
 explanation:
   correct: "A progressão condicionada por alarmes transforma as observações do canário em evidência de promoção, e a reversão automática limita a exposição quando a versão nova se comporta mal."
   wrong:
-    a: "A promoção por temporizador ignora por completo a integridade medida do canário."
+    b: "A promoção por temporizador ignora por completo a integridade medida do canário."
     c: "Remover alarmes durante a liberação cega a operação de maior risco."
     d: "O momento no calendário não substitui os sinais de integridade da versão."

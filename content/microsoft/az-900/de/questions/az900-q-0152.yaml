@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Administrator erstellt eine VM im Portal und ändert sie später mit Azure PowerShell."
 question: "Warum funktioniert das?"
 options:
-  - { id: a, text: "Das Portal exportiert automatisch ein Skript" }
-  - { id: b, text: "PowerShell kopiert die VM" }
+  - { id: a, text: "PowerShell kopiert die VM" }
+  - { id: b, text: "Im Portal erstellte VMs sind anderswo schreibgeschützt" }
   - { id: c, text: "Beide Tools senden Anfragen über Azure Resource Manager" }
-  - { id: d, text: "Im Portal erstellte VMs sind anderswo schreibgeschützt" }
+  - { id: d, text: "Das Portal exportiert automatisch ein Skript" }
 explanation:
   correct: "Alle Tools nutzen dieselbe ARM-Verwaltungsschicht, sodass die Ergebnisse über alle Tools hinweg konsistent sind."
   wrong:
-    a: "Nicht der Grund."
-    b: "Nein."
-    d: "Falsch."
+    a: "Nein."
+    b: "Falsch."
+    d: "Nicht der Grund."

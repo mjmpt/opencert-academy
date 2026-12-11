@@ -3,14 +3,14 @@ exam: az-900
 lang: fr
 scenario: "Un étudiant demande combien de zones de disponibilité possède une région Azure compatible avec les zones."
 options:
-  - { id: a, text: "Un minimum de trois" }
-  - { id: b, text: "Exactement une" }
-  - { id: c, text: "Exactement deux" }
+  - { id: a, text: "Exactement une" }
+  - { id: b, text: "Exactement deux" }
+  - { id: c, text: "Un minimum de trois" }
   - { id: d, text: "Toujours dix" }
 question: "Quelle est la bonne réponse ?"
 explanation:
   correct: "Les régions prenant en charge les zones disposent d'un minimum de trois zones de disponibilité distinctes."
   wrong:
-    b: "Il n'y aurait alors aucune redondance de zone."
-    c: "Trop peu."
+    a: "Il n'y aurait alors aucune redondance de zone."
+    b: "Trop peu."
     d: "Aucune règle de ce type."

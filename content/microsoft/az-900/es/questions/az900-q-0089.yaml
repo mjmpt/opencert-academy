@@ -4,13 +4,13 @@ lang: es
 scenario: "Un equipo de desarrollo quiere centrarse solo en el código de una nueva API web y que otro se encargue del escalado."
 question: "¿Qué tipo de servicio encaja mejor?"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "Local" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "Local" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "PaaS es adecuado para el desarrollo en el que el proveedor administra la plataforma."
   wrong:
-    a: "Ellos administrarían VMs."
-    b: "Están construyendo su propia app."
-    d: "El mayor trabajo."
+    a: "Están construyendo su propia app."
+    b: "El mayor trabajo."
+    d: "Ellos administrarían VMs."

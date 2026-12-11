@@ -6,14 +6,14 @@ scenario: >
 question: >
   哪一個選項能在最短的時間內移動資料且不使用該連線？
 options:
-  - { id: a, text: "透過網際網路連線使用 AzCopy" }
-  - { id: b, text: "Azure Data Box" }
-  - { id: c, text: "Azure 檔案同步 (Azure File Sync)" }
+  - { id: a, text: "Azure 檔案同步 (Azure File Sync)" }
+  - { id: b, text: "透過網際網路連線使用 AzCopy" }
+  - { id: c, text: "Azure Data Box" }
   - { id: d, text: "Azure 儲存體總管 (Azure Storage Explorer)" }
 explanation:
   correct: >
     Azure Data Box 是一項寄送給您的實體裝置。您在本地複製資料並将其寄回，然後 Microsoft 會將其載入您的儲存體帳戶中。它專為網路太慢時的大型資料集而設計。
   wrong:
-    a: AzCopy 是個好工具，但在 100 Mbps 鏈路上傳輸 120 TB 需要數月時間並會塞滿頻寬。
-    c: Azure 檔案同步使檔案伺服器與 Azure 檔案服務保持同步；它仍然會透過網路傳送資料。
+    a: Azure 檔案同步使檔案伺服器與 Azure 檔案服務保持同步；它仍然會透過網路傳送資料。
+    b: AzCopy 是個好工具，但在 100 Mbps 鏈路上傳輸 120 TB 需要數月時間並會塞滿頻寬。
     d: 儲存體總管是一個圖形工具，傳輸時同樣會使用網路。

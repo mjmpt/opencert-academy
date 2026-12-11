@@ -5,12 +5,12 @@ scenario: "Tous les chemins réseau vers un commutateur échouent lors d'une pan
 question: "Quelle méthode d'accès reste disponible ?"
 options:
   - { id: a, text: "Accès console indépendant de la connectivité IP" }
-  - { id: b, text: "SSH via le réseau en panne" }
-  - { id: c, text: "Tableau de bord cloud via le WAN en panne" }
+  - { id: b, text: "Tableau de bord cloud via le WAN en panne" }
+  - { id: c, text: "SSH via le réseau en panne" }
   - { id: d, text: "Telnet via la passerelle en panne" }
 explanation:
   correct: "L'accès console est local et hors bande (out-of-band), il fonctionne donc lorsque les chemins réseau sont coupés."
   wrong:
-    b: "SSH nécessite une connectivité IP que la panne a supprimée."
-    c: "La gestion cloud nécessite le chemin WAN qui est en panne."
+    b: "La gestion cloud nécessite le chemin WAN qui est en panne."
+    c: "SSH nécessite une connectivité IP que la panne a supprimée."
     d: "Telnet nécessite également une connectivité réseau et ne dispose pas de chiffrement."

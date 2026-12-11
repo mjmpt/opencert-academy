@@ -5,12 +5,12 @@ scenario: "Un team finanziario desidera ricevere un'email quando una sottoscrizi
 question: "Cosa dovrebbero configurare?"
 options:
   - { id: a, text: "Un blocco delle risorse" }
-  - { id: b, text: "Un tag" }
+  - { id: b, text: "Azure Arc" }
   - { id: c, text: "Un budget con una soglia di avviso in Cost Management" }
-  - { id: d, text: "Azure Arc" }
+  - { id: d, text: "Un tag" }
 explanation:
   correct: "I budget in Cost Management attivano avvisi in corrispondenza delle soglie impostate."
   wrong:
     a: "Impedisce l'eliminazione."
-    b: "Etichetta le risorse."
-    d: "Gestione ibrida."
+    b: "Gestione ibrida."
+    d: "Etichetta le risorse."

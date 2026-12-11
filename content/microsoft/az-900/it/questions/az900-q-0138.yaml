@@ -4,13 +4,13 @@ lang: it
 scenario: "Un responsabile chiede perché la difesa in profondità utilizzi diversi livelli."
 question: "Qual è lo scopo principale?"
 options:
-  - { id: a, text: "Ridurre i costi di fatturazione" }
-  - { id: b, text: "Sostituire i controlli di identità" }
-  - { id: c, text: "Rendere sufficiente un unico firewall" }
-  - { id: d, text: "Rallentare o bloccare un attaccante nel caso in cui un livello fallisca" }
+  - { id: a, text: "Rallentare o bloccare un attaccante nel caso in cui un livello fallisca" }
+  - { id: b, text: "Rendere sufficiente un unico firewall" }
+  - { id: c, text: "Ridurre i costi di fatturazione" }
+  - { id: d, text: "Sostituire i controlli di identità" }
 explanation:
   correct: "Ogni livello protegge il successivo, in modo che un singolo errore non esponga i dati."
   wrong:
-    a: "Non è l'obiettivo."
-    b: "L'identità è uno dei livelli."
-    c: "Esattamente il contrario."
+    b: "Esattamente il contrario."
+    c: "Non è l'obiettivo."
+    d: "L'identità è uno dei livelli."

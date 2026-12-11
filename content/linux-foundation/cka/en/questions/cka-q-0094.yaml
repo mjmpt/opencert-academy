@@ -10,17 +10,17 @@ lang: en
 scenario: "A container crashes every thirty seconds and current logs show nothing relevant."
 question: "Which log source holds the fatal trail?"
 options:
-  - { id: a, text: "Current container logs after the latest restart only" }
-  - { id: b, text: "Previous container logs from the terminated instance" }
-  - { id: c, text: "Ingress access logs at the edge" }
-  - { id: d, text: "Node conditions in describe output" }
-answer: [b]
+  - { id: a, text: "Ingress access logs at the edge" }
+  - { id: b, text: "Node conditions in describe output" }
+  - { id: c, text: "Current container logs after the latest restart only" }
+  - { id: d, text: "Previous container logs from the terminated instance" }
+answer: [d]
 explanation:
   correct: "kubectl logs --previous retrieves the prior container instance stream where crash causes were emitted."
   wrong:
-    a: "Current streams restart empty and lose pre-crash output."
-    c: "Edge logs record external requests, not process fatal output."
-    d: "Conditions summarise node health without application logs."
+    a: "Edge logs record external requests, not process fatal output."
+    b: "Conditions summarise node health without application logs."
+    c: "Current streams restart empty and lose pre-crash output."
 sources:
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
     title: "Debugging Clusters (Kubernetes)"

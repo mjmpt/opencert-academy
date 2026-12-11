@@ -13,18 +13,18 @@ question: >
   Complete the C++ keyword in the blank:
   if (badInput) { ____ fail; }
 options:
-  - { id: a, text: "goto" }
-  - { id: b, text: "jump" }
+  - { id: a, text: "label" }
+  - { id: b, text: "goto" }
   - { id: c, text: "break" }
-  - { id: d, text: "label" }
-answer: [a]
+  - { id: d, text: "jump" }
+answer: [b]
 explanation:
   correct: >
     The goto keyword transfers control unconditionally to the named label (fail:) within the same function.
   wrong:
-    b: jump is not a C++ keyword.
+    a: label is not a C++ jump statement.
     c: break does not take a label name in C++ (unlike Java).
-    d: label is not a C++ jump statement.
+    d: jump is not a C++ keyword.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/goto-statement-cpp

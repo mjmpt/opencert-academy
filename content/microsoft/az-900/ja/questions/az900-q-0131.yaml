@@ -4,13 +4,13 @@ lang: ja
 scenario: "オフィスネットワーク外からのサインインにはMFAを要求し、内部からのサインインには要求しないようにする必要があります。"
 question: "この判定を行う機能はどれですか。"
 options:
-  - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Resource Health" }
-  - { id: c, text: "Conditional Access" }
-  - { id: d, text: "ストレージファイアウォール" }
+  - { id: a, text: "Conditional Access" }
+  - { id: b, text: "Azure Policy" }
+  - { id: c, text: "ストレージファイアウォール" }
+  - { id: d, text: "Resource Health" }
 explanation:
   correct: "Conditional Accessは、場所などのシグナルを使用してMFAの要求やブロックを行います。"
   wrong:
-    a: "リソースをガバナンスします。"
-    b: "リソースの状態を把握します。"
-    d: "ストレージを保護します。"
+    b: "リソースをガバナンスします。"
+    c: "ストレージを保護します。"
+    d: "リソースの状態を把握します。"

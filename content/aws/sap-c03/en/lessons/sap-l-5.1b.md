@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-5.1]
 lang: en
 title: "Operating infrastructure as code: drift, updates, replacement and multi account deployment"
-summary: "['Drift is a process signal, not just a resource state.', 'Replacement behaviour must be previewed for stateful resources.', 'Percentage rollouts bound infrastructure blast radius.', 'Stack deletion is a data governance decision.', 'Pipelines stay authoritative when console paths are restricted.']"
+summary: "Drift is a process signal, not just a resource state. Replacement behaviour must be previewed for stateful resources. Percentage rollouts bound infrastructure blast radius. Stack deletion is a data governance decision. Pipelines stay authoritative when console paths are restricted."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html

@@ -10,17 +10,17 @@ lang: en
 scenario: "Company code A pays vendor invoices legally owned by subsidiary B."
 question: "How are the roles named in payment configuration?"
 options:
-  - { id: a, text: "A is sending code and B is paying code" }
-  - { id: b, text: "B is sending code and A is paying code executing on its behalf" }
-  - { id: c, text: "Both codes are paying codes jointly" }
-  - { id: d, text: "Neither code appears because treasury pays externally" }
-answer: [b]
+  - { id: a, text: "Both codes are paying codes jointly" }
+  - { id: b, text: "Neither code appears because treasury pays externally" }
+  - { id: c, text: "B is sending code and A is paying code executing on its behalf" }
+  - { id: d, text: "A is sending code and B is paying code" }
+answer: [c]
 explanation:
   correct: "The subsidiary owing the invoices is sending code while the paying company code processes payments."
   wrong:
-    a: "Roles reverse the execution relationship described."
-    c: "Execution concentrates in the designated paying code."
-    d: "Configuration names both codes explicitly in group payment design."
+    a: "Execution concentrates in the designated paying code."
+    b: "Configuration names both codes explicitly in group payment design."
+    d: "Roles reverse the execution relationship described."
 sources:
   - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
     title: "Configuring the Payment Program (SAP Learning)"

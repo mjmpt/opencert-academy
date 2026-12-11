@@ -5,12 +5,12 @@ scenario: "بعد حفظ التقاط حركة المرور، يريد المح�
 question: "املأ الفراغ بسلسلة حقل مرشح العرض في Wireshark: ____"
 options:
   - { id: a, text: "tcp.analysis.retransmission" }
-  - { id: b, text: "tcp.port == 445" }
-  - { id: c, text: "dns.flags.response" }
+  - { id: b, text: "dns.flags.response" }
+  - { id: c, text: "tcp.port == 445" }
   - { id: d, text: "http.request" }
 explanation:
   correct: "يبرز مرشح العرض tcp.analysis.retransmission علامات تحليل إعادة إرسال TCP في الالتقاط المحفوظ."
   wrong:
-    b: "يحدد ذلك المرشح حركة مرور منفذ الخدمة 445 بدلا من عمليات إعادة الإرسال."
-    c: "يحدد ذلك المرشح استجابات DNS."
+    b: "يحدد ذلك المرشح استجابات DNS."
+    c: "يحدد ذلك المرشح حركة مرور منفذ الخدمة 445 بدلا من عمليات إعادة الإرسال."
     d: "يحدد ذلك المرشح طلبات HTTP."

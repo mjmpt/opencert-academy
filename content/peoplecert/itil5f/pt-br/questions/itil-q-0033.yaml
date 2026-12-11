@@ -5,12 +5,12 @@ scenario: "Um gerente propõe pular adquirir permitindo que construtores comprem
 question: "Que governança do ciclo de vida é perdida? (Escolha uma.)"
 options:
   - { id: a, text: "Nada. Adquirir é burocracia" }
-  - { id: b, text: "Adquirir governa a obtenção de capacidades conforme a especificação, incluindo controle de fornecedor, segurança e custo. Pulá-lo troca pequena velocidade por risco descontrolado" }
-  - { id: c, text: "Construir inclui especialização em lei de aquisições em toda equipe" }
-  - { id: d, text: "Revisão de segurança pertence apenas a operar" }
+  - { id: b, text: "Revisão de segurança pertence apenas a operar" }
+  - { id: c, text: "Adquirir governa a obtenção de capacidades conforme a especificação, incluindo controle de fornecedor, segurança e custo. Pulá-lo troca pequena velocidade por risco descontrolado" }
+  - { id: d, text: "Construir inclui especialização em lei de aquisições em toda equipe" }
 explanation:
   correct: "Adquirir existe para obter as capacidades certas sob controle. Removê-lo fragmenta gastos e contorna a governança de fornecedores e de segurança."
   wrong:
     a: "Compra com cartão da equipe esconde o custo total e pula a diligência de fornecedores."
-    c: "Aquisição e governança de fornecedores são responsabilidades de adquirir, e não tarefas laterais de construtores."
-    d: "Requisitos de segurança são definidos no desenho e impostos quando as capacidades são adquiridas e construídas."
+    b: "Requisitos de segurança são definidos no desenho e impostos quando as capacidades são adquiridas e construídas."
+    d: "Aquisição e governança de fornecedores são responsabilidades de adquirir, e não tarefas laterais de construtores."

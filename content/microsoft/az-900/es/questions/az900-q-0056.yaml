@@ -9,16 +9,16 @@ scenario: >
 question: >
   ¿Qué debe crear el equipo?
 options:
-  - { id: a, text: "Una iniciativa de Azure Policy" }
-  - { id: b, text: "Un grupo de administración para cada directiva" }
+  - { id: a, text: "Un bloqueo CanNotDelete" }
+  - { id: b, text: "Una iniciativa de Azure Policy" }
   - { id: c, text: "Un rol de RBAC personalizado" }
-  - { id: d, text: "Un bloqueo CanNotDelete" }
+  - { id: d, text: "Un grupo de administración para cada directiva" }
 explanation:
   correct: >
     Una iniciativa es un conjunto de definiciones de directiva agrupadas con un mismo
     objetivo. La asigna una vez, y la vista de cumplimiento sigue todas sus
     directivas juntas.
   wrong:
-    b: "Los grupos de administración organizan suscripciones. Uno por directiva añadiría trabajo en lugar de reducirlo."
+    a: "Un bloqueo impide eliminar. No evalúa el cifrado, las regiones ni las etiquetas."
     c: "Un rol personalizado controla qué pueden hacer las personas, no qué reglas deben cumplir los recursos."
-    d: "Un bloqueo impide eliminar. No evalúa el cifrado, las regiones ni las etiquetas."
+    d: "Los grupos de administración organizan suscripciones. Uno por directiva añadiría trabajo en lugar de reducirlo."

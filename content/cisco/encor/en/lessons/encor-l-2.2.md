@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-2.2]
 lang: en
 title: "Data path virtualization with VRFs: separate routing on one device"
-summary: "['Each VRF owns a routing table and the interfaces attached to it.', 'Identical prefixes can coexist because lookups stay inside one table.', 'Route distinguishers prevent collisions and route targets control sharing.', 'Shared services need explicit leaks or per VRF service interfaces.', 'Verification checks interface, route and ping inside the same VRF.']"
+summary: "Each VRF owns a routing table and the interfaces attached to it. Identical prefixes can coexist because lookups stay inside one table. Route distinguishers prevent collisions and route targets control sharing. Shared services need explicit leaks or per VRF service interfaces. Verification checks interface, route and ping inside the same VRF."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc4364.txt

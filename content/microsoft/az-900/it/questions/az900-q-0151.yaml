@@ -5,12 +5,12 @@ scenario: "Un nuovo amministratore desidera un modo grafico basato su browser pe
 question: "Quale strumento è adatto?"
 options:
   - { id: a, text: "Azure CLI" }
-  - { id: b, text: "Il portale di Azure" }
-  - { id: c, text: "JSON di un template ARM" }
-  - { id: d, text: "AzCopy" }
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "Il portale di Azure" }
+  - { id: d, text: "JSON di un template ARM" }
 explanation:
   correct: "Il portale di Azure è una console grafica basata sul web dotata di dashboard."
   wrong:
     a: "Riga di comando."
-    c: "Codice."
-    d: "Copia di dati."
+    b: "Copia di dati."
+    d: "Codice."

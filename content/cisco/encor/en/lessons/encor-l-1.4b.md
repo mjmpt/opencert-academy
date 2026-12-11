@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-1.4]
 lang: en
 title: "QoS behavior in practice: policing, shaping, queueing and WRED"
-summary: "['Policers drop or remark excess packets immediately at arrival.', 'Shapers queue excess packets and release them at a controlled rate.', 'Priority queueing serves voice first within a policed budget.', 'WRED drops low priority packets early as average queue depth grows.', 'Direction and congestion point decide which action belongs in a policy.']"
+summary: "Policers drop or remark excess packets immediately at arrival. Shapers queue excess packets and release them at a controlled rate. Priority queueing serves voice first within a policed budget. WRED drops low priority packets early as average queue depth grows. Direction and congestion point decide which action belongs in a policy."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc2474.txt

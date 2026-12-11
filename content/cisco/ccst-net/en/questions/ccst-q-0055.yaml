@@ -11,15 +11,15 @@ question: "Which capture setup best limits recorded traffic?"
 options:
   - { id: a, text: "Capture filter for the server host applied before recording" }
   - { id: b, text: "Display filter chosen after a week of recording" }
-  - { id: c, text: "Promiscuous capture of the whole building for a month" }
-  - { id: d, text: "Screenshot of the packet list only" }
+  - { id: c, text: "Screenshot of the packet list only" }
+  - { id: d, text: "Promiscuous capture of the whole building for a month" }
 answer: [a]
 explanation:
   correct: "A host capture filter records only the relevant conversation and keeps evidence manageable."
   wrong:
     b: "Recording everything first wastes storage and may miss the window."
-    c: "Indiscriminate long captures violate privacy and practicality."
-    d: "Screenshots cannot be refiltered or audited later."
+    c: "Screenshots cannot be refiltered or audited later."
+    d: "Indiscriminate long captures violate privacy and practicality."
 sources:
   - url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
     title: "Capturing Live Network Data (Wireshark User Guide)"

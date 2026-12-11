@@ -4,13 +4,13 @@ lang: ko
 scenario: "개발 팀이 새로운 웹 API에 대해 오직 코드에만 집중하고 확장 작업은 제공업체가 처리해주기를 원합니다."
 question: "가장 적합한 서비스 유형은 무엇입니까?"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "온프레미스" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "온프레미스" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "PaaS는 플랫폼이 제공업체에 의해 관리되는 개발 환경에 적합합니다."
   wrong:
-    a: "가상 머신을 직접 관리해야 합니다."
-    b: "직접 자체 앱을 구축하고 있습니다."
-    d: "가장 많은 작업이 필요합니다."
+    a: "직접 자체 앱을 구축하고 있습니다."
+    b: "가장 많은 작업이 필요합니다."
+    d: "가상 머신을 직접 관리해야 합니다."

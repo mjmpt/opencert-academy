@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-1.2]
 lang: en
 title: "Task specific AI APIs: Vision, Speech to Text, Translation, Natural Language and Document AI"
-summary: "['Managed APIs provide ready task capabilities by request.', 'Vision, Speech, Translation and Natural Language cover common inputs.', 'Document AI extracts structured fields from documents.', 'Dialogflow fits multi turn conversational products.', 'Custom training follows measured API error patterns.']"
+summary: "Managed APIs provide ready task capabilities by request. Vision, Speech, Translation and Natural Language cover common inputs. Document AI extracts structured fields from documents. Dialogflow fits multi turn conversational products. Custom training follows measured API error patterns."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/vision/docs/drag-and-drop

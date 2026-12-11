@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-4.6]
 lang: en
 title: "NETCONF and RESTCONF configuration and verification"
-summary: "['NETCONF uses RPC operations over SSH against named datastores.', 'RESTCONF uses HTTPS verbs and URI paths over the same YANG models.', 'Candidate validation and locks protect concurrent configuration writers.', 'Error replies and status codes name the failing model element.', 'Running datastore reads prove that intent became live state.']"
+summary: "NETCONF uses RPC operations over SSH against named datastores. RESTCONF uses HTTPS verbs and URI paths over the same YANG models. Candidate validation and locks protect concurrent configuration writers. Error replies and status codes name the failing model element. Running datastore reads prove that intent became live state."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc6241.txt

@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-5.1]
 lang: en
 title: "Orchestrating events and schedules around pipelines"
-summary: "['Events signal data readiness, schedules signal cadence.', 'Completeness rules define honest triggers.', 'Workflows coordinate surrounding operations.', 'Idempotency keys deduplicate every trigger path.', 'Alerts route to the owner of the failing stage.']"
+summary: "Events signal data readiness, schedules signal cadence. Completeness rules define honest triggers. Workflows coordinate surrounding operations. Idempotency keys deduplicate every trigger path. Alerts route to the owner of the failing stage."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/workflows/docs/overview

@@ -9,15 +9,15 @@ lang: en
 scenario: "A trainer lists the Azure hierarchy from top to bottom."
 question: "Which order is correct?"
 options:
-  - { id: a, text: "Resource groups, subscriptions, management groups, resources" }
-  - { id: b, text: "Management groups, subscriptions, resource groups, resources" }
+  - { id: a, text: "Management groups, subscriptions, resource groups, resources" }
+  - { id: b, text: "Resource groups, subscriptions, management groups, resources" }
   - { id: c, text: "Subscriptions, management groups, resources, resource groups" }
   - { id: d, text: "Resources, resource groups, management groups, subscriptions" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Management groups contain subscriptions, subscriptions contain resource groups, resource groups contain resources."
   wrong:
-    a: "Reversed."
+    b: "Reversed."
     c: "Wrong order."
     d: "Wrong order."
 sources:

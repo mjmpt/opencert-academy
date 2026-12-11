@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-5.1]
 lang: en
 title: "Device access control: vty lines, local users and AAA authentication"
-summary: "['Line blocks gate transport and bind the authentication method for each session type.', 'Named local users provide accountable fallback identity on the device.', 'AAA method lists order server groups and fallback sources explicitly.', 'RADIUS and TACACS+ differ in transport, encryption scope and authorization granularity.', 'Fallback order must match the stated availability requirement of the stem.']"
+summary: "Line blocks gate transport and bind the authentication method for each session type. Named local users provide accountable fallback identity on the device. AAA method lists order server groups and fallback sources explicitly. RADIUS and TACACS+ differ in transport, encryption scope and authorization granularity. Fallback order must match the stated availability requirement of the stem."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc2865.txt

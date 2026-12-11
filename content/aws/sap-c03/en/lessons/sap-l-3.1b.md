@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-3.1]
 lang: en
 title: "Pricing models beyond compute: licensing, managed service pricing and commitment strategy"
-summary: "['Different services charge on different meters.', 'Licence cost can dominate database total cost.', 'Commitments follow proven steady meters, reviewed per service.', 'Transfer and NAT processing are first order cost designs.', 'Showback with effective prices changes team behaviour.']"
+summary: "Different services charge on different meters. Licence cost can dominate database total cost. Commitments follow proven steady meters, reviewed per service. Transfer and NAT processing are first order cost designs. Showback with effective prices changes team behaviour."
 origin: ai-draft
 sources:
   - url: https://aws.amazon.com/pricing/

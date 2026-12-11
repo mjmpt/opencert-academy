@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um varejista lança um novo serviço. O plano cobre software e contratos de fornecedores em detalhe, mas nada diz sobre habilidades da equipe, incentivos ou as etapas do novo processo."
 question: "Qual defeito isso mostra frente às quatro dimensões? (Escolha uma.)"
 options:
-  - { id: a, text: "Nenhum defeito. Tecnologia e parceiros são as dimensões que importam" }
-  - { id: b, text: "O plano ignora organizações e pessoas e fluxos de valor e processos, então não pode entregar o serviço de forma holística" }
-  - { id: c, text: "As quatro dimensões se aplicam apenas a grandes empresas" }
-  - { id: d, text: "Preocupações com pessoas e processo pertencem a RH, nunca ao desenho de serviço" }
+  - { id: a, text: "As quatro dimensões se aplicam apenas a grandes empresas" }
+  - { id: b, text: "Nenhum defeito. Tecnologia e parceiros são as dimensões que importam" }
+  - { id: c, text: "Preocupações com pessoas e processo pertencem a RH, nunca ao desenho de serviço" }
+  - { id: d, text: "O plano ignora organizações e pessoas e fluxos de valor e processos, então não pode entregar o serviço de forma holística" }
 explanation:
   correct: "As quatro dimensões são organizações e pessoas, parceiros e fornecedores, informação e tecnologia e fluxos de valor e processos. Um serviço viável aborda as quatro."
   wrong:
-    a: "Software e contratos cobrem apenas duas dimensões. As duas ausentes explicam muitas falhas de lançamento."
-    c: "A entrega holística é o ponto do modelo de dimensões em qualquer tamanho de organização."
-    d: "Habilidades, cultura e desenho de processo determinam se a tecnologia produz resultados. São preocupações centrais de serviço."
+    a: "A entrega holística é o ponto do modelo de dimensões em qualquer tamanho de organização."
+    b: "Software e contratos cobrem apenas duas dimensões. As duas ausentes explicam muitas falhas de lançamento."
+    c: "Habilidades, cultura e desenho de processo determinam se a tecnologia produz resultados. São preocupações centrais de serviço."

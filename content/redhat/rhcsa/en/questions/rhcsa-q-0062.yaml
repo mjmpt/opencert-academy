@@ -11,18 +11,18 @@ scenario: "A client must list exports offered by server fileserver before mounti
 question: "Type the showmount command form listing exports of fileserver: ____"
 options:
   - { id: a, text: "showmount -e fileserver" }
-  - { id: b, text: "showmount --exports fileserver" }
+  - { id: b, text: "exportfs fileserver" }
   - { id: c, text: "nfsstat fileserver" }
-  - { id: d, text: "exportfs fileserver" }
+  - { id: d, text: "showmount --exports fileserver" }
 answer: [a]
 accept:
   - "showmount -e fileserver"
 explanation:
   correct: "showmount -e lists exports from the named NFS server."
   wrong:
-    b: "--exports is not the showmount listing flag form here."
+    b: "exportfs manages server exports locally. It does not query a remote server this way."
     c: "nfsstat reports client NFS statistics, not server exports listing."
-    d: "exportfs manages server exports locally. It does not query a remote server this way."
+    d: "--exports is not the showmount listing flag form here."
 sources:
   - url: https://man7.org/linux/man-pages/man8/mount.8.html
     title: "mount manual page (man7.org)"

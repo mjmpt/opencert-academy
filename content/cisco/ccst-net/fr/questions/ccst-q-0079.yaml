@@ -4,13 +4,13 @@ lang: fr
 scenario: "WPA3 Personal remplace la négociation par clé partagée par une méthode d'échange authentifiée par mot de passe."
 question: "Complétez le blanc avec le nom en trois lettres de l'échange WPA3 Personal : ____"
 options:
-  - { id: a, text: "SAE" }
-  - { id: b, text: "PSK" }
-  - { id: c, text: "WEP" }
-  - { id: d, text: "CTS" }
+  - { id: a, text: "PSK" }
+  - { id: b, text: "WEP" }
+  - { id: c, text: "CTS" }
+  - { id: d, text: "SAE" }
 explanation:
   correct: "SAE, Simultaneous Authentication of Equals, est la conception d'échange de clés de WPA3 Personal."
   wrong:
-    b: "PSK est le modèle à clé partagée de WPA2 Personal."
-    c: "WEP est l'ancienne conception de chiffrement sans fil cassée."
-    d: "CTS est un nom de trame de contrôle sans fil, pas l'échange WPA3."
+    a: "PSK est le modèle à clé partagée de WPA2 Personal."
+    b: "WEP est l'ancienne conception de chiffrement sans fil cassée."
+    c: "CTS est un nom de trame de contrôle sans fil, pas l'échange WPA3."

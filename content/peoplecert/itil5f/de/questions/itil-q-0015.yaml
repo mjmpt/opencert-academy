@@ -4,13 +4,13 @@ lang: de
 scenario: "In einem Vertrag unterschreibt die Finanzdirektorin beziehungsweise der Finanzdirektor einen Service und finanziert ihn, ihr beziehungsweise sein Lohnteam nutzt ihn täglich, und der Lieferant betreibt ihn. Eine neue Analystin beziehungsweise ein neuer Analyst muss die drei Beziehungsrollen benennen."
 question: "Welche Benennung ist korrekt?"
 options:
-  - { id: a, text: "Der Betreiber ist der Sponsor, der Finanzierer ist der Benutzer und das Team ist der Kunde" }
+  - { id: a, text: "Sponsor, Kunde und Benutzer sind in jedem Vertrag dieselbe Rolle" }
   - { id: b, text: "Die Finanzdirektorin beziehungsweise der Finanzdirektor ist Sponsor und Kundenautorität, das Lohnteam sind Benutzer und der Lieferant ist der Serviceanbieter" }
-  - { id: c, text: "Sponsor, Kunde und Benutzer sind in jedem Vertrag dieselbe Rolle" }
+  - { id: c, text: "Der Betreiber ist der Sponsor, der Finanzierer ist der Benutzer und das Team ist der Kunde" }
   - { id: d, text: "Der Serviceanbieter ist per Definition auch der Benutzer" }
 explanation:
   correct: "Sponsoren genehmigen und finanzieren. Kunden spezifizieren und vereinbaren Anforderungen. Benutzer konsumieren den Service täglich. Anbieter liefern ihn."
   wrong:
-    a: "Die Rollen tragen unterschiedliche Verantwortlichkeiten, selbst wenn eine Person mehrere davon innehat."
-    c: "Eine Person kann mehrere Rollen innehaben, aber die Rollendefinitionen bleiben verschieden. Das Szenario trennt sie klar."
+    a: "Eine Person kann mehrere Rollen innehaben, aber die Rollendefinitionen bleiben verschieden. Das Szenario trennt sie klar."
+    c: "Die Rollen tragen unterschiedliche Verantwortlichkeiten, selbst wenn eine Person mehrere davon innehat."
     d: "Anbieter ermöglichen die Nutzung. Sie sind nicht die Konsumenten, für die der Service existiert."

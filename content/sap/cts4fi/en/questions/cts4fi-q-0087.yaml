@@ -10,17 +10,17 @@ lang: en
 scenario: "An area shows calculated values for a machine but generates no FI document."
 question: "What kind of area is this?"
 options:
-  - { id: a, text: "A reporting only area that calculates without posting to FI" }
-  - { id: b, text: "An area posting values online with periodic depreciation" }
-  - { id: c, text: "An area assigned to a ledger for parallel valuation" }
-  - { id: d, text: "An area carrying a special tax depreciation key" }
-answer: [a]
+  - { id: a, text: "An area posting values online with periodic depreciation" }
+  - { id: b, text: "An area assigned to a ledger for parallel valuation" }
+  - { id: c, text: "An area carrying a special tax depreciation key" }
+  - { id: d, text: "A reporting only area that calculates without posting to FI" }
+answer: [d]
 explanation:
   correct: "Areas that do not post to FI calculate values for reporting purposes only, separating calculated truths from ledger postings."
   wrong:
-    b: "Posting areas transfer balance sheet values to FI, unlike this area."
-    c: "Ledger assigned areas post parallel values with documents."
-    d: "Tax keys express calculation methods and do not by themselves block posting."
+    a: "Posting areas transfer balance sheet values to FI, unlike this area."
+    b: "Ledger assigned areas post parallel values with documents."
+    c: "Tax keys express calculation methods and do not by themselves block posting."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
     title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"

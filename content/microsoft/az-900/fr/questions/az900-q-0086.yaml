@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une entreprise s'inscrit à Microsoft 365 pour la messagerie et les documents."
 question: "Quel est ce type de service ?"
 options:
-  - { id: a, text: "IaaS" }
+  - { id: a, text: "Cloud privé" }
   - { id: b, text: "PaaS" }
-  - { id: c, text: "SaaS" }
-  - { id: d, text: "Cloud privé" }
+  - { id: c, text: "IaaS" }
+  - { id: d, text: "SaaS" }
 explanation:
   correct: "Le logiciel en tant que service (SaaS) fournit une application complète gérée par le fournisseur."
   wrong:
-    a: "Aucune machine virtuelle à gérer."
+    a: "Modèle de déploiement."
     b: "Pas de plateforme de code."
-    d: "Modèle de déploiement."
+    c: "Aucune machine virtuelle à gérer."

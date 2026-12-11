@@ -7,13 +7,13 @@ question: >
   Que doit configurer l'administrateur ?
 options:
   - { id: a, text: "Un budget avec des conditions d'alerte dans Microsoft Cost Management" }
-  - { id: b, text: "Un verrou ReadOnly sur l'abonnement" }
-  - { id: c, text: "Une stratégie Azure (Azure Policy) qui refuse les tailles de machines virtuelles coûteuses" }
-  - { id: d, text: "Une estimation dans le calculateur de prix" }
+  - { id: b, text: "Une stratégie Azure (Azure Policy) qui refuse les tailles de machines virtuelles coûteuses" }
+  - { id: c, text: "Une estimation dans le calculateur de prix" }
+  - { id: d, text: "Un verrou ReadOnly sur l'abonnement" }
 explanation:
   correct: >
     Les budgets dans Cost Management suivent les dépenses pour une portée et envoient des alertes lorsque les coûts réels ou prévus dépassent les seuils que vous avez définis (par exemple 80 et 100 pour cent).
   wrong:
-    b: Un verrou ReadOnly bloque les modifications apportées aux ressources. Il ne surveille pas les dépenses.
-    c: Une stratégie peut limiter ce qui est créé, mais elle n'envoie aucune alerte de dépenses.
-    d: Le calculateur de prix estime les coûts avant le déploiement. Il ne suit pas les dépenses réelles.
+    b: Une stratégie peut limiter ce qui est créé, mais elle n'envoie aucune alerte de dépenses.
+    c: Le calculateur de prix estime les coûts avant le déploiement. Il ne suit pas les dépenses réelles.
+    d: Un verrou ReadOnly bloque les modifications apportées aux ressources. Il ne surveille pas les dépenses.

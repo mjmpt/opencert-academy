@@ -6,11 +6,11 @@ question: "¿Cómo deberían organizarse?"
 options:
   - { id: a, text: "En un solo grupo de recursos que se pueda borrar de una vez" }
   - { id: b, text: "En tres suscripciones" }
-  - { id: c, text: "En un grupo de administración" }
-  - { id: d, text: "Con un bloqueo ReadOnly" }
+  - { id: c, text: "Con un bloqueo ReadOnly" }
+  - { id: d, text: "En un grupo de administración" }
 explanation:
   correct: "Los recursos con el mismo ciclo de vida van en un solo grupo de recursos; borrar el grupo los borra todos."
   wrong:
     b: "Demasiado complicado."
-    c: "Contiene suscripciones, no recursos."
-    d: "Impide el borrado."
+    c: "Impide el borrado."
+    d: "Contiene suscripciones, no recursos."

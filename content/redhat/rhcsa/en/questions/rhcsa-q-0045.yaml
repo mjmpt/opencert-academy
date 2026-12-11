@@ -11,15 +11,15 @@ scenario: "Four disks are listed. The administrator must partition the empty 200
 question: "Which first verification prevents catastrophe?"
 options:
   - { id: a, text: "Check the largest disk size" }
-  - { id: b, text: "Enumerate devices with sizes and mountpoints, then confirm the empty 200 GB target identity" }
-  - { id: c, text: "Start parted on the first device listed" }
+  - { id: b, text: "Start parted on the first device listed" }
+  - { id: c, text: "Enumerate devices with sizes and mountpoints, then confirm the empty 200 GB target identity" }
   - { id: d, text: "Format first and partition later" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Device identity by size and emptiness must be proven before any table write. Wrong-device writes are irreversible."
   wrong:
     a: "Largest-disk heuristics aim at the wrong disk here."
-    c: "Blind order assumes enumeration order equals intent."
+    b: "Blind order assumes enumeration order equals intent."
     d: "Formatting before partitioning is the wrong sequence entirely."
 sources:
   - url: https://man7.org/linux/man-pages/man8/lsblk.8.html

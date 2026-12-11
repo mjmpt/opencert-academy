@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um modelo de crédito marca candidatos automaticamente. Os revisores não conseguem ver o porquê, os candidatos não recebem nenhum motivo, e ninguém mede resultados por grupo protegido."
 question: "Quais elementos de governança estão faltando?"
 options:
-  - { id: a, text: "Instâncias maiores de treinamento e endpoints mais rápidos" }
-  - { id: b, text: "Avaliação pré-implantação de viés, monitoramento em produção de deriva e qualidade, códigos de motivo com superação humana, e um caminho de apelação" }
-  - { id: c, text: "Um armazém de recursos maior, com mais atributos dos candidatos" }
-  - { id: d, text: "Retreinamento diário com as candidaturas mais novas, sem avaliação" }
+  - { id: a, text: "Um armazém de recursos maior, com mais atributos dos candidatos" }
+  - { id: b, text: "Instâncias maiores de treinamento e endpoints mais rápidos" }
+  - { id: c, text: "Retreinamento diário com as candidaturas mais novas, sem avaliação" }
+  - { id: d, text: "Avaliação pré-implantação de viés, monitoramento em produção de deriva e qualidade, códigos de motivo com superação humana, e um caminho de apelação" }
 explanation:
   correct: "Decisões responsáveis de crédito exigem resultados por grupo medidos, deriva monitorada, motivos explicáveis, superação humana e recurso, nada do que o tamanho do endpoint fornece."
   wrong:
-    a: "A escala de computação não cria medição de equidade nem recurso."
-    c: "Mais atributos, sem governança, podem piorar o risco de discriminação por proxy."
-    d: "O retreinamento não avaliado pode entranhar silenciosamente a deriva e o viés."
+    a: "Mais atributos, sem governança, podem piorar o risco de discriminação por proxy."
+    b: "A escala de computação não cria medição de equidade nem recurso."
+    c: "O retreinamento não avaliado pode entranhar silenciosamente a deriva e o viés."

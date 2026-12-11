@@ -12,8 +12,8 @@ question: "Type that term: ____"
 options:
   - { id: a, text: "Incident" }
   - { id: b, text: "Known error" }
-  - { id: c, text: "Event" }
-  - { id: d, text: "Release" }
+  - { id: c, text: "Release" }
+  - { id: d, text: "Event" }
 answer: [b]
 accept:
   - "Known error"
@@ -22,8 +22,8 @@ explanation:
   correct: "A known error records the root cause of problems with a workaround pending permanent resolution."
   wrong:
     a: "An incident is a single unplanned interruption or reduction in quality."
-    c: "An event is a significant state change detected by monitoring or tooling."
-    d: "A release is a version made available for use."
+    c: "A release is a version made available for use."
+    d: "An event is a significant state change detected by monitoring or tooling."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

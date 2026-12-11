@@ -9,16 +9,16 @@ scenario: >
 question: >
   ¿Qué opción de precios encaja mejor?
 options:
-  - { id: a, text: "Azure Spot Virtual Machines" }
+  - { id: a, text: "Ventaja híbrida de Azure" }
   - { id: b, text: "Una reserva a tres años" }
   - { id: c, text: "VM de pago por uso sin descuento" }
-  - { id: d, text: "Ventaja híbrida de Azure" }
+  - { id: d, text: "Azure Spot Virtual Machines" }
 explanation:
   correct: >
     Las VM de spot usan capacidad sobrante de Azure con un gran descuento. Azure puede
     expulsarlas cuando necesita recuperar la capacidad, así que encajan con trabajos
     interrumpibles, como los trabajos por lotes y de renderizado que pueden reanudarse.
   wrong:
+    a: "La Ventaja híbrida de Azure reutiliza licencias de Windows Server o SQL Server. El escenario no habla de licencias."
     b: "Una reserva es para VM que funcionan todo el tiempo durante años, no para trabajos nocturnos."
     c: "El pago por uso funciona, pero cuesta más que spot para trabajos que admiten interrupciones."
-    d: "La Ventaja híbrida de Azure reutiliza licencias de Windows Server o SQL Server. El escenario no habla de licencias."

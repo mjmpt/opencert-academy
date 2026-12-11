@@ -3,7 +3,7 @@ id: sap-l-2.4b
 exam: sap-c03
 lang: es
 title: "Arquitecturas de cumplimiento para cargas reguladas: marcos, protección de datos y ciclo de vida"
-summary: "['El ámbito de auditoría sigue a los datos regulados dondequiera que aterricen las copias.', 'Macie responde dónde están realmente los datos sensibles.', 'Las herramientas centrales compartidas pueden servir ámbitos regulados separados.', 'La retención y la eliminación son controles con evidencia, no limpieza doméstica.', 'Las rutas break glass necesitan alarmas y revisión para seguir siendo demostrables.']"
+summary: "El ámbito de auditoría sigue a los datos regulados dondequiera que aterricen las copias. Macie responde dónde están realmente los datos sensibles. Las herramientas centrales compartidas pueden servir ámbitos regulados separados. La retención y la eliminación son controles con evidencia, no limpieza doméstica. Las rutas break glass necesitan alarmas y revisión para seguir siendo demostrables."
 ---
 
 ## Escenario

@@ -4,13 +4,13 @@ lang: ja
 scenario: "企業が、ユーザーとグループを保存し、Microsoft 365およびSaaSアプリにサインインさせるためのクラウドサービスを求めています。"
 question: "どのサービスが適合しますか。"
 options:
-  - { id: a, text: "Microsoft Entra ID" }
+  - { id: a, text: "Azure Policy" }
   - { id: b, text: "Azure Key Vault" }
-  - { id: c, text: "Azure Policy" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Microsoft Entra ID" }
 explanation:
   correct: "Microsoft Entra IDは、MicrosoftのクラウドIDおよびアクセス管理サービスです。"
   wrong:
+    a: "リソースルールです。"
     b: "シークレットを格納します。"
-    c: "リソースルールです。"
-    d: "名前解決です。"
+    c: "名前解決です。"

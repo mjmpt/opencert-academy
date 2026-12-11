@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-3.3]
 lang: en
 title: "Cost allocation and visibility: tags, reports, budgets and chargeback design"
-summary: "['Allocation starts with enforced tags, not spreadsheet estimates.', 'CUR shows effective prices per line item after discounts.', 'Budgets and anomaly detection make the month correctable.', 'Shared services need explicit allocation rules.', 'Visibility without remediation ownership changes nothing.']"
+summary: "Allocation starts with enforced tags, not spreadsheet estimates. CUR shows effective prices per line item after discounts. Budgets and anomaly detection make the month correctable. Shared services need explicit allocation rules. Visibility without remediation ownership changes nothing."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html

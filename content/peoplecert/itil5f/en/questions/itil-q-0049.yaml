@@ -11,16 +11,16 @@ scenario: "An incident involving a new supplier breaches two contracts. The revi
 question: "Which governance improvement addresses the root cause?"
 options:
   - { id: a, text: "Add more dashboards" }
-  - { id: b, text: "Define governance structures, decision rights, escalation paths, and thresholds in advance, using organisational process assets" }
+  - { id: b, text: "Remove supplier involvement from decisions" }
   - { id: c, text: "Train staff to be braver" }
-  - { id: d, text: "Remove supplier involvement from decisions" }
-answer: [b]
+  - { id: d, text: "Define governance structures, decision rights, escalation paths, and thresholds in advance, using organisational process assets" }
+answer: [d]
 explanation:
   correct: "The failure is missing governance design: who decides, when issues escalate, and at what thresholds. Dashboards and courage do not substitute for decision rights."
   wrong:
     a: "Visibility without decision rights leaves everyone informed and nobody accountable."
+    b: "Supplier input is needed. Governance assigns how decisions bind all parties."
     c: "Individual bravery is unreliable. Escalation paths make escalation normal procedure."
-    d: "Supplier input is needed. Governance assigns how decisions bind all parties."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

@@ -9,15 +9,15 @@ lang: en
 scenario: "A trace applies the inverse pair to a valid handle."
 question: "For valid ptr bound to an object, what does &*ptr yield?"
 options:
-  - { id: a, text: "The pointed to object value" }
-  - { id: b, text: "The original ptr value" }
+  - { id: a, text: "The original ptr value" }
+  - { id: b, text: "The pointed to object value" }
   - { id: c, text: "nullptr" }
   - { id: d, text: "A compile error" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Dereferencing a valid pointer and retaking its address cancel, yielding the original pointer value."
   wrong:
-    a: "Dereference yields the object, but the leading address operator converts that object back to its address handle."
+    b: "Dereference yields the object, but the leading address operator converts that object back to its address handle."
     c: "nullptr arises only from null initialisation or assignment, not from the inverse cancellation on a valid binding."
     d: "Address-of applied to a dereferenced valid pointer is well formed."
 sources:

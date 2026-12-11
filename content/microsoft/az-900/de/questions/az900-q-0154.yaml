@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Administrator mit vielen bestehenden Windows PowerShell-Skripten möchte Azure auf dieselbe Weise verwalten."
 question: "Welches Tool passt?"
 options:
-  - { id: a, text: "Azure CLI" }
-  - { id: b, text: "Das Portal" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "Azure PowerShell (Az-Modul)" }
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure CLI" }
+  - { id: c, text: "Azure PowerShell (Az-Modul)" }
+  - { id: d, text: "Das Portal" }
 explanation:
   correct: "Azure PowerShell bietet Verb-Nomen-Cmdlets für Azure."
   wrong:
-    a: "Funktioniert, verwendet aber az-Befehle statt Cmdlets."
-    b: "Nicht skriptbasiert."
-    c: "Empfehlungen."
+    a: "Empfehlungen."
+    b: "Funktioniert, verwendet aber az-Befehle statt Cmdlets."
+    d: "Nicht skriptbasiert."

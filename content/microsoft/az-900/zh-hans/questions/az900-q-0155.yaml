@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "某公司希望将 Azure Policy 和 Azure Monitor 应用于其分支机构中的物理服务器。"
 question: "哪项服务使这成为可能？"
 options:
-  - { id: a, text: "Azure Migrate" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
   - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Azure Arc 将 Azure 外部的服务器投影到 Azure 中进行管理。"
   wrong:
-    a: "将服务器迁移到 Azure。"
-    c: "用于虚拟桌面。"
+    a: "用于虚拟桌面。"
+    c: "将服务器迁移到 Azure。"
     d: "用于数据传输。"

@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-2.4]
 lang: en
 title: "Compliance architectures for regulated workloads: frameworks, data protection and lifecycle"
-summary: "['Audit scope follows regulated data wherever copies land.', 'Macie answers where sensitive data actually is.', 'Shared central tooling can serve separate regulated scopes.', 'Retention and disposal are controls with evidence, not housekeeping.', 'Break glass paths need alarms and review to stay provable.']"
+summary: "Audit scope follows regulated data wherever copies land. Macie answers where sensitive data actually is. Shared central tooling can serve separate regulated scopes. Retention and disposal are controls with evidence, not housekeeping. Break glass paths need alarms and review to stay provable."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html

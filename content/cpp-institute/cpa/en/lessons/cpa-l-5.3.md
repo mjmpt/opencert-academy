@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-5.3]
 lang: en
 title: "Constructors and destructors: default construction and cleanup"
-summary: "['A constructor initialises a new object and shares the class name with no return type.', 'A default constructor can be called with no arguments.', 'Declaring any constructor suppresses the implicit default constructor.', 'A destructor cleans up an object automatically at the end of its lifetime.', 'Member initialiser lists run before constructor bodies in declaration order.']"
+summary: "A constructor initialises a new object and shares the class name with no return type. A default constructor can be called with no arguments. Declaring any constructor suppresses the implicit default constructor. A destructor cleans up an object automatically at the end of its lifetime. Member initialiser lists run before constructor bodies in declaration order."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-2.5]
 lang: en
 title: "Responsible AI governance: evaluation, monitoring and human oversight for ML systems"
-summary: "['Fairness metrics belong beside accuracy metrics in approval.', 'Drift monitoring detects world changes that health checks miss.', 'Overrides are training signal and governance evidence, not defects.', 'Shadow scoring proves a candidate model before it decides.', 'Reproducibility of past decisions requires versioned models and data.']"
+summary: "Fairness metrics belong beside accuracy metrics in approval. Drift monitoring detects world changes that health checks miss. Overrides are training signal and governance evidence, not defects. Shadow scoring proves a candidate model before it decides. Reproducibility of past decisions requires versioned models and data."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html

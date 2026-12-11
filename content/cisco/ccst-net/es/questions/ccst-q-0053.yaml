@@ -4,12 +4,12 @@ lang: es
 scenario: "Un ticket debe pasar del personal de asistencia a un ingeniero de redes sin preguntas repetidas."
 question: "¿Qué dos elementos mejoran más el escalamiento? (Elija dos.)"
 options:
-  - { id: a, text: "Alcance, cronología, historial de cambios y pruebas ya ejecutadas" }
-  - { id: b, text: "Texto exacto del error, identidad del dispositivo y salida pegada de las pruebas" }
-  - { id: c, text: "Volumen de llamadas como única prioridad" }
-  - { id: d, text: "Opinión del técnico sin resultados de comandos" }
+  - { id: a, text: "Volumen de llamadas como única prioridad" }
+  - { id: b, text: "Alcance, cronología, historial de cambios y pruebas ya ejecutadas" }
+  - { id: c, text: "Opinión del técnico sin resultados de comandos" }
+  - { id: d, text: "Texto exacto del error, identidad del dispositivo y salida pegada de las pruebas" }
 explanation:
   correct: "Los datos del alcance y la evidencia de pruebas ejecutadas permiten que el ingeniero continúe en lugar de repetir la recopilación inicial."
   wrong:
-    c: "La prioridad requiere evaluar el impacto en el negocio, no solo el volumen de llamadas."
-    d: "Las opiniones sin resultados no se pueden auditar ni reutilizar."
+    a: "La prioridad requiere evaluar el impacto en el negocio, no solo el volumen de llamadas."
+    c: "Las opiniones sin resultados no se pueden auditar ni reutilizar."

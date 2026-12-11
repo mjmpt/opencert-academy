@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-3.3]
 lang: en
 title: "Lakehouse patterns and lake governance: catalog, quality and access control"
-summary: "['Catalog entries with owners resolve rival dataset confusion.', 'Quality signals must come from executed checks, not claims.', 'Classification drives dataset and column access decisions.', 'Open table formats separate storage from engine choice.', 'Knowledge Catalog is the current name for the evolved Dataplex lineage.']"
+summary: "Catalog entries with owners resolve rival dataset confusion. Quality signals must come from executed checks, not claims. Classification drives dataset and column access decisions. Open table formats separate storage from engine choice. Knowledge Catalog is the current name for the evolved Dataplex lineage."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/dataplex/docs/introduction

@@ -4,13 +4,13 @@ lang: de
 scenario: "Die Führung schlägt vor, kontinuierliche Verbesserung aus dem Diagramm des Wertsystems zu entfernen, um Platz zu sparen, mit der Begründung, Projekte handhabten das Lernen bereits."
 question: "Warum ist die Entfernung falsch?"
 options:
-  - { id: a, text: "Diagramme dürfen sich niemals ändern" }
+  - { id: a, text: "Das Wertsystem ist nur die umbenannte Wertschöpfungskette" }
   - { id: b, text: "Kontinuierliche Verbesserung ist ein dauerhafter Bestandteil, der Lernen zurück in Governance, Kettenaktivitäten und Practices speist. Projekte allein können diese Schleife nicht tragen" }
-  - { id: c, text: "Verbesserung ist nur eine Verantwortung der Lieferanten" }
-  - { id: d, text: "Das Wertsystem ist nur die umbenannte Wertschöpfungskette" }
+  - { id: c, text: "Diagramme dürfen sich niemals ändern" }
+  - { id: d, text: "Verbesserung ist nur eine Verantwortung der Lieferanten" }
 explanation:
   correct: "Kontinuierliche Verbesserung hält jeden Bestandteil im Lernen aus Belegen, auch nachdem Projekte geschlossen sind. Sie zu entfernen bricht das organisationale Lernen."
   wrong:
-    a: "Das Thema ist Funktion und nicht grafische Bewahrung. Eine dauerhafte Lernschleife braucht eine dauerhafte Heimat."
-    c: "Verbesserung ist Aufgabe aller im Anbietersystem, koordiniert durch verantwortliche Personen."
-    d: "Die Wertschöpfungskette ist ein Bestandteil von fünf. Das System ist breiter."
+    a: "Die Wertschöpfungskette ist ein Bestandteil von fünf. Das System ist breiter."
+    c: "Das Thema ist Funktion und nicht grafische Bewahrung. Eine dauerhafte Lernschleife braucht eine dauerhafte Heimat."
+    d: "Verbesserung ist Aufgabe aller im Anbietersystem, koordiniert durch verantwortliche Personen."

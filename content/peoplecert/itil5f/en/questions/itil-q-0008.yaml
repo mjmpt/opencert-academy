@@ -11,16 +11,16 @@ scenario: "A payroll service offers payslip access, tax filing support, and an a
 question: "What is the package called, and what are the parts called?"
 options:
   - { id: a, text: "The parts are services and the package is a product licence" }
-  - { id: b, text: "The package is a service offering, and its components are consumed through service interactions that include actions, transfer of goods, and access to resources" }
-  - { id: c, text: "A service offering exists only when every part is used together" }
-  - { id: d, text: "Access to resources is unrelated to service offerings" }
-answer: [b]
+  - { id: b, text: "Access to resources is unrelated to service offerings" }
+  - { id: c, text: "The package is a service offering, and its components are consumed through service interactions that include actions, transfer of goods, and access to resources" }
+  - { id: d, text: "A service offering exists only when every part is used together" }
+answer: [c]
 explanation:
   correct: "A service offering is one or more services packaged to meet a consumer need. Interactions combine actions, transfers of goods, and access to resources."
   wrong:
     a: "Licence terms describe commercial rights. They do not define the offering or its interactions."
-    c: "Consumers can use parts of an offering. Packaging does not force all-or-nothing consumption."
-    d: "Access to resources such as the payslip portal is a core form of service interaction."
+    b: "Access to resources such as the payslip portal is a core form of service interaction."
+    d: "Consumers can use parts of an offering. Packaging does not force all-or-nothing consumption."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-3.1]
 lang: en
 title: "Switches, routers, multilayer switches and access points"
-summary: "['Hubs repeat bits; switches forward frames by MAC.', 'Routers forward packets by IP and stop broadcasts.', 'Multilayer switches route between VLANs at speed.', 'APs bridge wireless clients onto the wired LAN.', 'Wireless routers add routing and NAT to an AP and switch.']"
+summary: "Hubs repeat bits; switches forward frames by MAC. Routers forward packets by IP and stop broadcasts. Multilayer switches route between VLANs at speed. APs bridge wireless clients onto the wired LAN. Wireless routers add routing and NAT to an AP and switch."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.3/6047/

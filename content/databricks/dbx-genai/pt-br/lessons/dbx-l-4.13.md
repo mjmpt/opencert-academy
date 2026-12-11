@@ -3,7 +3,7 @@ id: dbx-l-4.13
 exam: dbx-genai
 lang: pt-br
 title: "Integrar servidores MCP gerenciados, externos e personalizados por necessidades da aplicação"
-summary: "['Integrações MCP são decisões de classe de hospedagem por capacidade.', 'Servidores gerenciados cobrem ferramentas nativas da plataforma com acesso governado.', 'Servidores externos precisam de disciplina de conexão, credenciais e lista de permissão.', 'Servidores personalizados ganham seu custo apenas para capacidades genuinamente internas.', 'Cada integração declara identidade, escopo de ferramentas e comportamento de falha.']"
+summary: "Integrações MCP são decisões de classe de hospedagem por capacidade. Servidores gerenciados cobrem ferramentas nativas da plataforma com acesso governado. Servidores externos precisam de disciplina de conexão, credenciais e lista de permissão. Servidores personalizados ganham seu custo apenas para capacidades genuinamente internas. Cada integração declara identidade, escopo de ferramentas e comportamento de falha."
 ---
 ## Cenário
 

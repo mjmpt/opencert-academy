@@ -3,7 +3,7 @@ id: sscp-l-3.3
 exam: isc2-sscp
 lang: es
 title: "Evaluaciones de seguridad y gestión de vulnerabilidades"
-summary: "['Las evaluaciones combinan escaneos, revisión de configuración y pruebas para encontrar debilidades con credibilidad.', 'La gestión de vulnerabilidades prioriza por explotabilidad, exposición y valor del activo, no solo por puntuación de gravedad.', 'El parcheo sigue anillos y control de cambios, con aislamiento compensatorio cuando el parcheo se retrasa.', 'Las nuevas pruebas demuestran la remediación, y los falsos positivos se validan antes del cierre.', 'Los hallazgos alimentan decisiones de riesgo, excepciones con responsables y mejoras de controles.']"
+summary: "Las evaluaciones combinan escaneos, revisión de configuración y pruebas para encontrar debilidades con credibilidad. La gestión de vulnerabilidades prioriza por explotabilidad, exposición y valor del activo, no solo por puntuación de gravedad. El parcheo sigue anillos y control de cambios, con aislamiento compensatorio cuando el parcheo se retrasa. Las nuevas pruebas demuestran la remediación, y los falsos positivos se validan antes del cierre. Los hallazgos alimentan decisiones de riesgo, excepciones con responsables y mejoras de controles."
 ---
 
 ## Escenario

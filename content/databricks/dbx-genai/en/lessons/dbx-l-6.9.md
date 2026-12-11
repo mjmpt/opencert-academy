@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-6.9]
 lang: en
 title: "Using custom scorers to evaluate agents and LLMs"
-summary: "['Custom scorers encode local rules general judges cannot state.', 'Stored traces make scorer iteration cheap and reproducible.', 'Deterministic checks belong in code, semantic judgements in judges.', 'Scorer versions are release artefacts protecting score comparability.', 'Human reviewed samples anchor new scorers before they gate releases.']"
+summary: "Custom scorers encode local rules general judges cannot state. Stored traces make scorer iteration cheap and reproducible. Deterministic checks belong in code, semantic judgements in judges. Scorer versions are release artefacts protecting score comparability. Human reviewed samples anchor new scorers before they gate releases."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/custom-scorer-dev-workflow

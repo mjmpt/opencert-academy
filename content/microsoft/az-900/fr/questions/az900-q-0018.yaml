@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quel est le moyen le plus simple de rendre cela possible ?
 options:
-  - { id: a, text: "Appliquer une balise telle que department=sales à chaque ressource" }
-  - { id: b, text: "Déplacer chaque ressource dans un seul groupe de ressources" }
+  - { id: a, text: "Appliquer un verrou ReadOnly par service" }
+  - { id: b, text: "Appliquer une balise telle que department=sales à chaque ressource" }
   - { id: c, text: "Créer une région Azure distincte pour chaque service" }
-  - { id: d, text: "Appliquer un verrou ReadOnly par service" }
+  - { id: d, text: "Déplacer chaque ressource dans un seul groupe de ressources" }
 explanation:
   correct: >
     Les balises (tags) sont des paires nom/valeur appliquées aux ressources. Cost Management peut regrouper et filtrer les coûts par balise, au-delà des groupes de ressources et des abonnements.
   wrong:
-    b: Un seul groupe de ressources mélange tous les services, ce qui rend la ventilation plus difficile.
+    a: Les verrous empêchent les modifications. Ils ne jouent aucun rôle dans le reporting des coûts.
     c: Les clients ne peuvent pas créer de régions Azure.
-    d: Les verrous empêchent les modifications. Ils ne jouent aucun rôle dans le reporting des coûts.
+    d: Un seul groupe de ressources mélange tous les services, ce qui rend la ventilation plus difficile.

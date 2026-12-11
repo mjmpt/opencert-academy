@@ -5,12 +5,12 @@ scenario: "Después de guardar una captura, el analista desea mostrar solo los p
 question: "Complete el espacio en blanco con la secuencia de campo del filtro de visualización de Wireshark: ____"
 options:
   - { id: a, text: "tcp.analysis.retransmission" }
-  - { id: b, text: "tcp.port == 445" }
-  - { id: c, text: "dns.flags.response" }
+  - { id: b, text: "dns.flags.response" }
+  - { id: c, text: "tcp.port == 445" }
   - { id: d, text: "http.request" }
 explanation:
   correct: "El filtro de visualización tcp.analysis.retransmission resalta los indicadores de análisis de retransmisión TCP en la captura guardada."
   wrong:
-    b: "Ese filtro selecciona tráfico del puerto de servicio 445 en lugar de retransmisiones."
-    c: "Ese filtro selecciona respuestas DNS."
+    b: "Ese filtro selecciona respuestas DNS."
+    c: "Ese filtro selecciona tráfico del puerto de servicio 445 en lugar de retransmisiones."
     d: "Ese filtro selecciona solicitudes HTTP."

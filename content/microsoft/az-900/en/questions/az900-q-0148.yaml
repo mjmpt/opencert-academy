@@ -10,16 +10,16 @@ scenario: "Resources must only be created in two EU regions; any other region mu
 question: "What should be used?"
 options:
   - { id: a, text: "A CanNotDelete lock" }
-  - { id: b, text: "A tag" }
-  - { id: c, text: "Azure Policy with the allowed locations definition and Deny effect" }
-  - { id: d, text: "Azure RBAC Reader role" }
-answer: [c]
+  - { id: b, text: "Azure RBAC Reader role" }
+  - { id: c, text: "A tag" }
+  - { id: d, text: "Azure Policy with the allowed locations definition and Deny effect" }
+answer: [d]
 explanation:
   correct: "Azure Policy can deny resources that break rules such as allowed locations."
   wrong:
     a: "Prevents deletion only."
-    b: "Does not block."
-    d: "Blocks all changes, not just regions."
+    b: "Blocks all changes, not just regions."
+    c: "Does not block."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/governance/policy/overview
     title: "What is Azure Policy? (Microsoft Learn)"

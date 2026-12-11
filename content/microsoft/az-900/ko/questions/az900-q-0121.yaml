@@ -4,13 +4,13 @@ lang: ko
 scenario: "관리자가 GUI를 사용하여 블롭 컨테이너를 탐색하고 폴더를 업로드할 수 있는 무료 데스크톱 앱을 원합니다."
 question: "어떤 도구가 적합합니까?"
 options:
-  - { id: a, text: "AzCopy" }
-  - { id: b, text: "Azure File Sync" }
-  - { id: c, text: "Azure Storage Explorer" }
-  - { id: d, text: "Azure Migrate" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Storage Explorer" }
+  - { id: c, text: "AzCopy" }
+  - { id: d, text: "Azure File Sync" }
 explanation:
   correct: "Storage Explorer는 스토리지 데이터를 관리하기 위한 그래픽 도구입니다."
   wrong:
-    a: "명령줄 도구입니다."
-    b: "서버 동기화용입니다."
-    d: "워크로드 마이그레이션용입니다."
+    a: "워크로드 마이그레이션용입니다."
+    c: "명령줄 도구입니다."
+    d: "서버 동기화용입니다."

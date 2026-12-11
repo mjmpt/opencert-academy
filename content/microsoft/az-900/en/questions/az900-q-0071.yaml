@@ -11,15 +11,15 @@ question: "Which expense type does the cloud's consumption-based model mainly us
 options:
   - { id: a, text: "Capital expenditure (CapEx)" }
   - { id: b, text: "Depreciation of owned hardware" }
-  - { id: c, text: "Operational expenditure (OpEx)" }
-  - { id: d, text: "Deferred maintenance" }
-answer: [c]
+  - { id: c, text: "Deferred maintenance" }
+  - { id: d, text: "Operational expenditure (OpEx)" }
+answer: [d]
 explanation:
   correct: "Consumption-based cloud services are operational expenditure, paid as you use them."
   wrong:
     a: "Upfront spend on physical assets."
     b: "Applies to bought assets."
-    d: "Not an expense model."
+    c: "Not an expense model."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/
     title: "Describe cloud computing (Microsoft Learn training module)"

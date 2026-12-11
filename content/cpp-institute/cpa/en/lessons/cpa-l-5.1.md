@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-5.1]
 lang: en
 title: "Object oriented principles: inheritance, encapsulation, polymorphism and abstraction"
-summary: "['Encapsulation bundles state with the operations that guard it behind an interface.', 'Inheritance lets a derived class reuse and specialise a base class interface.', 'Polymorphism lets one base interface select derived behaviour at run time.', 'Abstraction exposes the essential contract and hides representation details.', 'The four principles answer four different design questions and must not be merged.']"
+summary: "Encapsulation bundles state with the operations that guard it behind an interface. Inheritance lets a derived class reuse and specialise a base class interface. Polymorphism lets one base interface select derived behaviour at run time. Abstraction exposes the essential contract and hides representation details. The four principles answer four different design questions and must not be merged."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

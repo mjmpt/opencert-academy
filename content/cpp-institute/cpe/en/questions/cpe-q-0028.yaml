@@ -20,17 +20,17 @@ question: >
   What is the value of runs after the loop finishes?
 options:
   - { id: a, text: "0" }
-  - { id: b, text: "1" }
-  - { id: c, text: "3" }
-  - { id: d, text: "Infinite loop" }
-answer: [b]
+  - { id: b, text: "3" }
+  - { id: c, text: "Infinite loop" }
+  - { id: d, text: "1" }
+answer: [d]
 explanation:
   correct: >
     do-while is an exit-controlled loop, so its body executes once before the condition (count < 3) is evaluated. After ++runs sets runs to 1, count < 3 is false (5 < 3), and the loop terminates.
   wrong:
     a: An entry-controlled while or for loop would execute 0 times, but do-while always runs at least once.
-    c: count is 5, so the condition is false on the first check and does not repeat 3 times.
-    d: Because count < 3 is false at the end of the first iteration, the loop terminates immediately.
+    b: count is 5, so the condition is false on the first check and does not repeat 3 times.
+    c: Because count < 3 is false at the end of the first iteration, the loop terminates immediately.
 
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/do-while-statement-cpp

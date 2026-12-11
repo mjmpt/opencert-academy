@@ -11,15 +11,15 @@ question: "Which delivery design bounds change blast radius?"
 options:
   - { id: a, text: "Faster promotion so the defect reaches all users before detection windows" }
   - { id: b, text: "Progressive delivery through canary accounts and Regions with automated rollback on error budget signals" }
-  - { id: c, text: "Manual Friday promotion by the release manager" }
-  - { id: d, text: "Direct console changes in production during incidents" }
+  - { id: c, text: "Direct console changes in production during incidents" }
+  - { id: d, text: "Manual Friday promotion by the release manager" }
 answer: [b]
 explanation:
   correct: "Canary scoped promotion with signal driven rollback contains a defective change to a bounded blast radius while evidence accumulates."
   wrong:
     a: "Faster estate wide promotion maximises the defect blast radius."
-    c: "Manual timing does not bound scope or automate rollback."
-    d: "Console changes bypass the pipeline controls that make rollback systematic."
+    c: "Console changes bypass the pipeline controls that make rollback systematic."
+    d: "Manual timing does not bound scope or automate rollback."
 sources:
   - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
     title: "Amazon EC2 Auto Scaling (AWS)"

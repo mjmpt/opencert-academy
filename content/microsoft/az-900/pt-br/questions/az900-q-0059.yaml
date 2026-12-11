@@ -9,10 +9,10 @@ scenario: >
 question: >
   Qual serviço do Azure recebe e processa as três requisições?
 options:
-  - { id: a, text: "Azure Resource Manager" }
-  - { id: b, text: "Azure Monitor" }
-  - { id: c, text: "Microsoft Entra Domain Services" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: a, text: "Azure Service Health" }
+  - { id: b, text: "Microsoft Entra Domain Services" }
+  - { id: c, text: "Azure Resource Manager" }
+  - { id: d, text: "Azure Monitor" }
 explanation:
   correct: >
     O Azure Resource Manager é a camada de implantação e gerenciamento do Azure. O
@@ -20,6 +20,6 @@ explanation:
     ele, então os resultados e as verificações de acesso são os mesmos qualquer que
     seja a ferramenta.
   wrong:
-    b: "O Azure Monitor coleta métricas e logs. Ele não processa requisições de implantação."
-    c: "O Domain Services oferece recursos de domínio gerenciado, não implantação de recursos."
-    d: "O Service Health informa incidentes do Azure. Ele não trata requisições."
+    a: "O Service Health informa incidentes do Azure. Ele não trata requisições."
+    b: "O Domain Services oferece recursos de domínio gerenciado, não implantação de recursos."
+    d: "O Azure Monitor coleta métricas e logs. Ele não processa requisições de implantação."

@@ -5,12 +5,12 @@ scenario: "Um hospital digitaliza as passagens de plantão à beira do leito. O 
 question: "Quais dimensões estão restringindo o resultado? (Escolha uma.)"
 options:
   - { id: a, text: "Apenas informação e tecnologia, porque software está envolvido" }
-  - { id: b, text: "Organizações e pessoas (login compartilhado, carga de trabalho) e fluxos de valor e processos (etapas adicionadas), e não tecnologia isolada" }
-  - { id: c, text: "Parceiros e fornecedores, porque o fabricante entregou o software" }
+  - { id: b, text: "Parceiros e fornecedores, porque o fabricante entregou o software" }
+  - { id: c, text: "Organizações e pessoas (login compartilhado, carga de trabalho) e fluxos de valor e processos (etapas adicionadas), e não tecnologia isolada" }
   - { id: d, text: "Nenhuma dimensão está envolvida porque o software passou nos testes" }
 explanation:
   correct: "Logins compartilhados e carga de trabalho adicionada ficam em organizações e pessoas. Etapas refeitas ficam em fluxos de valor e processos. Tecnologia passar nos testes não garante resultados."
   wrong:
     a: "A tecnologia funciona. Comportamento e desenho de processo bloqueiam o valor."
-    c: "O fornecedor entregou software funcional. A restrição é adoção local e desenho do fluxo de trabalho."
+    b: "O fornecedor entregou software funcional. A restrição é adoção local e desenho do fluxo de trabalho."
     d: "Testes provam o artefato. Dimensões explicam por que um artefato funcional ainda falha no uso."

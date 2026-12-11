@@ -3,7 +3,7 @@ id: dbx-l-5.4
 exam: dbx-genai
 lang: pt-br
 title: "Recomendar alternativas para texto problemático em uma fonte de dados GenAI"
-summary: "['A classe do problema determina a alternativa de mitigação.', 'A substituição preserva cobertura onde exclusão faminta respostas.', 'Redação e filtragem acontecem antes da fragmentação, com trilhas de auditoria.', 'Donos aprovam substituições e aceitam riscos residuais por classe.', 'Exclusão é a recomendação honesta para fontes irrecuperáveis.']"
+summary: "A classe do problema determina a alternativa de mitigação. A substituição preserva cobertura onde exclusão faminta respostas. Redação e filtragem acontecem antes da fragmentação, com trilhas de auditoria. Donos aprovam substituições e aceitam riscos residuais por classe. Exclusão é a recomendação honesta para fontes irrecuperáveis."
 ---
 ## Cenário
 

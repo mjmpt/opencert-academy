@@ -5,12 +5,12 @@ scenario: "Una aplicación web necesita enrutamiento por ruta URL a versiones di
 question: "¿Qué emparejamiento de balanceadores es correcto?"
 options:
   - { id: a, text: "Application Load Balancer para las rutas web y WAF, Network Load Balancer para la telemetría TCP" }
-  - { id: b, text: "Network Load Balancer para rutas HTTP y Application Load Balancer para TCP sin procesar" }
-  - { id: c, text: "Classic Load Balancer para ambas cargas" }
-  - { id: d, text: "Ningún balanceador, con IP públicas en cada instancia" }
+  - { id: b, text: "Classic Load Balancer para ambas cargas" }
+  - { id: c, text: "Ningún balanceador, con IP públicas en cada instancia" }
+  - { id: d, text: "Network Load Balancer para rutas HTTP y Application Load Balancer para TCP sin procesar" }
 explanation:
   correct: "ALB opera en la capa 7 para enrutamiento consciente de HTTP y asociación de WAF, mientras NLB reenvía TCP a escala de capa 4 para el flujo de telemetría."
   wrong:
-    b: "El emparejamiento intercambia capas, perdiendo el enrutamiento por ruta para web y la semántica HTTP para TCP."
-    c: "Classic Load Balancer carece de enrutamiento moderno por ruta y de apoyo a funciones actuales para estas necesidades."
-    d: "Las instancias públicas pierden comprobaciones de estado, reparto por zonas y tratamiento central de certificados."
+    b: "Classic Load Balancer carece de enrutamiento moderno por ruta y de apoyo a funciones actuales para estas necesidades."
+    c: "Las instancias públicas pierden comprobaciones de estado, reparto por zonas y tratamiento central de certificados."
+    d: "El emparejamiento intercambia capas, perdiendo el enrutamiento por ruta para web y la semántica HTTP para TCP."

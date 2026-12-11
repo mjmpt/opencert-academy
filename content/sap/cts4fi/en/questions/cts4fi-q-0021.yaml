@@ -10,17 +10,17 @@ lang: en
 scenario: "A new type was created but parallel ledger distributions fail for its postings."
 question: "Which classification step was likely skipped?"
 options:
-  - { id: a, text: "Number range interval creation" }
-  - { id: b, text: "Document splitting classification with transaction type and variant" }
-  - { id: c, text: "Header text requirement flag" }
-  - { id: d, text: "Reversal type assignment" }
-answer: [b]
+  - { id: a, text: "Document splitting classification with transaction type and variant" }
+  - { id: b, text: "Header text requirement flag" }
+  - { id: c, text: "Reversal type assignment" }
+  - { id: d, text: "Number range interval creation" }
+answer: [a]
 explanation:
   correct: "Every document type needs splitting classification assigning transaction type and variant for correct ledger distribution."
   wrong:
-    a: "Intervals propose numbers and do not classify ledger splits."
-    c: "Header flags govern entry fields only."
-    d: "Reversal types govern correction type proposals."
+    b: "Header flags govern entry fields only."
+    c: "Reversal types govern correction type proposals."
+    d: "Intervals propose numbers and do not classify ledger splits."
 sources:
   - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting
     title: "Explaining Document Types in FI (SAP Learning)"

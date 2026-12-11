@@ -10,17 +10,17 @@ lang: en
 scenario: "A file is 644 root:root inside a directory with mode 750 root:ops. An ops member reports cannot traverse to reach files inside, even though names list successfully."
 question: "Which component most likely blocks traversal?"
 options:
-  - { id: a, text: "The file mode 644" }
+  - { id: a, text: "The sticky bit state" }
   - { id: b, text: "Missing execute permission for ops on an ancestor directory above the listed one, or the directory mode itself lacking group x in the real path" }
-  - { id: c, text: "The sticky bit state" }
-  - { id: d, text: "File ownership root" }
+  - { id: c, text: "File ownership root" }
+  - { id: d, text: "The file mode 644" }
 answer: [b]
 explanation:
   correct: "Traversal requires execute on every ancestor for the effective class. Listing succeeding on one directory does not prove the full path admits the user."
   wrong:
-    a: "644 already grants read to everyone reaching the file."
-    c: "Sticky bit governs deletion, not traversal."
-    d: "Root ownership with 644 still reads for others once reached."
+    a: "Sticky bit governs deletion, not traversal."
+    c: "Root ownership with 644 still reads for others once reached."
+    d: "644 already grants read to everyone reaching the file."
 sources:
   - url: https://man7.org/linux/man-pages/man8/lvm.8.html
     title: "lvm manual page (man7.org)"

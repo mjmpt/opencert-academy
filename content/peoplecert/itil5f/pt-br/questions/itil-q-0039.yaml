@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um provedor tem práticas fortes e uma cadeia de valor ocupada, mas nenhum princípio orientador nas decisões e nenhum limiar de governança. Ferramentas duplicadas se multiplicam e riscos surgem tarde."
 question: "Quais componentes do sistema de valor estão ausentes ou fracos? (Escolha uma.)"
 options:
-  - { id: a, text: "Práticas de gerenciamento, já que ferramentas existem" }
-  - { id: b, text: "Princípios orientadores e governança, que direcionam decisões e definem as regras e limiares dentro dos quais a cadeia opera" }
-  - { id: c, text: "Apenas melhoria contínua, já que aprendizado é opcional" }
-  - { id: d, text: "Nenhum. Práticas isoladas compõem o sistema de valor" }
+  - { id: a, text: "Apenas melhoria contínua, já que aprendizado é opcional" }
+  - { id: b, text: "Práticas de gerenciamento, já que ferramentas existem" }
+  - { id: c, text: "Nenhum. Práticas isoladas compõem o sistema de valor" }
+  - { id: d, text: "Princípios orientadores e governança, que direcionam decisões e definem as regras e limiares dentro dos quais a cadeia opera" }
 explanation:
   correct: "Sem princípios orientadores, as decisões não têm direção, e sem governança não há regras, limiares ou caminhos de escalonamento acordados. Práticas não podem substituir nenhum dos dois."
   wrong:
-    a: "Ferramentas pertencem a práticas e dimensões. Sua presença não cobre princípios nem governança."
-    c: "Aprendizado importa, mas os defeitos imediatos são direção e controle."
-    d: "O sistema de valor tem cinco componentes. Práticas são um deles."
+    a: "Aprendizado importa, mas os defeitos imediatos são direção e controle."
+    b: "Ferramentas pertencem a práticas e dimensões. Sua presença não cobre princípios nem governança."
+    c: "O sistema de valor tem cinco componentes. Práticas são um deles."

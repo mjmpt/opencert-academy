@@ -9,17 +9,17 @@ lang: en
 scenario: "A legacy declaration promises that no exception escapes a function."
 question: "Type the modern keyword spelling for that no-escape promise in a function declaration."
 options:
-  - { id: a, text: "throw()" }
-  - { id: b, text: "noexcept" }
-  - { id: c, text: "throw" }
-  - { id: d, text: "catch" }
-answer: [b]
+  - { id: a, text: "noexcept" }
+  - { id: b, text: "throw" }
+  - { id: c, text: "catch" }
+  - { id: d, text: "throw()" }
+answer: [a]
 explanation:
   correct: "noexcept states the modern no-escape promise and replaces the empty legacy specification."
   wrong:
-    a: "throw() is the legacy empty dynamic specification; modern declarations write the promise with noexcept."
-    c: "throw alone begins a throw expression and does not declare a function promise."
-    d: "catch begins a handler and makes no declaration promise about escaping exceptions."
+    b: "throw alone begins a throw expression and does not declare a function promise."
+    c: "catch begins a handler and makes no declaration promise about escaping exceptions."
+    d: "throw() is the legacy empty dynamic specification; modern declarations write the promise with noexcept."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/try-throw-and-catch-statements-cpp
     title: "try, throw, and catch Statements (Microsoft Learn)"

@@ -5,12 +5,12 @@ scenario: "Um caixa de loja se comunica com uma maquininha de cartão no mesmo p
 question: "Como esses dois escopos devem ser nomeados?"
 options:
   - { id: a, text: "O tráfego da loja é tráfego de LAN e o tráfego até o estoque atravessa um caminho de WAN" }
-  - { id: b, text: "Ambos são tráfego de PAN" }
-  - { id: c, text: "Ambos são apenas tráfego de MAN" }
-  - { id: d, text: "O tráfego da loja é WAN e o tráfego até o estoque é PAN" }
+  - { id: b, text: "Ambos são apenas tráfego de MAN" }
+  - { id: c, text: "O tráfego da loja é WAN e o tráfego até o estoque é PAN" }
+  - { id: d, text: "Ambos são tráfego de PAN" }
 explanation:
   correct: "Um único prédio sob uma mesma administração é uma LAN, enquanto o alcance por operadora ou VPN através da cidade tem escopo de WAN."
   wrong:
-    b: "PAN cobre apenas metros ao redor de uma pessoa, não sistemas de uma loja."
-    c: "MAN abrange um serviço de rede em escala metropolitana e não nomeia a LAN interna da loja."
-    d: "Os escopos estão invertidos nessa opção."
+    b: "MAN abrange um serviço de rede em escala metropolitana e não nomeia a LAN interna da loja."
+    c: "Os escopos estão invertidos nessa opção."
+    d: "PAN cobre apenas metros ao redor de uma pessoa, não sistemas de uma loja."

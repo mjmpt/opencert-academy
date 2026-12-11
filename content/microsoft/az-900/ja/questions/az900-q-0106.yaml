@@ -5,12 +5,12 @@ scenario: "200人のコールセンター担当者が自宅からアクセスで
 question: "どのサービスが適合しますか。"
 options:
   - { id: a, text: "Virtual Machine Scale Sets" }
-  - { id: b, text: "可用性セット" }
-  - { id: c, text: "Azure Functions" }
-  - { id: d, text: "Windowsマルチセッションを使用したAzure Virtual Desktop" }
+  - { id: b, text: "Windowsマルチセッションを使用したAzure Virtual Desktop" }
+  - { id: c, text: "可用性セット" }
+  - { id: d, text: "Azure Functions" }
 explanation:
   correct: "Azure Virtual Desktopは、Windowsマルチセッションを含む仮想デスクトップとアプリを提供します。"
   wrong:
     a: "サーバーワークロード向けです。"
-    b: "VMの耐障害性向けです。"
-    c: "サーバーレスコード向けです。"
+    c: "VMの耐障害性向けです。"
+    d: "サーバーレスコード向けです。"

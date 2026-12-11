@@ -6,12 +6,12 @@ scenario: "Un manager propose de sauter l'acquisition en laissant les constructe
 question: "Quelle gouvernance du cycle de vie est perdue ? (Choisissez une réponse.)"
 options:
   - { id: a, text: "Rien. L'acquisition est de la bureaucratie" }
-  - { id: b, text: "L'acquisition gouverne l'obtention des capacités selon la spécification, y compris le contrôle des fournisseurs, de la sécurité et des coûts. La sauter échange une petite vitesse contre un risque non contrôlé" }
-  - { id: c, text: "La construction inclut l'expertise en droit des marchés dans chaque équipe" }
-  - { id: d, text: "La revue de sécurité appartient seulement à l'exploitation" }
+  - { id: b, text: "La revue de sécurité appartient seulement à l'exploitation" }
+  - { id: c, text: "L'acquisition gouverne l'obtention des capacités selon la spécification, y compris le contrôle des fournisseurs, de la sécurité et des coûts. La sauter échange une petite vitesse contre un risque non contrôlé" }
+  - { id: d, text: "La construction inclut l'expertise en droit des marchés dans chaque équipe" }
 explanation:
   correct: "L'acquisition existe pour obtenir les bonnes capacités sous contrôle. La supprimer fragmente les dépenses et contourne la gouvernance des fournisseurs et de la sécurité."
   wrong:
     a: "L'achat par carte d'équipe cache le coût total et saute la diligence raisonnable sur les fournisseurs."
-    c: "L'approvisionnement et la gouvernance des fournisseurs sont des responsabilités de l'acquisition, et non des tâches latérales des constructeurs."
-    d: "Les exigences de sécurité sont fixées dans la conception et appliquées lorsque les capacités sont acquises et construites."
+    b: "Les exigences de sécurité sont fixées dans la conception et appliquées lorsque les capacités sont acquises et construites."
+    d: "L'approvisionnement et la gouvernance des fournisseurs sont des responsabilités de l'acquisition, et non des tâches latérales des constructeurs."

@@ -4,13 +4,13 @@ lang: es
 scenario: "Una empresa lleva a Azure sin cambios una aplicación antigua y su VM con Windows Server, y sigue aplicando ella misma los parches del sistema operativo."
 question: "¿Qué tipo de servicio es este?"
 options:
-  - { id: a, text: "SaaS" }
+  - { id: a, text: "Serverless" }
   - { id: b, text: "IaaS" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "Serverless" }
+  - { id: d, text: "SaaS" }
 explanation:
   correct: "IaaS da el mayor control: el cliente administra el sistema operativo, el runtime y las apps sobre una infraestructura virtual."
   wrong:
-    a: "El proveedor operaría la app."
+    a: "No hay VMs que administrar."
     c: "El proveedor administraría el sistema operativo."
-    d: "No hay VMs que administrar."
+    d: "El proveedor operaría la app."

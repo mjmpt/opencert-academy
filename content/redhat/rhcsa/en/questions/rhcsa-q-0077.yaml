@@ -10,17 +10,17 @@ lang: en
 scenario: "Kerberos authentication fails intermittently while timedatectl shows Synchronized: no and NTP inactive with a drifted clock."
 question: "Which service configuration addresses the root cause?"
 options:
-  - { id: a, text: "Enable and configure chronyd with reachable sources, then verify sync" }
-  - { id: b, text: "Increase Kerberos ticket lifetime indefinitely" }
-  - { id: c, text: "Disable SELinux during authentication hours" }
-  - { id: d, text: "Set the timezone repeatedly by hand" }
-answer: [a]
+  - { id: a, text: "Disable SELinux during authentication hours" }
+  - { id: b, text: "Set the timezone repeatedly by hand" }
+  - { id: c, text: "Increase Kerberos ticket lifetime indefinitely" }
+  - { id: d, text: "Enable and configure chronyd with reachable sources, then verify sync" }
+answer: [d]
 explanation:
   correct: "Unsynchronised clocks break Kerberos tolerance. A working time client with sources and enablement fixes the family of symptoms."
   wrong:
-    b: "Longer tickets mask drift while breaking security assumptions."
-    c: "SELinux mode is unrelated to clock skew."
-    d: "Manual sets drift again within days."
+    a: "SELinux mode is unrelated to clock skew."
+    b: "Manual sets drift again within days."
+    c: "Longer tickets mask drift while breaking security assumptions."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
     title: "systemctl manual page (man7.org)"

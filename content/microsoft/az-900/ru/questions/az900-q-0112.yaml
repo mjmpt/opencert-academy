@@ -4,13 +4,13 @@ lang: ru
 scenario: "Инженерные ПК должны подключить сетевой диск в Azure по протоколу SMB."
 question: "Какая служба хранения подходит?"
 options:
-  - { id: a, text: "Azure Blobs" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Azure Tables" }
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Tables" }
+  - { id: c, text: "Azure Blobs" }
+  - { id: d, text: "Azure Queues" }
 explanation:
   correct: "Azure Files предлагает управляемые файловые ресурсы по протоколам SMB и NFS."
   wrong:
-    a: "Объектное хранилище по HTTPS."
-    c: "Сообщения."
-    d: "Записи NoSQL."
+    b: "Записи NoSQL."
+    c: "Объектное хранилище по HTTPS."
+    d: "Сообщения."

@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-2.3]
 lang: en
 title: "Operationalizing pipelines: safe rollout, runbooks and backfill discipline"
-summary: "['Shadowing proves a change on live data before readers move.', 'Rollback needs triggers, a mechanism, and retained inputs.', 'Canary reader switches bound the audience of a bad release.', 'Runbooks make operations independent of individual heroes.', 'Backfills repair history through validated scratch partitions.']"
+summary: "Shadowing proves a change on live data before readers move. Rollback needs triggers, a mechanism, and retained inputs. Canary reader switches bound the audience of a bad release. Runbooks make operations independent of individual heroes. Backfills repair history through validated scratch partitions."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/deploy/docs/overview

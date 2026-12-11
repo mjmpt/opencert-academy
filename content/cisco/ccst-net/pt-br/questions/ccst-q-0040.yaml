@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma linha do diagrama indica SW1 Gi1/0/24 para PP1 porta 24. Um cabo solto já está conectado em SW1 Gi1/0/9."
 question: "O que o técnico deve fazer?"
 options:
-  - { id: a, text: "Conectar a porta identificada SW1 Gi1/0/24 à PP1 porta 24 e etiquetar ambas as pontas" }
-  - { id: b, text: "Usar o cabo solto em Gi1/0/9 porque está mais perto" }
-  - { id: c, text: "Conectar qualquer porta livre do switch a qualquer porta do patch panel" }
-  - { id: d, text: "Pular a etiquetagem para ganhar tempo" }
+  - { id: a, text: "Conectar qualquer porta livre do switch a qualquer porta do patch panel" }
+  - { id: b, text: "Pular a etiquetagem para ganhar tempo" }
+  - { id: c, text: "Usar o cabo solto em Gi1/0/9 porque está mais perto" }
+  - { id: d, text: "Conectar a porta identificada SW1 Gi1/0/24 à PP1 porta 24 e etiquetar ambas as pontas" }
 explanation:
   correct: "Os rótulos de interface e de painel no diagrama definem a conexão física, e a etiquetagem preserva o registro."
   wrong:
-    b: "A proximidade não substitui o mapa de portas projetado."
-    c: "Portas arbitrárias quebram a topologia documentada."
-    d: "Cabos sem etiqueta criam o mistério da próxima queda."
+    a: "Portas arbitrárias quebram a topologia documentada."
+    b: "Cabos sem etiqueta criam o mistério da próxima queda."
+    c: "A proximidade não substitui o mapa de portas projetado."

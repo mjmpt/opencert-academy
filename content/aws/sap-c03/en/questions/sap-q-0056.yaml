@@ -9,17 +9,17 @@ lang: en
 scenario: "Sensitive data must be provably retained for seven years and then provably deleted, including replicas and backup copies. Teams currently expire the primary bucket objects only."
 question: "Which design completes retention and deletion governance?"
 options:
-  - { id: a, text: "Lifecycle expiry on every copy location aligned to the retention matrix, with Object Lock during the required period and deletion evidence in central logs" }
-  - { id: b, text: "Manual deletion by operators each quarter from the primary bucket" }
-  - { id: c, text: "Retaining all copies indefinitely to be safe" }
-  - { id: d, text: "Deleting the KMS key while copies remain in other Regions" }
-answer: [a]
+  - { id: a, text: "Retaining all copies indefinitely to be safe" }
+  - { id: b, text: "Deleting the KMS key while copies remain in other Regions" }
+  - { id: c, text: "Manual deletion by operators each quarter from the primary bucket" }
+  - { id: d, text: "Lifecycle expiry on every copy location aligned to the retention matrix, with Object Lock during the required period and deletion evidence in central logs" }
+answer: [d]
 explanation:
   correct: "Retention and deletion must cover primaries, replicas, backups and logs together, with immutability during retention and evidence after expiry."
   wrong:
-    b: "Manual primary only deletion misses copies and lacks consistent evidence."
-    c: "Indefinite retention violates the deletion requirement and keeps paying for data."
-    d: "Key deletion in one location does not govern copies encrypted under other keys or Regions."
+    a: "Indefinite retention violates the deletion requirement and keeps paying for data."
+    b: "Key deletion in one location does not govern copies encrypted under other keys or Regions."
+    c: "Manual primary only deletion misses copies and lacks consistent evidence."
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
     title: "Managing the lifecycle of objects (Amazon S3)"

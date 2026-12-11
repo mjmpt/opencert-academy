@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma revisão do projeto de VPC precisa do tipo de endpoint para S3 e DynamoDB que funciona por tabelas de rotas, sem cobranças horárias de endpoint."
 question: "Qual tipo de endpoint é inserido por uma entrada de tabela de rotas e atende ao Amazon S3 e ao DynamoDB, sem cobranças horárias de endpoint?"
 options:
-  - { id: a, text: "Gateway VPC endpoint" }
-  - { id: b, text: "Interface VPC endpoint" }
-  - { id: c, text: "NAT gateway" }
-  - { id: d, text: "Transit gateway attachment" }
+  - { id: a, text: "NAT gateway" }
+  - { id: b, text: "Transit gateway attachment" }
+  - { id: c, text: "Interface VPC endpoint" }
+  - { id: d, text: "Gateway VPC endpoint" }
 explanation:
   correct: "Endpoints de gateway usam entradas de tabela de rotas para S3 e DynamoDB e não carregam o padrão de cobrança por hora de endpoint dos endpoints de interface."
   wrong:
-    b: "Endpoints de interface criam interfaces de rede, com cobranças horárias e de processamento."
-    c: "NAT gateways oferecem tradução de saída, e não roteamento por endpoint de serviço."
-    d: "Anexações de transit roteiam entre redes, e não caminhos de serviço por gateway."
+    a: "NAT gateways oferecem tradução de saída, e não roteamento por endpoint de serviço."
+    b: "Anexações de transit roteiam entre redes, e não caminhos de serviço por gateway."
+    c: "Endpoints de interface criam interfaces de rede, com cobranças horárias e de processamento."

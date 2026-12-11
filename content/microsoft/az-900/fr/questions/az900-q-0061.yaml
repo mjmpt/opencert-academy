@@ -5,12 +5,12 @@ scenario: "Un analyste de sécurité doit trouver toutes les connexions échoué
 question: "Quel outil l'analyste doit-il utiliser pour rédiger cette requête ?"
 options:
   - { id: a, text: "Log Analytics, avec une requête Kusto Query Language (KQL)" }
-  - { id: b, text: "La calculatrice de prix Azure" }
+  - { id: b, text: "Azure Storage Explorer" }
   - { id: c, text: "Azure Service Health" }
-  - { id: d, text: "Azure Storage Explorer" }
+  - { id: d, text: "La calculatrice de prix Azure" }
 explanation:
   correct: "Log Analytics est l'outil du portail Azure permettant d'éditer et d'exécuter des requêtes de journal par rapport aux données d'Azure Monitor Logs. Les requêtes sont rédigées en KQL."
   wrong:
-    b: "La calculatrice de prix estime les coûts, elle ne peut pas interroger les journaux."
+    b: "Storage Explorer permet de parcourir les comptes de stockage, il n'exécute pas de requêtes de journal."
     c: "Service Health affiche les incidents Azure, et non vos propres événements de connexion."
-    d: "Storage Explorer permet de parcourir les comptes de stockage, il n'exécute pas de requêtes de journal."
+    d: "La calculatrice de prix estime les coûts, elle ne peut pas interroger les journaux."

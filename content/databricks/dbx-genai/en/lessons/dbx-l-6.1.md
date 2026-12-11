@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-6.1]
 lang: en
 title: "Selecting LLM size and architecture from quantitative evaluation metrics"
-summary: "['Model size selection is threshold filtering over a quantitative panel.', 'Hard failures eliminate candidates regardless of quality leadership.', 'Architecture features must be exercised by the actual workload to justify cost.', 'Quality and cost decide only among threshold survivors.', 'The record states deciding metrics so future changes can reopen the choice.']"
+summary: "Model size selection is threshold filtering over a quantitative panel. Hard failures eliminate candidates regardless of quality leadership. Architecture features must be exercised by the actual workload to justify cost. Quality and cost decide only among threshold survivors. The record states deciding metrics so future changes can reopen the choice."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/

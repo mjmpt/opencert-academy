@@ -3,7 +3,7 @@ id: sap-l-4.1
 exam: sap-c03
 lang: es
 title: "Diseño de estrategias de migración con marcos de AWS: MAP, las 7 R y evaluación de preparación"
-summary: "['MAP estructura evaluación, movilización y migración con puertas financiadas.', 'Los patrones van de retirar y rehost a refactor por aplicación.', 'El mapeo de dependencias decide el orden de olas.', 'Una ola piloto prueba la maquinaria antes de escalar.', 'Retirar aplicaciones es la migración más barata.']"
+summary: "MAP estructura evaluación, movilización y migración con puertas financiadas. Los patrones van de retirar y rehost a refactor por aplicación. El mapeo de dependencias decide el orden de olas. Una ola piloto prueba la maquinaria antes de escalar. Retirar aplicaciones es la migración más barata."
 ---
 
 ## Escenario

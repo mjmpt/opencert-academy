@@ -4,13 +4,13 @@ lang: de
 scenario: "Einem Team wird mitgeteilt, dass ihre neue Funktions-App \"serverless\" ist."
 question: "Was bedeutet das?"
 options:
-  - { id: a, text: "Der Code läuft völlig ohne Server" }
-  - { id: b, text: "Der Code muss lokal ausgeführt werden" }
-  - { id: c, text: "Der Anbieter verwaltet die Server und die Skalierung, und Sie werden nach Ausführung abgerechnet" }
-  - { id: d, text: "Die App kann nicht skaliert werden" }
+  - { id: a, text: "Die App kann nicht skaliert werden" }
+  - { id: b, text: "Der Code läuft völlig ohne Server" }
+  - { id: c, text: "Der Code muss lokal ausgeführt werden" }
+  - { id: d, text: "Der Anbieter verwaltet die Server und die Skalierung, und Sie werden nach Ausführung abgerechnet" }
 explanation:
   correct: "Beim serverlosen Computing betreibt und skaliert der Anbieter die Infrastruktur; Sie konzentrieren sich auf den Code."
   wrong:
-    a: "Server sind vorhanden; der Anbieter verwaltet sie."
-    b: "Unrelevant."
-    d: "Serverless skaliert automatisch."
+    a: "Serverless skaliert automatisch."
+    b: "Server sind vorhanden; der Anbieter verwaltet sie."
+    c: "Unrelevant."

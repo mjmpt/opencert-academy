@@ -3,7 +3,7 @@ id: sscp-l-6.1
 exam: isc2-sscp
 lang: es
 title: "Fundamentos de redes: capas, direccionamiento y conmutación"
-summary: "['Los modelos por capas separan el transporte físico, el encuadrado, el enrutamiento y los servicios de aplicación.', 'El direccionamiento IP y la subdivisión en subredes deciden qué hosts comparten una red local y cuáles necesitan enrutamiento.', 'Los conmutadores reenvían por dirección MAC dentro de un dominio de difusión; los routers reenvían por IP entre redes.', 'Los servicios de nombres, direcciones y hora como DNS, DHCP y NTP hacen utilizables las redes.', 'Las capturas de paquetes y los planes de direcciones convierten quejas vagas de conectividad en fallos localizados.']"
+summary: "Los modelos por capas separan el transporte físico, el encuadrado, el enrutamiento y los servicios de aplicación. El direccionamiento IP y la subdivisión en subredes deciden qué hosts comparten una red local y cuáles necesitan enrutamiento. Los conmutadores reenvían por dirección MAC dentro de un dominio de difusión; los routers reenvían por IP entre redes. Los servicios de nombres, direcciones y hora como DNS, DHCP y NTP hacen utilizables las redes. Las capturas de paquetes y los planes de direcciones convierten quejas vagas de conectividad en fallos localizados."
 ---
 
 ## Escenario

@@ -9,17 +9,17 @@ lang: en
 scenario: "A user downloads a 100 MB file over a link negotiated at 100 Mbit/s. The copy takes about ten seconds including overhead."
 question: "Which metric describes the negotiated 100 Mbit/s figure?"
 options:
-  - { id: a, text: "Bandwidth as maximum capacity" }
-  - { id: b, text: "Throughput actually achieved" }
-  - { id: c, text: "Latency in milliseconds" }
-  - { id: d, text: "Jitter variation" }
-answer: [a]
+  - { id: a, text: "Throughput actually achieved" }
+  - { id: b, text: "Latency in milliseconds" }
+  - { id: c, text: "Jitter variation" }
+  - { id: d, text: "Bandwidth as maximum capacity" }
+answer: [d]
 explanation:
   correct: "Negotiated link speed states maximum capacity, which is bandwidth. Achieved rate over the copy interval is throughput."
   wrong:
-    b: "Throughput is the observed transfer rate, not the negotiated ceiling."
-    c: "Latency is a time measurement, not a bit rate."
-    d: "Jitter is variation in delay between packets, not a link rate."
+    a: "Throughput is the observed transfer rate, not the negotiated ceiling."
+    b: "Latency is a time measurement, not a bit rate."
+    c: "Jitter is variation in delay between packets, not a link rate."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc768.txt
     title: "User Datagram Protocol (RFC 768)"

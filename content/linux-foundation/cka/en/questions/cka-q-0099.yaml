@@ -10,17 +10,17 @@ lang: en
 scenario: "Endpoint slices are empty while pods show Ready in listings."
 question: "Which mismatch most commonly produces this state?"
 options:
-  - { id: a, text: "NodePort range exhaustion" }
-  - { id: b, text: "Service selector labels not matching pod labels, or port name mismatch" }
-  - { id: c, text: "CoreDNS cache TTL too long" }
-  - { id: d, text: "etcd member latency" }
-answer: [b]
+  - { id: a, text: "etcd member latency" }
+  - { id: b, text: "NodePort range exhaustion" }
+  - { id: c, text: "Service selector labels not matching pod labels, or port name mismatch" }
+  - { id: d, text: "CoreDNS cache TTL too long" }
+answer: [c]
 explanation:
   correct: "Ready pods without slices mean discovery selectors or named ports fail to match, so no addresses are published."
   wrong:
-    a: "Port ranges allocate exposure, not endpoint membership."
-    c: "Cache TTL affects name answers after records exist."
-    d: "etcd latency would degrade broad control operations visibly."
+    a: "etcd latency would degrade broad control operations visibly."
+    b: "Port ranges allocate exposure, not endpoint membership."
+    d: "Cache TTL affects name answers after records exist."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/service/
     title: "Service (Kubernetes)"

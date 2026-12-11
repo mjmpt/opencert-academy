@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um serviço melhora a velocidade de chamados após uma explosão de treinamento e depois regride dentro de um trimestre porque nenhuma medida foi mantida e nenhum responsável continuou o trabalho."
 question: "Qual princípio de melhoria explica a regressão? (Escolha uma.)"
 options:
-  - { id: a, text: "Melhoria como componente permanente do sistema, com responsáveis, medidas e cadência, em vez de explosões anuais" }
-  - { id: b, text: "Projetos sempre produzem melhoria permanente" }
-  - { id: c, text: "Medidas causam regressão" }
+  - { id: a, text: "Medidas causam regressão" }
+  - { id: b, text: "Melhoria como componente permanente do sistema, com responsáveis, medidas e cadência, em vez de explosões anuais" }
+  - { id: c, text: "Projetos sempre produzem melhoria permanente" }
   - { id: d, text: "Treinamento em explosão é o modelo, corretamente aplicado" }
 explanation:
   correct: "A melhoria contínua deve ser incorporada com responsabilidade e ritmo de revisão. Explosões sem medidas e responsáveis decaem à medida que as condições mudam."
   wrong:
-    b: "Projetos terminam. Sem melhoria incorporada, os ganhos dependem da atenção do projeto que seguiu em frente."
-    c: "A medição expõe a decadência. Ela não a causa."
+    a: "A medição expõe a decadência. Ela não a causa."
+    c: "Projetos terminam. Sem melhoria incorporada, os ganhos dependem da atenção do projeto que seguiu em frente."
     d: "Uma explosão pode iniciar a mudança. O modelo exige verificá-la e sustentá-la."

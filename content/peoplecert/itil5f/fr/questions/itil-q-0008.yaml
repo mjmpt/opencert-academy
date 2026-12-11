@@ -6,12 +6,12 @@ scenario: "Un service de paie propose l'accès aux bulletins de paie, un soutien
 question: "Comment s'appelle l'ensemble, et comment s'appellent les parties ? (Choisissez une réponse.)"
 options:
   - { id: a, text: "Les parties sont des services et l'ensemble est une licence de produit" }
-  - { id: b, text: "L'ensemble est une offre de service, et ses composantes sont consommées par des interactions de service qui comprennent des actions, le transfert de biens et l'accès à des ressources" }
-  - { id: c, text: "Une offre de service n'existe que lorsque chaque partie est utilisée ensemble" }
-  - { id: d, text: "L'accès à des ressources est sans rapport avec les offres de service" }
+  - { id: b, text: "L'accès à des ressources est sans rapport avec les offres de service" }
+  - { id: c, text: "L'ensemble est une offre de service, et ses composantes sont consommées par des interactions de service qui comprennent des actions, le transfert de biens et l'accès à des ressources" }
+  - { id: d, text: "Une offre de service n'existe que lorsque chaque partie est utilisée ensemble" }
 explanation:
   correct: "Une offre de service est un ou plusieurs services emballés pour répondre à un besoin du consommateur. Les interactions combinent des actions, des transferts de biens et un accès à des ressources."
   wrong:
     a: "Les termes de licence décrivent des droits commerciaux. Ils ne définissent ni l'offre ni ses interactions."
-    c: "Les consommateurs peuvent utiliser des parties d'une offre. L'emballage n'impose pas une consommation tout ou rien."
-    d: "L'accès à des ressources comme le portail des bulletins de paie est une forme centrale d'interaction de service."
+    b: "L'accès à des ressources comme le portail des bulletins de paie est une forme centrale d'interaction de service."
+    d: "Les consommateurs peuvent utiliser des parties d'une offre. L'emballage n'impose pas une consommation tout ou rien."

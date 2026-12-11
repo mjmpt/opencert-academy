@@ -5,12 +5,12 @@ scenario: "Un administrador de switch necesita acceso mientras la red IP está i
 question: "¿Qué puerto proporciona la ruta de recuperación?"
 options:
   - { id: a, text: "Puerto de consola para acceso a la CLI fuera de banda" }
-  - { id: b, text: "Ranura SFP de tráfico" }
+  - { id: b, text: "Suposición de puerto host USB para impresora" }
   - { id: c, text: "Puerto de acceso PoE" }
-  - { id: d, text: "Suposición de puerto host USB para impresora" }
+  - { id: d, text: "Ranura SFP de tráfico" }
 explanation:
   correct: "El acceso por consola llega a la CLI de forma independiente del estado de direccionamiento y enrutamiento de la red."
   wrong:
-    b: "Las ranuras SFP alojan módulos de tráfico, no sesiones locales de recuperación."
+    b: "Los puertos USB sirven para imágenes y archivos según la política del modelo, no para supuestas sesiones de consola en este escenario."
     c: "Los puertos de acceso PoE transportan tráfico y energía de dispositivos finales."
-    d: "Los puertos USB sirven para imágenes y archivos según la política del modelo, no para supuestas sesiones de consola en este escenario."
+    d: "Las ranuras SFP alojan módulos de tráfico, no sesiones locales de recuperación."

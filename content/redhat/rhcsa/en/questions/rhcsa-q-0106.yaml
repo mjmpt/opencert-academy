@@ -10,19 +10,19 @@ lang: en
 scenario: "Effective sudo privileges for user alice must be listed without executing anything."
 question: "Type the sudo command form listing alice effective privileges: ____"
 options:
-  - { id: a, text: "sudo -l -U alice" }
-  - { id: b, text: "sudo -u alice whoami" }
-  - { id: c, text: "visudo --check alice" }
-  - { id: d, text: "id alice sudo" }
-answer: [a]
+  - { id: a, text: "sudo -u alice whoami" }
+  - { id: b, text: "id alice sudo" }
+  - { id: c, text: "sudo -l -U alice" }
+  - { id: d, text: "visudo --check alice" }
+answer: [c]
 accept:
   - "sudo -l -U alice"
 explanation:
   correct: "sudo -l -U user prints the effective rules matching that user."
   wrong:
-    b: "whoami under sudo proves one execution context, not the rule set."
-    c: "visudo checks file syntax. It does not resolve per-user effective rules this way."
-    d: "id shows group membership. Wheel membership implies broad rights but listing rules needs sudo -l."
+    a: "whoami under sudo proves one execution context, not the rule set."
+    b: "id shows group membership. Wheel membership implies broad rights but listing rules needs sudo -l."
+    d: "visudo checks file syntax. It does not resolve per-user effective rules this way."
 sources:
   - url: https://man7.org/linux/man-pages/man8/sudo.8.html
     title: "sudo manual page (man7.org)"

@@ -11,16 +11,16 @@ scenario: "An XFS volume must shrink from 100 GB to 50 GB to free a partition fo
 question: "Which statement is correct?"
 options:
   - { id: a, text: "xfs shrink command performs it online" }
-  - { id: b, text: "XFS filesystems cannot shrink. Migration to a new smaller filesystem is required" }
-  - { id: c, text: "lvreduce shrinks XFS automatically" }
-  - { id: d, text: "Unmounting enables shrink with xfs_admin" }
-answer: [b]
+  - { id: b, text: "lvreduce shrinks XFS automatically" }
+  - { id: c, text: "Unmounting enables shrink with xfs_admin" }
+  - { id: d, text: "XFS filesystems cannot shrink. Migration to a new smaller filesystem is required" }
+answer: [d]
 explanation:
   correct: "XFS supports growth only. Shrinking requires moving data to a new filesystem sized as intended."
   wrong:
     a: "No such shrink operation exists for XFS."
-    c: "lvreduce shrinks the device under a live XFS filesystem, corrupting the size relationship."
-    d: "Unmounting does not add shrink capability to XFS."
+    b: "lvreduce shrinks the device under a live XFS filesystem, corrupting the size relationship."
+    c: "Unmounting does not add shrink capability to XFS."
 sources:
   - url: https://man7.org/linux/man-pages/man8/mount.8.html
     title: "mount manual page (man7.org)"

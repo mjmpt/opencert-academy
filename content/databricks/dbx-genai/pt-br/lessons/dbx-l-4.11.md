@@ -3,7 +3,7 @@ id: dbx-l-4.11
 exam: dbx-genai
 lang: pt-br
 title: "Configurar um armazenamento persistente para memória intermediária e informação estruturada"
-summary: "['Sessões guardam o estado de trabalho de uma interação entre reinicializações.', 'Memória durável persiste conhecimento entre conversas sob regras de consentimento e retenção.', 'Armazenamentos estruturados, e não prosa de prompt, são o sistema de registro.', 'Chaves e escritas idempotentes tornam retomada e nova tentativa seguras.', 'Caminhos de exclusão fazem parte da configuração de estado, e não polimento posterior.']"
+summary: "Sessões guardam o estado de trabalho de uma interação entre reinicializações. Memória durável persiste conhecimento entre conversas sob regras de consentimento e retenção. Armazenamentos estruturados, e não prosa de prompt, são o sistema de registro. Chaves e escritas idempotentes tornam retomada e nova tentativa seguras. Caminhos de exclusão fazem parte da configuração de estado, e não polimento posterior."
 ---
 ## Cenário
 

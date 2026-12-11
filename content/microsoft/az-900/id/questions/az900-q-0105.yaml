@@ -4,13 +4,13 @@ lang: id
 scenario: "Tier web harus menambahkan VM secara otomatis saat CPU tinggi dan menghapusnya saat turun, menggunakan VM yang identik."
 question: "Apa yang harus digunakan?"
 options:
-  - { id: a, text: "Sebuah availability set" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Virtual Machine Scale Sets" }
-  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Sebuah availability set" }
   - { id: d, text: "Satu VM yang lebih besar" }
 explanation:
   correct: "Scale sets mengelola sekelompok VM yang identik dan seimbang bebannya yang berskala secara otomatis."
   wrong:
-    a: "Menyebarkan VM, tidak melakukan autoscaling."
-    c: "Desktop untuk pengguna."
+    a: "Desktop untuk pengguna."
+    c: "Menyebarkan VM, tidak melakukan autoscaling."
     d: "Tidak ada penskalaan horizontal."

@@ -11,16 +11,16 @@ scenario: "A documented year end correction must post while ordinary periods are
 question: "Which mechanism allows this?"
 options:
   - { id: a, text: "Reopening every closed period for all accountants" }
-  - { id: b, text: "Posting with normal authorization into the closed month" }
-  - { id: c, text: "Changing the fiscal year variant to shift the year" }
+  - { id: b, text: "Changing the fiscal year variant to shift the year" }
+  - { id: c, text: "Posting with normal authorization into the closed month" }
   - { id: d, text: "Restricted special period posting reserved for closing roles" }
 answer: [d]
 explanation:
   correct: "Special periods in posting period variants reserve year end adjustments to authorised closing roles without reopening ordinary periods broadly."
   wrong:
     a: "Broad reopening surrenders period integrity for one correction."
-    b: "Normal roles must not post into closed ordinary periods."
-    c: "Variant changes would rewrite calendars instead of posting adjustments."
+    b: "Variant changes would rewrite calendars instead of posting adjustments."
+    c: "Normal roles must not post into closed ordinary periods."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents
     title: "Configuring Header and Line Items of FI Documents (SAP Learning)"

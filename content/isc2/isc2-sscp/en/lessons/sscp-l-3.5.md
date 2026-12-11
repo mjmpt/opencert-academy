@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-3.5]
 lang: en
 title: "Analysing monitoring results and hunting for threats"
-summary: "['Analysis separates signal from noise by corroborating alerts across independent sources.', 'Triage weighs asset criticality, user context, rarity and potential impact together.', 'Hunting starts from hypotheses about attacker behaviour and tests them against telemetry.', 'Timelines built from synchronised logs turn scattered events into a defensible story.', 'Every investigation ends with disposition, lessons and detection improvements recorded.']"
+summary: "Analysis separates signal from noise by corroborating alerts across independent sources. Triage weighs asset criticality, user context, rarity and potential impact together. Hunting starts from hypotheses about attacker behaviour and tests them against telemetry. Timelines built from synchronised logs turn scattered events into a defensible story. Every investigation ends with disposition, lessons and detection improvements recorded."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/92/final

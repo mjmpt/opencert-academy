@@ -6,11 +6,11 @@ question: "Bagaimana seharusnya sumber daya tersebut diatur?"
 options:
   - { id: a, text: "Dalam satu resource group yang dapat dihapus sekaligus" }
   - { id: b, text: "Dalam tiga langganan (subscription)" }
-  - { id: c, text: "Dalam grup manajemen" }
-  - { id: d, text: "Dengan kunci ReadOnly" }
+  - { id: c, text: "Dengan kunci ReadOnly" }
+  - { id: d, text: "Dalam grup manajemen" }
 explanation:
   correct: "Sumber daya dengan siklus hidup yang sama berada dalam satu resource group; menghapus grup akan menghapus semuanya."
   wrong:
     b: "Terlalu rumit."
-    c: "Berisi langganan, bukan sumber daya."
-    d: "Mencegah penghapusan."
+    c: "Mencegah penghapusan."
+    d: "Berisi langganan, bukan sumber daya."

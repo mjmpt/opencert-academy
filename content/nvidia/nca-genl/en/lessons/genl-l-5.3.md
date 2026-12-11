@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-5.3]
 lang: en
 title: "How NVIDIA and other technologies improve AI trustworthiness"
-summary: "['Controls belong at every lifecycle stage, and failures should be mapped to a stage first.', 'NeMo Guardrails make policy executable through input, dialog, output, and fact checking rails.', 'Versioned deployment preserves the link between evaluated and running systems.', 'Permission filters, evaluation sets, red teaming, and human routes complete the stack.', 'Measure false refusals and residual risk, because every layer can fail in its own way.']"
+summary: "Controls belong at every lifecycle stage, and failures should be mapped to a stage first. NeMo Guardrails make policy executable through input, dialog, output, and fact checking rails. Versioned deployment preserves the link between evaluated and running systems. Permission filters, evaluation sets, red teaming, and human routes complete the stack. Measure false refusals and residual risk, because every layer can fail in its own way."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview

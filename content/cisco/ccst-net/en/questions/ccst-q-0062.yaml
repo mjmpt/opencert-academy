@@ -10,15 +10,15 @@ scenario: "All network paths to a switch fail during an outage. A technician is 
 question: "Which access method remains available?"
 options:
   - { id: a, text: "Console access independent of IP reachability" }
-  - { id: b, text: "SSH through the failed network" }
-  - { id: c, text: "Cloud dashboard through the failed WAN" }
+  - { id: b, text: "Cloud dashboard through the failed WAN" }
+  - { id: c, text: "SSH through the failed network" }
   - { id: d, text: "Telnet through the failed gateway" }
 answer: [a]
 explanation:
   correct: "Console access is local and out of band, so it works when network paths do not."
   wrong:
-    b: "SSH needs IP reachability that the outage removed."
-    c: "Cloud management needs the WAN path that failed."
+    b: "Cloud management needs the WAN path that failed."
+    c: "SSH needs IP reachability that the outage removed."
     d: "Telnet also needs network reachability and lacks encryption."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html

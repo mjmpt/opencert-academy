@@ -6,11 +6,11 @@ question: "Quelle association de technologies et de comportements est correcte ?
 options:
   - { id: a, text: "Le Wi-Fi est un service radio LAN sensible aux interférences, le cellulaire assure la mobilité WAN d'opérateur" }
   - { id: b, text: "Le Wi-Fi est WAN et le cellulaire est PAN" }
-  - { id: c, text: "Les micro-ondes affectent surtout l'Ethernet filaire" }
-  - { id: d, text: "Le cellulaire est un service LAN filaire" }
+  - { id: c, text: "Le cellulaire est un service LAN filaire" }
+  - { id: d, text: "Les micro-ondes affectent surtout l'Ethernet filaire" }
 explanation:
   correct: "Le Wi-Fi partage le spectre 2,4 GHz avec des appareils électroménagers, tandis que le cellulaire fournit une mobilité étendue via un opérateur."
   wrong:
     b: "Les portées sont inversées et inexactes."
-    c: "Le cuivre guidé et blindé est largement isolé des fuites des fours à micro-ondes."
-    d: "Le réseau cellulaire arrive par radio depuis les antennes de l'opérateur, pas par le câblage du bâtiment."
+    c: "Le réseau cellulaire arrive par radio depuis les antennes de l'opérateur, pas par le câblage du bâtiment."
+    d: "Le cuivre guidé et blindé est largement isolé des fuites des fours à micro-ondes."

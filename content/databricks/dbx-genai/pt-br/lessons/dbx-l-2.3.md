@@ -3,7 +3,7 @@ id: dbx-l-2.3
 exam: dbx-genai
 lang: pt-br
 title: "Escolher pacotes Python para extrair conteúdo de documentos por formato de origem"
-summary: "['O formato decide o extrator porque formatos armazenam conteúdo de modos diferentes.', 'A extração deve preservar estrutura e metadados, e não apenas caracteres.', 'Páginas digitalizadas precisam de detecção explícita e tratamento de reconhecimento.', 'Normalize na borda para que etapas posteriores permaneçam agnósticas ao formato.', 'Metadados de extração por documento transformam falhas silenciosas em dados visíveis.']"
+summary: "O formato decide o extrator porque formatos armazenam conteúdo de modos diferentes. A extração deve preservar estrutura e metadados, e não apenas caracteres. Páginas digitalizadas precisam de detecção explícita e tratamento de reconhecimento. Normalize na borda para que etapas posteriores permaneçam agnósticas ao formato. Metadados de extração por documento transformam falhas silenciosas em dados visíveis."
 ---
 ## Cenário
 

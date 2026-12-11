@@ -3,7 +3,7 @@ id: sscp-l-6.5
 exam: isc2-sscp
 lang: es
 title: "Dispositivos y servicios de seguridad de redes: firewall, IDS, IPS y proxies"
-summary: "['Los firewalls imponen la política de rutas; los sistemas de intrusión detectan o bloquean patrones hostiles.', 'Los proxies terminan e inspeccionan el tráfico de aplicación en puntos controlados.', 'Los dispositivos solo fallan con seguridad cuando la colocación, el comportamiento ante derivación y las actualizaciones están diseñados.', 'Los conjuntos de reglas necesitan pruebas, ajuste y responsabilidad como el software bajo control de cambios.', 'El registro de dispositivos alimenta la monitorización pero nunca sustituye la segmentación y el parcheo.']"
+summary: "Los firewalls imponen la política de rutas; los sistemas de intrusión detectan o bloquean patrones hostiles. Los proxies terminan e inspeccionan el tráfico de aplicación en puntos controlados. Los dispositivos solo fallan con seguridad cuando la colocación, el comportamiento ante derivación y las actualizaciones están diseñados. Los conjuntos de reglas necesitan pruebas, ajuste y responsabilidad como el software bajo control de cambios. El registro de dispositivos alimenta la monitorización pero nunca sustituye la segmentación y el parcheo."
 ---
 
 ## Escenario

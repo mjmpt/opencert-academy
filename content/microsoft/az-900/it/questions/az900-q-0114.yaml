@@ -4,13 +4,13 @@ lang: it
 scenario: "I dati devono sopravvivere alla perdita di un data center nella regione primaria, senza alcuna copia in un'altra regione."
 question: "Quale opzione di ridondanza è il minimo requisito per soddisfare questa condizione?"
 options:
-  - { id: a, text: "Archiviazione ridondante per zona (ZRS)" }
+  - { id: a, text: "Archiviazione geo-ridondante (GRS)" }
   - { id: b, text: "Archiviazione localmente ridondante (LRS)" }
-  - { id: c, text: "Archiviazione geo-ridondante (GRS)" }
+  - { id: c, text: "Archiviazione ridondante per zona (ZRS)" }
   - { id: d, text: "Nessuna ridondanza" }
 explanation:
   correct: "ZRS mantiene tre copie tra zone di disponibilità in una singola regione."
   wrong:
+    a: "Aggiunge una seconda regione, superando i requisiti."
     b: "Tutte le copie in un unico data center."
-    c: "Aggiunge una seconda regione, superando i requisiti."
     d: "Non offerto."

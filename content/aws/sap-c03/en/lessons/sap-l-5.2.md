@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-5.2]
 lang: en
 title: "Design CI/CD pipelines: stages, deployment strategies and rollback"
-summary: "['CI builds provenance, CD promotes the tested artefact.', 'Blue green swaps whole environments, canary shifts measured percentages.', 'Rollback paths differ per strategy and must be designed.', 'Alarms, not timers, should drive canary progression.', 'Schema design decides whether rollback is real.']"
+summary: "CI builds provenance, CD promotes the tested artefact. Blue green swaps whole environments, canary shifts measured percentages. Rollback paths differ per strategy and must be designed. Alarms, not timers, should drive canary progression. Schema design decides whether rollback is real."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html

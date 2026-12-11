@@ -9,17 +9,17 @@ lang: en
 scenario: "A production router must be administered from the office LAN. Secure encrypted command access is required."
 question: "Which access method should be selected?"
 options:
-  - { id: a, text: "SSH over TCP port 22" }
-  - { id: b, text: "Telnet over TCP port 23" }
-  - { id: c, text: "Plain FTP session" }
-  - { id: d, text: "Unauthenticated HTTP device page by default" }
-answer: [a]
+  - { id: a, text: "Unauthenticated HTTP device page by default" }
+  - { id: b, text: "SSH over TCP port 22" }
+  - { id: c, text: "Telnet over TCP port 23" }
+  - { id: d, text: "Plain FTP session" }
+answer: [b]
 explanation:
   correct: "SSH provides encrypted authenticated command access and is the standard production path."
   wrong:
-    b: "Telnet sends credentials and commands in clear text."
-    c: "FTP transfers files and does not provide secure administration."
-    d: "Plain management pages expose sessions unless protected by design and TLS."
+    a: "Plain management pages expose sessions unless protected by design and TLS."
+    c: "Telnet sends credentials and commands in clear text."
+    d: "FTP transfers files and does not provide secure administration."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc4251.txt
     title: "SSH Protocol Architecture (RFC 4251)"

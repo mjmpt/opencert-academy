@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-4.6]
 lang: en
 title: "Layer 2 loops and spanning tree"
-summary: "['Ethernet has no TTL, so loops amplify broadcasts endlessly.', 'Spanning tree elects a root and blocks redundant ports.', 'Blocked ports provide failover without circulation.', 'Storm symptoms include flapping MAC tables.', 'Remove the physical loop first, then verify tree state.']"
+summary: "Ethernet has no TTL, so loops amplify broadcasts endlessly. Spanning tree elects a root and blocks redundant ports. Blocked ports provide failover without circulation. Storm symptoms include flapping MAC tables. Remove the physical loop first, then verify tree state."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.1Q/6047/

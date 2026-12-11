@@ -3,7 +3,7 @@ id: dbx-l-5.3
 exam: dbx-genai
 lang: pt-br
 title: "Usar requisitos legais e de licenciamento para fontes de dados e evitar risco legal"
-summary: "['Direitos de licença são filtros de admissão de fontes antes do trabalho de pipeline.', 'Usos permitidos distinguem indexação interna de exibição visível ao cliente.', 'Registros de proveniência e aprovador tornam direitos auditáveis por fonte.', 'Regras de exibição seguem a base de direitos por classe de fonte.', 'Expiração, retirada e takedown são caminhos operacionais ensaiados.']"
+summary: "Direitos de licença são filtros de admissão de fontes antes do trabalho de pipeline. Usos permitidos distinguem indexação interna de exibição visível ao cliente. Registros de proveniência e aprovador tornam direitos auditáveis por fonte. Regras de exibição seguem a base de direitos por classe de fonte. Expiração, retirada e takedown são caminhos operacionais ensaiados."
 ---
 ## Cenário
 

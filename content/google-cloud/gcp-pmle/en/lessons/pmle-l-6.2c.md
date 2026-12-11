@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-6.2]
 lang: en
 title: "Troubleshooting AI solutions: separating data, model and serving faults"
-summary: "['AI incidents localise across four fault families.', 'Recent changes and replays identify the layer.', 'Feature drill downs separate data from model faults.', 'Recovery matches the diagnosed layer.', 'Prevention updates gates and monitoring.']"
+summary: "AI incidents localise across four fault families. Recent changes and replays identify the layer. Feature drill downs separate data from model faults. Recovery matches the diagnosed layer. Prevention updates gates and monitoring."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/logging/docs/overview

@@ -4,13 +4,13 @@ lang: it
 scenario: "Un amministratore desidera un'applicazione desktop gratuita per esplorare i contenitori di BLOB e caricare una cartella tramite un'interfaccia grafica."
 question: "Quale strumento è adatto?"
 options:
-  - { id: a, text: "AzCopy" }
-  - { id: b, text: "Azure File Sync" }
-  - { id: c, text: "Azure Storage Explorer" }
-  - { id: d, text: "Azure Migrate" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Storage Explorer" }
+  - { id: c, text: "AzCopy" }
+  - { id: d, text: "Azure File Sync" }
 explanation:
   correct: "Storage Explorer è uno strumento grafico per la gestione dei dati di archiviazione."
   wrong:
-    a: "Interfaccia a riga di comando."
-    b: "Sincronizzazione di server."
-    d: "Migrazione di carichi di lavoro."
+    a: "Migrazione di carichi di lavoro."
+    c: "Interfaccia a riga di comando."
+    d: "Sincronizzazione di server."

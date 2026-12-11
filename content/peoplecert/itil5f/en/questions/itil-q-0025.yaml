@@ -10,17 +10,17 @@ lang: en
 scenario: "A team insists the lifecycle means discover must finish before design starts, design before build, and build before operate, with no returns to earlier activities."
 question: "Which correction reflects ITIL (Version 5)?"
 options:
-  - { id: a, text: "The team is right. The lifecycle is a strict waterfall" }
-  - { id: b, text: "Lifecycle activities are iterative and not sequential. Work can loop back as learning arrives, and activities overlap in practice" }
-  - { id: c, text: "The lifecycle applies only after go live" }
-  - { id: d, text: "Iteration means activities have no purpose at all" }
-answer: [b]
+  - { id: a, text: "Iteration means activities have no purpose at all" }
+  - { id: b, text: "The lifecycle applies only after go live" }
+  - { id: c, text: "Lifecycle activities are iterative and not sequential. Work can loop back as learning arrives, and activities overlap in practice" }
+  - { id: d, text: "The team is right. The lifecycle is a strict waterfall" }
+answer: [c]
 explanation:
   correct: "The product and service lifecycle lists discover, design, acquire, build, transition, operate, deliver, and support. Activities iterate rather than marching in a fixed sequence."
   wrong:
-    a: "A rigid waterfall ignores feedback from operation and consumers that routinely reshapes design and build."
-    c: "The lifecycle covers creation through retirement of products and services, not only life after launch."
-    d: "Each activity has a defined purpose. Iteration changes sequencing, not purpose."
+    a: "Each activity has a defined purpose. Iteration changes sequencing, not purpose."
+    b: "The lifecycle covers creation through retirement of products and services, not only life after launch."
+    d: "A rigid waterfall ignores feedback from operation and consumers that routinely reshapes design and build."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

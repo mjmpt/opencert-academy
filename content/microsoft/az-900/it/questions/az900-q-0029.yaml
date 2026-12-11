@@ -5,12 +5,12 @@ scenario: "Un CISO desidera un punteggio di sicurezza (secure score) unificato e
 question: "Quale servizio fornisce questo?"
 options:
   - { id: a, text: "Microsoft Defender for Cloud" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Azure Service Health" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Microsoft Purview" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "Defender for Cloud valuta la postura di sicurezza, fornisce un punteggio di sicurezza con raccomandazioni e protegge i carichi di lavoro in Azure, on-premises e altri cloud come AWS e Google Cloud."
   wrong:
-    b: Advisor fornisce raccomandazioni, incluse alcune sulla sicurezza, ma copre le risorse di Azure e non ha un punteggio di sicurezza multicloud.
-    c: Service Health segnala gli incidenti e la manutenzione di Azure, non la postura di sicurezza.
-    d: Purview governa e protegge i dati, come la classificazione e la prevenzione della perdita di dati, non la sicurezza dei carichi di lavoro.
+    b: Purview governa e protegge i dati, come la classificazione e la prevenzione della perdita di dati, non la sicurezza dei carichi di lavoro.
+    c: Advisor fornisce raccomandazioni, incluse alcune sulla sicurezza, ma copre le risorse di Azure e non ha un punteggio di sicurezza multicloud.
+    d: Service Health segnala gli incidenti e la manutenzione di Azure, non la postura di sicurezza.

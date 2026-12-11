@@ -3,7 +3,7 @@ id: sap-l-3.1b
 exam: sap-c03
 lang: pt-br
 title: "Modelos de preço além da computação: licenciamento, preços de serviços gerenciados e estratégia de compromissos"
-summary: "['Serviços diferentes cobram por medidores diferentes.', 'O custo de licença pode dominar o custo total do banco de dados.', 'Compromissos seguem medidores estáveis comprovados, revistos por serviço.', 'Transferência e processamento NAT são projetos de custo de primeira ordem.', 'O showback com preços efetivos muda o comportamento das equipes.']"
+summary: "Serviços diferentes cobram por medidores diferentes. O custo de licença pode dominar o custo total do banco de dados. Compromissos seguem medidores estáveis comprovados, revistos por serviço. Transferência e processamento NAT são projetos de custo de primeira ordem. O showback com preços efetivos muda o comportamento das equipes."
 ---
 
 ## Cenário

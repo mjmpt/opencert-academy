@@ -14,17 +14,17 @@ scenario: >
 question: >
   What is this kind of scaling called?
 options:
-  - { id: a, text: "Scaling up, by giving each server more CPU and memory" }
-  - { id: b, text: "Scaling out, by adding more server instances" }
+  - { id: a, text: "Scaling out, by adding more server instances" }
+  - { id: b, text: "Scaling up, by giving each server more CPU and memory" }
   - { id: c, text: "Geo-replication, by copying the site to another region" }
   - { id: d, text: "High availability, by placing servers in availability zones" }
-answer: [b]
+answer: [a]
 explanation:
   correct: >
     Adding or removing instances to match demand is horizontal scaling, also
     called scaling out and in. It is one of the scalability benefits of the cloud.
   wrong:
-    a: Scaling up (vertical scaling) changes the size of each server, not the number of servers.
+    b: Scaling up (vertical scaling) changes the size of each server, not the number of servers.
     c: Copying to another region is about resilience and latency, not about handling a two-hour peak.
     d: Availability zones protect against datacenter failure. They do not add capacity during a peak.
 

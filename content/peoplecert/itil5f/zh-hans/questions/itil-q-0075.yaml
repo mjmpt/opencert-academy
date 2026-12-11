@@ -5,12 +5,12 @@ scenario: "一个产品团队辩称，DevOps 现在负责交付，因此必须�
 question: "哪种观点与 ITIL（第五版）一致？（请选择一项。）"
 options:
   - { id: a, text: "DevOps 完全取代 ITIL" }
-  - { id: b, text: "ITIL 与 DevOps 互补：DevOps 反馈和自动化位于一个为服务成果治理的生命周期内" }
-  - { id: c, text: "ITIL 禁止 DevOps 实践" }
-  - { id: d, text: "每个组织只能运行一个框架" }
+  - { id: b, text: "ITIL 禁止 DevOps 实践" }
+  - { id: c, text: "每个组织只能运行一个框架" }
+  - { id: d, text: "ITIL 与 DevOps 互补：DevOps 反馈和自动化位于一个为服务成果治理的生命周期内" }
 explanation:
   correct: "这两种框架在产品和服务生命周期中互补。DevOps 提供快速、有证据的反馈。ITIL 提供服务治理、目标和实践。"
   wrong:
     a: "替代言论忽视了仅交付速度无法提供的运营问责。"
-    c: "ITIL 在服务管理内包容 DevOps 工作方式。"
-    d: "当每个框架都做好其工作时，互补框架经常并存。"
+    b: "ITIL 在服务管理内包容 DevOps 工作方式。"
+    c: "当每个框架都做好其工作时，互补框架经常并存。"

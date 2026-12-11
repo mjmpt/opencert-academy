@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quelle caractéristique du cloud répond à la préoccupation du responsable financier ?
 options:
-  - { id: a, text: "Le modèle basé sur la consommation, qui transforme les dépenses d'investissement initiales en dépenses opérationnelles" }
-  - { id: b, text: "Les paires de régions, qui réduisent de moitié le coût d'un second centre de données" }
-  - { id: c, text: "La capacité réservée achetée trois ans à l'avance" }
+  - { id: a, text: "Les paires de régions, qui réduisent de moitié le coût d'un second centre de données" }
+  - { id: b, text: "La capacité réservée achetée trois ans à l'avance" }
+  - { id: c, text: "Le modèle basé sur la consommation, qui transforme les dépenses d'investissement initiales en dépenses opérationnelles" }
   - { id: d, text: "Un cloud privé construit dans les propres bureaux de la startup" }
 explanation:
   correct: >
     Avec le modèle basé sur la consommation, vous payez pour les ressources que vous utilisez, sans achat de matériel initial. Les dépenses deviennent des charges d'exploitation qui diminuent lorsque l'utilisation baisse.
   wrong:
-    b: Les paires de régions concernent la résilience et l'ordre des mises à jour, et non l'évitement d'un achat de matériel.
-    c: Un engagement de trois ans représente le type d'obligation financière initiale que le responsable financier souhaite éviter.
+    a: Les paires de régions concernent la résilience et l'ordre des mises à jour, et non l'évitement d'un achat de matériel.
+    b: Un engagement de trois ans représente le type d'obligation financière initiale que le responsable financier souhaite éviter.
     d: Un cloud privé sur site nécessite l'achat de matériel que la startup ne peut pas se permettre.

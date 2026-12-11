@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Versicherer möchte, dass seine Schadens-App bei Ausfall eines Rechenzentrums unter Verwendung einer zweiten Region automatisch wiederhergestellt wird."
 question: "Welchen Cloud-Vorteil beschreibt dies?"
 options:
-  - { id: a, text: "Elastizität" }
-  - { id: b, text: "Zuverlässigkeit" }
-  - { id: c, text: "Verbrauchsbasierte Preisgestaltung" }
-  - { id: d, text: "Verwaltbarkeit" }
+  - { id: a, text: "Verbrauchsbasierte Preisgestaltung" }
+  - { id: b, text: "Verwaltbarkeit" }
+  - { id: c, text: "Elastizität" }
+  - { id: d, text: "Zuverlässigkeit" }
 explanation:
   correct: "Zuverlässigkeit ist die Fähigkeit eines Systems, sich von Ausfällen zu erholen und weiter zu funktionieren."
   wrong:
-    a: "Betrifft die Anpassung an Last."
-    c: "Ein Kostenmodell."
-    d: "Betrifft Verwaltungstools."
+    a: "Ein Kostenmodell."
+    b: "Betrifft Verwaltungstools."
+    c: "Betrifft die Anpassung an Last."

@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-2.4]
 lang: en
 title: "Designing architectures to meet compliance requirements: logging, residency and evidence"
-summary: "['Central trails survive workload account compromise.', 'Prevention, detection and evidence are three separate layers.', 'Residency includes every copy of the data, not only the primary.', 'Data events are scoped to sensitive stores to control cost.', 'Retention must cover the audit window or evidence disappears.']"
+summary: "Central trails survive workload account compromise. Prevention, detection and evidence are three separate layers. Residency includes every copy of the data, not only the primary. Data events are scoped to sensitive stores to control cost. Retention must cover the audit window or evidence disappears."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/what_is_cloudtrail.html

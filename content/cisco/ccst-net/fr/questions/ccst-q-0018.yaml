@@ -4,12 +4,12 @@ lang: fr
 scenario: "Deux agences utilisent toutes deux 192.168.1.0/24 et doivent communiquer entre elles via des tunnels VPN."
 question: "Quelles deux conséquences découlent du chevauchement des plages privées ? (Choisissez deux réponses.)"
 options:
-  - { id: a, text: "Le trafic routé ne peut pas distinguer les deux sous-réseaux identiques" }
-  - { id: b, text: "L'un des sites doit être renuméroté vers une plage unique" }
-  - { id: c, text: "Le trafic local à l'intérieur de chaque site échoue également à cause du chevauchement" }
-  - { id: d, text: "Les pare-feu peuvent résoudre le chevauchement sans changement d'adresse dans une conception VPN routée normale" }
+  - { id: a, text: "Le trafic local à l'intérieur de chaque site échoue également à cause du chevauchement" }
+  - { id: b, text: "Les pare-feu peuvent résoudre le chevauchement sans changement d'adresse dans une conception VPN routée normale" }
+  - { id: c, text: "L'un des sites doit être renuméroté vers une plage unique" }
+  - { id: d, text: "Le trafic routé ne peut pas distinguer les deux sous-réseaux identiques" }
 explanation:
   correct: "Des sous-réseaux identiques sur deux sites routés créent une ambiguïté ; un adressage unique est donc nécessaire, tandis que la livraison locale au sein de chaque site continue de fonctionner."
   wrong:
-    c: "La livraison locale fonctionne toujours dans chaque site car chacun ne voit que son propre domaine de diffusion ; une panne locale n'est donc pas une conséquence du chevauchement."
-    d: "Une conception VPN routée ordinaire ne peut pas distinguer des sous-réseaux de destination identiques uniquement par des règles de pare-feu."
+    a: "La livraison locale fonctionne toujours dans chaque site car chacun ne voit que son propre domaine de diffusion ; une panne locale n'est donc pas une conséquence du chevauchement."
+    b: "Une conception VPN routée ordinaire ne peut pas distinguer des sous-réseaux de destination identiques uniquement par des règles de pare-feu."

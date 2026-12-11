@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.11]
 lang: en
 title: "Using MLflow and the Agent Framework for agentic systems"
-summary: "['Agentic code needs tracing from the first run to be debuggable.', 'An entry contract lets one codebase serve notebooks and endpoints.', 'Evaluation scorers consume the traces development already produced.', 'Registration turns agent code into a governed deployable version.', 'Missing traces, contracts, or registration are named development faults.']"
+summary: "Agentic code needs tracing from the first run to be debuggable. An entry contract lets one codebase serve notebooks and endpoints. Evaluation scorers consume the traces development already produced. Registration turns agent code into a governed deployable version. Missing traces, contracts, or registration are named development faults."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/

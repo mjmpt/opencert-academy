@@ -4,12 +4,12 @@ lang: es
 scenario: "Un técnico necesita evidencia direccional entre una clínica y una sucursal. Una prueba de velocidad en el navegador arrojó un único resultado combinado."
 question: "¿Qué dos acciones proporcionan evidencia controlada de throughput direccional? (Elija dos.)"
 options:
-  - { id: a, text: "Ejecutar Iperf hacia el par de la sucursal" }
-  - { id: b, text: "Ejecutar Iperf en dirección inversa y comparar" }
-  - { id: c, text: "Cambiar el servidor de la sucursal durante las pruebas" }
-  - { id: d, text: "Usar un solo ping como medida de throughput" }
+  - { id: a, text: "Cambiar el servidor de la sucursal durante las pruebas" }
+  - { id: b, text: "Usar un solo ping como medida de throughput" }
+  - { id: c, text: "Ejecutar Iperf en dirección inversa y comparar" }
+  - { id: d, text: "Ejecutar Iperf hacia el par de la sucursal" }
 explanation:
   correct: "Las pruebas de Iperf en ambas direcciones entre pares designados proporcionan evidencia controlada de throughput direccional."
   wrong:
-    c: "Cambiar el par a mitad de la prueba destruye la comparabilidad de los resultados."
-    d: "Ping mide el tiempo de eco y la pérdida de paquetes, no la tasa de transferencia lograda."
+    a: "Cambiar el par a mitad de la prueba destruye la comparabilidad de los resultados."
+    b: "Ping mide el tiempo de eco y la pérdida de paquetes, no la tasa de transferencia lograda."

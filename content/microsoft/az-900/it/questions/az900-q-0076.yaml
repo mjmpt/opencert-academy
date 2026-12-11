@@ -4,13 +4,13 @@ lang: it
 scenario: "Una compagnia assicurativa desidera che la propria applicazione di gestione sinistri si riprenda automaticamente in caso di guasto di un datacenter, utilizzando una seconda area geografica."
 question: "Quale vantaggio del cloud descrive questo scenario?"
 options:
-  - { id: a, text: "Elasticità" }
-  - { id: b, text: "Affidabilità" }
-  - { id: c, text: "Prezzi basati sul consumo" }
-  - { id: d, text: "Gestibilità" }
+  - { id: a, text: "Prezzi basati sul consumo" }
+  - { id: b, text: "Gestibilità" }
+  - { id: c, text: "Elasticità" }
+  - { id: d, text: "Affidabilità" }
 explanation:
   correct: "L'affidabilità è la capacità di un sistema di riprendersi dai guasti e continuare a funzionare."
   wrong:
-    a: "Riguarda l'adattamento al carico."
-    c: "Un modello di costo."
-    d: "Riguarda gli strumenti di gestione."
+    a: "Un modello di costo."
+    b: "Riguarda gli strumenti di gestione."
+    c: "Riguarda l'adattamento al carico."

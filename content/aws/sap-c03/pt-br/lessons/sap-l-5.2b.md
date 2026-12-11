@@ -3,7 +3,7 @@ id: sap-l-5.2b
 exam: sap-c03
 lang: pt-br
 title: "Pipelines DevSecOps: varredura, assinatura, portões de política e tratamento de segredos"
-summary: "['O estágio acionável mais cedo é dono de cada verificação.', 'Um segredo commitado é rotacionado, e não apenas removido do commit mais recente.', 'Registros privados e assinatura protegem as entradas do build.', 'Barreiras de execução sustentam os portões do pipeline, e não os substituem.', 'Exceções precisam de donos e datas de expiração.']"
+summary: "O estágio acionável mais cedo é dono de cada verificação. Um segredo commitado é rotacionado, e não apenas removido do commit mais recente. Registros privados e assinatura protegem as entradas do build. Barreiras de execução sustentam os portões do pipeline, e não os substituem. Exceções precisam de donos e datas de expiração."
 ---
 
 ## Cenário

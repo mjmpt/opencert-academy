@@ -9,17 +9,17 @@ lang: en
 scenario: "A derived heap object is deleted through a base pointer in a polymorphic hierarchy."
 question: "Which base declaration guarantees the derived destructor part runs during that delete?"
 options:
-  - { id: a, text: "A virtual destructor in the base" }
-  - { id: b, text: "A pure virtual letter function in the base" }
-  - { id: c, text: "A const letter function in the base" }
-  - { id: d, text: "An explicit constructor in the base" }
-answer: [a]
+  - { id: a, text: "An explicit constructor in the base" }
+  - { id: b, text: "A const letter function in the base" }
+  - { id: c, text: "A pure virtual letter function in the base" }
+  - { id: d, text: "A virtual destructor in the base" }
+answer: [d]
 explanation:
   correct: "Virtual destruction dispatches cleanup to the dynamic derived type first, then chains to the base destructor part."
   wrong:
-    b: "Pure virtual operations affect instantiation and dispatch of that operation, not destructor chaining on delete."
-    c: "Const qualification governs read access in member bodies and does not select destructor behaviour."
-    d: "Explicitness governs conversion initialisation and has no role in destruction dispatch."
+    a: "Explicitness governs conversion initialisation and has no role in destruction dispatch."
+    b: "Const qualification governs read access in member bodies and does not select destructor behaviour."
+    c: "Pure virtual operations affect instantiation and dispatch of that operation, not destructor chaining on delete."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/virtual-functions
     title: "Virtual Functions (Microsoft Learn)"

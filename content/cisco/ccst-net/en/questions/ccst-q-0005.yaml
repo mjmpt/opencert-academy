@@ -9,17 +9,17 @@ lang: en
 scenario: "A voice call sounds choppy while a browser speed test reports high download throughput. Ping times swing between 8 ms and 140 ms."
 question: "Which additional metric best explains the choppy voice?"
 options:
-  - { id: a, text: "Jitter variation in delay" }
+  - { id: a, text: "Improved throughput" }
   - { id: b, text: "Higher link bandwidth" }
-  - { id: c, text: "Lower packet size" }
-  - { id: d, text: "Improved throughput" }
-answer: [a]
+  - { id: c, text: "Jitter variation in delay" }
+  - { id: d, text: "Lower packet size" }
+answer: [c]
 explanation:
   correct: "Swinging delay is jitter, which damages interactive voice even when bulk throughput stays high."
   wrong:
+    a: "The speed test already suggests throughput is not the limiting complaint."
     b: "High bandwidth does not explain timing variation and the test already shows capacity."
-    c: "Packet size does not describe timing swings between successive packets."
-    d: "The speed test already suggests throughput is not the limiting complaint."
+    d: "Packet size does not describe timing swings between successive packets."
 sources:
   - url: https://man7.org/linux/man-pages/man8/ping.8.html
     title: "ping(8) Linux manual page"

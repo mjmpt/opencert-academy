@@ -9,17 +9,17 @@ lang: en
 scenario: "A trainer describes the smallest physical building block of Azure."
 question: "What is it?"
 options:
-  - { id: a, text: "A region pair" }
-  - { id: b, text: "A geography" }
-  - { id: c, text: "A management group" }
+  - { id: a, text: "A management group" }
+  - { id: b, text: "A region pair" }
+  - { id: c, text: "A geography" }
   - { id: d, text: "A datacenter with racks of servers, power, cooling and networking" }
 answer: [d]
 explanation:
   correct: "Azure is built from datacenters, which are grouped into availability zones and regions."
   wrong:
-    a: "Made of two regions."
-    b: "Contains regions."
-    c: "A logical container."
+    a: "A logical container."
+    b: "Made of two regions."
+    c: "Contains regions."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure
     title: "Describe Azure physical infrastructure (Microsoft Learn training unit)"

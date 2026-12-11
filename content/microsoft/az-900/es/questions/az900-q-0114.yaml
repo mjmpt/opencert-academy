@@ -4,13 +4,13 @@ lang: es
 scenario: "Los datos deben sobrevivir a la pérdida de un centro de datos en la región principal, sin copia en otra región."
 question: "¿Cuál es la opción de redundancia mínima que lo cumple?"
 options:
-  - { id: a, text: "Almacenamiento con redundancia de zona (ZRS)" }
+  - { id: a, text: "Almacenamiento con redundancia geográfica (GRS)" }
   - { id: b, text: "Almacenamiento con redundancia local (LRS)" }
-  - { id: c, text: "Almacenamiento con redundancia geográfica (GRS)" }
+  - { id: c, text: "Almacenamiento con redundancia de zona (ZRS)" }
   - { id: d, text: "Sin redundancia" }
 explanation:
   correct: "ZRS mantiene tres copias repartidas entre las zonas de disponibilidad de una región."
   wrong:
+    a: "Agrega una segunda región, más de lo necesario."
     b: "Todas las copias en un solo centro de datos."
-    c: "Agrega una segunda región, más de lo necesario."
     d: "No se ofrece."

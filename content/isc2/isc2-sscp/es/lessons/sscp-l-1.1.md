@@ -3,7 +3,7 @@ id: sscp-l-1.1
 exam: isc2-sscp
 lang: es
 title: "Códigos de ética y conducta profesional"
-summary: "['Un código de ética fija los deberes profesionales que se aplican incluso cuando una persona con autoridad gerencial pide lo contrario.', 'La seguridad pública, la honestidad y los intereses del cliente van antes que la ventaja personal o de la empresa empleadora.', 'Los conflictos de interés deben declararse pronto y registrarse, no ocultarse hasta que los descubre una auditoría.', 'La competencia importa: acepte solo trabajo que pueda hacer bien y pida ayuda fuera de ese límite.', 'Las decisiones éticas se documentan con hechos, opciones consideradas y la regla aplicada.']"
+summary: "Un código de ética fija los deberes profesionales que se aplican incluso cuando una persona con autoridad gerencial pide lo contrario. La seguridad pública, la honestidad y los intereses del cliente van antes que la ventaja personal o de la empresa empleadora. Los conflictos de interés deben declararse pronto y registrarse, no ocultarse hasta que los descubre una auditoría. La competencia importa: acepte solo trabajo que pueda hacer bien y pida ayuda fuera de ese límite. Las decisiones éticas se documentan con hechos, opciones consideradas y la regla aplicada."
 ---
 
 ## Escenario

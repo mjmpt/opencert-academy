@@ -3,7 +3,7 @@ id: sap-l-1.1b
 exam: sap-c03
 lang: es
 title: "Arquitecturas escalables y débilmente acopladas: elasticidad, desacoplamiento y diseño sin estado"
-summary: "['Las instancias sin estado pueden sustituirse y añadirse sin perder el trabajo de las personas usuarias.', 'Las colas convierten las ráfagas en trabajo pendiente que los consumidores despejan a su ritmo.', 'La entrega al menos una vez exige que cada consumidor trate los duplicados con seguridad.', 'Las dead letter queues impiden que los mensajes problemáticos detengan el flujo.', 'La antigüedad y la profundidad de la cola son señales de escalado, no solo la CPU.']"
+summary: "Las instancias sin estado pueden sustituirse y añadirse sin perder el trabajo de las personas usuarias. Las colas convierten las ráfagas en trabajo pendiente que los consumidores despejan a su ritmo. La entrega al menos una vez exige que cada consumidor trate los duplicados con seguridad. Las dead letter queues impiden que los mensajes problemáticos detengan el flujo. La antigüedad y la profundidad de la cola son señales de escalado, no solo la CPU."
 ---
 
 ## Escenario

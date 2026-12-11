@@ -4,14 +4,14 @@ lang: de
 scenario: "Ein Trainer listet die Azure-Hierarchie von oben nach unten auf."
 question: "Welche Reihenfolge ist korrekt?"
 options:
-  - { id: a, text: "Ressourcengruppen, Abonnements, Verwaltungsgruppen, Ressourcen" }
-  - { id: b, text: "Verwaltungsgruppen, Abonnements, Ressourcengruppen, Ressourcen" }
+  - { id: a, text: "Verwaltungsgruppen, Abonnements, Ressourcengruppen, Ressourcen" }
+  - { id: b, text: "Ressourcengruppen, Abonnements, Verwaltungsgruppen, Ressourcen" }
   - { id: c, text: "Abonnements, Verwaltungsgruppen, Ressourcen, Ressourcengruppen" }
   - { id: d, text: "Ressourcen, Ressourcengruppen, Verwaltungsgruppen, Abonnements" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Verwaltungsgruppen enthalten Abonnements, Abonnements enthalten Ressourcengruppen, Ressourcengruppen enthalten Ressourcen."
   wrong:
-    a: "Umgekehrt."
+    b: "Umgekehrt."
     c: "Falsche Reihenfolge."
     d: "Falsche Reihenfolge."

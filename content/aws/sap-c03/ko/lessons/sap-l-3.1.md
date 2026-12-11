@@ -3,7 +3,7 @@ id: sap-l-3.1
 exam: sap-c03
 lang: ko
 title: "컴퓨팅 AWS 가격 모델 설계: On-Demand, Reserved, Savings Plans 및 Spot"
-summary: "['On-Demand는 유연성을 사고, 약정은 할인 기준선을 삽니다.', 'Spot은 중단 설계가 있는 곳에서만 안전합니다.', 'Savings Plans는 컴퓨팅 달러를 약정하고, Reserved Instances는 모양을 약정합니다.', '할인이 낭비를 고정하지 않도록 약정 전에 권리 크기 조정이 선행해야 합니다.', '커버리지와 낭비는 반복 거버넌스 메트릭입니다.']"
+summary: "On-Demand는 유연성을 사고, 약정은 할인 기준선을 삽니다. Spot은 중단 설계가 있는 곳에서만 안전합니다. Savings Plans는 컴퓨팅 달러를 약정하고, Reserved Instances는 모양을 약정합니다. 할인이 낭비를 고정하지 않도록 약정 전에 권리 크기 조정이 선행해야 합니다. 커버리지와 낭비는 반복 거버넌스 메트릭입니다."
 ---
 
 ## 시나리오

@@ -6,12 +6,12 @@ scenario: "Deux changements candidats promettent des économies. L'un est souten
 question: "Quelle preuve doit orienter les priorités de cartographie des flux de valeur ? (Choisissez une réponse.)"
 options:
   - { id: a, text: "Les votes d'atelier priment sur les mesures" }
-  - { id: b, text: "Les données mesurées de l'état actuel, car l'objet de la cartographie est une suppression de contrainte fondée sur la preuve" }
-  - { id: c, text: "Les impressions du bureau le plus occupé, car l'effort égale le retard" }
-  - { id: d, text: "Aucune. La cartographie est décorative" }
+  - { id: b, text: "Les impressions du bureau le plus occupé, car l'effort égale le retard" }
+  - { id: c, text: "Aucune. La cartographie est décorative" }
+  - { id: d, text: "Les données mesurées de l'état actuel, car l'objet de la cartographie est une suppression de contrainte fondée sur la preuve" }
 explanation:
   correct: "La cartographie existe pour remplacer l'opinion par une preuve mesurée du flux, surtout l'attente face au temps de travail à la contrainte."
   wrong:
     a: "Les votes agrègent l'opinion. Les files mesurées sur de vrais cas montrent où siège le temps de flux."
-    c: "Un personnel occupé peut encore être en aval de la vraie contrainte. L'effort n'est pas le lieu du retard."
-    d: "Une cartographie correctement mesurée dirige l'investissement. Elle n'est pas une décoration."
+    b: "Un personnel occupé peut encore être en aval de la vraie contrainte. L'effort n'est pas le lieu du retard."
+    c: "Une cartographie correctement mesurée dirige l'investissement. Elle n'est pas une décoration."

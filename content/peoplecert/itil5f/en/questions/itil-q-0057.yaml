@@ -10,11 +10,11 @@ lang: en
 scenario: "A metrics template asks for the term covering measures that show whether a practice succeeds, alongside the raw measures themselves."
 question: "Type the term paired with metric in practice success factors: ____"
 options:
-  - { id: a, text: "Critical success factor" }
-  - { id: b, text: "Incident" }
+  - { id: a, text: "Incident" }
+  - { id: b, text: "Critical success factor" }
   - { id: c, text: "Prototype" }
   - { id: d, text: "Warranty" }
-answer: [a]
+answer: [b]
 accept:
   - "Critical success factor"
   - "CSF"
@@ -22,7 +22,7 @@ fold_case: true
 explanation:
   correct: "A metric is a measurement. A critical success factor is the condition or measure that indicates practice objectives are being achieved."
   wrong:
-    b: "An incident is an operational failure event, not a success measure."
+    a: "An incident is an operational failure event, not a success measure."
     c: "A prototype proves a design. It is not a practice metric term."
     d: "Warranty concerns service assurance. The paired term with metric is critical success factor."
 sources:

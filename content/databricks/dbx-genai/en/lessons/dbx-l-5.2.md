@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-5.2]
 lang: en
 title: "Selecting guardrail techniques against malicious user inputs"
-summary: "['Attack boundary determines guardrail technique selection.', 'Input screening handles user pasted jailbreak attempts.', 'Retrieved text is data, and tool arguments need validation before execution.', 'Cross user extraction is primarily a retrieval permission fault.', 'Layered designs cover rows that single filters miss.']"
+summary: "Attack boundary determines guardrail technique selection. Input screening handles user pasted jailbreak attempts. Retrieved text is data, and tool arguments need validation before execution. Cross user extraction is primarily a retrieval permission fault. Layered designs cover rows that single filters miss."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies

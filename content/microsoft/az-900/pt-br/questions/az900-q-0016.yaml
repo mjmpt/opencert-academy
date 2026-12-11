@@ -15,20 +15,20 @@ scenario: >
 question: >
   O que a empresa deve aplicar ao resource group da rede de produção?
 options:
-  - { id: a, text: "Um resource lock do tipo CanNotDelete" }
-  - { id: b, text: "Um resource lock do tipo ReadOnly" }
-  - { id: c, text: "Uma tag environment=production" }
-  - { id: d, text: "Uma recomendação do Azure Advisor" }
-answer: [a]
+  - { id: a, text: "Uma tag environment=production" }
+  - { id: b, text: "Um resource lock do tipo CanNotDelete" }
+  - { id: c, text: "Uma recomendação do Azure Advisor" }
+  - { id: d, text: "Um resource lock do tipo ReadOnly" }
+answer: [b]
 explanation:
   correct: >
     Um lock CanNotDelete deixa usuários autorizados lerem e alterarem um recurso,
     mas não excluí-lo. Um lock em um resource group vale para todos os recursos
     dentro dele.
   wrong:
-    b: ReadOnly também bloqueia alterações, então a equipe não conseguiria adicionar uma subnet.
-    c: Uma tag é um rótulo para organizar e gerar relatórios. Ela não bloqueia nada.
-    d: O Advisor faz recomendações. Ele não impede exclusões.
+    a: Uma tag é um rótulo para organizar e gerar relatórios. Ela não bloqueia nada.
+    c: O Advisor faz recomendações. Ele não impede exclusões.
+    d: ReadOnly também bloqueia alterações, então a equipe não conseguiria adicionar uma subnet.
 
 sources:
   - url: https://learn.microsoft.com/pt-br/azure/azure-resource-manager/management/lock-resources

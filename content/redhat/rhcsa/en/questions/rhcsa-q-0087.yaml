@@ -10,17 +10,17 @@ lang: en
 scenario: "An interface has a correct global IPv6 address but cannot reach off-link IPv6 hosts."
 question: "Which missing element most likely explains it?"
 options:
-  - { id: a, text: "IPv6 is disabled globally" }
-  - { id: b, text: "No default IPv6 route or gateway is present" }
-  - { id: c, text: "The address needs a label" }
-  - { id: d, text: "Multicast listening is off" }
-answer: [b]
+  - { id: a, text: "The address needs a label" }
+  - { id: b, text: "Multicast listening is off" }
+  - { id: c, text: "No default IPv6 route or gateway is present" }
+  - { id: d, text: "IPv6 is disabled globally" }
+answer: [c]
 explanation:
   correct: "Global addresses without a default route reach on-link destinations only. Off-link reachability needs the IPv6 default route."
   wrong:
-    a: "Disabled IPv6 would remove the address entirely."
-    c: "Labels affect ip addr display names, not routing."
-    d: "Multicast reception is unrelated to unicast off-link reachability here."
+    a: "Labels affect ip addr display names, not routing."
+    b: "Multicast reception is unrelated to unicast off-link reachability here."
+    d: "Disabled IPv6 would remove the address entirely."
 sources:
   - url: https://man7.org/linux/man-pages/man8/ip.8.html
     title: "ip manual page (man7.org)"

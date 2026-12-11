@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-3.2]
 lang: en
 title: "Control families in governance context: selection tradeoffs"
-summary: "['Program controls make technical controls durable.', 'Access, audit and configuration must operate together.', 'Recovery capability is part of control selection.', 'Process evidence spans periods, not single snapshots.', 'Exercises unite incident and contingency duties.']"
+summary: "Program controls make technical controls durable. Access, audit and configuration must operate together. Recovery capability is part of control selection. Process evidence spans periods, not single snapshots. Exercises unite incident and contingency duties."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final

@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-4.2]
 lang: en
 title: "Latency, reliability and failure handling under load"
-summary: "['Tail latency exposes queueing and dependency delays.', 'Headroom is a reliability control.', 'Bounded retries prevent load cascades.', 'Timeout budgets sit inside caller deadlines.', 'Version labelled signals speed rollback decisions.']"
+summary: "Tail latency exposes queueing and dependency delays. Headroom is a reliability control. Bounded retries prevent load cascades. Timeout budgets sit inside caller deadlines. Version labelled signals speed rollback decisions."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions

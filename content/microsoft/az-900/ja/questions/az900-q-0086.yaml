@@ -4,13 +4,13 @@ lang: ja
 scenario: "企業がメールとドキュメントのためにMicrosoft 365にサインアップしました。"
 question: "このサービスの種類はどれですか。"
 options:
-  - { id: a, text: "IaaS" }
+  - { id: a, text: "プライベートクラウド" }
   - { id: b, text: "PaaS" }
-  - { id: c, text: "SaaS" }
-  - { id: d, text: "プライベートクラウド" }
+  - { id: c, text: "IaaS" }
+  - { id: d, text: "SaaS" }
 explanation:
   correct: "SaaSは、プロバイダーによって管理される完全なアプリケーションを提供します。"
   wrong:
-    a: "管理すべきVMはありません。"
+    a: "デプロイモデルです。"
     b: "コードプラットフォームではありません。"
-    d: "デプロイモデルです。"
+    c: "管理すべきVMはありません。"

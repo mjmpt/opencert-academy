@@ -3,7 +3,7 @@ id: sap-l-4.3b
 exam: sap-c03
 lang: es
 title: "Operaciones resilientes: margen de capacidad, copias funcionales y procedimientos de continuidad"
-summary: "['El margen se dimensiona según el fallo que debe sobrevivir.', 'Un ejercicio de restauración convierte la política de copias en evidencia de recuperación.', 'El acceso preparado por anticipado decide la velocidad del incidente.', 'Los derechos de eliminación de copias son un límite de seguridad.', 'Los procedimientos de continuidad son operaciones, no documentos.']"
+summary: "El margen se dimensiona según el fallo que debe sobrevivir. Un ejercicio de restauración convierte la política de copias en evidencia de recuperación. El acceso preparado por anticipado decide la velocidad del incidente. Los derechos de eliminación de copias son un límite de seguridad. Los procedimientos de continuidad son operaciones, no documentos."
 ---
 
 ## Escenario

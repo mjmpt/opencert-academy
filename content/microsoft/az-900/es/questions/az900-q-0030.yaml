@@ -8,15 +8,15 @@ scenario: >
 question: >
   ¿Qué herramienta debe usar el jefe de proyecto?
 options:
-  - { id: a, text: "La calculadora de precios de Azure" }
-  - { id: b, text: "El análisis de costes de Microsoft Cost Management" }
-  - { id: c, text: "Un presupuesto con alertas" }
-  - { id: d, text: "Azure Advisor" }
+  - { id: a, text: "Un presupuesto con alertas" }
+  - { id: b, text: "La calculadora de precios de Azure" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "El análisis de costes de Microsoft Cost Management" }
 explanation:
   correct: >
     La calculadora de precios estima el coste de los recursos antes de desplegarlos,
     con la región, el nivel y el uso que indique.
   wrong:
-    b: "El análisis de costes muestra el gasto de recursos que ya existen. Sin nada desplegado, no hay nada que analizar."
-    c: "Los presupuestos avisan del gasto real o previsto de recursos desplegados; no estiman un diseño."
-    d: "Advisor da recomendaciones sobre recursos que ya ejecuta."
+    a: "Los presupuestos avisan del gasto real o previsto de recursos desplegados; no estiman un diseño."
+    c: "Advisor da recomendaciones sobre recursos que ya ejecuta."
+    d: "El análisis de costes muestra el gasto de recursos que ya existen. Sin nada desplegado, no hay nada que analizar."

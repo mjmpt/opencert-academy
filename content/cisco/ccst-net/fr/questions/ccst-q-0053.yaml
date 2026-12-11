@@ -4,12 +4,12 @@ lang: fr
 scenario: "Un ticket doit passer du personnel du support de premier niveau à un ingénieur réseau sans questions répétées."
 question: "Quels deux éléments améliorent le plus l'escalade ? (Choisissez-en deux.)"
 options:
-  - { id: a, text: "Périmètre, chronologie, historique des changements et tests déjà effectués" }
-  - { id: b, text: "Texte exact de l'erreur, identité de l'appareil et sortie de test collée" }
-  - { id: c, text: "Volume sonore de l'appelant comme unique critère de priorité" }
-  - { id: d, text: "Avis du technicien sans résultats de commandes" }
+  - { id: a, text: "Volume sonore de l'appelant comme unique critère de priorité" }
+  - { id: b, text: "Périmètre, chronologie, historique des changements et tests déjà effectués" }
+  - { id: c, text: "Avis du technicien sans résultats de commandes" }
+  - { id: d, text: "Texte exact de l'erreur, identité de l'appareil et sortie de test collée" }
 explanation:
   correct: "Les faits de périmètre et les preuves des tests exécutés permettent à l'ingénieur de poursuivre au lieu de répéter la phase de découverte."
   wrong:
-    c: "La priorité nécessite l'impact métier, pas seulement le volume de l'appelant."
-    d: "Des avis sans résultats ne peuvent être ni audités ni réutilisés."
+    a: "La priorité nécessite l'impact métier, pas seulement le volume de l'appelant."
+    c: "Des avis sans résultats ne peuvent être ni audités ni réutilisés."

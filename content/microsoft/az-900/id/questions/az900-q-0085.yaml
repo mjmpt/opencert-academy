@@ -4,13 +4,13 @@ lang: id
 scenario: "Sebuah tim menggunakan Azure SQL Database."
 question: "Tugas mana yang tetap berada di tangan tim?"
 options:
-  - { id: a, text: "Menginstal pembaruan mesin database" }
-  - { id: b, text: "Mengganti disk yang gagal" }
-  - { id: c, text: "Menambal OS server" }
-  - { id: d, text: "Merancang skema dan mengontrol siapa yang dapat mengakses data" }
+  - { id: a, text: "Merancang skema dan mengontrol siapa yang dapat mengakses data" }
+  - { id: b, text: "Menambal OS server" }
+  - { id: c, text: "Mengganti disk yang gagal" }
+  - { id: d, text: "Menginstal pembaruan mesin database" }
 explanation:
   correct: "Dalam PaaS, pelanggan tetap memiliki data, akses, dan desain aplikasi."
   wrong:
-    a: "Dikelola oleh Azure dalam PaaS."
     b: "Tugas penyedia."
     c: "Tugas penyedia."
+    d: "Dikelola oleh Azure dalam PaaS."

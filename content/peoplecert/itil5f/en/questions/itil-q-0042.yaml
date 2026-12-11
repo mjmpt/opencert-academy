@@ -10,17 +10,17 @@ lang: en
 scenario: "A team redesigns a form from scratch despite a working incumbent process, because the new manager prefers new tools. Users lose months of accumulated shortcuts."
 question: "Which guiding principle is being violated?"
 options:
-  - { id: a, text: "Focus on value" }
-  - { id: b, text: "Start where you are" }
-  - { id: c, text: "Think and work holistically" }
-  - { id: d, text: "Keep it simple and practical" }
-answer: [b]
+  - { id: a, text: "Think and work holistically" }
+  - { id: b, text: "Keep it simple and practical" }
+  - { id: c, text: "Start where you are" }
+  - { id: d, text: "Focus on value" }
+answer: [c]
 explanation:
   correct: "Start where you are means assess and build on current reality and capabilities instead of discarding them for novelty."
   wrong:
-    a: "Focus on value asks whose outcome matters. The scenario is about discarding a working starting point."
-    c: "Holistic thinking matters, but the direct violation is ignoring the current state assets."
-    d: "Simplicity is relevant, yet the named error is replacing a working base unnecessarily."
+    a: "Holistic thinking matters, but the direct violation is ignoring the current state assets."
+    b: "Simplicity is relevant, yet the named error is replacing a working base unnecessarily."
+    d: "Focus on value asks whose outcome matters. The scenario is about discarding a working starting point."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

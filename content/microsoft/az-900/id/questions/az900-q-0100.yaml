@@ -4,13 +4,13 @@ lang: id
 scenario: "Perusahaan dengan 30 langganan ingin satu kebijakan diterapkan ke semuanya sekaligus."
 question: "Di mana kebijakan tersebut harus ditetapkan?"
 options:
-  - { id: a, text: "Grup manajemen yang berisi langganan tersebut" }
+  - { id: a, text: "Sebuah availability zone" }
   - { id: b, text: "Setiap sumber daya secara terpisah" }
-  - { id: c, text: "Sebuah resource group" }
-  - { id: d, text: "Sebuah availability zone" }
+  - { id: c, text: "Grup manajemen yang berisi langganan tersebut" }
+  - { id: d, text: "Sebuah resource group" }
 explanation:
   correct: "Kebijakan dan peran pada grup manajemen diwarisi oleh semua langganan di bawahnya."
   wrong:
+    a: "Bukan cakupan manajemen."
     b: "Terlalu banyak pekerjaan."
-    c: "Hanya mencakup satu grup."
-    d: "Bukan cakupan manajemen."
+    d: "Hanya mencakup satu grup."

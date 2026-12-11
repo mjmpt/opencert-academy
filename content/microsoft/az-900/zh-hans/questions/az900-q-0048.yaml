@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "某工程公司的员工从其 Windows 电脑上的映射网络驱动器打开项目文件夹。该公司希望退役其文件服务器并保留相同的驱动器号体验，且无需修补服务器。"
 question: "哪个 Azure 存储服务最合适？"
 options:
-  - { id: a, text: "Azure Files" }
-  - { id: b, text: "Azure Queue Storage" }
-  - { id: c, text: "Azure Table Storage" }
+  - { id: a, text: "Azure Table Storage" }
+  - { id: b, text: "Azure Files" }
+  - { id: c, text: "Azure Queue Storage" }
   - { id: d, text: "Azure Disk Storage" }
 explanation:
   correct: "Azure Files 提供完全托管的文件共享，客户端通过 SMB 或 NFS 挂载，就像文件服务器上的共享一样，包括作为 Windows 上的映射驱动器。"
   wrong:
-    b: "队列存储保存应用程序各部分之间的消息，而不是用户文件。"
-    c: "表格存储保存 NoSQL 键和属性数据，而不是文件和文件夹。"
+    a: "表格存储保存 NoSQL 键和属性数据，而不是文件和文件夹。"
+    c: "队列存储保存应用程序各部分之间的消息，而不是用户文件。"
     d: "托管磁盘附加到单个虚拟机。共享驱动器仍然需要服务器来运行。"

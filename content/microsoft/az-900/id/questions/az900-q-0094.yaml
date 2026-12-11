@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang pelatih mendeskripsikan blok bangunan fisik terkecil dari Azure."
 question: "Apakah itu?"
 options:
-  - { id: a, text: "Pasangan wilayah" }
-  - { id: b, text: "Geografi" }
-  - { id: c, text: "Grup manajemen" }
+  - { id: a, text: "Grup manajemen" }
+  - { id: b, text: "Pasangan wilayah" }
+  - { id: c, text: "Geografi" }
   - { id: d, text: "Pusat data dengan rak server, daya, pendinginan, dan jaringan" }
 explanation:
   correct: "Azure dibangun dari pusat data, yang dikelompokkan ke dalam availability zones dan wilayah."
   wrong:
-    a: "Terbuat dari dua wilayah."
-    b: "Berisi wilayah."
-    c: "Wadah logis."
+    a: "Wadah logis."
+    b: "Terbuat dari dua wilayah."
+    c: "Berisi wilayah."

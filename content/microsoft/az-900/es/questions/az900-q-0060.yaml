@@ -7,16 +7,16 @@ scenario: >
 question: >
   ¿Qué debe configurar el equipo en Azure Monitor?
 options:
-  - { id: a, text: "Una regla de alerta de métrica que use un grupo de acciones" }
-  - { id: b, text: "Un bloqueo de recurso en las VM de pago" }
-  - { id: c, text: "Una recomendación de Azure Advisor" }
-  - { id: d, text: "Una etiqueta alert=cpu en las VM" }
+  - { id: a, text: "Una recomendación de Azure Advisor" }
+  - { id: b, text: "Una etiqueta alert=cpu en las VM" }
+  - { id: c, text: "Un bloqueo de recurso en las VM de pago" }
+  - { id: d, text: "Una regla de alerta de métrica que use un grupo de acciones" }
 explanation:
   correct: >
     Las alertas de Azure Monitor evalúan reglas sobre métricas o registros. Cuando la
     regla se activa, un grupo de acciones envía las notificaciones, como SMS y correo,
     o inicia una acción automatizada.
   wrong:
-    b: "Un bloqueo impide eliminar o cambiar. No vigila la CPU."
-    c: "Advisor da recomendaciones periódicas, no notificaciones en tiempo real."
-    d: "Una etiqueta es solo una marca. No genera notificaciones por sí misma."
+    a: "Advisor da recomendaciones periódicas, no notificaciones en tiempo real."
+    b: "Una etiqueta es solo una marca. No genera notificaciones por sí misma."
+    c: "Un bloqueo impide eliminar o cambiar. No vigila la CPU."

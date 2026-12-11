@@ -4,12 +4,12 @@ lang: pt-br
 scenario: "Um campus alterna entre VLANs em switches de camada 3. A equipe pergunta por que um switch de acesso puro não pode servir como gateway de VLAN."
 question: "Quais duas afirmações explicam essa fronteira? (Escolha duas.)"
 options:
-  - { id: a, text: "Switches de camada 3 roteiam pacotes entre sub-redes de VLAN" }
-  - { id: b, text: "Switches de camada 2 encaminham quadros dentro de um único domínio de broadcast de VLAN" }
-  - { id: c, text: "Switches de camada 2 escolhem rotas de prefixo mais longo para hosts" }
-  - { id: d, text: "Switches de camada 3 inundam unicast desconhecido como sua única função" }
+  - { id: a, text: "Switches de camada 2 escolhem rotas de prefixo mais longo para hosts" }
+  - { id: b, text: "Switches de camada 3 roteiam pacotes entre sub-redes de VLAN" }
+  - { id: c, text: "Switches de camada 3 inundam unicast desconhecido como sua única função" }
+  - { id: d, text: "Switches de camada 2 encaminham quadros dentro de um único domínio de broadcast de VLAN" }
 explanation:
   correct: "O roteamento entre VLANs é uma função de camada 3, enquanto o encaminhamento de camada 2 permanece dentro de uma VLAN."
   wrong:
-    c: "O roteamento por prefixo mais longo pertence a roteadores e switches de camada 3."
-    d: "Dispositivos de camada 3 roteiam e comutam conforme o tipo de interface, em vez de apenas inundar desconhecidos."
+    a: "O roteamento por prefixo mais longo pertence a roteadores e switches de camada 3."
+    c: "Dispositivos de camada 3 roteiam e comutam conforme o tipo de interface, em vez de apenas inundar desconhecidos."

@@ -10,16 +10,16 @@ lang: en
 scenario: "At boot a stale experimental profile with higher priority claims the production device, while the correct profile sits idle."
 question: "Which audit exposes the hijack?"
 options:
-  - { id: a, text: "Reading only the correct profile" }
-  - { id: b, text: "Listing all profiles with priorities and device status showing the active connection per device" }
-  - { id: c, text: "Rebooting repeatedly until the right one wins" }
+  - { id: a, text: "Listing all profiles with priorities and device status showing the active connection per device" }
+  - { id: b, text: "Rebooting repeatedly until the right one wins" }
+  - { id: c, text: "Reading only the correct profile" }
   - { id: d, text: "Checking firewall zones" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Competing profiles resolve by priority and binding at boot. Device status names the actual winner for evidence."
   wrong:
-    a: "The correct profile alone looks fine. Competition is the fault."
-    c: "Repeated boots gamble on enumeration order."
+    b: "Repeated boots gamble on enumeration order."
+    c: "The correct profile alone looks fine. Competition is the fault."
     d: "Zones filter traffic after connection. They do not select profiles."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html

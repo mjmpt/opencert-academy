@@ -4,13 +4,13 @@ lang: de
 scenario: "Während einer Bereinigung hat ein Ingenieur das virtuelle Produktionsnetzwerk eines Zahlungsunternehmens gelöscht, was zu einem zweistündigen Ausfall führte. Das Unternehmen möchte das Löschen von Produktionsnetzwerkressourcen blockieren und gleichzeitig Änderungen wie das Hinzufügen eines Subnetzes zulassen."
 question: "Was sollte das Unternehmen auf die Ressourcengruppe des Produktionsnetzwerks anwenden?"
 options:
-  - { id: a, text: "Eine CanNotDelete-Ressourcensperre" }
-  - { id: b, text: "Eine ReadOnly-Ressourcensperre" }
-  - { id: c, text: "Ein Tag namens environment=production" }
-  - { id: d, text: "Eine Azure Advisor-Empfehlung" }
+  - { id: a, text: "Ein Tag namens environment=production" }
+  - { id: b, text: "Eine CanNotDelete-Ressourcensperre" }
+  - { id: c, text: "Eine Azure Advisor-Empfehlung" }
+  - { id: d, text: "Eine ReadOnly-Ressourcensperre" }
 explanation:
   correct: "Eine CanNotDelete-Sperre ermöglicht autorisierten Benutzern das Lesen und Ändern einer Ressource, jedoch nicht deren Löschung. Eine Sperre für eine Ressourcengruppe wird von den darin enthaltenen Ressourcen vererbt."
   wrong:
-    b: ReadOnly blockiert auch Änderungen, sodass das Team kein Subnetz hinzufügen könnte.
-    c: Ein Tag ist eine Bezeichnung zum Organisieren und Berichten. Es blockiert nichts.
-    d: Advisor gibt Empfehlungen ab. Es verhindert keine Löschung.
+    a: Ein Tag ist eine Bezeichnung zum Organisieren und Berichten. Es blockiert nichts.
+    c: Advisor gibt Empfehlungen ab. Es verhindert keine Löschung.
+    d: ReadOnly blockiert auch Änderungen, sodass das Team kein Subnetz hinzufügen könnte.

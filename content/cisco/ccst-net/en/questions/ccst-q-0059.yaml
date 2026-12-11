@@ -9,17 +9,17 @@ lang: en
 scenario: "A traceroute shows responding hops, then asterisks, then the destination responding at the final hop."
 question: "How should the asterisks be interpreted?"
 options:
-  - { id: a, text: "Intermediate diagnostic replies were filtered or unanswered while forwarding continued" }
-  - { id: b, text: "The silent hop is proven dead" }
-  - { id: c, text: "The destination is unreachable" }
-  - { id: d, text: "Routing loops are proven" }
-answer: [a]
+  - { id: a, text: "The destination is unreachable" }
+  - { id: b, text: "Routing loops are proven" }
+  - { id: c, text: "The silent hop is proven dead" }
+  - { id: d, text: "Intermediate diagnostic replies were filtered or unanswered while forwarding continued" }
+answer: [d]
 explanation:
   correct: "Later responding hops prove probes were forwarded past the silent hop, so asterisks record unanswered diagnostics."
   wrong:
-    b: "A proven dead forwarding hop could not pass probes to later hops."
-    c: "Final destination replies prove reachability for those probes."
-    d: "Loops need repeated hop patterns, not single silent rounds."
+    a: "Final destination replies prove reachability for those probes."
+    b: "Loops need repeated hop patterns, not single silent rounds."
+    c: "A proven dead forwarding hop could not pass probes to later hops."
 sources:
   - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
     title: "tracert (Windows Commands)"

@@ -8,15 +8,15 @@ scenario: >
 question: >
   Was ist der einfachste Weg, um Abrechnung und Zugriff zwischen den Abteilungen zu trennen?
 options:
-  - { id: a, text: "Erstellen eines separaten Abonnements für jede Abteilung" }
-  - { id: b, text: "Erstellen einer Ressourcengruppe pro Abteilung in einem gemeinsamen Abonnement" }
-  - { id: c, text: "Bereitstellen jeder Abteilung in einer anderen Region" }
-  - { id: d, text: "Anwenden eines unterschiedlichen Tags auf die Ressourcen jeder Abteilung" }
+  - { id: a, text: "Anwenden eines unterschiedlichen Tags auf die Ressourcen jeder Abteilung" }
+  - { id: b, text: "Erstellen eines separaten Abonnements für jede Abteilung" }
+  - { id: c, text: "Erstellen einer Ressourcengruppe pro Abteilung in einem gemeinsamen Abonnement" }
+  - { id: d, text: "Bereitstellen jeder Abteilung in einer anderen Region" }
 explanation:
   correct: >
     Ein Abonnement ist sowohl eine Abrechnungsgrenze als auch eine Zugriffskontrollgrenze.
     Separate Abonnements geben jeder Abteilung eine eigene Rechnung und eigene Administratoren.
   wrong:
-    b: Ressourcengruppen helfen beim Zugriff, aber die Kosten landen dennoch auf einer Abonnementrechnung.
-    c: Regionen sind physische Standorte. Sie erzeugen keine separaten Rechnungen oder Zugriffsgrenzen.
-    d: Tags können Kostenberichte aufteilen, erzeugen jedoch keine separaten Rechnungen und blockieren keinen Zugriff.
+    a: Tags können Kostenberichte aufteilen, erzeugen jedoch keine separaten Rechnungen und blockieren keinen Zugriff.
+    c: Ressourcengruppen helfen beim Zugriff, aber die Kosten landen dennoch auf einer Abonnementrechnung.
+    d: Regionen sind physische Standorte. Sie erzeugen keine separaten Rechnungen oder Zugriffsgrenzen.

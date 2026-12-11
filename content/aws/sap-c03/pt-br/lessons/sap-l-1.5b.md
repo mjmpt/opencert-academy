@@ -3,7 +3,7 @@ id: sap-l-1.5b
 exam: sap-c03
 lang: pt-br
 title: "Padrões de arquitetura de dados: replicação, particionamento e recuperação de armazenamentos"
-summary: "['Multi AZ protege a zona, réplicas escalam as leituras.', 'A replicação assíncrona sempre carrega uma janela de perda de dados.', 'O projeto da chave decide se um armazenamento distribuído escala de forma uniforme.', 'Backups respondem a erros lógicos que a replicação copia fielmente.', 'Objetivos de recuperação só são reais quando uma restauração foi cronometrada.']"
+summary: "Multi AZ protege a zona, réplicas escalam as leituras. A replicação assíncrona sempre carrega uma janela de perda de dados. O projeto da chave decide se um armazenamento distribuído escala de forma uniforme. Backups respondem a erros lógicos que a replicação copia fielmente. Objetivos de recuperação só são reais quando uma restauração foi cronometrada."
 ---
 
 ## Cenário

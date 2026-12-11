@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-3.1]
 lang: en
 title: "Documenting baseline and inherited controls for assessors"
-summary: "['Complete control records make assessment efficient and defensible.', 'Parameters turn vague claims into testable requirements.', 'Traceability links duties to proof without gaps.', 'Evidence labels must distinguish design from operation.', 'Tiered disclosure balances assessor completeness with public discretion.']"
+summary: "Complete control records make assessment efficient and defensible. Parameters turn vague claims into testable requirements. Traceability links duties to proof without gaps. Evidence labels must distinguish design from operation. Tiered disclosure balances assessor completeness with public discretion."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final

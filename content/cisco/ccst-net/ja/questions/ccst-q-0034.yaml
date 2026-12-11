@@ -5,12 +5,12 @@ scenario: "ある Linux ワークステーションで ping テストの前に�
 question: "インターフェイス アドレスを一覧表示する Linux コマンドで空欄を埋めてください: ____"
 options:
   - { id: a, text: "ip address show" }
-  - { id: b, text: "ifconfig" }
-  - { id: c, text: "ipconfig" }
-  - { id: d, text: "ping" }
+  - { id: b, text: "ipconfig" }
+  - { id: c, text: "ping" }
+  - { id: d, text: "ifconfig" }
 explanation:
   correct: "`ip address show` は Linux 上でインターフェイス、アドレス、およびリンク状態を一覧表示します。"
   wrong:
-    b: "`ifconfig` は古いインターフェイス ツールであり、最新の環境ではインストールされていない場合があります。"
-    c: "`ipconfig` は Windows のアドレス確認コマンドです。"
-    d: "`ping` はアドレスを一覧表示するのではなく、エコーによる到達性をテストします。"
+    b: "`ipconfig` は Windows のアドレス確認コマンドです。"
+    c: "`ping` はアドレスを一覧表示するのではなく、エコーによる到達性をテストします。"
+    d: "`ifconfig` は古いインターフェイス ツールであり、最新の環境ではインストールされていない場合があります。"

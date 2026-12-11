@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "防火墙放行端口 443 并阻止端口 80。用户报告内部明文网页超时，而安全门户可以工作。"
 question: "哪组协议配对解释了该症状？"
 options:
-  - { id: a, text: "HTTP 使用端口 80 被阻止，HTTPS 使用端口 443 被放行" }
-  - { id: b, text: "HTTPS 使用 UDP 端口 69" }
-  - { id: c, text: "HTTP 默认用证书加密" }
+  - { id: a, text: "HTTPS 使用 UDP 端口 69" }
+  - { id: b, text: "HTTP 默认用证书加密" }
+  - { id: c, text: "HTTP 使用端口 80 被阻止，HTTPS 使用端口 443 被放行" }
   - { id: d, text: "端口 443 是 NTP 服务" }
 explanation:
   correct: "明文 HTTP 使用 TCP 端口 80，HTTPS 使用带 TLS 的 TCP 端口 443，与放行和阻止的组合相符。"
   wrong:
-    b: "HTTPS 运行在 TCP 之上，UDP 端口 69 属于 TFTP。"
-    c: "明文 HTTP 不带 TLS 证书加密。"
+    a: "HTTPS 运行在 TCP 之上，UDP 端口 69 属于 TFTP。"
+    b: "明文 HTTP 不带 TLS 证书加密。"
     d: "NTP 使用 UDP 端口 123。"

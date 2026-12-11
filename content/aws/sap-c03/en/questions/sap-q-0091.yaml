@@ -9,17 +9,17 @@ lang: en
 scenario: "One tenant anomalous traffic consumes the shared API capacity and degrades every customer. The platform currently has one shared pool with no per tenant limits."
 question: "Which isolation pattern bounds the noisy neighbour?"
 options:
-  - { id: a, text: "Raise total capacity indefinitely" }
-  - { id: b, text: "Per tenant bulkheads with reserved capacity, rate limits and quotas per client on shared dependencies" }
-  - { id: c, text: "Restart the shared service when one tenant misbehaves" }
-  - { id: d, text: "Move the noisy tenant to a public endpoint outside the platform" }
-answer: [b]
+  - { id: a, text: "Per tenant bulkheads with reserved capacity, rate limits and quotas per client on shared dependencies" }
+  - { id: b, text: "Restart the shared service when one tenant misbehaves" }
+  - { id: c, text: "Move the noisy tenant to a public endpoint outside the platform" }
+  - { id: d, text: "Raise total capacity indefinitely" }
+answer: [a]
 explanation:
   correct: "Bulkheads, reservations and per tenant limits contain one tenant failure or overload so shared capacity for others survives."
   wrong:
-    a: "Unbounded capacity raises cost without bounding tenant behaviour."
-    c: "Restarts punish all tenants and do not change per tenant consumption."
-    d: "Exiling tenants without a governed pattern breaks tenancy design."
+    b: "Restarts punish all tenants and do not change per tenant consumption."
+    c: "Exiling tenants without a governed pattern breaks tenancy design."
+    d: "Unbounded capacity raises cost without bounding tenant behaviour."
 sources:
   - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
     title: "AWS Well-Architected Framework (AWS)"

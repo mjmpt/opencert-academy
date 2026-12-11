@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un appelant signale que le réseau est en panne. Aucun appareil, message d'erreur ni horaire n'est encore consigné."
 question: "Quelle est la meilleure première action du centre d'assistance ?"
 options:
-  - { id: a, text: "Identifier précisément la tâche en échec, l'utilisateur, l'appareil et le texte exact de l'erreur" }
+  - { id: a, text: "Clôturer le ticket comme erreur utilisateur" }
   - { id: b, text: "Remplacer immédiatement le commutateur cœur" }
-  - { id: c, text: "Redémarrer tous les serveurs du bâtiment" }
-  - { id: d, text: "Clôturer le ticket comme erreur utilisateur" }
+  - { id: c, text: "Identifier précisément la tâche en échec, l'utilisateur, l'appareil et le texte exact de l'erreur" }
+  - { id: d, text: "Redémarrer tous les serveurs du bâtiment" }
 explanation:
   correct: "Une identification précise du problème crée un ticket vérifiable avant d'émettre des hypothèses ou d'appliquer des changements."
   wrong:
+    a: "Accuser sans preuve nuit à la confiance et passe à côté de pannes réelles."
     b: "Le remplacement matériel sans preuve de périmètre gaspille des composants et du temps."
-    c: "Les redémarrages massifs détruisent les preuves et mettent d'autres services en péril."
-    d: "Accuser sans preuve nuit à la confiance et passe à côté de pannes réelles."
+    d: "Les redémarrages massifs détruisent les preuves et mettent d'autres services en péril."

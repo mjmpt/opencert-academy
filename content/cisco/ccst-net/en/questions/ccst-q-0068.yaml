@@ -10,16 +10,16 @@ scenario: "A narrow permit for a server share is written below a broad deny for 
 question: "Which rule principle explains the failure?"
 options:
   - { id: a, text: "First matching rule wins, so the earlier broad deny shadows the permit" }
-  - { id: b, text: "Implicit deny always permits one flow" }
+  - { id: b, text: "Log lines never identify rules" }
   - { id: c, text: "Stateful firewalls ignore rule order" }
-  - { id: d, text: "Log lines never identify rules" }
+  - { id: d, text: "Implicit deny always permits one flow" }
 answer: [a]
 explanation:
   correct: "Ordered evaluation stops at the first match, so position matters as much as permit intent."
   wrong:
-    b: "Implicit deny refuses unmatched traffic at the end of the list."
+    b: "Session logs commonly record the decisive rule for a flow."
     c: "Stateful inspection still follows ordered policy for new flows."
-    d: "Session logs commonly record the decisive rule for a flow."
+    d: "Implicit deny refuses unmatched traffic at the end of the list."
 sources:
   - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
     title: "ping (Windows Commands)"

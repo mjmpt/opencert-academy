@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um notebook faz ping no gateway com sucesso, mas não consegue alcançar um servidor em outra sub-rede. O cabeamento e a associação Wi-Fi estão comprovados."
 question: "Onde a falha provavelmente está?"
 options:
-  - { id: a, text: "Além do primeiro salto de roteamento, na exatidão do endereço do gateway, no firewall ou no caminho distante" }
-  - { id: b, text: "No cabo físico ligado ao notebook" }
-  - { id: c, text: "Na digitação da senha do Wi-Fi" }
-  - { id: d, text: "No aprendizado de MAC do switch local para tráfego na mesma sub-rede" }
+  - { id: a, text: "No aprendizado de MAC do switch local para tráfego na mesma sub-rede" }
+  - { id: b, text: "Além do primeiro salto de roteamento, na exatidão do endereço do gateway, no firewall ou no caminho distante" }
+  - { id: c, text: "No cabo físico ligado ao notebook" }
+  - { id: d, text: "Na digitação da senha do Wi-Fi" }
 explanation:
   correct: "O sucesso até o gateway descarta problemas de enlace e prontidão do primeiro salto, deixando os elementos do caminho roteado como a próxima etapa de análise."
   wrong:
-    b: "O funcionamento do enlace já é comprovado pelas respostas do gateway."
-    c: "A associação funcionou o suficiente para alcançar o gateway."
-    d: "A entrega remota depende do roteamento pelo gateway, e não apenas do aprendizado local na mesma sub-rede."
+    a: "A entrega remota depende do roteamento pelo gateway, e não apenas do aprendizado local na mesma sub-rede."
+    c: "O funcionamento do enlace já é comprovado pelas respostas do gateway."
+    d: "A associação funcionou o suficiente para alcançar o gateway."

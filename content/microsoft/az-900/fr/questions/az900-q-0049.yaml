@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quel service répond à ces besoins ?
 options:
-  - { id: a, text: "Azure File Sync avec la mise en cache hiérarchisée dans le cloud (cloud tiering)" }
-  - { id: b, text: "AzCopy exécuté une fois à partir de chaque campus" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Azure Storage Explorer" }
+  - { id: a, text: "Azure Storage Explorer" }
+  - { id: b, text: "Azure Data Box" }
+  - { id: c, text: "AzCopy exécuté une fois à partir de chaque campus" }
+  - { id: d, text: "Azure File Sync avec la mise en cache hiérarchisée dans le cloud (cloud tiering)" }
 explanation:
   correct: >
     Azure File Sync maintient les serveurs de fichiers Windows synchronisés avec un partage de fichiers Azure. La mise en cache hiérarchisée dans le cloud conserve les fichiers fréquemment utilisés sur le serveur local et ne laisse le reste que dans Azure, tandis que les utilisateurs conservent le serveur familier.
   wrong:
-    b: AzCopy copie les données, mais une copie ponctuelle ne maintient pas trois serveurs synchronisés.
-    c: Data Box transfère des données hors ligne une seule fois. Il ne maintient pas les serveurs synchronisés par la suite.
-    d: Storage Explorer est un outil graphique de gestion du stockage. Il ne synchronise pas les serveurs de fichiers.
+    a: Storage Explorer est un outil graphique de gestion du stockage. Il ne synchronise pas les serveurs de fichiers.
+    b: Data Box transfère des données hors ligne une seule fois. Il ne maintient pas les serveurs synchronisés par la suite.
+    c: AzCopy copie les données, mais une copie ponctuelle ne maintient pas trois serveurs synchronisés.

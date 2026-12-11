@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-5.1]
 lang: en
 title: "AAA authorization, accounting and remote method selection"
-summary: "['Authentication proves identity and authorization grants capabilities after login.', 'Command authorization can restrict privileged operators below full level 15 rights.', 'Accounting exec and commands records build the central audit trail.', 'TACACS+ separation suits granular device administration requirements.', 'Fallback authorization policy must be chosen deliberately per site role.']"
+summary: "Authentication proves identity and authorization grants capabilities after login. Command authorization can restrict privileged operators below full level 15 rights. Accounting exec and commands records build the central audit trail. TACACS+ separation suits granular device administration requirements. Fallback authorization policy must be chosen deliberately per site role."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc2865.txt

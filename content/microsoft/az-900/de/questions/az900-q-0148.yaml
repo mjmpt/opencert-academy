@@ -5,12 +5,12 @@ scenario: "Ressourcen dürfen nur in zwei EU-Regionen erstellt werden; jede ande
 question: "Was sollte verwendet werden?"
 options:
   - { id: a, text: "Eine CanNotDelete-Sperre" }
-  - { id: b, text: "Ein Tag" }
-  - { id: c, text: "Azure Policy mit der Definition für zulässige Speicherorte und dem Deny-Effekt" }
-  - { id: d, text: "Die Azure RBAC-Rolle \"Leser\"" }
+  - { id: b, text: "Die Azure RBAC-Rolle \"Leser\"" }
+  - { id: c, text: "Ein Tag" }
+  - { id: d, text: "Azure Policy mit der Definition für zulässige Speicherorte und dem Deny-Effekt" }
 explanation:
   correct: "Azure Policy kann Ressourcen verweigern, die gegen Regeln wie zulässige Speicherorte verstossen."
   wrong:
     a: "Verhindert nur das Löschen."
-    b: "Blockiert nicht."
-    d: "Blockiert alle Änderungen, nicht nur Regionen."
+    b: "Blockiert alle Änderungen, nicht nur Regionen."
+    c: "Blockiert nicht."

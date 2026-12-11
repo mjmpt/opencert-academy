@@ -5,12 +5,12 @@ scenario: "Uma empresa quer hospedar um web app .NET com autoscale integrado, sl
 question: "Qual opção de hospedagem se encaixa?"
 options:
   - { id: a, text: "Uma VM com IIS" }
-  - { id: b, text: "Azure App Service" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Azure Data Box" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure App Service" }
 explanation:
   correct: "O App Service é uma plataforma PaaS gerenciada para web apps e APIs."
   wrong:
     a: "O cliente aplica os patches no sistema operacional."
-    c: "Desktops."
-    d: "Transferência de dados."
+    b: "Desktops."
+    c: "Transferência de dados."

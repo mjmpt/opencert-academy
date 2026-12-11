@@ -3,7 +3,7 @@ id: sap-l-2.2
 exam: sap-c03
 lang: es
 title: "Cifrado y gestión de claves con AWS KMS: claves, grants y cifrado en sobre"
-summary: "['Las claves KMS cifran claves de datos; las claves de datos cifran datos.', 'La política de clave más la política de IAM deciden juntas el acceso de descifrado.', 'La rotación automática recifra claves de datos sin cambios en la aplicación.', 'Desactivar una clave vuelve sus datos no disponibles hasta reactivarla.', 'Las claves separadas preservan límites de entorno y clasificación.']"
+summary: "Las claves KMS cifran claves de datos; las claves de datos cifran datos. La política de clave más la política de IAM deciden juntas el acceso de descifrado. La rotación automática recifra claves de datos sin cambios en la aplicación. Desactivar una clave vuelve sus datos no disponibles hasta reactivarla. Las claves separadas preservan límites de entorno y clasificación."
 ---
 
 ## Escenario

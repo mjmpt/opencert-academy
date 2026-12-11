@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un architecte énumère les avantages de l'infrastructure as code."
 question: "Lequel est un avantage ?"
 options:
-  - { id: a, text: "Elle supprime le besoin de contrôle d'accès" }
+  - { id: a, text: "Elle empêche l'application des stratégies" }
   - { id: b, text: "Elle rend chaque déploiement gratuit" }
-  - { id: c, text: "Elle empêche l'application des stratégies" }
+  - { id: c, text: "Elle supprime le besoin de contrôle d'accès" }
   - { id: d, text: "Des déploiements reproductibles et cohérents sous contrôle de version" }
 explanation:
   correct: "L'IaC offre la reproductibilité, la cohérence et l'historique des modifications."
   wrong:
-    a: "ARM applique toujours RBAC."
+    a: "Les stratégies s'appliquent toujours."
     b: "Les ressources coûtent toujours de l'argent."
-    c: "Les stratégies s'appliquent toujours."
+    c: "ARM applique toujours RBAC."

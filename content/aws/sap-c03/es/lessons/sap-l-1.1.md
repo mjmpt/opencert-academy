@@ -3,7 +3,7 @@ id: sap-l-1.1
 exam: sap-c03
 lang: es
 title: "Diseño de arquitecturas pensadas para la nube: principios y Well-Architected Framework"
-summary: "['El diseño en la nube sustituye la capacidad fija para picos por capacidad elástica que sigue la demanda.', 'Los niveles sin estado, las comprobaciones de estado y varias Availability Zones hacen soportable el fallo de un componente.', 'Los pilares de Well-Architected estructuran la revisión en operaciones, seguridad, confiablidad, rendimiento, coste y sostenibilidad.', 'Las copias de seguridad solo cuentan cuando una restauración se ha probado y cronometrado.', 'Infrastructure as code convierte la reconstrucción en una segunda Region en un procedimiento, no en un proyecto.']"
+summary: "El diseño en la nube sustituye la capacidad fija para picos por capacidad elástica que sigue la demanda. Los niveles sin estado, las comprobaciones de estado y varias Availability Zones hacen soportable el fallo de un componente. Los pilares de Well-Architected estructuran la revisión en operaciones, seguridad, confiablidad, rendimiento, coste y sostenibilidad. Las copias de seguridad solo cuentan cuando una restauración se ha probado y cronometrado. Infrastructure as code convierte la reconstrucción en una segunda Region en un procedimiento, no en un proyecto."
 ---
 
 ## Escenario

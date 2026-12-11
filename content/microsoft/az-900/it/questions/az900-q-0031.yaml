@@ -4,13 +4,13 @@ lang: it
 scenario: "Un responsabile della protezione dei dati richiede un elenco di ogni posizione che memorizza i codici fiscali dei clienti: database Azure SQL, un account di archiviazione, un SQL Server locale e un bucket Amazon S3."
 question: "Quale servizio può scansionare e classificare i dati in tutte queste fonti?"
 options:
-  - { id: a, text: "Microsoft Purview" }
+  - { id: a, text: "Azure Monitor" }
   - { id: b, text: "Azure Policy" }
   - { id: c, text: "Resource locks" }
-  - { id: d, text: "Azure Monitor" }
+  - { id: d, text: "Microsoft Purview" }
 explanation:
   correct: "Microsoft Purview crea una mappa dei dati eseguendo la scansione delle fonti in Azure, on-premises e altri cloud, e classifica i dati sensibili come i codici fiscali."
   wrong:
+    a: Azure Monitor raccoglie metriche e log su prestazioni e stato, non sulla classificazione dei dati.
     b: Azure Policy verifica le impostazioni delle risorse, come le aree consentite o gli SKU. Non esamina i dati all'interno.
     c: I blocchi delle risorse impediscono l'eliminazione o la modifica delle risorse. Non individuano i dati.
-    d: Azure Monitor raccoglie metriche e log su prestazioni e stato, non sulla classificazione dei dati.

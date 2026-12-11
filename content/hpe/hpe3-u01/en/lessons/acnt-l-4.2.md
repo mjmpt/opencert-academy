@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-4.2]
 lang: en
 title: "Layer 2 devices and how they forward"
-summary: "['Layer 2 devices forward frames by MAC inside a VLAN.', 'Switches learn source locations automatically.', 'Known destinations are forwarded or filtered; unknown ones flood.', 'Trunks carry tagged VLANs; access ports carry one untagged VLAN.', 'LLDP and spanning tree supply topology and loop evidence.']"
+summary: "Layer 2 devices forward frames by MAC inside a VLAN. Switches learn source locations automatically. Known destinations are forwarded or filtered; unknown ones flood. Trunks carry tagged VLANs; access ports carry one untagged VLAN. LLDP and spanning tree supply topology and loop evidence."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.3/6047/

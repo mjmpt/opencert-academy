@@ -9,17 +9,17 @@ lang: en
 scenario: "A developer must create and manage resources in one resource group but must not grant access to others."
 question: "Which built-in role at that resource group fits?"
 options:
-  - { id: a, text: "Contributor" }
-  - { id: b, text: "Owner" }
-  - { id: c, text: "Reader" }
-  - { id: d, text: "User Access Administrator" }
-answer: [a]
+  - { id: a, text: "User Access Administrator" }
+  - { id: b, text: "Reader" }
+  - { id: c, text: "Owner" }
+  - { id: d, text: "Contributor" }
+answer: [d]
 explanation:
   correct: "Contributor can manage resources but cannot assign roles."
   wrong:
-    b: "Can grant access."
-    c: "Cannot change resources."
-    d: "Manages access only."
+    a: "Manages access only."
+    b: "Cannot change resources."
+    c: "Can grant access."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/role-based-access-control/overview
     title: "What is Azure role-based access control (Azure RBAC)? (Microsoft Learn)"

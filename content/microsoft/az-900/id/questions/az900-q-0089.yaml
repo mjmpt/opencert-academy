@@ -4,13 +4,13 @@ lang: id
 scenario: "Tim pengembangan ingin fokus hanya pada kode untuk API web baru dan membuat penskalaan ditangani untuk mereka."
 question: "Jenis layanan mana yang paling cocok?"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "On-premises" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "On-premises" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "PaaS cocok untuk pengembangan di mana platform dikelola oleh penyedia."
   wrong:
-    a: "Mereka akan mengelola VM."
-    b: "Mereka sedang membangun aplikasi mereka sendiri."
-    d: "Paling banyak pekerjaan."
+    a: "Mereka sedang membangun aplikasi mereka sendiri."
+    b: "Paling banyak pekerjaan."
+    d: "Mereka akan mengelola VM."

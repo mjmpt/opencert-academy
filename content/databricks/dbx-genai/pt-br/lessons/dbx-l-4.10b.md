@@ -3,7 +3,7 @@ id: dbx-l-4.10b
 exam: dbx-genai
 lang: pt-br
 title: "Medir trocas de configuração Vector Search em uma sessão de trabalho"
-summary: "['Debates de configuração terminam com sessões controladas de medição.', 'Uma variável de cada vez mantém efeitos atribuíveis.', 'Qualidade, latência e payload são relatados juntos por configuração.', 'Classes de carga recebem orçamentos e números de percentil separados.', 'Decisões carregam métricas e gatilhos de revisão para fatos em mudança.']"
+summary: "Debates de configuração terminam com sessões controladas de medição. Uma variável de cada vez mantém efeitos atribuíveis. Qualidade, latência e payload são relatados juntos por configuração. Classes de carga recebem orçamentos e números de percentil separados. Decisões carregam métricas e gatilhos de revisão para fatos em mudança."
 ---
 ## Cenário
 

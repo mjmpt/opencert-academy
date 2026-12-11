@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-6.2]
 lang: en
 title: "Constructing valid JSON encoded files for automation payloads"
-summary: "['JSON objects pair double quoted names with values inside braces.', 'Arrays, nesting and commas follow strict separator rules with no trailing comma.', 'Booleans use true and false spellings on the wire.', 'Python dictionaries serialize to JSON through a library encoder reliably.', 'Parser validation separates syntax faults from model validity faults.']"
+summary: "JSON objects pair double quoted names with values inside braces. Arrays, nesting and commas follow strict separator rules with no trailing comma. Booleans use true and false spellings on the wire. Python dictionaries serialize to JSON through a library encoder reliably. Parser validation separates syntax faults from model validity faults."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8259.txt

@@ -9,17 +9,17 @@ lang: en
 scenario: "A banking assistant must refuse investment advice it is not approved to give, redact personal identifiers in prompts and outputs, and ground answers in approved documents."
 question: "Which Bedrock capability enforces these policies outside the prompt?"
 options:
-  - { id: a, text: "Amazon Bedrock Guardrails with denied topics, sensitive information filters, content filters and a grounding checker" }
-  - { id: b, text: "A longer system prompt asking the model to behave" }
-  - { id: c, text: "Higher temperature settings on the model" }
-  - { id: d, text: "Storing prompts in a private S3 bucket" }
-answer: [a]
+  - { id: a, text: "A longer system prompt asking the model to behave" }
+  - { id: b, text: "Storing prompts in a private S3 bucket" }
+  - { id: c, text: "Amazon Bedrock Guardrails with denied topics, sensitive information filters, content filters and a grounding checker" }
+  - { id: d, text: "Higher temperature settings on the model" }
+answer: [c]
 explanation:
   correct: "Guardrails apply denied topic, sensitive data, content and grounding policies as invocation controls, independent of prompt persuasion."
   wrong:
-    b: "Prompt instructions alone can be talked around by user input."
-    c: "Temperature changes randomness, not policy enforcement."
-    d: "Private prompt storage does not filter input or output content."
+    a: "Prompt instructions alone can be talked around by user input."
+    b: "Private prompt storage does not filter input or output content."
+    d: "Temperature changes randomness, not policy enforcement."
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
     title: "Amazon Bedrock Guardrails (AWS)"

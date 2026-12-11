@@ -5,12 +5,12 @@ scenario: "تطبيق قديم تم نقله إلى جهاز ظاهري في Azu
 question: "ما الذي ينبغي عليهم استخدامه؟"
 options:
   - { id: a, text: "الوصول المشروط (Conditional Access)" }
-  - { id: b, text: "ميزة Entra B2B" }
-  - { id: c, text: "خدمات Microsoft Entra Domain Services" }
-  - { id: d, text: "التحكم في الوصول استناداً إلى الدور في Azure (Azure RBAC)" }
+  - { id: b, text: "التحكم في الوصول استناداً إلى الدور في Azure (Azure RBAC)" }
+  - { id: c, text: "ميزة Entra B2B" }
+  - { id: d, text: "خدمات Microsoft Entra Domain Services" }
 explanation:
   correct: "توفّر Entra Domain Services مجلداً مُداراً يحتوي على ميزات Active Directory الكلاسيكية."
   wrong:
     a: "سياسات تسجيل الدخول."
-    b: "المستخدمون الخارجيون."
-    d: "صلاحيات الموارد."
+    b: "صلاحيات الموارد."
+    c: "المستخدمون الخارجيون."

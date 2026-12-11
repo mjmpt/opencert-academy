@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "某開發團隊希望針對新的 Web API 僅專注於撰寫程式碼，並由他人處理擴展作業。"
 question: "哪一種服務類型最適合？"
 options:
-  - { id: a, text: "IaaS" }
-  - { id: b, text: "SaaS" }
+  - { id: a, text: "SaaS" }
+  - { id: b, text: "內部部署 (On-premises)" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "內部部署 (On-premises)" }
+  - { id: d, text: "IaaS" }
 explanation:
   correct: "PaaS 適合由供應商管理平臺的開發情境。"
   wrong:
-    a: "團隊將需要管理虛擬機器。"
-    b: "他們正在建構自己的應用程式。"
-    d: "工作量最大。"
+    a: "他們正在建構自己的應用程式。"
+    b: "工作量最大。"
+    d: "團隊將需要管理虛擬機器。"

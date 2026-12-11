@@ -10,17 +10,17 @@ lang: en
 scenario: "Status shows a service Active: inactive (dead) but Enabled. The team expects it running automatically."
 question: "How is this state described correctly?"
 options:
-  - { id: a, text: "Enabled means currently running" }
-  - { id: b, text: "Boot persistence is set, but runtime state is stopped. Enablement and activity are independent" }
-  - { id: c, text: "The service is masked" }
-  - { id: d, text: "The unit file is missing" }
-answer: [b]
+  - { id: a, text: "The unit file is missing" }
+  - { id: b, text: "Enabled means currently running" }
+  - { id: c, text: "Boot persistence is set, but runtime state is stopped. Enablement and activity are independent" }
+  - { id: d, text: "The service is masked" }
+answer: [c]
 explanation:
   correct: "Enabled governs boot, active governs now. This unit persists at boot yet is currently stopped."
   wrong:
-    a: "Enabled describes boot state only."
-    c: "Masked appears as masked, not inactive alone."
-    d: "A missing unit file reports not-found load errors."
+    a: "A missing unit file reports not-found load errors."
+    b: "Enabled describes boot state only."
+    d: "Masked appears as masked, not inactive alone."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
     title: "systemctl manual page (man7.org)"

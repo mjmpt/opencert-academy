@@ -11,16 +11,16 @@ scenario: "Units of a bank want to widen AI use. Capability assessment shows str
 question: "What does the AI capability model direct?"
 options:
   - { id: a, text: "Proceed everywhere because tooling is strong" }
-  - { id: b, text: "Fix the weakest capability elements (data rules and quality sampling) before widening scope" }
+  - { id: b, text: "Assess only the technology dimension" }
   - { id: c, text: "Ban AI until every element is perfect" }
-  - { id: d, text: "Assess only the technology dimension" }
-answer: [b]
+  - { id: d, text: "Fix the weakest capability elements (data rules and quality sampling) before widening scope" }
+answer: [d]
 explanation:
   correct: "Capability assessment finds the weakest element. Widening use before fixing data and measurement scales unmanaged risk."
   wrong:
     a: "Strong tooling cannot compensate for uncontrolled data and unmeasured output."
+    b: "Capability spans accountability, data, tooling, skills, and measurement together."
     c: "Proportional sequencing beats both recklessness and blanket bans."
-    d: "Capability spans accountability, data, tooling, skills, and measurement together."
 sources:
   - url: https://www.peoplecert.org/help-and-support/faq-itil
     title: "ITIL FAQ (PeopleCert)"

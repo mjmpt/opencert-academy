@@ -4,12 +4,12 @@ lang: pt-br
 scenario: "Um chamado precisa passar da equipe de atendimento para um engenheiro de redes sem perguntas repetidas."
 question: "Quais dois elementos mais melhoram o escalonamento? (Escolha duas.)"
 options:
-  - { id: a, text: "Escopo, linha do tempo, histórico de alterações e testes já executados" }
-  - { id: b, text: "Texto exato do erro, identificação do dispositivo e saída colada dos testes" }
-  - { id: c, text: "Volume de ligações como única prioridade" }
-  - { id: d, text: "Opinião do técnico sem resultados de comandos" }
+  - { id: a, text: "Volume de ligações como única prioridade" }
+  - { id: b, text: "Escopo, linha do tempo, histórico de alterações e testes já executados" }
+  - { id: c, text: "Opinião do técnico sem resultados de comandos" }
+  - { id: d, text: "Texto exato do erro, identificação do dispositivo e saída colada dos testes" }
 explanation:
   correct: "Fatos de escopo e evidências de testes executados permitem que o engenheiro continue em vez de repetir a descoberta."
   wrong:
-    c: "A prioridade precisa considerar o impacto no negócio, não apenas o volume de ligações."
-    d: "Opiniões sem resultados não podem ser auditadas nem reaproveitadas."
+    a: "A prioridade precisa considerar o impacto no negócio, não apenas o volume de ligações."
+    c: "Opiniões sem resultados não podem ser auditadas nem reaproveitadas."

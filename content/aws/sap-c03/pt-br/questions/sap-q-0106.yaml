@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "O checkout degradou por quarenta minutos, enquanto painéis de CPU de host permaneciam verdes. A dependência posterior lenta ficou invisível até os clientes relatarem."
 question: "Qual combinação de observabilidade teria localizado a falha?"
 options:
-  - { id: a, text: "Mais alarmes de CPU em cada instância" }
-  - { id: b, text: "Métricas de sintoma do usuário e alarmes de SLO, logs estruturados centralizados, e traces distribuídos mostrando o salto posterior lento" }
-  - { id: c, text: "Retenção mais longa de logs de instância, apenas em discos locais" }
-  - { id: d, text: "Inspeções manuais semanais de servidores" }
+  - { id: a, text: "Inspeções manuais semanais de servidores" }
+  - { id: b, text: "Retenção mais longa de logs de instância, apenas em discos locais" }
+  - { id: c, text: "Mais alarmes de CPU em cada instância" }
+  - { id: d, text: "Métricas de sintoma do usuário e alarmes de SLO, logs estruturados centralizados, e traces distribuídos mostrando o salto posterior lento" }
 explanation:
   correct: "Métricas de sintoma detectam o impacto ao usuário, logs centrais preservam evidência entre frotas, e traces atribuem a latência ao salto posterior específico."
   wrong:
-    a: "Os sinais vitais de CPU permaneceram verdes no cenário, e não conseguem localizar a latência da dependência."
-    c: "Logs em disco local desaparecem quando as instâncias são substituídas durante o incidente."
-    d: "A inspeção semanal não consegue detectar uma degradação de quarenta minutos."
+    a: "A inspeção semanal não consegue detectar uma degradação de quarenta minutos."
+    b: "Logs em disco local desaparecem quando as instâncias são substituídas durante o incidente."
+    c: "Os sinais vitais de CPU permaneceram verdes no cenário, e não conseguem localizar a latência da dependência."

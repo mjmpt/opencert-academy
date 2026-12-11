@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Serviços de pagamento exigem recuperação dentro de quatro horas, e perda de dados de no máximo quinze minutos. A restauração atual do backup noturno leva nove horas e não é testada."
 question: "Qual projeto atende aos objetivos declarados?"
 options:
-  - { id: a, text: "Continuar os backups noturnos e documentar uma intenção mais rápida" }
+  - { id: a, text: "Pilot light, com backups copiados semanalmente" }
   - { id: b, text: "Standby morno na Region de recuperação, com replicação contínua de dados, atraso alarmado dentro de quinze minutos, camadas de aplicativo em templates, e exercícios cronometrados de failover" }
-  - { id: c, text: "Pilot light, com backups copiados semanalmente" }
+  - { id: c, text: "Continuar os backups noturnos e documentar uma intenção mais rápida" }
   - { id: d, text: "Retenção mais longa de backups na Region primária" }
 explanation:
   correct: "Um standby morno implantado a partir de templates, com atraso de replicação medido e promoção exercitada, pode comprovar uma recuperação de quatro horas, com perda de dados de quinze minutos."
   wrong:
-    a: "A intenção não muda o resultado de uma restauração não testada de nove horas."
-    c: "Cópias semanais do pilot light não conseguem limitar a perda de dados a quinze minutos."
+    a: "Cópias semanais do pilot light não conseguem limitar a perda de dados a quinze minutos."
+    c: "A intenção não muda o resultado de uma restauração não testada de nove horas."
     d: "A duração da retenção na Region primária não cria capacidade na Region de recuperação."

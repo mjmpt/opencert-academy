@@ -5,12 +5,12 @@ scenario: "학군의 Azure 청구서가 한 분기 동안 30퍼센트 증가했�
 question: "이 비용을 줄이기 위해 맞춤형 권장 사항을 제공하는 Azure 서비스는 무엇입니까?"
 options:
   - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Service Health" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Microsoft Purview" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: "Azure Advisor는 리소스 구성 및 사용량을 분석하고 과소 사용된 가상 머신 크기 조정 또는 종료와 같은 비용 권장 사항을 포함하여 권장 사항을 제공합니다."
   wrong:
-    b: "Service Health는 비용 절감이 아니라 Azure 인시던트 및 계획된 유지 관리를 보고합니다."
-    c: "Azure Arc는 Azure 관리를 Azure 외부에 있는 리소스로 확장합니다."
-    d: "Microsoft Purview는 VM 크기 조정이 아닌 데이터 거버넌스 및 규정 준수를 처리합니다."
+    b: "Azure Arc는 Azure 관리를 Azure 외부에 있는 리소스로 확장합니다."
+    c: "Microsoft Purview는 VM 크기 조정이 아닌 데이터 거버넌스 및 규정 준수를 처리합니다."
+    d: "Service Health는 비용 절감이 아니라 Azure 인시던트 및 계획된 유지 관리를 보고합니다."

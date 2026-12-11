@@ -9,15 +9,15 @@ lang: en
 scenario: "A C++ source file includes <iostream> without a using directive and needs to print a message to standard output."
 question: "Complete the statement to qualify cout with the standard library namespace: ____::cout << \"Ready\";"
 options:
-  - { id: a, text: "std" }
-  - { id: b, text: "STD" }
+  - { id: a, text: "STD" }
+  - { id: b, text: "std" }
   - { id: c, text: "namespace" }
   - { id: d, text: "iostream" }
-answer: [a]
+answer: [b]
 explanation:
   correct: "std is the exact, case-sensitive namespace name for the C++ Standard Library."
   wrong:
-    b: "C++ identifiers are case-sensitive, so STD does not match std."
+    a: "C++ identifiers are case-sensitive, so STD does not match std."
     c: "namespace is a keyword used to declare a namespace, not the name of the standard namespace."
     d: "iostream is the header name, not the namespace name."
 sources:

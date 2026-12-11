@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-5.1]
 lang: en
 title: "Controlling BigQuery and storage spend: slots, bytes scanned and lifecycle"
-summary: "['On demand spend follows bytes, edition spend follows slots.', 'Job history ranks waste so fixes target the expensive few.', 'Serving aggregates pay once instead of per viewer.', 'Lifecycle and expiration stop storage accumulating silently.', 'Size capacity after waste removal, never before.']"
+summary: "On demand spend follows bytes, edition spend follows slots. Job history ranks waste so fixes target the expensive few. Serving aggregates pay once instead of per viewer. Lifecycle and expiration stop storage accumulating silently. Size capacity after waste removal, never before."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/bigquery/docs/slots

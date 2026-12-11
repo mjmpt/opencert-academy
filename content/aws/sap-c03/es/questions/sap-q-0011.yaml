@@ -4,13 +4,13 @@ lang: es
 scenario: "Un asistente de soporte debe responder solo desde manuales actuales de producto, citar el pasaje del manual detrás de cada respuesta, y nunca exponer pasajes pertenecientes a otro inquilino."
 question: "¿Qué arquitectura satisface los tres requisitos?"
 options:
-  - { id: a, text: "Un modelo Bedrock con un prompt largo que le ordena ser preciso, y sin recuperación" }
-  - { id: b, text: "RAG con recuperación filtrada por inquilino desde OpenSearch al prompt de Bedrock, citas exigidas, y rechazo cuando la recuperación no halla ningún pasaje relevante" }
-  - { id: c, text: "Ajuste fino de un modelo Bedrock con todos los manuales de todos los inquilinos combinados" }
-  - { id: d, text: "Un chatbot que guarda todos los manuales en una caché compartida de prompts" }
+  - { id: a, text: "RAG con recuperación filtrada por inquilino desde OpenSearch al prompt de Bedrock, citas exigidas, y rechazo cuando la recuperación no halla ningún pasaje relevante" }
+  - { id: b, text: "Un modelo Bedrock con un prompt largo que le ordena ser preciso, y sin recuperación" }
+  - { id: c, text: "Un chatbot que guarda todos los manuales en una caché compartida de prompts" }
+  - { id: d, text: "Ajuste fino de un modelo Bedrock con todos los manuales de todos los inquilinos combinados" }
 explanation:
   correct: "La recuperación aporta pasajes filtrados por inquilino con citas, y una ruta explícita de rechazo evita respuestas inventadas cuando la recuperación viene vacía."
   wrong:
-    a: "Las instrucciones del prompt por sí solas no pueden aportar hechos actuales de manuales ni evitar respuestas inventadas."
-    c: "El ajuste fino combinado mezcla datos de inquilinos y aun así no puede citar pasajes fuente con fiabilidad."
-    d: "Una caché compartida arriesga exposición entre inquilinos y no fundamenta respuestas en pasajes recuperados."
+    b: "Las instrucciones del prompt por sí solas no pueden aportar hechos actuales de manuales ni evitar respuestas inventadas."
+    c: "Una caché compartida arriesga exposición entre inquilinos y no fundamenta respuestas en pasajes recuperados."
+    d: "El ajuste fino combinado mezcla datos de inquilinos y aun así no puede citar pasajes fuente con fiabilidad."

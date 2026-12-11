@@ -8,15 +8,15 @@ scenario: >
 question: >
   Qual é a forma mais simples de tornar isso possível?
 options:
-  - { id: a, text: "Aplicar uma marca como department=sales a cada recurso" }
-  - { id: b, text: "Mover todos os recursos para um único grupo de recursos" }
+  - { id: a, text: "Aplicar um bloqueio ReadOnly por departamento" }
+  - { id: b, text: "Aplicar uma marca como department=sales a cada recurso" }
   - { id: c, text: "Criar uma região do Azure separada para cada departamento" }
-  - { id: d, text: "Aplicar um bloqueio ReadOnly por departamento" }
+  - { id: d, text: "Mover todos os recursos para um único grupo de recursos" }
 explanation:
   correct: >
     Marcas são pares de nome e valor nos recursos. O Cost Management agrupa e filtra
     custos por marca, entre grupos de recursos e assinaturas.
   wrong:
-    b: "Um único grupo de recursos mistura todos os departamentos, o que dificulta a separação."
+    a: "Bloqueios impedem alterações. Eles não participam dos relatórios de custo."
     c: "Clientes não podem criar regiões do Azure."
-    d: "Bloqueios impedem alterações. Eles não participam dos relatórios de custo."
+    d: "Um único grupo de recursos mistura todos os departamentos, o que dificulta a separação."

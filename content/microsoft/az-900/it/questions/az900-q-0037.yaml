@@ -4,13 +4,13 @@ lang: it
 scenario: "Un'azienda di vendita al dettaglio ha 12 team che distribuiscono ciascuno risorse in Azure. Il responsabile della sicurezza vuole che ogni nuovo account di archiviazione blocchi l'accesso pubblico e che ogni VM venga creata da impostazioni approvate, senza dover controllare ogni distribuzione manualmente."
 question: "Quale vantaggio del cloud risponde a questa esigenza?"
 options:
-  - { id: a, text: "Security and governance, tramite modelli e criteri applicati ovunque" }
+  - { id: a, text: "Scalability, tramite set di scala" }
   - { id: b, text: "High availability, tramite zone di disponibilità" }
-  - { id: c, text: "Scalability, tramite set di scala" }
-  - { id: d, text: "Il modello basato sui consumi, tramite prezzi pay-as-you-go" }
+  - { id: c, text: "Il modello basato sui consumi, tramite prezzi pay-as-you-go" }
+  - { id: d, text: "Security and governance, tramite modelli e criteri applicati ovunque" }
 explanation:
   correct: "Il cloud consente di definire gli standard una sola volta e di applicarli a ogni distribuzione. I modelli distribuiscono le risorse allo stesso modo ogni volta e i criteri bloccano o segnalano le impostazioni che violano le regole aziendali."
   wrong:
+    a: I set di scala aggiungono e rimuovono istanze di VM. Non verificano che le impostazioni rispettino le regole aziendali.
     b: Le zone di disponibilità mantengono un servizio in esecuzione in caso di guasto del datacenter. Non applicano impostazioni.
-    c: I set di scala aggiungono e rimuovono istanze di VM. Non verificano che le impostazioni rispettino le regole aziendali.
-    d: "Il modello pay-as-you-go modifica il modo in cui si paga, non se le distribuzioni soddisfano gli standard di sicurezza."
+    c: "Il modello pay-as-you-go modifica il modo in cui si paga, non se le distribuzioni soddisfano gli standard di sicurezza."

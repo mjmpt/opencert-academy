@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-3.4]
 lang: en
 title: "Passing arguments by value and by reference"
-summary: "['Pass by value copies each argument into a fresh parameter object.', 'Pass by lvalue reference binds the parameter directly to the caller object.', 'Pass by const reference reads the caller object without a defensive copy.', 'Mutations through a reference parameter are visible to the caller.', 'References must be initialised and cannot be reseated to another object.']"
+summary: "Pass by value copies each argument into a fresh parameter object. Pass by lvalue reference binds the parameter directly to the caller object. Pass by const reference reads the caller object without a defensive copy. Mutations through a reference parameter are visible to the caller. References must be initialised and cannot be reseated to another object."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

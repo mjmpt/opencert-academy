@@ -4,14 +4,14 @@ lang: de
 scenario: "Ein Architekt entwirft eine tiefe Verwaltungsgruppenhierarchie."
 question: "Wie viele Ebenen werden unter Ausschluss der Stammebene und der Abonnements unterstuetzt?"
 options:
-  - { id: a, text: "Zwei" }
-  - { id: b, text: "Unbegrenzt" }
-  - { id: c, text: "Sechs" }
-  - { id: d, text: "Zwoelf" }
-answer: [c]
+  - { id: a, text: "Sechs" }
+  - { id: b, text: "Zwoelf" }
+  - { id: c, text: "Zwei" }
+  - { id: d, text: "Unbegrenzt" }
+answer: [a]
 explanation:
   correct: "Ein Verwaltungsgruppenbaum unterstuetzt bis zu sechs Verschachtelungsebenen, ausser der Stammebene und der Abonnementebene."
   wrong:
-    a: "Zu niedrig."
-    b: "Es gibt eine Begrenzung."
-    d: "Zu hoch."
+    b: "Zu hoch."
+    c: "Zu niedrig."
+    d: "Es gibt eine Begrenzung."

@@ -4,13 +4,13 @@ lang: ja
 scenario: "VPC 設計レビューでは、時間単位エンドポイント料金なしにルートテーブルを通して機能する S3 と DynamoDB 向けエンドポイントタイプが必要です。"
 question: "ルートテーブルエントリで挿入され、時間単位エンドポイント料金なしに Amazon S3 と DynamoDB に対応するエンドポイントタイプはどれですか？"
 options:
-  - { id: a, text: "Gateway VPC endpoint" }
-  - { id: b, text: "Interface VPC endpoint" }
-  - { id: c, text: "NAT gateway" }
-  - { id: d, text: "Transit gateway attachment" }
+  - { id: a, text: "NAT gateway" }
+  - { id: b, text: "Transit gateway attachment" }
+  - { id: c, text: "Interface VPC endpoint" }
+  - { id: d, text: "Gateway VPC endpoint" }
 explanation:
   correct: "ゲートウェイエンドポイントは S3 と DynamoDB 向けルートテーブルエントリを使用し、インターフェースエンドポイントの時間単位エンドポイント料金パターンを運びません。"
   wrong:
-    b: "インターフェースエンドポイントは時間料金と処理料金付きネットワークインターフェースを作成します。"
-    c: "NAT ゲートウェイは送信変換を提供しますが、サービスエンドポイントルーティングは提供しません。"
-    d: "Transit アタッチメントはネットワーク間をルーティングしますが、ゲートウェイサービス経路ではありません。"
+    a: "NAT ゲートウェイは送信変換を提供しますが、サービスエンドポイントルーティングは提供しません。"
+    b: "Transit アタッチメントはネットワーク間をルーティングしますが、ゲートウェイサービス経路ではありません。"
+    c: "インターフェースエンドポイントは時間料金と処理料金付きネットワークインターフェースを作成します。"

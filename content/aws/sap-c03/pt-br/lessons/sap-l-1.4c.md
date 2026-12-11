@@ -3,7 +3,7 @@ id: sap-l-1.4c
 exam: sap-c03
 lang: pt-br
 title: "Conectividade em escala: Transit Gateway, PrivateLink e projeto hub e spoke"
-summary: "['O Transit Gateway é um roteador central com tabelas de rotas segmentadas.', 'O peering conecta apenas pares e nunca roteia de forma transitiva.', 'O PrivateLink oferece acesso privado provedor-consumidor por endpoints.', 'Endpoints de gateway atendem S3 e DynamoDB por tabelas de rotas.', 'O projeto da tabela de rotas decide quem alcança quem em uma rede central.']"
+summary: "O Transit Gateway é um roteador central com tabelas de rotas segmentadas. O peering conecta apenas pares e nunca roteia de forma transitiva. O PrivateLink oferece acesso privado provedor-consumidor por endpoints. Endpoints de gateway atendem S3 e DynamoDB por tabelas de rotas. O projeto da tabela de rotas decide quem alcança quem em uma rede central."
 ---
 
 ## Cenário

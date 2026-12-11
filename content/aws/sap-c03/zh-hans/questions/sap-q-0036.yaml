@@ -6,11 +6,11 @@ question: "哪数据库类别适合图遍历查询？"
 options:
   - { id: a, text: "Amazon Neptune 图关系与遍历" }
   - { id: b, text: "Amazon S3 标准存储类存储桶" }
-  - { id: c, text: "带自定义索引文件 EBS 卷" }
-  - { id: d, text: "无图模型 Amazon Redshift 列式表" }
+  - { id: c, text: "无图模型 Amazon Redshift 列式表" }
+  - { id: d, text: "带自定义索引文件 EBS 卷" }
 explanation:
   correct: "Neptune 为属性图存储和跨连接实体遍历查询而设计。"
   wrong:
     b: "对象存储无图遍历引擎。"
-    c: "手工建索引块卷糟糕重演数据库工程。"
-    d: "列式仓库服务分析扫描，而非交互图遍历模式。"
+    c: "列式仓库服务分析扫描，而非交互图遍历模式。"
+    d: "手工建索引块卷糟糕重演数据库工程。"

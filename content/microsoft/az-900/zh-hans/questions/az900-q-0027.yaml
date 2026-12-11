@@ -7,15 +7,15 @@ scenario: >
 question: >
   哪个功能支持这一点？
 options:
-  - { id: a, text: "Microsoft Entra B2B 协作 (External ID)" }
-  - { id: b, text: "Microsoft Entra Domain Services" }
-  - { id: c, text: "订阅上的 Azure 基于角色的访问控制" }
-  - { id: d, text: "站点到站点 VPN" }
+  - { id: a, text: "订阅上的 Azure 基于角色的访问控制" }
+  - { id: b, text: "站点到站点 VPN" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Microsoft Entra B2B 协作 (External ID)" }
 explanation:
   correct: >
     B2B 协作允许外部用户使用其自己的身份登录，并作为来宾出现在您的目录中，
     您可以控制和删除其访问权限。
   wrong:
-    b: 域服务提供托管域加入、LDAP 和 Kerberos。它不用于邀请外部用户。
-    c: 订阅上的 RBAC 控制 Azure 资源的管理，而不是对 SharePoint 站点的访问，且它不能解决使用外部帐户登录的问题。
-    d: VPN 连接网络。它对审计人员的身份没有任何作用。
+    a: 订阅上的 RBAC 控制 Azure 资源的管理，而不是对 SharePoint 站点的访问，且它不能解决使用外部帐户登录的问题。
+    b: VPN 连接网络。它对审计人员的身份没有任何作用。
+    c: 域服务提供托管域加入、LDAP 和 Kerberos。它不用于邀请外部用户。

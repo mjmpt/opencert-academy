@@ -11,16 +11,16 @@ scenario: "A product team argues ITIL must be dropped because DevOps now owns de
 question: "Which view aligns with ITIL (Version 5)?"
 options:
   - { id: a, text: "DevOps replaces ITIL completely" }
-  - { id: b, text: "ITIL and DevOps complement each other: DevOps feedback and automation inside a lifecycle governed for service outcomes" }
-  - { id: c, text: "ITIL forbids DevOps practices" }
-  - { id: d, text: "Only one framework may operate per organisation" }
-answer: [b]
+  - { id: b, text: "ITIL forbids DevOps practices" }
+  - { id: c, text: "Only one framework may operate per organisation" }
+  - { id: d, text: "ITIL and DevOps complement each other: DevOps feedback and automation inside a lifecycle governed for service outcomes" }
+answer: [d]
 explanation:
   correct: "The frameworks are complementary in the product and service lifecycle. DevOps supplies fast evidenced feedback. ITIL supplies service governance, objectives, and practices."
   wrong:
     a: "Replacement rhetoric ignores operational accountability that delivery speed alone does not provide."
-    c: "ITIL accommodates DevOps ways of working within service management."
-    d: "Complementary frameworks routinely coexist when each does its job."
+    b: "ITIL accommodates DevOps ways of working within service management."
+    c: "Complementary frameworks routinely coexist when each does its job."
 sources:
   - url: https://www.peoplecert.org/help-and-support/faq-itil
     title: "ITIL FAQ (PeopleCert)"

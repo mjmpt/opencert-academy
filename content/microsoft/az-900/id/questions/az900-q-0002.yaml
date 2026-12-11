@@ -6,15 +6,15 @@ scenario: >
 question: >
   Dua tanggung jawab manakah yang tetap berada pada firma hukum tersebut? Pilih dua.
 options:
-  - { id: a, text: "Keamanan fisik pusat data" }
-  - { id: b, text: "Informasi dan data yang disimpan dalam layanan" }
-  - { id: c, text: "Akun dan identitas pengguna" }
-  - { id: d, text: "Menambal sistem operasi server email" }
-  - { id: e, text: "Memelihara switch jaringan" }
+  - { id: a, text: "Informasi dan data yang disimpan dalam layanan" }
+  - { id: b, text: "Keamanan fisik pusat data" }
+  - { id: c, text: "Memelihara switch jaringan" }
+  - { id: d, text: "Akun dan identitas pengguna" }
+  - { id: e, text: "Menambal sistem operasi server email" }
 explanation:
   correct: >
     Apa pun jenis layanannya, pelanggan selalu mempertahankan tanggung jawab atas informasi dan datanya, perangkatnya, serta akun dan identitasnya.
   wrong:
-    a: Keamanan fisik pusat data selalu menjadi tugas Microsoft.
-    d: Pada SaaS, penyedia menjalankan dan menambal sistem operasi.
-    e: Perangkat keras jaringan di pusat data adalah milik penyedia.
+    b: Keamanan fisik pusat data selalu menjadi tugas Microsoft.
+    c: Perangkat keras jaringan di pusat data adalah milik penyedia.
+    e: Pada SaaS, penyedia menjalankan dan menambal sistem operasi.

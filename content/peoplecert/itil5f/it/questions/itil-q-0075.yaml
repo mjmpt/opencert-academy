@@ -5,12 +5,12 @@ scenario: "Un team di prodotto argomenta che ITIL deve essere abbandonato perch�
 question: "Quale visione si allinea con ITIL (Version 5)?"
 options:
   - { id: a, text: "DevOps sostituisce ITIL completamente" }
-  - { id: b, text: "ITIL e DevOps si completano a vicenda: feedback e automazione DevOps dentro un ciclo di vita governato per gli esiti di servizio" }
-  - { id: c, text: "ITIL vieta le pratiche DevOps" }
-  - { id: d, text: "Solo un framework può operare per organizzazione" }
+  - { id: b, text: "ITIL vieta le pratiche DevOps" }
+  - { id: c, text: "Solo un framework può operare per organizzazione" }
+  - { id: d, text: "ITIL e DevOps si completano a vicenda: feedback e automazione DevOps dentro un ciclo di vita governato per gli esiti di servizio" }
 explanation:
   correct: "I framework sono complementari nel ciclo di vita di prodotto e servizio. DevOps fornisce feedback veloce ed evidenziato. ITIL fornisce governance di servizio, obiettivi e pratiche."
   wrong:
     a: "La retorica della sostituzione ignora la responsabilità operativa che la sola velocità di erogazione non fornisce."
-    c: "ITIL accoglie i modi di lavorare DevOps dentro la gestione dei servizi."
-    d: "Framework complementari coesistono abitualmente quando ciascuno fa il suo lavoro."
+    b: "ITIL accoglie i modi di lavorare DevOps dentro la gestione dei servizi."
+    c: "Framework complementari coesistono abitualmente quando ciascuno fa il suo lavoro."

@@ -3,7 +3,7 @@ id: dbx-l-4.4
 exam: dbx-genai
 lang: pt-br
 title: "Escolher os elementos básicos necessários para criar um artefato de aplicação RAG"
-summary: "['Seis elementos completam um artefato RAG: flavour, embedding, recuperador, dependências, exemplos, assinatura.', 'Flavour e assinatura formam o contrato de serviço em que clientes confiam.', 'Modelo de embedding e recuperador devem permanecer vinculados ao mesmo espaço vetorial.', 'Dependências e exemplos tornam o artefato reproduzível em outro lugar.', 'Um elemento ausente mapeia diretamente para uma classe de falha de serviço.']"
+summary: "Seis elementos completam um artefato RAG: flavour, embedding, recuperador, dependências, exemplos, assinatura. Flavour e assinatura formam o contrato de serviço em que clientes confiam. Modelo de embedding e recuperador devem permanecer vinculados ao mesmo espaço vetorial. Dependências e exemplos tornam o artefato reproduzível em outro lugar. Um elemento ausente mapeia diretamente para uma classe de falha de serviço."
 ---
 ## Cenário
 

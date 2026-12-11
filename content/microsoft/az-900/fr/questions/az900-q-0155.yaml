@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une entreprise souhaite appliquer Azure Policy et Azure Monitor à des serveurs physiques dans ses agences."
 question: "Quel service rend cela possible ?"
 options:
-  - { id: a, text: "Azure Migrate" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Migrate" }
   - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Azure Arc projette des serveurs situés en dehors d'Azure dans Azure pour leur gestion."
   wrong:
-    a: "Déplace les serveurs vers Azure."
-    c: "Postes de travail."
+    a: "Postes de travail."
+    c: "Déplace les serveurs vers Azure."
     d: "Transfert de données."

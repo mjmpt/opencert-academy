@@ -4,13 +4,13 @@ lang: it
 scenario: "Un team utilizza Azure SQL Database."
 question: "Quale attività rimane di competenza del team?"
 options:
-  - { id: a, text: "L'installazione degli aggiornamenti del motore di database" }
-  - { id: b, text: "La sostituzione dei dischi guasti" }
-  - { id: c, text: "L'applicazione delle patch al sistema operativo del server" }
-  - { id: d, text: "La progettazione dello schema e il controllo di chi può accedere ai dati" }
+  - { id: a, text: "La progettazione dello schema e il controllo di chi può accedere ai dati" }
+  - { id: b, text: "L'applicazione delle patch al sistema operativo del server" }
+  - { id: c, text: "La sostituzione dei dischi guasti" }
+  - { id: d, text: "L'installazione degli aggiornamenti del motore di database" }
 explanation:
   correct: "Nel modello PaaS il cliente possiede ancora i dati, l'accesso e la progettazione dell'applicazione."
   wrong:
-    a: "Gestito da Azure nel modello PaaS."
     b: "Compito del provider."
     c: "Compito del provider."
+    d: "Gestito da Azure nel modello PaaS."

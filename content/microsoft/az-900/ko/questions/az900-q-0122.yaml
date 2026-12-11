@@ -4,13 +4,13 @@ lang: ko
 scenario: "지사의 파일 서버는 로컬 캐시를 유지하면서 공유의 마스터 복사본은 Azure에 두고 양방향으로 동기화해야 합니다."
 question: "어떤 도구가 적합합니까?"
 options:
-  - { id: a, text: "Azure File Sync" }
-  - { id: b, text: "AzCopy" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Storage Explorer" }
+  - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Azure File Sync는 Windows Server를 Azure 파일 공유와 동기화하며 사용하지 않는 파일을 클라우드로 계층화할 수 있습니다."
   wrong:
-    b: "실행당 단방향 복사입니다."
-    c: "오프라인 전송용입니다."
-    d: "수동 GUI 도구입니다."
+    a: "실행당 단방향 복사입니다."
+    c: "수동 GUI 도구입니다."
+    d: "오프라인 전송용입니다."

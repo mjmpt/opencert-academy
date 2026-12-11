@@ -10,18 +10,18 @@ lang: en
 scenario: "Chronyd tracking proof with selected source and offset is required after configuration."
 question: "Type the chronyc command that reports tracking state: ____"
 options:
-  - { id: a, text: "chronyc sources" }
-  - { id: b, text: "chronyc tracking" }
-  - { id: c, text: "chronyc makestep" }
+  - { id: a, text: "chronyc tracking" }
+  - { id: b, text: "chronyc makestep" }
+  - { id: c, text: "chronyc sources" }
   - { id: d, text: "timedatectl tracking" }
-answer: [b]
+answer: [a]
 accept:
   - "chronyc tracking"
 explanation:
   correct: "chronyc tracking reports stratum, offset, skew, and synchronisation state."
   wrong:
-    a: "sources lists per-server detail. Tracking is the summary proof requested."
-    c: "makestep forces a clock step. It reports configuration state instead of causing it."
+    b: "makestep forces a clock step. It reports configuration state instead of causing it."
+    c: "sources lists per-server detail. Tracking is the summary proof requested."
     d: "timedatectl has no tracking subcommand in this form."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html

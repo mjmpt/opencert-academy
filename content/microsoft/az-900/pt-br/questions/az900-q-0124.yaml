@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um gerente de TI quer descobrir os servidores locais, avaliar sua prontidão e custo para o Azure e depois migrá-los."
 question: "Qual serviço é o hub central para isso?"
 options:
-  - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Migrate" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Azure Policy" }
+  - { id: a, text: "Azure Migrate" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Azure Policy" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "O Azure Migrate oferece ferramentas de descoberta, avaliação e migração num só lugar."
   wrong:
-    a: "Recomendações para recursos existentes do Azure."
-    c: "Gerencia recursos fora do Azure sem movê-los."
-    d: "Regras de governança."
+    b: "Recomendações para recursos existentes do Azure."
+    c: "Regras de governança."
+    d: "Gerencia recursos fora do Azure sem movê-los."

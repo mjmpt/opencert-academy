@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-3.1]
 lang: en
 title: "Layer 2 troubleshooting: trunks, EtherChannels and RSTP"
-summary: "['802.1Q trunks separate native VLAN, allowed list and encapsulation decisions.', 'EtherChannel members must match settings and negotiation mode to bundle.', 'RSTP uses root, designated, alternate and backup roles with fast handshakes.', 'Spanning tree output distinguishes intended blocking from a real fault.', 'Layer 2 checks precede gateway and routing conclusions in every ticket.']"
+summary: "802.1Q trunks separate native VLAN, allowed list and encapsulation decisions. EtherChannel members must match settings and negotiation mode to bundle. RSTP uses root, designated, alternate and backup roles with fast handshakes. Spanning tree output distinguishes intended blocking from a real fault. Layer 2 checks precede gateway and routing conclusions in every ticket."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.1Q/10323

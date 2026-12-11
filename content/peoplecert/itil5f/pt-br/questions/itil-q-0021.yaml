@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma consultoria define as quatro dimensões como pessoas, processo, tecnologia e parceiros e depois atribui cada dimensão a um departamento separado, sem revisões conjuntas."
 question: "O que está errado nessa implementação? (Escolha uma.)"
 options:
-  - { id: a, text: "Nada. A separação garante foco" }
+  - { id: a, text: "As dimensões devem ser gerenciadas apenas por fornecedores" }
   - { id: b, text: "Os nomes das dimensões estão aproximadamente certos, mas o ponto holístico é a otimização conjunta entre dimensões, que a propriedade separada sem revisão conjunta derrota" }
   - { id: c, text: "As quatro dimensões são pessoas, planeta, lucro e política" }
-  - { id: d, text: "As dimensões devem ser gerenciadas apenas por fornecedores" }
+  - { id: d, text: "Nada. A separação garante foco" }
 explanation:
   correct: "As dimensões devem ser consideradas juntas e otimizadas como um todo. A propriedade em silos recria as falhas que o modelo existe para prevenir."
   wrong:
-    a: "Foco separado sem decisões conjuntas de troca permite que cada dimensão vença localmente enquanto o serviço perde no geral."
+    a: "As dimensões abrangem provedores, consumidores e parceiros. Nenhuma parte isolada é dona do quadro completo."
     c: "Pessoas, planeta e lucro é um enquadramento de sustentabilidade. Não é a lista das quatro dimensões do ITIL."
-    d: "As dimensões abrangem provedores, consumidores e parceiros. Nenhuma parte isolada é dona do quadro completo."
+    d: "Foco separado sem decisões conjuntas de troca permite que cada dimensão vença localmente enquanto o serviço perde no geral."

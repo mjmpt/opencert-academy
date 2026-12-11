@@ -10,15 +10,15 @@ scenario: "A login succeeds but access to a restricted share is refused. Audit l
 question: "Which AAA element refused the share?"
 options:
   - { id: a, text: "Authorisation controls what the authenticated user may access" }
-  - { id: b, text: "Accounting caused the refusal" }
-  - { id: c, text: "Authentication failed despite successful login" }
+  - { id: b, text: "Authentication failed despite successful login" }
+  - { id: c, text: "Accounting caused the refusal" }
   - { id: d, text: "Encryption blocked the share" }
 answer: [a]
 explanation:
   correct: "Identity was proven by login, then permissions decided access, which is authorisation."
   wrong:
-    b: "Accounting records events after the fact and does not grant access."
-    c: "Successful login proves authentication passed for that sign in."
+    b: "Successful login proves authentication passed for that sign in."
+    c: "Accounting records events after the fact and does not grant access."
     d: "Encryption protects transport and does not define share permissions."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8446.txt

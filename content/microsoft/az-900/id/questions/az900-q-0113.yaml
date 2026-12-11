@@ -4,13 +4,13 @@ lang: id
 scenario: "Sebuah front end web harus menyerahkan pekerjaan pesanan ke background worker tanpa harus menunggu pekerja tersebut selesai."
 question: "Layanan penyimpanan manakah yang sesuai?"
 options:
-  - { id: a, text: "Azure Disks" }
-  - { id: b, text: "Azure Files" }
-  - { id: c, text: "Azure Queues" }
-  - { id: d, text: "Archive tier blobs" }
+  - { id: a, text: "Azure Files" }
+  - { id: b, text: "Azure Queues" }
+  - { id: c, text: "Archive tier blobs" }
+  - { id: d, text: "Azure Disks" }
 explanation:
   correct: "Queue Storage menyimpan pesan agar komponen dapat bekerja secara asinkron."
   wrong:
-    a: "Penyimpanan blok untuk VM."
-    b: "File share."
-    d: "Penyimpanan offline."
+    a: "File share."
+    c: "Penyimpanan offline."
+    d: "Penyimpanan blok untuk VM."

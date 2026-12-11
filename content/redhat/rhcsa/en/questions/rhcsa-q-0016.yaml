@@ -12,15 +12,15 @@ question: "Which local resource settles the question fastest?"
 options:
   - { id: a, text: "Reinstall the package documentation from the CDN" }
   - { id: b, text: "man commandname and searching within the page" }
-  - { id: c, text: "Guessing the flag and testing on production" }
-  - { id: d, text: "Reading the binary strings output at length" }
+  - { id: c, text: "Reading the binary strings output at length" }
+  - { id: d, text: "Guessing the flag and testing on production" }
 answer: [b]
 explanation:
   correct: "Local man pages are available during Red Hat exams and document exact syntax. Searching within the page finds the flag quickly."
   wrong:
     a: "Reinstalling documentation wastes the attempt and may be impossible offline."
-    c: "Trial flags risk unintended effects on live state."
-    d: "Binary strings rarely document option semantics usefully."
+    c: "Binary strings rarely document option semantics usefully."
+    d: "Trial flags risk unintended effects on live state."
 sources:
   - url: https://man7.org/linux/man-pages/man1/chmod.1.html
     title: "chmod manual page (man7.org)"

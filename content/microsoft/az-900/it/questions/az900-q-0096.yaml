@@ -6,11 +6,11 @@ question: "Come dovrebbero essere organizzati?"
 options:
   - { id: a, text: "In un unico gruppo di risorse che può essere eliminato contemporaneamente" }
   - { id: b, text: "In tre sottoscrizioni" }
-  - { id: c, text: "In un gruppo di gestione" }
-  - { id: d, text: "Con un blocco ReadOnly" }
+  - { id: c, text: "Con un blocco ReadOnly" }
+  - { id: d, text: "In un gruppo di gestione" }
 explanation:
   correct: "Le risorse con lo stesso ciclo di vita rientrano in un unico gruppo di risorse; l'eliminazione del gruppo le elimina tutte."
   wrong:
     b: "Eccessivamente complicato."
-    c: "Contiene sottoscrizioni, non risorse."
-    d: "Impedisce l'eliminazione."
+    c: "Impedisce l'eliminazione."
+    d: "Contiene sottoscrizioni, non risorse."

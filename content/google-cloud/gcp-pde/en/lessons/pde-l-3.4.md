@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-3.4]
 lang: en
 title: "Designing for a data platform: landing, integration and serving layers"
-summary: "['Landing centralises source evidence and replay.', 'Integration owns shared definitions such as customer.', 'Serving protects consumers from foundation changes.', 'Platform services stop teams reinventing governance.', 'Teams extend foundations instead of forking them.']"
+summary: "Landing centralises source evidence and replay. Integration owns shared definitions such as customer. Serving protects consumers from foundation changes. Platform services stop teams reinventing governance. Teams extend foundations instead of forking them."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/architecture/framework

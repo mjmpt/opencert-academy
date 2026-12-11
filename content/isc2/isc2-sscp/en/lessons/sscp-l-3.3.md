@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-3.3]
 lang: en
 title: "Security assessments and vulnerability management"
-summary: "['Assessments combine scans, configuration review and testing to find weaknesses credibly.', 'Vulnerability management prioritises by exploitability, exposure and asset value, not severity score alone.', 'Patching follows rings and change control, with compensating isolation when patching lags.', 'Retests prove remediation, and false positives are validated before closure.', 'Findings feed risk decisions, exceptions with owners, and control improvements.']"
+summary: "Assessments combine scans, configuration review and testing to find weaknesses credibly. Vulnerability management prioritises by exploitability, exposure and asset value, not severity score alone. Patching follows rings and change control, with compensating isolation when patching lags. Retests prove remediation, and false positives are validated before closure. Findings feed risk decisions, exceptions with owners, and control improvements."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/115/final

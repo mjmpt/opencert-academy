@@ -4,13 +4,13 @@ lang: it
 scenario: "I collaboratori esterni di un'azienda partner necessitano dell'accesso a un singolo sito di SharePoint utilizzando i propri account aziendali."
 question: "Cosa dovrebbe essere utilizzato?"
 options:
-  - { id: a, text: "Un account generico condiviso" }
-  - { id: b, text: "Nuovi account completi da dipendente" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Collaborazione B2B con utenti guest" }
+  - { id: a, text: "Collaborazione B2B con utenti guest" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Nuovi account completi da dipendente" }
+  - { id: d, text: "Un account generico condiviso" }
 explanation:
   correct: "La collaborazione B2B di External Identities consente ai partner di accedere utilizzando le proprie credenziali."
   wrong:
-    a: "Insicuro e non tracciabile."
-    b: "Sovraccarico amministrativo non necessario."
-    c: "Dedicato ai server."
+    b: "Dedicato ai server."
+    c: "Sovraccarico amministrativo non necessario."
+    d: "Insicuro e non tracciabile."

@@ -3,7 +3,7 @@ id: sap-l-3.4
 exam: sap-c03
 lang: pt-br
 title: "Otimizar custos de armazenamento e de banco de dados: ciclos de vida, classes e economia de mecanismos"
-summary: "['O preço da classe de armazenamento sozinho nunca decide o custo total.', 'Regras de ciclo de vida devem respeitar durações mínimas de cobrança.', 'Snapshots e volumes órfãos são valor puro sem retorno.', 'O Aurora otimizado para E/S troca o preço do armazenamento por zero de taxas de E/S.', 'O modo de cobrança do DynamoDB segue a previsibilidade do tráfego.']"
+summary: "O preço da classe de armazenamento sozinho nunca decide o custo total. Regras de ciclo de vida devem respeitar durações mínimas de cobrança. Snapshots e volumes órfãos são valor puro sem retorno. O Aurora otimizado para E/S troca o preço do armazenamento por zero de taxas de E/S. O modo de cobrança do DynamoDB segue a previsibilidade do tráfego."
 ---
 
 ## Cenário

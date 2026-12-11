@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-4.4]
 lang: en
 title: "IP SLA configuration and verification for path performance"
-summary: "['IP SLA generates scheduled synthetic probes with stored results.', 'Operation type selection follows the measurement question being asked.', 'Responders enable path and one way measurement detail.', 'Thresholds convert crossings into logs or controlled reactions.', 'Timestamped samples align path quality with application complaint windows.']"
+summary: "IP SLA generates scheduled synthetic probes with stored results. Operation type selection follows the measurement question being asked. Responders enable path and one way measurement detail. Thresholds convert crossings into logs or controlled reactions. Timestamped samples align path quality with application complaint windows."
 origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc5357.txt

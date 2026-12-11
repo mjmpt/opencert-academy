@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un objet blob est déplacé vers le niveau d'accès cool et supprimé après 10 jours."
 question: "Quelles sont les conséquences sur la facturation ?"
 options:
-  - { id: a, text: "Rien de plus ; le niveau cool n'a pas de minimum" }
-  - { id: b, text: "L'objet blob est restauré automatiquement" }
+  - { id: a, text: "L'objet blob est restauré automatiquement" }
+  - { id: b, text: "Rien de plus ; le niveau cool n'a pas de minimum" }
   - { id: c, text: "Des frais de suppression anticipée s'appliquent pour les jours restants de la période minimale de 30 jours" }
   - { id: d, text: "Le compte est converti au niveau hot" }
 explanation:
   correct: "Les niveaux cool, cold et archive ont des périodes minimales de 30, 90 et 180 jours, avec des frais en cas de suppression anticipée."
   wrong:
-    a: "Le niveau cool impose un minimum."
-    b: "Ce n'est pas une règle de facturation."
+    a: "Ce n'est pas une règle de facturation."
+    b: "Le niveau cool impose un minimum."
     d: "Ce n'est pas ainsi que fonctionnent les niveaux."

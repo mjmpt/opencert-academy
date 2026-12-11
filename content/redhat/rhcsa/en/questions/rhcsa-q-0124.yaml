@@ -11,15 +11,15 @@ scenario: "A custom application on port 8081 serving /opt/appdata must work unde
 question: "Which two persistent actions are required? (Select two.)"
 options:
   - { id: a, text: "semanage fcontext mapping for /opt/appdata plus restorecon application" }
-  - { id: b, text: "semanage port label for tcp 8081 to the service type" }
-  - { id: c, text: "chcon temporary labels only" }
-  - { id: d, text: "setenforce 0 at boot permanently" }
-answer: [a, b]
+  - { id: b, text: "chcon temporary labels only" }
+  - { id: c, text: "setenforce 0 at boot permanently" }
+  - { id: d, text: "semanage port label for tcp 8081 to the service type" }
+answer: [a, d]
 explanation:
   correct: "Persistent fcontext and portcon mappings survive relabels and reboots. Temporary chcon and disabled mode both fail persistence and audit."
   wrong:
-    c: "chcon changes evaporate at relabel or restorecon."
-    d: "Permissive boot mode is an audit failure, not a customisation."
+    b: "chcon changes evaporate at relabel or restorecon."
+    c: "Permissive boot mode is an audit failure, not a customisation."
 sources:
   - url: https://man7.org/linux/man-pages/man8/restorecon.8.html
     title: "restorecon manual page (man7.org)"

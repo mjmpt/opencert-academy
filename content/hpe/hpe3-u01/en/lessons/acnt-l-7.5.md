@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-7.5]
 lang: en
 title: "Deploying a WLAN with the Central wizard"
-summary: "['Wizards sequence site, SSID, security, VLAN and activation.', 'Security method follows the user group requirement.', 'VLAN mapping decides client addressing and policy reach.', 'Review before activation protects the change window.', 'Verification proves association, addressing and reachability.']"
+summary: "Wizards sequence site, SSID, security, VLAN and activation. Security method follows the user group requirement. VLAN mapping decides client addressing and policy reach. Review before activation protects the change window. Verification proves association, addressing and reachability."
 origin: ai-draft
 sources:
   - url: https://developer.arubanetworks.com/central/docs/wlan-configurations.md

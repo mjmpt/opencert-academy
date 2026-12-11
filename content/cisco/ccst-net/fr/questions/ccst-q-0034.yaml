@@ -5,12 +5,12 @@ scenario: "Un poste de travail Linux doit lister ses adresses avant un test ping
 question: "Complétez avec la commande Linux qui liste les adresses des interfaces : ____"
 options:
   - { id: a, text: "ip address show" }
-  - { id: b, text: "ifconfig" }
-  - { id: c, text: "ipconfig" }
-  - { id: d, text: "ping" }
+  - { id: b, text: "ipconfig" }
+  - { id: c, text: "ping" }
+  - { id: d, text: "ifconfig" }
 explanation:
   correct: "ip address show liste les interfaces, les adresses et l'état des liaisons sous Linux."
   wrong:
-    b: "ifconfig est l'ancien outil d'interface et peut être absent sur les installations modernes."
-    c: "ipconfig est la commande Windows d'affichage des adresses."
-    d: "ping teste l'accessibilité par écho plutôt que de lister les adresses."
+    b: "ipconfig est la commande Windows d'affichage des adresses."
+    c: "ping teste l'accessibilité par écho plutôt que de lister les adresses."
+    d: "ifconfig est l'ancien outil d'interface et peut être absent sur les installations modernes."

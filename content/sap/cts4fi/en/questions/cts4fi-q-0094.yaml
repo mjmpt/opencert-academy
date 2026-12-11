@@ -10,17 +10,17 @@ lang: en
 scenario: "An unfinished hall is settled into a building asset months before completion evidence exists."
 question: "What accounting consequence follows?"
 options:
-  - { id: a, text: "Depreciation commences prematurely and an unfinished asset is classified as completed" }
-  - { id: b, text: "No consequence arises because settlement timing never affects depreciation" }
+  - { id: a, text: "The fiscal year closes automatically at settlement" }
+  - { id: b, text: "Depreciation commences prematurely and an unfinished asset is classified as completed" }
   - { id: c, text: "Acquisition costs increase automatically by the settlement amount twice" }
-  - { id: d, text: "The fiscal year closes automatically at settlement" }
-answer: [a]
+  - { id: d, text: "No consequence arises because settlement timing never affects depreciation" }
+answer: [b]
 explanation:
   correct: "Settlement timing decides depreciation commencement and balance sheet classification, so premature settlement starts charges on an asset that is not ready."
   wrong:
-    b: "Timing matters precisely because settlement capitalises the project costs."
+    a: "Year end closing is a separate sequence of periodic tasks."
     c: "Settlement transfers accumulated costs once into final assets."
-    d: "Year end closing is a separate sequence of periodic tasks."
+    d: "Timing matters precisely because settlement capitalises the project costs."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/defining-depreciation-areas-keys-calculation-and-posting
     title: "Defining Depreciation Areas, Keys, Calculation, and Posting (SAP Learning)"

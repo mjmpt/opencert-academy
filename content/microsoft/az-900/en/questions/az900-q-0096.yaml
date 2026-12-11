@@ -11,15 +11,15 @@ question: "How should they be organized?"
 options:
   - { id: a, text: "In one resource group that can be deleted at once" }
   - { id: b, text: "In three subscriptions" }
-  - { id: c, text: "In a management group" }
-  - { id: d, text: "With a ReadOnly lock" }
+  - { id: c, text: "With a ReadOnly lock" }
+  - { id: d, text: "In a management group" }
 answer: [a]
 explanation:
   correct: "Resources with the same lifecycle go in one resource group; deleting the group deletes them all."
   wrong:
     b: "Overcomplicated."
-    c: "Contains subscriptions, not resources."
-    d: "Prevents deletion."
+    c: "Prevents deletion."
+    d: "Contains subscriptions, not resources."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
     title: "What is Azure Resource Manager? (Microsoft Learn)"

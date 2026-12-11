@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "公司在 Azure、AWS 以及自己的資料中心執行工作負載，並希望有一個統一的安全性狀態檢視。"
 question: "關於 Defender for Cloud，下列何者正確？"
 options:
-  - { id: a, text: "它僅適用於 Azure" }
-  - { id: b, text: "它可以涵蓋 Azure、AWS、Google Cloud 與內部部署機器" }
-  - { id: c, text: "它要求將所有工作負載移至 Azure" }
-  - { id: d, text: "它僅監視成本" }
+  - { id: a, text: "它要求將所有工作負載移至 Azure" }
+  - { id: b, text: "它僅監視成本" }
+  - { id: c, text: "它僅適用於 Azure" }
+  - { id: d, text: "它可以涵蓋 Azure、AWS、Google Cloud 與內部部署機器" }
 explanation:
   correct: "Defender for Cloud 支援多雲與混合式資源，包含透過 Azure Arc。"
   wrong:
-    a: "它也能連線到其他雲端。"
-    c: "不需要。"
-    d: "這是一項安全性服務。"
+    a: "不需要。"
+    b: "這是一項安全性服務。"
+    c: "它也能連線到其他雲端。"

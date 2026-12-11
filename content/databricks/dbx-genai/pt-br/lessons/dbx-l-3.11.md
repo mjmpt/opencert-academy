@@ -3,7 +3,7 @@ id: dbx-l-3.11
 exam: dbx-genai
 lang: pt-br
 title: "Usar MLflow e a estrutura de agentes para sistemas agênticos"
-summary: "['Código agêntico precisa de tracing desde a primeira execução para ser depurável.', 'Um contrato de entrada permite a um único código servir notebooks e endpoints.', 'Pontuadores de avaliação consomem os traces que o desenvolvimento já produziu.', 'O registro transforma código de agente em uma versão implantável governada.', 'Traces, contratos ou registro ausentes são falhas nomeadas de desenvolvimento.']"
+summary: "Código agêntico precisa de tracing desde a primeira execução para ser depurável. Um contrato de entrada permite a um único código servir notebooks e endpoints. Pontuadores de avaliação consomem os traces que o desenvolvimento já produziu. O registro transforma código de agente em uma versão implantável governada. Traces, contratos ou registro ausentes são falhas nomeadas de desenvolvimento."
 ---
 ## Cenário
 

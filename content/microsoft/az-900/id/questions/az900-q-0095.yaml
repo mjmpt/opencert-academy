@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang arsitek menjelaskan apa isi dari sebuah availability zone."
 question: "Pernyataan mana yang benar?"
 options:
-  - { id: a, text: "Satu rak di pusat data" }
-  - { id: b, text: "Satu atau beberapa pusat data dengan daya, pendinginan, dan jaringan yang independen" }
-  - { id: c, text: "Dua wilayah yang berjauhan" }
-  - { id: d, text: "Virtual network" }
+  - { id: a, text: "Satu atau beberapa pusat data dengan daya, pendinginan, dan jaringan yang independen" }
+  - { id: b, text: "Dua wilayah yang berjauhan" }
+  - { id: c, text: "Virtual network" }
+  - { id: d, text: "Satu rak di pusat data" }
 explanation:
   correct: "Setiap availability zone terdiri dari satu atau beberapa pusat data."
   wrong:
-    a: "Terlalu kecil."
-    c: "Itu adalah pasangan wilayah."
-    d: "Konstruk logis."
+    b: "Itu adalah pasangan wilayah."
+    c: "Konstruk logis."
+    d: "Terlalu kecil."

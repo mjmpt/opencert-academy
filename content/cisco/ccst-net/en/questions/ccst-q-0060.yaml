@@ -9,17 +9,17 @@ lang: en
 scenario: "Remote ping is silent, traceroute stops at a provider edge, but the HTTPS application opens normally from the same PC."
 question: "What conclusion best fits the evidence?"
 options:
-  - { id: a, text: "ICMP echo filtering is likely while routed service traffic passes" }
-  - { id: b, text: "The PC has no gateway" }
-  - { id: c, text: "The web server is down" }
-  - { id: d, text: "DNS must be wrong" }
-answer: [a]
+  - { id: a, text: "The web server is down" }
+  - { id: b, text: "DNS must be wrong" }
+  - { id: c, text: "The PC has no gateway" }
+  - { id: d, text: "ICMP echo filtering is likely while routed service traffic passes" }
+answer: [d]
 explanation:
   correct: "Working HTTPS proves routed application reachability, while echo silence commonly reflects ICMP policy."
   wrong:
-    b: "Gateway traffic works because HTTPS leaves through it."
-    c: "A working application contradicts server downtime for that service."
-    d: "HTTPS by name working argues against a general DNS failure in this test."
+    a: "A working application contradicts server downtime for that service."
+    b: "HTTPS by name working argues against a general DNS failure in this test."
+    c: "Gateway traffic works because HTTPS leaves through it."
 sources:
   - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
     title: "ping (Windows Commands)"

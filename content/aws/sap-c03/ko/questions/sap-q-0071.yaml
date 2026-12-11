@@ -4,13 +4,13 @@ lang: ko
 scenario: "VPC 설계 검토가 시간당 엔드포인트 요금 없이 라우팅 테이블로 동작하는 S3와 DynamoDB 엔드포인트 유형이 필요합니다."
 question: "라우팅 테이블 항목으로 삽입되고 시간당 엔드포인트 요금 없이 Amazon S3와 DynamoDB를 서비스하는 엔드포인트 유형은 무엇입니까?"
 options:
-  - { id: a, text: "Gateway VPC endpoint" }
-  - { id: b, text: "Interface VPC endpoint" }
-  - { id: c, text: "NAT gateway" }
-  - { id: d, text: "Transit gateway attachment" }
+  - { id: a, text: "NAT gateway" }
+  - { id: b, text: "Transit gateway attachment" }
+  - { id: c, text: "Interface VPC endpoint" }
+  - { id: d, text: "Gateway VPC endpoint" }
 explanation:
   correct: "게이트웨이 엔드포인트는 S3와 DynamoDB 라우팅 테이블 항목을 사용하며 인터페이스 엔드포인트 시간당 엔드포인트 요금 패턴이 없습니다."
   wrong:
-    b: "인터페이스 엔드포인트는 시간당과 처리 요금을 갖춘 네트워크 인터페이스를 만듭니다."
-    c: "NAT 게이트웨이는 송출 번역을 제공하며 서비스 엔드포인트 라우팅 아닙니다."
-    d: "Transit 연결은 네트워크 사이 라우팅하며 게이트웨이 서비스 경로 아닙니다."
+    a: "NAT 게이트웨이는 송출 번역을 제공하며 서비스 엔드포인트 라우팅 아닙니다."
+    b: "Transit 연결은 네트워크 사이 라우팅하며 게이트웨이 서비스 경로 아닙니다."
+    c: "인터페이스 엔드포인트는 시간당과 처리 요금을 갖춘 네트워크 인터페이스를 만듭니다."

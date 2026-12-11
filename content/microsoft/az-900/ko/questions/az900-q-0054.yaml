@@ -7,13 +7,13 @@ question: >
   관리자는 무엇을 구성해야 합니까?
 options:
   - { id: a, text: "Microsoft Cost Management에서 경고 조건이 있는 예산" }
-  - { id: b, text: "구독에 대한 ReadOnly 잠금" }
-  - { id: c, text: "비싼 VM 크기를 거부하는 Azure Policy" }
-  - { id: d, text: "가격 계산기의 견적" }
+  - { id: b, text: "비싼 VM 크기를 거부하는 Azure Policy" }
+  - { id: c, text: "가격 계산기의 견적" }
+  - { id: d, text: "구독에 대한 ReadOnly 잠금" }
 explanation:
   correct: >
     Cost Management의 예산은 범위에 대한 지출을 추적하고 실제 비용 또는 예상 비용이 80퍼센트 및 100퍼센트와 같이 설정한 임계값을 넘을 때 경고를 보냅니다.
   wrong:
-    b: ReadOnly 잠금은 리소스에 대한 변경을 차단합니다. 지출을 모니터링하지 않습니다.
-    c: 정책은 생성되는 항목을 제한할 수 있지만 지출 경고를 보내지 않습니다.
-    d: 가격 계산기는 배포 전에 비용을 추정합니다. 실제 지출을 추적하지 않습니다.
+    b: 정책은 생성되는 항목을 제한할 수 있지만 지출 경고를 보내지 않습니다.
+    c: 가격 계산기는 배포 전에 비용을 추정합니다. 실제 지출을 추적하지 않습니다.
+    d: ReadOnly 잠금은 리소스에 대한 변경을 차단합니다. 지출을 모니터링하지 않습니다.

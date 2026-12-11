@@ -9,17 +9,17 @@ lang: en
 scenario: "A home router offers WPA, WPA2 Personal, and WPA3 Personal. All household devices are modern."
 question: "Which initial choice best balances current protection and simplicity?"
 options:
-  - { id: a, text: "WPA3 Personal with a long unique passphrase" }
+  - { id: a, text: "WPS PIN enrolment for every device" }
   - { id: b, text: "Legacy WPA for compatibility" }
-  - { id: c, text: "Open network with a hidden SSID" }
-  - { id: d, text: "WPS PIN enrolment for every device" }
-answer: [a]
+  - { id: c, text: "WPA3 Personal with a long unique passphrase" }
+  - { id: d, text: "Open network with a hidden SSID" }
+answer: [c]
 explanation:
   correct: "WPA3 Personal provides modern SAE based protection where clients support it."
   wrong:
+    a: "WPS PIN enrolment has known attack history and should be disabled."
     b: "Legacy WPA is an interim older design to avoid for new setups."
-    c: "Hidden SSIDs do not authenticate or encrypt clients."
-    d: "WPS PIN enrolment has known attack history and should be disabled."
+    d: "Hidden SSIDs do not authenticate or encrypt clients."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8446.txt
     title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"

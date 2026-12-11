@@ -5,12 +5,12 @@ scenario: "Las usuarias necesitan búsqueda de texto completo sobre descripcione
 question: "¿Qué servicio específico encaja en el patrón de búsqueda?"
 options:
   - { id: a, text: "Amazon OpenSearch Service para búsqueda de texto completo por índice invertido" }
-  - { id: b, text: "Una instancia RDS mayor para los mismos escaneos de tabla" }
-  - { id: c, text: "Transiciones de clase de almacenamiento S3 para el texto de productos" }
+  - { id: b, text: "Transiciones de clase de almacenamiento S3 para el texto de productos" }
+  - { id: c, text: "Una instancia RDS mayor para los mismos escaneos de tabla" }
   - { id: d, text: "ElastiCache sin cambio de índice" }
 explanation:
   correct: "OpenSearch construye índices invertidos para búsqueda de texto completo y clasificación por relevancia, algo que los escaneos relacionales no pueden igualar con eficiencia."
   wrong:
-    b: "Escalar la tabla escaneada no crea búsqueda por índice basada en relevancia."
-    c: "Las clases de almacenamiento cambian el coste de objetos, no el comportamiento de indexado de texto."
+    b: "Las clases de almacenamiento cambian el coste de objetos, no el comportamiento de indexado de texto."
+    c: "Escalar la tabla escaneada no crea búsqueda por índice basada en relevancia."
     d: "Una caché sin índice aún necesita que la consulta lenta subyacente falle o acierte."

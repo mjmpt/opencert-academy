@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-1.2]
 lang: en
 title: "Media types: copper, fiber and wireless"
-summary: "['Copper twisted pair serves short desk runs and carries PoE.', 'Fiber serves long, noisy and high capacity backbone runs.', 'Radio serves mobile clients and places where cabling is impractical.', 'Distance, interference, power and cost decide the medium.', 'A defensible choice names the factor that ruled the alternatives out.']"
+summary: "Copper twisted pair serves short desk runs and carries PoE. Fiber serves long, noisy and high capacity backbone runs. Radio serves mobile clients and places where cabling is impractical. Distance, interference, power and cost decide the medium. A defensible choice names the factor that ruled the alternatives out."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.3/6047/

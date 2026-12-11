@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-5.4]
 lang: en
 title: "Minimizing bias in AI systems"
-summary: "['Bias enters at every pipeline stage, so audit the whole chain rather than one dataset.', 'Disaggregated measurement and counterfactual tests surface what averages conceal.', 'Strongest reductions fix data, targets, labels, and proxies before model tuning.', 'Human oversight, live sampling, and appeal routes contain residual harm.', 'Document residual gaps and renew the work whenever data or purpose changes.']"
+summary: "Bias enters at every pipeline stage, so audit the whole chain rather than one dataset. Disaggregated measurement and counterfactual tests surface what averages conceal. Strongest reductions fix data, targets, labels, and proxies before model tuning. Human oversight, live sampling, and appeal routes contain residual harm. Document residual gaps and renew the work whenever data or purpose changes."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/glossary/term/bias

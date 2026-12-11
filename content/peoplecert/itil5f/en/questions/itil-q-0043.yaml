@@ -11,16 +11,16 @@ scenario: "A service desk measures first response in minutes and celebrates spee
 question: "Which principles should correct the measurement set?"
 options:
   - { id: a, text: "Focus on value and progress iteratively with feedback, judged by customer outcomes and feedback rather than internal speed alone" }
-  - { id: b, text: "Optimise and automate everything the desk touches" }
-  - { id: c, text: "Collaborate and promote visibility only" }
-  - { id: d, text: "Keep it simple by measuring one number" }
+  - { id: b, text: "Collaborate and promote visibility only" }
+  - { id: c, text: "Keep it simple by measuring one number" }
+  - { id: d, text: "Optimise and automate everything the desk touches" }
 answer: [a]
 explanation:
   correct: "Focus on value re-centres on consumer outcomes. Iterative feedback with customers exposes repeat contacts that speed metrics hide."
   wrong:
-    b: "Automation without value focus just produces faster wrong behaviour."
-    c: "Collaboration helps, but the measurement correction comes from value focus and feedback loops."
-    d: "One simple number that measures the wrong thing is harmful simplicity."
+    b: "Collaboration helps, but the measurement correction comes from value focus and feedback loops."
+    c: "One simple number that measures the wrong thing is harmful simplicity."
+    d: "Automation without value focus just produces faster wrong behaviour."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

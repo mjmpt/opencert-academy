@@ -6,11 +6,11 @@ question: "Quale confine di attività spiega il fallimento?"
 options:
   - { id: a, text: "Costruire era completo, quindi i feed dati sono solo una preoccupazione operativa" }
   - { id: b, text: "Acquisire era incompleto. Costruire può solo assemblare ciò che acquisire ha assicurato secondo la specifica di progettazione" }
-  - { id: c, text: "Progettare possiede l'approvvigionamento, quindi costruire è senza colpa" }
-  - { id: d, text: "I test avrebbero dovuto inventare il feed mancante" }
+  - { id: c, text: "I test avrebbero dovuto inventare il feed mancante" }
+  - { id: d, text: "Progettare possiede l'approvvigionamento, quindi costruire è senza colpa" }
 explanation:
   correct: "Acquisire assicura i componenti alla progettazione. Costruire assembla ciò che acquisire fornisce. Un feed mancante è una lacuna di acquisizione che emerge in costruzione."
   wrong:
     a: "I feed dati sono componenti specificati in progettazione. Appartengono alla pianificazione di acquisizione prima della costruzione."
-    c: "Progettare specifica. Acquisire ottiene. Costruire assembla. Incolpi il passaggio rotto, non una singola fase."
-    d: "I test verificano rispetto alla specifica. Non possono evocare componenti mancanti."
+    c: "I test verificano rispetto alla specifica. Non possono evocare componenti mancanti."
+    d: "Progettare specifica. Acquisire ottiene. Costruire assembla. Incolpi il passaggio rotto, non una singola fase."

@@ -3,7 +3,7 @@ id: sap-l-1.5b
 exam: sap-c03
 lang: es
 title: "Patrones de arquitectura de datos: replicación, particionado y recuperación de almacenes"
-summary: "['Multi AZ protege la zona; las réplicas escalan las lecturas.', 'La replicación asíncrona siempre trae una ventana de pérdida de datos.', 'El diseño de claves decide si un almacén distribuido escala de forma uniforme.', 'Las copias responden a errores lógicos que la replicación copia fielmente.', 'Los objetivos de recuperación solo son reales cuando una restauración se ha cronometrado.']"
+summary: "Multi AZ protege la zona; las réplicas escalan las lecturas. La replicación asíncrona siempre trae una ventana de pérdida de datos. El diseño de claves decide si un almacén distribuido escala de forma uniforme. Las copias responden a errores lógicos que la replicación copia fielmente. Los objetivos de recuperación solo son reales cuando una restauración se ha cronometrado."
 ---
 
 ## Escenario

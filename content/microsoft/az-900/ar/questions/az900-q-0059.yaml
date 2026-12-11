@@ -4,13 +4,13 @@ lang: ar
 scenario: "يقوم مهندس بإنشاء حساب تخزين في بوابة Azure، وآخر باستخدام Azure PowerShell، والثالث باستخدام ملف Bicep. يتم التحقق من الطلبات الثلاثة مقابل نفس صلاحيات RBAC وقواعد Azure Policy."
 question: "ما هي خدمة Azure التي تتلقى وتعالج الطلبات الثلاثة؟"
 options:
-  - { id: a, text: "مُدير موارد Azure Resource Manager" }
-  - { id: b, text: "خدمة Azure Monitor" }
-  - { id: c, text: "خدمة Microsoft Entra Domain Services" }
-  - { id: d, text: "خدمة Azure Service Health" }
+  - { id: a, text: "خدمة Azure Service Health" }
+  - { id: b, text: "خدمة Microsoft Entra Domain Services" }
+  - { id: c, text: "مُدير موارد Azure Resource Manager" }
+  - { id: d, text: "خدمة Azure Monitor" }
 explanation:
   correct: "Azure Resource Manager هو طبقة النشر والإدارة لـ Azure. ترسل البوابة وPowerShell وCLI وواجهات برمجة التطبيقات REST والقوالب جميع طلباتها إليها، بحيث تكون النتائج وفحوصات الوصول متسقة بغض النظر عن الأداة المستخدمة."
   wrong:
-    b: "تجمع Azure Monitor المقاييس والسجلات وهي لا تعالج طلبات النشر."
-    c: "توفر Domain Services ميزات المجال المدار وليست نشر الموارد."
-    d: "تقر Service Health بحوادث Azure وهي لا تتعامل مع الطلبات."
+    a: "تقر Service Health بحوادث Azure وهي لا تتعامل مع الطلبات."
+    b: "توفر Domain Services ميزات المجال المدار وليست نشر الموارد."
+    d: "تجمع Azure Monitor المقاييس والسجلات وهي لا تعالج طلبات النشر."

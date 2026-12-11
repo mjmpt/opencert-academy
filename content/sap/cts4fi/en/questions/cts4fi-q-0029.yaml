@@ -10,15 +10,15 @@ lang: en
 scenario: "A short payment deducts bank charges from a vendor settlement."
 question: "How should the difference be recognised during clearing?"
 options:
-  - { id: a, text: "Force the vendor balance to absorb it silently" }
-  - { id: b, text: "Post a difference document for charges with reason handling within tolerances" }
+  - { id: a, text: "Post a difference document for charges with reason handling within tolerances" }
+  - { id: b, text: "Force the vendor balance to absorb it silently" }
   - { id: c, text: "Edit the original invoice amount" }
   - { id: d, text: "Park the payment permanently" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Difference postings recognise deductions explicitly to configured accounts under tolerance governance."
   wrong:
-    a: "Silent absorption corrupts vendor balances."
+    b: "Silent absorption corrupts vendor balances."
     c: "Posted invoices are corrected by documents, not edits."
     d: "Parking delays proper clearing recognition indefinitely."
 sources:

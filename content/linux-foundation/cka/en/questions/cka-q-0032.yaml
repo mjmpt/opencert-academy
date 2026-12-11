@@ -10,17 +10,17 @@ lang: en
 scenario: "An immutable ConfigMap was created for hot production configuration."
 question: "What happens on an update attempt?"
 options:
-  - { id: a, text: "The update applies to new pods only silently" }
-  - { id: b, text: "The API rejects updates because the ConfigMap is immutable" }
-  - { id: c, text: "Pods restart automatically cluster wide" }
-  - { id: d, text: "The ConfigMap converts to a Secret" }
-answer: [b]
+  - { id: a, text: "The ConfigMap converts to a Secret" }
+  - { id: b, text: "The update applies to new pods only silently" }
+  - { id: c, text: "The API rejects updates because the ConfigMap is immutable" }
+  - { id: d, text: "Pods restart automatically cluster wide" }
+answer: [c]
 explanation:
   correct: "Immutable objects reject modification at the API, protecting shared hot configuration from accidental edits."
   wrong:
-    a: "Immutable means no silent partial application."
-    c: "Pods do not restart from a rejected update."
-    d: "Object kind does not convert between ConfigMap and Secret."
+    a: "Object kind does not convert between ConfigMap and Secret."
+    b: "Immutable means no silent partial application."
+    d: "Pods do not restart from a rejected update."
 sources:
   - url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
     title: "ConfigMaps (Kubernetes)"

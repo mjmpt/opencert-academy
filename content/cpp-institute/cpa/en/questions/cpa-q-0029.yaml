@@ -9,17 +9,17 @@ lang: en
 scenario: "A tally function is called twice in main and stores each return value."
 question: "What does this program print?\n\n```cpp\n#include <iostream>\nint tally() {\n    static int calls = 0;\n    ++calls;\n    return calls;\n}\nint main() {\n    std::cout << tally() << std::endl;\n    std::cout << tally() << std::endl;\n    return 0;\n}\n```"
 options:
-  - { id: a, text: "1 then 1" }
-  - { id: b, text: "0 then 0" }
+  - { id: a, text: "0 then 0" }
+  - { id: b, text: "2 then 2" }
   - { id: c, text: "1 then 2" }
-  - { id: d, text: "2 then 2" }
+  - { id: d, text: "1 then 1" }
 answer: [c]
 explanation:
   correct: "The block scope static is initialised once, then increments to 1 and 2 across the two calls."
   wrong:
-    a: "1 then 1 would restart a non static local each call; the static object persists between calls."
-    b: "The increment runs before the return on each call, so neither print is the initial 0."
-    d: "The first call increments once from the initial 0 to 1, so the first print is 1."
+    a: "The increment runs before the return on each call, so neither print is the initial 0."
+    b: "The first call increments once from the initial 0 to 1, so the first print is 1."
+    d: "1 then 1 would restart a non static local each call; the static object persists between calls."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
     title: "Built-in types (Microsoft Learn)"

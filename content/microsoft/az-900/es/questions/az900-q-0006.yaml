@@ -8,8 +8,8 @@ scenario: >
 question: >
   ¿Cómo se llama este tipo de escalado?
 options:
-  - { id: a, text: "Escalado vertical, dando más CPU y memoria a cada servidor" }
-  - { id: b, text: "Escalado horizontal, añadiendo más instancias de servidor" }
+  - { id: a, text: "Escalado horizontal, añadiendo más instancias de servidor" }
+  - { id: b, text: "Escalado vertical, dando más CPU y memoria a cada servidor" }
   - { id: c, text: "Replicación geográfica, copiando el sitio a otra región" }
   - { id: d, text: "Alta disponibilidad, colocando los servidores en zonas de disponibilidad" }
 explanation:
@@ -17,6 +17,6 @@ explanation:
     Añadir o quitar instancias según la demanda es el escalado horizontal, también
     llamado scale out y scale in. Es una de las ventajas de escalabilidad de la nube.
   wrong:
-    a: "El escalado vertical (scale up) cambia el tamaño de cada servidor, no el número de servidores."
+    b: "El escalado vertical (scale up) cambia el tamaño de cada servidor, no el número de servidores."
     c: "Copiar a otra región tiene que ver con la resiliencia y la latencia, no con atender un pico de dos horas."
     d: "Las zonas de disponibilidad protegen frente al fallo de un centro de datos. No añaden capacidad en un pico."

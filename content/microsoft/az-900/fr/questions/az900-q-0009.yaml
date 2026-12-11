@@ -6,14 +6,14 @@ scenario: >
 question: >
   Où les règles doivent-elles être attribuées ?
 options:
-  - { id: a, text: "Sur chaque groupe de ressources de chaque abonnement" }
-  - { id: b, text: "Sur un groupe d'administration qui contient tous les abonnements des usines" }
-  - { id: c, text: "Sur les comptes de stockage de chaque usine" }
+  - { id: a, text: "Sur un groupe d'administration qui contient tous les abonnements des usines" }
+  - { id: b, text: "Sur les comptes de stockage de chaque usine" }
+  - { id: c, text: "Sur chaque groupe de ressources de chaque abonnement" }
   - { id: d, text: "Sur un seul abonnement, qui les applique ensuite aux 39 autres" }
 explanation:
   correct: >
     Les groupes d'administration se situent au-dessus des abonnements. L'accès et les stratégies attribués à un groupe d'administration sont hérités par chaque abonnement qu'il contient, y compris les abonnements ajoutés ultérieurement.
   wrong:
-    a: L'attribution sur chaque groupe de ressources représente le travail répétitif que l'équipe de sécurité souhaite éviter.
-    c: Les comptes de stockage sont des ressources individuelles. Les règles qui y sont appliquées n'affectent rien d'autre.
+    b: Les comptes de stockage sont des ressources individuelles. Les règles qui y sont appliquées n'affectent rien d'autre.
+    c: L'attribution sur chaque groupe de ressources représente le travail répétitif que l'équipe de sécurité souhaite éviter.
     d: Les abonnements ne transmettent pas leurs attributions à d'autres abonnements. L'héritage ne s'exerce que vers le bas.

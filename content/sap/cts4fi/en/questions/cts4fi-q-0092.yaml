@@ -10,15 +10,15 @@ lang: en
 scenario: "Existing machines from a prior system must enter FI-AA at go live with their history intact."
 question: "What must the legacy transfer load per asset and area?"
 options:
-  - { id: a, text: "Only the current net book value without prior depreciation" }
-  - { id: b, text: "Acquisition values, accumulated depreciation, and remaining lives as opening values" }
+  - { id: a, text: "Acquisition values, accumulated depreciation, and remaining lives as opening values" }
+  - { id: b, text: "Only the current net book value without prior depreciation" }
   - { id: c, text: "Only current year acquisition costs expected this year" }
   - { id: d, text: "New purchase prices as if the machines were bought today" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Legacy transfer loads existing assets with acquisition values, accumulated depreciation, and remaining lives so current year calculations continue correctly."
   wrong:
-    a: "Net book value alone loses the depreciation history calculations need."
+    b: "Net book value alone loses the depreciation history calculations need."
     c: "Current year costs ignore assets already in service before go live."
     d: "Todays prices would distort opening values and future depreciation."
 sources:

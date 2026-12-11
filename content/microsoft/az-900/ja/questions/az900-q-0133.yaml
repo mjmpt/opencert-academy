@@ -4,13 +4,13 @@ lang: ja
 scenario: "開発者は1つのリソースグループ内でリソースを作成および管理する必要がありますが、他のユーザーへのアクセス権の付与は許可してはなりません。"
 question: "そのリソースグループに対する組み込みロールとして適切なものはどれですか。"
 options:
-  - { id: a, text: "Contributor" }
-  - { id: b, text: "Owner" }
-  - { id: c, text: "Reader" }
-  - { id: d, text: "User Access Administrator" }
+  - { id: a, text: "User Access Administrator" }
+  - { id: b, text: "Reader" }
+  - { id: c, text: "Owner" }
+  - { id: d, text: "Contributor" }
 explanation:
   correct: "Contributorはリソースを管理できますが、ロールの割り当てはできません。"
   wrong:
-    b: "アクセス権を付与できます。"
-    c: "リソースを変更できません。"
-    d: "アクセス管理のみを行います。"
+    a: "アクセス管理のみを行います。"
+    b: "リソースを変更できません。"
+    c: "アクセス権を付与できます。"

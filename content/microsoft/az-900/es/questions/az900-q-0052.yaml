@@ -10,15 +10,15 @@ question: >
   ¿Qué enfoque describe el arquitecto?
 options:
   - { id: a, text: "Defensa en profundidad" }
-  - { id: b, text: "El modelo de responsabilidad compartida" }
+  - { id: b, text: "Inicio de sesión único" }
   - { id: c, text: "El modelo basado en el consumo" }
-  - { id: d, text: "Inicio de sesión único" }
+  - { id: d, text: "El modelo de responsabilidad compartida" }
 explanation:
   correct: >
     La defensa en profundidad usa varias capas de protección, como perímetro, red,
     proceso, aplicación y datos, para que, si se supera una capa, la siguiente siga
     protegiendo los datos.
   wrong:
-    b: "El modelo de responsabilidad compartida reparte tareas entre Microsoft y el cliente. No es un diseño de seguridad por capas."
+    b: "El inicio de sesión único es una función de identidad, no un diseño por capas."
     c: "El modelo basado en el consumo trata de pagar por lo que usa."
-    d: "El inicio de sesión único es una función de identidad, no un diseño por capas."
+    d: "El modelo de responsabilidad compartida reparte tareas entre Microsoft y el cliente. No es un diseño de seguridad por capas."

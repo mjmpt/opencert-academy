@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "A fatura em nuvem cresce principalmente por um banco de dados SQL Server pesado em licença, pelo processamento NAT e pela transferência de dados, enquanto descontos EC2 já cobrem a computação. A revisão propõe mais compromissos de EC2."
 question: "Qual análise aborda a fatura real?"
 options:
-  - { id: a, text: "Decompor o gasto por medidor de serviço a partir dos relatórios de custo, e então avaliar escolhas de mecanismo cientes de licença, caminhos de transferência e volume NAT, ao lado da cobertura de computação" }
-  - { id: b, text: "Comprar compromissos maiores de EC2, até o percentual total de desconto parecer saudável" }
+  - { id: a, text: "Comprar compromissos maiores de EC2, até o percentual total de desconto parecer saudável" }
+  - { id: b, text: "Decompor o gasto por medidor de serviço a partir dos relatórios de custo, e então avaliar escolhas de mecanismo cientes de licença, caminhos de transferência e volume NAT, ao lado da cobertura de computação" }
   - { id: c, text: "Mover cada carga para serverless, sem análise de volume" }
   - { id: d, text: "Revisar apenas o total combinado da conta, mensalmente" }
 explanation:
   correct: "A decomposição no nível dos medidores encontra os fatores de licença, transferência e processamento, e cada medidor tem a própria alavanca de projeto além dos compromissos de EC2."
   wrong:
-    b: "Mais desconto de computação não reduz os medidores de licença ou de transferência dominantes da fatura."
+    a: "Mais desconto de computação não reduz os medidores de licença ou de transferência dominantes da fatura."
     c: "A migração cega para serverless ignora a economia do cruzamento por volume de requisições."
     d: "Totais combinados ocultam os medidores aos quais a ação é necessária."

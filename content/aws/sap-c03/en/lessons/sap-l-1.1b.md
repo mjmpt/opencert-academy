@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-1.1]
 lang: en
 title: "Scalable and loosely coupled architectures: elasticity, decoupling and stateless design"
-summary: "['Stateless instances can be replaced and added without losing user work.', 'Queues turn bursts into backlog that consumers clear at their own pace.', 'At least once delivery means every consumer must handle duplicates safely.', 'Dead letter queues keep poison messages from stopping the flow.', 'Queue age and depth are scaling signals, not only CPU.']"
+summary: "Stateless instances can be replaced and added without losing user work. Queues turn bursts into backlog that consumers clear at their own pace. At least once delivery means every consumer must handle duplicates safely. Dead letter queues keep poison messages from stopping the flow. Queue age and depth are scaling signals, not only CPU."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html

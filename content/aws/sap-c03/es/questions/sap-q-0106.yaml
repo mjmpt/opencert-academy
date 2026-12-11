@@ -4,13 +4,13 @@ lang: es
 scenario: "El pago se degradó durante cuarenta minutos mientras los paneles de CPU del host permanecían verdes. La dependencia posterior lenta fue invisible hasta que las clientes lo informaron."
 question: "¿Qué combinación de observabilidad habría localizado el fallo?"
 options:
-  - { id: a, text: "Más alarmas de CPU en cada instancia" }
-  - { id: b, text: "Métricas de síntoma de usuarias y alarmas SLO, logs centrales estructurados, y trazas distribuidas que muestran el salto posterior lento" }
-  - { id: c, text: "Mayor retención de logs de instancia solo en discos locales" }
-  - { id: d, text: "Inspecciones manuales semanales de servidores" }
+  - { id: a, text: "Inspecciones manuales semanales de servidores" }
+  - { id: b, text: "Mayor retención de logs de instancia solo en discos locales" }
+  - { id: c, text: "Más alarmas de CPU en cada instancia" }
+  - { id: d, text: "Métricas de síntoma de usuarias y alarmas SLO, logs centrales estructurados, y trazas distribuidas que muestran el salto posterior lento" }
 explanation:
   correct: "Las métricas de síntoma detectan el impacto en usuarias, los logs centrales preservan evidencia entre flotas, y las trazas atribuyen la latencia al salto posterior concreto."
   wrong:
-    a: "Las constantes de CPU permanecían verdes en el escenario y no pueden localizar la latencia de dependencia."
-    c: "Los logs en disco local desaparecen cuando las instancias se sustituyen durante el incidente."
-    d: "La inspección semanal no puede detectar una degradación de cuarenta minutos."
+    a: "La inspección semanal no puede detectar una degradación de cuarenta minutos."
+    b: "Los logs en disco local desaparecen cuando las instancias se sustituyen durante el incidente."
+    c: "Las constantes de CPU permanecían verdes en el escenario y no pueden localizar la latencia de dependencia."

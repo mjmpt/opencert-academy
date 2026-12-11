@@ -4,13 +4,13 @@ lang: ar
 scenario: "يجب أن يحتفظ خادم ملفات الفرع بذاكرة تخزين مؤقت محلية بينما توجد النسخة الرئيسية للمشاركة في Azure، مع مزامنتها في الاتجاهين."
 question: "ما هي الأداة المناسبة؟"
 options:
-  - { id: a, text: "Azure File Sync" }
-  - { id: b, text: "AzCopy" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Storage Explorer" }
+  - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "تقوم Azure File Sync بمزامنة Windows Server مع مشاركة ملفات Azure ويمكنها نقل الملفات الباردة إلى السحابة."
   wrong:
-    b: "نسخ في اتجاه واحد لكل تشغيل."
-    c: "نقل غير متصل."
-    d: "أداة واجهة رسومية يدوية."
+    a: "نسخ في اتجاه واحد لكل تشغيل."
+    c: "أداة واجهة رسومية يدوية."
+    d: "نقل غير متصل."

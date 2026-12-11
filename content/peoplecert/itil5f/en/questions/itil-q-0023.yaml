@@ -10,17 +10,17 @@ lang: en
 scenario: "Aging workforce demographics make experienced service desk staff scarce, while automation vendors promise to cover the gap. Workforce planning must respond."
 question: "Which analysis is correct?"
 options:
-  - { id: a, text: "Demographics are a technology factor, so buy more automation" }
-  - { id: b, text: "Social and demographic change is an external factor affecting organisations and people, and the response may combine hiring, training, automation, and supplier decisions" }
-  - { id: c, text: "External factors never affect internal staffing" }
-  - { id: d, text: "Automation removes the people dimension from planning" }
-answer: [b]
+  - { id: a, text: "External factors never affect internal staffing" }
+  - { id: b, text: "Automation removes the people dimension from planning" }
+  - { id: c, text: "Demographics are a technology factor, so buy more automation" }
+  - { id: d, text: "Social and demographic change is an external factor affecting organisations and people, and the response may combine hiring, training, automation, and supplier decisions" }
+answer: [d]
 explanation:
   correct: "Demographics are external social factors. They pressure the people dimension and may be answered with several levers across dimensions."
   wrong:
-    a: "Buying tools without skills, roles, and process change repeats the classic technology only error."
-    c: "External shifts routinely reshape internal capability planning."
-    d: "Automation changes people work. It does not eliminate the need to plan it."
+    a: "External shifts routinely reshape internal capability planning."
+    b: "Automation changes people work. It does not eliminate the need to plan it."
+    c: "Buying tools without skills, roles, and process change repeats the classic technology only error."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

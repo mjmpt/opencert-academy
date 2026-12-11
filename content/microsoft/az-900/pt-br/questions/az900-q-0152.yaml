@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um administrador cria uma VM no portal e depois a altera com o Azure PowerShell."
 question: "Por que isso funciona?"
 options:
-  - { id: a, text: "O portal exporta um script automaticamente" }
-  - { id: b, text: "O PowerShell copia a VM" }
+  - { id: a, text: "O PowerShell copia a VM" }
+  - { id: b, text: "As VMs criadas no portal são somente leitura em outros lugares" }
   - { id: c, text: "As duas ferramentas enviam solicitações pelo Azure Resource Manager" }
-  - { id: d, text: "As VMs criadas no portal são somente leitura em outros lugares" }
+  - { id: d, text: "O portal exporta um script automaticamente" }
 explanation:
   correct: "Todas as ferramentas usam a mesma camada de gerenciamento do ARM, então os resultados são consistentes entre elas."
   wrong:
-    a: "Não é o motivo."
-    b: "Não."
-    d: "Falso."
+    a: "Não."
+    b: "Falso."
+    d: "Não é o motivo."

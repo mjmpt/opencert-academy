@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-2.3]
 lang: en
 title: "Governance operations: Config, Security Hub, Audit Manager and delegated administration"
-summary: "['Config records state history, CloudTrail records API activity.', 'Security Hub unifies findings and scores accounts against standards.', 'Delegated administration keeps daily governance out of the management account.', 'Evidence must be retained where workload admins cannot tamper with it.', 'Finding ownership and due dates turn dashboards into remediation.']"
+summary: "Config records state history, CloudTrail records API activity. Security Hub unifies findings and scores accounts against standards. Delegated administration keeps daily governance out of the management account. Evidence must be retained where workload admins cannot tamper with it. Finding ownership and due dates turn dashboards into remediation."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html

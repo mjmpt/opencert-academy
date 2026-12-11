@@ -5,12 +5,12 @@ scenario: "平台工程师需要 Savings Plans 折扣后逐资源有效价，找
 question: "哪数据源提供应用折扣行项细节？"
 options:
   - { id: a, text: "Cost and Usage Reports 投递中心 S3 存储桶，Athena 可查询" }
-  - { id: b, text: "营销定价网页" }
-  - { id: c, text: "每服务器实例元数据" }
-  - { id: d, text: "仅 CloudTrail 管理事件" }
+  - { id: b, text: "每服务器实例元数据" }
+  - { id: c, text: "仅 CloudTrail 管理事件" }
+  - { id: d, text: "营销定价网页" }
 explanation:
   correct: "CUR 行项带资源标识、标签、用量和适用折扣，启用逐资源有效价查询。"
   wrong:
-    b: "定价页列目录费率而非折扣后账户资源消费。"
-    c: "实例元数据描述运行服务器而非计费行项。"
-    d: "CloudTrail 记录 API 活动而非带定价要素成本行项。"
+    b: "实例元数据描述运行服务器而非计费行项。"
+    c: "CloudTrail 记录 API 活动而非带定价要素成本行项。"
+    d: "定价页列目录费率而非折扣后账户资源消费。"

@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "公司將舊應用程式及其 Windows Server 虛擬機器原封不動地遷移到 Azure，並自行繼續修補作業系統。"
 question: "這是哪一種服務類型？"
 options:
-  - { id: a, text: "SaaS" }
+  - { id: a, text: "Serverless" }
   - { id: b, text: "IaaS" }
   - { id: c, text: "PaaS" }
-  - { id: d, text: "Serverless" }
+  - { id: d, text: "SaaS" }
 explanation:
   correct: "IaaS 提供最高控制權：客戶在虛擬基礎設施上管理作業系統、執行階段與應用程式。"
   wrong:
-    a: "提供者會執行應用程式。"
+    a: "沒有需要管理的虛擬機器。"
     c: "提供者會管理作業系統。"
-    d: "沒有需要管理的虛擬機器。"
+    d: "提供者會執行應用程式。"

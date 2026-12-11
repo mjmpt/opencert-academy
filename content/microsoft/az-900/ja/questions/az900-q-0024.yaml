@@ -4,13 +4,13 @@ lang: ja
 scenario: "15人の新しい営業チームが、来週からメール、カレンダー、ビデオ会議を必要としています。企業には、サーバーをインストールまたは保守するITスタッフがいません。"
 question: "どのクラウドサービスの種類が最も適していますか。"
 options:
-  - { id: a, text: "Infrastructure as a Service (IaaS)" }
-  - { id: b, text: "Platform as a Service (PaaS)" }
-  - { id: c, text: "Software as a Service (SaaS)" }
-  - { id: d, text: "プライベートクラウド" }
+  - { id: a, text: "Platform as a Service (PaaS)" }
+  - { id: b, text: "プライベートクラウド" }
+  - { id: c, text: "Infrastructure as a Service (IaaS)" }
+  - { id: d, text: "Software as a Service (SaaS)" }
 explanation:
   correct: "SaaSは、ユーザーがサインインして利用する、Microsoft 365のメールや会議などの完成したアプリケーションを提供します。プロバイダーが他のすべてを管理します。"
   wrong:
-    a: "IaaSは、チームにはできない仮想マシン上でのメールサーバーのインストールとパッチ適用を意味します。"
-    b: "PaaSは、管理されたプラットフォーム上で独自のコードを実行するためのものであり、完成したメールを購入するためのものではありません。"
-    d: "プライベートクラウドはデプロイモデルであり、最も社内管理が必要になります。"
+    a: "PaaSは、管理されたプラットフォーム上で独自のコードを実行するためのものであり、完成したメールを購入するためのものではありません。"
+    b: "プライベートクラウドはデプロイモデルであり、最も社内管理が必要になります。"
+    c: "IaaSは、チームにはできない仮想マシン上でのメールサーバーのインストールとパッチ適用を意味します。"

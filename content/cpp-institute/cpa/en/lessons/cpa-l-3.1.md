@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-3.1]
 lang: en
 title: "Defining, declaring and invoking functions"
-summary: "['A declaration introduces a function name, return type and parameter types for callers.', 'A definition supplies the body and may appear only once in a program.', 'A call passes arguments whose types convert to the parameter types.', 'A prototype must be visible before a call in the same translation unit.', 'Free functions live at namespace scope while member functions live in a class.']"
+summary: "A declaration introduces a function name, return type and parameter types for callers. A definition supplies the body and may appear only once in a program. A call passes arguments whose types convert to the parameter types. A prototype must be visible before a call in the same translation unit. Free functions live at namespace scope while member functions live in a class."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

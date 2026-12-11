@@ -6,8 +6,8 @@ type: multi
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "placeholder scenario"
-question: "placeholder? (Choose two.)"
+scenario: "A team runs spiky experiments alongside one large steady training program, and some datasets carry residency duties. Finance wants one placement policy for cloud and owned capacity."
+question: "Which two placement statements belong in the policy? (Choose two.)"
 options:
   - { id: a, text: "Spiky experiments favour elastic cloud capacity" }
   - { id: b, text: "Regulated datasets may be placed anywhere cheapest" }
@@ -15,7 +15,7 @@ options:
   - { id: d, text: "Egress terms never affect exit decisions" }
 answer: [a, c]
 explanation:
-  correct: "placeholder correct"
+  correct: "Spiky experiments favour elastic cloud capacity, and steady large training should be judged on cost per useful device hour. Regulated datasets cannot be placed anywhere cheapest, and egress terms shape exit cost, so neither custody nor egress can be ignored."
   wrong:
     b: "Custody and region duties can remove placement options before price is considered."
     d: "Egress and format choices shape switching cost and must be in the policy."

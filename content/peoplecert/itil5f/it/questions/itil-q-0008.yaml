@@ -5,12 +5,12 @@ scenario: "Un servizio paghe offre accesso alle buste paga, supporto per la dich
 question: "Come si chiama il pacchetto, e come si chiamano le parti?"
 options:
   - { id: a, text: "Le parti sono servizi e il pacchetto è una licenza di prodotto" }
-  - { id: b, text: "Il pacchetto è un'offerta di servizio, e i suoi componenti sono consumati attraverso interazioni di servizio che includono azioni, trasferimento di beni e accesso a risorse" }
-  - { id: c, text: "Un'offerta di servizio esiste solo quando ogni parte è usata insieme" }
-  - { id: d, text: "L'accesso alle risorse è estraneo alle offerte di servizio" }
+  - { id: b, text: "L'accesso alle risorse è estraneo alle offerte di servizio" }
+  - { id: c, text: "Il pacchetto è un'offerta di servizio, e i suoi componenti sono consumati attraverso interazioni di servizio che includono azioni, trasferimento di beni e accesso a risorse" }
+  - { id: d, text: "Un'offerta di servizio esiste solo quando ogni parte è usata insieme" }
 explanation:
   correct: "Un'offerta di servizio è uno o più servizi confezionati per soddisfare un bisogno del consumatore. Le interazioni combinano azioni, trasferimenti di beni e accesso a risorse."
   wrong:
     a: "I termini di licenza descrivono diritti commerciali. Non definiscono l'offerta né le sue interazioni."
-    c: "I consumatori possono usare parti di un'offerta. Il confezionamento non forza un consumo tutto o niente."
-    d: "L'accesso a risorse come il portale delle buste paga è una forma centrale di interazione di servizio."
+    b: "L'accesso a risorse come il portale delle buste paga è una forma centrale di interazione di servizio."
+    d: "I consumatori possono usare parti di un'offerta. Il confezionamento non forza un consumo tutto o niente."

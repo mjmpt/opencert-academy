@@ -10,19 +10,19 @@ lang: en
 scenario: "A data partition /dev/sdb1 needs an ext4 filesystem labelled data01."
 question: "Type the mkfs command form creating ext4 with label data01 on /dev/sdb1: ____"
 options:
-  - { id: a, text: "mkfs.ext4 -L data01 /dev/sdb1" }
-  - { id: b, text: "mkfs.xfs -L data01 /dev/sdb1" }
+  - { id: a, text: "mkfs.xfs -L data01 /dev/sdb1" }
+  - { id: b, text: "mke2fs /dev/sdb1 label=data01" }
   - { id: c, text: "mkfs -t vfat data01 /dev/sdb1" }
-  - { id: d, text: "mke2fs /dev/sdb1 label=data01" }
-answer: [a]
+  - { id: d, text: "mkfs.ext4 -L data01 /dev/sdb1" }
+answer: [d]
 accept:
   - "mkfs.ext4 -L data01 /dev/sdb1"
 explanation:
   correct: "mkfs.ext4 with -L sets the ext4 label while creating the filesystem on the device."
   wrong:
-    b: "mkfs.xfs creates XFS, the wrong type for this requirement."
+    a: "mkfs.xfs creates XFS, the wrong type for this requirement."
+    b: "mke2fs label syntax here does not set the label as required."
     c: "mkfs -t vfat creates VFAT with different label syntax, wrong type."
-    d: "mke2fs label syntax here does not set the label as required."
 sources:
   - url: https://man7.org/linux/man-pages/man8/mount.8.html
     title: "mount manual page (man7.org)"

@@ -10,17 +10,17 @@ lang: en
 scenario: "A new analyst writes that the payment app is the service, the server room is the service, and uptime alone proves value. The service owner asks for corrected definitions before a workshop."
 question: "Which set of definitions is correct?"
 options:
-  - { id: a, text: "The app itself is the service, facilities are the service, and uptime proves value" }
-  - { id: b, text: "A service provides value by enabling outcomes, utility describes what it enables, and warranty covers how it performs" }
-  - { id: c, text: "A product is an outcome, a service is a tool, and value needs no consumer" }
-  - { id: d, text: "Utility replaces warranty when performance matters most" }
-answer: [b]
+  - { id: a, text: "A service provides value by enabling outcomes, utility describes what it enables, and warranty covers how it performs" }
+  - { id: b, text: "Utility replaces warranty when performance matters most" }
+  - { id: c, text: "The app itself is the service, facilities are the service, and uptime proves value" }
+  - { id: d, text: "A product is an outcome, a service is a tool, and value needs no consumer" }
+answer: [a]
 explanation:
   correct: "A service enables outcomes. Utility covers the fitness for purpose, and warranty covers assurance of performance."
   wrong:
-    a: "An application is a product or resource that supports a service. It is not the service itself, and uptime speaks to warranty rather than proving value alone."
-    c: "Outcomes belong to consumers. Products bundle resources for a service, and value always involves a consumer judging the outcome."
-    d: "Utility and warranty both matter. Strong performance without useful function still fails the consumer."
+    b: "Utility and warranty both matter. Strong performance without useful function still fails the consumer."
+    c: "An application is a product or resource that supports a service. It is not the service itself, and uptime speaks to warranty rather than proving value alone."
+    d: "Outcomes belong to consumers. Products bundle resources for a service, and value always involves a consumer judging the outcome."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

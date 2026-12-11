@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Uma pequena empresa não tem pessoal para aplicar patches nos servidores e se proteger contra ataques de rede."
 question: "Qual benefício de segurança da nuvem ajuda mais?"
 options:
-  - { id: a, text: "O provedor assume a responsabilidade pelos dados da empresa" }
-  - { id: b, text: "O PaaS e o SaaS passam os patches para o provedor, e o provedor oferece proteções integradas, como a proteção contra DDoS" }
-  - { id: c, text: "A segurança deixa de ser necessária na nuvem" }
-  - { id: d, text: "Os recursos de nuvem não podem ser atacados" }
+  - { id: a, text: "O PaaS e o SaaS passam os patches para o provedor, e o provedor oferece proteções integradas, como a proteção contra DDoS" }
+  - { id: b, text: "Os recursos de nuvem não podem ser atacados" }
+  - { id: c, text: "O provedor assume a responsabilidade pelos dados da empresa" }
+  - { id: d, text: "A segurança deixa de ser necessária na nuvem" }
 explanation:
   correct: "Com PaaS e SaaS, o provedor aplica patches em mais partes da pilha, e a nuvem oferece ferramentas de segurança da plataforma."
   wrong:
-    a: "Os dados continuam sendo responsabilidade do cliente."
-    c: "A segurança é sempre compartilhada."
-    d: "Podem, sim."
+    b: "Podem, sim."
+    c: "Os dados continuam sendo responsabilidade do cliente."
+    d: "A segurança é sempre compartilhada."

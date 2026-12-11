@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-1.6]
 lang: en
 title: "Agent Bricks builders in depth: supervision and extraction"
-summary: "['A supervisor delegates according to subagent descriptions and instructions.', 'Each subagent is a tool with a contract and permissions sized to the caller.', 'Extraction consistency comes from schema guidance plus review of weak rows.', 'Bounded builders still require labelled routing questions and extraction examples.', 'Descriptions and schemas, not model swaps, fix most builder defects.']"
+summary: "A supervisor delegates according to subagent descriptions and instructions. Each subagent is a tool with a contract and permissions sized to the caller. Extraction consistency comes from schema guidance plus review of weak rows. Bounded builders still require labelled routing questions and extraction examples. Descriptions and schemas, not model swaps, fix most builder defects."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/agent-bricks/multi-agent-supervisor

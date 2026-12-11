@@ -9,17 +9,17 @@ lang: en
 scenario: "An admin with many existing Windows PowerShell scripts wants to manage Azure in the same style."
 question: "Which tool fits?"
 options:
-  - { id: a, text: "Azure CLI" }
-  - { id: b, text: "The portal" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "Azure PowerShell (Az module)" }
-answer: [d]
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Azure CLI" }
+  - { id: c, text: "Azure PowerShell (Az module)" }
+  - { id: d, text: "The portal" }
+answer: [c]
 explanation:
   correct: "Azure PowerShell provides verb-noun cmdlets for Azure."
   wrong:
-    a: "Works, but uses az commands, not cmdlets."
-    b: "Not scripted."
-    c: "Recommendations."
+    a: "Recommendations."
+    b: "Works, but uses az commands, not cmdlets."
+    d: "Not scripted."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/cloud-shell/overview
     title: "What is Azure Cloud Shell? (Microsoft Learn)"

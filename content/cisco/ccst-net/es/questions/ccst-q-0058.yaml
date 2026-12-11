@@ -5,12 +5,12 @@ scenario: "Una PC hace ping a su puerta de enlace y a una impresora de la misma 
 question: "¿Qué servicio queda aislado por ese patrón?"
 options:
   - { id: a, text: "Resolución de nombres DNS" }
-  - { id: b, text: "Asignación de direcciones DHCP" }
-  - { id: c, text: "Continuidad del cable físico" }
-  - { id: d, text: "Reenvío del switch en la LAN" }
+  - { id: b, text: "Continuidad del cable físico" }
+  - { id: c, text: "Reenvío del switch en la LAN" }
+  - { id: d, text: "Asignación de direcciones DHCP" }
 explanation:
   correct: "El éxito por dirección con fallo por nombre aísla la resolución después de comprobar la entrega IP local y enrutada hacia el destino numérico."
   wrong:
     a: "DHCP ya proporcionó una dirección utilizable que alcanzó a los hosts."
-    c: "La continuidad del cable queda demostrada por las respuestas a la dirección."
-    d: "La conmutación local hacia la impresora demuestra que el reenvío LAN funciona."
+    b: "La continuidad del cable queda demostrada por las respuestas a la dirección."
+    c: "La conmutación local hacia la impresora demuestra que el reenvío LAN funciona."

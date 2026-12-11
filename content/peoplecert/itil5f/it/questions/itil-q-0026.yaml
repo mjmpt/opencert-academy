@@ -4,13 +4,13 @@ lang: it
 scenario: "A metà dell'esercizio, il feedback dei consumatori mostra una funzionalità che danneggia l'esito che doveva aiutare. Il team rimanda il problema a riprogettazione e ricostruzione."
 question: "Come si descrive questo ciclo in termini di ciclo di vita?"
 options:
-  - { id: a, text: "Un fallimento del ciclo di vita, perché l'esercizio deve essere finale" }
-  - { id: b, text: "Uso iterativo normale del ciclo di vita, in cui l'apprendimento da esercire e supportare alimenta di nuovo scoprire, progettare e costruire" }
+  - { id: a, text: "Prova che le attività del ciclo di vita erano inutili" }
+  - { id: b, text: "Un fallimento del ciclo di vita, perché l'esercizio deve essere finale" }
   - { id: c, text: "Un difetto di gestione dei progetti senza significato nel ciclo di vita" }
-  - { id: d, text: "Prova che le attività del ciclo di vita erano inutili" }
+  - { id: d, text: "Uso iterativo normale del ciclo di vita, in cui l'apprendimento da esercire e supportare alimenta di nuovo scoprire, progettare e costruire" }
 explanation:
   correct: "I cicli di feedback sono attesi. Le evidenze operative rimodellano scoperta e progettazione, ed è così che il ciclo di vita crea valore continuo."
   wrong:
-    a: "Ritornare ad attività precedenti è comportamento progettato, non fallimento."
+    a: "L'apprendimento tardivo dipende dal fatto che le attività precedenti abbiano scopi e output chiari."
+    b: "Ritornare ad attività precedenti è comportamento progettato, non fallimento."
     c: "Il ciclo è un meccanismo del ciclo di vita. Mantiene prodotti allineati agli esiti quando le condizioni cambiano."
-    d: "L'apprendimento tardivo dipende dal fatto che le attività precedenti abbiano scopi e output chiari."

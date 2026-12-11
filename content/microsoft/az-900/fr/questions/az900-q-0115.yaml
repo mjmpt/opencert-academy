@@ -6,11 +6,11 @@ question: "Quelle option convient ?"
 options:
   - { id: a, text: "LRS" }
   - { id: b, text: "ZRS" }
-  - { id: c, text: "GRS" }
-  - { id: d, text: "RA-GRS ou RA-GZRS" }
+  - { id: c, text: "RA-GRS ou RA-GZRS" }
+  - { id: d, text: "GRS" }
 explanation:
   correct: "Les options géo-redondantes avec accès en lecture permettent des lectures depuis la région secondaire à tout moment."
   wrong:
     a: "Un seul centre de données."
     b: "Une seule région."
-    c: "Région secondaire illisible jusqu'au basculement."
+    d: "Région secondaire illisible jusqu'au basculement."

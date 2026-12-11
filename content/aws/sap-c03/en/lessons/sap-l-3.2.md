@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-3.2]
 lang: en
 title: "Optimizing data transfer and network costs: egress paths, NAT and endpoints"
-summary: "['Path decides price more than volume alone.', 'Gateway endpoints keep S3 traffic off NAT and internet paths.', 'NAT charges hourly plus per GB processed.', 'CloudFront converts repeated egress into edge cache hits.', 'Inter AZ and cross Region flows carry their own transfer meters.']"
+summary: "Path decides price more than volume alone. Gateway endpoints keep S3 traffic off NAT and internet paths. NAT charges hourly plus per GB processed. CloudFront converts repeated egress into edge cache hits. Inter AZ and cross Region flows carry their own transfer meters."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html

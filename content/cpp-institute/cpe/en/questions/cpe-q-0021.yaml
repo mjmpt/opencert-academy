@@ -9,16 +9,16 @@ lang: en
 scenario: "A developer needs to check whether an integer denominator count is non-zero and whether total / count exceeds 10 without risking division by zero."
 question: "Which condition safely guards against division by zero?"
 options:
-  - { id: a, text: "if ((total / count) > 10 && count != 0)" }
-  - { id: b, text: "if (count != 0 & (total / count) > 10)" }
+  - { id: a, text: "if (count != 0 & (total / count) > 10)" }
+  - { id: b, text: "if ((total / count) > 10 && count != 0)" }
   - { id: c, text: "if (count != 0 && (total / count) > 10)" }
   - { id: d, text: "if (count == 0 || (total / count) > 10)" }
 answer: [c]
 explanation:
   correct: "count != 0 is evaluated first; when count is 0, && short-circuits and skips (total / count)."
   wrong:
-    a: "Putting (total / count) on the left evaluates the division before checking count != 0."
-    b: "Bitwise & does not short-circuit, so (total / count) still runs when count is 0."
+    a: "Bitwise & does not short-circuit, so (total / count) still runs when count is 0."
+    b: "Putting (total / count) on the left evaluates the division before checking count != 0."
     d: "When count is 0, count == 0 is true, so the condition enters the if-body even though no valid average can be computed."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/logical-and-operator-amp-amp

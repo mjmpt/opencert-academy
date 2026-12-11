@@ -4,13 +4,13 @@ lang: es
 scenario: "Tres entornos necesitan el mismo diseño de red y bases de datos con rangos CIDR, tamaños de instancia y etiquetas de cumplimiento distintos. Copiar plantillas por entorno ya causó divergencia."
 question: "¿Qué diseño de plantillas evita bifurcar plantillas por entorno?"
 options:
-  - { id: a, text: "Un conjunto parametrizado de plantillas por capa, con valores de entorno aportados como parámetros y secretos referenciados desde un almacén de secretos" }
+  - { id: a, text: "Valores codificados de producción con ediciones de staging aplicadas en la consola" }
   - { id: b, text: "Una plantilla por entorno editada independientemente por cada equipo" }
   - { id: c, text: "Creación en consola por entorno desde una lista de comprobación" }
-  - { id: d, text: "Valores codificados de producción con ediciones de staging aplicadas en la consola" }
+  - { id: d, text: "Un conjunto parametrizado de plantillas por capa, con valores de entorno aportados como parámetros y secretos referenciados desde un almacén de secretos" }
 explanation:
   correct: "La parametrización lleva la variación de entorno mientras la lógica de módulos permanece compartida, evitando la divergencia por bifurcación y manteniendo los secretos fuera de las plantillas."
   wrong:
+    a: "Los valores codificados más las ediciones en consola garantizan diferencias entre producción y staging."
     b: "Las plantillas independientes por entorno divergen en cuanto las ediciones aterrizan de forma desigual."
     c: "Las listas de comprobación en consola recrean la deriva manual por entorno."
-    d: "Los valores codificados más las ediciones en consola garantizan diferencias entre producción y staging."

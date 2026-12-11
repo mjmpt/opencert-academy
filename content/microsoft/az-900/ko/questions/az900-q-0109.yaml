@@ -4,13 +4,13 @@ lang: ko
 scenario: "회사가 자동 확장, 배포 슬롯, 관리형 패치 기능이 포함된 .NET 웹 앱을 호스팅하려고 합니다."
 options:
   - { id: a, text: "IIS가 설치된 VM" }
-  - { id: b, text: "Azure App Service" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Azure Data Box" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Azure Data Box" }
+  - { id: d, text: "Azure App Service" }
 question: "어떤 호스팅 옵션이 적합합니까?"
 explanation:
   correct: "App Service는 웹 앱과 API를 위한 관리형 PaaS 플랫폼입니다."
   wrong:
     a: "고객이 직접 OS를 패치해야 합니다."
-    c: "데스크톱용입니다."
-    d: "데이터 전송용입니다."
+    b: "데스크톱용입니다."
+    c: "데이터 전송용입니다."

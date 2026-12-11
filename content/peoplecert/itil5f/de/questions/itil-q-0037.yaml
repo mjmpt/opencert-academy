@@ -4,13 +4,13 @@ lang: de
 scenario: "Eine Bereitstellung wird nach der Überführung zurückgerollt, weil Live Datenvolumen den neuen Service überwältigen. Das Team muss den Rückfall in Begriffen des Lebenszyklus erklären."
 question: "Welche Erklärung ist zutreffend?"
 options:
-  - { id: a, text: "Der Rückfall beweist, dass das Modell des Lebenszyklus versagte" }
-  - { id: b, text: "Überführung umfasst Einführungskontrollen, und Rückfall ist ein Ergebnis der Überführung, wenn Livebedingungen Testannahmen ungültig machen" }
+  - { id: a, text: "Überführung umfasst Einführungskontrollen, und Rückfall ist ein Ergebnis der Überführung, wenn Livebedingungen Testannahmen ungültig machen" }
+  - { id: b, text: "Der Rückfall beweist, dass das Modell des Lebenszyklus versagte" }
   - { id: c, text: "Aktivitäten des Betriebs verursachten die Rückfallentscheidung" }
   - { id: d, text: "Support hätte die Datenvolumen verhindern sollen" }
 explanation:
   correct: "Überführung testet das Angebot unter Kontrolle gegen die Live Realität. Rückfall ist ein legitimes Ergebnis der Überführung, wenn Annahmen scheitern."
   wrong:
-    a: "Eine Kontrolle korrekt anzuwenden ist kein Modellversagen. Es ist das Modell in Tätigkeit."
+    b: "Eine Kontrolle korrekt anzuwenden ist kein Modellversagen. Es ist das Modell in Tätigkeit."
     c: "Die Entscheidung gehört zur Governance der Überführung, bevor der stabile Betrieb beginnt."
     d: "Support hilft Konsumenten nach der Einführung. Volumengestaltung und Bereitschaft gehören früher."

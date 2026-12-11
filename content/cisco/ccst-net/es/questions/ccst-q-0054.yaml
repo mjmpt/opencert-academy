@@ -5,12 +5,12 @@ scenario: "Un recurso compartido falla después de un traslado. El técnico camb
 question: "¿Por qué la reparación sigue siendo una falla metodológica?"
 options:
   - { id: a, text: "Se cambiaron tres variables a la vez, por lo que no se puede identificar la causa ante una recurrencia" }
-  - { id: b, text: "Las reparaciones nunca deben restablecer el servicio" }
-  - { id: c, text: "La documentación es opcional después de tener éxito" }
-  - { id: d, text: "Los usuarios no deben verificar su propia tarea" }
+  - { id: b, text: "Los usuarios no deben verificar su propia tarea" }
+  - { id: c, text: "Las reparaciones nunca deben restablecer el servicio" }
+  - { id: d, text: "La documentación es opcional después de tener éxito" }
 explanation:
   correct: "Cambiar varias variables a la vez restablece el servicio sin demostrar qué cambio fue el determinante."
   wrong:
-    b: "Restablecer el servicio es el objetivo, pero la disciplina de evidencia sigue siendo necesaria."
-    c: "La documentación registra el historial de pruebas que evita repetir diagnósticos."
-    d: "La verificación por parte del usuario de la tarea original es el paso correcto de cierre."
+    b: "La verificación por parte del usuario de la tarea original es el paso correcto de cierre."
+    c: "Restablecer el servicio es el objetivo, pero la disciplina de evidencia sigue siendo necesaria."
+    d: "La documentación registra el historial de pruebas que evita repetir diagnósticos."

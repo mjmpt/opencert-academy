@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Analytiker möchte sehen, wie Daten von einer Quelldatenbank über Pipelines in ein Dashboard fliessen."
 question: "Welche Purview-Funktion zeigt dies an?"
 options:
-  - { id: a, text: "Ressourcensperren" }
-  - { id: b, text: "Datenherkunft (Data Lineage)" }
+  - { id: a, text: "Preisrechner" }
+  - { id: b, text: "Ressourcensperren" }
   - { id: c, text: "Sicherheitsfaktor (Secure Score)" }
-  - { id: d, text: "Preisrechner" }
+  - { id: d, text: "Datenherkunft (Data Lineage)" }
 explanation:
   correct: "Die Datenherkunft in Purview zeigt, woher Daten stammen und wie sie sich bewegen."
   wrong:
-    a: "Unrelevant."
+    a: "Kostenschätzungen."
+    b: "Unrelevant."
     c: "Defender for Cloud."
-    d: "Kostenschätzungen."

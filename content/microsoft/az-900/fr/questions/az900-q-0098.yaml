@@ -3,14 +3,14 @@ exam: az-900
 lang: fr
 scenario: "Une entreprise souhaite des factures séparées pour ses divisions de vente au détail et de gros dans Azure."
 options:
-  - { id: a, text: "Des verrous de ressource séparés" }
-  - { id: b, text: "Des abonnements séparés pour chaque division" }
-  - { id: c, text: "Des zones de disponibilité séparées" }
-  - { id: d, text: "Des locataires Entra ID séparés pour chaque machine virtuelle" }
+  - { id: a, text: "Des zones de disponibilité séparées" }
+  - { id: b, text: "Des locataires Entra ID séparés pour chaque machine virtuelle" }
+  - { id: c, text: "Des abonnements séparés pour chaque division" }
+  - { id: d, text: "Des verrous de ressource séparés" }
 question: "Quel est le moyen le plus simple ?"
 explanation:
   correct: "Les abonnements constituent une limite de facturation ; chacun reçoit sa propre facture et ses propres rapports de coûts."
   wrong:
-    a: "Les verrous n'affectent pas la facturation."
-    c: "Résilience physique, pas facturation."
-    d: "Inutile et au mauvais niveau."
+    a: "Résilience physique, pas facturation."
+    b: "Inutile et au mauvais niveau."
+    d: "Les verrous n'affectent pas la facturation."

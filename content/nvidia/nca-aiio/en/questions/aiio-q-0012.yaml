@@ -6,8 +6,8 @@ type: multi
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "placeholder scenario"
-question: "placeholder? (Choose two.)"
+scenario: "An executive asks why AI programs that stalled five years ago now justify new data halls, power contracts and storage purchases. The review board wants the drivers named plainly before approving spend."
+question: "Which two drivers explain the recent growth in AI infrastructure demand? (Choose two.)"
 options:
   - { id: a, text: "More training data requires governed storage and ingest pipelines" }
   - { id: b, text: "Better algorithms remove the need for power planning" }
@@ -15,7 +15,7 @@ options:
   - { id: d, text: "Faster accelerators increase the importance of fabric and power design" }
 answer: [a, d]
 explanation:
-  correct: "placeholder correct"
+  correct: "More training data requires governed storage and ingest pipelines, and faster accelerators increase the importance of fabric and power design. Algorithm gains raise power and fabric demands rather than removing them, and rental replaces purchase timing with utilisation and egress economics rather than removing cost concerns."
   wrong:
     b: "Accelerator progress raises power and fabric demands rather than removing them."
     c: "Rental replaces capital timing with reservation, utilisation, and egress economics."

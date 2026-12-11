@@ -9,16 +9,16 @@ lang: en
 scenario: "A user PC patched to a printer VLAN port receives printer scope addressing and cannot reach office shares."
 question: "Which two design facts explain the symptom? (Choose two.)"
 options:
-  - { id: a, text: "Access ports belong to one VLAN broadcast domain" }
+  - { id: a, text: "MAC learning assigns IP addresses" }
   - { id: b, text: "Routers or layer 3 devices are needed between VLANs" }
   - { id: c, text: "Switches route every access port to the internet" }
-  - { id: d, text: "MAC learning assigns IP addresses" }
-answer: [a, b]
+  - { id: d, text: "Access ports belong to one VLAN broadcast domain" }
+answer: [b, d]
 explanation:
   correct: "Wrong VLAN membership places the PC in the wrong broadcast and addressing scope, separated from user resources by routing policy."
   wrong:
+    a: "DHCP assigns addresses, MAC learning forwards frames."
     c: "Access switches do not route every port to the internet by default."
-    d: "DHCP assigns addresses, MAC learning forwards frames."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc894.txt
     title: "Transmission of IP Datagrams over Ethernet Networks (RFC 894)"

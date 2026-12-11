@@ -10,19 +10,19 @@ lang: en
 scenario: "Passwordless proof of key login must be forced so password fallback cannot mask failure."
 question: "Type the ssh option form forcing batch mode with the given identity file for admin@server1: ____"
 options:
-  - { id: a, text: "ssh -o BatchMode=yes -i ~/.ssh/id_ed25519 admin@server1" }
+  - { id: a, text: "sshpass admin@server1" }
   - { id: b, text: "ssh --key-only admin@server1" }
-  - { id: c, text: "sshpass admin@server1" }
-  - { id: d, text: "ssh -p pubkey admin@server1" }
-answer: [a]
+  - { id: c, text: "ssh -p pubkey admin@server1" }
+  - { id: d, text: "ssh -o BatchMode=yes -i ~/.ssh/id_ed25519 admin@server1" }
+answer: [d]
 accept:
   - "ssh -o BatchMode=yes -i ~/.ssh/id_ed25519 admin@server1"
 explanation:
   correct: "BatchMode disables password prompting, proving the key alone authenticates with the named identity file."
   wrong:
+    a: "sshpass supplies passwords. It proves the opposite of key-only access."
     b: "--key-only is not an ssh option in this form."
-    c: "sshpass supplies passwords. It proves the opposite of key-only access."
-    d: "-p selects port. It does not force key authentication proof."
+    c: "-p selects port. It does not force key authentication proof."
 sources:
   - url: https://man7.org/linux/man-pages/man1/ssh.1.html
     title: "ssh manual page (man7.org)"

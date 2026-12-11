@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang pelatih mencantumkan hierarki Azure dari atas ke bawah."
 question: "Urutan mana yang benar?"
 options:
-  - { id: a, text: "Resource group, langganan, grup manajemen, sumber daya" }
-  - { id: b, text: "Grup manajemen, langganan, resource group, sumber daya" }
+  - { id: a, text: "Grup manajemen, langganan, resource group, sumber daya" }
+  - { id: b, text: "Resource group, langganan, grup manajemen, sumber daya" }
   - { id: c, text: "Langganan, grup manajemen, sumber daya, resource group" }
   - { id: d, text: "Sumber daya, resource group, grup manajemen, langganan" }
 explanation:
   correct: "Grup manajemen berisi langganan, langganan berisi resource group, resource group berisi sumber daya."
   wrong:
-    a: "Dibalik."
+    b: "Dibalik."
     c: "Urutan salah."
     d: "Urutan salah."

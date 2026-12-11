@@ -3,7 +3,7 @@ id: sscp-l-1.3
 exam: isc2-sscp
 lang: es
 title: "Controles de seguridad: categorías, tipos y selección"
-summary: "['Los controles se seleccionan para reducir el riesgo a un nivel aceptable para un activo concreto.', 'Las categorías describen el propósito: preventivo, detectivo, correctivo, disuasivo, de recuperación y compensatorio.', 'Los tipos describen la implementación: técnico, administrativo, físico y lógico.', 'Un control compensatorio equilibra un control ausente mientras se construye una solución permanente.', 'La selección de controles pondera eficacia, costo, usabilidad y cobertura de la ruta de ataque.']"
+summary: "Los controles se seleccionan para reducir el riesgo a un nivel aceptable para un activo concreto. Las categorías describen el propósito: preventivo, detectivo, correctivo, disuasivo, de recuperación y compensatorio. Los tipos describen la implementación: técnico, administrativo, físico y lógico. Un control compensatorio equilibra un control ausente mientras se construye una solución permanente. La selección de controles pondera eficacia, costo, usabilidad y cobertura de la ruta de ataque."
 ---
 
 ## Escenario

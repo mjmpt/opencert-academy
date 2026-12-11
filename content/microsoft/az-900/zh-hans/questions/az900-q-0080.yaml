@@ -5,12 +5,12 @@ scenario: "管理员希望通过门户、CLI、API 或模板部署和管理资�
 question: "这是哪个云优势？"
 options:
   - { id: a, text: "可管理性" }
-  - { id: b, text: "可靠性" }
+  - { id: b, text: "可伸缩性" }
   - { id: c, text: "可预测性" }
-  - { id: d, text: "可伸缩性" }
+  - { id: d, text: "可靠性" }
 explanation:
   correct: "可管理性涵盖了云的管理（缩放、监控、模板）以及云中的管理（门户、CLI、API）。"
   wrong:
-    b: "关于从故障中恢复。"
+    b: "关于容量。"
     c: "关于预测。"
-    d: "关于容量。"
+    d: "关于从故障中恢复。"

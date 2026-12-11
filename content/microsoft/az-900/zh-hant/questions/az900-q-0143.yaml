@@ -5,12 +5,12 @@ scenario: "財務團隊希望當訂用帳戶達到每月支出上限的 80% 時�
 question: "他們應該設定什麼？"
 options:
   - { id: a, text: "資源鎖定" }
-  - { id: b, text: "標籤" }
+  - { id: b, text: "Azure Arc" }
   - { id: c, text: "在 Cost Management 中設定具有警示閾值的預算" }
-  - { id: d, text: "Azure Arc" }
+  - { id: d, text: "標籤" }
 explanation:
   correct: "Cost Management 中的預算會在您設定的閾值引發警示。"
   wrong:
     a: "防止刪除。"
-    b: "為資源貼上標籤。"
-    d: "混合式管理。"
+    b: "混合式管理。"
+    d: "為資源貼上標籤。"

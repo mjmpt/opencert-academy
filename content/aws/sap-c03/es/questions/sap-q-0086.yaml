@@ -4,13 +4,13 @@ lang: es
 scenario: "Un sistema de informes tolera recuperación en un día con pérdida de datos hasta la última copia nocturna. Actualmente no tiene infraestructura standby."
 question: "¿Qué estrategia de DR encaja en estos objetivos?"
 options:
-  - { id: a, text: "Multi sitio active active en dos Regions" }
+  - { id: a, text: "Pilot light con un nivel completo de aplicación siempre corriendo" }
   - { id: b, text: "Warm standby con replicación continua" }
   - { id: c, text: "Backup and restore con restauraciones probadas que cumplan los objetivos de escala de un día" }
-  - { id: d, text: "Pilot light con un nivel completo de aplicación siempre corriendo" }
+  - { id: d, text: "Multi sitio active active en dos Regions" }
 explanation:
   correct: "La larga tolerancia de recuperación y la pérdida de datos acotada por copias coinciden con la estrategia más barata, backup and restore, probada mediante ejercicios cronometrados de restauración."
   wrong:
-    a: "Active active supera con creces los objetivos indicados con un coste de producción casi duplicado."
+    a: "Un nivel completo siempre corriendo describe patrones warm o active más allá del objetivo."
     b: "Warm standby paga replicación continua por una velocidad de recuperación que la carga no exige."
-    d: "Un nivel completo siempre corriendo describe patrones warm o active más allá del objetivo."
+    d: "Active active supera con creces los objetivos indicados con un coste de producción casi duplicado."

@@ -10,16 +10,16 @@ lang: en
 scenario: "A group creates a subsidiary in France that must issue its own balance sheet."
 question: "Which structure represents the subsidiary for FI external accounting?"
 options:
-  - { id: a, text: "A cost centre inside the holding company code" }
-  - { id: b, text: "Its own company code as the legally independent accounting unit" }
-  - { id: c, text: "A business area segment of the parent code" }
+  - { id: a, text: "A business area segment of the parent code" }
+  - { id: b, text: "A cost centre inside the holding company code" }
+  - { id: c, text: "Its own company code as the legally independent accounting unit" }
   - { id: d, text: "A separate client in the same system landscape" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Every legally independent company becomes a company code producing its own balance sheet and financial statements."
   wrong:
-    a: "Cost centres organise internal accountability inside one legal unit."
-    c: "Business areas segment reporting within a company code rather than creating legal units."
+    a: "Business areas segment reporting within a company code rather than creating legal units."
+    b: "Cost centres organise internal accountability inside one legal unit."
     d: "Clients are system landscapes above company codes, not FI accounting units."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana

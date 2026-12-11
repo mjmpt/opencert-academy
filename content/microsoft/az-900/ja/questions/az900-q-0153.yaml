@@ -4,13 +4,13 @@ lang: ja
 scenario: "借り物のラップトップを使用している管理者が、何もインストールせずに、すでにAzure CLIにサインインしているコマンドライン環境を必要としています。"
 question: "何を使用すべきですか。"
 options:
-  - { id: a, text: "Azure Cloud Shell" }
-  - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "Azure Data Box" }
+  - { id: b, text: "Storage Explorer" }
+  - { id: c, text: "Azure Cloud Shell" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "Cloud Shellは、BashやPowerShell、各種ツールが準備され、すでに認証済みのブラウザシェルです。"
   wrong:
-    b: "ハイブリッド管理です。"
-    c: "オフライン転送用です。"
-    d: "インストールが必要なデスクトップアプリです。"
+    a: "オフライン転送用です。"
+    b: "インストールが必要なデスクトップアプリです。"
+    d: "ハイブリッド管理です。"

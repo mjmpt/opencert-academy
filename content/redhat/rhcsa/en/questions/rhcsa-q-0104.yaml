@@ -10,17 +10,17 @@ lang: en
 scenario: "A shared project directory must give every new file the project group regardless of creator primary group."
 question: "Which directory setting achieves inheritance?"
 options:
-  - { id: a, text: "chmod 2775 directory setgid bit with group ownership set" }
-  - { id: b, text: "chmod 777 directory world writable" }
+  - { id: a, text: "ACLs alone without group ownership" }
+  - { id: b, text: "chmod 2775 directory setgid bit with group ownership set" }
   - { id: c, text: "umask 000 for all creators" }
-  - { id: d, text: "ACLs alone without group ownership" }
-answer: [a]
+  - { id: d, text: "chmod 777 directory world writable" }
+answer: [b]
 explanation:
   correct: "Setgid on the directory makes new files inherit its group. Combined with group ownership and modes, sharing maintains itself."
   wrong:
-    b: "777 exposes the tree to everyone and still does not set group inheritance by itself."
+    a: "ACL entries help access. Group inheritance needs setgid ownership mechanics."
     c: "Umask 000 maximises permissiveness. It does not assign the project group."
-    d: "ACL entries help access. Group inheritance needs setgid ownership mechanics."
+    d: "777 exposes the tree to everyone and still does not set group inheritance by itself."
 sources:
   - url: https://man7.org/linux/man-pages/man8/groupadd.8.html
     title: "groupadd manual page (man7.org)"

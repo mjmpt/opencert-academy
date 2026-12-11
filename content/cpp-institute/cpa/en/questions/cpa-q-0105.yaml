@@ -9,16 +9,16 @@ lang: en
 scenario: "Base pointers hold a Circle and a Square whose letter operations are virtual overrides."
 question: "What letters print from calling letter() on each base pointer in order?"
 options:
-  - { id: a, text: "BB" }
-  - { id: b, text: "CS" }
-  - { id: c, text: "SC" }
+  - { id: a, text: "CS" }
+  - { id: b, text: "SC" }
+  - { id: c, text: "BB" }
   - { id: d, text: "A compile error for calling through base pointers" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Virtual dispatch selects Circle letter C for the first dynamic object and Square letter S for the second."
   wrong:
-    a: "BB would follow from non virtual static dispatch to the base body for both objects."
-    c: "SC reverses the object order; the first pointer holds the Circle and the second holds the Square."
+    b: "SC reverses the object order; the first pointer holds the Circle and the second holds the Square."
+    c: "BB would follow from non virtual static dispatch to the base body for both objects."
     d: "Calling a public virtual function through a base pointer is the standard dispatch pattern."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/virtual-functions

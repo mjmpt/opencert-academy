@@ -3,7 +3,7 @@ id: dbx-l-2.1
 exam: dbx-genai
 lang: pt-br
 title: "Aplicar uma estratégia de fragmentação para estrutura de documentos e restrições de modelo"
-summary: "['Os limites dos fragmentos decidem qual evidência pode ser recuperada junta.', 'A estrutura do documento cria limites e limites de tamanho os refinam.', 'Metadados restauram o contexto do título e apoiam filtragem e citações.', 'Tamanhos de amostra em exemplos são pontos de partida para teste, e não padrões do fabricante.', 'Leia fragmentos de limite antes de confiar em qualquer regra de divisão.']"
+summary: "Os limites dos fragmentos decidem qual evidência pode ser recuperada junta. A estrutura do documento cria limites e limites de tamanho os refinam. Metadados restauram o contexto do título e apoiam filtragem e citações. Tamanhos de amostra em exemplos são pontos de partida para teste, e não padrões do fabricante. Leia fragmentos de limite antes de confiar em qualquer regra de divisão."
 ---
 ## Cenário
 

@@ -10,17 +10,17 @@ lang: en
 scenario: "Book values and IFRS values for the same machines must both reach the ledger under parallel valuation."
 question: "Which area configuration achieves this?"
 options:
-  - { id: a, text: "One depreciation area carrying every valuation purpose" }
-  - { id: b, text: "Reporting only areas posting depreciation amounts to FI by default" }
-  - { id: c, text: "Manual journal reclassification of depreciation each period" }
-  - { id: d, text: "Areas assigned to ledgers posting separate values per accounting principle" }
-answer: [d]
+  - { id: a, text: "Manual journal reclassification of depreciation each period" }
+  - { id: b, text: "Areas assigned to ledgers posting separate values per accounting principle" }
+  - { id: c, text: "Reporting only areas posting depreciation amounts to FI by default" }
+  - { id: d, text: "One depreciation area carrying every valuation purpose" }
+answer: [b]
 explanation:
   correct: "Defined posting options assign areas to ledgers so parallel valuation posts separate documents per accounting principle, and wrong options double count or omit values."
   wrong:
-    a: "A single area cannot carry distinct book and principle values with integrity."
-    b: "Reporting only areas calculate without posting any values to FI."
-    c: "Manual reclassification bypasses area posting design and loses subledger agreement."
+    a: "Manual reclassification bypasses area posting design and loses subledger agreement."
+    c: "Reporting only areas calculate without posting any values to FI."
+    d: "A single area cannot carry distinct book and principle values with integrity."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
     title: "Processing Acquisitions (SAP Learning)"

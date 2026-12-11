@@ -14,19 +14,19 @@ scenario: >
 question: >
   Which capability supports this?
 options:
-  - { id: a, text: "Microsoft Entra B2B collaboration (External ID)" }
-  - { id: b, text: "Microsoft Entra Domain Services" }
-  - { id: c, text: "Azure role-based access control on the subscription" }
-  - { id: d, text: "A site-to-site VPN" }
-answer: [a]
+  - { id: a, text: "Azure role-based access control on the subscription" }
+  - { id: b, text: "A site-to-site VPN" }
+  - { id: c, text: "Microsoft Entra Domain Services" }
+  - { id: d, text: "Microsoft Entra B2B collaboration (External ID)" }
+answer: [d]
 explanation:
   correct: >
     B2B collaboration lets external users sign in with their own identities and
     appear as guests in your directory, with access you control and can remove.
   wrong:
-    b: Domain Services provides managed domain join, LDAP and Kerberos. It is not for inviting external users.
-    c: RBAC on a subscription controls management of Azure resources, not access to a SharePoint site, and it does not solve sign-in with outside accounts.
-    d: A VPN connects networks. It does nothing about the auditors' identities.
+    a: RBAC on a subscription controls management of Azure resources, not access to a SharePoint site, and it does not solve sign-in with outside accounts.
+    b: A VPN connects networks. It does nothing about the auditors' identities.
+    c: Domain Services provides managed domain join, LDAP and Kerberos. It is not for inviting external users.
 
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/

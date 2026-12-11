@@ -3,7 +3,7 @@ id: dbx-l-4.8b
 exam: dbx-genai
 lang: pt-br
 title: "Tipos de índice AI Search e sincronização em profundidade"
-summary: "['Delta Sync computado pela plataforma serve a texto governado que muda ao longo do tempo.', 'Vetores autogerenciados deslocam propriedade de embedding para o pipeline da equipe.', 'Acesso direto torna o chamador responsável pela manutenção do índice.', 'Alinhamento de espaço vetorial entre consultas e vetores guardados é obrigatório.', 'Falhas de atualidade decorrem de deveres não donos de sincronização e exclusão.']"
+summary: "Delta Sync computado pela plataforma serve a texto governado que muda ao longo do tempo. Vetores autogerenciados deslocam propriedade de embedding para o pipeline da equipe. Acesso direto torna o chamador responsável pela manutenção do índice. Alinhamento de espaço vetorial entre consultas e vetores guardados é obrigatório. Falhas de atualidade decorrem de deveres não donos de sincronização e exclusão."
 ---
 ## Cenário
 

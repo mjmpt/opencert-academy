@@ -4,13 +4,13 @@ lang: it
 scenario: "Una revisione elenca un'ondata di attacchi informatici, un'oscillazione valutaria e una riorganizzazione interna come cause uguali dell'aumento dei costi di servizio, senza alcuna distinzione."
 question: "Quale correzione migliora l'analisi?"
 options:
-  - { id: a, text: "Tutti e tre sono fattori esterni e non richiedono separazione" }
-  - { id: b, text: "L'ondata di attacchi e l'oscillazione valutaria sono fattori esterni, mentre la riorganizzazione è un fattore interno, e ciascuno richiede un percorso di risposta diverso" }
-  - { id: c, text: "I fattori interni sono più importanti, quindi ignora quelli esterni" }
-  - { id: d, text: "I costi causati esternamente non possono essere gestiti affatto" }
+  - { id: a, text: "I fattori interni sono più importanti, quindi ignora quelli esterni" }
+  - { id: b, text: "I costi causati esternamente non possono essere gestiti affatto" }
+  - { id: c, text: "Tutti e tre sono fattori esterni e non richiedono separazione" }
+  - { id: d, text: "L'ondata di attacchi e l'oscillazione valutaria sono fattori esterni, mentre la riorganizzazione è un fattore interno, e ciascuno richiede un percorso di risposta diverso" }
 explanation:
   correct: "L'analisi in stile PESTLE separa le influenze esterne dallo stato interno. La proprietà della risposta differisce: adattarsi e influenzare esternamente, decidere e riprogettare internamente."
   wrong:
-    a: "Raggruppare cause dissimili nasconde quali l'organizzazione può controllare direttamente."
-    c: "Entrambe le categorie contano. La correzione è la classificazione, non il rango per sola origine."
-    d: "I fattori esterni richiedono adattamento, contingenza e strategie di influenza. Sono gestibili, diversamente."
+    a: "Entrambe le categorie contano. La correzione è la classificazione, non il rango per sola origine."
+    b: "I fattori esterni richiedono adattamento, contingenza e strategie di influenza. Sono gestibili, diversamente."
+    c: "Raggruppare cause dissimili nasconde quali l'organizzazione può controllare direttamente."

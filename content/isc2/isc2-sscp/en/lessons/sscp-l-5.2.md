@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-5.2]
 lang: en
 title: "Applying cryptography: symmetric, asymmetric, hashing and signatures"
-summary: "['Symmetric cryptography uses one shared secret and suits bulk data at high speed.', 'Asymmetric cryptography uses key pairs for exchange, signatures and identity.', 'Hashing fingerprints data without secrecy, and password hashing needs slow salted designs.', 'Digital signatures prove origin and integrity together using private keys.', 'Hybrid systems combine asymmetric exchange with symmetric bulk encryption, as TLS does.']"
+summary: "Symmetric cryptography uses one shared secret and suits bulk data at high speed. Asymmetric cryptography uses key pairs for exchange, signatures and identity. Hashing fingerprints data without secrecy, and password hashing needs slow salted designs. Digital signatures prove origin and integrity together using private keys. Hybrid systems combine asymmetric exchange with symmetric bulk encryption, as TLS does."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final

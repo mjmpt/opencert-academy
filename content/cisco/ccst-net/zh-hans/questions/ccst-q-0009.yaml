@@ -5,12 +5,12 @@ scenario: "笔记本电脑有蓝牙耳机，接入办公室 Wi-Fi，并通过宽
 question: "本故事中蓝牙与 Wi-Fi 的哪组配对正确？"
 options:
   - { id: a, text: "蓝牙是 PAN，Wi-Fi 是 WLAN" }
-  - { id: b, text: "蓝牙是 WAN，Wi-Fi 是 MAN" }
+  - { id: b, text: "两者都是 CAN 链路" }
   - { id: c, text: "蓝牙是 WLAN，Wi-Fi 是 PAN" }
-  - { id: d, text: "两者都是 CAN 链路" }
+  - { id: d, text: "蓝牙是 WAN，Wi-Fi 是 MAN" }
 explanation:
   correct: "蓝牙覆盖使用者周围的个人范围，Wi-Fi 在场所内部提供无线 LAN 接入。"
   wrong:
-    b: "该配对中的两种技术都不符合其范围定义。"
+    b: "CAN 连接同一校园的多栋建筑，不能描述这些本地链路。"
     c: "两种技术的范围被颠倒了。"
-    d: "CAN 连接同一校园的多栋建筑，不能描述这些本地链路。"
+    d: "该配对中的两种技术都不符合其范围定义。"

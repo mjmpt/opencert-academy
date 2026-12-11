@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-1.3]
 lang: en
 title: "Privacy and security requirements: aligning both duty sets"
-summary: "['Privacy duties govern personal data across its lifecycle and affect individuals directly.', 'Integrated catalogs help security and privacy share control language.', 'Minimization, retention and rights handling are testable controls.', 'Vendor processing needs contractual use limits and deletion proof.', 'Trade offs require documented joint decisions by accountable owners.']"
+summary: "Privacy duties govern personal data across its lifecycle and affect individuals directly. Integrated catalogs help security and privacy share control language. Minimization, retention and rights handling are testable controls. Vendor processing needs contractual use limits and deletion proof. Trade offs require documented joint decisions by accountable owners."
 origin: ai-draft
 sources:
   - url: https://www.nist.gov/privacy-framework

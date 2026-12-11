@@ -10,19 +10,19 @@ lang: en
 scenario: "Only one StorageClass may serve as the class used when PVCs omit storageClassName."
 question: "Type the default-class annotation key marking it: ____"
 options:
-  - { id: a, text: "storageclass.kubernetes.io/is-default-class" }
-  - { id: b, text: "storageclass/default: true" }
-  - { id: c, text: "provisioner/default" }
-  - { id: d, text: "class/is-default" }
-answer: [a]
+  - { id: a, text: "class/is-default" }
+  - { id: b, text: "storageclass.kubernetes.io/is-default-class" }
+  - { id: c, text: "storageclass/default: true" }
+  - { id: d, text: "provisioner/default" }
+answer: [b]
 accept:
   - "storageclass.kubernetes.io/is-default-class"
 explanation:
   correct: "The is-default-class annotation on exactly one StorageClass designates fallback behaviour."
   wrong:
-    b: "storageclass/default is not the annotation key grammar used by Kubernetes."
-    c: "provisioner/default is not a defined default marking annotation here."
-    d: "class/is-default is invented naming without platform effect."
+    a: "class/is-default is invented naming without platform effect."
+    c: "storageclass/default is not the annotation key grammar used by Kubernetes."
+    d: "provisioner/default is not a defined default marking annotation here."
 sources:
   - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
     title: "Storage Classes (Kubernetes)"

@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un sous-réseau nécessite 60 hôtes utilisables. Le technicien choisit 6 bits d'hôte. La valeur du masque /26 dans le dernier octet est requise."
 question: "Complétez le blanc avec le masque en notation décimale pointée pour un /26 : ____"
 options:
-  - { id: a, text: "255.255.255.192" }
-  - { id: b, text: "255.255.255.128" }
+  - { id: a, text: "255.255.255.0" }
+  - { id: b, text: "255.255.255.192" }
   - { id: c, text: "255.255.255.224" }
-  - { id: d, text: "255.255.255.0" }
+  - { id: d, text: "255.255.255.128" }
 explanation:
   correct: "Un /26 laisse 6 bits d'hôte et la valeur de son dernier octet est 192, ce qui offre 62 hôtes utilisables."
   wrong:
-    b: "255.255.255.128 correspond à un /25 avec 126 hôtes utilisables."
+    a: "255.255.255.0 correspond à un /24 avec 254 hôtes utilisables."
     c: "255.255.255.224 correspond à un /27 avec 30 hôtes utilisables."
-    d: "255.255.255.0 correspond à un /24 avec 254 hôtes utilisables."
+    d: "255.255.255.128 correspond à un /25 avec 126 hôtes utilisables."

@@ -10,16 +10,16 @@ lang: en
 scenario: "A file and directory are created under umask 027."
 question: "What modes result for a new file (max 666) and a new directory (max 777)?"
 options:
-  - { id: a, text: "644 and 755" }
+  - { id: a, text: "600 and 700" }
   - { id: b, text: "640 and 750" }
-  - { id: c, text: "600 and 700" }
+  - { id: c, text: "644 and 755" }
   - { id: d, text: "660 and 770" }
 answer: [b]
 explanation:
   correct: "Subtracting 027 from 666 gives 640. Subtracting from 777 gives 750. Group access remains, others get nothing."
   wrong:
-    a: "644 and 755 result from umask 022."
-    c: "600 and 700 result from umask 077."
+    a: "600 and 700 result from umask 077."
+    c: "644 and 755 result from umask 022."
     d: "660 and 770 result from umask 007."
 sources:
   - url: https://man7.org/linux/man-pages/man1/chmod.1.html

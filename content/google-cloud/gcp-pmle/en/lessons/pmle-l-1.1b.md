@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-1.1]
 lang: en
 title: "Choosing among BigQuery ML model types and tuning options"
-summary: "['Model family follows the shape of the business output.', 'Each family uses its own OPTIONS settings.', 'Time based splits suit forecasting and churn tasks.', 'Query cost control applies to training statements.', 'Keep a model that beats a simple baseline.']"
+summary: "Model family follows the shape of the business output. Each family uses its own OPTIONS settings. Time based splits suit forecasting and churn tasks. Query cost control applies to training statements. Keep a model that beats a simple baseline."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create

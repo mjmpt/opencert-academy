@@ -10,17 +10,17 @@ lang: en
 scenario: "A provider has strong practices and a busy value chain, but no guiding principles in decisions and no governance thresholds. Duplicated tools multiply and risks surface late."
 question: "Which value system components are missing or weak?"
 options:
-  - { id: a, text: "Management practices, since tools exist" }
-  - { id: b, text: "Guiding principles and governance, which direct decisions and set the rules and thresholds the chain operates within" }
-  - { id: c, text: "Continual improvement only, since learning is optional" }
-  - { id: d, text: "None. Practices alone compose the value system" }
-answer: [b]
+  - { id: a, text: "Continual improvement only, since learning is optional" }
+  - { id: b, text: "Management practices, since tools exist" }
+  - { id: c, text: "None. Practices alone compose the value system" }
+  - { id: d, text: "Guiding principles and governance, which direct decisions and set the rules and thresholds the chain operates within" }
+answer: [d]
 explanation:
   correct: "Without guiding principles decisions lack direction, and without governance there are no agreed rules, thresholds, or escalation paths. Practices cannot substitute for either."
   wrong:
-    a: "Tools belong to practices and dimensions. Their presence does not cover principles or governance."
-    c: "Learning matters, but the immediate defects are direction and control."
-    d: "The value system has five components. Practices are one of them."
+    a: "Learning matters, but the immediate defects are direction and control."
+    b: "Tools belong to practices and dimensions. Their presence does not cover principles or governance."
+    c: "The value system has five components. Practices are one of them."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

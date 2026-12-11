@@ -4,13 +4,13 @@ lang: es
 scenario: "Finanzas no puede asignar costes compartidos de NAT gateway y transit gateway porque no existe un estándar de etiquetado y cada equipo inventó claves."
 question: "¿Qué mecanismo de gobernanza impone una taxonomía común de etiquetas?"
 options:
-  - { id: a, text: "Una política de etiquetas de Organizations que restrinja claves y valores permitidos, aplicada con líneas base de creación de cuentas" }
-  - { id: b, text: "Un recordatorio mensual por correo con etiquetas de ejemplo" }
-  - { id: c, text: "Agrupación de Cost Explorer solo por servicio" }
-  - { id: d, text: "Renombrar cuentas según su mayor recurso" }
+  - { id: a, text: "Renombrar cuentas según su mayor recurso" }
+  - { id: b, text: "Una política de etiquetas de Organizations que restrinja claves y valores permitidos, aplicada con líneas base de creación de cuentas" }
+  - { id: c, text: "Un recordatorio mensual por correo con etiquetas de ejemplo" }
+  - { id: d, text: "Agrupación de Cost Explorer solo por servicio" }
 explanation:
   correct: "Las políticas de etiquetas en Organizations restringen claves y valores en toda la organización, y la creación las aplica antes de que se acumulen recursos sin etiquetar."
   wrong:
-    b: "Los recordatorios sin imposición producen el etiquetado inconsistente visto."
-    c: "La agrupación por servicio no puede asignar costes compartidos a equipos dueños."
-    d: "Los nombres de cuenta no etiquetan recursos individuales para asignación CUR."
+    a: "Los nombres de cuenta no etiquetan recursos individuales para asignación CUR."
+    c: "Los recordatorios sin imposición producen el etiquetado inconsistente visto."
+    d: "La agrupación por servicio no puede asignar costes compartidos a equipos dueños."

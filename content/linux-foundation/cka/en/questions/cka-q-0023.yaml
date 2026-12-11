@@ -10,17 +10,17 @@ lang: en
 scenario: "An administrator deletes a CRD to clean up leftover instances in production."
 question: "What consequence was likely missed?"
 options:
-  - { id: a, text: "Instances survive because etcd keeps orphan copies queryable" }
-  - { id: b, text: "Deleting the CRD deletes every instance of the kind with it" }
+  - { id: a, text: "Deleting the CRD deletes every instance of the kind with it" }
+  - { id: b, text: "Instances convert automatically to the next CRD version" }
   - { id: c, text: "Only the storage version instances are deleted" }
-  - { id: d, text: "Instances convert automatically to the next CRD version" }
-answer: [b]
+  - { id: d, text: "Instances survive because etcd keeps orphan copies queryable" }
+answer: [a]
 explanation:
   correct: "CRD deletion removes the type registration and all its instances, a destructive lifecycle fact."
   wrong:
-    a: "No queryable orphan instances remain after CRD deletion."
+    b: "Deletion does not perform version conversion migration."
     c: "All versions of instances vanish with the definition."
-    d: "Deletion does not perform version conversion migration."
+    d: "No queryable orphan instances remain after CRD deletion."
 sources:
   - url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
     title: "CustomResourceDefinitions (Kubernetes)"

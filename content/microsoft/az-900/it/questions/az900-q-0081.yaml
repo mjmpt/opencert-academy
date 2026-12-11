@@ -4,13 +4,13 @@ lang: it
 scenario: "Un'applicazione Web sostituisce automaticamente un'istanza non funzionante e invia un avviso al team, senza alcun intervento manuale."
 question: "Quale aspetto della gestibilità viene evidenziato in questo scenario?"
 options:
-  - { id: a, text: "Gestione nel cloud tramite il portale" }
+  - { id: a, text: "Prezzi basati sul consumo" }
   - { id: b, text: "Governance tramite criteri" }
-  - { id: c, text: "Prezzi basati sul consumo" }
+  - { id: c, text: "Gestione nel cloud tramite il portale" }
   - { id: d, text: "Gestione del cloud: monitoraggio automatico e auto-riparazione" }
 explanation:
   correct: "La gestione del cloud include la scalabilità automatica, la sostituzione delle risorse guaste e la generazione di avvisi sulle metriche."
   wrong:
-    a: "Utilizzo manuale degli strumenti."
+    a: "Riguarda i costi."
     b: "Riguarda la conformità."
-    c: "Riguarda i costi."
+    c: "Utilizzo manuale degli strumenti."

@@ -4,13 +4,13 @@ lang: id
 scenario: "Tim ingin setiap environment dibangun dari file yang telah ditinjau di git, bukan dari klik di portal."
 question: "Praktik manakah ini?"
 options:
-  - { id: a, text: "Infrastructure as code" }
-  - { id: b, text: "Shared responsibility" }
-  - { id: c, text: "Serverless" }
+  - { id: a, text: "Serverless" }
+  - { id: b, text: "Infrastructure as code" }
+  - { id: c, text: "Shared responsibility" }
   - { id: d, text: "Defense in depth" }
 explanation:
   correct: "Infrastructure as code mendefinisikan infrastruktur dalam file yang kemudian dideploy oleh alat."
   wrong:
-    b: "Tentang tugas penyedia dan pelanggan."
-    c: "Model komputasi."
+    a: "Model komputasi."
+    c: "Tentang tugas penyedia dan pelanggan."
     d: "Model keamanan."

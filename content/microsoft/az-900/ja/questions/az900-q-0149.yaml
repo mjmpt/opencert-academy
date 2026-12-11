@@ -4,13 +4,13 @@ lang: ja
 scenario: "エンジニアは本番データベースの設定を変更できるようにする必要がありますが、誤って削除することは絶対に避ける必要があります。"
 question: "どのロックが適していますか。"
 options:
-  - { id: a, text: "CanNotDelete" }
+  - { id: a, text: "ロックなしでタグを使用する" }
   - { id: b, text: "ReadOnly" }
-  - { id: c, text: "ロックなしでタグを使用する" }
-  - { id: d, text: "予算（Budget）" }
+  - { id: c, text: "予算（Budget）" }
+  - { id: d, text: "CanNotDelete" }
 explanation:
   correct: "CanNotDeleteは、読み取りと変更を許可しますが、削除をブロックします。"
   wrong:
+    a: "タグには保護機能はありません。"
     b: "変更もブロックされます。"
-    c: "タグには保護機能はありません。"
-    d: "コスト管理用です。"
+    c: "コスト管理用です。"

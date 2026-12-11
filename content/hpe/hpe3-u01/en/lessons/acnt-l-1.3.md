@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-1.3]
 lang: en
 title: "Unicast, multicast and broadcast traffic"
-summary: "['Unicast serves one receiver and crosses routers by routing.', 'Broadcast serves every local host and stops at routers.', 'Multicast serves joined group members and needs membership handling.', 'Receiver set plus scope identify the type in any stem.', 'IPv6 replaced broadcast with multicast.']"
+summary: "Unicast serves one receiver and crosses routers by routing. Broadcast serves every local host and stops at routers. Multicast serves joined group members and needs membership handling. Receiver set plus scope identify the type in any stem. IPv6 replaced broadcast with multicast."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.3/6047/

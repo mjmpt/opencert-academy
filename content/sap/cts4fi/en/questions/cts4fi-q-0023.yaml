@@ -11,16 +11,16 @@ scenario: "Net document type is selected for vendor invoices in a gross discount
 question: "What accounting consequence follows?"
 options:
   - { id: a, text: "Discounts deduct at invoice posting, reducing payable balances immediately" }
-  - { id: b, text: "Discounts deduct at payment clearing instead" }
+  - { id: b, text: "Number ranges switch to external assignment" }
   - { id: c, text: "Invoices cannot be paid early at all" }
-  - { id: d, text: "Number ranges switch to external assignment" }
+  - { id: d, text: "Discounts deduct at payment clearing instead" }
 answer: [a]
 explanation:
   correct: "Net document types reduce the amount due by cash discount at invoice time under the stated policy effect."
   wrong:
-    b: "Gross handling deducts at payment, the opposite timing choice."
+    b: "Number assignment modes are independent type properties."
     c: "Early payment remains possible with different accounting timing."
-    d: "Number assignment modes are independent type properties."
+    d: "Gross handling deducts at payment, the opposite timing choice."
 sources:
   - url: https://learning.sap.com/courses/customizing-financial-document-control/explaining-document-types-in-financial-accounting
     title: "Explaining Document Types in FI (SAP Learning)"

@@ -5,7 +5,7 @@ exam_version: "Exam Preparation Guide Revision 6 (date shown as 'January 0001' i
 objective_ids: [u01-2.4]
 lang: en
 title: "Common protocols from layer 2 to layer 7"
-summary: "['Layer 2 frames data locally with MAC addresses.', 'Layer 3 addresses and routes packets with IP.', 'Layer 4 transports conversations with TCP or UDP ports.', 'Layer 7 protocols deliver named user services.', 'Placement clues appear in every protocol stem first.']"
+summary: "Layer 2 frames data locally with MAC addresses. Layer 3 addresses and routes packets with IP. Layer 4 transports conversations with TCP or UDP ports. Layer 7 protocols deliver named user services. Placement clues appear in every protocol stem first."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.3/6047/

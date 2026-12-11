@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Einzelhändler verfügt über ein stabiles lokales System, benötigt jedoch während der Feiertagsspitze zusätzliche Kapazitäten in Azure."
 question: "Welches Modell unterstützt dieses Muster des Ausbrechens in die Cloud (Burst to the Cloud)?"
 options:
-  - { id: a, text: "Hybrid-Cloud" }
-  - { id: b, text: "Nur Private Cloud" }
+  - { id: a, text: "Nur Private Cloud" }
+  - { id: b, text: "Lokale Systeme mit für die Spitzenlast zusätzlich gekauften Servern" }
   - { id: c, text: "Nur Public Cloud" }
-  - { id: d, text: "Lokale Systeme mit für die Spitzenlast zusätzlich gekauften Servern" }
+  - { id: d, text: "Hybrid-Cloud" }
 explanation:
   correct: "Eine Hybrid-Cloud ermöglicht es lokalen Systemen, bei steigender Nachfrage Public-Cloud-Kapazitäten zu nutzen."
   wrong:
-    b: "Kein Zugriff auf zusätzliche öffentliche Kapazitäten."
+    a: "Kein Zugriff auf zusätzliche öffentliche Kapazitäten."
+    b: "Kapitalausgabe, kein Cloud-Modell."
     c: "Das Basissystem verbleibt lokal."
-    d: "Kapitalausgabe, kein Cloud-Modell."

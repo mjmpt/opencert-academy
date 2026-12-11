@@ -9,17 +9,17 @@ lang: en
 scenario: "A finance team wants to forecast next year's cloud spend and get consistent app performance."
 question: "Which cloud benefit covers both cost and performance forecasting?"
 options:
-  - { id: a, text: "Predictability" }
-  - { id: b, text: "Agility" }
-  - { id: c, text: "Geo-distribution" }
-  - { id: d, text: "Fault tolerance" }
-answer: [a]
+  - { id: a, text: "Fault tolerance" }
+  - { id: b, text: "Predictability" }
+  - { id: c, text: "Agility" }
+  - { id: d, text: "Geo-distribution" }
+answer: [b]
 explanation:
   correct: "Predictability covers both predictable performance and predictable cost."
   wrong:
-    b: "About speed of change."
-    c: "About location."
-    d: "About surviving failures."
+    a: "About surviving failures."
+    c: "About speed of change."
+    d: "About location."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/
     title: "Describe the benefits of using cloud services (Microsoft Learn training module)"

@@ -6,11 +6,11 @@ question: "Digite esse termo: ____"
 options:
   - { id: a, text: "Incident" }
   - { id: b, text: "Known error" }
-  - { id: c, text: "Event" }
-  - { id: d, text: "Release" }
+  - { id: c, text: "Release" }
+  - { id: d, text: "Event" }
 explanation:
   correct: "Um erro conhecido registra a causa raiz de problemas com uma gambiarra enquanto a resolução permanente está pendente."
   wrong:
     a: "Um incidente é uma única interrupção não planejada ou redução de qualidade."
-    c: "Um evento é uma mudança significativa de estado detectada por monitoramento ou ferramentas."
-    d: "Uma publicação é uma versão disponibilizada para uso."
+    c: "Uma publicação é uma versão disponibilizada para uso."
+    d: "Um evento é uma mudança significativa de estado detectada por monitoramento ou ferramentas."

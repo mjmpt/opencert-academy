@@ -4,13 +4,13 @@ lang: de
 scenario: "Eine Vorlage für Kennzahlen verlangt den Begriff für Kennzahlen, die zeigen, ob eine Practice erfolgreich ist, neben den Rohkennzahlen selbst."
 question: "Geben Sie den Begriff ein, der mit Metric in den Erfolgsfaktoren von Practices gepaart ist: ____"
 options:
-  - { id: a, text: "Critical success factor" }
-  - { id: b, text: "Incident" }
+  - { id: a, text: "Incident" }
+  - { id: b, text: "Critical success factor" }
   - { id: c, text: "Prototype" }
   - { id: d, text: "Warranty" }
 explanation:
   correct: "Eine Metrik (metric) ist eine Messung. Ein kritischer Erfolgsfaktor (critical success factor) ist die Bedingung oder Kennzahl, die anzeigt, dass Practice Ziele erreicht werden."
   wrong:
-    b: "Ein Vorfall (Incident) ist ein Ereignis operativen Versagens und keine Erfolgskennzahl."
+    a: "Ein Vorfall (Incident) ist ein Ereignis operativen Versagens und keine Erfolgskennzahl."
     c: "Ein Prototyp beweist eine Gestaltung. Er ist kein Begriff für Practice Kennzahlen."
     d: "Gewährleistung betrifft die Absicherung des Services. Der mit Metrik gepaarte Begriff lautet critical success factor."

@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-3.1]
 lang: en
 title: "Assisting with model training and optimisation"
-summary: "['Training stages build capability, format, and alignment in order, gated by held out evaluation.', 'Optimisation trades quality against time and cost through learning rate, batch, epochs, and adapters.', 'Monitoring compares observed curves with the plan and acts on pre-set escalation thresholds.', 'LoRA style methods train small adapters with frozen base weights for efficiency.', 'Supervised assistance means faithful execution, honest observation, and recorded deviations.']"
+summary: "Training stages build capability, format, and alignment in order, gated by held out evaluation. Optimisation trades quality against time and cost through learning rate, batch, epochs, and adapters. Monitoring compares observed curves with the plan and acts on pre-set escalation thresholds. LoRA style methods train small adapters with frozen base weights for efficiency. Supervised assistance means faithful execution, honest observation, and recorded deviations."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html

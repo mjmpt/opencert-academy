@@ -9,17 +9,17 @@ lang: en
 scenario: "A handler logs an exception and must pass the same exception upward unchanged."
 question: "Which statement inside a catch handler rethrows the current exception object itself?"
 options:
-  - { id: a, text: "throw;" }
-  - { id: b, text: "throw e;" }
+  - { id: a, text: "throw e;" }
+  - { id: b, text: "return;" }
   - { id: c, text: "throw std::exception();" }
-  - { id: d, text: "return;" }
-answer: [a]
+  - { id: d, text: "throw;" }
+answer: [d]
 explanation:
   correct: "A bare throw rethrows the active exception object, preserving its original dynamic type."
   wrong:
-    b: "throw e copies the handler parameter object, which can slice a derived exception to the parameter type."
+    a: "throw e copies the handler parameter object, which can slice a derived exception to the parameter type."
+    b: "return exits the function normally and handles the exception locally instead of rethrowing it."
     c: "That throws a fresh base exception object, discarding the caught derived information."
-    d: "return exits the function normally and handles the exception locally instead of rethrowing it."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/try-throw-and-catch-statements-cpp
     title: "try, throw, and catch Statements (Microsoft Learn)"

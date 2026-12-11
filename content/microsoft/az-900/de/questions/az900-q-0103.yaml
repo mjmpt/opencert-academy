@@ -5,13 +5,13 @@ scenario: "Die Rolle Leser wird auf Abonnementebene zugewiesen."
 question: "Wo gilt sie?"
 options:
   - { id: a, text: "Fuer das Abonnement sowie jede Ressourcengruppe und Ressource darin" }
-  - { id: b, text: "Nur fuer das Abonnementobjekt" }
-  - { id: c, text: "Nur fuer neue Ressourcen" }
+  - { id: b, text: "Nur fuer neue Ressourcen" }
+  - { id: c, text: "Nur fuer das Abonnementobjekt" }
   - { id: d, text: "Fuer die uebergeordnete Verwaltungsgruppe" }
 answer: [a]
 explanation:
   correct: "Rollen- und Richtlinienzuweisungen werden in der Hierarchie nach unten auf alle untergeordneten Bereiche vererbt."
   wrong:
-    b: "Zuweisungen werden nach unten vererbt."
-    c: "Gilt auch fuer vorhandene."
+    b: "Gilt auch fuer vorhandene."
+    c: "Zuweisungen werden nach unten vererbt."
     d: "Die Vererbung geht nicht nach oben."

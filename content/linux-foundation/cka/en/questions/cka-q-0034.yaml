@@ -10,16 +10,16 @@ lang: en
 scenario: "An HPA shows unknown targets for CPU utilisation in a new cluster."
 question: "Which prerequisite is most likely missing?"
 options:
-  - { id: a, text: "A LoadBalancer Service for metrics" }
-  - { id: b, text: "Metrics server providing resource metrics and pod CPU requests" }
-  - { id: c, text: "A second HPA object for redundancy" }
+  - { id: a, text: "Metrics server providing resource metrics and pod CPU requests" }
+  - { id: b, text: "A second HPA object for redundancy" }
+  - { id: c, text: "A LoadBalancer Service for metrics" }
   - { id: d, text: "NodePort allocation for the metrics API" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Utilisation metrics require metrics server data and container requests to compute percentages against."
   wrong:
-    a: "Metrics APIs are cluster internal, not exposed through LoadBalancer Services."
-    c: "Duplicate HPAs do not create missing metric data."
+    b: "Duplicate HPAs do not create missing metric data."
+    c: "Metrics APIs are cluster internal, not exposed through LoadBalancer Services."
     d: "NodePorts expose Services and do not feed the metrics pipeline."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/

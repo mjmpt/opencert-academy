@@ -6,8 +6,8 @@ type: multi
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "placeholder scenario"
-question: "placeholder? (Choose two.)"
+scenario: "A shared cluster serves urgent small jobs and large gang scheduled training jobs. Operators keep seeing devices idle inside partially started gangs while urgent work queues."
+question: "Which two scheduling practices improve utilisation without losing fairness? (Choose two.)"
 options:
   - { id: a, text: "Backfill small jobs inside reserved gang windows" }
   - { id: b, text: "Preemption without checkpoint expectations" }
@@ -15,7 +15,7 @@ options:
   - { id: d, text: "Starting partial gangs to look busy" }
 answer: [a, c]
 explanation:
-  correct: "placeholder correct"
+  correct: "Backfilling small jobs inside reserved gang windows and pairing priority classes for urgent work with checkpoint discipline improve utilisation while protecting large jobs. Preempting uncheckpointed work and starting partial gangs waste capacity."
   wrong:
     b: "Interrupting uncheckpointed jobs trades fairness for lost hours."
     d: "Partial gangs waste devices on workers waiting for partners."

@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Werkzeug entwirft Ticket Zusammenfassungen für Agentinnen und Agenten. Ein anderes System plant mehrschrittige Reparaturen und ruft selbst Werkzeuge auf. Eine Führungskraft nennt beides agentische KI."
 question: "Welche Korrektur ist richtig?"
 options:
-  - { id: a, text: "Beide sind agentisch, weil beide KI nutzen" }
+  - { id: a, text: "Agentisch bedeutet in allen Fällen vollständig unbeaufsichtigt" }
   - { id: b, text: "Zusammenfassungen zu entwerfen ist generative KI, die Menschen unterstützt. Mehrschrittige Handlungen mit Werkzeugen zu planen und auszuführen ist agentische KI" }
   - { id: c, text: "Zusammenfassen ist menschliche Arbeit und niemals KI" }
-  - { id: d, text: "Agentisch bedeutet in allen Fällen vollständig unbeaufsichtigt" }
+  - { id: d, text: "Beide sind agentisch, weil beide KI nutzen" }
 explanation:
   correct: "Generative KI erzeugt Inhalte. Agentische KI verfolgt Ziele durch verkettete Handlungen und Werkzeugnutzung, wobei die Aufsichtsstufen weiterhin je nach Gestaltung variieren."
   wrong:
-    a: "Der Oberbegriff KI deckt beides ab. Die spezifischen Fähigkeiten unterscheiden sich und die Governance unterscheidet sich mit ihnen."
+    a: "Agenten können unter starker menschlicher Kontrolle wirken. Autonomie ist ein Spektrum und nicht die Definition."
     c: "Die Unterstützung beim Zusammenfassen ist eine standardmäßige generative Nutzung."
-    d: "Agenten können unter starker menschlicher Kontrolle wirken. Autonomie ist ein Spektrum und nicht die Definition."
+    d: "Der Oberbegriff KI deckt beides ab. Die spezifischen Fähigkeiten unterscheiden sich und die Governance unterscheidet sich mit ihnen."

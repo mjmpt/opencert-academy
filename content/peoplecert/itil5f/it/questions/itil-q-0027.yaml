@@ -4,13 +4,13 @@ lang: it
 scenario: "Un manager chiede perché il ciclo di vita elenca otto attività quando la vecchia value chain ne elencava cinque. Il team sta confondendo i due modelli in un workshop."
 question: "Quale affermazione li separa correttamente?"
 options:
-  - { id: a, text: "Sono modelli identici con nomi diversi" }
+  - { id: a, text: "La value chain è solo per i fornitori, il ciclo di vita solo per i consumatori" }
   - { id: b, text: "Il ciclo di vita descrive le fasi che un prodotto o servizio attraversa nella sua esistenza. La value chain descrive attività che trasformano domanda e opportunità in valore" }
-  - { id: c, text: "La value chain è solo per i fornitori, il ciclo di vita solo per i consumatori" }
-  - { id: d, text: "Nessun modello riguarda l'esercizio" }
+  - { id: c, text: "Nessun modello riguarda l'esercizio" }
+  - { id: d, text: "Sono modelli identici con nomi diversi" }
 explanation:
   correct: "Le fasi del ciclo di vita tracciano un'offerta nella sua esistenza. Le attività della value chain trasformano input in valore ogni volta che sorge domanda. La sovrapposizione esiste, ma i modelli rispondono a domande diverse."
   wrong:
-    a: "Un vocabolario simile nasconde scopi diversi: invecchiamento di un'offerta rispetto a trasformazione della domanda."
-    c: "Entrambi i modelli abbracciano prospettive di provider e consumatore."
-    d: "L'esercizio è un'attività del ciclo di vita e riceve lavoro di erogazione e supporto della value chain."
+    a: "Entrambi i modelli abbracciano prospettive di provider e consumatore."
+    c: "L'esercizio è un'attività del ciclo di vita e riceve lavoro di erogazione e supporto della value chain."
+    d: "Un vocabolario simile nasconde scopi diversi: invecchiamento di un'offerta rispetto a trasformazione della domanda."

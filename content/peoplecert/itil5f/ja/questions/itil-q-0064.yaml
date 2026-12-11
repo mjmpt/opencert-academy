@@ -6,11 +6,11 @@ question: "ストリーム種別を入力してください: ____"
 options:
   - { id: a, text: "Core value stream" }
   - { id: b, text: "Enabling value stream" }
-  - { id: c, text: "Operating model" }
-  - { id: d, text: "Service offering" }
+  - { id: c, text: "Service offering" }
+  - { id: d, text: "Operating model" }
 explanation:
   correct: "イネーブルメント価値ストリームは中核価値ストリームを支えます。たとえば、データ、インフラストラクチャ、スキルを供給することです。"
   wrong:
     a: "中核ストリームは消費者アウトカムを直接届けます。"
-    c: "運用モデルは、組織がどう構造化され、働くかを表します。"
-    d: "サービス提供物とは、消費者が受け取るものです。支援ストリームはイネーブルメントです。"
+    c: "サービス提供物とは、消費者が受け取るものです。支援ストリームはイネーブルメントです。"
+    d: "運用モデルは、組織がどう構造化され、働くかを表します。"

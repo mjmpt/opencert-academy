@@ -5,12 +5,12 @@ scenario: "Las personas operadoras de planta y el personal de oficina necesitan 
 question: "¿Qué diseño de identidad es correcto?"
 options:
   - { id: a, text: "Crear un usuario de IAM por persona por cuenta con claves guardadas en el servidor de fábrica" }
-  - { id: b, text: "Federar personas mediante IAM Identity Center conectado al proveedor corporativo, y dar a la aplicación de fábrica un rol de IAM con credenciales temporales" }
-  - { id: c, text: "Compartir las credenciales raíz de la cuenta con personas operadoras de planta" }
-  - { id: d, text: "Desactivar MFA para cuentas de fábrica porque la red es privada" }
+  - { id: b, text: "Desactivar MFA para cuentas de fábrica porque la red es privada" }
+  - { id: c, text: "Federar personas mediante IAM Identity Center conectado al proveedor corporativo, y dar a la aplicación de fábrica un rol de IAM con credenciales temporales" }
+  - { id: d, text: "Compartir las credenciales raíz de la cuenta con personas operadoras de planta" }
 explanation:
   correct: "La federación con Identity Center da acceso humano central respaldado por MFA, y los roles de carga ofrecen credenciales temporales sin claves de larga duración en instalaciones locales."
   wrong:
     a: "Las claves por cuenta multiplican la proliferación de credenciales y el riesgo de filtración."
-    c: "Compartir el raíz destruye la responsabilidad y concede acceso sin restricciones."
-    d: "Las redes privadas no sustituyen MFA para acceso humano."
+    b: "Las redes privadas no sustituyen MFA para acceso humano."
+    d: "Compartir el raíz destruye la responsabilidad y concede acceso sin restricciones."

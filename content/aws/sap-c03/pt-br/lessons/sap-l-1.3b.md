@@ -3,7 +3,7 @@ id: sap-l-1.3b
 exam: sap-c03
 lang: pt-br
 title: "Dados híbridos e posicionamento de cargas: Storage Gateway, DataSync e operação na borda"
-summary: "['O File Gateway mantém a velocidade local com a durabilidade do S3 por cache.', 'O agendamento e o throttling do DataSync tornam links restritos utilizáveis para movimentação em massa.', 'O processamento deve ir até os dados, e não os dados até o processamento.', 'O posicionamento na borda troca elasticidade por latência e autonomia.', 'O tamanho do cache e o atraso de upload são as métricas de experiência do usuário em projetos com gateway.']"
+summary: "O File Gateway mantém a velocidade local com a durabilidade do S3 por cache. O agendamento e o throttling do DataSync tornam links restritos utilizáveis para movimentação em massa. O processamento deve ir até os dados, e não os dados até o processamento. O posicionamento na borda troca elasticidade por latência e autonomia. O tamanho do cache e o atraso de upload são as métricas de experiência do usuário em projetos com gateway."
 ---
 
 ## Cenário

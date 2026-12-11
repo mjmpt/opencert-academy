@@ -11,15 +11,15 @@ question: "Which option fits?"
 options:
   - { id: a, text: "LRS" }
   - { id: b, text: "ZRS" }
-  - { id: c, text: "GRS" }
-  - { id: d, text: "RA-GRS or RA-GZRS" }
-answer: [d]
+  - { id: c, text: "RA-GRS or RA-GZRS" }
+  - { id: d, text: "GRS" }
+answer: [c]
 explanation:
   correct: "Read-access geo-redundant options allow reads from the secondary region at any time."
   wrong:
     a: "One datacenter."
     b: "One region."
-    c: "Secondary not readable until failover."
+    d: "Secondary not readable until failover."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy
     title: "Azure Storage redundancy (Microsoft Learn)"

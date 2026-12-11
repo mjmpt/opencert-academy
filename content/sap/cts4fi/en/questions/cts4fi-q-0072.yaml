@@ -11,16 +11,16 @@ scenario: "Minimum payment amounts exclude a small vendor invoice from every run
 question: "Which parameter family intentionally produced that outcome?"
 options:
   - { id: a, text: "Fiscal year variant special periods" }
-  - { id: b, text: "Company code and method amount limits encoding treasury policy" }
-  - { id: c, text: "Value adjustment age bands" }
-  - { id: d, text: "Depreciation posting options" }
-answer: [b]
+  - { id: b, text: "Depreciation posting options" }
+  - { id: c, text: "Company code and method amount limits encoding treasury policy" }
+  - { id: d, text: "Value adjustment age bands" }
+answer: [c]
 explanation:
   correct: "Minimum and maximum amounts per method and company code deliberately bound run inclusion by treasury policy."
   wrong:
     a: "Variants govern posting calendars."
-    c: "Age bands estimate receivable allowances."
-    d: "Posting options map asset areas to ledgers."
+    b: "Posting options map asset areas to ledgers."
+    d: "Age bands estimate receivable allowances."
 sources:
   - url: https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program
     title: "Configuring the Payment Program (SAP Learning)"

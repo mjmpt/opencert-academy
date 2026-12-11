@@ -9,15 +9,15 @@ lang: en
 scenario: "In a multi select review, the team must identify policies that only cap permissions and never grant access by themselves. Select TWO."
 question: "Which two policy types are caps rather than grants?"
 options:
-  - { id: a, text: "Identity based policies attached to a role" }
-  - { id: b, text: "Service control policies attached to an organisation unit" }
+  - { id: a, text: "Service control policies attached to an organisation unit" }
+  - { id: b, text: "Identity based policies attached to a role" }
   - { id: c, text: "Resource based policies attached to an S3 bucket" }
   - { id: d, text: "Permissions boundaries attached to a user or role" }
-answer: [b, d]
+answer: [a, d]
 explanation:
   correct: "SCPs cap accounts in the organisation and permissions boundaries cap a principal, neither grants any action by itself."
   wrong:
-    a: "Identity based policies grant permissions and are not caps."
+    b: "Identity based policies grant permissions and are not caps."
     c: "Resource based policies grant named principals access to the resource."
 sources:
   - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html

@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-1.7]
 lang: en
 title: "Reading research papers for emerging LLM trends"
-summary: "['Primary sources carry claims; summaries carry compression loss. Trace numbers to the paper.', 'Read results before methods, and limitations before conclusions.', 'Baselines, variance, dataset, and compute decide whether a result matters.', 'Trends are convergent patterns with replication, not single headline scores.', 'The deliverable is a brief with a cheapest test and a decision, ranked by value over cost.']"
+summary: "Primary sources carry claims; summaries carry compression loss. Trace numbers to the paper. Read results before methods, and limitations before conclusions. Baselines, variance, dataset, and compute decide whether a result matters. Trends are convergent patterns with replication, not single headline scores. The deliverable is a brief with a cheapest test and a decision, ranked by value over cost."
 origin: ai-draft
 sources:
   - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/

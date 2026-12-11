@@ -12,15 +12,15 @@ scenario: "After saving a capture, the analyst wants only retransmission marked 
 question: "Fill the blank with the Wireshark display filter field sequence: ____"
 options:
   - { id: a, text: "tcp.analysis.retransmission" }
-  - { id: b, text: "tcp.port == 445" }
-  - { id: c, text: "dns.flags.response" }
+  - { id: b, text: "dns.flags.response" }
+  - { id: c, text: "tcp.port == 445" }
   - { id: d, text: "http.request" }
 answer: [a]
 explanation:
   correct: "The tcp.analysis.retransmission display filter highlights TCP retransmission analysis flags in the saved capture."
   wrong:
-    b: "That filter selects service port 445 traffic rather than retransmissions."
-    c: "That filter selects DNS responses."
+    b: "That filter selects DNS responses."
+    c: "That filter selects service port 445 traffic rather than retransmissions."
     d: "That filter selects HTTP requests."
 sources:
   - url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html

@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.2]
 lang: en
 title: "Qualitatively assessing responses for quality and safety issues"
-summary: "['Fluency does not pass a qualitative review scored by requirements.', 'Defect classes map to owning components and therefore to different fixes.', 'Safety review needs adversarial inputs and blocks launch on disclosure.', 'Labelled samples with owners turn review into a work plan.', 'A single satisfaction average hides every defect class that matters.']"
+summary: "Fluency does not pass a qualitative review scored by requirements. Defect classes map to owning components and therefore to different fixes. Safety review needs adversarial inputs and blocks launch on disclosure. Labelled samples with owners turn review into a work plan. A single satisfaction average hides every defect class that matters."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/

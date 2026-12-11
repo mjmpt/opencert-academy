@@ -4,13 +4,13 @@ lang: id
 scenario: "Seorang admin membuat VM di portal."
 question: "Sumber daya apa yang biasanya dibuat bersamaan dengan VM tersebut?"
 options:
-  - { id: a, text: "Disk, antarmuka jaringan (NIC), dan virtual network (dengan subnet), serta sering kali public IP dan NSG" }
-  - { id: b, text: "Hanya VM, tidak ada yang lain" }
+  - { id: a, text: "Hanya VM, tidak ada yang lain" }
+  - { id: b, text: "Tenant Entra ID baru" }
   - { id: c, text: "Grup manajemen" }
-  - { id: d, text: "Tenant Entra ID baru" }
+  - { id: d, text: "Disk, antarmuka jaringan (NIC), dan virtual network (dengan subnet), serta sering kali public IP dan NSG" }
 explanation:
   correct: "VM memerlukan penyimpanan (disk) dan jaringan (NIC, virtual network, subnet), ditambah opsional public IP dan NSG."
   wrong:
-    b: "VM memerlukan sumber daya pendukung."
+    a: "VM memerlukan sumber daya pendukung."
+    b: "Tidak dibuat per VM."
     c: "Tidak dibuat per VM."
-    d: "Tidak dibuat per VM."

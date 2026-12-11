@@ -4,13 +4,13 @@ lang: es
 scenario: "Una empresa alquila servidores virtuales. El personal instala y aplica parches a los sistemas operativos invitados. El proveedor opera las instalaciones y los hipervisores."
 question: "¿Qué límite de responsabilidad se aplica a la aplicación de parches del sistema operativo invitado?"
 options:
-  - { id: a, text: "El cliente aplica parches a los sistemas invitados en IaaS" }
+  - { id: a, text: "El cliente aplica parches al hipervisor del proveedor" }
   - { id: b, text: "El proveedor aplica parches a los sistemas invitados en IaaS" }
-  - { id: c, text: "El cliente aplica parches al hipervisor del proveedor" }
+  - { id: c, text: "El cliente aplica parches a los sistemas invitados en IaaS" }
   - { id: d, text: "El proveedor aplica parches a los datos de la aplicación del cliente" }
 explanation:
   correct: "IaaS deja las tareas del sistema operativo invitado y de las aplicaciones en manos del cliente, mientras el proveedor opera la plataforma."
   wrong:
+    a: "Los clientes nunca aplican parches a los hipervisores del proveedor."
     b: "La aplicación de parches a los invitados es responsabilidad del cliente en el modelo IaaS."
-    c: "Los clientes nunca aplican parches a los hipervisores del proveedor."
     d: "El contenido de los datos sigue siendo responsabilidad del cliente en todos los modelos."

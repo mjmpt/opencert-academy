@@ -11,17 +11,17 @@ lang: en
 scenario: "A Windows technician must reveal routed hops toward a remote server."
 question: "Fill the blank with the Windows path discovery command: ____"
 options:
-  - { id: a, text: "tracert" }
+  - { id: a, text: "ipconfig" }
   - { id: b, text: "ping" }
   - { id: c, text: "nslookup" }
-  - { id: d, text: "ipconfig" }
-answer: [a]
+  - { id: d, text: "tracert" }
+answer: [d]
 explanation:
   correct: "tracert discovers routed hops using ICMP style probes on Windows."
   wrong:
+    a: "ipconfig shows local address configuration."
     b: "ping tests echo reachability to targets without a hop list."
     c: "nslookup queries DNS servers for records."
-    d: "ipconfig shows local address configuration."
 sources:
   - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
     title: "tracert (Windows Commands)"

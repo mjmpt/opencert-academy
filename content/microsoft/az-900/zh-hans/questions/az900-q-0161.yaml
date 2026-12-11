@@ -5,12 +5,12 @@ scenario: "Advisor 建议关闭两周内 CPU 平均使用率为 2% 的虚拟机�
 question: "这属于哪个 Advisor 类别？"
 options:
   - { id: a, text: "成本" }
-  - { id: b, text: "可靠性" }
-  - { id: c, text: "安全性" }
-  - { id: d, text: "卓越运营" }
+  - { id: b, text: "安全性" }
+  - { id: c, text: "卓越运营" }
+  - { id: d, text: "可靠性" }
 explanation:
   correct: "调整大小或关闭利用率不足的资源属于成本建议。"
   wrong:
-    b: "关于业务连续性。"
-    c: "关于威胁防护。"
-    d: "关于流程效率。"
+    b: "关于威胁防护。"
+    c: "关于流程效率。"
+    d: "关于业务连续性。"

@@ -3,7 +3,7 @@ id: sap-l-5.1
 exam: sap-c03
 lang: pt-br
 title: "Projetar infraestrutura como código: templates, módulos e padrões reutilizáveis"
-summary: "['Templates são a fonte da verdade auditável.', 'Parâmetros carregam a variação de ambiente, módulos carregam a reutilização.', 'Conjuntos de mudanças pré-visualizam o impacto antes da execução.', 'A detecção de deriva torna as edições manuais visíveis.', 'Segredos pertencem a um armazenamento de segredos, e não a templates.']"
+summary: "Templates são a fonte da verdade auditável. Parâmetros carregam a variação de ambiente, módulos carregam a reutilização. Conjuntos de mudanças pré-visualizam o impacto antes da execução. A detecção de deriva torna as edições manuais visíveis. Segredos pertencem a um armazenamento de segredos, e não a templates."
 ---
 
 ## Cenário

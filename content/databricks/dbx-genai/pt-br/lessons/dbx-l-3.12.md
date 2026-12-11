@@ -3,7 +3,7 @@ id: dbx-l-3.12
 exam: dbx-genai
 lang: pt-br
 title: "Comparar fases de avaliação e monitoramento do ciclo de vida GenAI"
-summary: "['A avaliação prova uma versão em dados rotulados antes do lançamento.', 'O monitoramento observa comportamento lançado sob tráfego ao vivo descontrolado.', 'A prova offline expira quando corpus, tráfego ou mundo mudam.', 'Pontuadores compartilhados mantêm resultados de fases comparáveis sem mesclá-los.', 'Descobertas de monitoramento se tornam o próximo conjunto de dados de avaliação.']"
+summary: "A avaliação prova uma versão em dados rotulados antes do lançamento. O monitoramento observa comportamento lançado sob tráfego ao vivo descontrolado. A prova offline expira quando corpus, tráfego ou mundo mudam. Pontuadores compartilhados mantêm resultados de fases comparáveis sem mesclá-los. Descobertas de monitoramento se tornam o próximo conjunto de dados de avaliação."
 ---
 ## Cenário
 

@@ -10,15 +10,15 @@ lang: en
 scenario: "Portable routing needs now include header matching and weighted splits across teams."
 question: "Which model fits better than classic Ingress?"
 options:
-  - { id: a, text: "Ingress annotations per controller" }
-  - { id: b, text: "Gateway API HTTPRoute matches, filters, backend weights, and delegation" }
+  - { id: a, text: "Gateway API HTTPRoute matches, filters, backend weights, and delegation" }
+  - { id: b, text: "Ingress annotations per controller" }
   - { id: c, text: "NodePort Services per version" }
   - { id: d, text: "HostNetwork pods with manual proxies" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Gateway API models expressive routing natively with status, grants, and namespace delegation."
   wrong:
-    a: "Annotations encode features non-portably per controller implementation."
+    b: "Annotations encode features non-portably per controller implementation."
     c: "NodePorts publish ports without Layer 7 routing semantics."
     d: "Manual host proxies abandon declarative cluster routing management."
 sources:

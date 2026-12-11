@@ -10,17 +10,17 @@ lang: en
 scenario: "Two company codes must present one consolidated chart for group reporting."
 question: "Which structure enables comparable statements?"
 options:
-  - { id: a, text: "Separate charts per code with manual mapping each close" }
+  - { id: a, text: "Business areas replacing company codes" }
   - { id: b, text: "One shared operating chart of accounts assigned to both codes" }
   - { id: c, text: "A single company code for both legal entities" }
-  - { id: d, text: "Business areas replacing company codes" }
+  - { id: d, text: "Separate charts per code with manual mapping each close" }
 answer: [b]
 explanation:
   correct: "A shared operating chart assigned across codes gives consolidation comparable account structures."
   wrong:
-    a: "Manual mapping recreates comparability laboriously per close."
+    a: "Business areas segment within codes and cannot replace legal units."
     c: "Merging legal entities into one code destroys legal balance sheet separation."
-    d: "Business areas segment within codes and cannot replace legal units."
+    d: "Manual mapping recreates comparability laboriously per close."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/common-practices-for-implementing-sap-s-4hana
     title: "Common Practices for Implementing SAP S/4HANA (SAP Learning)"

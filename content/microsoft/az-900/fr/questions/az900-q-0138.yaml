@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un responsable demande pourquoi la défense en profondeur utilise plusieurs couches."
 question: "Quel est l'objectif principal ?"
 options:
-  - { id: a, text: "Réduire la facture" }
-  - { id: b, text: "Remplacer les contrôles d'identité" }
-  - { id: c, text: "Faire en sorte qu'un seul pare-feu suffise" }
-  - { id: d, text: "Ralentir ou arrêter un attaquant si une couche échoue" }
+  - { id: a, text: "Ralentir ou arrêter un attaquant si une couche échoue" }
+  - { id: b, text: "Faire en sorte qu'un seul pare-feu suffise" }
+  - { id: c, text: "Réduire la facture" }
+  - { id: d, text: "Remplacer les contrôles d'identité" }
 explanation:
   correct: "Chaque couche protège la suivante, de sorte qu'une défaillance n'expose pas les données."
   wrong:
-    a: "Ce n'est pas le but."
-    b: "L'identité est l'une des couches."
-    c: "C'est l'inverse."
+    b: "C'est l'inverse."
+    c: "Ce n'est pas le but."
+    d: "L'identité est l'une des couches."

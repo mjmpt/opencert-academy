@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-3.2]
 lang: en
 title: "Distributed training for large models and data parallel workloads"
-summary: "['Data parallelism scales dataset throughput across workers.', 'Model parallelism splits models too large for one device.', 'Profiling picks the scaling lever.', 'Checkpoints protect long runs from restarts.', 'Distributed runs need their own quality comparison.']"
+summary: "Data parallelism scales dataset throughput across workers. Model parallelism splits models too large for one device. Profiling picks the scaling lever. Checkpoints protect long runs from restarts. Distributed runs need their own quality comparison."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training

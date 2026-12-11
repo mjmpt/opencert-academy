@@ -12,15 +12,15 @@ question: "What risk does this habit create?"
 options:
   - { id: a, text: "Reference assets never copy any fields, so creation is always safe" }
   - { id: b, text: "Inherited fields such as capitalization date can be wrong and must be reviewed" }
-  - { id: c, text: "Capitalization dates cannot be inherited from reference assets" }
-  - { id: d, text: "Class defaults override every field on the new asset record" }
+  - { id: c, text: "Class defaults override every field on the new asset record" }
+  - { id: d, text: "Capitalization dates cannot be inherited from reference assets" }
 answer: [b]
 explanation:
   correct: "Reference creation offers defaults but fields such as capitalization date must not be copied blindly, because wrong dates shift depreciation start."
   wrong:
     a: "Copying does transfer values, which is exactly why review matters."
-    c: "Dates can be inherited, so blind acceptance starts depreciation incorrectly."
-    d: "Class defaults shape new records but per asset review still applies."
+    c: "Class defaults shape new records but per asset review still applies."
+    d: "Dates can be inherited, so blind acceptance starts depreciation incorrectly."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
     title: "Processing Acquisitions (SAP Learning)"

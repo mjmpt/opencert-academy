@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "iPhone 在蜂窝数据上能访问办公室邮件，在办公室 Wi-Fi 上失败。同一 Wi-Fi 上的 Android 手机正常。"
 question: "哪个范围结论最好？"
 options:
-  - { id: a, text: "故障在 iPhone 无线配置或客户端设置" }
-  - { id: b, text: "办公室服务器宕机" }
-  - { id: c, text: "所有移动设备都不支持" }
-  - { id: d, text: "蜂窝通畅证明 Wi-Fi 健康" }
+  - { id: a, text: "所有移动设备都不支持" }
+  - { id: b, text: "故障在 iPhone 无线配置或客户端设置" }
+  - { id: c, text: "蜂窝通畅证明 Wi-Fi 健康" }
+  - { id: d, text: "办公室服务器宕机" }
 explanation:
   correct: "同一 Wi-Fi 上其他客户端正常，把故障定位到本设备配置、证书、私有地址处理或设置。"
   wrong:
-    b: "其他客户端访问服务已证明服务器健康。"
-    c: "同一网络上的 Android 成功与笼统说法矛盾。"
-    d: "蜂窝绕过办公室 Wi-Fi，不能证明它对本客户端健康。"
+    a: "同一网络上的 Android 成功与笼统说法矛盾。"
+    c: "蜂窝绕过办公室 Wi-Fi，不能证明它对本客户端健康。"
+    d: "其他客户端访问服务已证明服务器健康。"

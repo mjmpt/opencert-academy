@@ -4,12 +4,12 @@ lang: zh-hans
 scenario: "技术人员在培训表上把一次 Web 请求映射到 OSI 模型。正在审核三项陈述。"
 question: "哪两项陈述正确地把应用流量映射到相应层级？（选两项。）"
 options:
-  - { id: a, text: "TCP 分段发生在传输层" }
-  - { id: b, text: "IP 数据包转发发生在网络层" }
-  - { id: c, text: "Ethernet 成帧发生在传输层" }
-  - { id: d, text: "HTTP 请求创建发生在物理层" }
+  - { id: a, text: "IP 数据包转发发生在网络层" }
+  - { id: b, text: "HTTP 请求创建发生在物理层" }
+  - { id: c, text: "TCP 分段发生在传输层" }
+  - { id: d, text: "Ethernet 成帧发生在传输层" }
 explanation:
   correct: "TCP 在传输层分段数据，IP 在网络层转发数据包，所以两项映射都正确。"
   wrong:
-    c: "Ethernet 成帧是数据链路层功能，不是传输层。"
-    d: "HTTP 请求构建于应用层，不是物理信号层。"
+    b: "HTTP 请求构建于应用层，不是物理信号层。"
+    d: "Ethernet 成帧是数据链路层功能，不是传输层。"

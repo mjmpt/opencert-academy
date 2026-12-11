@@ -3,7 +3,7 @@ id: sap-l-5.1b
 exam: sap-c03
 lang: pt-br
 title: "Operar infraestrutura como código: deriva, atualizações, substituição e implantação multi-conta"
-summary: "['A deriva é um sinal de processo, e não apenas um estado de recurso.', 'O comportamento de substituição deve ser pré-visualizado para recursos com estado.', 'Implantações percentuais limitam o raio de impacto da infraestrutura.', 'A exclusão de pilha é uma decisão de governança de dados.', 'Pipelines permanecem autoritativos quando os caminhos de console são restritos.']"
+summary: "A deriva é um sinal de processo, e não apenas um estado de recurso. O comportamento de substituição deve ser pré-visualizado para recursos com estado. Implantações percentuais limitam o raio de impacto da infraestrutura. A exclusão de pilha é uma decisão de governança de dados. Pipelines permanecem autoritativos quando os caminhos de console são restritos."
 ---
 
 ## Cenário

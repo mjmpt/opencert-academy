@@ -9,15 +9,15 @@ question: >
   ¿Qué servicio de Azure da recomendaciones personalizadas para reducir este coste?
 options:
   - { id: a, text: "Azure Advisor" }
-  - { id: b, text: "Azure Service Health" }
-  - { id: c, text: "Azure Arc" }
-  - { id: d, text: "Microsoft Purview" }
+  - { id: b, text: "Azure Arc" }
+  - { id: c, text: "Microsoft Purview" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: >
     Azure Advisor analiza la configuración y el uso de sus recursos y da
     recomendaciones, incluidas las de coste, como redimensionar o apagar VM
     infrautilizadas.
   wrong:
-    b: "Service Health informa de incidencias y mantenimientos planificados de Azure, no de ahorros."
-    c: "Azure Arc extiende la administración de Azure a recursos fuera de Azure."
-    d: "Microsoft Purview se ocupa de la gobernanza de datos y el cumplimiento, no del tamaño de las VM."
+    b: "Azure Arc extiende la administración de Azure a recursos fuera de Azure."
+    c: "Microsoft Purview se ocupa de la gobernanza de datos y el cumplimiento, no del tamaño de las VM."
+    d: "Service Health informa de incidencias y mantenimientos planificados de Azure, no de ahorros."

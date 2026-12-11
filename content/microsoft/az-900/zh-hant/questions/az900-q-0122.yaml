@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "分公司檔案伺服器需要保留本機快取，同時共用的主要複本存放在 Azure 中，並進行雙向同步。"
 question: "哪一項工具最符合需求？"
 options:
-  - { id: a, text: "Azure File Sync" }
-  - { id: b, text: "AzCopy" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Storage Explorer" }
+  - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Azure File Sync 可將 Windows Server 與 Azure 檔案共用進行同步，並能將冷檔案分層至雲端。"
   wrong:
-    b: "每次執行時進行單向複製。"
-    c: "用於離線傳輸。"
-    d: "手動 GUI 工具。"
+    a: "每次執行時進行單向複製。"
+    c: "手動 GUI 工具。"
+    d: "用於離線傳輸。"

@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um estudante escreve 2001:db8::1::2 como endereço IPv6 para uma questão de exame."
 question: "Por que essa grafia é inválida?"
 options:
-  - { id: a, text: "Dois-pontos duplos podem aparecer apenas uma vez em um endereço" }
-  - { id: b, text: "Os grupos IPv6 devem ser decimais" }
+  - { id: a, text: "Os separadores de dois-pontos são opcionais" }
+  - { id: b, text: "Dois-pontos duplos podem aparecer apenas uma vez em um endereço" }
   - { id: c, text: "Os endereços precisam de apenas quatro grupos" }
-  - { id: d, text: "Os separadores de dois-pontos são opcionais" }
+  - { id: d, text: "Os grupos IPv6 devem ser decimais" }
 explanation:
   correct: "Os dois-pontos duplos comprimem uma única sequência de grupos zerados e podem ser usados apenas uma vez para evitar ambiguidade."
   wrong:
-    b: "Os grupos IPv6 são hexadecimais, não decimais."
+    a: "Os dois-pontos separam os oito grupos hexadecimais."
     c: "Um endereço completo tem oito grupos antes da compressão."
-    d: "Os dois-pontos separam os oito grupos hexadecimais."
+    d: "Os grupos IPv6 são hexadecimais, não decimais."

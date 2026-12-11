@@ -4,13 +4,13 @@ lang: de
 scenario: "Die Finanzabteilung moechte die Azure-Rechnung nach Abteilung aufteilen."
 question: "Was sollte auf die Ressourcen angewendet werden?"
 options:
-  - { id: a, text: "Ressourcensperren" }
-  - { id: b, text: "Tags wie Department=Sales" }
+  - { id: a, text: "Tags wie Department=Sales" }
+  - { id: b, text: "Ressourcensperren" }
   - { id: c, text: "Verfügbarkeitszonen" }
   - { id: d, text: "Private Endpunkte" }
 explanation:
   correct: "Tags sind Name-Wert-Paare, nach denen die Kostenanalyse gruppieren kann."
   wrong:
-    a: "Keine Auswirkung auf Berichte."
+    b: "Keine Auswirkung auf Berichte."
     c: "Resilienz."
     d: "Netzwerk."

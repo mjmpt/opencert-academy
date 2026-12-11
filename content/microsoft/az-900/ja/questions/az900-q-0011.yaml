@@ -5,12 +5,12 @@ scenario: "あるニュースサイトが、ロードバランサーの背後に
 question: "チームはどのオプションを使用すべきですか。"
 options:
   - { id: a, text: "可用性セット" }
-  - { id: b, text: "Azure Virtual Machine Scale Sets" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "既存の各仮想マシンに対するより大きな仮想マシンサイズ" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "既存の各仮想マシンに対するより大きな仮想マシンサイズ" }
+  - { id: d, text: "Azure Virtual Machine Scale Sets" }
 explanation:
   correct: "Virtual Machine Scale Setsはロードバランスされた仮想マシンのグループを管理し、需要やスケジュールに基づいてインスタンスの数を自動的に増減させることができます。"
   wrong:
     a: "可用性セットは仮想マシンを障害ドメインと更新ドメインに分散させますが、仮想マシンの追加や削除は行いません。"
-    c: "Azure Virtual Desktopはユーザーにデスクトップとアプリを提供するものであり、API層をスケールさせるものではありません。"
-    d: "サイズ変更は各仮想マシンを大きくするものであり、インスタンスを追加するものではなく、再起動が必要です。"
+    b: "Azure Virtual Desktopはユーザーにデスクトップとアプリを提供するものであり、API層をスケールさせるものではありません。"
+    c: "サイズ変更は各仮想マシンを大きくするものであり、インスタンスを追加するものではなく、再起動が必要です。"

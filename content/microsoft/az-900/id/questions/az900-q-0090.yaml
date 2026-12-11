@@ -4,13 +4,13 @@ lang: id
 scenario: "Badan federal AS memerlukan lingkungan Azure yang dioperasikan oleh personel AS yang disaring dan diisolasi dari awan publik."
 question: "Apa yang harus digunakan?"
 options:
-  - { id: a, text: "Pasangan wilayah (region pair) di AS" }
-  - { id: b, text: "Availability zone" }
+  - { id: a, text: "Azure Government" }
+  - { id: b, text: "Pasangan wilayah (region pair) di AS" }
   - { id: c, text: "Azure yang dioperasikan oleh 21Vianet" }
-  - { id: d, text: "Azure Government" }
+  - { id: d, text: "Availability zone" }
 explanation:
   correct: "Azure Government adalah awan berdaulat untuk lembaga pemerintah AS dan mitra mereka."
   wrong:
-    a: "Masih Azure publik."
-    b: "Di dalam wilayah publik."
+    b: "Masih Azure publik."
     c: "Untuk Cina."
+    d: "Di dalam wilayah publik."

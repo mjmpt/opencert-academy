@@ -5,12 +5,12 @@ scenario: "A produção foi corrigida à mão durante um incidente. A homologaç
 question: "Qual prática de IaC impede esta classe de deriva?"
 options:
   - { id: a, text: "Documentar as mudanças pelo console numa wiki, depois de cada incidente" }
-  - { id: b, text: "Gerenciar recursos por templates revisados e parametrizados, no controle de versão, com detecção programada de deriva" }
-  - { id: c, text: "Tirar snapshots mensais dos servidores de produção, como método de reconstrução" }
-  - { id: d, text: "Congelar permanentemente as mudanças em produção" }
+  - { id: b, text: "Congelar permanentemente as mudanças em produção" }
+  - { id: c, text: "Gerenciar recursos por templates revisados e parametrizados, no controle de versão, com detecção programada de deriva" }
+  - { id: d, text: "Tirar snapshots mensais dos servidores de produção, como método de reconstrução" }
 explanation:
   correct: "Templates sob revisão, com ambientes parametrizados, tornam a produção reproduzível, e a detecção de deriva expõe correções manuais como defeitos a corrigir."
   wrong:
     a: "A documentação em wiki escrita depois perde mudanças não registradas, e não consegue reconstruir de forma confiável."
-    c: "Snapshots de servidores preservam flocos de neve, em vez de infraestrutura declarada, e derivam silenciosamente."
-    d: "Congelar a mudança não remove a deriva existente, nem permite a reconstrução."
+    b: "Congelar a mudança não remove a deriva existente, nem permite a reconstrução."
+    d: "Snapshots de servidores preservam flocos de neve, em vez de infraestrutura declarada, e derivam silenciosamente."

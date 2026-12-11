@@ -4,13 +4,13 @@ lang: ja
 scenario: "Web層は、CPUが高いときに自動的にVMを追加し、低下したときに削除する必要があり、同一のVMを使用します。"
 question: "何を使用すべきですか。"
 options:
-  - { id: a, text: "可用性セット" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Virtual Machine Scale Sets" }
-  - { id: c, text: "Azure Virtual Desktop" }
+  - { id: c, text: "可用性セット" }
   - { id: d, text: "単一のより大きなVM" }
 explanation:
   correct: "スケールセットは、自動的にスケーリングする同一の負荷分散されたVMグループを管理します。"
   wrong:
-    a: "VMを分散させますが、自動スケーリングは行いません。"
-    c: "ユーザー向けのデスクトップです。"
+    a: "ユーザー向けのデスクトップです。"
+    c: "VMを分散させますが、自動スケーリングは行いません。"
     d: "水平スケーリングが行われません。"

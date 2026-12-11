@@ -8,15 +8,15 @@ scenario: >
 question: >
   ¿Qué modelo de nube usa el grupo hospitalario?
 options:
-  - { id: a, text: "Nube pública" }
-  - { id: b, text: "Nube privada" }
-  - { id: c, text: "Nube híbrida" }
-  - { id: d, text: "Nube comunitaria" }
+  - { id: a, text: "Nube privada" }
+  - { id: b, text: "Nube híbrida" }
+  - { id: c, text: "Nube comunitaria" }
+  - { id: d, text: "Nube pública" }
 explanation:
   correct: >
     Una nube híbrida combina un entorno privado, aquí el centro de datos del propio
     hospital, con la nube pública, conectados para que las cargas trabajen juntas.
   wrong:
-    a: "Parte de la carga se queda en el centro de datos del hospital, así que no es solo nube pública."
-    b: "El sitio de citas se ejecuta en Azure, una nube pública, así que no es solo nube privada."
-    d: "La nube comunitaria no está entre los modelos del temario de AZ-900, y nada en el escenario describe un entorno comunitario compartido."
+    a: "El sitio de citas se ejecuta en Azure, una nube pública, así que no es solo nube privada."
+    c: "La nube comunitaria no está entre los modelos del temario de AZ-900, y nada en el escenario describe un entorno comunitario compartido."
+    d: "Parte de la carga se queda en el centro de datos del hospital, así que no es solo nube pública."

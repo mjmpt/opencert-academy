@@ -10,17 +10,17 @@ lang: en
 scenario: "Two regions run incident management differently: one logs customer impact first, the other logs device names first. Group reporting becomes impossible to compare."
 question: "Which practice guide benefit is missing?"
 options:
-  - { id: a, text: "Consistent practice structure from the official guides, enabling common purpose, inputs, outputs, and metrics with local tailoring" }
+  - { id: a, text: "Removal of local context" }
   - { id: b, text: "Identical staffing in every region" }
-  - { id: c, text: "Removal of local context" }
-  - { id: d, text: "A single tool for all regions" }
-answer: [a]
+  - { id: c, text: "A single tool for all regions" }
+  - { id: d, text: "Consistent practice structure from the official guides, enabling common purpose, inputs, outputs, and metrics with local tailoring" }
+answer: [d]
 explanation:
   correct: "Practice guides give a common structure and definitions. Regions can tailor execution while keeping purpose, interfaces, and metrics comparable."
   wrong:
+    a: "Guides enable tailoring. They do not erase context."
     b: "Staffing levels legitimately differ. Comparability comes from shared definitions and metrics."
-    c: "Guides enable tailoring. They do not erase context."
-    d: "Tooling varies in practice. The guide structure, not the tool, creates comparability."
+    c: "Tooling varies in practice. The guide structure, not the tool, creates comparability."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

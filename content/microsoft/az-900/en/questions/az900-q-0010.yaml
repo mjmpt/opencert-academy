@@ -16,8 +16,8 @@ question: >
 options:
   - { id: a, text: "Azure VPN Gateway with a site-to-site connection" }
   - { id: b, text: "Azure ExpressRoute" }
-  - { id: c, text: "Virtual network peering" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Virtual network peering" }
 answer: [b]
 explanation:
   correct: >
@@ -26,8 +26,8 @@ explanation:
     cross the public internet.
   wrong:
     a: A site-to-site VPN encrypts traffic, but the tunnel still runs over the public internet.
-    c: Peering connects Azure virtual networks to each other, not an on-premises datacenter to Azure.
-    d: Azure DNS resolves names. It does not carry the bank's traffic.
+    c: Azure DNS resolves names. It does not carry the bank's traffic.
+    d: Peering connects Azure virtual networks to each other, not an on-premises datacenter to Azure.
 
 sources:
   - url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction

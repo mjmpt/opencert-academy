@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um roteador de produção precisa ser administrado a partir da LAN do escritório. Acesso de comando criptografado e seguro é obrigatório."
 question: "Qual método de acesso deve ser selecionado?"
 options:
-  - { id: a, text: "SSH na porta TCP 22" }
-  - { id: b, text: "Telnet na porta TCP 23" }
-  - { id: c, text: "Sessão FTP simples" }
-  - { id: d, text: "Página HTTP do dispositivo sem autenticação por padrão" }
+  - { id: a, text: "Página HTTP do dispositivo sem autenticação por padrão" }
+  - { id: b, text: "SSH na porta TCP 22" }
+  - { id: c, text: "Telnet na porta TCP 23" }
+  - { id: d, text: "Sessão FTP simples" }
 explanation:
   correct: "O SSH fornece acesso de comando autenticado e criptografado e é o caminho padrão em produção."
   wrong:
-    b: "O Telnet envia credenciais e comandos em texto claro."
-    c: "O FTP transfere arquivos e não fornece administração segura."
-    d: "Páginas de gerenciamento simples expõem sessões, a menos que sejam protegidas por projeto e TLS."
+    a: "Páginas de gerenciamento simples expõem sessões, a menos que sejam protegidas por projeto e TLS."
+    c: "O Telnet envia credenciais e comandos em texto claro."
+    d: "O FTP transfere arquivos e não fornece administração segura."

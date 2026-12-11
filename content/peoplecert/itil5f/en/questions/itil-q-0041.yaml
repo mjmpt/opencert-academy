@@ -10,17 +10,17 @@ lang: en
 scenario: "A sponsor asks which component decides whether a risky AI use case proceeds in a regulated service."
 question: "Which answer fits the value system?"
 options:
-  - { id: a, text: "Guiding principles alone decide, governance is commentary" }
-  - { id: b, text: "Governance sets policies, thresholds, and escalation for such decisions, informed by principles and evidence from practices and improvement" }
+  - { id: a, text: "Management practices set organisational risk appetite" }
+  - { id: b, text: "Guiding principles alone decide, governance is commentary" }
   - { id: c, text: "The value chain decides policy by majority vote" }
-  - { id: d, text: "Management practices set organisational risk appetite" }
-answer: [b]
+  - { id: d, text: "Governance sets policies, thresholds, and escalation for such decisions, informed by principles and evidence from practices and improvement" }
+answer: [d]
 explanation:
   correct: "Governance directs and controls through policies and thresholds. Principles inform judgement, practices supply evidence, and improvement learns from results."
   wrong:
-    a: "Principles guide but do not authorise. Authorisation and thresholds are governance work."
+    a: "Risk appetite is a governance decision. Practices operate within it."
+    b: "Principles guide but do not authorise. Authorisation and thresholds are governance work."
     c: "Chain activities deliver and support. They do not set policy."
-    d: "Risk appetite is a governance decision. Practices operate within it."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

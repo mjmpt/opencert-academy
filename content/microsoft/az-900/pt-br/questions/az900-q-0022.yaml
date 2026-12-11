@@ -9,8 +9,8 @@ question: >
   Qual opção de preço se encaixa melhor?
 options:
   - { id: a, text: "Pay-as-you-go" }
-  - { id: b, text: "Uma reserva com prazo de três anos" }
-  - { id: c, text: "Preço spot" }
+  - { id: b, text: "Preço spot" }
+  - { id: c, text: "Uma reserva com prazo de três anos" }
   - { id: d, text: "Uma conta gratuita" }
 explanation:
   correct: >
@@ -18,5 +18,5 @@ explanation:
     Uma VM que roda o tempo todo por anos é o caso típico.
   wrong:
     a: "O pay-as-you-go não tem compromisso, o que também significa nenhum desconto por compromisso."
-    c: "A capacidade spot pode ser retirada com pouco aviso, o que não serve para um banco de dados que precisa ficar no ar."
+    b: "A capacidade spot pode ser retirada com pouco aviso, o que não serve para um banco de dados que precisa ficar no ar."
     d: "Uma conta gratuita dá créditos e serviços limitados por pouco tempo, não para produção de longo prazo."

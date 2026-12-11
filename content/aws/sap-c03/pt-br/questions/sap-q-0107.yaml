@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Servidores de aplicativo são substituídos pelo Auto Scaling durante incidentes, levando consigo os logs locais. Investigadores não conseguem reconstruir as requisições depois do fato."
 question: "Para onde os logs do aplicativo devem ser enviados, por projeto?"
 options:
-  - { id: a, text: "Para um arquivo no servidor sobrevivente do escritório" }
-  - { id: b, text: "Centralizados para o CloudWatch Logs, com campos estruturados e identificadores de correlação, retidos conforme as necessidades de investigação" }
+  - { id: a, text: "Centralizados para o CloudWatch Logs, com campos estruturados e identificadores de correlação, retidos conforme as necessidades de investigação" }
+  - { id: b, text: "Para um arquivo no servidor sobrevivente do escritório" }
   - { id: c, text: "Para lugar nenhum, porque métricas substituem logs por completo" }
   - { id: d, text: "Para o user data do próximo template de lançamento de instância" }
 explanation:
   correct: "O envio central de logs sobrevive à substituição de instância e torna possíveis consultas estruturadas entre frotas, com identificadores de correlação."
   wrong:
-    a: "Arquivos em servidor de escritório dependem de coleta manual e perdem instâncias substituídas."
+    b: "Arquivos em servidor de escritório dependem de coleta manual e perdem instâncias substituídas."
     c: "Métricas resumem o comportamento, mas não conseguem reconstruir eventos individuais de requisições."
     d: "O user data é um local de script de inicialização, e não um armazenamento de logs."

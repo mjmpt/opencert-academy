@@ -10,15 +10,15 @@ question: >
   Welchen Ansatz beschreibt der Architekt?
 options:
   - { id: a, text: "Defense in Depth (Tiefenverteidigung)" }
-  - { id: b, text: "Das Modell der geteilten Verantwortung" }
+  - { id: b, text: "Einmaliges Anmelden (Single Sign-On)" }
   - { id: c, text: "Das verbrauchsbasierte Modell" }
-  - { id: d, text: "Einmaliges Anmelden (Single Sign-On)" }
+  - { id: d, text: "Das Modell der geteilten Verantwortung" }
 answer: [a]
 explanation:
   correct: >
     Defense in Depth verwendet mehrere Schutzschichten wie Perimeter, Netzwerk, Compute, Anwendung
     und Daten, sodass beim Durchbrechen einer Schicht die nächste die Daten weiterhin schützt.
   wrong:
-    b: Das Modell der geteilten Verantwortung teilt die Pflichten zwischen Microsoft und dem Kunden auf. Es ist kein geschichtetes Sicherheitsdesign.
+    b: Single Sign-On ist ein Identitätsmerkmal, kein geschichtetes Design.
     c: Das verbrauchsbasierte Modell dreht sich um das Bezahlen für das, was Sie nutzen.
-    d: Single Sign-On ist ein Identitätsmerkmal, kein geschichtetes Design.
+    d: Das Modell der geteilten Verantwortung teilt die Pflichten zwischen Microsoft und dem Kunden auf. Es ist kein geschichtetes Sicherheitsdesign.

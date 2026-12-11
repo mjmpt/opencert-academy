@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un serveur de base de données fonctionnera 24 h/24 et 7 j/7 pendant au moins trois ans avec la même taille."
 question: "Quelle option de tarification offre généralement la plus grande économie par rapport au paiement à l'utilisation ?"
 options:
-  - { id: a, text: "Tarification Spot" }
-  - { id: b, text: "Une réservation de trois ans" }
-  - { id: c, text: "Paiement à l'utilisation avec arrêt manuel" }
-  - { id: d, text: "Un compte gratuit" }
+  - { id: a, text: "Une réservation de trois ans" }
+  - { id: b, text: "Paiement à l'utilisation avec arrêt manuel" }
+  - { id: c, text: "Un compte gratuit" }
+  - { id: d, text: "Tarification Spot" }
 explanation:
   correct: "Les réservations d'un ou trois ans offrent des remises importantes pour une utilisation stable et prévisible."
   wrong:
-    a: "Peut être réquisitionné, inadapté pour une base de données 24 h/24 et 7 j/7."
-    c: "Un serveur 24 h/24 et 7 j/7 ne peut pas être arrêté."
-    d: "Crédits et services limités."
+    b: "Un serveur 24 h/24 et 7 j/7 ne peut pas être arrêté."
+    c: "Crédits et services limités."
+    d: "Peut être réquisitionné, inadapté pour une base de données 24 h/24 et 7 j/7."

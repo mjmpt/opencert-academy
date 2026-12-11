@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-3.2]
 lang: en
 title: "Network cost architecture patterns: centralised egress, inspection and endpoint placement"
-summary: "['Blanket centralisation charges every flow for inspection few need.', 'Gateway endpoints are the cheap correct path for S3 and DynamoDB.', 'Interface endpoints cost hourly per zone plus processing.', 'Flow classification is the core network cost architecture skill.', 'Cost attribution proves whether the design rules survived contact with usage.']"
+summary: "Blanket centralisation charges every flow for inspection few need. Gateway endpoints are the cheap correct path for S3 and DynamoDB. Interface endpoints cost hourly per zone plus processing. Flow classification is the core network cost architecture skill. Cost attribution proves whether the design rules survived contact with usage."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html

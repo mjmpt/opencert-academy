@@ -5,12 +5,12 @@ scenario: "Advisor empfiehlt das Herunterfahren einer VM, die zwei Wochen lang e
 question: "Zu welcher Advisor-Kategorie gehört dies?"
 options:
   - { id: a, text: "Kosten (Cost)" }
-  - { id: b, text: "Zuverlässigkeit (Reliability)" }
-  - { id: c, text: "Sicherheit (Security)" }
-  - { id: d, text: "Operative Exzellenz (Operational excellence)" }
+  - { id: b, text: "Sicherheit (Security)" }
+  - { id: c, text: "Operative Exzellenz (Operational excellence)" }
+  - { id: d, text: "Zuverlässigkeit (Reliability)" }
 explanation:
   correct: "Das Anpassen der Größe oder das Herunterfahren unterlasteter Ressourcen ist eine Kostenempfehlung."
   wrong:
-    b: "Betrifft die Kontinuität."
-    c: "Betrifft Bedrohungen."
-    d: "Betrifft die Prozesseffizienz."
+    b: "Betrifft Bedrohungen."
+    c: "Betrifft die Prozesseffizienz."
+    d: "Betrifft die Kontinuität."

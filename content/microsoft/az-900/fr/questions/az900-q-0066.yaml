@@ -5,12 +5,12 @@ scenario: "Une banque conserve ses systèmes principaux dans son propre centre d
 question: "Quel est ce modèle de cloud ?"
 options:
   - { id: a, text: "Cloud hybride" }
-  - { id: b, text: "Cloud public uniquement" }
-  - { id: c, text: "Cloud privé uniquement" }
-  - { id: d, text: "Cloud communautaire" }
+  - { id: b, text: "Cloud privé uniquement" }
+  - { id: c, text: "Cloud communautaire" }
+  - { id: d, text: "Cloud public uniquement" }
 explanation:
   correct: "Le cloud hybride combine des environnements publics et privés qui fonctionnent ensemble."
   wrong:
-    b: "Une partie du patrimoine informatique est sur site."
-    c: "Le site Web s'exécute dans un cloud public."
-    d: "Partagé par des organisations ayant des besoins communs, ce qui n'est pas décrit ici."
+    b: "Le site Web s'exécute dans un cloud public."
+    c: "Partagé par des organisations ayant des besoins communs, ce qui n'est pas décrit ici."
+    d: "Une partie du patrimoine informatique est sur site."

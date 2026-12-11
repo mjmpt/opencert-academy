@@ -4,13 +4,13 @@ lang: de
 scenario: "Eine neue Analystin beziehungsweise ein neuer Analyst beschreibt Governance als die Abteilung, die Einkäufe genehmigt. Die verantwortliche Person für den Service korrigiert die Definition für einen Workshop."
 question: "Welche Definition ist korrekt?"
 options:
-  - { id: a, text: "Governance ist eine Einkaufsabteilung" }
-  - { id: b, text: "Governance ist die Art, wie eine Organisation Aktivitäten steuert und kontrolliert, mit Politiken, Verantwortlichkeiten und Schwellen, innerhalb derer Arbeit geschieht" }
+  - { id: a, text: "Governance gilt nur für Lieferanten" }
+  - { id: b, text: "Governance ist eine Einkaufsabteilung" }
   - { id: c, text: "Governance bedeutet Mikromanagement jeder Aufgabe" }
-  - { id: d, text: "Governance gilt nur für Lieferanten" }
+  - { id: d, text: "Governance ist die Art, wie eine Organisation Aktivitäten steuert und kontrolliert, mit Politiken, Verantwortlichkeiten und Schwellen, innerhalb derer Arbeit geschieht" }
 explanation:
   correct: "Governance steuert und kontrolliert: Politiken, Verantwortlichkeiten, Entscheidungsrechte und Eskalationsschwellen. Sie ermöglicht Arbeit innerhalb von Leitplanken, statt jede Aufgabe auszuführen."
   wrong:
-    a: "Einkauf ist eine gesteuerte Aktivität. Er ist nicht die Definition."
+    a: "Governance umfasst die ganze Organisation und ihre Partner."
+    b: "Einkauf ist eine gesteuerte Aktivität. Er ist nicht die Definition."
     c: "Kontrolle durch Ausnahme ist das Gegenteil von Mikromanagement."
-    d: "Governance umfasst die ganze Organisation und ihre Partner."

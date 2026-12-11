@@ -4,13 +4,13 @@ lang: es
 scenario: "Una plantilla base de registro y red debe existir correctamente en cuarenta cuentas. La ingeniería hoy la despliega manualmente cuenta por cuenta con resultados inconsistentes."
 question: "¿Qué patrón de CloudFormation despliega líneas base a escala del entorno?"
 options:
-  - { id: a, text: "CloudFormation StackSets administrados centralmente con despliegue por etapas en porcentaje y roles limitados de destino" }
-  - { id: b, text: "Cuarenta pilas creadas manualmente desde sesiones de consola" }
-  - { id: c, text: "Una pila en la cuenta de gestión que llega a cuentas miembro sin roles" }
-  - { id: d, text: "Enviar plantillas por correo a responsables de cuenta para autoservicio" }
+  - { id: a, text: "Cuarenta pilas creadas manualmente desde sesiones de consola" }
+  - { id: b, text: "Una pila en la cuenta de gestión que llega a cuentas miembro sin roles" }
+  - { id: c, text: "Enviar plantillas por correo a responsables de cuenta para autoservicio" }
+  - { id: d, text: "CloudFormation StackSets administrados centralmente con despliegue por etapas en porcentaje y roles limitados de destino" }
 explanation:
   correct: "StackSets abanica una plantilla gobernada entre cuentas y Regions desde un punto central de administración, con control de despliegue acotando el radio de explosión de defectos."
   wrong:
-    b: "Las pilas manuales por cuenta reproducen líneas base inconsistentes."
-    c: "Una pila de gestión sin roles en cuentas destino no puede aprovisionar recursos miembro."
-    d: "Las plantillas por correo dependen de una ejecución local inconsistente."
+    a: "Las pilas manuales por cuenta reproducen líneas base inconsistentes."
+    b: "Una pila de gestión sin roles en cuentas destino no puede aprovisionar recursos miembro."
+    c: "Las plantillas por correo dependen de una ejecución local inconsistente."

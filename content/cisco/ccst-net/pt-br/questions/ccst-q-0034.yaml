@@ -5,12 +5,12 @@ scenario: "Uma estação Linux precisa listar seus endereços antes de um teste 
 question: "Preencha a lacuna com o comando Linux que lista endereços de interface: ____"
 options:
   - { id: a, text: "ip address show" }
-  - { id: b, text: "ifconfig" }
-  - { id: c, text: "ipconfig" }
-  - { id: d, text: "ping" }
+  - { id: b, text: "ipconfig" }
+  - { id: c, text: "ping" }
+  - { id: d, text: "ifconfig" }
 explanation:
   correct: "ip address show lista interfaces, endereços e estado do enlace no Linux."
   wrong:
-    b: "ifconfig é a ferramenta de interface mais antiga e pode estar ausente em instalações modernas."
-    c: "ipconfig é o comando de endereçamento do Windows."
-    d: "ping testa acessibilidade por eco em vez de listar endereços."
+    b: "ipconfig é o comando de endereçamento do Windows."
+    c: "ping testa acessibilidade por eco em vez de listar endereços."
+    d: "ifconfig é a ferramenta de interface mais antiga e pode estar ausente em instalações modernas."

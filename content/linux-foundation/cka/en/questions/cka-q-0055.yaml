@@ -10,17 +10,17 @@ lang: en
 scenario: "kubectl get service shows external IP pending for a LoadBalancer Service on bare metal."
 question: "What is missing?"
 options:
-  - { id: a, text: "A default StorageClass for the load balancer" }
-  - { id: b, text: "An implementation provisioning external addresses, absent cloud integration" }
-  - { id: c, text: "Pod readiness probes on backends" }
-  - { id: d, text: "A headless clusterIP setting" }
-answer: [b]
+  - { id: a, text: "A headless clusterIP setting" }
+  - { id: b, text: "Pod readiness probes on backends" }
+  - { id: c, text: "An implementation provisioning external addresses, absent cloud integration" }
+  - { id: d, text: "A default StorageClass for the load balancer" }
+answer: [c]
 explanation:
   correct: "Pending external IPs mean no cloud controller or bare metal provider has provisioned an address."
   wrong:
-    a: "Storage classes provision volumes, not load balancer addresses."
-    c: "Backend readiness affects endpoints, not external IP allocation."
-    d: "Headless settings change internal discovery, not provisioning."
+    a: "Headless settings change internal discovery, not provisioning."
+    b: "Backend readiness affects endpoints, not external IP allocation."
+    d: "Storage classes provision volumes, not load balancer addresses."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/service/
     title: "Service (Kubernetes)"

@@ -5,12 +5,12 @@ scenario: "A descoberta produz um relatório rico de percepções, mas o desenho
 question: "Qual disciplina do ciclo de vida foi quebrada? (Escolha uma.)"
 options:
   - { id: a, text: "As saídas de descobrir devem informar o desenho. Pular esse elo resolve problemas presumidos em vez de resultados descobertos" }
-  - { id: b, text: "Construir deve sempre preceder descobrir" }
-  - { id: c, text: "A qualidade do desenho é independente dos achados da descoberta" }
-  - { id: d, text: "Relatos de usuários são irrelevantes para as atividades do ciclo de vida" }
+  - { id: b, text: "A qualidade do desenho é independente dos achados da descoberta" }
+  - { id: c, text: "Relatos de usuários são irrelevantes para as atividades do ciclo de vida" }
+  - { id: d, text: "Construir deve sempre preceder descobrir" }
 explanation:
   correct: "Descobrir alimenta desenhar. Quando o elo quebra, o esforço mira problemas inventados e os resultados decepcionam."
   wrong:
-    b: "Construir antes de entender a demanda inverte a lógica do ciclo de vida."
-    c: "O desenho depende da evidência descoberta, mesmo que as atividades iterem."
-    d: "A evidência do usuário é entrada central para descoberta e desenho."
+    b: "O desenho depende da evidência descoberta, mesmo que as atividades iterem."
+    c: "A evidência do usuário é entrada central para descoberta e desenho."
+    d: "Construir antes de entender a demanda inverte a lógica do ciclo de vida."

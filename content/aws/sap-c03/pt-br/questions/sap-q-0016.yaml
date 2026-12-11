@@ -6,11 +6,11 @@ question: "Qual combinação de conectividade se encaixa?"
 options:
   - { id: a, text: "Site-to-Site VPN como único link para todos os locais" }
   - { id: b, text: "Direct Connect como caminho primário estável, com Site-to-Site VPN como backup nos locais adequados" }
-  - { id: c, text: "Ferramentas públicas de transferência de arquivos pela internet, sem criptografia de VPN" }
-  - { id: d, text: "Um único túnel VPN compartilhado por todos os locais, por um roteador de escritório" }
+  - { id: c, text: "Um único túnel VPN compartilhado por todos os locais, por um roteador de escritório" }
+  - { id: d, text: "Ferramentas públicas de transferência de arquivos pela internet, sem criptografia de VPN" }
 explanation:
   correct: "O Direct Connect oferece largura de banda privada e previsível para volume estável, enquanto a VPN dá um caminho criptografado, rápido de estabelecer, de backup pela internet."
   wrong:
     a: "A VPN sozinha atrela o desempenho estável de alto volume às condições do caminho de internet."
-    c: "A transferência pública sem criptografia falha nos requisitos de confidencialidade do tráfego de replicação."
-    d: "Um túnel compartilhado concentra a falha e não escala para locais de filial."
+    c: "Um túnel compartilhado concentra a falha e não escala para locais de filial."
+    d: "A transferência pública sem criptografia falha nos requisitos de confidencialidade do tráfego de replicação."

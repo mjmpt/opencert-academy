@@ -10,17 +10,17 @@ lang: en
 scenario: "Pipeline evidence (automated tests, reviews, deployment history) is presented to the change authority instead of signature forms. Audit quality improves and lead time falls."
 question: "Which interlock is demonstrated?"
 options:
-  - { id: a, text: "ITIL change enablement consuming DevOps pipeline evidence for faster, governed decisions" }
+  - { id: a, text: "Incident management owning deployments" }
   - { id: b, text: "Elimination of change governance" }
-  - { id: c, text: "Incident management owning deployments" }
-  - { id: d, text: "Problem management approving releases" }
-answer: [a]
+  - { id: c, text: "Problem management approving releases" }
+  - { id: d, text: "ITIL change enablement consuming DevOps pipeline evidence for faster, governed decisions" }
+answer: [d]
 explanation:
   correct: "Change enablement uses pipeline evidence to judge risk and authorise at delivery speed while keeping audit quality."
   wrong:
+    a: "Incidents restore service. They do not own release decisions."
     b: "Evidence based authorisation is governance operating, not governance removed."
-    c: "Incidents restore service. They do not own release decisions."
-    d: "Problem management investigates causes. It does not approve releases."
+    c: "Problem management investigates causes. It does not approve releases."
 sources:
   - url: https://www.peoplecert.org/help-and-support/faq-itil
     title: "ITIL FAQ (PeopleCert)"

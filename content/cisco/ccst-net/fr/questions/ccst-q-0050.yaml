@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un PC est déplacé vers une nouvelle prise murale dans le même VLAN. Quelques minutes plus tard, le trafic fonctionne sans intervention de l'administrateur."
 question: "Quel mécanisme a le plus probablement rétabli le transfert ?"
 options:
-  - { id: a, text: "La trame sortante suivante a réappris l'adresse MAC sur le nouveau port" }
-  - { id: b, text: "Le commutateur a redémarré automatiquement" }
-  - { id: c, text: "Un trunk VLAN a été créé" }
-  - { id: d, text: "DHCP a changé le sous-réseau" }
+  - { id: a, text: "DHCP a changé le sous-réseau" }
+  - { id: b, text: "La trame sortante suivante a réappris l'adresse MAC sur le nouveau port" }
+  - { id: c, text: "Le commutateur a redémarré automatiquement" }
+  - { id: d, text: "Un trunk VLAN a été créé" }
 explanation:
   correct: "L'apprentissage source met à jour le port d'un appareil déplacé dès sa prochaine trame transmise."
   wrong:
-    b: "Aucun redémarrage n'est nécessaire pour le comportement normal de réapprentissage."
-    c: "Les déplacements dans le même VLAN ne nécessitent aucun changement de trunk."
-    d: "Un changement de sous-réseau casserait l'adressage au lieu de le rétablir silencieusement."
+    a: "Un changement de sous-réseau casserait l'adressage au lieu de le rétablir silencieusement."
+    c: "Aucun redémarrage n'est nécessaire pour le comportement normal de réapprentissage."
+    d: "Les déplacements dans le même VLAN ne nécessitent aucun changement de trunk."

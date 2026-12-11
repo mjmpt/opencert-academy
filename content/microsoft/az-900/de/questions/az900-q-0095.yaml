@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Architekt erklärt, woraus eine Verfügbarkeitszone (Availability Zone) besteht."
 question: "Welche Aussage ist korrekt?"
 options:
-  - { id: a, text: "Ein Rack in einem Rechenzentrum" }
-  - { id: b, text: "Ein oder mehrere Rechenzentren mit unabhängiger Stromversorgung, Kühlung und Netzwerken" }
-  - { id: c, text: "Zwei weit voneinander entfernte Regionen" }
-  - { id: d, text: "Ein virtuelles Netzwerk" }
+  - { id: a, text: "Ein oder mehrere Rechenzentren mit unabhängiger Stromversorgung, Kühlung und Netzwerken" }
+  - { id: b, text: "Zwei weit voneinander entfernte Regionen" }
+  - { id: c, text: "Ein virtuelles Netzwerk" }
+  - { id: d, text: "Ein Rack in einem Rechenzentrum" }
 explanation:
   correct: "Jede Verfügbarkeitszone besteht aus einem oder mehreren Rechenzentren."
   wrong:
-    a: "Zu klein."
-    c: "Das ist ein Regionenpaar."
-    d: "Ein logisches Konstrukt."
+    b: "Das ist ein Regionenpaar."
+    c: "Ein logisches Konstrukt."
+    d: "Zu klein."

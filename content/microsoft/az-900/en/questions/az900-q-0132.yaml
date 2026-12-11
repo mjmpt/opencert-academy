@@ -9,17 +9,17 @@ lang: en
 scenario: "A trainer describes how Conditional Access works."
 question: "Which description is right?"
 options:
-  - { id: a, text: "It scans storage for sensitive data" }
+  - { id: a, text: "It replaces passwords with tags" }
   - { id: b, text: "It evaluates signals like user, location, device and app, then allows, requires more, or blocks" }
-  - { id: c, text: "It sets prices for resources" }
-  - { id: d, text: "It replaces passwords with tags" }
+  - { id: c, text: "It scans storage for sensitive data" }
+  - { id: d, text: "It sets prices for resources" }
 answer: [b]
 explanation:
   correct: "Conditional Access policies are if-then rules on sign-in signals."
   wrong:
-    a: "That is Purview."
-    c: "Unrelated."
-    d: "Nonsense."
+    a: "Nonsense."
+    c: "That is Purview."
+    d: "Unrelated."
 sources:
   - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
     title: "What is Conditional Access? (Microsoft Learn)"

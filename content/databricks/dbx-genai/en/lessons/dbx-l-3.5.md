@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.5]
 lang: en
 title: "Creating prompts that adjust responses from a baseline to a desired output"
-summary: "['Baseline to desired adjustment changes presentation, not the task contract.', 'Invariants for grounding and refusal stay fixed across prompt versions.', 'A target example specifies desired shape better than style adjectives.', 'One variable at a time keeps regressions attributable.', 'Facts and presentation are scored separately on the same labelled set.']"
+summary: "Baseline to desired adjustment changes presentation, not the task contract. Invariants for grounding and refusal stay fixed across prompt versions. A target example specifies desired shape better than style adjectives. One variable at a time keeps regressions attributable. Facts and presentation are scored separately on the same labelled set."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/large-language-models/ai-playground

@@ -5,12 +5,12 @@ scenario: "Eine Aufsichtsbehörde fragt, wie das Entwerfen von Kundenbriefen dur
 question: "Welches Konzept aus ITIL (Version 5) zeigt dies?"
 options:
   - { id: a, text: "Nur die Abbildung von Wertströmen" }
-  - { id: b, text: "KI Governance: Verantwortung, Politiken, Risikostufen und Belege, die den KI Einsatz innerhalb der Governance steuern" }
-  - { id: c, text: "Ein Leitprinzip ohne Governance Rolle" }
+  - { id: b, text: "Ein Leitprinzip ohne Governance Rolle" }
+  - { id: c, text: "KI Governance: Verantwortung, Politiken, Risikostufen und Belege, die den KI Einsatz innerhalb der Governance steuern" }
   - { id: d, text: "Allein das Lieferantenmanagement" }
 explanation:
   correct: "KI Governance steuert und kontrolliert den KI Einsatz durch Verantwortlichkeiten, risikobasierte Politiken und Belege, integriert mit der Organisations Governance."
   wrong:
     a: "Abbildung zeigt den Fluss. Sie steuert keine Risikostufen oder Verantwortung."
-    c: "Prinzipien informieren das Urteil. Register und Stufen sind Mechanismen der Governance."
+    b: "Prinzipien informieren das Urteil. Register und Stufen sind Mechanismen der Governance."
     d: "Lieferantenkontrollen zählen für Modellanbieter, aber interne Anwendungsfälle brauchen ebenfalls Governance."

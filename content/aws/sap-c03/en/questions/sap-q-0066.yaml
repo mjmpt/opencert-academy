@@ -9,16 +9,16 @@ lang: en
 scenario: "Heavy steady DynamoDB traffic pays on demand per request rates. The team also faces unpredictable seasonal spikes lasting two days per quarter."
 question: "Which billing design best fits the measured shape?"
 options:
-  - { id: a, text: "Provisioned capacity with auto scaling for steady traffic, evaluating capacity reservations for the baseline, with headroom behaviour tested for spikes" }
+  - { id: a, text: "A fixed provisioned setting at peak traffic all year" }
   - { id: b, text: "On demand billing forever because spikes exist" }
-  - { id: c, text: "A fixed provisioned setting at peak traffic all year" }
+  - { id: c, text: "Provisioned capacity with auto scaling for steady traffic, evaluating capacity reservations for the baseline, with headroom behaviour tested for spikes" }
   - { id: d, text: "Moving the table to a relational instance sized for peaks" }
-answer: [a]
+answer: [c]
 explanation:
   correct: "Steady volume favours provisioned economics with scaling, while spike behaviour must be tested with headroom rather than forcing peak capacity permanently."
   wrong:
+    a: "Peak sized fixed provisioning wastes capacity for the remaining quarters."
     b: "Pure on demand ignores the steady volume crossover where provisioned pricing wins."
-    c: "Peak sized fixed provisioning wastes capacity for the remaining quarters."
     d: "Changing database category avoids the pricing mode decision and likely worsens fit."
 sources:
   - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html

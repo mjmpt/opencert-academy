@@ -9,16 +9,16 @@ lang: en
 scenario: "A stock label has three bands decided by two threshold tests."
 question: "What label is selected when stock is 6?\n\n```cpp\nstd::string label = stock < 3 ? \"Low\" : (stock < 15 ? \"Ready\" : \"Bulk\");\n```"
 options:
-  - { id: a, text: "Low" }
-  - { id: b, text: "Bulk" }
-  - { id: c, text: "Ready" }
+  - { id: a, text: "Bulk" }
+  - { id: b, text: "Ready" }
+  - { id: c, text: "Low" }
   - { id: d, text: "The code is ill formed" }
-answer: [c]
+answer: [b]
 explanation:
   correct: "Right associativity groups the nested conditional in the false branch, and 6<15 selects Ready."
   wrong:
-    a: "Low requires stock<3 to be true, but 6<3 is false, so the nested conditional decides."
-    b: "Bulk is the false branch of the nested test, but 6<15 is true, so Ready is selected."
+    a: "Bulk is the false branch of the nested test, but 6<15 is true, so Ready is selected."
+    c: "Low requires stock<3 to be true, but 6<3 is false, so the nested conditional decides."
     d: "Chained conditionals are well formed with right associativity under the parentheses shown."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/conditional-operator-q

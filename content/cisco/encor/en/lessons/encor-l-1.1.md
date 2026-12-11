@@ -5,7 +5,7 @@ exam_version: "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco ex
 objective_ids: [encor-1.1]
 lang: en
 title: "Enterprise design principles: tiers, fabric and cloud patterns"
-summary: "['Two tier designs collapse roles for small sites while three tier designs separate access, distribution and core.', 'Fabric designs automate policy and provisioning but do not remove Layer 2 and Layer 3 forwarding rules.', 'Cloud connected design selects egress per application instead of forcing all traffic to headquarters.', 'Gateway ownership defines the broadcast domain and the Layer 3 boundary.', 'Size, growth and staff skill decide which pattern fits a stem.']"
+summary: "Two tier designs collapse roles for small sites while three tier designs separate access, distribution and core. Fabric designs automate policy and provisioning but do not remove Layer 2 and Layer 3 forwarding rules. Cloud connected design selects egress per application instead of forcing all traffic to headquarters. Gateway ownership defines the broadcast domain and the Layer 3 boundary. Size, growth and staff skill decide which pattern fits a stem."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.1Q/10323

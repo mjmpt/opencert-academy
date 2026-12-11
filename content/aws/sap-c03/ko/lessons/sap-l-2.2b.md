@@ -3,7 +3,7 @@ id: sap-l-2.2b
 exam: sap-c03
 lang: ko
 title: "인증서, 시크릿 및 전송 중 암호화: ACM, Secrets Manager 및 TLS"
-summary: "['ACM은 AWS 리소스 수동 인증서 교체를 제거합니다.', 'Secrets Manager는 자격 증명을 교체하고 애플리케이션은 런타임에 가져옵니다.', '교체는 클라이언트가 자격 증명을 안정적으로 새로 고칠 때만 동작합니다.', '전송 중 암호화는 엣지뿐 아니라 내부 세그먼트도 커버해야 합니다.', 'Parameter Store는 구성에, Secrets Manager는 교체 자격 증명에 맞습니다.']"
+summary: "ACM은 AWS 리소스 수동 인증서 교체를 제거합니다. Secrets Manager는 자격 증명을 교체하고 애플리케이션은 런타임에 가져옵니다. 교체는 클라이언트가 자격 증명을 안정적으로 새로 고칠 때만 동작합니다. 전송 중 암호화는 엣지뿐 아니라 내부 세그먼트도 커버해야 합니다. Parameter Store는 구성에, Secrets Manager는 교체 자격 증명에 맞습니다."
 ---
 
 ## 시나리오

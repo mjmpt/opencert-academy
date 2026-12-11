@@ -4,13 +4,13 @@ lang: zh-hant
 scenario: "團隊希望每個環境都是從 git 中經過審查的檔案建置，而不是透過入口網站點選。"
 question: "這是什麼實務做法？"
 options:
-  - { id: a, text: "基礎結構即程式碼 (Infrastructure as code)" }
-  - { id: b, text: "共同責任" }
-  - { id: c, text: "無伺服器 (Serverless)" }
+  - { id: a, text: "無伺服器 (Serverless)" }
+  - { id: b, text: "基礎結構即程式碼 (Infrastructure as code)" }
+  - { id: c, text: "共同責任" }
   - { id: d, text: "縱深防禦" }
 explanation:
   correct: "基礎結構即程式碼是在工具所部署的檔案中定義基礎結構。"
   wrong:
-    b: "關於供應商與客戶的職責。"
-    c: "運算模型。"
+    a: "運算模型。"
+    c: "關於供應商與客戶的職責。"
     d: "安全性模型。"

@@ -4,13 +4,13 @@ lang: fr
 scenario: "Un serveur de fichiers d'agence doit conserver un cache local tandis que la copie principale du partage réside dans Azure, synchronisée dans les deux sens."
 question: "Quel outil convient ?"
 options:
-  - { id: a, text: "Azure File Sync" }
-  - { id: b, text: "AzCopy" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "AzCopy" }
+  - { id: b, text: "Azure File Sync" }
+  - { id: c, text: "Storage Explorer" }
+  - { id: d, text: "Azure Data Box" }
 explanation:
   correct: "Azure File Sync synchronise Windows Server avec un partage de fichiers Azure et peut placer les fichiers froids dans le cloud."
   wrong:
-    b: "Copie unidirectionnelle par exécution."
-    c: "Transfert hors ligne."
-    d: "Outil graphique manuel."
+    a: "Copie unidirectionnelle par exécution."
+    c: "Outil graphique manuel."
+    d: "Transfert hors ligne."

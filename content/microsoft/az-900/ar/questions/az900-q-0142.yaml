@@ -4,13 +4,13 @@ lang: ar
 scenario: "يريد فريق تقدير التكلفة الشهرية لخدمة App Service وقاعدة بيانات SQL مُخطط لها قبل نشرها."
 question: "ما هي الأداة المناسبة؟"
 options:
-  - { id: a, text: "تحليل التكلفة (Cost analysis)" }
-  - { id: b, text: "Azure Advisor" }
-  - { id: c, text: "Service Health" }
+  - { id: a, text: "Azure Advisor" }
+  - { id: b, text: "Service Health" }
+  - { id: c, text: "تحليل التكلفة (Cost analysis)" }
   - { id: d, text: "حاسبة الأسعار في Azure (Azure pricing calculator)" }
 explanation:
   correct: "تُقدر حاسبة الأسعار تكاليف الخدمات التي تخطط لاستخدامها."
   wrong:
-    a: "تعرض التكاليف الفعلية بعد النشر."
-    b: "توصيات للموارد الحالية."
-    c: "حالة النظام الأساسي."
+    a: "توصيات للموارد الحالية."
+    b: "حالة النظام الأساسي."
+    c: "تعرض التكاليف الفعلية بعد النشر."

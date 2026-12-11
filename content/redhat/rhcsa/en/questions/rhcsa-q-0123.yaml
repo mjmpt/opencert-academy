@@ -10,17 +10,17 @@ lang: en
 scenario: "restorecon leaves files labelled default_t and httpd still cannot read them."
 question: "What does this outcome indicate?"
 options:
-  - { id: a, text: "restorecon is broken and must be replaced by disabling SELinux" }
-  - { id: b, text: "Policy has no default mapping for this path, so a persistent semanage fcontext record is needed before restorecon can help" }
-  - { id: c, text: "The files need mode 777" }
-  - { id: d, text: "The httpd service context is wrong and must be changed instead" }
-answer: [b]
+  - { id: a, text: "The httpd service context is wrong and must be changed instead" }
+  - { id: b, text: "The files need mode 777" }
+  - { id: c, text: "Policy has no default mapping for this path, so a persistent semanage fcontext record is needed before restorecon can help" }
+  - { id: d, text: "restorecon is broken and must be replaced by disabling SELinux" }
+answer: [c]
 explanation:
   correct: "Without a policy pattern for the path, restorecon assigns default_t. Persistent fcontext mapping creates the pattern restorecon then honours."
   wrong:
-    a: "The tool worked as designed. The missing piece is policy mapping."
-    c: "Mode bits do not override SELinux type access decisions."
-    d: "Service context is correct httpd_t. File labels are the mismatch."
+    a: "Service context is correct httpd_t. File labels are the mismatch."
+    b: "Mode bits do not override SELinux type access decisions."
+    d: "The tool worked as designed. The missing piece is policy mapping."
 sources:
   - url: https://man7.org/linux/man-pages/man8/restorecon.8.html
     title: "restorecon manual page (man7.org)"

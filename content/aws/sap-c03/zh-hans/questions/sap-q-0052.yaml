@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "监管机构要求 API 活动证据保留一年在工作负载管理员无法更改、含账户被攻破后存储桶中。"
 question: "哪日志设计满足证据要求？"
 options:
-  - { id: a, text: "每工作负载账户跟踪投递同账户存储桶" }
-  - { id: b, text: "委派日志档案账户组织跟踪到 S3，带日志校验、篡改 SCP 拒绝和 Object Lock 保留" }
-  - { id: c, text: "仅 Auto Scaling 替换应用服务器 CloudWatch Logs" }
-  - { id: d, text: "控制台截图每月导出邮件" }
+  - { id: a, text: "委派日志档案账户组织跟踪到 S3，带日志校验、篡改 SCP 拒绝和 Object Lock 保留" }
+  - { id: b, text: "控制台截图每月导出邮件" }
+  - { id: c, text: "每工作负载账户跟踪投递同账户存储桶" }
+  - { id: d, text: "仅 Auto Scaling 替换应用服务器 CloudWatch Logs" }
 explanation:
   correct: "中心委派日志带完整性校验、篡改拒绝和不可变保留，在被监控账户够不着处保证据。"
   wrong:
-    a: "同账户跟踪可被调查中账户管理员停或改。"
-    c: "服务器日志是应用记录非 API 审计跟踪，随实例消失。"
-    d: "截图既不完整也非防篡改证据。"
+    b: "截图既不完整也非防篡改证据。"
+    c: "同账户跟踪可被调查中账户管理员停或改。"
+    d: "服务器日志是应用记录非 API 审计跟踪，随实例消失。"

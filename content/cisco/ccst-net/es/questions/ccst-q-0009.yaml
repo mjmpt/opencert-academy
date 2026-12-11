@@ -5,12 +5,12 @@ scenario: "Una computadora portátil tiene unos auriculares Bluetooth, se conect
 question: "¿Qué emparejamiento es correcto para Bluetooth y Wi-Fi en esta situación?"
 options:
   - { id: a, text: "Bluetooth es PAN y Wi-Fi es WLAN" }
-  - { id: b, text: "Bluetooth es WAN y Wi-Fi es MAN" }
+  - { id: b, text: "Ambos son enlaces CAN" }
   - { id: c, text: "Bluetooth es WLAN y Wi-Fi es PAN" }
-  - { id: d, text: "Ambos son enlaces CAN" }
+  - { id: d, text: "Bluetooth es WAN y Wi-Fi es MAN" }
 explanation:
   correct: "Bluetooth cubre el alcance personal alrededor del usuario y Wi-Fi proporciona acceso LAN inalámbrico dentro del sitio."
   wrong:
-    b: "Ninguna tecnología en ese emparejamiento coincide con la definición de su alcance."
+    b: "CAN une varios edificios de un mismo campus y no describe estos enlaces locales."
     c: "Los alcances de ambas tecnologías están intercambiados."
-    d: "CAN une varios edificios de un mismo campus y no describe estos enlaces locales."
+    d: "Ninguna tecnología en ese emparejamiento coincide con la definición de su alcance."

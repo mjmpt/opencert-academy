@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-2.2]
 lang: en
 title: "Conducting data analysis under supervision"
-summary: "['Clarify the question, cohorts, and decision rule with senior sign off before analysing.', 'Profile data quality and log every exclusion; instrumentation changes are findings.', 'Match cohorts, show counts with rates, and state uncertainty and sensitivity checks.', 'Package brief, quality log, analysis, and limitations so a peer can reproduce the headline.', 'Supervision is a review gate that catches definition errors while they are cheap.']"
+summary: "Clarify the question, cohorts, and decision rule with senior sign off before analysing. Profile data quality and log every exclusion; instrumentation changes are findings. Match cohorts, show counts with rates, and state uncertainty and sensitivity checks. Package brief, quality log, analysis, and limitations so a peer can reproduce the headline. Supervision is a review gate that catches definition errors while they are cheap."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/deeplearning/frameworks/

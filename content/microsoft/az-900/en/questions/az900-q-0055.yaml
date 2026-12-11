@@ -14,20 +14,20 @@ scenario: >
 question: >
   What explains the difference?
 options:
-  - { id: a, text: "Geography: prices for the same service can differ between regions" }
-  - { id: b, text: "The pricing calculator adds a random margin to each estimate" }
+  - { id: a, text: "The pricing calculator adds a random margin to each estimate" }
+  - { id: b, text: "Resource groups in some regions have a monthly fee" }
   - { id: c, text: "One region charges for inbound data and the other does not" }
-  - { id: d, text: "Resource groups in some regions have a monthly fee" }
-answer: [a]
+  - { id: d, text: "Geography: prices for the same service can differ between regions" }
+answer: [d]
 explanation:
   correct: >
     Geography is one of the factors that affect cost. Power, labor, taxes and
     demand differ between locations, so the same resource can cost more in one
     region than in another.
   wrong:
-    b: The calculator uses published prices. It does not add random margins.
+    a: The calculator uses published prices. It does not add random margins.
+    b: Resource groups are free containers in every region.
     c: Inbound data transfer is generally free in all regions.
-    d: Resource groups are free containers in every region.
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/2-describe-factors-affect-costs-azure
     title: "Describe cost management in Azure (Microsoft Learn training module)"

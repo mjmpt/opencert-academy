@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-1.8]
 lang: en
 title: "Selecting and using models for text embeddings"
-summary: "['Embeddings turn meaning into comparable vectors; distance becomes a relevance ranking.', 'Selection is measured, not shopped: internal questions, fixed chunks, recall at k, latency, and cost.', 'Language coverage and context limits bind real deployments before benchmark rank does.', 'Changing the model means re-embedding the whole corpus and rebuilding the index.', 'The deliverable is an auditable comparison report plus the reusable test set.']"
+summary: "Embeddings turn meaning into comparable vectors; distance becomes a relevance ranking. Selection is measured, not shopped: internal questions, fixed chunks, recall at k, latency, and cost. Language coverage and context limits bind real deployments before benchmark rank does. Changing the model means re-embedding the whole corpus and rebuilding the index. The deliverable is an auditable comparison report plus the reusable test set."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html

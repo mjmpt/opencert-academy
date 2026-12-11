@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une entreprise loue des serveurs virtuels. Le personnel installe et met à jour les systèmes d'exploitation invités. Le fournisseur exploite les installations et les hyperviseurs."
 question: "Quelle limite de responsabilité s'applique à la mise à jour du système d'exploitation invité ?"
 options:
-  - { id: a, text: "Le client met à jour les systèmes invités en IaaS" }
+  - { id: a, text: "Le client met à jour l'hyperviseur du fournisseur" }
   - { id: b, text: "Le fournisseur met à jour les systèmes invités en IaaS" }
-  - { id: c, text: "Le client met à jour l'hyperviseur du fournisseur" }
+  - { id: c, text: "Le client met à jour les systèmes invités en IaaS" }
   - { id: d, text: "Le fournisseur met à jour les données applicatives du client" }
 explanation:
   correct: "L'IaaS laisse la gestion du système d'exploitation invité et des applications au client tandis que le fournisseur exploite la plateforme."
   wrong:
+    a: "Les clients ne mettent jamais à jour les hyperviseurs du fournisseur."
     b: "La mise à jour des systèmes invités relève du client dans le modèle IaaS."
-    c: "Les clients ne mettent jamais à jour les hyperviseurs du fournisseur."
     d: "Le contenu des données reste sous la responsabilité du client dans tous les modèles."

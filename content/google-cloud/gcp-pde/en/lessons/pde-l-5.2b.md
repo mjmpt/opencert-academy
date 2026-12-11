@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-5.2]
 lang: en
 title: "Repeatable operations: DAG standards, testing and deployment automation"
-summary: "['DAG standards make fleets reviewable instead of artisanal.', 'Import and contract tests catch failures before production.', 'Automated promotion replaces incident time file uploads.', 'Recorded versions make rollback a redeploy, not a rescue.', 'Operational defaults are part of the template, not afterthoughts.']"
+summary: "DAG standards make fleets reviewable instead of artisanal. Import and contract tests catch failures before production. Automated promotion replaces incident time file uploads. Recorded versions make rollback a redeploy, not a rescue. Operational defaults are part of the template, not afterthoughts."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/composer/docs/composer-3/composer-overview

@@ -8,16 +8,16 @@ scenario: >
 question: >
   ¿Qué debe configurar la empresa?
 options:
-  - { id: a, text: "Emparejamiento global (global peering) entre las dos VNet" }
-  - { id: b, text: "Zonas de Azure DNS en las dos regiones" }
-  - { id: c, text: "Una dirección IP pública en cada VM de base de datos" }
-  - { id: d, text: "Un grupo de administración que contenga las dos VNet" }
+  - { id: a, text: "Una dirección IP pública en cada VM de base de datos" }
+  - { id: b, text: "Un grupo de administración que contenga las dos VNet" }
+  - { id: c, text: "Emparejamiento global (global peering) entre las dos VNet" }
+  - { id: d, text: "Zonas de Azure DNS en las dos regiones" }
 explanation:
   correct: >
     El emparejamiento de redes virtuales conecta dos VNet para que sus recursos se
     comuniquen por IP privada. El emparejamiento entre regiones se llama peering
     global, y el tráfico viaja por la red troncal de Microsoft.
   wrong:
-    b: "Azure DNS resuelve nombres. No conecta dos redes."
-    c: "Las IP públicas enviarían el tráfico por internet, que es lo que la empresa quiere evitar."
-    d: "Los grupos de administración contienen suscripciones para la gobernanza. No conectan redes."
+    a: "Las IP públicas enviarían el tráfico por internet, que es lo que la empresa quiere evitar."
+    b: "Los grupos de administración contienen suscripciones para la gobernanza. No conectan redes."
+    d: "Azure DNS resuelve nombres. No conecta dos redes."

@@ -11,15 +11,15 @@ question: "Which connectivity combination fits?"
 options:
   - { id: a, text: "Site-to-Site VPN as the only link for all sites" }
   - { id: b, text: "Direct Connect as the steady primary path with Site-to-Site VPN as backup for suitable sites" }
-  - { id: c, text: "Public internet file transfer tools with no VPN encryption" }
-  - { id: d, text: "A single VPN tunnel shared by every site through one office router" }
+  - { id: c, text: "A single VPN tunnel shared by every site through one office router" }
+  - { id: d, text: "Public internet file transfer tools with no VPN encryption" }
 answer: [b]
 explanation:
   correct: "Direct Connect provides predictable private bandwidth for steady volume, while VPN gives a fast to establish encrypted backup path over the internet."
   wrong:
     a: "VPN alone ties steady high volume performance to internet path conditions."
-    c: "Unencrypted public transfer fails confidentiality requirements for replication traffic."
-    d: "One shared tunnel concentrates failure and does not scale to branch sites."
+    c: "One shared tunnel concentrates failure and does not scale to branch sites."
+    d: "Unencrypted public transfer fails confidentiality requirements for replication traffic."
 sources:
   - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
     title: "What is Direct Connect (AWS)"

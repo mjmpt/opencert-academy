@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-4.3]
 lang: en
 title: "Writing software components and scripts under supervision"
-summary: "['Agree inputs, outputs, failure policy, and acceptance checks with the senior engineer first.', 'Write small readable functions with configuration passed in and no secrets in code.', 'Test edges deliberately and make every skip visible with a reason and a count.', 'Design reruns to be safe through idempotent or versioned output.', 'Handover means contract, tests, run instructions, and owner recorded in version control.']"
+summary: "Agree inputs, outputs, failure policy, and acceptance checks with the senior engineer first. Write small readable functions with configuration passed in and no secrets in code. Test edges deliberately and make every skip visible with a reason and a count. Design reruns to be safe through idempotent or versioned output. Handover means contract, tests, run instructions, and owner recorded in version control."
 origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/index.html

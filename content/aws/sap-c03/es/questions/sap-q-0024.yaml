@@ -6,11 +6,11 @@ question: "¿Qué servicio administrado encaja en el requisito de protocolo?"
 options:
   - { id: a, text: "Amazon FSx for Windows File Server" }
   - { id: b, text: "Un volumen Amazon EBS montado en una estación de trabajo editora" }
-  - { id: c, text: "Objetos S3 accedidos directo como recurso compartido de red Windows" }
-  - { id: d, text: "Una instancia EC2 que ejecuta un servidor de archivos comprada con un tipo mayor de instancia" }
+  - { id: c, text: "Una instancia EC2 que ejecuta un servidor de archivos comprada con un tipo mayor de instancia" }
+  - { id: d, text: "Objetos S3 accedidos directo como recurso compartido de red Windows" }
 explanation:
   correct: "FSx for Windows ofrece un servicio administrado de archivos SMB con integración con Active Directory e integración de copias de AWS para este encaje de protocolo."
   wrong:
     b: "Un volumen en bloques no puede servir como servidor compartido de archivos Windows para editoras."
-    c: "S3 tiene una API de objetos y no presenta directo semántica nativa de recurso SMB."
-    d: "Una instancia autogestionada preserva la carga operativa que el requisito elimina."
+    c: "Una instancia autogestionada preserva la carga operativa que el requisito elimina."
+    d: "S3 tiene una API de objetos y no presenta directo semántica nativa de recurso SMB."

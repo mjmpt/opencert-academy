@@ -11,16 +11,16 @@ scenario: "A pipeline of sort and uniq produces no output even though the input 
 question: "What is the most likely diagnosis?"
 options:
   - { id: a, text: "The sort command needs root permission" }
-  - { id: b, text: "An upstream stage failed or produced nothing, and the last stage exit code hid it" }
-  - { id: c, text: "wc -l counts bytes, not lines" }
-  - { id: d, text: "The file is too large for pipelines" }
-answer: [b]
+  - { id: b, text: "The file is too large for pipelines" }
+  - { id: c, text: "An upstream stage failed or produced nothing, and the last stage exit code hid it" }
+  - { id: d, text: "wc -l counts bytes, not lines" }
+answer: [c]
 explanation:
   correct: "A middle stage failure yields empty output while the last command (wc) succeeds with 0. Pipeline exit status normally reflects the last command only."
   wrong:
     a: "Sorting a readable file needs no privilege."
-    c: "wc -l counts lines correctly. Zero lines arrived."
-    d: "Large inputs stream through pipes without issue."
+    b: "Large inputs stream through pipes without issue."
+    d: "wc -l counts lines correctly. Zero lines arrived."
 sources:
   - url: https://man7.org/linux/man-pages/man1/bash.1.html
     title: "bash manual page (man7.org)"

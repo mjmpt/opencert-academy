@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-4.2]
 lang: en
 title: "Preparing data for AI and ML: training datasets and feature pipelines"
-summary: "['Features must be eligible at the prediction moment.', 'Time based splits mimic deployment and prevent future leakage.', 'Point in time correctness removes training serving skew.', 'Label windows need full observation periods.', 'Versioned dataset pipelines make models reproducible.']"
+summary: "Features must be eligible at the prediction moment. Time based splits mimic deployment and prevent future leakage. Point in time correctness removes training serving skew. Label windows need full observation periods. Versioned dataset pipelines make models reproducible."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/vertex-ai/docs/pipelines/introduction

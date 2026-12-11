@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-1.2]
 lang: en
 title: "Foundational models in Model Garden and the Gemini API"
-summary: "['Model Garden catalogues foundation, tunable and task specific models.', 'The Gemini API generates content from prompts and media.', 'Retrieval quality decides grounding quality.', 'Start customisation at the cheapest rung that passes evaluation.', 'Model choice trades quality against cost and latency.']"
+summary: "Model Garden catalogues foundation, tunable and task specific models. The Gemini API generates content from prompts and media. Retrieval quality decides grounding quality. Start customisation at the cheapest rung that passes evaluation. Model choice trades quality against cost and latency."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini/platform/models/model-garden

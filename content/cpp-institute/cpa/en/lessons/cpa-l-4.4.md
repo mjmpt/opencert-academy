@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-4.4]
 lang: en
 title: "Dynamic memory with new, delete and delete[]"
-summary: "['new allocates storage and constructs an object, returning a pointer to it.', 'delete destroys the object and releases its storage for reuse.', 'Arrays allocated with new[] require delete[] with matching brackets.', 'Overwriting a sole pointer to allocated storage leaks that storage.', 'A dangling pointer after delete must be reset or go out of use.']"
+summary: "new allocates storage and constructs an object, returning a pointer to it. delete destroys the object and releases its storage for reuse. Arrays allocated with new[] require delete[] with matching brackets. Overwriting a sole pointer to allocated storage leaks that storage. A dangling pointer after delete must be reset or go out of use."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

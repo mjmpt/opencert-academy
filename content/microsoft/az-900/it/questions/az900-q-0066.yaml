@@ -5,12 +5,12 @@ scenario: "Una banca mantiene i sistemi principali nel proprio datacenter ed ese
 question: "Di quale modello di cloud si tratta?"
 options:
   - { id: a, text: "Cloud ibrido" }
-  - { id: b, text: "Solo cloud pubblico" }
-  - { id: c, text: "Solo cloud privato" }
-  - { id: d, text: "Cloud comunitario" }
+  - { id: b, text: "Solo cloud privato" }
+  - { id: c, text: "Cloud comunitario" }
+  - { id: d, text: "Solo cloud pubblico" }
 explanation:
   correct: "Il cloud ibrido combina ambienti pubblici e privati che funzionano insieme."
   wrong:
-    b: "Una parte del patrimonio IT si trova in sede (on-premises)."
-    c: "Il sito Web viene eseguito in un cloud pubblico."
-    d: "Condiviso da organizzazioni con esigenze comuni, non descritto qui."
+    b: "Il sito Web viene eseguito in un cloud pubblico."
+    c: "Condiviso da organizzazioni con esigenze comuni, non descritto qui."
+    d: "Una parte del patrimonio IT si trova in sede (on-premises)."

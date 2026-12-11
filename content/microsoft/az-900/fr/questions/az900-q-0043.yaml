@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quel est le moyen le plus simple de séparer la facturation et l'accès entre les divisions ?
 options:
-  - { id: a, text: "Créer un abonnement distinct pour chaque division" }
-  - { id: b, text: "Créer un groupe de ressources par division dans un abonnement partagé" }
-  - { id: c, text: "Déployer chaque division dans une région différente" }
-  - { id: d, text: "Appliquer une balise différente aux ressources de chaque division" }
+  - { id: a, text: "Appliquer une balise différente aux ressources de chaque division" }
+  - { id: b, text: "Créer un abonnement distinct pour chaque division" }
+  - { id: c, text: "Créer un groupe de ressources par division dans un abonnement partagé" }
+  - { id: d, text: "Déployer chaque division dans une région différente" }
 explanation:
   correct: >
     Un abonnement est à la fois une limite de facturation et une limite de contrôle d'accès. Des abonnements distincts donnent à chaque division sa propre facture et ses propres administrateurs.
   wrong:
-    b: Les groupes de ressources aident à gérer l'accès, mais les coûts aboutissent toujours sur une seule facture d'abonnement.
-    c: Les régions sont des emplacements physiques. Elles ne créent pas de factures séparées ni de limites d'accès.
-    d: Les balises peuvent répartir les rapports de coûts, mais elles ne créent pas de factures séparées ni ne bloquent l'accès.
+    a: Les balises peuvent répartir les rapports de coûts, mais elles ne créent pas de factures séparées ni ne bloquent l'accès.
+    c: Les groupes de ressources aident à gérer l'accès, mais les coûts aboutissent toujours sur une seule facture d'abonnement.
+    d: Les régions sont des emplacements physiques. Elles ne créent pas de factures séparées ni de limites d'accès.

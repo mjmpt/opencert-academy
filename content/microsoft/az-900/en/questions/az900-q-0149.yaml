@@ -9,17 +9,17 @@ lang: en
 scenario: "Engineers must be able to change settings on a production database but never delete it by mistake."
 question: "Which lock fits?"
 options:
-  - { id: a, text: "CanNotDelete" }
+  - { id: a, text: "No lock, use tags" }
   - { id: b, text: "ReadOnly" }
-  - { id: c, text: "No lock, use tags" }
-  - { id: d, text: "A budget" }
-answer: [a]
+  - { id: c, text: "A budget" }
+  - { id: d, text: "CanNotDelete" }
+answer: [d]
 explanation:
   correct: "CanNotDelete allows reads and changes but blocks deletion."
   wrong:
+    a: "Tags do not protect."
     b: "Also blocks changes."
-    c: "Tags do not protect."
-    d: "Cost control."
+    c: "Cost control."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources
     title: "Lock your resources to protect your infrastructure (Microsoft Learn)"

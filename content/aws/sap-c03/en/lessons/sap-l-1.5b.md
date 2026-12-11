@@ -5,7 +5,7 @@ exam_version: "exam guide for SAP-C03 (no version number or date shown on the gu
 objective_ids: [sap-1.5]
 lang: en
 title: "Data architecture patterns: replication, partitioning and recovery of data stores"
-summary: "['Multi AZ protects the zone, replicas scale the reads.', 'Asynchronous replication always carries a data loss window.', 'Key design decides whether a distributed store scales evenly.', 'Backups answer logical mistakes that replication copies faithfully.', 'Recovery objectives are only real when a restore has been timed.']"
+summary: "Multi AZ protects the zone, replicas scale the reads. Asynchronous replication always carries a data loss window. Key design decides whether a distributed store scales evenly. Backups answer logical mistakes that replication copies faithfully. Recovery objectives are only real when a restore has been timed."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html

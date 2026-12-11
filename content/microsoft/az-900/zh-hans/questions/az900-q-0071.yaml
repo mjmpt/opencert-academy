@@ -6,11 +6,11 @@ question: "云的基于消耗的模型主要使用哪种费用类型？"
 options:
   - { id: a, text: "资本支出 (CapEx)" }
   - { id: b, text: "自有硬件折旧" }
-  - { id: c, text: "运营支出 (OpEx)" }
-  - { id: d, text: "延期维护" }
+  - { id: c, text: "延期维护" }
+  - { id: d, text: "运营支出 (OpEx)" }
 explanation:
   correct: "基于消耗的云服务属于运营支出，随用随付。"
   wrong:
     a: "对实物资产的前期支出。"
     b: "适用于已购买的资产。"
-    d: "这不是费用模型。"
+    c: "这不是费用模型。"

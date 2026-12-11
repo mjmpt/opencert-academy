@@ -7,13 +7,13 @@ question: >
   Quelle option l'équipe doit-elle utiliser ?
 options:
   - { id: a, text: "Un groupe de disponibilité" }
-  - { id: b, text: "Azure Virtual Machine Scale Sets" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Une taille de machine virtuelle plus grande pour chaque machine virtuelle existante" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "Une taille de machine virtuelle plus grande pour chaque machine virtuelle existante" }
+  - { id: d, text: "Azure Virtual Machine Scale Sets" }
 explanation:
   correct: >
     Les groupes de machines virtuelles identiques (Virtual Machine Scale Sets) gèrent un groupe de machines virtuelles équilibrées en charge et peuvent augmenter ou réduire le nombre d'instances automatiquement, en fonction de la demande ou d'un calendrier.
   wrong:
     a: Un groupe de disponibilité répartit les machines virtuelles sur des domaines d'erreur et de mise à jour, mais il n'ajoute ni ne supprime de machines virtuelles.
-    c: Azure Virtual Desktop fournit des bureaux et des applications aux utilisateurs. Il ne met pas à l'échelle une couche d'API.
-    d: Le redimensionnement rend chaque machine virtuelle plus grande. Il n'ajoute pas d'instances et nécessite un redémarrage.
+    b: Azure Virtual Desktop fournit des bureaux et des applications aux utilisateurs. Il ne met pas à l'échelle une couche d'API.
+    c: Le redimensionnement rend chaque machine virtuelle plus grande. Il n'ajoute pas d'instances et nécessite un redémarrage.

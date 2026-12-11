@@ -14,19 +14,19 @@ scenario: >
 question: >
   Which tool should the project manager use?
 options:
-  - { id: a, text: "The Azure pricing calculator" }
-  - { id: b, text: "Cost analysis in Microsoft Cost Management" }
-  - { id: c, text: "A budget with alerts" }
-  - { id: d, text: "Azure Advisor" }
-answer: [a]
+  - { id: a, text: "A budget with alerts" }
+  - { id: b, text: "The Azure pricing calculator" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Cost analysis in Microsoft Cost Management" }
+answer: [b]
 explanation:
   correct: >
     The pricing calculator estimates the cost of resources before they are
     deployed, using the region, tier and usage you enter.
   wrong:
-    b: Cost analysis shows spending on resources that already exist. With nothing deployed there is nothing to analyze.
-    c: Budgets alert on actual or forecast spend of deployed resources; they do not estimate a design.
-    d: Advisor gives recommendations about resources you already run.
+    a: Budgets alert on actual or forecast spend of deployed resources; they do not estimate a design.
+    c: Advisor gives recommendations about resources you already run.
+    d: Cost analysis shows spending on resources that already exist. With nothing deployed there is nothing to analyze.
 
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/

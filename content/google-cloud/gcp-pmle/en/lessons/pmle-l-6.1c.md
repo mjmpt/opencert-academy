@@ -5,7 +5,7 @@ exam_version: "English exam guide PDF at professional_machine_learning_engineer_
 objective_ids: [pmle-6.1]
 lang: en
 title: "Security and compliance controls for ML data, models and endpoints"
-summary: "['IAM scopes identities per ML workload.', 'Derived artefacts inherit source sensitivity.', 'Logs need minimisation, redaction and review.', 'Audit evidence proves controls operated.', 'Least privilege bounds incident blast radius.']"
+summary: "IAM scopes identities per ML workload. Derived artefacts inherit source sensitivity. Logs need minimisation, redaction and review. Audit evidence proves controls operated. Least privilege bounds incident blast radius."
 origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/iam/docs/overview

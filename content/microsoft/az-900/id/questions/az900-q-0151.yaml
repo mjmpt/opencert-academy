@@ -5,12 +5,12 @@ scenario: "Admin baru menginginkan cara grafis berbasis browser untuk membuat su
 question: "Alat manakah yang sesuai?"
 options:
   - { id: a, text: "Azure CLI" }
-  - { id: b, text: "Azure portal" }
-  - { id: c, text: "ARM template JSON" }
-  - { id: d, text: "AzCopy" }
+  - { id: b, text: "AzCopy" }
+  - { id: c, text: "Azure portal" }
+  - { id: d, text: "ARM template JSON" }
 explanation:
   correct: "Azure portal adalah konsol grafis berbasis web dengan dashboard."
   wrong:
     a: "Baris perintah."
-    c: "Kode."
-    d: "Penyalinan data."
+    b: "Penyalinan data."
+    d: "Kode."

@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un projet de conseil livre un système à temps et dans le budget. Trois mois plus tard, le personnel ne peut pas l'utiliser avec confiance et les économies attendues n'apparaissent jamais."
 question: "Quelle explication convient à la complémentarité ITIL (Version 5) et PRINCE2 ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "Le succès du projet garantit la valeur de service" }
-  - { id: b, text: "Le projet a livré des extrants, mais le transfert à la propriété du service, la préparation et la mesure des bénéfices étaient incomplets, donc les résultats ont échoué" }
-  - { id: c, text: "PRINCE2 interdit la mesure après le projet" }
-  - { id: d, text: "ITIL ne commence que lorsqu'un projet échoue" }
+  - { id: a, text: "PRINCE2 interdit la mesure après le projet" }
+  - { id: b, text: "Le succès du projet garantit la valeur de service" }
+  - { id: c, text: "ITIL ne commence que lorsqu'un projet échoue" }
+  - { id: d, text: "Le projet a livré des extrants, mais le transfert à la propriété du service, la préparation et la mesure des bénéfices étaient incomplets, donc les résultats ont échoué" }
 explanation:
   correct: "PRINCE2 contrôle le projet borné. La propriété du cycle de vie ITIL prouve la valeur dans l'exploitation. Un transfert et une revue des bénéfices manquants brisent la couture entre eux."
   wrong:
-    a: "Des extrants à temps sans résultats opérationnels ne sont pas un succès en valeur."
-    c: "La revue des bénéfices après la clôture fait partie d'une gestion disciplinée du projet et du service."
-    d: "ITIL exploite les services en continu. Les projets les modifient. Les deux sont nécessaires."
+    a: "La revue des bénéfices après la clôture fait partie d'une gestion disciplinée du projet et du service."
+    b: "Des extrants à temps sans résultats opérationnels ne sont pas un succès en valeur."
+    c: "ITIL exploite les services en continu. Les projets les modifient. Les deux sont nécessaires."

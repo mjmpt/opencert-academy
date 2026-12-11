@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um arquiteto desenha uma hierarquia profunda de grupos de gerenciamento."
 question: "Quantos níveis de profundidade são suportados, sem contar o nível raiz e as assinaturas?"
 options:
-  - { id: a, text: "Dois" }
-  - { id: b, text: "Ilimitados" }
-  - { id: c, text: "Seis" }
-  - { id: d, text: "Doze" }
+  - { id: a, text: "Seis" }
+  - { id: b, text: "Doze" }
+  - { id: c, text: "Dois" }
+  - { id: d, text: "Ilimitados" }
 explanation:
   correct: "Uma árvore de grupos de gerenciamento suporta até seis níveis de profundidade, sem contar o nível raiz e o nível das assinaturas."
   wrong:
-    a: "Baixo demais."
-    b: "Existe um limite."
-    d: "Alto demais."
+    b: "Alto demais."
+    c: "Baixo demais."
+    d: "Existe um limite."

@@ -10,17 +10,17 @@ lang: en
 scenario: "Services fail intermittently at boot because they start before DHCP completes."
 question: "Which ordering remedy fits?"
 options:
-  - { id: a, text: "After=network-online.target with Wants=network-online.target in the service units" }
-  - { id: b, text: "Remove service enablement entirely" }
-  - { id: c, text: "Increase GRUB timeout" }
-  - { id: d, text: "Set all services to static targets" }
-answer: [a]
+  - { id: a, text: "Remove service enablement entirely" }
+  - { id: b, text: "Increase GRUB timeout" }
+  - { id: c, text: "Set all services to static targets" }
+  - { id: d, text: "After=network-online.target with Wants=network-online.target in the service units" }
+answer: [d]
 explanation:
   correct: "Ordering against network-online makes dependent services wait for network readiness instead of racing address acquisition."
   wrong:
-    b: "Disabling services removes the service rather than ordering it."
-    c: "Bootloader delay waits seconds, not network readiness."
-    d: "Static targets describe landing states, not service ordering."
+    a: "Disabling services removes the service rather than ordering it."
+    b: "Bootloader delay waits seconds, not network readiness."
+    c: "Static targets describe landing states, not service ordering."
 sources:
   - url: https://man7.org/linux/man-pages/man1/systemctl.1.html
     title: "systemctl manual page (man7.org)"

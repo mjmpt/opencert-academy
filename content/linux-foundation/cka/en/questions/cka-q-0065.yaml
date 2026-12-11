@@ -11,18 +11,18 @@ scenario: "Hosts matching must be declared for the shop Ingress rule."
 question: "Type the rule host field form for shop.example.com: ____"
 options:
   - { id: a, text: "host: shop.example.com" }
-  - { id: b, text: "hostname: shop.example.com" }
-  - { id: c, text: "domain: shop.example.com" }
-  - { id: d, text: "hosts: shop.example.com" }
+  - { id: b, text: "domain: shop.example.com" }
+  - { id: c, text: "hosts: shop.example.com" }
+  - { id: d, text: "hostname: shop.example.com" }
 answer: [a]
 accept:
   - "host: shop.example.com"
 explanation:
   correct: "Ingress rules carry the virtual host under the host field per rule."
   wrong:
-    b: "hostname is the Gateway listener hostname field name, not Ingress rule host."
-    c: "domain is not the Ingress rule field here."
-    d: "hosts plural is not the singular rule field name."
+    b: "domain is not the Ingress rule field here."
+    c: "hosts plural is not the singular rule field name."
+    d: "hostname is the Gateway listener hostname field name, not Ingress rule host."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/ingress/
     title: "Ingress (Kubernetes)"

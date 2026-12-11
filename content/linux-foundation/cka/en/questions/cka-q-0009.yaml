@@ -10,17 +10,17 @@ lang: en
 scenario: "A cluster on Kubernetes 1.30 must upgrade toward 1.32."
 question: "Which upgrade path is supported?"
 options:
-  - { id: a, text: "Jump directly from 1.30 to 1.32 with kubeadm upgrade apply" }
-  - { id: b, text: "Upgrade one minor version at a time through 1.31, control plane first" }
-  - { id: c, text: "Upgrade kubelets two minors ahead of the API server" }
-  - { id: d, text: "Skip kubeadm upgrade and edit binary versions only" }
-answer: [b]
+  - { id: a, text: "Skip kubeadm upgrade and edit binary versions only" }
+  - { id: b, text: "Upgrade kubelets two minors ahead of the API server" }
+  - { id: c, text: "Jump directly from 1.30 to 1.32 with kubeadm upgrade apply" }
+  - { id: d, text: "Upgrade one minor version at a time through 1.31, control plane first" }
+answer: [d]
 explanation:
   correct: "Supported upgrades move one minor version per step with control plane leading within skew policy."
   wrong:
-    a: "Skipped minor versions are unsupported paths that break APIs between versions."
-    c: "Kubelets must not run ahead of the API server beyond skew limits."
-    d: "Binary swaps without kubeadm upgrade skip configuration migration steps."
+    a: "Binary swaps without kubeadm upgrade skip configuration migration steps."
+    b: "Kubelets must not run ahead of the API server beyond skew limits."
+    c: "Skipped minor versions are unsupported paths that break APIs between versions."
 sources:
   - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
     title: "High-availability kubeadm (Kubernetes)"

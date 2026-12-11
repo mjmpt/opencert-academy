@@ -15,20 +15,20 @@ scenario: >
 question: >
   Which Azure concept is she using?
 options:
-  - { id: a, text: "Region pairs" }
-  - { id: b, text: "Availability sets" }
-  - { id: c, text: "Sovereign regions" }
-  - { id: d, text: "Management groups" }
-answer: [a]
+  - { id: a, text: "Sovereign regions" }
+  - { id: b, text: "Region pairs" }
+  - { id: c, text: "Management groups" }
+  - { id: d, text: "Availability sets" }
+answer: [b]
 explanation:
   correct: >
     Many Azure regions are paired with another region in the same geography.
     Planned updates roll out to one region of a pair at a time, and some services
     use the pair for replication and recovery.
   wrong:
-    b: Availability sets spread VMs inside one datacenter. They do not link two regions.
-    c: Sovereign regions are isolated Azure instances for specific compliance needs, such as government use.
-    d: Management groups organize subscriptions for governance. They have nothing to do with physical regions.
+    a: Sovereign regions are isolated Azure instances for specific compliance needs, such as government use.
+    c: Management groups organize subscriptions for governance. They have nothing to do with physical regions.
+    d: Availability sets spread VMs inside one datacenter. They do not link two regions.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/reliability/cross-region-replication-azure
     title: Azure region pairs and nonpaired regions (Microsoft Learn)

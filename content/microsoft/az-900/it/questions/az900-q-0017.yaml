@@ -5,12 +5,12 @@ scenario: "Una società di software deve mantenere tutte le sue risorse di Azure
 question: "Quale servizio dovrebbe far rispettare questo?"
 options:
   - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Azure role-based access control" }
+  - { id: b, text: "Azure Service Health" }
   - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: d, text: "Azure role-based access control" }
 explanation:
   correct: "Azure Policy valuta le risorse rispetto alle regole. Un criterio di posizione con l'effetto deny rifiuta le richieste di creazione in aree non consentite e la visualizzazione della conformità elenca le risorse esistenti che violano la regola."
   wrong:
-    b: L'RBAC controlla chi può agire sulle risorse, non quali aree possono utilizzare le risorse.
+    b: "Service Health segnala gli incidenti e la manutenzione di Azure. Non impone nulla."
     c: Defender for Cloud valuta la postura di sicurezza e le minacce. Non è lo strumento per le regole sulle aree geografiche.
-    d: "Service Health segnala gli incidenti e la manutenzione di Azure. Non impone nulla."
+    d: L'RBAC controlla chi può agire sulle risorse, non quali aree possono utilizzare le risorse.

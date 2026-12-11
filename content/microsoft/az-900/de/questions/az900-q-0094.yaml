@@ -4,13 +4,13 @@ lang: de
 scenario: "Ein Trainer beschreibt den kleinsten physischen Baustein von Azure."
 question: "Worum handelt es sich?"
 options:
-  - { id: a, text: "Ein Regionenpaar" }
-  - { id: b, text: "Eine Geografie" }
-  - { id: c, text: "Eine Verwaltungsgruppe (Management Group)" }
+  - { id: a, text: "Eine Verwaltungsgruppe (Management Group)" }
+  - { id: b, text: "Ein Regionenpaar" }
+  - { id: c, text: "Eine Geografie" }
   - { id: d, text: "Ein Rechenzentrum mit Serverracks, Strom, Kühlung und Netzwerken" }
 explanation:
   correct: "Azure ist aus Rechenzentren aufgebaut, die in Verfügbarkeitszonen und Regionen gruppiert sind."
   wrong:
-    a: "Besteht aus zwei Regionen."
-    b: "Enthält Regionen."
-    c: "Ein logischer Container."
+    a: "Ein logischer Container."
+    b: "Besteht aus zwei Regionen."
+    c: "Enthält Regionen."

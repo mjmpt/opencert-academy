@@ -4,13 +4,13 @@ lang: de
 scenario: "Eine Phasentor Prüfung muss entscheiden, ob ein Projekt zur Serviceänderung fortgesetzt wird. Belege zeigen unvollständige Schulung und unbesetzte Supportdienstpläne, obwohl Baumeilensteine grün sind."
 question: "Welche Entscheidung folgt der Logik von PRINCE2 und ITIL gemeinsam?"
 options:
-  - { id: a, text: "Fortfahren, da der Bau grün ist" }
-  - { id: b, text: "Innerhalb der Toleranzen eskalieren oder am Tor pausieren, weil Betriebsbereitschaft Teil der Lieferung einer gangbaren Serviceänderung ist" }
-  - { id: c, text: "Risiken still an das Serviceteam übertragen" }
+  - { id: a, text: "Risiken still an das Serviceteam übertragen" }
+  - { id: b, text: "Fortfahren, da der Bau grün ist" }
+  - { id: c, text: "Innerhalb der Toleranzen eskalieren oder am Tor pausieren, weil Betriebsbereitschaft Teil der Lieferung einer gangbaren Serviceänderung ist" }
   - { id: d, text: "Die Bereitschaftsarbeit kürzen, um das Datum zu schützen" }
 explanation:
   correct: "Phasengovernance existiert, um Arbeit auf Belegen zu stoppen oder zu korrigieren. Bereitschaft bestimmt, ob die Überführung gelingt, sodass grüner Bau allein die Fortsetzung nicht rechtfertigt."
   wrong:
-    a: "Meilensteinfarbe ignoriert die Einführungsrisiken, die Phasentore abfangen sollen."
-    c: "Stille Risikoübertragung exportiert Projektfehler in den Betrieb."
+    a: "Stille Risikoübertragung exportiert Projektfehler in den Betrieb."
+    b: "Meilensteinfarbe ignoriert die Einführungsrisiken, die Phasentore abfangen sollen."
     d: "Bereitschaft zu kürzen schützt ein Datum, indem es das Ergebnis opfert."

@@ -4,13 +4,13 @@ lang: ja
 scenario: "ある法律事務所は、120 TBのスキャン済みファイルをAzure Blob Storageに移動する必要があります。インターネットリンクは100 Mbpsであり、日々の業務に必要です。"
 question: "リンクを使用せずに最短時間でデータを移動するオプションはどれですか。"
 options:
-  - { id: a, text: "インターネットリンク経由のAzCopy" }
-  - { id: b, text: "Azure Data Box" }
-  - { id: c, text: "Azure File Sync" }
+  - { id: a, text: "Azure File Sync" }
+  - { id: b, text: "インターネットリンク経由のAzCopy" }
+  - { id: c, text: "Azure Data Box" }
   - { id: d, text: "Azure Storage Explorer" }
 explanation:
   correct: "Azure Data Boxは、お客様の元に発送される物理デバイスです。ローカルでデータをコピーして送り返すと、Microsoftがストレージアカウントにデータを読み込みます。ネットワークが遅すぎる大規模データセットを対象としています。"
   wrong:
-    a: "AzCopyは優れたツールですが、100 Mbpsのリンクでは120 TBの転送に数か月かかり、回線を占有してしまいます。"
-    c: "Azure File SyncはファイルサーバーをAzure Filesと同期状態に保つものであり、ネットワーク経由でデータを送信します。"
+    a: "Azure File SyncはファイルサーバーをAzure Filesと同期状態に保つものであり、ネットワーク経由でデータを送信します。"
+    b: "AzCopyは優れたツールですが、100 Mbpsのリンクでは120 TBの転送に数か月かかり、回線を占有してしまいます。"
     d: "Storage Explorerは、同様に転送にネットワークを使用するグラフィカルツールです。"

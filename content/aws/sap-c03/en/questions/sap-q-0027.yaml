@@ -11,15 +11,15 @@ question: "Which redesign corrects both problems?"
 options:
   - { id: a, text: "Add a second elastic IP to the single NAT gateway" }
   - { id: b, text: "Place one NAT gateway in the public subnet of each zone and point each private route table at its zonal NAT" }
-  - { id: c, text: "Move all application instances into the public subnets" }
-  - { id: d, text: "Remove NAT gateways and assign public IPs to every instance" }
+  - { id: c, text: "Remove NAT gateways and assign public IPs to every instance" }
+  - { id: d, text: "Move all application instances into the public subnets" }
 answer: [b]
 explanation:
   correct: "NAT gateways are zonal, so one per zone gives zone local egress, removes the single failure point, and avoids cross zone hairpinning."
   wrong:
     a: "A second address on one gateway does not change its zonal placement."
-    c: "Public placement exposes application instances and abandons the tier design."
-    d: "Removing NAT and exposing instances trades cost for a major security regression."
+    c: "Removing NAT and exposing instances trades cost for a major security regression."
+    d: "Public placement exposes application instances and abandons the tier design."
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
     title: "NAT gateways (Amazon VPC)"

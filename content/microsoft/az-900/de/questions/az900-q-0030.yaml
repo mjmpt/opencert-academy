@@ -4,13 +4,13 @@ lang: de
 scenario: "Vor der Unterzeichnung eines Vertrags benötigt ein Projektmanager eine monatliche Kostenschätzung für zwei VMs, ein Speicherkonto und ausgehenden Datenverkehr in Westeuropa. Es ist noch nichts bereitgestellt."
 question: "Welches Tool sollte der Projektmanager verwenden?"
 options:
-  - { id: a, text: "Der Azure-Preisrechner" }
-  - { id: b, text: "Kostenanalyse (Cost Analysis) in Microsoft Cost Management" }
-  - { id: c, text: "Ein Budget mit Benachrichtigungen" }
-  - { id: d, text: "Azure Advisor" }
+  - { id: a, text: "Ein Budget mit Benachrichtigungen" }
+  - { id: b, text: "Der Azure-Preisrechner" }
+  - { id: c, text: "Azure Advisor" }
+  - { id: d, text: "Kostenanalyse (Cost Analysis) in Microsoft Cost Management" }
 explanation:
   correct: "Der Preisrechner schätzt die Kosten von Ressourcen vor deren Bereitstellung ab, basierend auf Region, Tarif und von Ihnen eingegebener Nutzung."
   wrong:
-    b: Die Kostenanalyse zeigt Ausgaben für bereits vorhandene Ressourcen. Da nichts bereitgestellt ist, gibt es nichts zu analysieren.
-    c: Budgets warnen vor tatsächlichen oder prognostizierten Ausgaben bereitgestellter Ressourcen; sie schätzen keinen Entwurf ein.
-    d: Advisor gibt Empfehlungen zu Ressourcen ab, die Sie bereits ausführen.
+    a: Budgets warnen vor tatsächlichen oder prognostizierten Ausgaben bereitgestellter Ressourcen; sie schätzen keinen Entwurf ein.
+    c: Advisor gibt Empfehlungen zu Ressourcen ab, die Sie bereits ausführen.
+    d: Die Kostenanalyse zeigt Ausgaben für bereits vorhandene Ressourcen. Da nichts bereitgestellt ist, gibt es nichts zu analysieren.

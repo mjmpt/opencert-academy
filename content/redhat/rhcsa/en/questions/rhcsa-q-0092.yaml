@@ -11,15 +11,15 @@ scenario: "Direct edits to /etc/resolv.conf keep disappearing after NetworkManag
 question: "Why?"
 options:
   - { id: a, text: "resolv.conf is read-only by design" }
-  - { id: b, text: "NetworkManager regenerates resolver configuration from connection DNS settings. Edit profiles instead" }
-  - { id: c, text: "SELinux relabels the file" }
+  - { id: b, text: "SELinux relabels the file" }
+  - { id: c, text: "NetworkManager regenerates resolver configuration from connection DNS settings. Edit profiles instead" }
   - { id: d, text: "The filesystem is mounted read-only" }
-answer: [b]
+answer: [c]
 explanation:
   correct: "Managed resolver configuration is owned by NetworkManager in RHEL system configurations. Profile DNS fields are the persistent source."
   wrong:
     a: "The file is writable. Management overwrites it coherently."
-    c: "Labelling does not rewrite contents at service restart."
+    b: "Labelling does not rewrite contents at service restart."
     d: "Read-only mounts would show differently and block many writes."
 sources:
   - url: https://man7.org/linux/man-pages/man8/ip.8.html

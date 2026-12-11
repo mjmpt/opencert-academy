@@ -4,12 +4,12 @@ lang: es
 scenario: "En una revisión de selección múltiple, el equipo debe identificar políticas que solo fijan permisos y nunca conceden acceso por sí mismas. Seleccione DOS."
 question: "¿Qué dos tipos de políticas son límites en lugar de concesiones?"
 options:
-  - { id: a, text: "Políticas basadas en identidad adjuntas a un rol" }
-  - { id: b, text: "Políticas de control de servicios adjuntas a una unidad organizativa" }
+  - { id: a, text: "Políticas de control de servicios adjuntas a una unidad organizativa" }
+  - { id: b, text: "Políticas basadas en identidad adjuntas a un rol" }
   - { id: c, text: "Políticas basadas en recursos adjuntas a un bucket S3" }
   - { id: d, text: "Límites de permisos adjuntos a una persona usuaria o un rol" }
 explanation:
   correct: "Las SCP fijan cuentas en la organización y los límites de permisos fijan un principal; ninguna concede acción alguna por sí misma."
   wrong:
-    a: "Las políticas basadas en identidad conceden permisos y no son límites."
+    b: "Las políticas basadas en identidad conceden permisos y no son límites."
     c: "Las políticas basadas en recursos conceden a principales nombrados acceso al recurso."

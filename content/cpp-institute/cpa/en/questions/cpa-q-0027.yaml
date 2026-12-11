@@ -9,17 +9,17 @@ lang: en
 scenario: "A probe expression mentions an increment inside sizeof and the variable is printed afterwards."
 question: "What does probe print after this code runs?\n\n```cpp\nint probe = 7;\nstd::size_t s = sizeof(probe++);\nstd::cout << probe;\n```"
 options:
-  - { id: a, text: "8" }
+  - { id: a, text: "It prints a size value" }
   - { id: b, text: "7" }
-  - { id: c, text: "The code does not compile" }
-  - { id: d, text: "It prints a size value" }
+  - { id: c, text: "8" }
+  - { id: d, text: "The code does not compile" }
 answer: [b]
 explanation:
   correct: "sizeof yields a type size without evaluating probe++, so probe is unchanged at 7."
   wrong:
-    a: "8 would mean the increment ran, but sizeof does not evaluate its operand expression."
-    c: "sizeof with a postfix expression operand is well formed and simply unevaluated."
-    d: "s holds the size, while the stream statement prints probe itself, which stayed 7."
+    a: "s holds the size, while the stream statement prints probe itself, which stayed 7."
+    c: "8 would mean the increment ran, but sizeof does not evaluate its operand expression."
+    d: "sizeof with a postfix expression operand is well formed and simply unevaluated."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/sizeof-operator
     title: "sizeof Operator (Microsoft Learn)"

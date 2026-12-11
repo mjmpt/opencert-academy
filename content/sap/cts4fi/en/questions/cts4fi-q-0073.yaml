@@ -10,17 +10,17 @@ lang: en
 scenario: "A new company code has no assets because asset masters cannot be created meaningfully."
 question: "Which structural assignment must exist before asset accounting in the code?"
 options:
-  - { id: a, text: "A chart of depreciation assigned to the company code" }
+  - { id: a, text: "A dunning procedure on customer master records" }
   - { id: b, text: "A house bank determination ranking for the code" }
-  - { id: c, text: "A dunning procedure on customer master records" }
-  - { id: d, text: "A payment method supplement for vendor payments" }
-answer: [a]
+  - { id: c, text: "A payment method supplement for vendor payments" }
+  - { id: d, text: "A chart of depreciation assigned to the company code" }
+answer: [d]
 explanation:
   correct: "The chart of depreciation contains the depreciation areas used by all assets in the code, so assignment is the structural gate for asset masters."
   wrong:
+    a: "Dunning procedures govern overdue customer reminders, not asset valuation."
     b: "Bank determination ranks payment origins at run time, not asset structures."
-    c: "Dunning procedures govern overdue customer reminders, not asset valuation."
-    d: "Payment methods configure treasury channels separately from asset areas."
+    c: "Payment methods configure treasury channels separately from asset areas."
 sources:
   - url: https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions
     title: "Processing Acquisitions (SAP Learning)"

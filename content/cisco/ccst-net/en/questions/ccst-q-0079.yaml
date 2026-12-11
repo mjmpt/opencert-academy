@@ -11,17 +11,17 @@ lang: en
 scenario: "WPA3 Personal replaces the shared key handshake with a password authenticated exchange method."
 question: "Fill the blank with the three letter WPA3 Personal exchange name: ____"
 options:
-  - { id: a, text: "SAE" }
-  - { id: b, text: "PSK" }
-  - { id: c, text: "WEP" }
-  - { id: d, text: "CTS" }
-answer: [a]
+  - { id: a, text: "PSK" }
+  - { id: b, text: "WEP" }
+  - { id: c, text: "CTS" }
+  - { id: d, text: "SAE" }
+answer: [d]
 explanation:
   correct: "SAE, Simultaneous Authentication of Equals, is the WPA3 Personal key exchange design."
   wrong:
-    b: "PSK is the WPA2 Personal shared key model."
-    c: "WEP is the legacy broken wireless encryption design."
-    d: "CTS is a wireless control frame name, not the WPA3 exchange."
+    a: "PSK is the WPA2 Personal shared key model."
+    b: "WEP is the legacy broken wireless encryption design."
+    c: "CTS is a wireless control frame name, not the WPA3 exchange."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8446.txt
     title: "Transport Layer Security Protocol Version 1.3 (RFC 8446)"

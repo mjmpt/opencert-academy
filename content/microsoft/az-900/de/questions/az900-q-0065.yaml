@@ -5,12 +5,12 @@ scenario: "Ein Unternehmen verlagert seine Personal-App von Azure-VMs auf ein Sa
 question: "Welche Verantwortung verbleibt im Rahmen des Modells der geteilten Verantwortung stets beim Unternehmen?"
 options:
   - { id: a, text: "Einspielen von Betriebssystem-Updates" }
-  - { id: b, text: "Physische Sicherheit des Rechenzentrums" }
-  - { id: c, text: "Wartung des Anwendungscodes" }
+  - { id: b, text: "Wartung des Anwendungscodes" }
+  - { id: c, text: "Physische Sicherheit des Rechenzentrums" }
   - { id: d, text: "Die verwendeten Daten, Geräte, Konten und Identitäten" }
 explanation:
   correct: "Informationen und Daten, Geräte, Konten sowie Identitäten verbleiben in jedem Modell beim Kunden."
   wrong:
     a: "Der SaaS-Anbieter betreibt das Betriebssystem."
-    b: "Dies ist stets Aufgabe des Anbieters."
-    c: "Der SaaS-Anbieter wartet diese."
+    b: "Der SaaS-Anbieter wartet diese."
+    c: "Dies ist stets Aufgabe des Anbieters."

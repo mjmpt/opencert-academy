@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-1.7]
 lang: en
 title: "Structures, unions and enumerations as aggregates"
-summary: "['A struct groups named members of possibly different types into one aggregate object.', 'A union stores its members in overlapping storage and only one member is active at a time.', 'An enumeration defines named integer constants for a small set of meaningful values.', 'enum class enumerators are scoped and typed, unlike plain enum enumerators.', 'Member access uses dot for objects and arrow for pointers to objects.']"
+summary: "A struct groups named members of possibly different types into one aggregate object. A union stores its members in overlapping storage and only one member is active at a time. An enumeration defines named integer constants for a small set of meaningful values. enum class enumerators are scoped and typed, unlike plain enum enumerators. Member access uses dot for objects and arrow for pointers to objects."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

@@ -4,13 +4,13 @@ lang: fr
 scenario: "Une ligne de schéma indique SW1 Gi1/0/24 vers PP1 port 24. Un cordon libre est déjà branché sur SW1 Gi1/0/9."
 question: "Que doit faire le technicien ?"
 options:
-  - { id: a, text: "Brasser le port indiqué SW1 Gi1/0/24 vers PP1 port 24 et étiqueter les deux extrémités" }
-  - { id: b, text: "Utiliser le cordon libre dans Gi1/0/9 car il est plus proche" }
-  - { id: c, text: "Brasser n'importe quel port libre du commutateur vers n'importe quel port du panneau" }
-  - { id: d, text: "Omettre l'étiquetage pour gagner du temps" }
+  - { id: a, text: "Brasser n'importe quel port libre du commutateur vers n'importe quel port du panneau" }
+  - { id: b, text: "Omettre l'étiquetage pour gagner du temps" }
+  - { id: c, text: "Utiliser le cordon libre dans Gi1/0/9 car il est plus proche" }
+  - { id: d, text: "Brasser le port indiqué SW1 Gi1/0/24 vers PP1 port 24 et étiqueter les deux extrémités" }
 explanation:
   correct: "Les libellés d'interface et de panneau sur le schéma définissent la connexion physique, et l'étiquetage préserve la traçabilité."
   wrong:
-    b: "La proximité ne remplace pas le plan de brassage conçu."
-    c: "Des ports arbitraires cassent la topologie documentée."
-    d: "Les cordons non étiquetés créent l'énigme de la prochaine panne."
+    a: "Des ports arbitraires cassent la topologie documentée."
+    b: "Les cordons non étiquetés créent l'énigme de la prochaine panne."
+    c: "La proximité ne remplace pas le plan de brassage conçu."

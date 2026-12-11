@@ -9,16 +9,16 @@ lang: en
 scenario: "A campus moves between VLANs on layer 3 switches. Staff ask why a pure access switch cannot serve as the VLAN gateway."
 question: "Which two statements explain the boundary? (Choose two.)"
 options:
-  - { id: a, text: "Layer 3 switches route packets between VLAN subnets" }
-  - { id: b, text: "Layer 2 switches forward frames inside one VLAN broadcast domain" }
-  - { id: c, text: "Layer 2 switches choose longest prefix routes for hosts" }
-  - { id: d, text: "Layer 3 switches flood unknown unicast as their only function" }
-answer: [a, b]
+  - { id: a, text: "Layer 2 switches choose longest prefix routes for hosts" }
+  - { id: b, text: "Layer 3 switches route packets between VLAN subnets" }
+  - { id: c, text: "Layer 3 switches flood unknown unicast as their only function" }
+  - { id: d, text: "Layer 2 switches forward frames inside one VLAN broadcast domain" }
+answer: [b, d]
 explanation:
   correct: "Routing between VLANs is a layer 3 function, while layer 2 forwarding stays inside a VLAN."
   wrong:
-    c: "Longest prefix routing belongs to routers and layer 3 switches."
-    d: "Layer 3 devices route and switch by interface type, not only flood unknowns."
+    a: "Longest prefix routing belongs to routers and layer 3 switches."
+    c: "Layer 3 devices route and switch by interface type, not only flood unknowns."
 sources:
   - url: https://www.kernel.org/doc/html/latest/networking/index.html
     title: "Networking (Linux Kernel Documentation)"

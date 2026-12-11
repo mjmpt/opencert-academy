@@ -5,12 +5,12 @@ scenario: "Tim keuangan ingin menerima email ketika sebuah subscription mencapai
 question: "Apa yang harus mereka konfigurasikan?"
 options:
   - { id: a, text: "Sebuah resource lock" }
-  - { id: b, text: "Sebuah tag" }
+  - { id: b, text: "Azure Arc" }
   - { id: c, text: "Sebuah budget dengan ambang batas peringatan di Cost Management" }
-  - { id: d, text: "Azure Arc" }
+  - { id: d, text: "Sebuah tag" }
 explanation:
   correct: "Budget di Cost Management memicu peringatan pada ambang batas yang Anda tetapkan."
   wrong:
     a: "Mencegah penghapusan."
-    b: "Memberi label pada sumber daya."
-    d: "Manajemen hibrid."
+    b: "Manajemen hibrid."
+    d: "Memberi label pada sumber daya."

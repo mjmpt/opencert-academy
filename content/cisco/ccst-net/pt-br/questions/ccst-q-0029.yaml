@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um escritório precisa de mais canais e taxas maiores nas salas de reunião. As paredes são próximas e os clientes suportam bandas modernas."
 question: "Qual estratégia de banda Wi-Fi atende melhor salas densas?"
 options:
-  - { id: a, text: "5 GHz ou 6 GHz para maior capacidade em alcance mais curto" }
+  - { id: a, text: "Usar canais de televisão a cabo coaxial" }
   - { id: b, text: "Somente 2.4 GHz para quantidade máxima de canais" }
   - { id: c, text: "Desativar 5 GHz para reduzir interferência" }
-  - { id: d, text: "Usar canais de televisão a cabo coaxial" }
+  - { id: d, text: "5 GHz ou 6 GHz para maior capacidade em alcance mais curto" }
 explanation:
   correct: "Bandas mais altas oferecem mais canais e maior capacidade para cobertura densa de curto alcance."
   wrong:
+    a: "Conceitos de canais de televisão não configuram células Wi-Fi."
     b: "A banda de 2.4 GHz possui poucos canais não sobrepostos, apesar do alcance maior."
     c: "Desativar a banda mais ampla remove exatamente a capacidade de que as salas precisam."
-    d: "Conceitos de canais de televisão não configuram células Wi-Fi."

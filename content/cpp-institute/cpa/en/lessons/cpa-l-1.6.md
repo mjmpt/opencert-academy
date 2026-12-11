@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-1.6]
 lang: en
 title: "std::string objects, escape sequences and string operations"
-summary: "['std::string owns a sequence of char values and manages its storage automatically.', 'size, length, compare, substr, insert, append and erase cover the core syllabus operations.', 'Escape sequences let control characters and quotes appear inside string literals.', 'Indexing with [] skips bounds checking while at throws std::out_of_range for bad indices.', 'String comparison orders lexicographically by character codes.']"
+summary: "std::string owns a sequence of char values and manages its storage automatically. size, length, compare, substr, insert, append and erase cover the core syllabus operations. Escape sequences let control characters and quotes appear inside string literals. Indexing with [] skips bounds checking while at throws std::out_of_range for bad indices. String comparison orders lexicographically by character codes."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

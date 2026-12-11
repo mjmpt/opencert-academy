@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "某公司在 Azure、AWS 及其自己的数据中心运行工作负载，并希望获得统一的安全态势视图。"
 question: "关于 Defender for Cloud，以下哪项是正确的？"
 options:
-  - { id: a, text: "它仅在 Azure 中工作" }
-  - { id: b, text: "它可以覆盖 Azure、AWS、Google Cloud 和本地机器" }
-  - { id: c, text: "它要求将所有工作负载迁移到 Azure" }
-  - { id: d, text: "它仅监控成本" }
+  - { id: a, text: "它要求将所有工作负载迁移到 Azure" }
+  - { id: b, text: "它仅监控成本" }
+  - { id: c, text: "它仅在 Azure 中工作" }
+  - { id: d, text: "它可以覆盖 Azure、AWS、Google Cloud 和本地机器" }
 explanation:
   correct: "Defender for Cloud 支持多云和混合资源，包括通过 Azure Arc 进行支持。"
   wrong:
-    a: "它还连接到其他云。"
-    c: "不是这样。"
-    d: "它是一项安全服务。"
+    a: "不是这样。"
+    b: "它是一项安全服务。"
+    c: "它还连接到其他云。"

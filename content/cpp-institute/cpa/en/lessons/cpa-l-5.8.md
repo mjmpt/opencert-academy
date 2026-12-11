@@ -5,7 +5,7 @@ exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus da
 objective_ids: [cpa-5.8]
 lang: en
 title: "Friend classes and friend functions"
-summary: "['A friend declaration grants a function or class access to private members.', 'Friendship is not inherited, reciprocal, or transitive.', 'A friend function is not a member and has no implicit this object.', 'Granting friendship trades encapsulation for a stated access need.', 'Friend operators provide symmetric access for binary operations on class objects.']"
+summary: "A friend declaration grants a function or class access to private members. Friendship is not inherited, reciprocal, or transitive. A friend function is not a member and has no implicit this object. Granting friendship trades encapsulation for a stated access need. Friend operators provide symmetric access for binary operations on class objects."
 origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa

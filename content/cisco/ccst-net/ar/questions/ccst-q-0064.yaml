@@ -4,13 +4,13 @@ lang: ar
 scenario: "يحتاج مهندس إلى أسرع ملخص يوضح أي واجهات المبدل تعمل وتحمل عناوين."
 question: "ما الأمر الذي يجب على الفني تشغيله؟"
 options:
-  - { id: a, text: "show ip interface brief" }
-  - { id: b, text: "show version" }
-  - { id: c, text: "show mac address-table" }
-  - { id: d, text: "show running-configuration بالكامل أولا" }
+  - { id: a, text: "show running-configuration بالكامل أولا" }
+  - { id: b, text: "show mac address-table" }
+  - { id: c, text: "show ip interface brief" }
+  - { id: d, text: "show version" }
 explanation:
   correct: "يلخص الجدول المختصر العنوان والحالة والبروتوكول لكل واجهة في عرض واحد."
   wrong:
-    b: "تحدد مخرجات الإصدار الجهاز لكنها لا تعرض حالات المنافذ."
-    c: "تعرض جداول MAC المضيفين المتعلمين، لا ملخص حالة الواجهات."
-    d: "التهيئة الجارية الكاملة دليل تفصيلي يأتي بعد أن يحدد الملخص المختصر موضع الاهتمام."
+    a: "التهيئة الجارية الكاملة دليل تفصيلي يأتي بعد أن يحدد الملخص المختصر موضع الاهتمام."
+    b: "تعرض جداول MAC المضيفين المتعلمين، لا ملخص حالة الواجهات."
+    d: "تحدد مخرجات الإصدار الجهاز لكنها لا تعرض حالات المنافذ."

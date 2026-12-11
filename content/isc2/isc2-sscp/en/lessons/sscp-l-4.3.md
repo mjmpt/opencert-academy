@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-4.3]
 lang: en
 title: "Business continuity and disaster recovery planning"
-summary: "['Business continuity keeps essential functions running, while disaster recovery restores systems after damage.', 'Recovery time and recovery point objectives quantify how fast and how current recovery must be.', 'Backups, replication and alternate sites must be tested by real restores, not assumed.', 'Plans assign owners, dependencies, communication duties and manual workarounds.', 'Exercises before disasters reveal missing dependencies and stale contact lists.']"
+summary: "Business continuity keeps essential functions running, while disaster recovery restores systems after damage. Recovery time and recovery point objectives quantify how fast and how current recovery must be. Backups, replication and alternate sites must be tested by real restores, not assumed. Plans assign owners, dependencies, communication duties and manual workarounds. Exercises before disasters reveal missing dependencies and stale contact lists."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final

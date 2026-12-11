@@ -4,13 +4,13 @@ lang: ar
 scenario: "تريد شركة خدمة سحابية لتخزين المستخدمين والمجموعات وتسجيل دخولهم إلى Microsoft 365 وتطبيقات SaaS."
 question: "ما هي الخدمة المناسبة؟"
 options:
-  - { id: a, text: "Microsoft Entra ID" }
+  - { id: a, text: "Azure Policy" }
   - { id: b, text: "Azure Key Vault" }
-  - { id: c, text: "Azure Policy" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Microsoft Entra ID" }
 explanation:
   correct: "Microsoft Entra ID هي خدمة إدارة الهوية والوصول السحابية من Microsoft."
   wrong:
+    a: "قواعد الموارد."
     b: "تخزن الأسرار."
-    c: "قواعد الموارد."
-    d: "حل الأسماء."
+    c: "حل الأسماء."

@@ -10,17 +10,17 @@ lang: en
 scenario: "Collections asks which customers are overdue today."
 question: "Which view answers fastest?"
 options:
-  - { id: a, text: "Vendor open item list" }
-  - { id: b, text: "Customer ageing by due date from open items" }
+  - { id: a, text: "House bank determination ranks" }
+  - { id: b, text: "Vendor open item list" }
   - { id: c, text: "Asset depreciation area list" }
-  - { id: d, text: "House bank determination ranks" }
-answer: [b]
+  - { id: d, text: "Customer ageing by due date from open items" }
+answer: [d]
 explanation:
   correct: "Receivable ageing groups open customer items by due date for collection prioritisation."
   wrong:
-    a: "Vendor lists track payables owed by the company."
+    a: "Bank ranks order payment origins."
+    b: "Vendor lists track payables owed by the company."
     c: "Asset areas value equipment, not customer exposure."
-    d: "Bank ranks order payment origins."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

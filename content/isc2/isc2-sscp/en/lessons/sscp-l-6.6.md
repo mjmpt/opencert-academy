@@ -5,7 +5,7 @@ exam_version: "exam outline effective October 1, 2025 (English PDF labeled MAR-E
 objective_ids: [sscp-6.6]
 lang: en
 title: "Securing wireless communications"
-summary: "['Wireless security authenticates users and devices before granting network access.', 'WPA3 style protections and enterprise authentication replace shared passphrase weakness.', 'Radio coverage extends beyond walls, so placement and power shape exposure.', 'Rogue access points and evil twin networks mimic trusted signals.', 'Wireless segmentation keeps guests, devices and sensitive systems apart.']"
+summary: "Wireless security authenticates users and devices before granting network access. WPA3 style protections and enterprise authentication replace shared passphrase weakness. Radio coverage extends beyond walls, so placement and power shape exposure. Rogue access points and evil twin networks mimic trusted signals. Wireless segmentation keeps guests, devices and sensitive systems apart."
 origin: ai-draft
 sources:
   - url: https://standards.ieee.org/ieee/802.11/7028/

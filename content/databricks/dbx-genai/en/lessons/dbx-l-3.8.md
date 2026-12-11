@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-3.8]
 lang: en
 title: "Selecting embedding model context length from documents, queries, and optimisation"
-summary: "['Embedding context limits bound the chunk text a vector can represent faithfully.', 'Source structure suggests units and queries suggest matching granularity.', 'Parent child designs reconcile short queries with wider context needs.', 'Optimisation strategy changes which context choice is affordable.', 'Limits are model specific facts to read and then verify by measurement.']"
+summary: "Embedding context limits bound the chunk text a vector can represent faithfully. Source structure suggests units and queries suggest matching granularity. Parent child designs reconcile short queries with wider context needs. Optimisation strategy changes which context choice is affordable. Limits are model specific facts to read and then verify by measurement."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/ai-search/ai-search

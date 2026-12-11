@@ -4,13 +4,13 @@ lang: id
 scenario: "Staf harus masuk (sign in) sekali di pagi hari dan dapat mengakses email, aplikasi HR, serta sistem tiket tanpa prompt tambahan."
 question: "Fitur manakah ini?"
 options:
-  - { id: a, text: "Multifactor authentication" }
-  - { id: b, text: "Single sign-on" }
-  - { id: c, text: "Resource locks" }
-  - { id: d, text: "Azure Advisor" }
+  - { id: a, text: "Resource locks" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Multifactor authentication" }
+  - { id: d, text: "Single sign-on" }
 explanation:
   correct: "SSO memungkinkan satu kali masuk memberikan akses ke banyak aplikasi."
   wrong:
-    a: "Menambahkan faktor, bukan mengurangi prompt."
-    c: "Tidak terkait."
-    d: "Tidak terkait."
+    a: "Tidak terkait."
+    b: "Tidak terkait."
+    c: "Menambahkan faktor, bukan mengurangi prompt."

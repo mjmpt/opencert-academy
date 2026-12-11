@@ -5,12 +5,12 @@ scenario: "チームが、アプリとその依存関係をパッケージ化し
 question: "どのコンピュートタイプが適合しますか。"
 options:
   - { id: a, text: "フル仮想マシン" }
-  - { id: b, text: "物理サーバー" }
-  - { id: c, text: "コンテナー" }
-  - { id: d, text: "Azure Virtual Desktop" }
+  - { id: b, text: "Azure Virtual Desktop" }
+  - { id: c, text: "物理サーバー" }
+  - { id: d, text: "コンテナー" }
 explanation:
   correct: "コンテナーはアプリとその依存関係をパッケージ化し、軽量で高速に起動します。"
   wrong:
     a: "起動が遅く、より重くなります。"
-    b: "ポータブルではありません。"
-    d: "デスクトップサービスです。"
+    b: "デスクトップサービスです。"
+    c: "ポータブルではありません。"

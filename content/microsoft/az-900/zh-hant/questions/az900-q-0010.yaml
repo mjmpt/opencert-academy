@@ -6,11 +6,11 @@ question: "請問哪一項 Azure 服務符合此需求？"
 options:
   - { id: a, text: "具備站對站連線的 Azure VPN Gateway" }
   - { id: b, text: "Azure ExpressRoute" }
-  - { id: c, text: "虛擬網路對等互連" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "虛擬網路對等互連" }
 explanation:
   correct: "ExpressRoute 透過連線提供者在內部部署網路與 Microsoft 雲端服務之間提供私有連線。流量不會穿越公共網際網路。"
   wrong:
     a: 站對站 VPN 會加密流量，但通道仍然在公共網際網路執行。
-    c: 對等互連是將 Azure 虛擬網路互相連線，而不是將內部部署資料中心連線至 Azure。
-    d: "Azure DNS 負責解析名稱，不承載銀行的流量。"
+    c: "Azure DNS 負責解析名稱，不承載銀行的流量。"
+    d: 對等互連是將 Azure 虛擬網路互相連線，而不是將內部部署資料中心連線至 Azure。

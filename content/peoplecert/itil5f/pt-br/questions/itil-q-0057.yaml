@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um modelo de métricas pede o termo que cobre medidas que mostram se uma prática tem sucesso, ao lado das próprias medidas brutas."
 question: "Digite o termo pareado com métrica nos fatores de sucesso da prática: ____"
 options:
-  - { id: a, text: "Critical success factor" }
-  - { id: b, text: "Incident" }
+  - { id: a, text: "Incident" }
+  - { id: b, text: "Critical success factor" }
   - { id: c, text: "Prototype" }
   - { id: d, text: "Warranty" }
 explanation:
   correct: "Uma métrica é uma medição. Um fator crítico de sucesso é a condição ou medida que indica que os objetivos da prática estão sendo alcançados."
   wrong:
-    b: "Um incidente é um evento operacional de falha, e não uma medida de sucesso."
+    a: "Um incidente é um evento operacional de falha, e não uma medida de sucesso."
     c: "Um protótipo prova um desenho. Ele não é um termo de métrica de prática."
     d: "Warranty trata da garantia do serviço. O termo pareado com métrica é fator crítico de sucesso."

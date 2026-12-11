@@ -6,11 +6,11 @@ question: "哪一項選項最符合需求？"
 options:
   - { id: a, text: "LRS" }
   - { id: b, text: "ZRS" }
-  - { id: c, text: "GRS" }
-  - { id: d, text: "RA-GRS 或 RA-GZRS" }
+  - { id: c, text: "RA-GRS 或 RA-GZRS" }
+  - { id: d, text: "GRS" }
 explanation:
   correct: "具備讀取權限的異地備援選項允許隨時從次要區域進行讀取。"
   wrong:
     a: "單一資料中心。"
     b: "單一區域。"
-    c: "在容錯移轉之前無法讀取次要區域。"
+    d: "在容錯移轉之前無法讀取次要區域。"

@@ -9,16 +9,16 @@ lang: en
 scenario: "Two tenants use one assistant. A tenant supplies a prompt that causes retrieval to return a passage from another tenant manual, and the model quotes it."
 question: "Where did isolation fail and where must it be fixed?"
 options:
-  - { id: a, text: "In the load balancer, by adding sticky sessions" }
-  - { id: b, text: "In retrieval filtering and context construction, by scoping retrieval and caches per tenant before context reaches the model" }
-  - { id: c, text: "In the database backup schedule" }
+  - { id: a, text: "In retrieval filtering and context construction, by scoping retrieval and caches per tenant before context reaches the model" }
+  - { id: b, text: "In the database backup schedule" }
+  - { id: c, text: "In the load balancer, by adding sticky sessions" }
   - { id: d, text: "In the WAF rule group ordering" }
-answer: [b]
+answer: [a]
 explanation:
   correct: "Tenant isolation for generative systems lives in retrieval filters, cache keys and prompt assembly, because any passage placed in context can be quoted."
   wrong:
-    a: "Sticky sessions do not control which documents retrieval returns."
-    c: "Backup scheduling is unrelated to context construction leakage."
+    b: "Backup scheduling is unrelated to context construction leakage."
+    c: "Sticky sessions do not control which documents retrieval returns."
     d: "WAF ordering does not scope document retrieval by tenant."
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html

@@ -5,7 +5,7 @@ exam_version: "exam outline effective June 15, 2024"
 objective_ids: [cgrc-3.2]
 lang: en
 title: "Approving the control set: authorizer decisions and residual risk"
-summary: "['Authorization balances mission benefit against residual risk.', 'Deviations need proper authority and operating compensation.', 'Alternatives make the decision real and reviewable.', 'Conditions convert approval into managed risk acceptance.', 'Review triggers keep the decision current.']"
+summary: "Authorization balances mission benefit against residual risk. Deviations need proper authority and operating compensation. Alternatives make the decision real and reviewable. Conditions convert approval into managed risk acceptance. Review triggers keep the decision current."
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final

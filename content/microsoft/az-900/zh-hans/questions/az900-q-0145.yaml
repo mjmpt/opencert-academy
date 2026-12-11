@@ -4,13 +4,13 @@ lang: zh-hans
 scenario: "在资源组上设置了标记 CostCenter=4410，但其虚拟机并未显示该标记。"
 question: "为什么？"
 options:
-  - { id: a, text: "资源不会自动继承标记" }
-  - { id: b, text: "虚拟机不能拥有标记" }
+  - { id: a, text: "虚拟机不能拥有标记" }
+  - { id: b, text: "资源不会自动继承标记" }
   - { id: c, text: "标记仅适用于订阅" }
   - { id: d, text: "标记值必须是文本，而不能是数字" }
 explanation:
   correct: "默认情况下标记不会继承；Azure Policy 可以添加或继承它们。"
   wrong:
-    b: "虚拟机可以有标记。"
+    a: "虚拟机可以有标记。"
     c: "它们也适用于资源和资源组。"
     d: "数字完全可以。"

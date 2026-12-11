@@ -5,7 +5,7 @@ exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file
 objective_ids: [gai-4.3]
 lang: en
 title: "Coding a simple chain according to requirements"
-summary: "['A simple chain is requirement sentences turned into stages.', 'Plain functions express fixed flows without framework ceremony.', 'Citations need identifier carrying stages from retrieval to return.', 'Empty retrieval takes a coded refusal branch before any model call.', 'Test each stage separately, including the boring branches.']"
+summary: "A simple chain is requirement sentences turned into stages. Plain functions express fixed flows without framework ceremony. Citations need identifier carrying stages from retrieval to return. Empty retrieval takes a coded refusal branch before any model call. Test each stage separately, including the boring branches."
 origin: ai-draft
 sources:
   - url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation

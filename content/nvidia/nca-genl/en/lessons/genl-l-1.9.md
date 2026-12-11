@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-1.9]
 lang: en
 title: "Prompt engineering for desired results"
-summary: "['Prompts are natural language code: system rules, task, delimited data, and demonstrating examples.', 'Output contracts turn quality into checkable properties: schema, length, citations, sufficiency behaviour.', 'Few shot examples fix format and tone more reliably than abstract instruction.', 'Prompt changes ship with frozen test sets and measured scores, under version control.', 'Injection resistance comes from hierarchy, delimiters, and validation, not hopeful wording.']"
+summary: "Prompts are natural language code: system rules, task, delimited data, and demonstrating examples. Output contracts turn quality into checkable properties: schema, length, citations, sufficiency behaviour. Few shot examples fix format and tone more reliably than abstract instruction. Prompt changes ship with frozen test sets and measured scores, under version control. Injection resistance comes from hierarchy, delimiters, and validation, not hopeful wording."
 origin: ai-draft
 sources:
   - url: https://developer.nvidia.com/blog/an-introduction-to-large-language-models-prompt-engineering-and-p-tuning/

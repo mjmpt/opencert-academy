@@ -3,7 +3,7 @@ id: sap-l-4.2
 exam: sap-c03
 lang: pt-br
 title: "Projetar arquiteturas de recuperação de desastres: RTO, RPO e as quatro estratégias de DR"
-summary: "['O RTO limita a indisponibilidade, o RPO limita a perda de dados.', 'Estratégias mais baratas trocam recuperação mais longa por custo corrente menor.', 'Pilot light, standby morno e ativo-ativo formam um espectro de custo.', 'A medição do atraso define o RPO honesto.', 'DR não testado é DR presumido, o que não é DR nenhum.']"
+summary: "O RTO limita a indisponibilidade, o RPO limita a perda de dados. Estratégias mais baratas trocam recuperação mais longa por custo corrente menor. Pilot light, standby morno e ativo-ativo formam um espectro de custo. A medição do atraso define o RPO honesto. DR não testado é DR presumido, o que não é DR nenhum."
 ---
 
 ## Cenário

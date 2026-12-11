@@ -8,13 +8,13 @@ question: >
   Quais duas afirmações são princípios do Zero Trust?
 options:
   - { id: a, text: "Verificar explicitamente, usando todos os sinais disponíveis" }
-  - { id: b, text: "Confiar em requisições que vêm da rede corporativa" }
+  - { id: b, text: "Dar aos administradores acesso Owner permanente para evitar atrasos" }
   - { id: c, text: "Presumir violação" }
-  - { id: d, text: "Dar aos administradores acesso Owner permanente para evitar atrasos" }
+  - { id: d, text: "Confiar em requisições que vêm da rede corporativa" }
 explanation:
   correct: >
     O Zero Trust se apoia em três princípios: verificar explicitamente, usar acesso
     de privilégio mínimo e presumir violação.
   wrong:
-    b: "Confiar na rede corporativa por padrão é o antigo modelo de perímetro que o Zero Trust substitui."
-    d: "Acesso amplo e permanente quebra o princípio do privilégio mínimo."
+    b: "Acesso amplo e permanente quebra o princípio do privilégio mínimo."
+    d: "Confiar na rede corporativa por padrão é o antigo modelo de perímetro que o Zero Trust substitui."

@@ -5,12 +5,12 @@ scenario: "Una app debe sobrevivir a la falla de un centro de datos de su regió
 question: "¿Qué debería usar el arquitecto?"
 options:
   - { id: a, text: "Una sola VM con discos premium" }
-  - { id: b, text: "Instancias repartidas entre zonas de disponibilidad" }
+  - { id: b, text: "Un tamaño de VM más grande" }
   - { id: c, text: "Un bloqueo de recurso" }
-  - { id: d, text: "Un tamaño de VM más grande" }
+  - { id: d, text: "Instancias repartidas entre zonas de disponibilidad" }
 explanation:
   correct: "Las zonas de disponibilidad son centros de datos separados dentro de una región, con energía, refrigeración y red independientes."
   wrong:
     a: "Un solo centro de datos."
+    b: "Sigue en una sola ubicación."
     c: "Impide el borrado, no las caídas."
-    d: "Sigue en una sola ubicación."

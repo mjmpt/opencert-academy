@@ -5,13 +5,13 @@ lang: fr
 scenario: "Un nouvel analyste décrit la gouvernance comme le service qui approuve les achats. Le responsable de service corrige la définition pour un atelier."
 question: "Quelle définition est correcte ? (Choisissez une réponse.)"
 options:
-  - { id: a, text: "La gouvernance est un service des achats" }
-  - { id: b, text: "La gouvernance est le moyen par lequel une organisation dirige et contrôle les activités, en fixant des politiques, des responsabilités et des seuils à l'intérieur desquels le travail se produit" }
+  - { id: a, text: "La gouvernance s'applique seulement aux fournisseurs" }
+  - { id: b, text: "La gouvernance est un service des achats" }
   - { id: c, text: "La gouvernance signifie micromanager chaque tâche" }
-  - { id: d, text: "La gouvernance s'applique seulement aux fournisseurs" }
+  - { id: d, text: "La gouvernance est le moyen par lequel une organisation dirige et contrôle les activités, en fixant des politiques, des responsabilités et des seuils à l'intérieur desquels le travail se produit" }
 explanation:
   correct: "La gouvernance dirige et contrôle : politiques, responsabilités, droits de décision et seuils d'escalade. Elle permet le travail à l'intérieur de garde-fous au lieu d'accomplir chaque tâche."
   wrong:
-    a: "L'achat est une activité gouvernée parmi d'autres. Ce n'est pas la définition."
+    a: "La gouvernance couvre toute l'organisation et ses partenaires."
+    b: "L'achat est une activité gouvernée parmi d'autres. Ce n'est pas la définition."
     c: "Le contrôle par exception est l'opposé de la microgestion."
-    d: "La gouvernance couvre toute l'organisation et ses partenaires."

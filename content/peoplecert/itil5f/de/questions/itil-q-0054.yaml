@@ -5,12 +5,12 @@ scenario: "Eine Pipeline baut eine Lohnänderung täglich neu, testet sie und be
 question: "Welche Begriffe beschreiben dieses Muster?"
 options:
   - { id: a, text: "Manuelle Bereitstellung und vierteljährlicher Test" }
-  - { id: b, text: "Praktiken zu kontinuierlicher Integration, kontinuierlicher Lieferung und kontinuierlicher Bereitstellung" }
-  - { id: c, text: "Nur Notfallwiederherstellung" }
-  - { id: d, text: "Gestaltung des Betriebsmodells" }
+  - { id: b, text: "Gestaltung des Betriebsmodells" }
+  - { id: c, text: "Praktiken zu kontinuierlicher Integration, kontinuierlicher Lieferung und kontinuierlicher Bereitstellung" }
+  - { id: d, text: "Nur Notfallwiederherstellung" }
 explanation:
   correct: "CI, CD und Bereitstellungsautomatisierung beschreiben häufige, belegte, automatisierte Bewegung von Bau zu gültigen Umgebungen."
   wrong:
     a: "Tägliche automatisierte Pipelines sind das Gegenteil manueller vierteljährlicher Zeremonien."
-    c: "Notfallwiederherstellung betrifft Wiederherstellung nach schwerer Störung und nicht den routinemäßigen Lieferrhythmus."
-    d: "Gestaltung des Betriebsmodells ist ein Governancethema. Sie benennt nicht das Pipeline Muster."
+    b: "Gestaltung des Betriebsmodells ist ein Governancethema. Sie benennt nicht das Pipeline Muster."
+    d: "Notfallwiederherstellung betrifft Wiederherstellung nach schwerer Störung und nicht den routinemäßigen Lieferrhythmus."

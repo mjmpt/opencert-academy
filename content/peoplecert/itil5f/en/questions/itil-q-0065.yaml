@@ -10,17 +10,17 @@ lang: en
 scenario: "A support operation intervenes in a tangled incident web. Every fix shifts failures elsewhere, and effects appear weeks later in unrelated services."
 question: "Which thinking should guide management here?"
 options:
-  - { id: a, text: "Detailed long-range prediction of every effect" }
-  - { id: b, text: "Complexity thinking: short feedback loops, small changes, visible queues, and adaptation as effects emerge" }
+  - { id: a, text: "Optimise each team independently and totals will follow" }
+  - { id: b, text: "Detailed long-range prediction of every effect" }
   - { id: c, text: "Ignore feedback because systems are unpredictable" }
-  - { id: d, text: "Optimise each team independently and totals will follow" }
-answer: [b]
+  - { id: d, text: "Complexity thinking: short feedback loops, small changes, visible queues, and adaptation as effects emerge" }
+answer: [d]
 explanation:
   correct: "Under complexity, systems respond unevenly and late. Short loops and adaptation replace false predictive certainty."
   wrong:
-    a: "Long-range detail promises precision the system cannot deliver."
+    a: "Independent optimisation is the failure mode complexity thinking warns against."
+    b: "Long-range detail promises precision the system cannot deliver."
     c: "Unpredictability argues for faster feedback, not no feedback."
-    d: "Independent optimisation is the failure mode complexity thinking warns against."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

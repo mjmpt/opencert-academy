@@ -5,12 +5,12 @@ scenario: "Uno studio contabile deve conservare i file di audit chiusi per sette
 question: "Quale livello di accesso ai blob si adatta?"
 options:
   - { id: a, text: "Hot" }
-  - { id: b, text: "Cool" }
+  - { id: b, text: "Archive" }
   - { id: c, text: "Cold" }
-  - { id: d, text: "Archive" }
+  - { id: d, text: "Cool" }
 explanation:
   correct: "Il livello archive ha il costo di archiviazione più basso ed è adatto per dati conservati a lungo termine e letti raramente. La lettura di un blob archiviato richiede la reidratazione, che può richiedere ore, e lo studio può attendere giorni."
   wrong:
     a: Hot ha il costo di archiviazione più alto ed è adatto per dati letti spesso.
-    b: Cool è più economico di hot ma costa di più per l'archiviazione rispetto ad archive. È adatto per dati letti occasionalmente.
     c: "Cold costa di più per l'archiviazione rispetto ad archive. È adatto per dati letti raramente che devono rimanere online."
+    d: Cool è più economico di hot ma costa di più per l'archiviazione rispetto ad archive. È adatto per dati letti occasionalmente.

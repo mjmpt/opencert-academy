@@ -4,14 +4,14 @@ lang: ko
 scenario: "보안 팀이 내부 네트워크에서 온 요청이라는 이유만으로 절대 신뢰하지 않는 모델을 도입합니다."
 question: "이 모델은 무엇입니까?"
 options:
-  - { id: a, text: "심층 방어 전용" }
-  - { id: b, text: "경계 보안" }
-  - { id: c, text: "Zero Trust" }
+  - { id: a, text: "Zero Trust" }
+  - { id: b, text: "심층 방어 전용" }
+  - { id: c, text: "경계 보안" }
   - { id: d, text: "공동 책임 모델" }
-answer: [c]
+answer: [a]
 explanation:
   correct: "제로 트러스트(Zero Trust)는 네트워크 위치를 신뢰하는 대신 모든 요청을 명시적으로 검증합니다."
   wrong:
-    a: "계층을 의미하며 이 특정 원칙은 아닙니다."
-    b: "내부를 신뢰합니다."
+    b: "계층을 의미하며 이 특정 원칙은 아닙니다."
+    c: "내부를 신뢰합니다."
     d: "공급자와의 책임을 분할합니다."

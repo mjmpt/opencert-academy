@@ -4,12 +4,12 @@ lang: pt-br
 scenario: "Selecione DUAS propriedades de implantação que sustentam a reversão segura. Selecione duas."
 question: "Quais duas afirmações estão corretas?"
 options:
-  - { id: a, text: "A reversão azul-verde pode redirecionar o tráfego para o ambiente anterior ocioso" }
-  - { id: b, text: "Trocas de peso por alias do Lambda podem devolver rapidamente o tráfego à versão anterior" }
-  - { id: c, text: "Reconstruir um artefato diferente por ambiente melhora a certeza da reversão" }
-  - { id: d, text: "Temporizadores isolados provam que uma versão canário está saudável" }
+  - { id: a, text: "Reconstruir um artefato diferente por ambiente melhora a certeza da reversão" }
+  - { id: b, text: "A reversão azul-verde pode redirecionar o tráfego para o ambiente anterior ocioso" }
+  - { id: c, text: "Temporizadores isolados provam que uma versão canário está saudável" }
+  - { id: d, text: "Trocas de peso por alias do Lambda podem devolver rapidamente o tráfego à versão anterior" }
 explanation:
   correct: "O azul-verde retém um ambiente anterior, para o retorno do tráfego, e os pesos por alias deslocam instantaneamente o tráfego de funções entre versões."
   wrong:
-    c: "Reconstruir por ambiente significa que a produção pode rodar bits não testados, que a reversão não consegue reproduzir."
-    d: "Temporizadores de promoção não observam nenhum sinal de integridade, e não podem provar segurança do canário."
+    a: "Reconstruir por ambiente significa que a produção pode rodar bits não testados, que a reversão não consegue reproduzir."
+    c: "Temporizadores de promoção não observam nenhum sinal de integridade, e não podem provar segurança do canário."

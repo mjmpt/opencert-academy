@@ -5,7 +5,7 @@ exam_version: "not stated on the page"
 objective_ids: [genl-1.5]
 lang: en
 title: "Machine learning fundamentals for LLM work"
-summary: "['Features are measurable inputs available at decision time; leakage from future information destroys honest scores.', 'Train, validation, and test sets have separate jobs, and the test set is used once.', 'Cross validation rotates validation folds so small datasets still yield stable estimates.', 'Model comparison needs shared inputs, error aware metrics, and recorded configurations.', 'Overfitting memorises training data; generalisation to fresh data is the goal every split protects.']"
+summary: "Features are measurable inputs available at decision time; leakage from future information destroys honest scores. Train, validation, and test sets have separate jobs, and the test set is used once. Cross validation rotates validation folds so small datasets still yield stable estimates. Model comparison needs shared inputs, error aware metrics, and recorded configurations. Overfitting memorises training data; generalisation to fresh data is the goal every split protects."
 origin: ai-draft
 sources:
   - url: https://docs.nvidia.com/deeplearning/frameworks/

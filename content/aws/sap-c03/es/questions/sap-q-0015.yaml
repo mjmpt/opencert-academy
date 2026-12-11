@@ -4,13 +4,13 @@ lang: es
 scenario: "Equipos distintos necesitan intercambiar modelos fundacionales sin reconstruir la aplicación, registrar qué modelo produjo cada respuesta, y enrutar preguntas simples con bajo coste."
 question: "¿Qué patrón de diseño de Bedrock lo proporciona?"
 options:
-  - { id: a, text: "Codificar de forma fija un identificador de modelo en cada función Lambda y prompt" }
-  - { id: b, text: "Referenciar modelos mediante configuración, registrar la versión del modelo y la guardrail por respuesta, y enrutar por clase de pregunta" }
-  - { id: c, text: "Bifurcar la base de código por proveedor de modelo" }
-  - { id: d, text: "Guardar la elección del modelo solo en una página wiki para personas operadoras" }
+  - { id: a, text: "Referenciar modelos mediante configuración, registrar la versión del modelo y la guardrail por respuesta, y enrutar por clase de pregunta" }
+  - { id: b, text: "Guardar la elección del modelo solo en una página wiki para personas operadoras" }
+  - { id: c, text: "Codificar de forma fija un identificador de modelo en cada función Lambda y prompt" }
+  - { id: d, text: "Bifurcar la base de código por proveedor de modelo" }
 explanation:
   correct: "Los modelos referenciados por configuración con registro de versión por respuesta y enrutamiento por clase dan portabilidad, auditabilidad y control de coste."
   wrong:
-    a: "Los identificadores codificados de forma fija dispersan el cambio entre funciones y rompen la disciplina de registro de versiones."
-    c: "Las bifurcaciones por proveedor duplican la aplicación para una decisión a nivel de configuración."
-    d: "Un registro en wiki no puede enrutar tráfico ni probar qué modelo respondió una solicitud dada."
+    b: "Un registro en wiki no puede enrutar tráfico ni probar qué modelo respondió una solicitud dada."
+    c: "Los identificadores codificados de forma fija dispersan el cambio entre funciones y rompen la disciplina de registro de versiones."
+    d: "Las bifurcaciones por proveedor duplican la aplicación para una decisión a nivel de configuración."

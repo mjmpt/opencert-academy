@@ -7,13 +7,13 @@ question: >
   Quelle fonctionnalité d'Azure Monitor convient le mieux ?
 options:
   - { id: a, text: "Application Insights" }
-  - { id: b, text: "Azure Service Health" }
-  - { id: c, text: "Azure Advisor" }
-  - { id: d, text: "Resource Health" }
+  - { id: b, text: "Azure Advisor" }
+  - { id: c, text: "Resource Health" }
+  - { id: d, text: "Azure Service Health" }
 explanation:
   correct: >
     Application Insights surveille les performances des applications : taux de requêtes, temps de réponse, taux d'erreur, dépendances telles que les appels de base de données, et exceptions.
   wrong:
-    b: Service Health signale les incidents et la maintenance de la plateforme Azure, et non le comportement de votre application.
-    c: Advisor fournit des recommandations de configuration, et non des télémétries au niveau des requêtes.
-    d: Resource Health indique si une ressource Azure est disponible, et non quelles pages de votre application échouent.
+    b: Advisor fournit des recommandations de configuration, et non des télémétries au niveau des requêtes.
+    c: Resource Health indique si une ressource Azure est disponible, et non quelles pages de votre application échouent.
+    d: Service Health signale les incidents et la maintenance de la plateforme Azure, et non le comportement de votre application.

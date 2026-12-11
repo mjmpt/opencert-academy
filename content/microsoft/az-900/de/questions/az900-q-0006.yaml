@@ -4,13 +4,13 @@ lang: de
 scenario: "Eine Ticketverkaufsseite wird auf vier identischen Webservern betrieben. Wenn ein Konzert in den Vorverkauf geht, springt der Datenverkehr für zwei Stunden auf das Zehnfache. Das Team möchte während der Spitzenlast mehr Server und danach weniger."
 question: "Wie wird diese Art der Skalierung genannt?"
 options:
-  - { id: a, text: "Herunterskalieren, indem jedem Server mehr CPU und Arbeitsspeicher zugewiesen wird" }
-  - { id: b, text: "Skalierung nach außen, indem weitere Serverinstanzen hinzugefügt werden" }
+  - { id: a, text: "Skalierung nach außen, indem weitere Serverinstanzen hinzugefügt werden" }
+  - { id: b, text: "Herunterskalieren, indem jedem Server mehr CPU und Arbeitsspeicher zugewiesen wird" }
   - { id: c, text: "Georeplikation, indem die Website in eine andere Region kopiert wird" }
   - { id: d, text: "Hohe Verfügbarkeit, indem Server in Verfügbarkeitszonen platziert werden" }
 explanation:
   correct: "Das Hinzufügen oder Entfernen von Instanzen zur Anpassung an die Nachfrage ist horizontale Skalierung, die auch als Hoch- und Herunterskalieren nach außen bezeichnet wird. Dies ist einer der Skalierbarkeitsvorteile der Cloud."
   wrong:
-    a: Das Hochskalieren ändert die Größe jedes Servers, nicht die Anzahl der Server.
+    b: Das Hochskalieren ändert die Größe jedes Servers, nicht die Anzahl der Server.
     c: Das Kopieren in eine andere Region dient der Ausfallsicherheit und Latenz, nicht der Bewältigung einer zweistündigen Lastspitze.
     d: Verfügbarkeitszonen schützen vor dem Ausfall von Rechenzentren. Sie fügen während einer Lastspitze keine Kapazität hinzu.

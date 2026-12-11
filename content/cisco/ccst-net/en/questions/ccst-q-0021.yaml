@@ -9,17 +9,17 @@ lang: en
 scenario: "Address 192.168.10.130 uses mask 255.255.255.192. A peer is at 192.168.10.70 with the same mask."
 question: "How are the two hosts related?"
 options:
-  - { id: a, text: "Different /26 subnets, so traffic crosses a router" }
-  - { id: b, text: "Same subnet because the first three octets match" }
-  - { id: c, text: "Same broadcast domain with no gateway needed" }
-  - { id: d, text: "Both are network addresses" }
-answer: [a]
+  - { id: a, text: "Same subnet because the first three octets match" }
+  - { id: b, text: "Both are network addresses" }
+  - { id: c, text: "Different /26 subnets, so traffic crosses a router" }
+  - { id: d, text: "Same broadcast domain with no gateway needed" }
+answer: [c]
 explanation:
   correct: "Block size is 64, so .130 sits in the .128 network and .70 sits in the .64 network."
   wrong:
-    b: "Matching three octets is not enough when the mask makes the last octet interesting."
-    c: "Different subnets mean different broadcast domains and routed delivery."
-    d: "Usable host addresses are neither network nor broadcast addresses in this pattern."
+    a: "Matching three octets is not enough when the mask makes the last octet interesting."
+    b: "Usable host addresses are neither network nor broadcast addresses in this pattern."
+    d: "Different subnets mean different broadcast domains and routed delivery."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc1918.txt
     title: "Address Allocation for Private Internets (RFC 1918)"

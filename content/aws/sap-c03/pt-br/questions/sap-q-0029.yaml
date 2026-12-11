@@ -5,12 +5,12 @@ scenario: "Um aplicativo web precisa de roteamento pelo caminho da URL até vers
 question: "Qual pareamento de balanceadores de carga está correto?"
 options:
   - { id: a, text: "Application Load Balancer para os caminhos web e o WAF, Network Load Balancer para a telemetria TCP" }
-  - { id: b, text: "Network Load Balancer para os caminhos HTTP, e Application Load Balancer para o TCP bruto" }
-  - { id: c, text: "Classic Load Balancer para as duas cargas" }
-  - { id: d, text: "Nenhum balanceador de carga, com IPs públicos em cada instância" }
+  - { id: b, text: "Classic Load Balancer para as duas cargas" }
+  - { id: c, text: "Nenhum balanceador de carga, com IPs públicos em cada instância" }
+  - { id: d, text: "Network Load Balancer para os caminhos HTTP, e Application Load Balancer para o TCP bruto" }
 explanation:
   correct: "O ALB opera na camada 7, para roteamento ciente de HTTP e associação ao WAF, enquanto o NLB encaminha TCP na escala da camada 4, para o fluxo de telemetria."
   wrong:
-    b: "O pareamento troca as camadas, perdendo o roteamento por caminho para a web e a semântica HTTP para o TCP."
-    c: "O Classic Load Balancer carece do roteamento moderno por caminho e de suporte atual de recursos para essas necessidades."
-    d: "Instâncias públicas perdem verificações de integridade, distribuição por zona e tratamento central de certificados."
+    b: "O Classic Load Balancer carece do roteamento moderno por caminho e de suporte atual de recursos para essas necessidades."
+    c: "Instâncias públicas perdem verificações de integridade, distribuição por zona e tratamento central de certificados."
+    d: "O pareamento troca as camadas, perdendo o roteamento por caminho para a web e a semântica HTTP para o TCP."

@@ -5,7 +5,7 @@ exam_version: "standard exam guide v4.2 (version taken from the PDF title; no da
 objective_ids: [pde-4.1]
 lang: en
 title: "Preparing data for visualization: semantic models and dashboard-ready datasets"
-summary: "['Dashboard ready datasets are aggregated at viewing grain.', 'Semantic models define measures once for every consumer.', 'Grain discipline prevents invalid sums and broken joins.', 'Visible freshness turns distrust into informed use.', 'Speed fixes live in serving tables, agreement fixes live in models.']"
+summary: "Dashboard ready datasets are aggregated at viewing grain. Semantic models define measures once for every consumer. Grain discipline prevents invalid sums and broken joins. Visible freshness turns distrust into informed use. Speed fixes live in serving tables, agreement fixes live in models."
 origin: ai-draft
 sources:
   - url: https://cloud.google.com/looker/docs/intro

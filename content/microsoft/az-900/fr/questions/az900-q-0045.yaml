@@ -6,14 +6,14 @@ scenario: >
 question: >
   Quel service convient le mieux ?
 options:
-  - { id: a, text: "Azure Container Instances" }
+  - { id: a, text: "Azure Virtual Desktop" }
   - { id: b, text: "Azure Kubernetes Service (AKS)" }
-  - { id: c, text: "Azure Virtual Desktop" }
-  - { id: d, text: "Un groupe de disponibilité avec deux machines virtuelles" }
+  - { id: c, text: "Un groupe de disponibilité avec deux machines virtuelles" }
+  - { id: d, text: "Azure Container Instances" }
 explanation:
   correct: >
     Azure Container Instances exécute des conteneurs à la demande sans avoir à gérer de serveurs ou d'orchestrateur. Il convient aux conteneurs et aux tâches simples et isolés, et vous payez pendant que le conteneur s'exécute.
   wrong:
+    a: Azure Virtual Desktop fournit des bureaux et des applications aux utilisateurs. Il n'exécute pas de conteneurs par lots.
     b: AKS orchestre de nombreux conteneurs sur un cluster. C'est plus que ce dont cette unique tâche a besoin.
-    c: Azure Virtual Desktop fournit des bureaux et des applications aux utilisateurs. Il n'exécute pas de conteneurs par lots.
-    d: Des machines virtuelles dans un groupe de disponibilité devraient être gérées et payées toute la journée.
+    c: Des machines virtuelles dans un groupe de disponibilité devraient être gérées et payées toute la journée.

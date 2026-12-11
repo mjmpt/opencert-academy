@@ -4,13 +4,13 @@ lang: es
 scenario: "Un administrador con una laptop prestada necesita una línea de comandos con la Azure CLI ya autenticada, sin instalar nada."
 question: "¿Qué debería usar?"
 options:
-  - { id: a, text: "Azure Cloud Shell" }
-  - { id: b, text: "Azure Arc" }
-  - { id: c, text: "Azure Data Box" }
-  - { id: d, text: "Storage Explorer" }
+  - { id: a, text: "Azure Data Box" }
+  - { id: b, text: "Storage Explorer" }
+  - { id: c, text: "Azure Cloud Shell" }
+  - { id: d, text: "Azure Arc" }
 explanation:
   correct: "Cloud Shell es un shell en el navegador con Bash o PowerShell y las herramientas listas, ya autenticado."
   wrong:
-    b: "Administración híbrida."
-    c: "Transferencia sin conexión."
-    d: "App de escritorio que hay que instalar."
+    a: "Transferencia sin conexión."
+    b: "App de escritorio que hay que instalar."
+    d: "Administración híbrida."

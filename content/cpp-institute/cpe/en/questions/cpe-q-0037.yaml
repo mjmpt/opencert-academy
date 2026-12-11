@@ -26,17 +26,17 @@ scenario: >
 question: >
   What does this code print?
 options:
-  - { id: a, text: "B" }
+  - { id: a, text: "BCD" }
   - { id: b, text: "BC" }
-  - { id: c, text: "BCD" }
+  - { id: c, text: "B" }
   - { id: d, text: "ABC" }
 answer: [b]
 explanation:
   correct: >
     Execution jumps to case 2: and prints B. Because case 2: has no break, execution falls through into case 3: and prints C, where break exits the switch before default:.
   wrong:
-    a: "Without a break at the end of case 2, execution falls through into case 3."
-    c: "case 3 ends with break;, which stops execution before default."
+    a: "case 3 ends with break;, which stops execution before default."
+    c: "Without a break at the end of case 2, execution falls through into case 3."
     d: "code is 2, so case 1 is skipped completely."
 
 sources:

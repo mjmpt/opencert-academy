@@ -10,16 +10,16 @@ scenario: "Twenty VPCs in four accounts need segmented routing to a shared servi
 question: "Which hub design provides transitive segmented routing across accounts?"
 options:
   - { id: a, text: "A full mesh of VPC peering connections managed per pair" }
-  - { id: b, text: "A transit gateway in a network account shared through RAM, with separate route tables per environment class" }
+  - { id: b, text: "One flat VPC containing every workload directly" }
   - { id: c, text: "Routing all inter VPC traffic through a public internet gateway" }
-  - { id: d, text: "One flat VPC containing every workload directly" }
-answer: [b]
+  - { id: d, text: "A transit gateway in a network account shared through RAM, with separate route tables per environment class" }
+answer: [d]
 explanation:
   correct: "A shared transit gateway hub routes transitively, and route table segmentation enforces environment separation across accounts."
   wrong:
     a: "Peering is not transitive and a full mesh does not scale to twenty VPCs."
+    b: "One flat VPC collapses account boundaries and segmentation."
     c: "Public internet routing for private inter VPC traffic breaks isolation and privacy."
-    d: "One flat VPC collapses account boundaries and segmentation."
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
     title: "How AWS Transit Gateway works (Amazon VPC)"

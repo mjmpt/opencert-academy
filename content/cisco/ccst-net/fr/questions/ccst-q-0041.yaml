@@ -4,12 +4,12 @@ lang: fr
 scenario: "Le déploiement d'une petite pile de commutateurs est planifié. L'alimentation, les liaisons montantes et les liens d'accès nécessitent tous une attention sans mauvaises surprises d'indisponibilité."
 question: "Quels deux choix d'ordonnancement sont pertinents ? (Choisissez-en deux.)"
 options:
-  - { id: a, text: "Alimenter d'abord les équipements cœur et vérifier le démarrage avant le brassage d'accès" }
-  - { id: b, text: "Étiqueter les deux extrémités des cordons et consigner le plan de ports" }
-  - { id: c, text: "Tout brasser d'un coup pour gagner du temps" }
-  - { id: d, text: "Retirer les câbles de stack pour dégager la baie" }
+  - { id: a, text: "Tout brasser d'un coup pour gagner du temps" }
+  - { id: b, text: "Retirer les câbles de stack pour dégager la baie" }
+  - { id: c, text: "Étiqueter les deux extrémités des cordons et consigner le plan de ports" }
+  - { id: d, text: "Alimenter d'abord les équipements cœur et vérifier le démarrage avant le brassage d'accès" }
 explanation:
   correct: "Une mise sous tension ordonnée avec vérification et un étiquetage complet produisent un déploiement auditable et évolutif."
   wrong:
-    c: "Le brassage en masse supprime les jalons de vérification et masque les défauts."
-    d: "Retirer les câbles de stack brise la redondance prévue."
+    a: "Le brassage en masse supprime les jalons de vérification et masque les défauts."
+    b: "Retirer les câbles de stack brise la redondance prévue."

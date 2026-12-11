@@ -3,7 +3,7 @@ id: sscp-l-5.3
 exam: isc2-sscp
 lang: es
 title: "Protocolos seguros: TLS, IPsec, SSH y canales autenticados"
-summary: "['Los protocolos seguros combinan autenticación, intercambio de claves, cifrado e integridad para canales.', 'TLS protege sesiones de aplicación, IPsec protege paquetes de red y SSH protege la administración remota.', 'Los suelos de configuración importan más que las funciones de negociación dejadas abiertas a la degradación.', 'La validación de certificados y la identidad del endpoint deciden si el cifrado alcanza a la parte correcta.', 'La salud de protocolos necesita monitorización de versiones obsoletas, suites débiles y certificados vencidos.']"
+summary: "Los protocolos seguros combinan autenticación, intercambio de claves, cifrado e integridad para canales. TLS protege sesiones de aplicación, IPsec protege paquetes de red y SSH protege la administración remota. Los suelos de configuración importan más que las funciones de negociación dejadas abiertas a la degradación. La validación de certificados y la identidad del endpoint deciden si el cifrado alcanza a la parte correcta. La salud de protocolos necesita monitorización de versiones obsoletas, suites débiles y certificados vencidos."
 ---
 
 ## Escenario

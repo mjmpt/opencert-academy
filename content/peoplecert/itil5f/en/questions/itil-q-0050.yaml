@@ -10,17 +10,17 @@ lang: en
 scenario: "During design, a team produces a document describing exactly what the new service must do and a working prototype to test it. A reviewer must name both artefacts."
 question: "Which pair is correct?"
 options:
-  - { id: a, text: "Incident and event" }
-  - { id: b, text: "Product specification and product prototype" }
-  - { id: c, text: "Problem and known error" }
-  - { id: d, text: "Release and test" }
-answer: [b]
+  - { id: a, text: "Problem and known error" }
+  - { id: b, text: "Release and test" }
+  - { id: c, text: "Product specification and product prototype" }
+  - { id: d, text: "Incident and event" }
+answer: [c]
 explanation:
   correct: "Design work defines the product specification and proves it with a prototype before full build commits."
   wrong:
-    a: "Incidents and events belong to operation. Nothing is live in the scenario."
-    c: "Problems and known errors describe failure patterns. They are not design artefacts."
-    d: "Release and test happen later in the lifecycle."
+    a: "Problems and known errors describe failure patterns. They are not design artefacts."
+    b: "Release and test happen later in the lifecycle."
+    d: "Incidents and events belong to operation. Nothing is live in the scenario."
 sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"

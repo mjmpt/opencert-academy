@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um sistema de receita deve deixar o data center até uma data fixa de encerramento do contrato. O código dele é estável, a dor de escalonamento é moderada, e a mudança para um banco de dados gerenciado é bem compreendida."
 question: "Qual seleção de padrão é a mais defensável?"
 options:
-  - { id: a, text: "Refatorar o aplicativo em microsserviços antes da data de encerramento, independentemente da prontidão" }
+  - { id: a, text: "Recomprar um produto SaaS, sem análise de lacunas de encaixe" }
   - { id: b, text: "Re-hospedar, com um replatform planejado do banco de dados para um serviço gerenciado, registrando itens do backlog de otimização" }
-  - { id: c, text: "Recomprar um produto SaaS, sem análise de lacunas de encaixe" }
+  - { id: c, text: "Refatorar o aplicativo em microsserviços antes da data de encerramento, independentemente da prontidão" }
   - { id: d, text: "Reter indefinidamente no data center que está fechando" }
 explanation:
   correct: "O rehost que atende ao prazo, com um replatform direcionado do banco de dados, equilibra a certeza da saída com o valor claro do serviço gerenciado, adiando explicitamente um refactor profundo."
   wrong:
-    a: "Um refactor forçado antes de uma data rígida de contrato arrisca perder por completo a saída."
-    c: "A recompra, sem análise de encaixe, pode falhar nos requisitos de negócio."
+    a: "A recompra, sem análise de encaixe, pode falhar nos requisitos de negócio."
+    c: "Um refactor forçado antes de uma data rígida de contrato arrisca perder por completo a saída."
     d: "A retenção indefinida conflita com a restrição de saída do data center."

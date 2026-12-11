@@ -10,17 +10,17 @@ lang: en
 scenario: "An invoice awaiting delivery confirmation has been fully keyed by AP."
 question: "Which document state stores the work without posting balances?"
 options:
-  - { id: a, text: "Posted open item" }
-  - { id: b, text: "Parked document" }
-  - { id: c, text: "Cleared document" }
-  - { id: d, text: "Reversed document" }
-answer: [b]
+  - { id: a, text: "Cleared document" }
+  - { id: b, text: "Posted open item" }
+  - { id: c, text: "Reversed document" }
+  - { id: d, text: "Parked document" }
+answer: [d]
 explanation:
   correct: "Parked documents store complete entry data without posting effects until review completes them."
   wrong:
-    a: "Posted documents already move balances."
-    c: "Cleared items closed through payment allocation."
-    d: "Reversals correct posted history."
+    a: "Cleared items closed through payment allocation."
+    b: "Posted documents already move balances."
+    c: "Reversals correct posted history."
 sources:
   - url: https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing
     title: "Performing Open Item Clearing (SAP Learning)"

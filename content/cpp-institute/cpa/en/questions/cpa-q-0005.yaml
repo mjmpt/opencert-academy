@@ -9,17 +9,17 @@ lang: en
 scenario: "A reorder check guards a division with a nonzero test in the same condition."
 question: "With denom equal to 0, what happens when this condition is evaluated?\n\n```cpp\nbool ok = (denom != 0 && total / denom > 2);\n```"
 options:
-  - { id: a, text: "The division runs and the result is undefined" }
-  - { id: b, text: "The condition is false and no division runs" }
-  - { id: c, text: "The condition is true because division by zero yields a large value" }
-  - { id: d, text: "The program prints 1 for ok" }
-answer: [b]
+  - { id: a, text: "The program prints 1 for ok" }
+  - { id: b, text: "The condition is true because division by zero yields a large value" }
+  - { id: c, text: "The condition is false and no division runs" }
+  - { id: d, text: "The division runs and the result is undefined" }
+answer: [c]
 explanation:
   correct: "The left test is false, so logical AND short-circuits and the guarded division is skipped."
   wrong:
-    a: "Short-circuit evaluation skips the right operand when the left test is false, so the division never runs."
-    c: "Integer division by zero is undefined, and here it is avoided entirely by the guard."
-    d: "ok stores false because the guard test failed; nothing is printed by this statement."
+    a: "ok stores false because the guard test failed; nothing is printed by this statement."
+    b: "Integer division by zero is undefined, and here it is avoided entirely by the guard."
+    d: "Short-circuit evaluation skips the right operand when the left test is false, so the division never runs."
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
     title: "C++ built-in operators, precedence, and associativity (Microsoft Learn)"

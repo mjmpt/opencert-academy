@@ -4,13 +4,13 @@ lang: pt-br
 scenario: "Um escritório contrata o Microsoft 365 para email e documentos."
 question: "Qual é o tipo de serviço?"
 options:
-  - { id: a, text: "IaaS" }
+  - { id: a, text: "Nuvem privada" }
   - { id: b, text: "PaaS" }
-  - { id: c, text: "SaaS" }
-  - { id: d, text: "Nuvem privada" }
+  - { id: c, text: "IaaS" }
+  - { id: d, text: "SaaS" }
 explanation:
   correct: "O SaaS entrega uma aplicação completa gerenciada pelo provedor."
   wrong:
-    a: "Não há VMs para gerenciar."
+    a: "É um modelo de implantação."
     b: "Não há plataforma para código."
-    d: "É um modelo de implantação."
+    c: "Não há VMs para gerenciar."

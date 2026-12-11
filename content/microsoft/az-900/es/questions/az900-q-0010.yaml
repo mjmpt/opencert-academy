@@ -10,8 +10,8 @@ question: >
 options:
   - { id: a, text: "Azure VPN Gateway con una conexión de sitio a sitio" }
   - { id: b, text: "Azure ExpressRoute" }
-  - { id: c, text: "Emparejamiento de redes virtuales (peering)" }
-  - { id: d, text: "Azure DNS" }
+  - { id: c, text: "Azure DNS" }
+  - { id: d, text: "Emparejamiento de redes virtuales (peering)" }
 explanation:
   correct: >
     ExpressRoute ofrece una conexión privada entre las redes locales y los servicios
@@ -19,5 +19,5 @@ explanation:
     pasa por la internet pública.
   wrong:
     a: "Una VPN de sitio a sitio cifra el tráfico, pero el túnel sigue pasando por la internet pública."
-    c: "El peering conecta redes virtuales de Azure entre sí, no un centro de datos local con Azure."
-    d: "Azure DNS resuelve nombres. No transporta el tráfico del banco."
+    c: "Azure DNS resuelve nombres. No transporta el tráfico del banco."
+    d: "El peering conecta redes virtuales de Azure entre sí, no un centro de datos local con Azure."

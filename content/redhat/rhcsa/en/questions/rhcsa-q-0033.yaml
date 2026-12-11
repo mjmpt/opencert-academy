@@ -10,20 +10,20 @@ lang: en
 scenario: "A runaway batch process with PID 4211 must be asked politely to terminate so it can clean up."
 question: "Type the command form that sends the default termination signal to PID 4211: ____"
 options:
-  - { id: a, text: "kill -9 4211" }
-  - { id: b, text: "kill 4211" }
-  - { id: c, text: "stop 4211" }
-  - { id: d, text: "renice 10 4211" }
-answer: [b]
+  - { id: a, text: "renice 10 4211" }
+  - { id: b, text: "stop 4211" }
+  - { id: c, text: "kill 4211" }
+  - { id: d, text: "kill -9 4211" }
+answer: [c]
 accept:
   - "kill 4211"
   - "kill -TERM 4211"
 explanation:
   correct: "Plain kill sends TERM, allowing cleanup. -9 would be KILL, the forced escalation."
   wrong:
-    a: "-9 is SIGKILL, immediate forced termination without cleanup."
-    c: "stop is not a process signalling command here."
-    d: "renice changes priority instead of signalling termination."
+    a: "renice changes priority instead of signalling termination."
+    b: "stop is not a process signalling command here."
+    d: "-9 is SIGKILL, immediate forced termination without cleanup."
 sources:
   - url: https://man7.org/linux/man-pages/man1/ps.1.html
     title: "ps manual page (man7.org)"

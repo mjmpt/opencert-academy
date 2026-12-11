@@ -8,14 +8,14 @@ question: >
   哪个服务应强制执行此操作？
 options:
   - { id: a, text: "Azure Policy" }
-  - { id: b, text: "Azure 基于角色的访问控制" }
+  - { id: b, text: "Azure Service Health" }
   - { id: c, text: "Microsoft Defender for Cloud" }
-  - { id: d, text: "Azure Service Health" }
+  - { id: d, text: "Azure 基于角色的访问控制" }
 explanation:
   correct: >
     Azure Policy 根据规则评估资源。具有拒绝效果的位置策略会拒绝在不允许的区域中创建请求，
     并且合规性视图会列出违反规则的现有资源。
   wrong:
-    b: RBAC 控制谁可以对资源采取行动，而不是资源可以使用哪些区域。
+    b: Service Health 报告 Azure 事件和维护。它不执行任何强制操作。
     c: Defender for Cloud 评估安全态势和威胁。它不是区域规则的工具。
-    d: Service Health 报告 Azure 事件和维护。它不执行任何强制操作。
+    d: RBAC 控制谁可以对资源采取行动，而不是资源可以使用哪些区域。

@@ -10,17 +10,17 @@ lang: en
 scenario: "Policies were applied but traffic flows unchanged everywhere."
 question: "Which platform prerequisite is missing?"
 options:
-  - { id: a, text: "A default StorageClass" }
-  - { id: b, text: "A CNI plugin that enforces NetworkPolicy" }
-  - { id: c, text: "Metrics server installation" }
-  - { id: d, text: "Ingress controller pods" }
-answer: [b]
+  - { id: a, text: "Metrics server installation" }
+  - { id: b, text: "A default StorageClass" }
+  - { id: c, text: "Ingress controller pods" }
+  - { id: d, text: "A CNI plugin that enforces NetworkPolicy" }
+answer: [d]
 explanation:
   correct: "NetworkPolicy objects are inert until the CNI implements enforcement for the cluster."
   wrong:
-    a: "Storage provisioning is unrelated to packet filtering enforcement."
-    c: "Metrics feed autoscaling reports, not policy data planes."
-    d: "Ingress controllers programme HTTP edges, not pod network policies."
+    a: "Metrics feed autoscaling reports, not policy data planes."
+    b: "Storage provisioning is unrelated to packet filtering enforcement."
+    c: "Ingress controllers programme HTTP edges, not pod network policies."
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
     title: "Network Policies (Kubernetes)"
