@@ -10,7 +10,7 @@
         <form class="hero-search" method="get" action="{{.L "/search/"}}" role="search">
           <label for="cq" class="sr-only">{{.T "nav.search"}}</label>
           <span class="hs-ico" aria-hidden="true">{{template "icon" "search"}}</span>
-          <input id="cq" type="search" name="q" maxlength="80" placeholder="{{.T "search.placeholder"}}" autocomplete="off">
+          <input id="cq" type="search" name="q" maxlength="80" placeholder="{{.T "search.title"}}" autocomplete="off">
           <button class="btn">{{.T "nav.search"}}</button>
         </form>
         <div class="hero-chips"><span>{{.T "home.popular"}}</span><a class="hchip mono" href="{{.L "/search/?q=AZ-900"}}">AZ-900</a><a class="hchip mono" href="{{.L "/search/?q=Security%2B"}}">Security+</a><a class="hchip mono" href="{{.L "/search/?q=CCNA"}}">CCNA</a><a class="hchip mono" href="{{.L "/search/?q=PMP"}}">PMP</a><a class="hchip mono" href="{{.L "/search/?q=SAA-C03"}}">SAA-C03</a></div>
@@ -22,20 +22,12 @@
         {{with .D.resume}}<p class="resume"><span class="resume-h">{{$.T "home.resume"}}</span><a class="resume-link" href="{{$.L (print "/exams/" .Exam.ID "/lessons/" .Lesson.ID "/")}}">{{template "icon" "play"}}<span><b>{{.Exam.Name}}</b> · <span{{if ne .Lesson.Lang $.Lang}} lang="{{htmllang .Lesson.Lang}}" dir="{{langdir .Lesson.Lang}}"{{end}}>{{.Lesson.Title}}</span></span></a></p>{{end}}
         {{if .Static}}<p class="resume" data-resume hidden><span class="resume-h">{{.T "home.resume"}}</span><a class="resume-link" href="#">{{template "icon" "play"}}<span><b data-resume-exam></b> · <span data-resume-lesson></span></span></a></p>{{end}}
       </div>
-      <aside class="hero-panel" aria-label="{{.T "home.strip"}}">
-        <div class="hero-metrics">
-          <div><strong data-count="{{.D.examCount}}">{{.D.examCount}}</strong><span>{{.T "home.stat_exams"}}</span></div>
-          <div><strong data-count="{{.D.lessonCount}}">{{.D.lessonCount}}</strong><span>{{.T "home.stat_lessons"}}</span></div>
-          <div><strong data-count="{{.D.questionCount}}">{{.D.questionCount}}</strong><span>{{.T "home.stat_questions"}}</span></div>
-          <div><strong>0</strong><span>{{.T "home.stat_dumps"}}</span></div>
-        </div>
-        <ul class="hero-trust">
-          <li>{{template "icon" "check"}}{{.T "home.fine1"}}</li>
-          <li>{{template "icon" "check"}}{{.T "home.fine2"}}</li>
-          <li>{{template "icon" "check"}}{{.T "home.fine3"}}</li>
-        </ul>
+      <details class="checkpoint">
+        <summary>
+          <img src="{{asset "atlas.svg"}}" width="540" height="410" alt="">
+          <span>{{template "icon" "play"}} {{.T "home.try_eyebrow"}}</span>
+        </summary>
         <div class="hero-try" data-tryquiz data-t-right="{{.T "home.try_right"}}" data-t-wrong="{{.T "home.try_wrong"}}">
-          <p class="ht-eyebrow">{{.T "home.try_eyebrow"}}</p>
           <p class="ht-q">{{.T "home.try_q"}}</p>
           <div class="opts">
             <button type="button" class="try-opt" data-tryopt><b>A</b><span>{{.T "home.try_a"}}</span></button>
@@ -44,23 +36,16 @@
           </div>
           <p class="try-fb" data-tryfb aria-live="polite"></p>
         </div>
-      </aside>
+      </details>
+    </div>
+    <div class="hero-metrics">
+      <div><strong data-count="{{.D.examCount}}">{{.D.examCount}}</strong><span>{{.T "home.stat_exams"}}</span></div>
+      <div><strong data-count="{{.D.lessonCount}}">{{.D.lessonCount}}</strong><span>{{.T "home.stat_lessons"}}</span></div>
+      <div><strong data-count="{{.D.questionCount}}">{{.D.questionCount}}</strong><span>{{.T "home.stat_questions"}}</span></div>
+      <div><strong>0</strong><span>{{.T "home.stat_dumps"}}</span></div>
     </div>
   </div>
 </section>
-
-<section class="trust" aria-label="{{.T "home.strip"}}">
-  <div class="wrap">
-    <div><span class="ico">{{template "icon" "lock"}}</span><div><b>{{.T "home.trust_track_h"}}</b><span>{{.T "home.trust_track_p"}}</span></div></div>
-    <div><span class="ico">{{template "icon" "shield"}}</span><div><b>{{.T "home.fine3"}}</b><span>{{.T "home.trust_dumps_p"}}</span></div></div>
-    <div><span class="ico">{{template "icon" "download"}}</span><div><b>{{.T "home.trust_off_h"}}</b><span>{{.T "home.trust_off_p"}}</span></div></div>
-    <div><span class="ico">{{template "icon" "globe"}}</span><div><b>{{.T "home.trust_lang_h"}}</b><span>{{.T "home.trust_lang_p" .D.langCount}}</span></div></div>
-  </div>
-</section>
-
-<div class="marquee" aria-label="{{.T "home.strip"}}: {{range $i, $g := .D.groups}}{{if $i}}, {{end}}{{$g.Name}}{{end}}">
-  <div class="marquee-track" aria-hidden="true">{{range .D.groups}}<span>{{.Name}} <b>{{len .Items}}</b></span>{{end}}{{range .D.groups}}<span>{{.Name}} <b>{{len .Items}}</b></span>{{end}}</div>
-</div>
 
 <section class="band start-sec" id="start">
   <div class="wrap">
@@ -163,6 +148,15 @@
   </div>
 </section>
 {{end}}
+
+<section class="trust" aria-label="{{.T "home.strip"}}">
+  <div class="wrap">
+    <div><span class="ico">{{template "icon" "lock"}}</span><div><b>{{.T "home.trust_track_h"}}</b><span>{{.T "home.trust_track_p"}}</span></div></div>
+    <div><span class="ico">{{template "icon" "shield"}}</span><div><b>{{.T "home.fine3"}}</b><span>{{.T "home.trust_dumps_p"}}</span></div></div>
+    <div><span class="ico">{{template "icon" "download"}}</span><div><b>{{.T "home.trust_off_h"}}</b><span>{{.T "home.trust_off_p"}}</span></div></div>
+    <div><span class="ico">{{template "icon" "globe"}}</span><div><b>{{.T "home.trust_lang_h"}}</b><span>{{.T "home.trust_lang_p" .D.langCount}}</span></div></div>
+  </div>
+</section>
 
 <section class="band alt" id="how">
   <div class="wrap">
