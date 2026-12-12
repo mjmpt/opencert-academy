@@ -163,6 +163,12 @@ func serve(args []string) error {
 	if raw := strings.TrimSpace(os.Getenv("OCA_SUPPORT_URL")); raw != "" && cfg.SupportURL == "" {
 		log.Warn("OCA_SUPPORT_URL ignored: it must be an https:// address", "value", raw)
 	}
+	if !cfg.Secure {
+		log.Warn("OCA_SECURE is not 1: cookies go out without the Secure flag and HSTS stays off. Set OCA_SECURE=1 when the site is served over HTTPS.")
+	}
+	if os.Getenv("OCA_SECRET") == "" {
+		log.Warn("OCA_SECRET is not set: using the generated key in var/secret.key. Set OCA_SECRET in the environment file for production.")
+	}
 
 	var mailer mail.Mailer = mail.Outbox{Dir: filepath.Join(varDir, "outbox")}
 	if host := os.Getenv("OCA_SMTP_HOST"); host != "" {

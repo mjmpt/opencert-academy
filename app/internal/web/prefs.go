@@ -28,15 +28,14 @@ func (s *Server) themeFor(r *http.Request) string {
 	if u := userFrom(r); u != nil && store.ValidTheme(u.Theme) {
 		return u.Theme
 	}
-	if c, err := r.Cookie(themeCookie); err == nil && store.ValidTheme(c.Value) {
-		return c.Value
+	if v, ok := s.cookieValue(r, themeCookie); ok && store.ValidTheme(v) {
+		return v
 	}
 	return "system"
 }
 
 func (s *Server) saveThemeCookie(w http.ResponseWriter, theme string) {
-	// #nosec G124 -- Secure follows OCA_SECURE (on in production).
-	http.SetCookie(w, &http.Cookie{Name: themeCookie, Value: theme, Path: "/", MaxAge: 365 * 24 * 3600, Secure: s.cfg.Secure, HttpOnly: true, SameSite: http.SameSiteLaxMode})
+	s.setCookie(w, themeCookie, theme, 365*24*3600, true, http.SameSiteLaxMode)
 }
 
 // setTheme saves a theme choice from the header menu and returns to the page.

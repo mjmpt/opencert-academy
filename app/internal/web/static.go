@@ -23,6 +23,7 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"time"
 
 	"opencertacademy.com/oca/internal/i18n"
 	"opencertacademy.com/oca/internal/sim"
@@ -397,6 +398,18 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 	h.ServeHTTP(nf, httptest.NewRequest(http.MethodGet, "/en/no-such-page/", nil))
 	if err := write("404.html", fix(nf.Body.Bytes())); err != nil {
 		return res, err
+	}
+
+	// RFC 9116 security.txt, so the reporting address in SECURITY.md is
+	// also reachable at the well-known location.
+	if s.cfg.Repo != "" {
+		body := "Contact: " + s.cfg.Repo + "/security/advisories/new\n" +
+			"Expires: " + time.Now().UTC().AddDate(1, 0, 0).Format(time.RFC3339) + "\n" +
+			"Preferred-Languages: en\n" +
+			"Canonical: " + s.cfg.Repo + "/blob/main/SECURITY.md\n"
+		if err := write(".well-known/security.txt", []byte(body)); err != nil {
+			return res, err
+		}
 	}
 
 	// Question files: one per exam and course language.

@@ -148,8 +148,12 @@ const CookieName = "lang"
 // Cloudflare CF-IPCountry header, then English. The IP address itself is never
 // read or stored here.
 func Detect(r *http.Request) string {
-	if c, err := r.Cookie(CookieName); err == nil && IsSupported(c.Value) {
-		return c.Value
+	// The hosted site sets the choice as a __Host- cookie; cookies from
+	// before that carry the plain name. The prefixed one wins if both exist.
+	for _, name := range []string{"__Host-" + CookieName, CookieName} {
+		if c, err := r.Cookie(name); err == nil && IsSupported(c.Value) {
+			return c.Value
+		}
 	}
 	if l := fromAcceptLanguage(r.Header.Get("Accept-Language")); l != "" {
 		return l

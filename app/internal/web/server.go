@@ -271,6 +271,19 @@ func (s *Server) setCookie(w http.ResponseWriter, name, value string, maxAge int
 	})
 }
 
+// cookieValue reads a cookie by its base name, accepting the __Host-
+// prefixed form used in secure mode and the plain name from before. The
+// prefixed name is tried first, so a cookie planted by a subdomain under
+// the plain name cannot shadow the real one.
+func (s *Server) cookieValue(r *http.Request, base string) (string, bool) {
+	for _, name := range []string{s.cookieName(base), base} {
+		if c, err := r.Cookie(name); err == nil {
+			return c.Value, true
+		}
+	}
+	return "", false
+}
+
 const (
 	sessionCookie = "oca_session"
 	csrfCookie    = "oca_csrf"
@@ -457,16 +470,22 @@ func (s *Server) clientKey(r *http.Request) string {
 // clientIP is the client address (from the proxy header when trusted). It is
 // never logged or stored as is.
 func (s *Server) clientIP(r *http.Request) string {
-	ip := ""
 	if s.cfg.TrustProxy {
-		if v := r.Header.Get("CF-Connecting-IP"); v != "" {
-			ip = v
-		} else if v := r.Header.Get("X-Forwarded-For"); v != "" {
-			ip = strings.TrimSpace(strings.Split(v, ",")[0])
+		// Only a value that parses as an IP counts; anything else in the
+		// proxy headers is ignored and the peer address decides.
+		xff := strings.TrimSpace(strings.Split(r.Header.Get("X-Forwarded-For"), ",")[0])
+		for _, v := range []string{r.Header.Get("CF-Connecting-IP"), xff} {
+			if ip := net.ParseIP(strings.TrimSpace(v)); ip != nil {
+				return ip.String()
+			}
 		}
 	}
-	if ip == "" {
-		ip, _, _ = net.SplitHostPort(r.RemoteAddr)
+	ip, _, _ := net.SplitHostPort(r.RemoteAddr)
+	if ip != "" {
+		return ip
+	}
+	if parsed := net.ParseIP(r.RemoteAddr); parsed != nil {
+		return parsed.String()
 	}
 	return ip
 }
@@ -519,7 +538,7 @@ func (s *Server) asset(name string) string { return "/static/" + name + "?v=" + 
 func (s *Server) root(w http.ResponseWriter, r *http.Request) {
 	l := i18n.Detect(r)
 	if u := userFrom(r); u != nil && i18n.IsSupported(u.Lang) {
-		if _, err := r.Cookie(i18n.CookieName); err != nil {
+		if _, has := s.cookieValue(r, i18n.CookieName); !has {
 			l = u.Lang
 		}
 	}
@@ -535,8 +554,7 @@ func (s *Server) setLang(w http.ResponseWriter, r *http.Request) {
 		s.notFound(w, r)
 		return
 	}
-	// #nosec G124 -- Secure follows OCA_SECURE (on in production).
-	http.SetCookie(w, &http.Cookie{Name: i18n.CookieName, Value: to, Path: "/", MaxAge: 365 * 24 * 3600, Secure: s.cfg.Secure, HttpOnly: true, SameSite: http.SameSiteLaxMode})
+	s.setCookie(w, i18n.CookieName, to, 365*24*3600, true, http.SameSiteLaxMode)
 	if u := userFrom(r); u != nil {
 		if err := s.st.SetLang(r.Context(), u.ID, to); err != nil {
 			s.log.Warn("save language", "err", err)
@@ -549,6 +567,11 @@ func (s *Server) setLang(w http.ResponseWriter, r *http.Request) {
 // localPath keeps only a same-site path (no scheme, no host, no //).
 func localPath(p string) string {
 	if !strings.HasPrefix(p, "/") || strings.HasPrefix(p, "//") || strings.ContainsAny(p, "\\\r\n") {
+		return "/"
+	}
+	// Encoded forms must not smuggle a host-relative path past the raw
+	// checks: /%2f%2fevil.com decodes to //evil.com, /%5cevil.com to /\evil.com.
+	if dec, err := url.PathUnescape(p); err == nil && (strings.HasPrefix(dec, "//") || strings.Contains(dec, "\\")) {
 		return "/"
 	}
 	if u, err := url.Parse(p); err != nil || u.Host != "" || u.Scheme != "" {

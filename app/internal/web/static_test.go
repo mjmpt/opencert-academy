@@ -165,7 +165,7 @@ func TestStaticExport(t *testing.T) {
 	if len(res.Missing) > 0 {
 		t.Fatalf("%d broken internal links, first: %s", len(res.Missing), res.Missing[0])
 	}
-	for _, f := range []string{"index.html", "404.html", "sw.js", "manifest.webmanifest", "static/icon-512.png", "data/c/en.json", "en/exams/clf-c02/practice/index.html"} {
+	for _, f := range []string{"index.html", "404.html", "sw.js", "manifest.webmanifest", "static/icon-512.png", "data/c/en.json", "en/exams/clf-c02/practice/index.html", ".well-known/security.txt"} {
 		if _, err := os.Stat(filepath.Join(out, f)); err != nil {
 			t.Errorf("missing %s", f)
 		}
