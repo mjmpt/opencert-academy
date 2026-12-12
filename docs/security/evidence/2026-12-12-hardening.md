@@ -39,8 +39,10 @@ All checks passed.
   absent with `OCA_SECURE` unset, and the new startup warning fired.
 - Browser edition (`https://opencertacademy.org/`): the same CSP in a meta
   element on the home page. `/.well-known/security.txt` returned 404 before
-  the fix below; it is written by the static build now and goes live with the
-  next push to `main` (Pages deploys from `main`).
+  the fix below; it is written by the static build now. The first deploy still
+  returned 404 because `upload-pages-artifact` excludes dot paths by default;
+  `pages.yml` now sets `include-hidden-files: true` (follow-up commit), and
+  the live URL returned 200 after that deploy.
 
 ## Hardening changes in this pass
 
