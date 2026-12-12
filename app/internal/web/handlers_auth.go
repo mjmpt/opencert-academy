@@ -399,15 +399,22 @@ func (s *Server) resetCodeSubmit(w http.ResponseWriter, r *http.Request) {
 
 const resetCodeTTL = 15 * time.Minute
 
-// newResetCode returns 8 random decimal digits.
+// newResetCode returns 8 random decimal digits. Rejection sampling (only
+// bytes below 250, which divides evenly by 10) keeps every digit equally
+// likely; the code lives 15 minutes and dies after 5 wrong guesses.
 func newResetCode() (string, error) {
-	var b [8]byte
-	if _, err := rand.Read(b[:]); err != nil {
-		return "", err
-	}
 	out := make([]byte, 8)
-	for i, x := range b {
-		out[i] = '0' + x%10 // bias of 6/256 per digit: negligible for a 15-minute, 5-try code
+	for i := range out {
+		for {
+			var b [1]byte
+			if _, err := rand.Read(b[:]); err != nil {
+				return "", err
+			}
+			if b[0] < 250 {
+				out[i] = '0' + b[0]%10
+				break
+			}
+		}
 	}
 	return string(out), nil
 }

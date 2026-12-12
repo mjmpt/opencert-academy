@@ -57,6 +57,7 @@ The browser edition has no server, no accounts, no database and no email: it is 
 | B7 | Private vulnerability reporting on; `SECURITY.md` explains how to report | PASS | 2026-12-05 | GitHub API, `SECURITY.md` |
 | B8 | Browser-edition Terms of Use and Privacy Notice in 16 languages, vendor disclaimer footer on every page (L1); lawyer review done | PASS | 2026-12-05 | `legal/<lang>/terms-browser.md`, `privacy-browser.md` |
 | B9 | Site built in CI with 0 missing internal links; deploy started by a person (workflow_dispatch only) | PASS | 2026-12-05 | `pages` workflow run |
+| B10 | `security.txt` (RFC 9116) published at `/.well-known/security.txt`, naming the private vulnerability reporting page | PASS | 2026-12-12 | `TestStaticExport`; `evidence/2026-12-12-hardening.md` |
 
 GitHub Pages cannot send HTTP headers (HSTS, X-Frame-Options), so V2 does not apply in full; the meta CSP covers scripts, styles and connections.
 
@@ -65,6 +66,8 @@ GitHub Pages cannot send HTTP headers (HSTS, X-Frame-Options), so V2 does not ap
 Code for these items exists in `app/` as of 2026-11-21. None is marked PASS: evidence has to come from the production VM and be saved here.
 
 Update 2026-11-21 (later): every test now runs and passes on Linux (WSL Ubuntu 26.04, Go 1.27.4), and the browser check found and fixed one security-relevant bug: verify and reset pages sent `Referrer-Policy: no-referrer`, which makes browsers post with `Origin: null`, so the Origin check refused every email confirmation. A regression test covers it. `app/scan.sh` runs gofmt, vet, tests, lint, content rules, govulncheck and gosec; all clean. `.github/workflows/ci.yml` runs the same script.
+
+Update 2026-12-12: security scan and hardening pass (`evidence/2026-12-12-hardening.md`). Mail header validation now covers the outbox sender as well as SMTP; reset codes use rejection sampling; the hosted env example defaults drafts off; `serve` warns when `OCA_SECURE` or `OCA_SECRET` is missing; language and theme cookies take the `__Host-` prefix in secure mode; `clientIP` only accepts parseable proxy IPs; `localPath` rejects percent-encoded host-relative forms; the database files are pinned to 0600 at open. Browser gate row B10 added for `security.txt`. Hosted items stay code-only (no VM evidence yet).
 
 - A1: headers middleware in `internal/web/server.go` (CSP has no unsafe-inline; HSTS only with `OCA_SECURE=1`).
 - A2: all SQL in `internal/store` uses placeholders; templates use `html/template`; lesson Markdown drops raw HTML.

@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"os"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -41,6 +42,14 @@ func Open(path string) (*Store, error) {
 	if err := s.migrate(context.Background()); err != nil {
 		db.Close()
 		return nil, err
+	}
+	// The database holds password hashes and sealed TOTP secrets. The data
+	// directory is mode 0700 and the service runs with UMask 0077, but pin
+	// the files to 0600 anyway so a loose umask cannot expose them.
+	if path != ":memory:" {
+		for _, suffix := range []string{"", "-wal", "-shm"} {
+			_ = os.Chmod(path+suffix, 0o600)
+		}
 	}
 	return s, nil
 }

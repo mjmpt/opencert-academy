@@ -490,6 +490,7 @@ func TestLoginLockout(t *testing.T) {
 func TestLocalPath(t *testing.T) {
 	for in, want := range map[string]string{
 		"/en/account/": "/en/account/", "//evil.com": "/", "https://evil.com": "/", "/\\evil.com": "/", "": "/", "javascript:alert(1)": "/",
+		"/%2f%2fevil.com": "/", "/%5cevil.com": "/", "/%2Fevil.com": "/",
 	} {
 		if got := localPath(in); got != want {
 			t.Errorf("localPath(%q) = %q, want %q", in, got, want)

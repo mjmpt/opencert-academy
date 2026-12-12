@@ -28,10 +28,25 @@ type Mailer interface {
 	Send(ctx context.Context, m Message) error
 }
 
+// validateHeaders rejects CR or LF in any value that ends up in a mail
+// header, so a crafted address or subject cannot inject extra headers.
+// Both senders call it; the outbox is checked too, not only SMTP.
+func validateHeaders(from string, m Message) error {
+	for _, v := range []string{from, m.To, m.ReplyTo, m.Subject} {
+		if strings.ContainsAny(v, "\r\n") {
+			return fmt.Errorf("mail: header injection attempt")
+		}
+	}
+	return nil
+}
+
 // Outbox writes each message to Dir as a .eml file.
 type Outbox struct{ Dir string }
 
 func (o Outbox) Send(_ context.Context, m Message) error {
+	if err := validateHeaders("dev@localhost", m); err != nil {
+		return err
+	}
 	if err := os.MkdirAll(o.Dir, 0o700); err != nil {
 		return err
 	}
@@ -47,8 +62,8 @@ type SMTP struct {
 }
 
 func (s SMTP) Send(ctx context.Context, m Message) error {
-	if strings.ContainsAny(m.To, "\r\n") || strings.ContainsAny(m.ReplyTo, "\r\n") || strings.ContainsAny(m.Subject, "\r\n") {
-		return fmt.Errorf("mail: header injection attempt")
+	if err := validateHeaders(s.From, m); err != nil {
+		return err
 	}
 	addr := net.JoinHostPort(s.Host, s.Port)
 	d := net.Dialer{Timeout: 10 * time.Second}

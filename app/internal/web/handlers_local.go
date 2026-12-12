@@ -91,7 +91,7 @@ func (s *Server) profileUse(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, r, err)
 		return
 	}
-	if _, err := r.Cookie(i18n.CookieName); err != nil && i18n.IsSupported(u.Lang) && u.Lang != lang {
+	if _, hasCookie := s.cookieValue(r, i18n.CookieName); !hasCookie && i18n.IsSupported(u.Lang) && u.Lang != lang {
 		lang = u.Lang
 	}
 	http.Redirect(w, r, afterProfile(lang, next), http.StatusSeeOther) // #nosec G710 -- localPath keeps only a same-site path
