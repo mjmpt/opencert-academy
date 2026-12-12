@@ -37,12 +37,13 @@ sources:
 
 # Domains: cloud, networking, security, ai, development.
 roles:
-  - { id: cloud, domains: [cloud], adjacent: [security, networking] }
+  - { id: cloud, domains: [cloud], adjacent: [security, networking, business] }
   - { id: network, domains: [networking], adjacent: [security, cloud] }
   - { id: soc, domains: [security], adjacent: [networking, cloud] }
   - { id: secarch, domains: [security], adjacent: [cloud, ai] }
-  - { id: ai, domains: [ai], adjacent: [cloud, security] }
+  - { id: ai, domains: [ai], adjacent: [cloud, security, business] }
   - { id: dev, domains: [development], adjacent: [cloud, ai] }
+  - { id: business, domains: [business], adjacent: [cloud, ai] }
 
 # Adjacent skills: why a second area helps, and good first certifications in it.
 adjacent:
@@ -57,6 +58,10 @@ adjacent:
   - { from: ai, to: security, certs: [ms-sc900, ct-sec, isc2-cc] }
   - { from: development, to: cloud, certs: [ms-az900, aws-clf, g-cdl, aws-dev] }
   - { from: development, to: ai, certs: [ms-ai901, aws-aif, ms-ai103] }
+  - { from: business, to: cloud, certs: [ms-az900, aws-clf, g-cdl] }
+  - { from: business, to: ai, certs: [ms-ai901, aws-aif, g-genai] }
+  - { from: cloud, to: business, certs: [itil-fnd5, sn-csa, pmi-pmp] }
+  - { from: ai, to: business, certs: [ms-pl300, itil-fnd5, sn-csa] }
 
 certs:
   # Microsoft (role-based: fundamentals, associate, expert)

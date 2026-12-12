@@ -535,6 +535,7 @@
     var groups = Array.prototype.slice.call(vgroups.querySelectorAll(".vgroup"));
     var activeVendor = "all";
     var activeLevel = "all";
+    var activeDomain = "all";
     var showingEl = document.querySelector("[data-showing]");
     var filterCatalog = function () {
       var q = catInput ? catInput.value.trim().toLowerCase() : "";
@@ -553,6 +554,10 @@
           var band = row.getAttribute("data-level") || "intermediate";
           var hay = (row.textContent || "").toLowerCase();
           var ok = activeLevel === "all" || band === activeLevel;
+          if (ok && activeDomain !== "all") {
+            var doms = (row.getAttribute("data-domains") || "").split(/\s+/);
+            if (doms.indexOf(activeDomain) < 0) ok = false;
+          }
           for (var j = 0; ok && j < terms.length; j++) {
             if (hay.indexOf(terms[j]) < 0) { ok = false; break; }
           }
@@ -597,6 +602,74 @@
           });
           filterCatalog();
         });
+      });
+    }
+    /* Start-here tiles: each picks a skill area (domain) from data/paths.yaml
+       and filters the catalog to that area across all vendors. Picking a tile
+       resets the vendor, level and hero search so the result is exactly that
+       area; the vendor and level controls then narrow it further. Picking the
+       active tile again, or the chip in the catalog controls, clears it. */
+    var dchip = document.querySelector("[data-dchip]");
+    var dchipName = dchip && dchip.querySelector("[data-dchip-name]");
+    var startCards = Array.prototype.slice.call(document.querySelectorAll("[data-start]"));
+    var syncDomain = function () {
+      startCards.forEach(function (card) {
+        var on = activeDomain !== "all" && card.getAttribute("data-start") === activeDomain;
+        card.classList.toggle("is-active", on);
+        var btn = card.querySelector("[data-dfilter]");
+        if (btn) btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (dchip) {
+        dchip.hidden = activeDomain === "all";
+        if (!dchip.hidden && dchipName) {
+          var card = null;
+          startCards.forEach(function (c) { if (c.getAttribute("data-start") === activeDomain) card = c; });
+          dchipName.textContent = card ? (card.getAttribute("data-dname") || "") : activeDomain;
+        }
+      }
+    };
+    var setVendorAll = function () {
+      activeVendor = "all";
+      if (vtabsWrap) {
+        Array.prototype.forEach.call(vtabsWrap.querySelectorAll("[data-vfilter]"), function (t) {
+          var on = t.getAttribute("data-vfilter") === "all";
+          t.classList.toggle("is-active", on);
+          if (on) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
+        });
+      }
+    };
+    var setLevelAll = function () {
+      activeLevel = "all";
+      Array.prototype.forEach.call(document.querySelectorAll("[data-lfilter]"), function (t) {
+        var on = t.getAttribute("data-lfilter") === "all";
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    };
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    startCards.forEach(function (card) {
+      card.addEventListener("click", function (ev) {
+        if (ev.target.closest && ev.target.closest("a")) return; // chain links go to their course
+        var dom = card.getAttribute("data-start") || "all";
+        activeDomain = activeDomain === dom ? "all" : dom;
+        if (activeDomain !== "all") {
+          setVendorAll();
+          setLevelAll();
+          if (catInput) catInput.value = "";
+        }
+        syncDomain();
+        filterCatalog();
+        if (activeDomain !== "all") {
+          var cat = document.getElementById("catalog");
+          if (cat && cat.scrollIntoView) cat.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        }
+      });
+    });
+    if (dchip) {
+      dchip.addEventListener("click", function () {
+        activeDomain = "all";
+        syncDomain();
+        filterCatalog();
       });
     }
   }

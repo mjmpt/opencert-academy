@@ -52,7 +52,10 @@ jobs:
           sudo apt-get install -y --no-install-recommends rpm
       - name: Tests
         working-directory: app
-        run: go test ./... -count=1
+        # Cached results are reused across pushes; Go re-runs any package
+        # whose inputs changed (tests read the content tree through tracked
+        # file opens), so this still gates publishing on the current tree.
+        run: go test ./...
       - name: Build Linux archives and installers
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
