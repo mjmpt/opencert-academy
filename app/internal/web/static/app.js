@@ -722,75 +722,15 @@
   }
 })();
 
-/* ---------- enhancement layer (2026-12-11): reveals, count-up,
-   spotlight, hero try-it question, search palette ----------
-   Progressive enhancement only: with this file gone, every page still
-   works. Reveal classes are added to below-fold elements only, so the
-   first screen never flashes and print stays readable. */
+/* Checkpoint question and search palette. */
 (function () {
   "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var doc = document;
 
-  /* Scroll reveals: tag below-fold targets, reveal once on entry. */
-  var revealSel = ".section-head, .startcard, .pillar, .steps4 li, .card-grid > li, .faq details, [data-segbar], .pathline, .curr li, .kcbox, .callout-scenario, .callout-exam, .learn-box, .intro-box, .vgroup, .box, .trust .wrap > div";
-  var revealEls = Array.prototype.slice.call(doc.querySelectorAll(revealSel));
-  var vh = window.innerHeight || 800;
-  var below = revealEls.filter(function (el) { return el.getBoundingClientRect().top > vh * 0.92; });
-  below.forEach(function (el, i) {
-    el.classList.add("will-reveal");
-    el.style.setProperty("--d", (i % 4) * 70 + "ms");
+  doc.querySelectorAll("[data-count]").forEach(function (el) {
+    el.textContent = Number(el.dataset.count).toLocaleString(doc.documentElement.lang || "en");
   });
-  if ("IntersectionObserver" in window && !reduced && below.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in-view"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    below.forEach(function (el) { io.observe(el); });
-  } else {
-    below.forEach(function (el) { el.classList.add("in-view"); });
-  }
 
-  /* Count-up for hero statistics. */
-  var counters = doc.querySelectorAll("[data-count]");
-  function countUp(el) {
-    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
-    var loc = doc.documentElement.lang || "en";
-    if (reduced) { el.textContent = target.toLocaleString(loc); return; }
-    var t0 = null, dur = 1100;
-    function tick(t) {
-      if (!t0) { t0 = t; }
-      var p = Math.min(1, (t - t0) / dur);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString(loc);
-      if (p < 1) { requestAnimationFrame(tick); }
-    }
-    requestAnimationFrame(tick);
-  }
-  if (counters.length) {
-    if ("IntersectionObserver" in window) {
-      var co = new IntersectionObserver(function (es) {
-        es.forEach(function (en) { if (en.isIntersecting) { countUp(en.target); co.unobserve(en.target); } });
-      }, { threshold: 0.4 });
-      counters.forEach(function (el) { co.observe(el); });
-    } else {
-      counters.forEach(countUp);
-    }
-  }
-
-  /* Spotlight glow follows the pointer on cards (fine pointers only). */
-  if (!reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    doc.querySelectorAll(".startcard, .pillar, .card-grid > li, .steps4 li").forEach(function (card) {
-      card.classList.add("spot");
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
-        card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
-      }, { passive: true });
-    });
-  }
-
-  /* Hero try-it question: instant feedback, same pattern as the sample. */
   doc.querySelectorAll("[data-tryquiz]").forEach(function (box) {
     var fb = box.querySelector("[data-tryfb]");
     var tRight = box.getAttribute("data-t-right") || "";
