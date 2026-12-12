@@ -1,16 +1,16 @@
 id: cissp-q-0155
 exam: isc2-cissp
 lang: de
-scenario: "Zwei Standorte benötigen eine verschlüsselte Verbindung über das Internet, die den gesamten IP-Datenverkehr zwischen ihren Netzen schützt."
-question: "Welche Option passt?"
+scenario: "Zwei Gateways nutzen IPsec im Tunnelmodus mit ESP-Verschlüsselung. Ein neues Filialsubnetz erreicht die Zentrale, doch seine Pakete durchqueren das WAN im Klartext. Das bisherige Subnetz nutzt weiterhin den Tunnel."
+question: "Was sollte die Fachkraft zuerst prüfen?"
 options:
-  - { id: a, text: "TLS auf einem Webserver" }
-  - { id: b, text: "SSH zu einem Router" }
-  - { id: c, text: "Ein IPsec-Site-to-Site-VPN im Tunnel-Modus" }
-  - { id: d, text: "SNMPv1" }
+  - { id: a, text: "Ist der ESP-Schlüssel lang genug?" }
+  - { id: b, text: "Haben die Gateways identische Hostnamen?" }
+  - { id: c, text: "Erfasst die Schutzrichtlinie das neue Subnetz?" }
+  - { id: d, text: "Ist eine kürzere Schlüssellebensdauer eingestellt?" }
 explanation:
-  correct: "Der IPsec-Tunnel-Modus verschlüsselt vollständige IP-Pakete zwischen Gateways, sodass jede Anwendung zwischen den Standorten geschützt ist."
+  correct: "Die IPsec-Richtlinie legt fest, welche Pakete geschützt, unverändert durchgelassen oder verworfen werden. Prüfen Sie die Subnetzselektoren und Ausnahmen. Nur ausgewählte Pakete werden im Tunnel verschlüsselt."
   wrong:
-    a: "Schützt nur eine einzelne Anwendung."
-    b: "Verwaltungszugriff, kein Standortverkehr."
-    d: "Überwachung, keine Verschlüsselung."
+    a: "Ein längerer Schlüssel schützt keinen Verkehr außerhalb des Tunnels."
+    b: "Die Hostnamen müssen nicht übereinstimmen und bestimmen nicht die geschützten Subnetze."
+    d: "Die Lebensdauer bestimmt den Zeitpunkt des Schlüsselwechsels und nicht die Paketauswahl."

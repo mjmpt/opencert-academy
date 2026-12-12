@@ -12,6 +12,10 @@ sources:
     title: "ISC2 Code of Ethics"
     checked: 2026-11-23
     expect: ["code of ethics", "protect society", "act honorably"]
+  - url: https://www.isc2.org/about/governance/professional-conduct-committee
+    title: "ISC2 Professional Conduct (Ethics) Committee"
+    checked: 2026-12-12
+    expect: ["ethical misconduct"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -60,7 +64,7 @@ Your employer usually has a code of conduct with ethics rules. Professional bodi
 
 ### Reporting and complaints
 
-ISC2 has a complaint process. Anyone with knowledge of a violation can file a complaint, and members are expected to report credible violations by other members. A member found in breach can face sanctions up to losing the credential. The exam angle is not the exact procedure but the idea: the community self-polices, and silence about a known violation is itself a failure of canon 2 and canon 4.
+To file a formal complaint with ISC2, identify the canon at issue and explain how the conduct harmed you. For canons 1 and 2, any member of the public who claims harm may file. For canon 3, the complainant must be a principal, such as the member’s employer or client under contract. For canon 4, only another certified or licensed professional who follows a code of ethics may file. The Professional Conduct Committee reviews the evidence submitted and makes recommendations to the board. It does not investigate on the complainant’s behalf.
 
 ## How it works in practice
 

@@ -11,11 +11,11 @@ sources:
   - url: https://www.pmi.org/certifications/project-management-pmp
     title: "Project Management Professional (PMP) (PMI)"
     checked: 2026-12-11
-    expect: ["People 33%", "Process 41%"]
-  - url: https://www.pmi.org/certifications/project-management-pmp
-    title: "Project Management Professional (PMP) (PMI)"
-    checked: 2026-12-11
-    expect: ["Business Environment 26%"]
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

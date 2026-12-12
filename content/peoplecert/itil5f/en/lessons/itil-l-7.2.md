@@ -11,11 +11,11 @@ sources:
   - url: https://www.peoplecert.org/help-and-support/faq-itil
     title: "ITIL FAQ (PeopleCert)"
     checked: 2026-12-11
-    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks"]
-  - url: https://www.peoplecert.org/help-and-support/faq-itil
-    title: "ITIL FAQ (PeopleCert)"
-    checked: 2026-12-11
-    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks", "What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

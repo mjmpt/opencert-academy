@@ -6,21 +6,25 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A hospital wants to stop unknown devices plugged into wall ports from reaching the clinical network."
-question: "Which control fits best?"
+scenario: "A hospital uses 802.1X and RADIUS. A contractor authenticates successfully, but the switch puts the laptop in the clinical VLAN instead of the contractor VLAN."
+question: "Which evidence best tests whether RADIUS returned the intended VLAN?"
 options:
-  - { id: a, text: "Network access control with 802.1X authentication" }
-  - { id: b, text: "A stronger perimeter firewall" }
-  - { id: c, text: "An IDS in monitor mode only" }
-  - { id: d, text: "Longer DHCP leases" }
+  - { id: a, text: "Tunnel attributes in the Access-Accept message" }
+  - { id: b, text: "Lease duration in the DHCP reply" }
+  - { id: c, text: "Source MAC address in the switch table" }
+  - { id: d, text: "Destination subnet in the routing table" }
 answer: [a]
 explanation:
-  correct: "NAC checks the identity and posture of a device before granting network access, and can place unknown devices in a guest or quarantine VLAN."
+  correct: "Check the VLAN assignment in Access-Accept, including Tunnel-Private-Group-ID. Compare it with the VLAN applied by the switch."
   wrong:
-    b: "Internal ports are the issue."
-    c: "Detects but does not block."
-    d: "Unrelated."
+    b: "The lease duration controls address renewal, not authorization."
+    c: "The table shows where the switch learned the address. It does not show the RADIUS decision."
+    d: "A route describes forwarding after admission. It does not contain the authorization response."
 sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3580.html
+    title: "RFC 3580, IEEE 802.1X RADIUS Usage Guidelines (IETF)"
+    checked: 2026-12-12
+    expect: ["VLANID"]
   - url: https://csrc.nist.gov/glossary/term/network_access_control
     title: "Network access control (NIST CSRC glossary)"
     checked: 2026-11-26

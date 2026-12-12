@@ -15,7 +15,9 @@ Un equipo de ciencia de datos ejecutó un trabajo largo de entrenamiento durante
 
 Un **presupuesto** controla el gasto frente a un importe que define para una cuenta de facturación, opcionalmente filtrado por proyectos, servicios, etiquetas o periodo de tiempo. El importe puede ser fijo o puede establecerse igual al **gasto del periodo anterior**. Asocia **reglas de umbral**: porcentajes del presupuesto, evaluados sobre el gasto real o previsto. Cuando se supera un umbral, Cloud Billing envía una notificación.
 
-El dato más importante es que un presupuesto **avisa, pero no detiene el gasto**. Nunca desactiva un servicio por sí mismo. Limitar los costes de forma automática requiere su propia automatización: un tema de Pub/Sub que reciba las notificaciones del presupuesto y una función de Cloud Run que reaccione, por ejemplo desvinculando la facturación de un proyecto que no sea de producción o escalando una carga de trabajo a cero. Trate ese último paso con cuidado, porque desvincular la facturación detiene los servicios en ejecución.
+Un presupuesto de **solo alertas** registra el gasto y envía notificaciones; no detiene el uso ni la facturación. Google Cloud también ofrece **presupuestos con límite de gasto** para los servicios compatibles. Se configuran por separado y limitan el uso a nivel de proyecto, así que compruebe la compatibilidad actual antes de depender de ellos.
+
+Para otras medidas de control, puede enrutar las notificaciones programáticas por Pub/Sub a su propia automatización. Por ejemplo, una función de Cloud Run puede desvincular la facturación de un proyecto que no sea de producción o escalar una carga de trabajo a cero. Esta respuesta separada puede tardar en ejecutarse y no garantiza un límite estricto. Desvincular la facturación también detiene los servicios en ejecución.
 
 Los filtros del presupuesto permiten acotar: un presupuesto por entorno, por etiqueta de equipo o por producto. Los créditos se pueden incluir o excluir cuando se calcula el presupuesto, lo que cambia el comportamiento de las alertas, así que lea la opción al crear el presupuesto.
 
@@ -34,13 +36,14 @@ El conjunto de datos de exportación está en un proyecto y una ubicación que e
 
 | Herramienta | Finalidad |
 |---|---|
-| Presupuestos y alertas | Avisar a las personas cuando el gasto supera un límite |
+| Presupuesto de solo alertas | Notificar cuando el gasto real o previsto supera un umbral |
+| Presupuesto con límite de gasto (solo servicios compatibles) | Limitar el uso en el proyecto cuando se alcanza el límite |
 | Cuotas | Limitar la cantidad de un recurso que puede usar un proyecto |
 | Recomendaciones (Recommender) | Sugerir VM inactivas, ajuste de tamaño y discos sin conectar |
 | Descuentos por uso comprometido | Precio más bajo a cambio de un compromiso de uso |
 | VM Spot | Cómputo más barato que puede interrumpirse |
 
-Las cuotas son el único mecanismo de esta lista que detiene físicamente una acumulación inesperada, por eso los proyectos de ciencia de datos suelen recibir cuotas pequeñas de GPU por defecto.
+Las cuotas limitan recursos concretos; los presupuestos con límite de gasto limitan el uso de servicios compatibles. Ninguno sustituye la supervisión y la revisión de costes.
 
 ## Cómo funciona en la práctica
 
@@ -90,11 +93,11 @@ El mensaje de Pub/Sub es un objeto JSON. Los campos que más usará son `budgetD
 
 Planifique también el acceso a la exportación. Las personas que leen los datos de coste necesitan BigQuery Data Viewer sobre el conjunto de datos, y algunas podrían necesitar el rol de visor de facturación para ver los informes de la consola. Mantenga el conjunto de datos en un proyecto propio, para que un desarrollador con Editor en un proyecto de carga de trabajo no pueda leer ni alterar el registro financiero.
 
-Un hábito de revisión de costes completa el cuadro. Una vez al mes, abre la página de Recommender para ver recursos inactivos, compara el coste por etiqueta con el presupuesto y decide si alguna cuota debe reducirse. Los equipos que hacen esto rara vez tienen una sorpresa en la factura, porque la alerta, la cuota y la revisión detectan cada una un tipo distinto de error.
+Un hábito de revisión de costes completa el cuadro. Una vez al mes, abra la página de Recommender para ver recursos inactivos, compare el coste por etiqueta con el presupuesto y decida si alguna cuota debe reducirse. Los equipos que hacen esto rara vez tienen una sorpresa en la factura, porque la alerta, la cuota y la revisión detectan cada una un tipo distinto de error.
 
 ## Errores comunes
 
-- **Creer que un presupuesto detiene los cargos.** No lo hace. Solo su propia automatización o una cuota pueden limitar el gasto.
+- **Tratar un presupuesto de solo alertas como un límite de gasto.** Solo notifica. Use un presupuesto con límite de gasto para un servicio compatible o automatización cuidadosamente diseñada para otras respuestas.
 - **Vigilar solo el gasto real.** Un umbral previsto da un aviso más temprano cuando la factura crece rápido.
 - **Que el correo no llegue a nadie.** Los destinatarios por defecto son los administradores de facturación. Añada el canal del equipo o las alertas no llegarán al responsable.
 - **Habilitar la exportación tarde.** Los datos empiezan desde el día en que la activas. No hay relleno retroactivo.
@@ -103,7 +106,7 @@ Un hábito de revisión de costes completa el cuadro. Una vez al mes, abre la p�
 
 ## Enfoque del examen
 
-- Indique que los presupuestos envían alertas y no limitan el gasto.
+- Distinga los presupuestos de solo alertas de los presupuestos con límite de gasto, disponibles únicamente para servicios compatibles.
 - Elija Pub/Sub cuando un presupuesto deba activar automatización.
 - Elija la exportación de facturación a BigQuery para un análisis de costes detallado y consultable.
 - Seleccione cuotas y Recommender para la prevención de costes y la limpieza.

@@ -34,11 +34,7 @@ sources:
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "9. Classes (Python tutorial)"
     checked: 2026-12-08
-    expect: ["check an instance"]
-  - url: https://docs.python.org/3/tutorial/classes.html
-    title: "9. Classes (Python tutorial)"
-    checked: 2026-12-08
-    expect: ["is a subclass of int"]
+    expect: ["check an instance", "is a subclass of int"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

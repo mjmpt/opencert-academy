@@ -141,18 +141,23 @@ func TestCheckAcceptsGoodItem(t *testing.T) {
 
 func TestCheckRejectsBadItems(t *testing.T) {
 	cases := map[string]struct{ from, to, want string }{
-		"unknown objective": {"[ex1-1.1]", "[ex1-9.9]", "not in the registry"},
-		"no objective":      {"[ex1-1.1]", "[]", "at least one objective"},
-		"bad domain":        {"learn.microsoft.com/x", "example.com/x", "allowed vendor list"},
-		"http source":       {"https://learn", "http://learn", "https"},
-		"answer not option": {"answer: [a]", "answer: [z]", "not an option"},
-		"two answers":       {"answer: [a]", "answer: [a, b]", "has 2 answers"},
-		"missing wrong":     {"{ b: No., c: No. }", "{ b: No. }", `"c" has no explanation`},
-		"version mismatch":  {`exam_version: "v1"`, `exam_version: "v0"`, "does not match"},
-		"bad status":        {"status: draft", "status: live", "not valid"},
-		"published alone":   {"status: draft", "status: published", "expert and a second"},
-		"placeholder stem":  {"question: What?", "question: placeholder?", "placeholder stub"},
-		"placeholder expl":  {"correct: Because.", "correct: placeholder correct", "placeholder stub"},
+		"unknown objective":         {"[ex1-1.1]", "[ex1-9.9]", "not in the registry"},
+		"no objective":              {"[ex1-1.1]", "[]", "at least one objective"},
+		"duplicate source":          {"sources:\n", "sources:\n  - { url: https://learn.microsoft.com/x, title: T, checked: 2026-11-21 }\n", "duplicate source URL"},
+		"bad domain":                {"learn.microsoft.com/x", "example.com/x", "allowed vendor list"},
+		"http source":               {"https://learn", "http://learn", "https"},
+		"answer not option":         {"answer: [a]", "answer: [z]", "not an option"},
+		"two answers":               {"answer: [a]", "answer: [a, b]", "has 2 answers"},
+		"duplicate answer":          {"answer: [a]", "answer: [a, a]", "duplicate answer"},
+		"contradictory explanation": {"{ b: No., c: No. }", "{ a: No., b: No., c: No. }", "also has a wrong explanation"},
+		"unknown explanation":       {"{ b: No., c: No. }", "{ z: No., b: No., c: No. }", "wrong explanation for unknown option"},
+		"blank explanation":         {"correct: Because.", "correct: '  '", "missing explanation"},
+		"missing wrong":             {"{ b: No., c: No. }", "{ b: No. }", `"c" has no explanation`},
+		"version mismatch":          {`exam_version: "v1"`, `exam_version: "v0"`, "does not match"},
+		"bad status":                {"status: draft", "status: live", "not valid"},
+		"published alone":           {"status: draft", "status: published", "expert and a second"},
+		"placeholder stem":          {"question: What?", "question: placeholder?", "placeholder stub"},
+		"placeholder expl":          {"correct: Because.", "correct: placeholder correct", "placeholder stub"},
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {

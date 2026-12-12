@@ -46,7 +46,7 @@ Para controlar los costes de evaluación en aplicaciones de alto volumen, los ad
 
 Seguir los KPI junto con las evaluaciones online convierte la calidad en un panel ejecutivo. Los equipos combinan los KPI de negocio (éxito de la tarea, tasa de contención, satisfacción del cliente) con los KPI técnicos expuestos en Cloud Observability: sesiones totales, turnos por sesión, tokens de entrada frente a tokens de salida, percentiles de latencia (p50, p95, p99), tasas de error y fallos de cuota.
 
-### Observabilidad completa, auditoría y Agent Platform Feature Store
+### Observabilidad completa, auditoría y Feature Store
 
 Cloud Observability unifica métricas, trazas distribuidas y logs de Agent Platform, Agent Gateway y Model Armor. En la pestaña Observability de un agente, los equipos revisan vistas específicas de Overview, Evaluation, Models (latencia por modelo, llamadas y errores de cuota), Tools (latencia por herramienta, número de llamadas y frecuencia de respuestas sin herramienta), Usage (CPU, memoria y tokens del contenedor) y Logs sin procesar, además de trazas paso a paso y mapas de dependencias de Topology.
 
@@ -56,11 +56,11 @@ Cloud Observability unifica métricas, trazas distribuidas y logs de Agent Platf
 | Evaluación de agentes | Probar tareas de varios turnos, herramientas y resiliencia | Trazas, Exact Match, veredictos de Task Success y Safety | Iteración local y evaluación previa a la publicación o de trazas |
 | Online Monitors | Detectar automáticamente la deriva de calidad en producción | Series temporales de alucinaciones, seguridad y calidad de respuesta | Bucle programado (normalmente cada 10 minutos) |
 | Cloud Observability y auditoría | Seguir el estado, la latencia, los costes y las auditorías de seguridad | Latencia p50/p95/p99, tokens, logs con `is_agentic=true` | Aplicación en línea en el gateway; logs casi en tiempo real |
-| Agent Platform Feature Store | Servir embeddings vectoriales de baja latencia para RAG | Búsqueda de similitud sobre `FeatureOnlineStore` respaldado por BigQuery | Recuperación online en tiempo real para RAG Engine |
+| Feature Store | Servir embeddings vectoriales de baja latencia para RAG | Búsqueda de similitud sobre `FeatureOnlineStore` respaldado por BigQuery | Recuperación online en tiempo real para RAG Engine |
 
 Para la seguridad y el cumplimiento normativo, Gemini Enterprise Agent Platform registra el **registro de atribución dual** en Cloud Logging. Cuando un agente actúa en nombre de un usuario, los logs de auditoría y de ejecución capturan tanto la identidad SPIFFE del agente como la identidad humana que inicia la acción, etiquetadas con `is_agentic=true`. Los equipos pueden enviar los logs a buckets WORM (Write-Once-Read-Many) bloqueados y a prueba de manipulaciones, que conservan las entradas entre 1 y 3.650 días, o exportarlos a Google SecOps, Pub/Sub o BigQuery para el análisis SIEM. Los controles en línea de Agent Gateway y Model Armor interceptan de forma síncrona y en tiempo real las infracciones de política, mientras que **Agent Anomaly Detection** evalúa de forma asíncrona la telemetría de sesión para mostrar los hallazgos `AGENT_SESSION_ANOMALY` en Security Command Center. En un incidente activo, eliminar el runtime de un agente o redirigir el tráfico de las revisiones proporciona un interruptor de emergencia inmediato, ya que las denegaciones de IAM y de Unified Access Policy pueden tardar entre 2 y 7 minutos o más en propagarse.
 
-Por último, mantener rápidas las respuestas de RAG en producción a gran escala depende de **Agent Platform Feature Store**. Cuando se aprovisiona como `FeatureOnlineStore` con servicio online optimizado y se conecta a una tabla de BigQuery mediante un `FeatureView`, Feature Store actúa como base de datos vectorial gestionada para RAG Engine. Ejecuta búsquedas de similitud vectorial de baja latencia (búsqueda aproximada de vecinos más próximos con `DOT_PRODUCT_DISTANCE`) sobre grandes corpus de documentos, y admite VPC Service Controls y CMEK.
+Una opción para la recuperación de baja latencia es **Feature Store**. Cuando se aprovisiona como `FeatureOnlineStore` con servicio online optimizado y se conecta a una tabla de BigQuery mediante un `FeatureView`, Feature Store actúa como base de datos vectorial gestionada para RAG Engine. Ejecuta búsquedas de similitud vectorial de baja latencia (búsqueda aproximada de vecinos más próximos con `DOT_PRODUCT_DISTANCE`) sobre grandes corpus de documentos, y admite VPC Service Controls y CMEK.
 
 ## Cómo funciona en la práctica
 
@@ -72,7 +72,7 @@ El equipo de operaciones de comercio electrónico pone en marcha un bucle de gob
    * Tracks Safety, Hallucination rate, and Task Success KPIs in Cloud Monitoring.
    * Tools view flags rising p95 latency on the order-lookup tool.
 
-2. Retrieval Scaling (RAG Engine + Agent Platform Feature Store)
+2. Retrieval Scaling (RAG Engine + Feature Store)
    * Updated return-policy chunks and embeddings are stored in BigQuery.
    * FeatureOnlineStore serves approximate nearest neighbor search at low latency.
 
@@ -101,7 +101,7 @@ Combinar la puntuación online automatizada con la reproducción de trazas antes
 - Comprenda las cuatro fases de la evaluación de agentes (Diseño, Ejecución, Puntuación, Refinamiento) y capacidades como la simulación de usuarios, la simulación del entorno (inyección de HTTP 503 o picos de latencia) y los autoevaluadores multiturno.
 - Reconozca los Online Monitors como el mecanismo programado que detecta la deriva de calidad en producción, puntuando trazas muestreadas y exportando métricas a Cloud Monitoring.
 - Relacione Cloud Observability con los KPI operativos (percentiles de latencia, uso de tokens, tasas de error, métricas por herramienta) y con el registro de auditoría de atribución dual (`is_agentic=true`).
-- Identifique Agent Platform Feature Store como un almacén online gestionado y respaldado por BigQuery, que sirve búsquedas de similitud vectorial de baja latencia para RAG Engine a gran escala.
+- Identifique Feature Store como un almacén online gestionado y respaldado por BigQuery, que sirve búsquedas de similitud vectorial de baja latencia para RAG Engine a gran escala.
 
 ## Resumen
 
@@ -109,4 +109,4 @@ Combinar la puntuación online automatizada con la reproducción de trazas antes
 - La evaluación de agentes puntúa trazas de varios turnos con métricas basadas en referencia y sin referencia, junto con usuarios simulados y entornos de herramientas con fallos inyectados.
 - Los Online Monitors muestrean trazas OpenTelemetry en vivo en un bucle recurrente para detectar la deriva de calidad e informar de los KPI a Cloud Logging y Cloud Monitoring.
 - Cloud Observability, el registro de atribución dual, los buckets de auditoría bloqueados y la detección de anomalías de Security Command Center ofrecen visibilidad operativa y de seguridad de extremo a extremo.
-- Agent Platform Feature Store impulsa la recuperación vectorial online de baja latencia para RAG Engine sobre embeddings gestionados por BigQuery.
+- Feature Store impulsa la recuperación vectorial online de baja latencia para RAG Engine sobre embeddings gestionados por BigQuery.

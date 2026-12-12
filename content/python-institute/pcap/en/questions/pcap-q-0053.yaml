@@ -28,11 +28,7 @@ sources:
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python documentation)"
     checked: 2026-12-08
-    expect: ["the lowest index"]
-  - url: https://docs.python.org/3/library/stdtypes.html
-    title: "Built-in Types (Python documentation)"
-    checked: 2026-12-08
-    expect: ["not found"]
+    expect: ["the lowest index", "not found"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

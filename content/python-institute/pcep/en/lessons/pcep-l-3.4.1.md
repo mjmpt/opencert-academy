@@ -44,7 +44,7 @@ empty = {}
 The empty dictionary is `{}`, or `dict()`. Rules for the contents:
 
 - **Keys are unique.** If a key is written twice, the last value wins.
-- Keys must be **hashable**, which means immutable: strings, numbers and tuples work, lists do not.
+- Keys must be **hashable**, which means their hash value stays stable and they can be compared for equality. Strings and numbers are common hashable keys; tuples are hashable when all their elements are hashable. Lists and dictionaries are unhashable.
 - **Values** can be anything, including lists and other dictionaries, and may repeat.
 - Dictionaries **keep the order** in which the keys were first inserted. Python guarantees this in current versions, but you do not index a dictionary by position.
 

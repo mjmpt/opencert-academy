@@ -60,12 +60,13 @@ Benefícios que o exame cita:
 | Ferramenta | O que faz | Exemplo |
 |---|---|---|
 | Cotas de recursos | Limitam quanto de um recurso um projeto pode usar; o Google usa cotas para manter o uso justo e reduzir picos, e você pode reduzi-las | Limitar GPUs no projeto sandbox |
-| Orçamentos e regras de limite | Enviam alertas quando o gasto real ou previsto passa de uma porcentagem do orçamento | Alertas em 50%, 90% e 100% (os padrões ao criar um orçamento) |
+| Orçamento apenas de alertas | Notifica quando os gastos reais ou previstos ultrapassam um limite | Alertas em 50%, 90% e 100% (padrões) |
+| Orçamento com limite de gastos (serviços compatíveis) | Limita o uso do projeto quando o limite é atingido | Reduz o uso de serviços compatíveis |
 | Relatórios do Cloud Billing | Mostram tendências de custo por projeto, serviço, SKU e rótulo | Encontrar o pico de VMs do fim de semana |
 | Dynamic Workload Scheduler | Obtém capacidade escassa de GPU e TPU para um job, com os modos Flex Start e Calendar | Agendar treinamento de modelos com eficiência |
 | Spot VMs | VMs com grande desconto que podem ser preemptadas | Jobs em lote e testes que podem recomeçar |
 
-Orçamentos alertam; não param o gasto sozinhos. Para agir automaticamente, as equipes conectam as notificações de orçamento a automações, por exemplo pelo Pub/Sub.
+Orçamentos apenas de alertas notificam; não interrompem o uso nem o faturamento. Orçamentos com limite de gastos são um recurso separado para serviços compatíveis e limitam o uso do projeto. Para outras ações automáticas, as equipes podem conectar notificações a automações pelo Pub/Sub. Não trate uma automação personalizada como garantia de um limite rígido de gastos.
 
 ## Como funciona na prática
 
@@ -104,7 +105,7 @@ Os alertas de 50% chegam ao líder de ciência de dados no meio do mês. A equip
 ## Armadilhas comuns
 
 - **Achar que OpEx é automaticamente mais barato.** Uso sem gestão pode custar mais que o datacenter antigo.
-- **Esperar que orçamentos limitem o gasto.** Alertas de orçamento notificam; cotas e automação limitam.
+- **Tratar um orçamento apenas de alertas como limite de gastos.** Use orçamentos com limite quando o serviço for compatível, ou cotas e automação cuidadosamente projetada para outros limites.
 - **Nenhum dono por projeto.** Gasto sem dono é gasto que ninguém controla.
 - **Pular os rótulos.** Sem rótulos, você não consegue dividir o custo por equipe ou produto.
 - **Usar Spot VMs para trabalhos que não podem ser interrompidos.** Elas podem ser preemptadas a qualquer momento.
@@ -124,5 +125,5 @@ Os alertas de 50% chegam ao líder de ciência de dados no meio do mês. A equip
 - O TCO compara todos os custos ao longo do tempo, não apenas o hardware.
 - Dê a cada projeto um dono e faça revisões de custo regulares.
 - A hierarquia faz políticas e acessos descerem e mostra o custo por pasta e projeto.
-- Cotas limitam, orçamentos alertam, relatórios explicam.
+- Cotas limitam recursos específicos, orçamentos apenas de alertas notificam e orçamentos com limite limitam o uso de serviços compatíveis.
 - Dynamic Workload Scheduler e Spot VMs tornam o gasto com computação mais eficiente.

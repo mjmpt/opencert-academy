@@ -59,12 +59,13 @@ Beneficios que menciona el examen:
 | Herramienta | Qué hace | Ejemplo |
 |---|---|---|
 | Cuotas de recursos | Limitan cuánto de un recurso puede usar un proyecto; Google usa cuotas para mantener un uso justo y reducir picos, y usted puede bajarlas | Limitar las GPUs en el proyecto sandbox |
-| Presupuestos y reglas de umbral | Envían alertas cuando el gasto real o pronosticado cruza un porcentaje del presupuesto | Alertas al 50%, 90% y 100% (los valores por defecto al crear un presupuesto) |
+| Presupuesto de solo alertas | Notifica cuando el gasto real o previsto supera un umbral | Alertas al 50%, 90% y 100% (valores predeterminados) |
+| Presupuesto con límite de gasto (servicios compatibles) | Limita el uso del proyecto al alcanzar el límite | Reduce el uso de servicios compatibles |
 | Reportes de Cloud Billing | Muestran tendencias de costo por proyecto, servicio, SKU y etiqueta | Encontrar el pico de VMs del fin de semana |
 | Dynamic Workload Scheduler | Obtiene capacidad escasa de GPU y TPU para un trabajo, con los modos Flex Start y Calendar | Programar el entrenamiento de modelos de forma eficiente |
 | Spot VMs | VMs con grandes descuentos que pueden interrumpirse | Trabajos por lotes y pruebas que pueden reiniciarse |
 
-Los presupuestos alertan; no detienen el gasto por sí solos. Para actuar de forma automática, los equipos conectan las notificaciones de presupuesto a una automatización, por ejemplo mediante Pub/Sub.
+Los presupuestos de solo alertas notifican; no detienen el uso ni la facturación. Los presupuestos con límite de gasto son una función distinta para servicios compatibles y limitan el uso del proyecto. Para otras respuestas automáticas, los equipos pueden conectar las notificaciones a Pub/Sub. La automatización personalizada no garantiza un límite estricto de gasto.
 
 ## Cómo funciona en la práctica
 
@@ -103,7 +104,7 @@ Las alertas del 50% llegan a la líder de ciencia de datos a mitad de mes. El eq
 ## Errores comunes
 
 - **Suponer que OpEx significa automáticamente más barato.** El uso sin control puede costar más que el viejo centro de datos.
-- **Esperar que los presupuestos pongan un tope al gasto.** Las alertas de presupuesto notifican; las cuotas y la automatización limitan.
+- **Tratar un presupuesto de solo alertas como un límite de gasto.** Use presupuestos con límite de gasto cuando el servicio lo admita, o cuotas y automatización cuidadosamente diseñada para otros límites.
 - **No tener un dueño por proyecto.** El gasto sin dueño es un gasto que nadie controla.
 - **Omitir las etiquetas.** Sin etiquetas, no puede dividir el costo por equipo o producto.
 - **Usar Spot VMs para trabajo que no puede interrumpirse.** Pueden interrumpirse en cualquier momento.
@@ -123,5 +124,5 @@ Las alertas del 50% llegan a la líder de ciencia de datos a mitad de mes. El eq
 - El TCO compara todos los costos en el tiempo, no solo el hardware.
 - Dé un dueño a cada proyecto y haga revisiones de costos periódicas.
 - La jerarquía permite que las políticas y los accesos bajen y muestra el costo por carpeta y proyecto.
-- Las cuotas limitan, los presupuestos alertan, los reportes explican.
+- Las cuotas limitan recursos, los presupuestos de solo alertas notifican y los presupuestos con límite de gasto limitan el uso de servicios compatibles.
 - Dynamic Workload Scheduler y las Spot VMs hacen más eficiente el gasto en cómputo.

@@ -48,7 +48,7 @@ NIST SP 800-46 behandelt Telearbeit und Fernzugriff, einschließlich des Risikos
 | Element | Funktion |
 |---|---|
 | Authentication Header (AH) | Integrität und Herkunftsauthentifizierung; keine Vertraulichkeit |
-| Encapsulating Security Payload (ESP) | Vertraulichkeit sowie Integrität und Authentifizierung |
+| Encapsulating Security Payload (ESP) | Kann je nach Verfahren Daten verschlüsseln und authentifizieren |
 | Transport-Modus | Schützt die Nutzdaten; eingesetzt Host zu Host |
 | Tunnel-Modus | Kapselt das gesamte Paket; eingesetzt Gateway zu Gateway und für VPNs |
 | IKE | Handelt Schlüssel und Security Associations aus |
@@ -101,7 +101,7 @@ Das Team scannt seine öffentlichen Endpunkte und behebt alle, die TLS 1.0 oder 
 ## Häufige Fehler
 
 - **Dienstleistern dauerhaften, netzwerkweiten VPN-Zugang geben.** Begrenzen Sie sie auf bestimmte Systeme und Zeitfenster.
-- **Annehmen, dass AH verschlüsselt.** AH bietet nur Integrität; nutzen Sie ESP für Vertraulichkeit.
+- **Verschlüsselung durch AH erwarten.** AH prüft Integrität und Herkunft. Für Vertraulichkeit braucht ESP eine Verschlüsselung.
 - **Remote Desktop direkt im Internet freigeben.** Nutzen Sie ein Gateway mit MFA.
 - **VPN-Appliances ungepatcht lassen.** Sie stehen im Internet und sind häufige Angriffsziele.
 - **Kollaborationseinstellungen ignorieren.** Standardwerte für Aufzeichnung, Aufbewahrung und externe Freigabe geben Daten preis.
@@ -120,6 +120,6 @@ Das Team scannt seine öffentlichen Endpunkte und behebt alle, die TLS 1.0 oder 
 - Entwerfen Sie jeden Kanal passend zu Benutzern, Daten und Risiken.
 - Schützen Sie VoIP-Signalisierung mit SIP über TLS und Medien mit SRTP; segmentieren Sie Sprachverkehr.
 - Bevorzugen Sie anwendungsbezogenen Zugriff (ZTNA) und Bastions mit MFA gegenüber Vollnetz-VPNs.
-- ESP liefert Vertraulichkeit; AH liefert nur Integrität; der Tunnel-Modus eignet sich für Gateways.
+- ESP mit Verschlüsselung schützt die Vertraulichkeit. AH verschlüsselt nicht. Der Tunnelmodus kapselt das gesamte ursprüngliche IP-Paket.
 - Dritte erhalten individuellen, zeitlich begrenzten, protokollierten Zugriff nach Least Privilege.
 - Virtuelle und Cloud-Netzwerke benötigen dieselbe Segmentierung und Überwachung wie physische Netze.

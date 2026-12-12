@@ -11,11 +11,11 @@ sources:
   - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
     title: "ITIL Foundation (Version 5) (PeopleCert)"
     checked: 2026-12-11
-    expect: ["Discover how value is co-created", "Value co-creation"]
-  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
-    title: "ITIL Foundation (Version 5) (PeopleCert)"
-    checked: 2026-12-11
-    expect: ["Digital product and service management concepts", "value creation"]
+    expect: ["Discover how value is co-created", "Value co-creation", "Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

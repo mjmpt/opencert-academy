@@ -1,16 +1,16 @@
 id: cissp-q-0154
 exam: isc2-cissp
 lang: es
-scenario: "Un hospital quiere impedir que dispositivos desconocidos conectados a las tomas de pared lleguen a la red clínica."
-question: "¿Qué control encaja mejor?"
+scenario: "Un hospital utiliza 802.1X y RADIUS. Un contratista se autentica correctamente, pero el switch asigna su portátil a la VLAN clínica en vez de la de contratistas."
+question: "¿Qué dato permite comprobar si RADIUS devolvió la VLAN prevista?"
 options:
-  - { id: a, text: "Control de acceso a la red con autenticación 802.1X" }
-  - { id: b, text: "Un cortafuegos perimetral más potente" }
-  - { id: c, text: "Un IDS solo en modo monitor" }
-  - { id: d, text: "Concesiones DHCP más largas" }
+  - { id: a, text: "Los atributos de túnel del mensaje Access-Accept" }
+  - { id: b, text: "La duración de la concesión en la respuesta DHCP" }
+  - { id: c, text: "La dirección MAC de origen en la tabla del switch" }
+  - { id: d, text: "La subred de destino en la tabla de enrutamiento" }
 explanation:
-  correct: "El NAC comprueba la identidad y el estado de un dispositivo antes de concederle acceso a la red, y puede colocar los dispositivos desconocidos en una VLAN de invitados o de cuarentena."
+  correct: "Revise la asignación de VLAN en Access-Accept, incluido Tunnel-Private-Group-ID. Compárela con la VLAN aplicada por el switch."
   wrong:
-    b: "El problema son los puertos internos."
-    c: "Detecta pero no bloquea."
-    d: "No tiene relación."
+    b: "La duración controla la renovación de la dirección, no la autorización."
+    c: "La tabla muestra dónde aprendió el switch la dirección. No muestra la decisión de RADIUS."
+    d: "La ruta describe el reenvío tras la admisión. No contiene la respuesta de autorización."

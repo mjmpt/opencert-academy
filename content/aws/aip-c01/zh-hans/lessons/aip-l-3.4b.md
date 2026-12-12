@@ -31,7 +31,7 @@ Amazon Bedrock 中的水印是嵌入 AI 生成内容中的一种不可察觉、�
 
 - **Amazon Nova Sonic 语音模型。** Amazon Nova 2 Sonic 和 Amazon Nova 2.5 Sonic 默认会在所有生成的语音中嵌入一个听不见的水印，且无法禁用。其响应中返回的文本转录内容不带水印。若要检查音频文件中是否存在该水印，请联系您的 AWS 客户团队。
 - **Anthropic Claude 文本模型。** 受支持的 Claude 模型（包括 Fable 5 至 5.2、Mythos 5 至 5.2、Haiku 4.5 和 5.5、Opus 4.5 至 5.5，以及 Sonnet 4.5 至 5.5）默认嵌入文本水印，且无法禁用，无需更改请求，也不会改变 API 响应格式。但是，在 Claude 4.5 和 4.6 模型上，若将 `temperature`、`top_p` 或 `top_k` 设置为非默认值，输出将无法可靠地携带水印。符合条件的组织可向 Anthropic 申请检测权限。
-- **OpenAI GPT 文本模型。** 受支持的 GPT-5.6 和 GPT-6 模型默认关闭水印。若要启用，请在发送到 `bedrock-runtime` 端点的 Responses API 请求中加入 HTTP 标头 `x-openai-watermark: true`。OpenAI 水印功能在 `bedrock-mantle` 上不可用，在 AWS GovCloud（US）区域不可用；对于不支持该功能的模型（例如 GPT-6 Astra 和 GPT-6.1 Sol），在 Ultrafast `service_tier` 上会返回 HTTP 400 拒绝。发送无效的标头值（例如 `True` 或 `1`），或发送重复标头，也会在生成前返回 HTTP 400 错误。
+- **OpenAI GPT 文本模型。** 受支持的 GPT-5.6 和 GPT-6 模型默认关闭水印。若要启用，请在 `bedrock-runtime` 或 `bedrock-mantle` 端点上的 Responses API 请求中加入 HTTP 标头 `x-openai-watermark: true`。`bedrock-runtime` 上的 Converse 和 InvokeModel 也支持此标头。OpenAI 水印功能在 AWS GovCloud（US）区域不可用；对于不支持该功能的模型（例如 GPT-6 Astra 和 GPT-6.1 Sol），在 Ultrafast `service_tier` 上会返回 HTTP 400。`false` 或不发送标头会使水印保持关闭。发送 `True`、`1` 等值或重复标头会在生成前返回 HTTP 400。
 
 架构师必须向合规团队清楚说明水印的严格局限。水印不是可见的标签或用户通知。检测结果具有概率性（对于短文本尤其不可靠，既可能出现漏检，也可能出现误报），而编辑、改写、翻译、压缩或裁剪可能削弱甚至去除该信号。没有检测到水印并不能证明内容由人类撰写，检测到水印也不能证明是谁生成了内容、内容是否被人编辑过，或其中的事实是否准确。
 
@@ -52,13 +52,14 @@ Amazon Bedrock 中的水印是嵌入 AI 生成内容中的一种不可察觉、�
 
 ## 实践运作方式
 
-当应用需要可验证的治理工件，同时在 `bedrock-runtime` 上可选择启用 OpenAI 文本水印时，您需要维护一份带版本的模型卡 JSON 载荷（用于 SageMaker Model Registry），并使用准确的 `x-openai-watermark` 标头配置 OpenAI 客户端。以下 Python 脚本构建了一个符合 `SageMakerModelCardSchema` 的有效模型卡字典，并展示了 `bedrock-runtime` 所文档化的 Responses API 客户端设置：
+当应用需要可验证的治理工件，同时在 `bedrock-runtime` 或 `bedrock-mantle` 上可选择启用 OpenAI 文本水印时，您需要维护一份带版本的模型卡 JSON 载荷（用于 SageMaker Model Registry），并使用准确的 `x-openai-watermark` 标头配置 OpenAI 客户端。以下 Python 脚本构建了一个符合 `SageMakerModelCardSchema` 的有效模型卡字典，并展示了两个端点所文档化的 Responses API 客户端设置：
 
 ```python
 import json
 from openai import OpenAI
 
-MODEL_ID = "us.openai.gpt-5.6-sol"
+# For bedrock-mantle, use /openai/v1 and model ID openai.gpt-5.6-sol.
+MODEL_ID = "us.openai.gpt-5.6-sol"  # bedrock-runtime
 
 model_card_content = {
     "model_overview": {
@@ -83,7 +84,7 @@ model_card_content = {
 print("Serialized Model Card JSON:")
 print(json.dumps(model_card_content, indent=2))
 
-# Requires OPENAI_BASE_URL (bedrock-runtime endpoint) and OPENAI_API_KEY in environment
+# Requires OPENAI_BASE_URL (bedrock-runtime or bedrock-mantle endpoint) and OPENAI_API_KEY in environment
 client = OpenAI(default_headers={"x-openai-watermark": "true"})
 response = client.responses.create(
     model=MODEL_ID,
@@ -99,7 +100,7 @@ print(response.output_text)
 | 机制 | 产生的工件或信号 | 范围与端点 | 主要局限 |
 |---|---|---|---|
 | SageMaker Model Cards | 带版本的 JSON 记录及 PDF 导出 | SageMaker AI 与 Model Registry | 除审批更新外的编辑会创建新版本 |
-| Bedrock 文本与语音水印 | 不可察觉的词元模式或音频信号 | `bedrock-runtime`（因提供商而异） | 具有概率性；编辑或短文本会削弱 |
+| Bedrock 文本与语音水印 | 不可察觉的词元模式或音频信号 | OpenAI Responses API 支持 `bedrock-runtime` 和 `bedrock-mantle`（因提供商而异） | 具有概率性；编辑或短文本会削弱 |
 | Knowledge Bases `RetrieveAndGenerate` | 带片段与图像引用的有据回答 | Amazon Bedrock 知识库 | 取决于片段质量与检索相关性 |
 | Knowledge Bases `AgenticRetrieveStream` | 去重后的片段与子查询跟踪事件 | Amazon Bedrock 知识库 | 返回的是检索证据与跟踪信息，而非最终回答 |
 | Bedrock 人工评估作业 | 领域专家的评估结果 | Amazon Bedrock 模型评估 | 需要自定义提示词数据集和受管理的工作团队 |
@@ -107,7 +108,7 @@ print(response.output_text)
 ## 常见误区
 
 - **将水印视为可见披露或作者身份证明。** 水印是不可察觉的概率性信号，而非可见通知；编辑、改写或短回答都可能将其抹去，而没有检测到水印也绝不能证明内容由人类创作。
-- **向 `bedrock-mantle` 发送 `x-openai-watermark`，或使用无效的值。** OpenAI 水印功能仅适用于商业区域中 `bedrock-runtime` 上的请求，且值必须是精确的小写 `"true"` 或 `"false"`；`"True"`、`"1"` 等值，或 `bedrock-mantle` 上的请求会失败或不受支持，而在 Ultrafast 层级上，被排除的模型会返回 HTTP 400。
+- **标头值无效。** 只发送一个 `x-openai-watermark` 标头。用 `true` 启用水印，用 `false` 关闭。两个 Responses API 端点遇到重复标头或 `True`、`1` 等值时都会返回 HTTP 400。
 - **在水印很重要时更改 Claude 4.5 或 4.6 模型的默认采样参数。** 在这些模型上，非默认的 `temperature`、`top_p` 或 `top_k` 值会妨碍水印的可靠嵌入。
 - **期望自动获得内置引用时却选择 `Retrieve`。** `Retrieve` 返回的是供自定义流程使用的原始源片段，而 `RetrieveAndGenerate` 会生成附带片段和图像来源归因的回答。
 - **编写非正式的 wiki 文档，而非带版本的模型卡。** Wiki 会与已部署的工件产生偏差；SageMaker Model Cards 则将 `intended_uses`、`risk_rating`、Clarify 或 Model Monitor 的 JSON 报告以及注意事项直接绑定到 Model Registry 中不可变的版本上。
@@ -115,7 +116,7 @@ print(response.output_text)
 ## 考试重点
 
 - 掌握 SageMaker Model Card JSON 架构的六个部分、四个 `risk_rating` 枚举值（`High`、`Medium`、`Low`、`Unknown`）、PDF 导出，以及从 S3 自动解析 Clarify 或 Model Monitor 的 JSON 报告。
-- 对比各提供商的水印行为：Nova Sonic 语音（默认开启，仅针对音频而非文本转录）、Anthropic Claude 文本（默认开启，在 4.5/4.6 上受非默认采样参数影响），以及 OpenAI GPT 文本（默认关闭，仅在 `bedrock-runtime` 上通过 `x-openai-watermark: true` 选择启用）。
+- 对比各提供商的水印行为：Nova Sonic 语音（默认开启，仅针对音频而非文本转录）、Anthropic Claude 文本（默认开启，在 4.5/4.6 上受非默认采样参数影响），以及 OpenAI GPT 文本（默认关闭，在任一端点的 Responses API 上通过 `x-openai-watermark: true` 选择启用）。
 - 区分知识库检索操作：`Retrieve`（原始片段）、`RetrieveAndGenerate`（带片段和图像引用的完整 RAG）、`GenerateQuery`（生成结构化存储查询）以及 `AgenticRetrieveStream`（迭代分解子查询并输出跟踪事件）。
 - 认识 Bedrock 中基于人工的模型评估作业，它是将受管理的工作团队与自定义提示词数据集引入模型质量评估的机制。
 

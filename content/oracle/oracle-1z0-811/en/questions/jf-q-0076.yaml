@@ -6,7 +6,7 @@ type: multi
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A developer checks which variable types are legal in a Java 8 `switch` expression before refactoring a router."
+scenario: "A developer checks which variable types are legal as the selector of a Java 8 `switch` statement before refactoring a router."
 question: "Select the TWO variable types that can be used as the expression in a Java 8 `switch` statement."
 options:
   - { id: a, text: "String" }

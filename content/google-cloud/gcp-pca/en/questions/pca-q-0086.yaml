@@ -1,0 +1,31 @@
+id: pca-q-0086
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Cloud Run team uses Cloud Deploy. It wants to send 10% of production traffic to a new revision, check latency, then raise the share to 50% before completing the rollout."
+question: "Which release plan meets that requirement?"
+options:
+  - { id: a, text: "Promote the release to staging twice before production" }
+  - { id: b, text: "Require manual approval before one full production rollout" }
+  - { id: c, text: "Run verification only after all traffic has moved" }
+  - { id: d, text: "Configure a canary rollout with 10% and 50% phases" }
+answer: [d]
+explanation:
+  correct: "Cloud Deploy can split Cloud Run traffic between revisions in phases. Check latency before advancing each phase and finish with the stable phase."
+  wrong:
+    a: "Staging traffic cannot show how the revision handles real production requests."
+    b: "An approval controls when the release starts, not how much traffic it serves."
+    c: "A check after full cutover exposes all users before latency is assessed."
+sources:
+  - url: https://cloud.google.com/deploy/docs/deployment-strategies/canary
+    title: "Canary deployment strategy (Google Cloud)"
+    checked: 2026-12-12
+    expect: ["progressive deployment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

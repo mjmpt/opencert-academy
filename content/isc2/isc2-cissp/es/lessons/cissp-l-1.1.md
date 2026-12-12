@@ -47,7 +47,7 @@ Su empleador normalmente tiene un código de conducta con reglas de ética. Los 
 
 ### Denuncias y reclamaciones
 
-ISC2 tiene un proceso de reclamaciones. Cualquiera que conozca una infracción puede presentar una queja, y se espera que los miembros informen de las infracciones creíbles cometidas por otros miembros. Un miembro hallado culpable puede recibir sanciones que llegan hasta la pérdida de la certificación. Para el examen, lo importante no es el procedimiento exacto sino la idea: la comunidad se vigila a sí misma, y el silencio ante una infracción conocida ya es un fallo de los cánones 2 y 4.
+Para presentar una queja formal ante ISC2, identifique el canon afectado y explique qué perjuicio le causó la conducta. Para los cánones 1 y 2, cualquier persona que alegue haber sufrido un perjuicio puede presentar una queja. Para el canon 3, solo puede hacerlo el empleador del miembro o un cliente con una relación contractual. Para el canon 4, debe hacerlo otro profesional certificado o con licencia que se adhiera a un código de ética. El Professional Conduct Committee examina las pruebas aportadas y formula recomendaciones a la junta. No investiga por cuenta del denunciante.
 
 ## Cómo funciona en la práctica
 

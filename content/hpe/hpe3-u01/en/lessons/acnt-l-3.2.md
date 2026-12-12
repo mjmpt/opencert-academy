@@ -20,6 +20,18 @@ sources:
     title: "RFC 3411, SNMP Management Framework (IETF)"
     checked: 2026-12-09
     expect: ["SNMP"]
+  - url: https://arubanetworking.hpe.com/techdocs/AOS-CX/10.17.1000/HTML/CLI_10000/GUID-468084D6-7FFD-4423-8F01-D5ACC6DE980F.html
+    title: "show interface (AOS-CX CLI Reference, HPE Aruba Networking)"
+    checked: 2026-12-12
+    expect: ["Shows active configurations"]
+  - url: https://arubanetworking.hpe.com/techdocs/AOS-CX/10.16/HTML/fundamentals_8100-83xx-93xx-100xx/Content/Chp_Dev_disc/LLDP_cmds/sho-lld-nei-inf-10.htm
+    title: "show lldp neighbor-info (HPE AOS-CX Fundamentals Guide)"
+    checked: 2026-12-12
+    expect: ["show lldp neighbor-info"]
+  - url: https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/CLI_832x/vlan-commands/vlan-access.html
+    title: "vlan access (HPE AOS-CX CLI Reference)"
+    checked: 2026-12-12
+    expect: ["vlan access 20"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -33,11 +45,11 @@ A technician is handed a factory fresh AOS-CX switch and a change ticket with th
 
 ### CLI contexts and modes
 
-AOS-CX uses a structured CLI with contexts. The manager or operator context runs show and diagnostic commands only. The config context, entered with configure terminal or configure, accepts configuration commands and nests subcontexts such as interface and vlan. The prompt changes with context, so the mode is always visible, and commands typed in the wrong context are rejected or ignored. That strictness is a feature: it prevents accidental changes from a monitoring session. Navigation uses exit to leave a subcontext and end to return toward the top. Context help with a question mark lists commands valid in the current mode. Save work by writing memory when the change is proven, following your change process. For the exam, recognise mode names and typical nesting. Interface configuration belongs under interface context entered from config. VLAN creation belongs under vlan context. Verification show commands belong in manager context after the change. A stem describing a rejected command usually tests context, not syntax spelling.
+AOS-CX uses a structured CLI with contexts. The operator context provides limited monitoring access. The manager context also allows an authorized administrator to enter configuration mode. The config context, entered with configure terminal or configure, accepts configuration commands and nests subcontexts such as interface and vlan. The prompt changes with context, so the mode is always visible, and commands typed in the wrong context are rejected or ignored. That strictness is a feature: it prevents accidental changes from a monitoring session. Navigation uses exit to leave a subcontext and end to return toward the top. Context help with a question mark lists commands valid in the current mode. Save work by writing memory when the change is proven, following your change process. For the exam, recognise mode names and typical nesting. Interface configuration belongs under interface context entered from config. VLAN creation belongs under vlan context. Verification show commands belong in manager context after the change. A stem describing a rejected command usually tests context, not syntax spelling.
 
 ### Show commands that verify reality
 
-Show commands are read only evidence. Common AOS-CX verification includes show interfaces status for link and speed state, show vlan for VLAN membership, show mac-address-table for learned stations, show arp or show ip arp for address resolution, show ip route for layer 3 paths, show spanning-tree for loop protection state, show lldp neighbors for physical topology and show running-config for the saved intent. Exact output varies by software version, so exam stems emphasise command purpose over column trivia. The working habit is pairing: every configuration block gets a show command that would prove it. Created a VLAN? Show it. Assigned a port? Show the port membership. Enabled routing? Show the route table. Troubleshooting follows the same pairings in reverse. No link light becomes show interfaces. Wrong VLAN becomes show vlan. Unknown neighbour becomes show lldp neighbors. Learn the purpose list cold and any stem naming a symptom becomes a command selection exercise.
+Show commands are read only evidence. Common AOS-CX verification includes show interface brief for link and speed state, show vlan for VLAN membership, show mac-address-table for learned stations, show arp for address resolution, show ip route for layer 3 paths, show spanning-tree for loop protection state, show lldp neighbor-info for physical topology and show running-config for the active configuration. Exact output varies by software version, so exam stems emphasise command purpose over column trivia. The working habit is pairing: every configuration block gets a show command that would prove it. Created a VLAN? Show it. Assigned a port? Show the port membership. Enabled routing? Show the route table. Troubleshooting follows the same pairings in reverse. No link light becomes show interface brief. Wrong VLAN becomes show vlan. Unknown neighbour becomes show lldp neighbor-info. Learn the purpose list cold and any stem naming a symptom becomes a command selection exercise.
 
 ### A safe basic configuration sequence
 
@@ -49,38 +61,45 @@ AOS-CX syntax follows a verb object pattern with context doing the scoping. Exam
 
 ## How it works in practice
 
-The change ticket is executed as a labelled sequence. Each step names its context, then a show command proves it before the next step begins.
+The lab uses two unused ports on a switch that supports routed interfaces. Check the existing configuration before changing port mode. Here, `no routing` puts each port in Layer 2 mode. On a Layer 2 only port, skip that step. Creating VLAN 20 does not assign any ports to it.
 
 ```text
 sw1# configure terminal
- sw1(config)# hostname HQ-ACCESS-1
- sw1(config)# vlan 20
- sw1(config-vlan-20)# name Staff
- sw1(config-vlan-20)# exit
- sw1(config)# interface 1/1/3
- sw1(config-if)# description Staff-PC-Room204
- sw1(config-if)# no shutdown
- sw1(config-if)# exit
- sw1(config)# end
+sw1(config)# hostname HQ-ACCESS-1
+HQ-ACCESS-1(config)# vlan 20
+HQ-ACCESS-1(config-vlan-20)# name Staff
+HQ-ACCESS-1(config-vlan-20)# exit
+HQ-ACCESS-1(config)# interface 1/1/3
+HQ-ACCESS-1(config-if)# description Staff-PC-Room204
+HQ-ACCESS-1(config-if)# no routing
+HQ-ACCESS-1(config-if)# vlan access 20
+HQ-ACCESS-1(config-if)# no shutdown
+HQ-ACCESS-1(config-if)# exit
+HQ-ACCESS-1(config)# interface 1/1/4
+HQ-ACCESS-1(config-if)# description Staff-PC-Room205
+HQ-ACCESS-1(config-if)# no routing
+HQ-ACCESS-1(config-if)# vlan access 20
+HQ-ACCESS-1(config-if)# no shutdown
+HQ-ACCESS-1(config-if)# end
 HQ-ACCESS-1# show vlan 20
-HQ-ACCESS-1# show interfaces status
+HQ-ACCESS-1# show interface brief
 HQ-ACCESS-1# show mac-address-table
-HQ-ACCESS-1# show lldp neighbors
+HQ-ACCESS-1# show lldp neighbor-info
 HQ-ACCESS-1# write memory
 ```
 
-The shows confirm VLAN 20 exists, the port is up, and a MAC address was learned behind the access port. LLDP neighbours confirm what physically sits at the other end. Only then is the configuration written to memory. Notice the rhythm: configure a little, verify with show, proceed. That rhythm is the practical answer to almost every CLI stem, because the show output is the evidence that separates a typed command from a working network. One further habit protects every CLI session. Capture the show output that proves the starting state before editing, because rollback instructions are only as good as the evidence saved beforehand. Examiners embed that discipline in sequence questions by placing the verification step before the save command.
+Check that `show vlan 20` lists both ports as untagged members. Connect the test PCs and check link state with `show interface brief`. Generate traffic from each PC, then match the learned MAC addresses to VLAN 20 and the two ports. A silent PC might have no MAC entry yet. An endpoint that does not advertise LLDP will also be absent from the neighbour list. Neither absence alone proves the VLAN assignment failed. If the checks disagree with the ticket, compare the running configuration of each port with the recorded starting state. Resolve the discrepancy before running the final save command.
 
 ### Comparison
 
 | Task | Context | Typical command pattern | Verification |
 | --- | --- | --- | --- |
-| Name the device | config | hostname NAME | show running-config hostname line |
+| Name the device | config | hostname NAME | Check hostname in show running-config |
 | Create a VLAN | config then vlan | vlan 20, name Staff | show vlan 20 |
-| Assign an access port | interface | interface 1/1/3, no shutdown | show interfaces status, show vlan |
+| Assign an access port | interface | vlan access 20, no shutdown | show interface brief, show vlan |
 | Check learned stations | manager | show mac-address-table | MAC rows per port and VLAN |
-| Map neighbours | manager | show lldp neighbors | Neighbour device and port rows |
-| Route between VLANs | interface vlan | ip address, no shutdown, ip route | show ip route |
+| Map neighbours | manager | show lldp neighbor-info | Neighbour device and port rows |
+| Route between VLANs | interface vlan | ip address, no shutdown | show ip route |
 
 Commands live in contexts. If a stem shows a rejection, check the context before the spelling.
 

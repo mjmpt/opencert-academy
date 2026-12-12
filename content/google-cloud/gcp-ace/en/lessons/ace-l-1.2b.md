@@ -10,7 +10,7 @@ origin: ai-draft
 sources:
   - url: https://cloud.google.com/billing/docs/how-to/budgets
     title: "Create, edit, or delete budgets and budget alerts (Google Cloud)"
-    checked: 2026-11-23
+    checked: 2026-12-12
     expect: ["budget", "threshold"]
   - url: https://cloud.google.com/billing/docs/how-to/notify
     title: "Manage programmatic budget alert notifications (Google Cloud)"
@@ -36,7 +36,9 @@ A data science team ran a long training job over a weekend and nobody noticed un
 
 A **budget** tracks spend against an amount you set for a billing account, optionally filtered to projects, services, labels or a time period. The amount can be fixed or set to **last period's spend**. You attach **threshold rules**: percentages of the budget, evaluated on actual or forecasted spend. When a threshold is crossed, Cloud Billing sends a notification.
 
-The most important fact is that a budget **alerts but does not stop spending**. It never disables a service by itself. Capping costs automatically needs your own automation: a Pub/Sub topic that receives the budget notifications and a Cloud Run function that reacts, for example by unlinking billing from a non-production project or scaling a workload to zero. Treat that last step with care, because unlinking billing stops running services.
+An **alerts-only budget** tracks costs and sends notifications. It does not stop usage or billing by itself. Google Cloud also offers **spend cap budgets** for supported services. These are configured separately and limit usage at the project level. Check current service support before relying on one.
+
+For other cost-control actions, route programmatic budget notifications through Pub/Sub to your own automation. For example, a Cloud Run function can disable billing on a non-production project or scale a workload to zero. This is a separate response that can take time to run, so do not treat it as a guaranteed hard spending cap. Disabling billing also stops running services.
 
 Budget filters let you scope: one budget per environment, per team label or per product. Credits can be included or excluded from the budget calculation, which changes the alert behavior, so read the option when you create the budget.
 
@@ -55,13 +57,14 @@ The export dataset sits in a project and location you choose. Choose a location 
 
 | Tool | Purpose |
 |---|---|
-| Budget and alerts | Tell people when spend crosses a line |
+| Alerts-only budget | Notify people when actual or forecasted spend crosses a threshold |
+| Spend cap budget (supported services only) | Limit usage at the project level |
 | Quotas | Cap the amount of a resource a project can use |
 | Recommendations (Recommender) | Suggest idle VMs, right-sizing, unattached disks |
 | Committed use discounts | Lower price for a usage commitment |
 | Spot VMs | Cheaper, interruptible compute |
 
-Quotas are the only mechanism in this list that physically stops an unexpected build-up, which is why data science projects often get small GPU quotas by default.
+Quotas limit a specific resource, while spend cap budgets limit usage for supported services. Neither replaces monitoring and cost review. A small GPU quota can constrain unexpected compute growth in a data science project.
 
 ## How it works in practice
 
@@ -115,7 +118,7 @@ A cost review habit completes the picture. Once a month, open the Recommender pa
 
 ## Common pitfalls
 
-- **Believing a budget stops charges.** It does not. Only your own automation or a quota can limit spend.
+- **Treating an alerts-only budget as a spending cap.** It only notifies. Use a supported spend cap budget for a service limit, or carefully designed automation for other responses.
 - **Watching only actual spend.** A forecasted threshold gives earlier warning on a fast-growing bill.
 - **Email going to nobody.** Default recipients are billing administrators. Add the team's channel or the alerts will not reach the owner.
 - **Enabling export late.** Data begins from the day you turn it on. There is no back-fill.
@@ -124,7 +127,7 @@ A cost review habit completes the picture. Once a month, open the Recommender pa
 
 ## Exam focus
 
-- State that budgets send alerts and do not cap spending.
+- Distinguish alerts-only budgets from spend cap budgets, which are available only for supported services.
 - Choose Pub/Sub when a budget must trigger automation.
 - Choose billing export to BigQuery for detailed, queryable cost analysis.
 - Select quotas and Recommender for cost prevention and clean-up.

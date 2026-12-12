@@ -8,6 +8,14 @@ title: "Implement secure communication channels"
 summary: "Securing voice, video and collaboration, remote access with VPN, ZTNA and bastions, data communications with TLS and IPsec, third-party connectivity, and virtualized and cloud networks."
 origin: ai-draft
 sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4303.html
+    title: "RFC 4303, IP Encapsulating Security Payload (IETF)"
+    checked: 2026-12-12
+    expect: ["inner IP header"]
+  - url: https://www.rfc-editor.org/rfc/rfc4302.html
+    title: "RFC 4302, IP Authentication Header (IETF)"
+    checked: 2026-12-12
+    expect: ["origin authentication"]
   - url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
     title: "SP 800-52 Rev. 2, Guidelines for TLS Implementations (NIST)"
     checked: 2026-11-25
@@ -72,7 +80,7 @@ NIST SP 800-46 covers telework and remote access, including the risk of unmanage
 | Element | Function |
 |---|---|
 | Authentication Header (AH) | Integrity and origin authentication; no confidentiality |
-| Encapsulating Security Payload (ESP) | Confidentiality, plus integrity and authentication |
+| Encapsulating Security Payload (ESP) | Can encrypt and authenticate traffic, depending on the selected algorithms |
 | Transport mode | Protects the payload; used host to host |
 | Tunnel mode | Encapsulates the whole packet; used gateway to gateway and for VPNs |
 | IKE | Negotiates keys and security associations |
@@ -125,7 +133,7 @@ The team scans its public endpoints and fixes any that offer TLS 1.0 or 1.1, wea
 ## Common pitfalls
 
 - **Giving vendors permanent, network-wide VPN access.** Limit them to specific systems and time windows.
-- **Assuming AH encrypts.** AH gives integrity only; use ESP for confidentiality.
+- **Assuming AH encrypts.** AH checks integrity and origin. For confidentiality, configure ESP with encryption.
 - **Exposing remote desktop directly to the internet.** Use a gateway with MFA.
 - **Leaving VPN appliances unpatched.** They face the internet and are common targets.
 - **Ignoring collaboration settings.** Recording, retention and external sharing defaults leak data.
@@ -144,6 +152,6 @@ The team scans its public endpoints and fixes any that offer TLS 1.0 or 1.1, wea
 - Design each channel for its users, data and risks.
 - Protect VoIP signaling with SIP over TLS and media with SRTP; segment voice traffic.
 - Prefer per-application access (ZTNA) and bastions with MFA over full network VPNs.
-- ESP gives confidentiality; AH gives integrity only; tunnel mode suits gateways.
+- ESP with encryption protects confidentiality. AH does not encrypt. Tunnel mode encapsulates the entire original IP packet.
 - Third parties get individual, least-privilege, time-limited, logged access.
 - Virtual and cloud networks need the same segmentation and monitoring as physical ones.

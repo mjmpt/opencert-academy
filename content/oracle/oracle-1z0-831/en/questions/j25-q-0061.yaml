@@ -10,16 +10,16 @@ scenario: "A named class declares both a public static main(String[] args) and a
 question: "What do the Java 25 entry point rules say about the pair?"
 options:
   - { id: a, text: "Both run in sequence, static first for arguments then instance for state" }
-  - { id: b, text: "Compilation fails because a class may not declare both a static and an instance main with matching shapes" }
+  - { id: b, text: "Compilation fails because a class may not declare static and instance main methods together" }
   - { id: c, text: "The instance main wins because newer entry point forms take precedence over static mains" }
-  - { id: d, text: "The static main wins and the instance main is ignored as a helper method" }
-answer: [b]
+  - { id: d, text: "The launcher selects the static main(String[]) because that parameter form takes precedence over main()" }
+answer: [d]
 explanation:
-  correct: "Java 25 permits instance main methods in named classes, selected when no conventional static main matches. Declaring both a static main and an instance main of the same shape leaves two candidate entry points, so the class is rejected at compile time instead of choosing silently."
+  correct: "Both methods are legal because their parameter lists differ. The Java 25 launch protocol selects an accessible void main(String[]) before a no-argument void main, regardless of whether the selected method is static or an instance method."
   wrong:
     a: "One launch selects exactly one entry point method. Running both would double execute program startup logic, and no rule in the launcher specification chains entry point forms in sequence."
-    c: "Entry point selection is not a precedence contest between old and new forms. Declaring both shapes with compatible parameters makes the entry point ambiguous, which the compiler rejects rather than resolving by recency."
-    d: "An instance main shaped like an entry point is not silently demoted to a helper when a static sibling exists. The ambiguity is a compile error, so neither form is quietly preferred at launch time."
+    b: "Java 25 permits both static and instance entry point forms. This class uses different parameter lists, so it is an overload rather than a duplicate declaration."
+    c: "The launcher checks the String[] form before the no-argument form. A no-argument instance method does not displace the String[] candidate."
 sources:
   - url: https://openjdk.org/jeps/512
     title: "JEP 512: Compact Source Files and Instance Main Methods (OpenJDK)"

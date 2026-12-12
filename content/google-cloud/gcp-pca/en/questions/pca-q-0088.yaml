@@ -1,0 +1,31 @@
+id: pca-q-0088
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A GKE team must reject production images that lack signed evidence of a successful test. A developer can move the release tag to a different image after testing."
+question: "Which control ties approval to the tested image?"
+options:
+  - { id: a, text: "Restrict deployment to images carrying the release tag" }
+  - { id: b, text: "Require a passing test report for the branch name" }
+  - { id: c, text: "Require a Binary Authorization attestation for the image digest" }
+  - { id: d, text: "Check the repository name against an approved list" }
+answer: [c]
+explanation:
+  correct: "Have the trusted test pipeline sign an attestation for the tested digest. An enforcing policy checks that evidence at deployment, so moving a tag cannot transfer approval."
+  wrong:
+    a: "The tag can point to different content after approval."
+    b: "A branch can produce several builds. Its name does not identify the tested image."
+    d: "An approved repository can contain both tested and untested images."
+sources:
+  - url: https://cloud.google.com/binary-authorization/docs/overview
+    title: "Binary Authorization overview (Google Cloud)"
+    checked: 2026-12-12
+    expect: ["digest"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

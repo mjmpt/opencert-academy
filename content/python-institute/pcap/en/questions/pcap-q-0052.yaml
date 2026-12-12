@@ -28,11 +28,7 @@ sources:
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python documentation)"
     checked: 2026-12-08
-    expect: ["alphanumeric"]
-  - url: https://docs.python.org/3/library/stdtypes.html
-    title: "Built-in Types (Python documentation)"
-    checked: 2026-12-08
-    expect: ["are alphabetic and there is"]
+    expect: ["alphanumeric", "are alphabetic and there is"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

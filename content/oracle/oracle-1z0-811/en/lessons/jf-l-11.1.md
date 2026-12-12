@@ -11,11 +11,7 @@ sources:
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html
     title: "Arrays (Oracle)"
     checked: 2026-12-06
-    expect: ["fixed number of values", "numbering begins with 0"]
-  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html
-    title: "Arrays (Oracle)"
-    checked: 2026-12-06
-    expect: ["built-in length property", "copy data from one array"]
+    expect: ["fixed number of values", "numbering begins with 0", "built-in length property", "copy data from one array"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html
     title: "Primitive Data Types (Oracle)"
     checked: 2026-12-06

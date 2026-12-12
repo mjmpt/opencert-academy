@@ -40,7 +40,7 @@ El orden resuelve los conflictos. Si un empleador (canon 3) pide algo deshonesto
 
 ### Reportar infracciones
 
-ISC2 tiene un proceso formal de **queja ética**. Las quejas deben referirse a una infracción concreta de los cánones cometida por un miembro, y quien presenta la queja generalmente necesita verse afectado por la conducta o tener conocimiento directo de ella, según el canon. Dentro de una organización, las inquietudes suelen pasar primero por canales internos: un gerente, la dirección de seguridad, cumplimiento, recursos humanos o una línea ética.
+Para presentar una queja formal ante ISC2, identifique el canon afectado y explique qué perjuicio le causó la conducta. Para los cánones 1 y 2, cualquier persona que alegue haber sufrido un perjuicio puede presentar una queja. Para el canon 3, solo puede hacerlo el empleador del miembro o un cliente con una relación contractual. Para el canon 4, debe hacerlo otro profesional certificado o con licencia que se adhiera a un código de ética. El Professional Conduct Committee examina las pruebas aportadas y formula recomendaciones a la junta. No investiga por cuenta del denunciante.
 
 ### La ética más allá del código
 

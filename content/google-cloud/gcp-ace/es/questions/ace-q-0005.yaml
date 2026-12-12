@@ -2,15 +2,15 @@ id: ace-q-0005
 exam: gcp-ace
 lang: es
 scenario: "Un equipo configuró una alerta de presupuesto en un proyecto sandbox, pero el gasto superó el 100% durante un fin de semana."
-question: "¿Cómo se puede detener el gasto automáticamente cuando se supera el presupuesto?"
+question: "¿Cómo puede el equipo activar una respuesta personalizada al recibir una notificación de un presupuesto de solo alertas?"
 options:
   - { id: a, text: "Fijar el umbral del presupuesto en 200%" }
-  - { id: b, text: "Quitar todos los roles de IAM" }
-  - { id: c, text: "Enviar las notificaciones del presupuesto a Pub/Sub y activar una función que desactive la facturación o detenga los recursos" }
-  - { id: d, text: "Borrar la cuenta de facturación" }
+  - { id: b, text: "Conceder el rol de lector de facturación al propietario del proyecto" }
+  - { id: c, text: "Enviar las notificaciones del presupuesto a Pub/Sub para activar una acción de control de costes independiente" }
+  - { id: d, text: "Exportar datos de facturación a BigQuery para informes mensuales" }
 explanation:
-  correct: "Los presupuestos solo notifican; las notificaciones programáticas mediante Pub/Sub pueden activar una automatización que limite el gasto."
+  correct: "Un presupuesto de solo alertas solo notifica. Pub/Sub puede activar una automatización independiente, pero no garantiza un límite de gasto. Use un presupuesto con límite de gasto cuando el servicio lo admita."
   wrong:
-    a: "Los presupuestos nunca detienen el gasto por sí solos."
-    b: "Los recursos en ejecución siguen cobrando."
-    d: "Afecta a todos los proyectos vinculados."
+    a: "Elevar el umbral retrasa la alerta. No configura una acción para responder a ella."
+    b: "El permiso de lectura no configura un proceso que responda a las notificaciones."
+    d: "La exportación permite analizar el gasto, pero no crea una suscripción a las notificaciones del presupuesto."

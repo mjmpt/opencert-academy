@@ -24,11 +24,7 @@ sources:
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python documentation)"
     checked: 2026-12-08
-    expect: ["return the list of names in the current local scope"]
-  - url: https://docs.python.org/3/library/functions.html
-    title: "Built-in Functions (Python documentation)"
-    checked: 2026-12-08
-    expect: ["one argument, return the type"]
+    expect: ["return the list of names in the current local scope", "one argument, return the type"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

@@ -11,11 +11,11 @@ sources:
   - url: https://www.peoplecert.org/help-and-support/faq-itil
     title: "ITIL FAQ (PeopleCert)"
     checked: 2026-12-11
-    expect: ["AI governance does not operate in isolation", "Complexity-Ready ITIL (Version 5)"]
-  - url: https://www.peoplecert.org/help-and-support/faq-itil
-    title: "ITIL FAQ (PeopleCert)"
-    checked: 2026-12-11
-    expect: ["automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+    expect: ["AI governance does not operate in isolation", "Complexity-Ready ITIL (Version 5)", "automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

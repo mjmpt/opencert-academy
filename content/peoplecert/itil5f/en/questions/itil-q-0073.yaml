@@ -25,11 +25,7 @@ sources:
   - url: https://www.peoplecert.org/help-and-support/faq-itil
     title: "ITIL FAQ (PeopleCert)"
     checked: 2026-12-11
-    expect: ["AI governance does not operate in isolation", "Complexity-Ready ITIL (Version 5)"]
-  - url: https://www.peoplecert.org/help-and-support/faq-itil
-    title: "ITIL FAQ (PeopleCert)"
-    checked: 2026-12-11
-    expect: ["automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+    expect: ["AI governance does not operate in isolation", "Complexity-Ready ITIL (Version 5)", "automate work, enhance decision-making", "designing, delivering, managing, and improving"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

@@ -9,7 +9,7 @@ options:
   - { id: c, text: "Uma política da organização" }
   - { id: d, text: "Sinks do Cloud Logging" }
 explanation:
-  correct: "Os orçamentos enviam alertas em limites escolhidos; eles não interrompem os gastos sozinhos."
+  correct: "Um orçamento apenas de alertas envia notificações nos limites escolhidos. Orçamentos com limite de gastos são uma opção separada para serviços compatíveis."
   wrong:
     b: "Limita recursos, não alerta sobre gastos."
     c: "Controla a configuração."

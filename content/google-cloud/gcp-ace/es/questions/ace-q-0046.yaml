@@ -9,7 +9,7 @@ options:
   - { id: c, text: "Una política de organización" }
   - { id: d, text: "Receptores de Cloud Logging" }
 explanation:
-  correct: "Los presupuestos envían alertas en los umbrales elegidos; por sí solos no detienen el gasto."
+  correct: "Un presupuesto de solo alertas envía notificaciones en los umbrales elegidos. Los presupuestos con límite de gasto son una opción distinta para los servicios compatibles."
   wrong:
     b: "Limita los recursos, no las alertas de gasto."
     c: "Controla la configuración."

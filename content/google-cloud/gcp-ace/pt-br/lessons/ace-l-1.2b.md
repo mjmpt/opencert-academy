@@ -16,7 +16,9 @@ Uma equipe de ciência de dados executou um longo treinamento de modelo durante 
 
 Um **orçamento** acompanha os gastos em relação a um valor definido para uma conta de faturamento, opcionalmente filtrado por projetos, serviços, rótulos ou um período. O valor pode ser fixo ou definido como **o gasto do período anterior**. Você anexa **regras de limite**: percentuais do orçamento, avaliados sobre o gasto real ou o gasto previsto. Quando um limite é atingido, o Cloud Billing envia uma notificação.
 
-O fato mais importante é que um orçamento **alerta, mas não interrompe os gastos**. Ele nunca desativa um serviço por conta própria. Limitar custos automaticamente exige sua própria automação: um tópico do Pub/Sub que recebe as notificações do orçamento e uma Cloud Run function que reage, por exemplo, removendo o faturamento de um projeto que não é de produção ou reduzindo uma carga de trabalho a zero. Trate essa última etapa com cuidado, porque desvincular o faturamento interrompe os serviços em execução.
+Um **orçamento apenas de alertas** acompanha os custos e envia notificações; ele não interrompe o uso nem o faturamento. O Google Cloud também oferece **orçamentos com limite de gastos** para serviços compatíveis. Eles são configurados separadamente e limitam o uso no nível do projeto. Verifique o suporte atual do serviço antes de depender desse recurso.
+
+Para outras ações de controle, encaminhe as notificações programáticas pelo Pub/Sub para sua própria automação. Por exemplo, uma Cloud Run function pode desvincular o faturamento de um projeto que não seja de produção ou reduzir uma carga de trabalho a zero. Essa resposta separada pode demorar para ser executada e não garante um limite rígido de gastos. Desvincular o faturamento também interrompe os serviços em execução.
 
 Os filtros do orçamento permitem definir o escopo: um orçamento por ambiente, por rótulo de equipe ou por produto. Os créditos podem ser incluídos ou excluídos do cálculo do orçamento, o que muda o comportamento dos alertas, então leia essa opção ao criar o orçamento.
 
@@ -35,13 +37,14 @@ O conjunto de dados da exportação fica em um projeto e em um local que você e
 
 | Ferramenta | Finalidade |
 |---|---|
-| Orçamentos e alertas | Avisar as pessoas quando o gasto passa de um limite |
+| Orçamento apenas de alertas | Notificar quando os gastos reais ou previstos ultrapassam um limite |
+| Orçamento com limite de gastos (somente serviços compatíveis) | Limitar o uso do projeto quando o limite é atingido |
 | Cotas | Limitar a quantidade de um recurso que um projeto pode usar |
 | Recomendações (Recommender) | Sugerir VMs ociosas, redimensionamento e discos não anexados |
 | Descontos por uso comprometido | Preço menor em troca de um compromisso de uso |
 | VMs Spot | Computação mais barata e que pode ser interrompida |
 
-As cotas são o único mecanismo desta lista que impede fisicamente um acúmulo inesperado, e por isso projetos de ciência de dados costumam receber cotas pequenas de GPU por padrão.
+As cotas limitam recursos específicos; orçamentos com limite de gastos limitam o uso de serviços compatíveis. Nenhum substitui o monitoramento e a revisão de custos.
 
 ## Como funciona na prática
 
@@ -95,7 +98,7 @@ Um hábito de revisão de custos completa o quadro. Uma vez por mês, abra a pá
 
 ## Armadilhas comuns
 
-- **Acreditar que um orçamento interrompe as cobranças.** Não interrompe. Apenas a sua própria automação ou uma cota pode limitar os gastos.
+- **Tratar um orçamento apenas de alertas como limite de gastos.** Ele só notifica. Use um orçamento com limite de gastos para serviços compatíveis ou uma automação cuidadosamente projetada para outras respostas.
 - **Acompanhar apenas o gasto real.** Um limite de gasto previsto dá aviso mais cedo em uma fatura que cresce rápido.
 - **E-mail que não chega a ninguém.** Os destinatários padrão são os administradores de faturamento. Adicione o canal da equipe, ou os alertas não chegarão ao responsável.
 - **Ativar a exportação tarde.** Os dados começam no dia em que você a liga. Não há preenchimento retroativo.
@@ -104,7 +107,7 @@ Um hábito de revisão de custos completa o quadro. Uma vez por mês, abra a pá
 
 ## Foco do exame
 
-- Afirme que orçamentos enviam alertas e não limitam os gastos.
+- Diferencie orçamentos apenas de alertas de orçamentos com limite de gastos, disponíveis somente para serviços compatíveis.
 - Escolha o Pub/Sub quando um orçamento precisar disparar automação.
 - Escolha a exportação do faturamento para o BigQuery para uma análise de custos detalhada e consultável.
 - Selecione cotas e o Recommender para prevenção de custos e limpeza.
