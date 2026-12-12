@@ -18,6 +18,9 @@ type catalogEntry struct {
 	Questions int
 	Langs     []string // languages the lessons are written in
 	Info      courseInfo
+	// Domains are the skill areas of the course's path certification
+	// (data/paths.yaml), for the start-here area filter on the landing page.
+	Domains []string
 }
 
 // vendorGroup is one vendor's courses in the landing-page catalog. Slug is the
@@ -61,6 +64,11 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 		x := catalogEntry{Exam: e, Lessons: len(c.Lessons), Modules: c.ModuleCount(), Minutes: c.Minutes,
 			Questions: len(s.lib.QuestionPool(e.ID, s.cfg.AllowDrafts)), Langs: s.lib.CourseLangs(e.ID),
 			Info: s.courseInfo(e.ID, p.Lang)}
+		if s.lib.Paths != nil {
+			if pc := s.lib.Paths.ForExam(e.ID); pc != nil {
+				x.Domains = pc.Domains
+			}
+		}
 		lessons += x.Lessons
 		questions += x.Questions
 		cat = append(cat, x)
@@ -99,6 +107,15 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 		groups[i].Items = append(groups[i].Items, x)
 	}
 	p.D["groups"] = groups
+	// Courses per skill area, for the start-here tiles. A course with two
+	// areas counts in both, matching what the area filter shows.
+	domainCounts := map[string]int{}
+	for _, x := range cat {
+		for _, d := range x.Domains {
+			domainCounts[d]++
+		}
+	}
+	p.D["domainCounts"] = domainCounts
 	if u := p.User; u != nil {
 		p.D["resume"] = s.resumeLesson(r, u.ID, p.Lang)
 	}

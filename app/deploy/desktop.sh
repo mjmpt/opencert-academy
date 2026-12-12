@@ -25,7 +25,8 @@ rm -rf "$OUT"
 mkdir -p "$OUT/stage"
 echo "$VERSION" >"$OUT/VERSION"
 
-for target in $TARGETS; do
+build_target() {
+	target=$1
 	os=${target%/*}
 	arch=${target#*/}
 	case $os in
@@ -73,7 +74,20 @@ for target in $TARGETS; do
 		tar -C "$OUT/stage/$name" -czf "$OUT/$name.tar.gz" OpenCertAcademy
 		;;
 	esac
+}
+
+# Targets are independent (each builds into its own stage folder), so build
+# them in parallel; a release job normally builds two targets at once.
+pids=""
+for target in $TARGETS; do
+	build_target "$target" &
+	pids="$pids $!"
 done
+fail=0
+for pid in $pids; do
+	wait "$pid" || fail=1
+done
+[ "$fail" = 0 ] || { echo "one or more targets failed to build" >&2; exit 1; }
 
 [ "${KEEP_STAGE:-}" = 1 ] || rm -rf "$OUT/stage"
 cd "$OUT"

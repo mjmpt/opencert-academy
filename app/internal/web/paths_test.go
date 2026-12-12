@@ -52,6 +52,15 @@ func TestPathsChoices(t *testing.T) {
 	if !strings.Contains(body, "Adjacent skills") {
 		t.Error("adjacent skills missing for a chosen role")
 	}
+	// The business role (added for the business course set) marks its own
+	// domain on and shows cloud and AI as adjacent.
+	_, body = c.get("/en/paths/?role=business")
+	if !strings.Contains(body, `href="/en/exams/itil5f/"`) || !strings.Contains(body, `class="ptile pt-on course`) {
+		t.Error("business role does not mark its courses")
+	}
+	if !strings.Contains(body, "Business systems, service and projects") {
+		t.Error("business role missing from the role choices")
+	}
 	// Unknown values fall back to the defaults instead of failing.
 	if resp, _ := c.get("/en/paths/?role=zzz&vendor=<x>&goal=99"); resp.StatusCode != http.StatusOK {
 		t.Errorf("bad parameters: status %d", resp.StatusCode)

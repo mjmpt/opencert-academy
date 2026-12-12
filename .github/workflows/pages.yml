@@ -29,9 +29,9 @@ jobs:
         with:
           go-version: "1.27.5"
           cache-dependency-path: app/go.sum
-      - name: Tests
-        working-directory: app
-        run: go test ./... -count=1
+      # No test step here: ci.yml runs the full suite on this same commit in
+      # parallel, and the static build below fails on any broken template or
+      # internal link. The release workflow still gates publishing on tests.
       - name: Build the site
         working-directory: app
         # Fails if any internal link has no page behind it.

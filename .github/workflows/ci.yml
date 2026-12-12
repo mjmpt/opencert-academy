@@ -8,6 +8,9 @@ on:
     - cron: "17 6 * * 1" # weekly, so new advisories show up without a push
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-24.04

@@ -278,6 +278,16 @@ func TestSearchPopularIntro(t *testing.T) {
 	if strings.Contains(body, `id="popular"`) || strings.Contains(body, "Start with") {
 		t.Error("landing page shows a starter ranking or a named starting course")
 	}
+	// Start-here tiles carry a skill area each and the catalog rows carry
+	// their areas, so app.js can filter the catalog by area.
+	for _, dom := range []string{"cloud", "security", "networking", "ai", "development", "business"} {
+		if !strings.Contains(body, `data-start="`+dom+`"`) || !strings.Contains(body, `data-dfilter="`+dom+`"`) {
+			t.Errorf("start tile for %s missing", dom)
+		}
+	}
+	if !strings.Contains(body, `data-domains="cloud"`) || !strings.Contains(body, `data-domains="business"`) || !strings.Contains(body, `data-dchip`) {
+		t.Error("catalog rows lack area data or the clear chip")
+	}
 	if _, body := c.get("/en/exams/cysa/"); !strings.Contains(body, "About this course") || !strings.Contains(body, "Our suggested target") {
 		t.Error("course page lacks the intro or the simulation facts")
 	}
