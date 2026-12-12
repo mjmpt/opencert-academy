@@ -4,6 +4,7 @@
 # hand from the Actions tab (workflow_dispatch).
 # The Linux, Windows and macOS jobs build in parallel from the start; the
 # publish job waits for all three and creates the release once, complete.
+# Retriggered 2026-12-12: run 48906381382 failed in publish (all builds green).
 # Actions are pinned to full commit SHAs (docs/security/launch-checklist.md, A9 & S8).
 name: release
 on:
