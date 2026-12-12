@@ -32,11 +32,7 @@ sources:
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "9. Classes (Python tutorial)"
     checked: 2026-12-08
-    expect: ["mapping from names to objects"]
-  - url: https://docs.python.org/3/tutorial/classes.html
-    title: "9. Classes (Python tutorial)"
-    checked: 2026-12-08
-    expect: ["shared by all instances"]
+    expect: ["mapping from names to objects", "shared by all instances"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

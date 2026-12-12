@@ -12,10 +12,6 @@ sources:
     title: "Introduction to Gemini Enterprise Agent Platform Pipelines (Google Cloud)"
     checked: 2026-12-10
     expect: ["Introduction to Gemini Enterprise Agent Platform Pipelines"]
-  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction
-    title: "Introduction to Gemini Enterprise Agent Platform Pipelines (Google Cloud)"
-    checked: 2026-12-10
-    expect: ["Introduction to Gemini Enterprise Agent Platform Pipelines"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction
     title: "Introduction to Model Registry (Gemini platform)"
     checked: 2026-12-10

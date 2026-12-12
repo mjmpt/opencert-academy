@@ -14,8 +14,8 @@ sources:
     expect: ["Intended uses of a model", "Risk rating for model card"]
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/watermarking.html
     title: "Watermarking in Amazon Bedrock"
-    checked: 2026-12-06
-    expect: ["statistical pattern", "x-openai-watermark header to true"]
+    checked: 2026-12-12
+    expect: ["statistical pattern", "add the x-openai-watermark header with the value true"]
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html
     title: "Retrieving information from data sources using Amazon Bedrock Knowledge Bases"
     checked: 2026-12-06
@@ -55,7 +55,7 @@ A watermark in Amazon Bedrock is an imperceptible, machine-readable signal embed
 
 - **Amazon Nova Sonic speech models.** Amazon Nova 2 Sonic and Amazon Nova 2.5 Sonic embed an inaudible watermark in all generated speech by default, and you cannot disable it. The text transcripts returned in their responses are not watermarked. To check an audio file for the watermark, contact your AWS account team.
 - **Anthropic Claude text models.** Supported Claude models (including Fable 5 through 5.2, Mythos 5 through 5.2, Haiku 4.5 and 5.5, Opus 4.5 through 5.5, and Sonnet 4.5 through 5.5) embed a text watermark by default that cannot be disabled, requires no request changes, and leaves the API response format untouched. However, on Claude 4.5 and 4.6 models, setting `temperature`, `top_p`, or `top_k` to a non-default value means output does not reliably carry the watermark. Eligible organizations request detection access from Anthropic.
-- **OpenAI GPT text models.** Supported GPT-5.6 and GPT-6 models have watermarking off by default. To enable it, include the HTTP header `x-openai-watermark: true` on Responses API requests sent to the `bedrock-runtime` endpoint. OpenAI watermarking is unavailable on `bedrock-mantle`, unavailable in AWS GovCloud (US) Regions, and rejected with HTTP 400 on the Ultrafast `service_tier` for models that do not support it there (such as GPT-6 Astra and GPT-6.1 Sol). Sending invalid header values such as `True` or `1`, or sending duplicate headers, also returns an HTTP 400 error before generation.
+- **OpenAI GPT text models.** Supported GPT-5.6 and GPT-6 models have watermarking off by default. To enable it, include the HTTP header `x-openai-watermark: true` on Responses API requests sent to either the `bedrock-runtime` or `bedrock-mantle` endpoint. The header is also supported for Converse and InvokeModel on `bedrock-runtime`. OpenAI watermarking is unavailable in AWS GovCloud (US) Regions, and rejected with HTTP 400 on the Ultrafast `service_tier` for models that do not support it there (such as GPT-6 Astra and GPT-6.1 Sol). The value `false` or no header leaves watermarking off. Values such as `True` or `1`, or duplicate headers, return HTTP 400 before generation.
 
 Architects must communicate strict watermarking limitations to compliance teams. Watermarking is not a visible label or user notice. Detection is probabilistic (especially unreliable on short text, with both missed detections and false positives possible), and editing, paraphrasing, translating, compressing, or cropping can weaken or strip the signal. A missing watermark does not prove a human wrote the content, and a detected watermark does not prove who generated it, whether someone edited it, or whether the facts are accurate.
 
@@ -76,13 +76,14 @@ Automated metrics and LLM judges cannot replace domain-expert review in sensitiv
 
 ## How it works in practice
 
-When building an application that needs verifiable governance artifacts alongside optional OpenAI text watermarking on `bedrock-runtime`, you maintain a versioned Model Card JSON payload (for SageMaker Model Registry) and configure the OpenAI client with the exact `x-openai-watermark` header. The following Python script constructs a valid Model Card dictionary matching `SageMakerModelCardSchema` and shows the Responses API client setup documented for `bedrock-runtime`:
+When building an application that needs verifiable governance artifacts alongside optional OpenAI text watermarking on `bedrock-runtime` or `bedrock-mantle`, you maintain a versioned Model Card JSON payload (for SageMaker Model Registry) and configure the OpenAI client with the exact `x-openai-watermark` header. The following Python script constructs a valid Model Card dictionary matching `SageMakerModelCardSchema` and shows the Responses API client setup documented for both endpoints:
 
 ```python
 import json
 from openai import OpenAI
 
-MODEL_ID = "us.openai.gpt-5.6-sol"
+# For bedrock-mantle, use /openai/v1 and model ID openai.gpt-5.6-sol.
+MODEL_ID = "us.openai.gpt-5.6-sol"  # bedrock-runtime
 
 model_card_content = {
     "model_overview": {
@@ -107,7 +108,7 @@ model_card_content = {
 print("Serialized Model Card JSON:")
 print(json.dumps(model_card_content, indent=2))
 
-# Requires OPENAI_BASE_URL (bedrock-runtime endpoint) and OPENAI_API_KEY in environment
+# Requires OPENAI_BASE_URL (bedrock-runtime or bedrock-mantle endpoint) and OPENAI_API_KEY in environment
 client = OpenAI(default_headers={"x-openai-watermark": "true"})
 response = client.responses.create(
     model=MODEL_ID,
@@ -123,7 +124,7 @@ For the retrieval portal itself, call `RetrieveAndGenerate` so every generated p
 | Mechanism | Artifact or signal produced | Scope and endpoint | Primary limitation |
 |---|---|---|---|
 | SageMaker Model Cards | Versioned JSON record and PDF export | SageMaker AI and Model Registry | Edits other than approval updates create new versions |
-| Bedrock text and speech watermarking | Imperceptible token pattern or audio signal | `bedrock-runtime` (varies by provider) | Probabilistic; weakened by editing or short text |
+| Bedrock text and speech watermarking | Imperceptible token pattern or audio signal | `bedrock-runtime` and `bedrock-mantle` for OpenAI Responses API (varies by provider) | Probabilistic; weakened by editing or short text |
 | Knowledge Bases `RetrieveAndGenerate` | Grounded response with chunk and image citations | Amazon Bedrock Knowledge Bases | Depends on chunk quality and retrieval relevance |
 | Knowledge Bases `AgenticRetrieveStream` | Deduplicated chunks and sub-query trace events | Amazon Bedrock Knowledge Bases | Returns retrieved evidence and traces rather than final answer |
 | Bedrock human evaluation jobs | Domain-expert evaluation results | Amazon Bedrock model evaluation | Requires custom prompt dataset and managed work team |
@@ -131,7 +132,7 @@ For the retrieval portal itself, call `RetrieveAndGenerate` so every generated p
 ## Common pitfalls
 
 - **Treating watermarks as visible disclosures or proof of authorship.** Watermarks are imperceptible, probabilistic signals rather than visible notices; editing, paraphrasing, or short responses can erase them, and missing watermarks never prove human creation.
-- **Sending `x-openai-watermark` to `bedrock-mantle` or with invalid values.** OpenAI watermarking works only on `bedrock-runtime` in commercial Regions with exact lowercase `"true"` or `"false"`; values like `"True"`, `"1"`, or `bedrock-mantle` requests fail or are unsupported, and Ultrafast tier fails with HTTP 400 on excluded models.
+- **Using an invalid header value.** Send one `x-openai-watermark` header. Use `true` to opt in and `false` to opt out. Duplicate headers, `True` and `1` cause HTTP 400 on either Responses API endpoint.
 - **Changing default sampling parameters on Claude 4.5 or 4.6 models when watermarking matters.** Non-default `temperature`, `top_p`, or `top_k` values prevent reliable watermark embedding on those models.
 - **Choosing `Retrieve` when you expect built-in citations automatically.** `Retrieve` returns raw source chunks for custom pipelines, whereas `RetrieveAndGenerate` generates the answer with citations and image source attribution attached.
 - **Writing informal wiki docs instead of versioned Model Cards.** Wikis drift from deployed artifacts; SageMaker Model Cards bind `intended_uses`, `risk_rating`, Clarify/Model Monitor JSON reports, and caveats directly to immutable versions in Model Registry.
@@ -139,7 +140,7 @@ For the retrieval portal itself, call `RetrieveAndGenerate` so every generated p
 ## Exam focus
 
 - Know the six sections of the SageMaker Model Card JSON schema, the four `risk_rating` enum values (`High`, `Medium`, `Low`, `Unknown`), PDF export, and automatic parsing of Clarify or Model Monitor JSON reports from S3.
-- Contrast watermarking behavior across providers: Nova Sonic speech (on by default, audio only, not transcript), Anthropic Claude text (on by default, affected by non-default sampling on 4.5/4.6), and OpenAI GPT text (off by default, opt in via `x-openai-watermark: true` on `bedrock-runtime` only).
+- Contrast watermarking behavior across providers: Nova Sonic speech (on by default, audio only, not transcript), Anthropic Claude text (on by default, affected by non-default sampling on 4.5/4.6), and OpenAI GPT text (off by default, opt in via `x-openai-watermark: true` on the Responses API at either endpoint).
 - Distinguish Knowledge Bases retrieval operations: `Retrieve` (raw chunks), `RetrieveAndGenerate` (full RAG with chunk and image citations), `GenerateQuery` (structured store query generation), and `AgenticRetrieveStream` (iterative sub-query decomposition with trace events).
 - Recognize human-based model evaluation jobs in Bedrock as the mechanism for bringing a managed work team and custom prompt dataset into model quality assessment.
 

@@ -24,11 +24,7 @@ sources:
   - url: https://docs.python.org/3/reference/datamodel.html
     title: "Data model (Python reference)"
     checked: 2026-12-08
-    expect: ["to customize instance creation"]
-  - url: https://docs.python.org/3/reference/datamodel.html
-    title: "Data model (Python reference)"
-    checked: 2026-12-08
-    expect: ["are immutable"]
+    expect: ["to customize instance creation", "are immutable"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

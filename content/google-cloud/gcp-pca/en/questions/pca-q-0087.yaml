@@ -1,0 +1,31 @@
+id: pca-q-0087
+exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A support team has a monthly Cloud Billing budget. Actual spend is at 55%, but the forecast is 112%. Finance wants a notification when projected month-end cost exceeds the budget."
+question: "Which threshold rule matches the request?"
+options:
+  - { id: a, text: "100% of budget on forecasted spend" }
+  - { id: b, text: "100% of budget on actual spend" }
+  - { id: c, text: "55% of budget on actual spend" }
+  - { id: d, text: "112% of budget on forecasted spend" }
+answer: [a]
+explanation:
+  correct: "A forecasted threshold of 100% compares the projected total for the month with the budget amount."
+  wrong:
+    b: "Actual costs have reached only 55%. This rule waits for incurred costs."
+    c: "This tracks current spend even when the forecast stays within budget."
+    d: "This misses projected overruns between 100% and 112%."
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/budgets
+    title: "Cloud Billing budgets and alerts (Google Cloud)"
+    checked: 2026-12-12
+    expect: ["Forecasted cost"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

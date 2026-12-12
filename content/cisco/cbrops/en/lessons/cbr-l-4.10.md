@@ -12,6 +12,10 @@ sources:
     title: "Regular Expression Language, Quick Reference (Microsoft Learn)"
     checked: 2026-11-25
     expect: ["regular expression"]
+  - url: https://www.cisco.com/c/en/us/td/docs/ios/ios_xe/fundamentals/configuration/guide/2_xe/cf_xe_book/cf_cli-basics_xe.pdf
+    title: "Using the Cisco IOS XE Command-Line Interface (Cisco)"
+    checked: 2026-12-12
+    expect: ["Understanding Regular Expressions"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

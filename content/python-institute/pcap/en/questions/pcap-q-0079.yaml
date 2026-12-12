@@ -31,11 +31,7 @@ sources:
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "9. Classes (Python tutorial)"
     checked: 2026-12-08
-    expect: ["depth-first, left-to-right"]
-  - url: https://docs.python.org/3/tutorial/classes.html
-    title: "9. Classes (Python tutorial)"
-    checked: 2026-12-08
-    expect: ["the base classes"]
+    expect: ["depth-first, left-to-right", "the base classes"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

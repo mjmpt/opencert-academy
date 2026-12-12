@@ -60,12 +60,13 @@ Avantages cités par l'examen :
 | Outil | Ce qu'il fait | Exemple |
 |---|---|---|
 | Quotas de ressources | Limitent la quantité de ressource qu'un projet peut utiliser ; Google utilise des quotas pour garder un usage équitable et réduire les pics, et vous pouvez les abaisser vous-même | Plafonner les GPU du projet bac à sable |
-| Budgets et seuils d'alerte | Envoient des alertes lorsque la dépense réelle ou prévisionnelle atteint un pourcentage du budget | Alertes à 50 %, 90 % et 100 % (valeurs par défaut à la création d'un budget) |
+| Budget avec alertes uniquement | Notifie lorsque les dépenses réelles ou prévisionnelles dépassent un seuil | Alertes à 50 %, 90 % et 100 % (valeurs par défaut) |
+| Budget avec plafond de dépenses (services compatibles) | Limite l'utilisation du projet lorsque le plafond est atteint | Réduit l'utilisation des services compatibles |
 | Rapports Cloud Billing | Affichent les tendances de coûts par projet, service, SKU et libellé | Repérer le pic de VM du week-end |
 | Dynamic Workload Scheduler | Obtient une capacité rare de GPU et de TPU pour une tâche, avec les modes Flex Start et Calendar | Planifier efficacement l'entraînement de modèles |
 | Spot VM | VM très fortement remisées pouvant être préemptées | Tâches par lots et tests qui peuvent redémarrer |
 
-Les budgets alertent ; ils n'arrêtent pas les dépenses d'eux-mêmes. Pour agir automatiquement, les équipes relient les notifications de budget à de l'automatisation, par exemple via Pub/Sub.
+Les budgets avec alertes uniquement notifient ; ils n'arrêtent ni l'utilisation ni la facturation. Les budgets avec plafond de dépenses sont une fonction distincte pour les services compatibles et limitent l'utilisation du projet. Pour d'autres réponses automatiques, les équipes peuvent relier les notifications à Pub/Sub. Une automatisation personnalisée ne garantit pas un plafond strict des dépenses.
 
 ## Comment cela fonctionne en pratique
 
@@ -104,7 +105,7 @@ Les alertes à 50 % atteignent le responsable data science à mi-mois. L'équipe
 ## Pièges courants
 
 - **Supposer que OpEx signifie automatiquement moins cher.** Une consommation non gérée peut coûter plus cher que l'ancien centre de données.
-- **S'attendre à ce que les budgets plafonnent les dépenses.** Les alertes budgétaires notifient ; les quotas et l'automatisation limitent.
+- **Traiter un budget avec alertes uniquement comme un plafond de dépenses.** Utilisez un budget avec plafond lorsque le service le permet, ou des quotas et une automatisation conçue avec soin pour d'autres limites.
 - **Aucun propriétaire par projet.** Une dépense sans propriétaire est une dépense que personne ne contrôle.
 - **Négliger les libellés.** Sans libellés, vous ne pouvez pas répartir les coûts par équipe ou par produit.
 - **Utiliser des Spot VM pour un travail qui ne peut pas être interrompu.** Elles peuvent être préemptées à tout moment.
@@ -124,5 +125,5 @@ Les alertes à 50 % atteignent le responsable data science à mi-mois. L'équipe
 - Le TCO compare tous les coûts dans la durée, et pas seulement le matériel.
 - Donnez un propriétaire à chaque projet et organisez des revues de coûts régulières.
 - La hiérarchie fait descendre les politiques et les accès, et montre les coûts par dossier et par projet.
-- Les quotas limitent, les budgets alertent, les rapports expliquent.
+- Les quotas limitent des ressources précises, les budgets avec alertes uniquement notifient et les budgets avec plafond limitent l'utilisation des services compatibles.
 - Dynamic Workload Scheduler et les Spot VM rendent les dépenses de calcul plus efficaces.

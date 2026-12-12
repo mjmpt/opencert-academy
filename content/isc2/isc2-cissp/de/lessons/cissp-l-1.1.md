@@ -48,7 +48,7 @@ Ihr Arbeitgeber verfügt in der Regel über einen Verhaltenskodex (Code of Condu
 
 ### Meldungen und Beschwerden
 
-ISC2 unterhält ein Beschwerdeverfahren. Jede Person mit Kenntnis eines Verstoßes kann eine Beschwerde einreichen, und von Mitgliedern wird erwartet, glaubwürdige Verstöße anderer Mitglieder zu melden. Einem Mitglied, dem ein Verstoß nachgewiesen wird, drohen Sanktionen bis hin zum Entzug der Zertifizierung. Für die Prüfung zählt nicht das genaue Verfahren, sondern das Prinzip: Die Fachgemeinschaft reguliert sich selbst, und das Schweigen über einen bekannten Verstoß ist selbst ein Verstoß gegen Grundsatz 2 und Grundsatz 4.
+Wer bei ISC2 eine formelle Beschwerde einreicht, benennt den betroffenen Kanon und legt dar, welchen Schaden das Verhalten verursacht hat. Bei Kanon 1 und 2 kann sich jeder beschweren, der einen eigenen Schaden geltend macht. Bei Kanon 3 ist das dem Arbeitgeber oder einem vertraglichen Auftraggeber des Mitglieds vorbehalten. Bei Kanon 4 muss die Beschwerde von einer anderen zertifizierten oder zugelassenen Fachkraft kommen, die einem Ethikkodex folgt. Das Professional Conduct Committee prüft die vorgelegten Belege und gibt dem Vorstand Empfehlungen. Es ermittelt nicht im Auftrag der beschwerdeführenden Person.
 
 ## So funktioniert es in der Praxis
 

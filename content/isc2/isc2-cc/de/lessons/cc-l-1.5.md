@@ -41,7 +41,7 @@ Die Rangfolge löst Konflikte. Wenn ein Arbeitgeber (Kanon 3) etwas Unehrliches 
 
 ### Verstöße melden
 
-ISC2 verfügt über ein formales **Ethikbeschwerdeverfahren (Ethics Complaint Process)**. Beschwerden müssen sich auf einen konkreten Verstoß eines Mitglieds gegen die Kanons beziehen, und die beschwerdeführende Person muss je nach Kanon in der Regel selbst betroffen sein oder direkte Kenntnis davon haben. Innerhalb einer Organisation laufen Bedenken meist zuerst über interne Kanäle: Vorgesetzte, Sicherheitsleitung, Compliance, HR oder eine Ethik-Hotline.
+Wer bei ISC2 eine formelle Beschwerde einreicht, benennt den betroffenen Kanon und legt dar, welchen Schaden das Verhalten verursacht hat. Bei Kanon 1 und 2 kann sich jeder beschweren, der einen eigenen Schaden geltend macht. Bei Kanon 3 ist das dem Arbeitgeber oder einem vertraglichen Auftraggeber des Mitglieds vorbehalten. Bei Kanon 4 muss die Beschwerde von einer anderen zertifizierten oder zugelassenen Fachkraft kommen, die einem Ethikkodex folgt. Das Professional Conduct Committee prüft die vorgelegten Belege und gibt dem Vorstand Empfehlungen. Es ermittelt nicht im Auftrag der beschwerdeführenden Person.
 
 ### Ethik über den Kodex hinaus
 

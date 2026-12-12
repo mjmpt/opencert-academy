@@ -4,12 +4,12 @@ lang: de
 scenario: "Zwei Standorte benötigen einen verschlüsselten Tunnel, der vollständige IP-Pakete zwischen ihren Gateways schützt."
 question: "Welche IPsec-Konfiguration passt?"
 options:
-  - { id: a, text: "ESP im Tunnel-Modus" }
+  - { id: a, text: "ESP mit Verschlüsselung im Tunnelmodus" }
   - { id: b, text: "AH im Transport-Modus" }
   - { id: c, text: "AH im Tunnel-Modus" }
   - { id: d, text: "ESP im Transport-Modus nur zwischen zwei Laptops" }
 explanation:
-  correct: "ESP bietet Vertraulichkeit und Integrität; der Tunnel-Modus kapselt das gesamte Paket zwischen Gateways."
+  correct: "Im Tunnelmodus enthält ein neues IP-Paket das ursprüngliche Paket. ESP mit Verschlüsselung verbirgt inneren Header und Nutzdaten. Der äußere Header bleibt für das Routing sichtbar."
   wrong:
     b: "AH bietet keine Vertraulichkeit."
     c: "Ebenfalls keine Vertraulichkeit."

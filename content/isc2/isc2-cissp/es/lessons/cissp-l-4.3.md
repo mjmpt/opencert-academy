@@ -47,7 +47,7 @@ La NIST SP 800-46 cubre el teletrabajo y el acceso remoto, incluido el riesgo de
 | Elemento | Función |
 |---|---|
 | Cabecera de autenticación (AH) | Integridad y autenticación del origen; sin confidencialidad |
-| Carga de seguridad encapsulada (ESP) | Confidencialidad, además de integridad y autenticación |
+| Carga de seguridad encapsulada (ESP) | Puede cifrar y autenticar el tráfico según los algoritmos elegidos |
 | Modo transporte | Protege la carga útil; se usa de host a host |
 | Modo túnel | Encapsula el paquete completo; se usa de pasarela a pasarela y en VPN |
 | IKE | Negocia las claves y las asociaciones de seguridad |
@@ -102,7 +102,7 @@ El equipo analiza sus endpoints públicos y corrige los que ofrecen TLS 1.0 o 1.
 ## Errores comunes
 
 - **Dar a los proveedores un acceso VPN permanente a toda la red.** Límitelo a sistemas concretos y ventanas de tiempo.
-- **Suponer que AH cifra.** AH solo da integridad; use ESP para la confidencialidad.
+- **Suponer que AH cifra.** AH verifica la integridad y el origen. Para obtener confidencialidad, configure ESP con cifrado.
 - **Exponer el escritorio remoto directamente a internet.** Use una pasarela con MFA.
 - **Dejar sin parchear los dispositivos VPN.** Están expuestos a internet y son objetivos habituales.
 - **Ignorar la configuración de las herramientas de colaboración.** Los valores por defecto de grabación, retención y compartición externa filtran datos.
@@ -121,6 +121,6 @@ El equipo analiza sus endpoints públicos y corrige los que ofrecen TLS 1.0 o 1.
 - Diseñe cada canal para sus usuarios, datos y riesgos.
 - Proteja la señalización VoIP con SIP sobre TLS y los medios con SRTP; segmente el tráfico de voz.
 - Prefiera el acceso por aplicación (ZTNA) y los bastiones con MFA a las VPN de red completa.
-- ESP da confidencialidad; AH da solo integridad; el modo túnel encaja con las pasarelas.
+- ESP con cifrado protege la confidencialidad. AH no cifra. El modo túnel encapsula todo el paquete IP original.
 - Los terceros reciben un acceso individual, de mínimo privilegio, con caducidad y registrado.
 - Las redes virtuales y en la nube necesitan la misma segmentación y monitorización que las físicas.

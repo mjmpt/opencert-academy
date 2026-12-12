@@ -12,14 +12,10 @@ sources:
     title: "iptables manual page (man7.org)"
     checked: 2026-12-09
     expect: ["iptables"]
-  - url: https://man7.org/linux/man-pages/man8/iptables.8.html
-    title: "iptables manual page (man7.org)"
-    checked: 2026-12-09
-    expect: ["iptables"]
-  - url: https://man7.org/linux/man-pages/man8/iptables.8.html
-    title: "iptables manual page (man7.org)"
-    checked: 2026-12-09
-    expect: ["iptables"]
+  - url: https://firewalld.org/documentation/man-pages/firewall-cmd.html
+    title: "firewall-cmd manual (firewalld)"
+    checked: 2026-12-12
+    expect: ["--permanent"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

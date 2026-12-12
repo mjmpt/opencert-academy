@@ -11,11 +11,11 @@ sources:
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/branch.html
     title: "Branching Statements (Oracle)"
     checked: 2026-12-06
-    expect: ["terminates the innermost", "terminates an outer statement"]
-  - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/branch.html
-    title: "Branching Statements (Oracle)"
-    checked: 2026-12-06
-    expect: ["skips the current iteration", "exits from the current method"]
+    expect: ["terminates the innermost", "terminates an outer statement", "skips the current iteration", "exits from the current method"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html
+    title: "Java SE 8 Language Specification, Chapter 14 (Oracle)"
+    checked: 2026-12-12
+    expect: ["The break Statement"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

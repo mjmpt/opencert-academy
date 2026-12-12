@@ -83,7 +83,7 @@ To build a program you can keep and start without Go: `go build -o oca ./cmd/oca
 |---|---|
 | Courses | 63 certifications from 22 vendor catalogs (and growing) |
 | Lessons | 8,205 (2,038 in English, the rest translations) |
-| Practice questions | 25,919 |
+| Practice questions | 25,927 |
 | Course languages | 13: English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish |
 | Interface languages | 16, including right-to-left Arabic and Urdu |
 

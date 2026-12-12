@@ -31,7 +31,7 @@ Amazon Bedrock의 워터마크는 AI가 생성한 콘텐츠에 삽입된, 눈에
 
 - **Amazon Nova Sonic 음성 모델.** Amazon Nova 2 Sonic과 Amazon Nova 2.5 Sonic은 기본적으로 생성되는 모든 음성에 들리지 않는 워터마크를 삽입하며, 이를 끌 수 없습니다. 응답에 반환되는 텍스트 전사본에는 워터마크가 없습니다. 오디오 파일에 워터마크가 있는지 확인하려면 AWS 계정 팀에 문의하세요.
 - **Anthropic Claude 텍스트 모델.** 지원되는 Claude 모델(Fable 5부터 5.2까지, Mythos 5부터 5.2까지, Haiku 4.5와 5.5, Opus 4.5부터 5.5까지, Sonnet 4.5부터 5.5까지 포함)은 기본적으로 텍스트 워터마크를 삽입하며 이를 끌 수 없고, 요청을 바꿀 필요가 없으며, API 응답 형식도 바뀌지 않습니다. 다만 Claude 4.5 및 4.6 모델에서 `temperature`, `top_p`, `top_k`를 기본값이 아닌 값으로 설정하면 출력에 워터마크가 안정적으로 실리지 않습니다. 자격이 있는 조직은 Anthropic에 감지 접근 권한을 요청할 수 있습니다.
-- **OpenAI GPT 텍스트 모델.** 지원되는 GPT-5.6 및 GPT-6 모델은 기본적으로 워터마킹이 꺼져 있습니다. 활성화하려면 `bedrock-runtime` 엔드포인트로 보내는 Responses API 요청에 HTTP 헤더 `x-openai-watermark: true`를 포함하세요. OpenAI 워터마킹은 `bedrock-mantle`에서는 사용할 수 없으며, AWS GovCloud(US) 리전에서도 사용할 수 없습니다. 해당 리전에서 지원되지 않는 모델(예: GPT-6 Astra 및 GPT-6.1 Sol)에 Ultrafast `service_tier`를 사용하면 HTTP 400으로 거부됩니다. `True`나 `1` 같은 잘못된 헤더 값을 보내거나 헤더를 중복으로 보내도 생성 전에 HTTP 400 오류가 반환됩니다.
+- **OpenAI GPT 텍스트 모델.** 지원되는 GPT-5.6 및 GPT-6 모델은 기본적으로 워터마킹이 꺼져 있습니다. 활성화하려면 `bedrock-runtime` 또는 `bedrock-mantle` 엔드포인트의 Responses API 요청에 HTTP 헤더 `x-openai-watermark: true`를 포함하세요. `bedrock-runtime`의 Converse 및 InvokeModel도 이 헤더를 지원합니다. OpenAI 워터마킹은 AWS GovCloud(US) 리전에서는 사용할 수 없습니다. 지원되지 않는 모델(예: GPT-6 Astra 및 GPT-6.1 Sol)에 Ultrafast `service_tier`를 사용하면 HTTP 400으로 거부됩니다. `false` 또는 헤더 생략은 워터마킹을 끈 상태로 둡니다. `True`, `1` 같은 값이나 중복 헤더는 생성 전에 HTTP 400 오류를 반환합니다.
 
 아키텍트는 워터마킹의 엄격한 한계를 컴플라이언스 팀에 분명히 전달해야 합니다. 워터마킹은 눈에 보이는 표시나 사용자 고지가 아닙니다. 감지는 확률적이며(특히 짧은 텍스트에서는 신뢰도가 낮아, 감지 누락과 오탐이 모두 발생할 수 있음), 편집, 바꿔 쓰기, 번역, 압축, 자르기는 신호를 약하게 하거나 제거할 수 있습니다. 워터마크가 없다고 사람이 콘텐츠를 작성했다는 뜻은 아니며, 워터마크가 감지되었다고 누가 생성했는지, 누군가 편집했는지, 사실이 정확한지를 증명하지도 않습니다.
 
@@ -52,13 +52,14 @@ Amazon Bedrock의 워터마크는 AI가 생성한 콘텐츠에 삽입된, 눈에
 
 ## 실무 작동 방식
 
-`bedrock-runtime`에서 선택적 OpenAI 텍스트 워터마킹과 함께 검증 가능한 거버넌스 산출물이 필요한 애플리케이션을 만들 때는, 버전 관리되는 Model Card JSON 페이로드(SageMaker Model Registry용)를 유지하고 정확한 `x-openai-watermark` 헤더로 OpenAI 클라이언트를 구성합니다. 다음 Python 스크립트는 `SageMakerModelCardSchema`와 일치하는 유효한 모델 카드 딕셔너리를 만들고, `bedrock-runtime`에 대해 문서화된 Responses API 클라이언트 설정을 보여 줍니다.
+`bedrock-runtime` 또는 `bedrock-mantle`에서 선택적 OpenAI 텍스트 워터마킹과 함께 검증 가능한 거버넌스 산출물이 필요한 애플리케이션을 만들 때는, 버전 관리되는 Model Card JSON 페이로드(SageMaker Model Registry용)를 유지하고 정확한 `x-openai-watermark` 헤더로 OpenAI 클라이언트를 구성합니다. 다음 Python 스크립트는 `SageMakerModelCardSchema`와 일치하는 유효한 모델 카드 딕셔너리를 만들고, 두 엔드포인트에 대해 문서화된 Responses API 클라이언트 설정을 보여 줍니다.
 
 ```python
 import json
 from openai import OpenAI
 
-MODEL_ID = "us.openai.gpt-5.6-sol"
+# For bedrock-mantle, use /openai/v1 and model ID openai.gpt-5.6-sol.
+MODEL_ID = "us.openai.gpt-5.6-sol"  # bedrock-runtime
 
 model_card_content = {
     "model_overview": {
@@ -83,7 +84,7 @@ model_card_content = {
 print("Serialized Model Card JSON:")
 print(json.dumps(model_card_content, indent=2))
 
-# Requires OPENAI_BASE_URL (bedrock-runtime endpoint) and OPENAI_API_KEY in environment
+# Requires OPENAI_BASE_URL (bedrock-runtime or bedrock-mantle endpoint) and OPENAI_API_KEY in environment
 client = OpenAI(default_headers={"x-openai-watermark": "true"})
 response = client.responses.create(
     model=MODEL_ID,
@@ -99,7 +100,7 @@ print(response.output_text)
 | 메커니즘 | 생성되는 산출물 또는 신호 | 범위와 엔드포인트 | 주요 한계 |
 |---|---|---|---|
 | SageMaker Model Cards | 버전 관리되는 JSON 기록과 PDF 내보내기 | SageMaker AI 및 Model Registry | 승인 업데이트 이외의 편집은 새 버전을 생성함 |
-| Bedrock 텍스트 및 음성 워터마킹 | 눈에 띄지 않는 토큰 패턴 또는 오디오 신호 | `bedrock-runtime`(제공자에 따라 다름) | 확률적임. 편집이나 짧은 텍스트에서는 약해짐 |
+| Bedrock 텍스트 및 음성 워터마킹 | 눈에 띄지 않는 토큰 패턴 또는 오디오 신호 | OpenAI Responses API는 `bedrock-runtime` 및 `bedrock-mantle`(제공자에 따라 다름) | 확률적임. 편집이나 짧은 텍스트에서는 약해짐 |
 | 지식 기반 `RetrieveAndGenerate` | 조각과 이미지 인용이 포함된 근거 있는 응답 | Amazon Bedrock 지식 기반 | 조각 품질과 검색 관련성에 따라 달라짐 |
 | 지식 기반 `AgenticRetrieveStream` | 중복 제거된 조각과 하위 질의 트레이스 이벤트 | Amazon Bedrock 지식 기반 | 최종 답변이 아니라 검색된 근거와 트레이스를 반환함 |
 | Bedrock 휴먼 평가 작업 | 분야 전문가의 평가 결과 | Amazon Bedrock 모델 평가 | 사용자 지정 프롬프트 데이터 세트와 관리되는 작업 팀이 필요함 |
@@ -107,7 +108,7 @@ print(response.output_text)
 ## 흔한 실수
 
 - **워터마크를 눈에 보이는 공개 표시나 작성자 증명으로 취급하는 것.** 워터마크는 눈에 보이는 고지가 아니라 눈에 띄지 않는 확률적 신호입니다. 편집, 바꿔 쓰기, 짧은 응답은 이를 지울 수 있으며, 워터마크가 없다고 사람이 만들었다고 증명되지는 않습니다.
-- **`x-openai-watermark`를 `bedrock-mantle`로 보내거나 잘못된 값을 사용하는 것.** OpenAI 워터마킹은 상업 리전의 `bedrock-runtime`에서만 작동하며, 정확히 소문자 `"true"` 또는 `"false"` 값이어야 합니다. `"True"`, `"1"` 같은 값이나 `bedrock-mantle` 요청은 실패하거나 지원되지 않으며, Ultrafast 티어는 제외된 모델에서 HTTP 400으로 실패합니다.
+- **잘못된 헤더 값 사용.** `x-openai-watermark` 헤더는 한 번만 보냅니다. 활성화하려면 `true`를, 비활성화하려면 `false`를 사용합니다. 두 Responses API 엔드포인트 모두 중복 헤더나 `True`, `1`에 HTTP 400을 반환합니다.
 - **워터마킹이 중요할 때 Claude 4.5 또는 4.6 모델의 기본 샘플링 매개변수를 바꾸는 것.** 기본값이 아닌 `temperature`, `top_p`, `top_k` 값은 해당 모델에서 워터마크를 안정적으로 삽입하지 못하게 합니다.
 - **내장 인용이 자동으로 붙는다고 예상하면서 `Retrieve`를 선택하는 것.** `Retrieve`는 사용자 지정 파이프라인을 위해 원본 조각을 반환하는 반면, `RetrieveAndGenerate`는 인용과 이미지 출처가 붙은 답변을 생성합니다.
 - **버전 관리되는 Model Cards 대신 비공식 위키 문서를 쓰는 것.** 위키는 배포된 산출물과 어긋나게 됩니다. SageMaker Model Cards는 `intended_uses`, `risk_rating`, Clarify 또는 Model Monitor JSON 보고서, 주의 사항을 Model Registry의 변경 불가능한 버전에 직접 연결합니다.
@@ -115,7 +116,7 @@ print(response.output_text)
 ## 시험 핵심 포인트
 
 - SageMaker Model Card JSON 스키마의 여섯 개 섹션, 네 가지 `risk_rating` 열거형 값(`High`, `Medium`, `Low`, `Unknown`), PDF 내보내기, S3의 Clarify 또는 Model Monitor JSON 보고서 자동 파싱을 알아야 합니다.
-- 제공자별 워터마킹 동작을 대비해서 알아야 합니다. Nova Sonic 음성(기본으로 켜짐, 오디오만 해당하며 전사본은 제외), Anthropic Claude 텍스트(기본으로 켜짐, 4.5/4.6에서 기본값이 아닌 샘플링의 영향을 받음), OpenAI GPT 텍스트(기본으로 꺼짐, `bedrock-runtime`에서만 `x-openai-watermark: true`로 선택 가입)가 그 차이입니다.
+- 제공자별 워터마킹 동작을 대비해서 알아야 합니다. Nova Sonic 음성(기본으로 켜짐, 오디오만 해당하며 전사본은 제외), Anthropic Claude 텍스트(기본으로 켜짐, 4.5/4.6에서 기본값이 아닌 샘플링의 영향을 받음), OpenAI GPT 텍스트(기본으로 꺼짐, 두 엔드포인트의 Responses API에서 `x-openai-watermark: true`로 선택 활성화)가 그 차이입니다.
 - 지식 기반 검색 작업을 구분해야 합니다. `Retrieve`(원본 조각), `RetrieveAndGenerate`(조각과 이미지 인용이 포함된 전체 RAG), `GenerateQuery`(구조화된 저장소 쿼리 생성), `AgenticRetrieveStream`(트레이스 이벤트와 함께 반복적인 하위 질의 분해)입니다.
 - Bedrock의 휴먼 기반 모델 평가 작업을, 관리되는 작업 팀과 사용자 지정 프롬프트 데이터 세트를 모델 품질 평가에 도입하는 메커니즘으로 알아볼 수 있어야 합니다.
 

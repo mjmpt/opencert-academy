@@ -46,7 +46,7 @@ Gemini Enterprise Agent Platform で顧客サポートエージェントを公�
 
 オンライン評価と並行して KPI を追跡すると、品質を経営層向けのダッシュボードとして見える化できます。チームは、ビジネス KPI（タスク成功率、封じ込め率、顧客満足度）と、Cloud Observability で公開される技術 KPI（総セッション数、セッションあたりのターン数、入力トークンと出力トークンの使用量、レイテンシのパーセンタイル（p50、p95、p99）、エラー率、クォータ失敗）を組み合わせます。
 
-### フルスタックの可観測性、監査、Agent Platform Feature Store
+### フルスタックの可観測性、監査、Feature Store
 
 Cloud Observability は、Agent Platform、Agent Gateway、Model Armor にまたがるメトリクス、分散トレース、ログを一元化します。エージェントの Observability タブ内では、Overview、Evaluation、Models（モデルごとのレイテンシ、呼び出し数、クォータエラー）、Tools（ツールごとのレイテンシ、呼び出し回数、ツール未使用の頻度）、Usage（コンテナの CPU、メモリ、トークン）、生の Logs の専用ビューを確認できます。さらに、ステップごとの Traces と Topology の依存関係マップも利用できます。
 
@@ -56,11 +56,11 @@ Cloud Observability は、Agent Platform、Agent Gateway、Model Armor にまた
 | エージェント評価 | マルチターンのタスク、ツール、耐障害性をテストする | トレース、Exact Match、Task Success、Safety の判定 | ローカルでの反復とリリース前またはトレース評価 |
 | Online Monitors | 本番環境の品質ドリフトを自動で検出する | ハルシネーション、安全性、応答品質の時系列データ | スケジュールされたループ（通常 10 分ごと） |
 | Cloud Observability と監査 | 稼働状況、レイテンシ、コスト、セキュリティ監査を追跡する | p50/p95/p99 のレイテンシ、トークン、`is_agentic=true` のログ | インラインのゲートウェイでの適用。ほぼリアルタイムのログ |
-| Agent Platform Feature Store | RAG 向けに低レイテンシのベクトル埋め込みを提供する | BigQuery を基盤とする `FeatureOnlineStore` の類似度検索 | RAG Engine 向けのリアルタイムなオンライン検索 |
+| Feature Store | RAG 向けに低レイテンシのベクトル埋め込みを提供する | BigQuery を基盤とする `FeatureOnlineStore` の類似度検索 | RAG Engine 向けのリアルタイムなオンライン検索 |
 
 セキュリティとコンプライアンスの観点では、Gemini Enterprise Agent Platform は Cloud Logging に **デュアルアトリビューションロギング** を記録します。エージェントが利用者の代わりに動作するとき、監査ログと実行ログには、SPIFFE のエージェント ID と、操作を開始した人間の ID の両方が記録され、`is_agentic=true` のタグが付きます。チームは、ログを改ざん検知可能でロックされた Write-Once-Read-Many（WORM）ログバケット（1 日から 3,650 日までのエントリを保持）にルーティングするか、SIEM 分析のために Google SecOps、Pub/Sub、BigQuery にエクスポートできます。Agent Gateway と Model Armor のインラインの制御は、ポリシー違反をリアルタイムで同期的に遮断します。一方、**Agent Anomaly Detection** はセッションのテレメトリを非同期に評価し、Security Command Center に `AGENT_SESSION_ANOMALY` の検出結果を表示します。インシデントの対応中には、エージェントのランタイムを削除するか、リビジョンのトラフィックを別へ振り向けることで、即座の緊急停止として機能します。IAM と Unified Access Policy の拒否ルールが反映されるまでには、2 〜 7 分以上かかることがあるためです。
 
-最後に、規模が大きくなっても本番環境の RAG の応答を高速に保つには、**Agent Platform Feature Store** が重要です。`FeatureOnlineStore` としてプロビジョニングし、最適化されたオンラインサービングを有効にして、`FeatureView` 経由で BigQuery テーブルに接続すると、Feature Store は RAG Engine 向けのマネージドなベクトルデータベースとして機能します。大規模な文書コーパスに対して低レイテンシのベクトル類似度検索（`DOT_PRODUCT_DISTANCE` を使う近似最近傍探索）を実行し、VPC Service Controls と CMEK にも対応します。
+低レイテンシの検索を実現する選択肢の一つが **Feature Store** です。`FeatureOnlineStore` としてプロビジョニングし、最適化されたオンラインサービングを有効にして、`FeatureView` 経由で BigQuery テーブルに接続すると、Feature Store は RAG Engine 向けのマネージドなベクトルデータベースとして機能します。大規模な文書コーパスに対して低レイテンシのベクトル類似度検索（`DOT_PRODUCT_DISTANCE` を使う近似最近傍探索）を実行し、VPC Service Controls と CMEK にも対応します。
 
 ## 実際の仕組み
 
@@ -72,7 +72,7 @@ E コマースの運用チームは、ドリフトを止め、次に予定され
    * Tracks Safety, Hallucination rate, and Task Success KPIs in Cloud Monitoring.
    * Tools view flags rising p95 latency on the order-lookup tool.
 
-2. Retrieval Scaling (RAG Engine + Agent Platform Feature Store)
+2. Retrieval Scaling (RAG Engine + Feature Store)
    * Updated return-policy chunks and embeddings are stored in BigQuery.
    * FeatureOnlineStore serves approximate nearest neighbor search at low latency.
 
@@ -101,7 +101,7 @@ E コマースの運用チームは、ドリフトを止め、次に予定され
 - エージェント評価の 4 つのフェーズ（設計、実行、採点、改善）と、ユーザーシミュレーション、環境シミュレーション（HTTP 503 やレイテンシのスパイクの注入）、マルチターンの自動評価者などの機能を理解する。
 - Online Monitors が、サンプリングされたトレースを採点し、メトリクスを Cloud Monitoring にエクスポートすることで、本番環境の品質ドリフトを検出するスケジュールされた仕組みであると認識する。
 - Cloud Observability を運用 KPI（レイテンシのパーセンタイル、トークン使用量、エラー率、ツールごとのメトリクス）およびデュアルアトリビューションの監査ログ（`is_agentic=true`）と結び付ける。
-- Agent Platform Feature Store が、BigQuery を基盤とするマネージドのオンラインストアであり、大規模な RAG Engine 向けに低レイテンシのベクトル類似度検索を提供すると識別する。
+- Feature Store が、BigQuery を基盤とするマネージドのオンラインストアであり、大規模な RAG Engine 向けに低レイテンシのベクトル類似度検索を提供すると識別する。
 
 ## まとめ
 
@@ -109,4 +109,4 @@ E コマースの運用チームは、ドリフトを止め、次に予定され
 - エージェント評価では、参照ベースと参照フリーのメトリクスを使い、模擬ユーザーや障害を注入したツール環境とあわせて、マルチターンのトレースを採点します。
 - Online Monitors は、稼働中の OpenTelemetry トレースを定期的にサンプリングし、品質ドリフトを検出して、KPI を Cloud Logging と Cloud Monitoring に報告します。
 - Cloud Observability、デュアルアトリビューションロギング、ロックされた監査バケット、Security Command Center の異常検知によって、エンドツーエンドの運用とセキュリティの可視性が得られます。
-- Agent Platform Feature Store は、BigQuery で管理される埋め込みに対して、RAG Engine 向けの低レイテンシのオンラインベクトル検索を提供します。
+- Feature Store は、BigQuery で管理される埋め込みに対して、RAG Engine 向けの低レイテンシのオンラインベクトル検索を提供します。

@@ -20,6 +20,10 @@ sources:
     title: "IEEE 802.1AB, LLDP (IEEE)"
     checked: 2026-12-09
     expect: ["Station and Media Access Control Connectivity Discovery"]
+  - url: https://arubanetworking.hpe.com/techdocs/AOS-CX/10.16/HTML/fundamentals_8100-83xx-93xx-100xx/Content/Chp_Dev_disc/LLDP_cmds/sho-lld-nei-inf-10.htm
+    title: "show lldp neighbor-info (HPE AOS-CX Fundamentals Guide)"
+    checked: 2026-12-12
+    expect: ["show lldp neighbor-info"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -64,7 +68,7 @@ Learning walk on one switch (VLAN 20)
 Evidence commands:
  show mac-address-table
  show vlan
- show lldp neighbors
+ show lldp neighbor-info
  show spanning-tree
 ```
 

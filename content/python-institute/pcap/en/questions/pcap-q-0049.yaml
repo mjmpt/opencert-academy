@@ -24,11 +24,7 @@ sources:
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python documentation)"
     checked: 2026-12-08
-    expect: ["are alphabetic and there is"]
-  - url: https://docs.python.org/3/library/stdtypes.html
-    title: "Built-in Types (Python documentation)"
-    checked: 2026-12-08
-    expect: ["all characters in the string are digits"]
+    expect: ["are alphabetic and there is", "all characters in the string are digits"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

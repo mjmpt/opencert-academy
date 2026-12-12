@@ -54,7 +54,7 @@ Java evaluates the conditions from top to bottom. Once a condition is satisfied,
 
 Unlike `if-then-else`, which can test arbitrary boolean conditions and numeric ranges, a `switch` statement evaluates one expression and jumps directly to a matching `case` label among multiple possible execution paths.
 
-In Java 8, a `switch` expression may have one of these types:
+In Java 8, the selector expression of a `switch` statement may have one of these types:
 
 - Primitive types `byte`, `short`, `char`, and `int`
 - Wrapper classes `Byte`, `Short`, `Character`, and `Integer`
@@ -202,7 +202,7 @@ When `grade` is `'B'`, execution matches `case 'B':`, prints `"Pass "`, falls th
 - Trace `switch` statements with missing `break` statements, stacked `case` labels, and `default` positioned in the middle or at the end.
 - Identify which variable types compile in a `switch` (`byte`, `short`, `char`, `int`, their wrappers, `String`, and `enum`) versus which fail (`long`, `float`, `double`, `boolean`).
 - Predict output when an `if` or `else` omits curly braces `{}` and indents a second line underneath.
-- Verify that `else if` chains stop at the first `true` branch and spot `NullPointerException` when a `switch` expression is `null`.
+- Verify that `else if` chains stop at the first `true` branch and spot `NullPointerException` when a `switch` selector is `null`.
 
 ## Summary
 
@@ -210,4 +210,4 @@ When `grade` is `'B'`, execution matches `case 'B':`, prints `"Pass "`, falls th
 - Use `if-else` for ranges and boolean conditions, and `switch` when branching on a single discrete `int`, `char`, `byte`, `short`, `String`, `enum`, or supported wrapper value.
 - Statements in `switch` blocks fall through after a matching `case` until a `break`, `return`, or the end of the `switch` block is reached.
 - The `default` label catches any value not matched by a `case` label; ending the final block with `break` keeps future edits safer.
-- Guard `String`, wrapper, and `enum` switch expressions against `null` to prevent a `NullPointerException`.
+- Guard `String`, wrapper, and `enum` switch selectors against `null` to prevent a `NullPointerException`.

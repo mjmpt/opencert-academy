@@ -14,7 +14,7 @@ sources:
     expect: ["organization", "folders", "projects"]
   - url: https://cloud.google.com/billing/docs/how-to/budgets
     title: "Create, edit, or delete budgets and budget alerts (Cloud Billing documentation)"
-    checked: 2026-11-24
+    checked: 2026-12-12
     expect: ["threshold", "forecasted"]
   - url: https://cloud.google.com/docs/quotas/overview
     title: "Cloud Quotas overview (Google Cloud documentation)"
@@ -92,12 +92,13 @@ Benefits the exam names:
 | Tool | What it does | Example |
 |---|---|---|
 | Resource quotas | Limit how much of a resource a project can use; Google uses quotas to keep usage fair and reduce spikes, and you can lower them yourself | Cap GPUs in the sandbox project |
-| Budgets and threshold rules | Send alerts when actual or forecasted spend crosses a percentage of a budget | Alerts at 50%, 90% and 100% (the defaults when a budget is created) |
+| Alerts-only budgets and threshold rules | Notify when actual or forecasted spend crosses a percentage of a budget | Alerts at 50%, 90% and 100% (the defaults when a budget is created) |
+| Spend cap budgets (supported services only) | Limit project usage when a configured cap is reached | Reduce usage for supported services |
 | Cloud Billing reports | Show cost trends by project, service, SKU and label | Find the weekend VM spike |
 | Dynamic Workload Scheduler | Get scarce GPU and TPU capacity for a job, with Flex Start and Calendar modes | Schedule model training efficiently |
 | Spot VMs | Deeply discounted VMs that can be preempted | Batch jobs and tests that can restart |
 
-Budgets alert; they do not stop spending by themselves. To act automatically, teams connect budget notifications to automation, for example through Pub/Sub.
+Alerts-only budgets notify; they do not stop usage or billing. Spend cap budgets are a separate feature for supported services and limit project usage. For other automated responses, teams can connect budget notifications to Pub/Sub. Custom automation is separate from the budget and should not be treated as a guaranteed hard spending cap.
 
 ## How it works in practice
 
@@ -136,7 +137,7 @@ Alerts at 50% reach the data science lead mid-month. The team pauses a low-value
 ## Common pitfalls
 
 - **Assuming OpEx means automatically cheaper.** Unmanaged usage can cost more than the old datacenter.
-- **Expecting budgets to cap spend.** Budget alerts notify; quotas and automation limit.
+- **Treating an alerts-only budget as a spend cap.** Use a spend cap budget where supported, or use quotas and carefully designed automation for other limits.
 - **No owner per project.** Spend without an owner is spend nobody controls.
 - **Skipping labels.** Without labels, you cannot split cost by team or product.
 - **Using Spot VMs for work that cannot be interrupted.** They can be preempted at any time.
@@ -156,5 +157,5 @@ Alerts at 50% reach the data science lead mid-month. The team pauses a low-value
 - TCO compares all costs over time, not just hardware.
 - Give every project an owner and run regular cost reviews.
 - The hierarchy lets policies and access flow down and shows cost by folder and project.
-- Quotas limit, budgets alert, reports explain.
+- Quotas limit specific resources, alerts-only budgets notify, spend cap budgets limit usage for supported services, and reports explain.
 - Dynamic Workload Scheduler and Spot VMs make compute spend more efficient.

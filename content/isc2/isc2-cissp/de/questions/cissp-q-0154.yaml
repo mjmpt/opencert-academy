@@ -1,16 +1,16 @@
 id: cissp-q-0154
 exam: isc2-cissp
 lang: de
-scenario: "Ein Krankenhaus möchte verhindern, dass unbekannte Geräte, die an Netzwerkdosen angeschlossen werden, das klinische Netzwerk erreichen."
-question: "Welche Kontrolle eignet sich am besten?"
+scenario: "Ein Krankenhaus nutzt 802.1X und RADIUS. Ein externer Mitarbeiter authentifiziert sich erfolgreich. Der Switch weist seinem Laptop jedoch das klinische VLAN statt des VLANs für Externe zu."
+question: "Woran lässt sich prüfen, ob RADIUS das vorgesehene VLAN zurückgegeben hat?"
 options:
-  - { id: a, text: "Network Access Control (NAC) mit 802.1X-Authentifizierung" }
-  - { id: b, text: "Eine stärkere Perimeter-Firewall" }
-  - { id: c, text: "Ein IDS nur im Überwachungsmodus" }
-  - { id: d, text: "Längere DHCP-Leases" }
+  - { id: a, text: "Tunnelattribute in der Access-Accept-Nachricht" }
+  - { id: b, text: "Leasedauer in der DHCP-Antwort" }
+  - { id: c, text: "Quell-MAC-Adresse in der Switch-Tabelle" }
+  - { id: d, text: "Zielsubnetz in der Routingtabelle" }
 explanation:
-  correct: "NAC prüft die Identität und den Sicherheitszustand (Posture) eines Geräts vor der Gewährung des Netzwerkzugriffs und kann unbekannte Geräte in ein Gäste- oder Quarantäne-VLAN einordnen."
+  correct: "Prüfen Sie die VLAN-Zuweisung in Access-Accept, insbesondere Tunnel-Private-Group-ID. Vergleichen Sie sie mit dem VLAN am Switch."
   wrong:
-    b: "Das Problem betrifft interne Anschlüsse."
-    c: "Erkennt nur, blockiert aber nicht."
-    d: "Unrelevant."
+    b: "Die Leasedauer steuert die Adresserneuerung, nicht die Autorisierung."
+    c: "Der Eintrag zeigt, wo der Switch die Adresse gelernt hat. Die RADIUS-Entscheidung fehlt."
+    d: "Eine Route beschreibt die Weiterleitung nach der Zulassung und enthält keine Autorisierungsantwort."

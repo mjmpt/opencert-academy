@@ -149,7 +149,12 @@ func (lib *Library) Check() []Problem {
 		if len(srcs) == 0 {
 			add(path, "needs at least one source")
 		}
+		sourceURLs := make(map[string]bool, len(srcs))
 		for _, s := range srcs {
+			if sourceURLs[s.URL] {
+				add(path, "duplicate source URL %q, combine its expect phrases", s.URL)
+			}
+			sourceURLs[s.URL] = true
 			if msg := checkSourceURL(s.URL); msg != "" {
 				add(path, "source %q: %s", s.URL, msg)
 			}
@@ -257,9 +262,19 @@ func (lib *Library) Check() []Problem {
 			if !opts[a] {
 				add(q.Path, "answer %q is not an option", a)
 			}
+			if correct[a] {
+				add(q.Path, "duplicate answer %q", a)
+			}
 			correct[a] = true
 		}
-		if q.Explanation.Correct == "" {
+		for id := range q.Explanation.Wrong {
+			if !opts[id] {
+				add(q.Path, "wrong explanation for unknown option %q", id)
+			} else if correct[id] {
+				add(q.Path, "correct option %q also has a wrong explanation", id)
+			}
+		}
+		if strings.TrimSpace(q.Explanation.Correct) == "" {
 			add(q.Path, "missing explanation for the correct answer")
 		}
 		for id := range opts {

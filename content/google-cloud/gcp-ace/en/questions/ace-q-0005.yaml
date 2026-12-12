@@ -7,24 +7,28 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A team set a budget alert on a sandbox project, but spending continued past 100% over a weekend."
-question: "How can spending be stopped automatically when the budget is exceeded?"
+question: "How can the team trigger a custom response to an alerts-only budget notification?"
 options:
   - { id: a, text: "Set the budget threshold to 200%" }
-  - { id: b, text: "Remove all IAM roles" }
-  - { id: c, text: "Send budget notifications to Pub/Sub and trigger a function that disables billing or stops resources" }
-  - { id: d, text: "Delete the billing account" }
+  - { id: b, text: "Grant the billing viewer role to the project owner" }
+  - { id: c, text: "Send budget notifications to Pub/Sub to trigger a separate, custom cost-control action" }
+  - { id: d, text: "Export billing data to BigQuery for monthly reports" }
 answer: [c]
 explanation:
-  correct: "Budgets only notify; programmatic notifications through Pub/Sub can trigger automation that caps spending."
+  correct: "An alerts-only budget only notifies. Pub/Sub can trigger separate automation, but that automation is not a guaranteed spend cap. Use a spend cap budget when the service supports it."
   wrong:
-    a: "Budgets never stop spending on their own."
-    b: "Running resources keep billing."
-    d: "Affects every linked project."
+    a: "Raising the threshold delays the alert. It does not connect an action to it."
+    b: "Viewing billing data does not set up a notification handler."
+    d: "The export supports analysis. It does not subscribe to budget notifications."
 sources:
   - url: https://cloud.google.com/billing/docs/how-to/budgets
     title: "Create, edit, or delete budgets and budget alerts (Google Cloud)"
-    checked: 2026-11-22
+    checked: 2026-12-12
     expect: ["threshold"]
+  - url: https://cloud.google.com/billing/docs/how-to/notify
+    title: "Programmatic budget notifications (Google Cloud)"
+    checked: 2026-12-12
+    expect: ["Pub/Sub"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

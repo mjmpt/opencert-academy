@@ -24,11 +24,7 @@ sources:
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "4. More Control Flow Tools (Python tutorial)"
     checked: 2026-12-08
-    expect: ["Keyword Arguments"]
-  - url: https://docs.python.org/3/tutorial/controlflow.html
-    title: "4. More Control Flow Tools (Python tutorial)"
-    checked: 2026-12-08
-    expect: ["Arbitrary Argument Lists"]
+    expect: ["Keyword Arguments", "Arbitrary Argument Lists"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

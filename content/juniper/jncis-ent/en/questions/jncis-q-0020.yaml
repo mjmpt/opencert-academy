@@ -6,21 +6,25 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "Distribution switches are set to bridge-priority 4096 and access switches remain at the default. After commit, the root is still a closet switch with priority 8192."
-question: "What is the most likely cause?"
+scenario: "The change record says the distribution switches were set to bridge-priority 4096. Operational output still shows them at the default priority, while a closet switch at 8192 is root."
+question: "Which conclusion does the output support?"
 options:
-  - { id: a, text: "Priority values must be multiples of 4096 and 4096 was rejected everywhere" }
+  - { id: a, text: "The configured value of 4096 is outside the permitted range" }
   - { id: b, text: "Cost on access ports overrides bridge priority" }
   - { id: c, text: "Root ports elect the root bridge" }
-  - { id: d, text: "Another switch still advertises a lower bridge ID priority than 4096" }
+  - { id: d, text: "The intended distribution priority is not active" }
 answer: [d]
 explanation:
-  correct: "Root election compares bridge priority then MAC. A closet switch at 8192 beating intended 4096 distribution switches means the intended switches did not actually advertise 4096, or a lower ID exists elsewhere. Verify with the bridge view per switch."
+  correct: "Root election uses the lowest bridge ID, starting with priority. If the intended switches still report the default priority while the closet switch reports 8192, inspect the active configuration and commit status on the distribution switches. A configured value in a change record is not proof of operational state."
   wrong:
     a: "4096 is a valid increment; a commit would accept it."
     b: "Cost chooses root ports toward an already elected root, not the root itself."
     c: "Root ports follow election; they do not elect the root."
 sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-overview.html
+    title: "Spanning Tree Overview (Juniper Networks)"
+    checked: 2026-12-12
+    expect: ["bridge priority"]
   - url: https://www.juniper.net/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-configuring-rstp.html
     title: "Configuring RSTP (Juniper Networks)"
     checked: 2026-12-10

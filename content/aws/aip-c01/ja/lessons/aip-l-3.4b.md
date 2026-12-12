@@ -31,7 +31,7 @@ Amazon Bedrock の電子透かしは、AI が生成したコンテンツに埋�
 
 - **Amazon Nova Sonic の音声モデル。** Amazon Nova 2 Sonic と Amazon Nova 2.5 Sonic は、生成されたすべての音声に、デフォルトで聞き取れない電子透かしを埋め込みます。これは無効にできません。レスポンスで返されるテキストの書き起こしには電子透かしは入りません。音声ファイルの電子透かしを確認するには、AWS アカウントチームに問い合わせてください。
 - **Anthropic Claude のテキストモデル。** サポートされている Claude モデル（Fable 5 から 5.2、Mythos 5 から 5.2、Haiku 4.5 と 5.5、Opus 4.5 から 5.5、Sonnet 4.5 から 5.5 を含む）は、デフォルトでテキストの電子透かしを埋め込みます。これは無効にできず、リクエストの変更も不要で、API のレスポンス形式も変わりません。ただし、Claude 4.5 および 4.6 のモデルでは、`temperature`、`top_p`、`top_k` をデフォルト以外の値に設定すると、出力が電子透かしを確実に保持しなくなります。対象となる組織は、Anthropic に検出へのアクセスを申請できます。
-- **OpenAI GPT のテキストモデル。** サポートされている GPT-5.6 と GPT-6 のモデルでは、電子透かしはデフォルトでオフです。有効にするには、`bedrock-runtime` エンドポイントに送信する Responses API のリクエストに HTTP ヘッダー `x-openai-watermark: true` を含めます。OpenAI の電子透かしは `bedrock-mantle` では利用できず、AWS GovCloud（US）リージョンでも利用できません。また、そのリージョンでサポートされていないモデル（GPT-6 Astra や GPT-6.1 Sol など）に対して Ultrafast の `service_tier` を指定すると、HTTP 400 で拒否されます。`True` や `1` のような無効なヘッダー値を送信したり、ヘッダーを重複させたりすると、生成の前に HTTP 400 エラーが返されます。
+- **OpenAI GPT のテキストモデル。** サポートされている GPT-5.6 と GPT-6 のモデルでは、電子透かしはデフォルトでオフです。有効にするには、Responses API では、`bedrock-runtime` または `bedrock-mantle` エンドポイントに送信するリクエストに HTTP ヘッダー `x-openai-watermark: true` を含めます。`bedrock-runtime` の Converse と InvokeModel でもこのヘッダーを使えます。OpenAI の電子透かしは AWS GovCloud（US）リージョンでは利用できません。また、そのリージョンでサポートされていないモデル（GPT-6 Astra や GPT-6.1 Sol など）に対して Ultrafast の `service_tier` を指定すると、HTTP 400 で拒否されます。`True` や `1` のような無効なヘッダー値を送信したり、ヘッダーを重複させたりすると、`false` またはヘッダーなしでは電子透かしはオフのままです。`True` や `1` のような値、または重複ヘッダーでは、生成の前に HTTP 400 エラーが返されます。
 
 アーキテクトは、電子透かしの厳格な制約をコンプライアンスチームに伝える必要があります。電子透かしは目に見えるラベルやユーザーへの通知ではありません。検出は確率的であり（特に短いテキストでは信頼性が低く、見逃しと誤検出の両方が起こり得ます）、編集、言い換え、翻訳、圧縮、トリミングによって信号が弱まったり消えたりすることがあります。電子透かしがないからといって人間が書いたことは証明されず、電子透かしが検出されたからといって誰が生成したか、誰かが編集したかどうか、内容が正確かどうかは証明されません。
 
@@ -52,13 +52,14 @@ Amazon Bedrock の電子透かしは、AI が生成したコンテンツに埋�
 
 ## 実際の仕組み
 
-検証可能なガバナンスの成果物と、`bedrock-runtime` 上の任意の OpenAI テキストの電子透かし機能を併用するアプリケーションを構築する場合は、バージョン管理されたモデルカードの JSON ペイロード（SageMaker Model Registry 用）を維持し、OpenAI クライアントを正確な `x-openai-watermark` ヘッダーで構成します。次の Python スクリプトは、`SageMakerModelCardSchema` に一致する有効なモデルカードの辞書を構築し、`bedrock-runtime` 向けに文書化された Responses API のクライアント設定を示します。
+検証可能なガバナンスの成果物と、`bedrock-runtime` または `bedrock-mantle` 上の任意の OpenAI テキストの電子透かし機能を併用するアプリケーションを構築する場合は、バージョン管理されたモデルカードの JSON ペイロード（SageMaker Model Registry 用）を維持し、OpenAI クライアントを正確な `x-openai-watermark` ヘッダーで構成します。次の Python スクリプトは、`SageMakerModelCardSchema` に一致する有効なモデルカードの辞書を構築し、両方のエンドポイント向けに文書化された Responses API のクライアント設定を示します。
 
 ```python
 import json
 from openai import OpenAI
 
-MODEL_ID = "us.openai.gpt-5.6-sol"
+# For bedrock-mantle, use /openai/v1 and model ID openai.gpt-5.6-sol.
+MODEL_ID = "us.openai.gpt-5.6-sol"  # bedrock-runtime
 
 model_card_content = {
     "model_overview": {
@@ -83,7 +84,7 @@ model_card_content = {
 print("Serialized Model Card JSON:")
 print(json.dumps(model_card_content, indent=2))
 
-# Requires OPENAI_BASE_URL (bedrock-runtime endpoint) and OPENAI_API_KEY in environment
+# Requires OPENAI_BASE_URL (bedrock-runtime or bedrock-mantle endpoint) and OPENAI_API_KEY in environment
 client = OpenAI(default_headers={"x-openai-watermark": "true"})
 response = client.responses.create(
     model=MODEL_ID,
@@ -99,7 +100,7 @@ print(response.output_text)
 | 仕組み | 生成される成果物または信号 | 適用範囲とエンドポイント | 主な制約 |
 |---|---|---|---|
 | SageMaker Model Cards | バージョン管理された JSON の記録と PDF エクスポート | SageMaker AI と Model Registry | 承認の更新以外の編集は新しいバージョンを作成します |
-| Bedrock のテキストと音声の電子透かし | 知覚できないトークンのパターンまたは音声信号 | `bedrock-runtime`（プロバイダーにより異なります） | 確率的であり、編集や短いテキストによって弱まります |
+| Bedrock のテキストと音声の電子透かし | 知覚できないトークンのパターンまたは音声信号 | OpenAI Responses API は `bedrock-runtime` と `bedrock-mantle`（プロバイダーにより異なります） | 確率的であり、編集や短いテキストによって弱まります |
 | Knowledge Bases の `RetrieveAndGenerate` | チャンクと画像の引用を伴う根拠のある回答 | Amazon Bedrock Knowledge Bases | チャンクの品質と検索の関連性に依存します |
 | Knowledge Bases の `AgenticRetrieveStream` | 重複を除いたチャンクとサブクエリのトレースイベント | Amazon Bedrock Knowledge Bases | 最終的な回答ではなく、取得された根拠とトレースを返します |
 | Bedrock の人による評価ジョブ | ドメインの専門家による評価結果 | Amazon Bedrock のモデル評価 | カスタムのプロンプトデータセットと管理されたワークチームが必要です |
@@ -107,7 +108,7 @@ print(response.output_text)
 ## よくある落とし穴
 
 - **電子透かしを目に見える開示や著作の証明とみなすこと。** 電子透かしは目に見える通知ではなく、確率的で知覚できない信号です。編集、言い換え、短い応答によって消えることがあり、電子透かしがないことは人が作成したことを決して証明しません。
-- **`x-openai-watermark` を `bedrock-mantle` に送信したり、無効な値を指定したりすること。** OpenAI の電子透かしは、商用リージョンの `bedrock-runtime` でのみ動作し、小文字の正確な `"true"` または `"false"` が必要です。`"True"`、`"1"` のような値や `bedrock-mantle` へのリクエストは失敗するか、サポートされていません。また、Ultrafast 階層は、対象外のモデルでは HTTP 400 で失敗します。
+- **ヘッダー値の誤り。** `x-openai-watermark` は 1 回だけ指定します。有効にするには `true`、無効にするには `false` を使います。どちらの Responses API エンドポイントでも、重複したヘッダーや `True`、`1` は HTTP 400 の原因になります。
 - **電子透かしが重要な場合に、Claude 4.5 または 4.6 のモデルでデフォルトのサンプリングパラメーターを変更すること。** これらのモデルでは、デフォルト以外の `temperature`、`top_p`、`top_k` の値によって、電子透かしを確実に埋め込めなくなります。
 - **自動的に組み込みの引用が得られると期待して `Retrieve` を選ぶこと。** `Retrieve` は、カスタムのパイプライン向けに生の情報源のチャンクを返します。一方、`RetrieveAndGenerate` は、チャンクと画像の情報源の帰属が付いた回答を生成します。
 - **バージョン管理されたモデルカードではなく、非公式の Wiki に文書を書くこと。** Wiki は、デプロイされた成果物から乖離していきます。SageMaker Model Cards は、`intended_uses`、`risk_rating`、Clarify や Model Monitor の JSON レポート、注意事項を、Model Registry の不変のバージョンに直接紐付けます。
@@ -115,7 +116,7 @@ print(response.output_text)
 ## 試験のポイント
 
 - SageMaker Model Cards の JSON スキーマの 6 つのセクション、`risk_rating` の 4 つの列挙値（`High`、`Medium`、`Low`、`Unknown`）、PDF エクスポート、S3 からの Clarify や Model Monitor の JSON レポートの自動解析を把握してください。
-- プロバイダーごとの電子透かしの挙動を比較してください。Nova Sonic の音声（デフォルトでオン、音声のみで、書き起こしには入らない）、Anthropic Claude のテキスト（デフォルトでオン、4.5/4.6 でデフォルト以外のサンプリングの影響を受ける）、OpenAI GPT のテキスト（デフォルトでオフ、`bedrock-runtime` でのみ `x-openai-watermark: true` によってオプトインする）です。
+- プロバイダーごとの電子透かしの挙動を比較してください。Nova Sonic の音声（デフォルトでオン、音声のみで、書き起こしには入らない）、Anthropic Claude のテキスト（デフォルトでオン、4.5/4.6 でデフォルト以外のサンプリングの影響を受ける）、OpenAI GPT のテキスト（デフォルトでオフ、両エンドポイントの Responses API で `x-openai-watermark: true` によってオプトインする）です。
 - ナレッジベースの検索オペレーションを区別してください。`Retrieve`（生のチャンク）、`RetrieveAndGenerate`（チャンクと画像の引用を伴う完全な RAG）、`GenerateQuery`（構造化ストアのクエリ生成）、`AgenticRetrieveStream`（トレースイベントを伴う反復的なサブクエリの分解）です。
 - Bedrock の人によるモデル評価ジョブを、管理されたワークチームとカスタムのプロンプトデータセットをモデル品質の評価に取り入れるための仕組みとして認識してください。
 

@@ -1,16 +1,16 @@
 id: cissp-q-0155
 exam: isc2-cissp
 lang: es
-scenario: "Dos oficinas necesitan una conexión cifrada a través de Internet que proteja todo el tráfico IP entre sus redes."
-question: "¿Qué opción encaja?"
+scenario: "Dos pasarelas usan IPsec en modo túnel con cifrado ESP. Una nueva subred de una sucursal llega a la sede, pero sus paquetes cruzan la WAN en claro. La subred anterior sigue usando el túnel."
+question: "¿Qué debe revisar primero el ingeniero?"
 options:
-  - { id: a, text: "TLS en un único servidor web" }
-  - { id: b, text: "SSH a un único router" }
-  - { id: c, text: "Una VPN IPsec sitio a sitio en modo túnel" }
-  - { id: d, text: "SNMPv1" }
+  - { id: a, text: "Si la clave de ESP es lo bastante larga" }
+  - { id: b, text: "Si las pasarelas tienen el mismo nombre de host" }
+  - { id: c, text: "Si la política de protección incluye la nueva subred" }
+  - { id: d, text: "Si el túnel usa claves de menor duración" }
 explanation:
-  correct: "El modo túnel de IPsec cifra paquetes IP completos entre pasarelas, así que todas las aplicaciones entre los dos sitios quedan protegidas."
+  correct: "La política de IPsec determina qué tráfico se protege, pasa sin protección o se descarta. Revise los selectores de subred y las excepciones. El túnel solo cifra los paquetes seleccionados."
   wrong:
-    a: "Protege una sola aplicación."
-    b: "Es acceso de administración, no tráfico entre sedes."
-    d: "Es de monitorización, no de cifrado."
+    a: "Una clave más larga no protege el tráfico que queda fuera del túnel."
+    b: "Los nombres pueden diferir y no determinan la subred protegida."
+    d: "La duración determina cuándo se renuevan las claves, no qué paquetes entran en el túnel."

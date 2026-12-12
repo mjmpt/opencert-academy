@@ -6,21 +6,29 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "Two offices need an encrypted connection across the internet that protects all IP traffic between their networks."
-question: "Which option fits?"
+scenario: "Two gateways use IPsec tunnel mode with ESP encryption. A new branch subnet can reach headquarters, but its packets cross the WAN in cleartext. The original subnet still uses the tunnel."
+question: "What should the engineer check first?"
 options:
-  - { id: a, text: "TLS on one web server" }
-  - { id: b, text: "SSH to one router" }
-  - { id: c, text: "An IPsec site-to-site VPN in tunnel mode" }
-  - { id: d, text: "SNMPv1" }
+  - { id: a, text: "Whether the ESP encryption key is long enough" }
+  - { id: b, text: "Whether the gateways have matching hostnames" }
+  - { id: c, text: "Whether the protection policy selects the new subnet" }
+  - { id: d, text: "Whether the tunnel uses a shorter key lifetime" }
 answer: [c]
 explanation:
-  correct: "IPsec tunnel mode encrypts whole IP packets between gateways, so every application between the sites is protected."
+  correct: "IPsec policy selects traffic for protection, bypass or discard. Check the subnet selectors and any bypass rule. Encryption applies only to packets selected for the tunnel."
   wrong:
-    a: "Protects one application only."
-    b: "Management access, not site traffic."
-    d: "Monitoring, not encryption."
+    a: "A longer key cannot protect traffic that never enters the tunnel."
+    b: "The hostnames need not match and do not determine which subnet is protected."
+    d: "A shorter lifetime changes when keys are replaced, not which packets enter the tunnel."
 sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4301.html
+    title: "RFC 4301, Security Architecture for the Internet Protocol (IETF)"
+    checked: 2026-12-12
+    expect: ["selectors"]
+  - url: https://www.rfc-editor.org/rfc/rfc4303.html
+    title: "RFC 4303, IP Encapsulating Security Payload (IETF)"
+    checked: 2026-12-12
+    expect: ["inner IP header"]
   - url: https://csrc.nist.gov/pubs/sp/800/77/r1/final
     title: "SP 800-77 Rev. 1, Guide to IPsec VPNs (NIST)"
     checked: 2026-11-26

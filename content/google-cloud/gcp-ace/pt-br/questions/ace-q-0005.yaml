@@ -2,15 +2,15 @@ id: ace-q-0005
 exam: gcp-ace
 lang: pt-br
 scenario: "Uma equipe configurou um alerta de orçamento em um projeto sandbox, mas o gasto passou de 100% durante um fim de semana."
-question: "Como parar o gasto automaticamente quando o orçamento for ultrapassado?"
+question: "Como a equipe pode acionar uma resposta personalizada ao receber uma notificação de um orçamento apenas de alertas?"
 options:
   - { id: a, text: "Definir o limite do orçamento em 200%" }
-  - { id: b, text: "Remover todos os papéis do IAM" }
-  - { id: c, text: "Enviar as notificações do orçamento ao Pub/Sub e disparar uma função que desativa o faturamento ou para os recursos" }
-  - { id: d, text: "Excluir a conta de faturamento" }
+  - { id: b, text: "Conceder ao proprietário do projeto o papel de visualizador da conta de faturamento" }
+  - { id: c, text: "Enviar notificações do orçamento ao Pub/Sub para acionar uma ação separada de controle de custos" }
+  - { id: d, text: "Exportar dados de faturamento para o BigQuery para relatórios mensais" }
 explanation:
-  correct: "Orçamentos só notificam; notificações programáticas pelo Pub/Sub podem disparar uma automação que limita o gasto."
+  correct: "Um orçamento apenas de alertas só notifica. O Pub/Sub pode acionar uma automação separada, mas ela não garante um limite rígido de gastos. Use um orçamento com limite de gastos quando o serviço for compatível."
   wrong:
-    a: "Orçamentos nunca param o gasto sozinhos."
-    b: "Recursos ligados continuam cobrando."
-    d: "Afeta todos os projetos vinculados."
+    a: "Aumentar o limite atrasa o alerta. Isso não configura uma ação em resposta à notificação."
+    b: "A permissão de leitura não configura um processo para tratar as notificações."
+    d: "A exportação permite analisar gastos, mas não cria uma assinatura das notificações de orçamento."
