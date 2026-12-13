@@ -44,12 +44,12 @@ sh scan.sh                       # everything CI runs
 
 ## Publishing the site after content changes
 
-Both the browser edition on GitHub Pages and the desktop app packages on GitHub Releases are built from `main`. They run automatically on every push to `main` that changes `content/`, `data/`, `app/` or the workflow files, covering the static site (`pages` workflow) and all supported desktop OS and CPU targets (`windows/amd64`, `windows/arm64`, `darwin/arm64`, `darwin/amd64`, `linux/amd64`, `linux/arm64` via `app/deploy/desktop.sh`). No token is needed. For every commit that adds or changes lessons, questions, intros or templates:
+The **pages** workflow publishes the site on pushes to `main` that change `content/`, `data/`, `app/` or `.github/workflows/pages.yml`.
 
 1. Run the checks above, plus `go run ./cmd/oca check -links` when the network is available.
 2. Push to `main`.
-3. Wait for the **pages** run and the desktop release run for that commit to finish with a green check (Actions tab, or `https://api.github.com/repos/mjmpt/opencert-academy/actions/runs/<id>`, which needs no token).
-4. Open one new lesson page on the live site (`/<lang>/exams/<exam>/lessons/<id>/`) and confirm the text changed, and confirm the updated desktop archives and `SHA256SUMS` are on the [releases page](https://github.com/mjmpt/opencert-academy/releases).
+3. Check that CI and **pages** pass for that commit in the Actions tab.
+4. Open a changed page on the live site and confirm the update.
 
 Manual runs (Run workflow, branch `main`) are still possible if a run must be repeated.
 

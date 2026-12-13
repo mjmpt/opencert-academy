@@ -19,11 +19,11 @@
     </p>
     <p data-load-out aria-live="polite"></p>
   </section>
-  {{if .Repo}}<section class="box">
-    <h2>{{.T "static.app_h"}}</h2>
-    <p>{{.T "static.app_p"}}</p>
-    <p><a class="textlink" href="{{.Repo}}#desktop-app" rel="noopener noreferrer" target="_blank">{{.T "static.app_link"}} {{template "icon" "arrow"}}</a></p>
-  </section>{{end}}
+  <section class="box">
+    <h2>{{.T "home.trust_off_h"}}</h2>
+    <p>{{.T "home.trust_off_p"}}</p>
+    <p><a class="textlink" href="{{.L "/"}}#catalog">{{.T "home.catalog"}} {{template "icon" "arrow"}}</a></p>
+  </section>
   <section class="box">
     <h2>{{.T "static.clear_h"}}</h2>
     <p>{{.T "static.clear_p"}}</p>

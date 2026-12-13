@@ -1,6 +1,6 @@
 # OpenCert Academy
 
-Free training for real IT certifications, in the languages people actually take the exams in. Open it in your browser, install it if you like, and keep studying offline.
+Free training for real IT certifications, in the languages people actually take the exams in. Study in your browser and save courses for offline use.
 
 **Start here: https://opencertacademy.org/**
 
@@ -15,8 +15,8 @@ Certification prep is expensive, and most of it is English only. A help desk tec
 OpenCert Academy aims to be the honest, free option:
 
 - **Free to learn.** Lessons, checkpoint quizzes and timed practice exams cost nothing.
-- **Private, no account.** Progress stays on your own device: in your browser, or in a local profile of the desktop app. No sign-in, no email, no cloud, no tracking.
-- **Works offline.** Save a course in the browser and study it with no connection, or use the desktop app.
+- **Private, no account.** Progress stays in your browser. No sign-in, no email, no cloud, no tracking.
+- **Works offline.** Save a course in the browser and study it without a connection.
 - **Vendor languages.** Each course is offered in the languages the vendor offers that exam in, so a learner studies in the same language they will sit the test in.
 - **Traceable content.** Every item names an exam objective ID and at least one official documentation URL. A link checker fetches those URLs and confirms the expected phrases are still there.
 
@@ -26,56 +26,14 @@ Open **https://opencertacademy.org/** in any current browser (Chrome, Edge, Fire
 
 - **Your progress stays in your browser.** Lessons you mark as done and your practice results are stored on your device (browser storage), never sent anywhere. The site asks the browser to keep this storage permanently.
 - **Keep a backup file.** On **My progress**, save your progress to a small file and load it back on another browser or computer. The site reminds you every week if you have not saved, and warns you when the browser may not keep your data (private windows, storage turned off, low space). Clearing your browser data removes the progress, so keep the file.
-- **Study offline.** On a course page, choose **Save this course for offline use**. The lessons and practice exam of that course then open with no connection. Browsers that support it can also install the site as an app (Install in the address bar, or Add to Home Screen on a phone).
-- **Practice exams run in the browser**, with the same question selection and scoring as the desktop app.
 
-## Desktop app
+### Save a course for offline study
 
-Prefer a program on your computer, with progress in a file you control? Download the package for your system from the [releases page](https://github.com/mjmpt/opencert-academy/releases), unpack it anywhere and start it:
+1. While online, open the course in your preferred language and choose **Save this course for offline use**.
+2. Wait for the confirmation, then bookmark the course page.
+3. Open that bookmark in the same browser on the same device to read lessons and take practice exams offline.
 
-| System | Start |
-|---|---|
-| Windows (x64, Arm) | double-click `OpenCertAcademy.exe` |
-| macOS (Apple silicon, Intel) | double-click `Start OpenCert Academy.command` |
-| Linux (x64, Arm) | run `./start.sh` |
-
-Your browser opens the site at `http://127.0.0.1:8642/`. Create a profile (just a name) and start studying. Several people can share one computer, each with their own profile.
-
-- The program listens only on 127.0.0.1, so other computers cannot reach it. It also refuses requests addressed to any other host name, and every change needs a same-origin CSRF token, so web pages you visit cannot read your progress or change it.
-- It makes no network calls of its own: no telemetry, no sign-in service, no update check.
-- Progress lives in one SQLite file in your user folder (`%APPDATA%\OpenCertAcademy`, `~/Library/Application Support/OpenCertAcademy` or `~/.config/OpenCertAcademy`). Copy that folder to back up or move your progress. `-data <folder>` keeps it somewhere else, for example on a USB stick.
-- The packages are not code-signed yet, so Windows SmartScreen and macOS Gatekeeper warn on first start. `README.txt` in each package explains the steps. Each release lists SHA-256 checksums.
-
-### Run it from the source code
-
-No package needed: with the full code and Go you get the same offline app. You need [Go 1.27.5 or newer](https://go.dev/dl/) and space for the checkout, Go modules and build cache. Get the code with `git clone https://github.com/mjmpt/opencert-academy.git`, or use **Code > Download ZIP** on this page and unpack it.
-
-**Windows.** Install Go with the `.msi` from go.dev. Open PowerShell in the project folder and run:
-
-```
-cd app
-go run ./cmd/oca local
-```
-
-If Windows blocks the program it just built ("An Application Control policy has blocked this file", which Smart App Control does to unsigned programs), run the same commands inside WSL (`wsl --install`, then install Go for Linux there).
-
-**macOS.** Install Go with the `.pkg` from go.dev, or `brew install go`. In Terminal:
-
-```
-cd opencert-academy/app
-go run ./cmd/oca local
-```
-
-**Linux.** Install Go from go.dev (distribution packages are often older than 1.27). In a terminal:
-
-```
-cd opencert-academy/app
-go run ./cmd/oca local
-```
-
-The first run downloads the Go dependencies and builds the program, which takes a minute. Then your default browser opens `http://127.0.0.1:8642/`. Keep the terminal open while you study and press Ctrl+C to stop. Your progress is saved in the same user folder as the packaged app, so it survives updates of the code (`git pull`).
-
-To build a program you can keep and start without Go: `go build -o oca ./cmd/oca` (on Windows `-o oca.exe`), then run `./oca` from the `app` folder.
+Clearing site data removes saved courses and progress. A progress backup restores your study record. Save the courses again while online to restore the lessons and practice exams.
 
 ## What is in the repository today
 
@@ -123,7 +81,7 @@ Each English lesson follows one depth standard (`docs/content-depth.md`): a real
 
 - **Practice exams** weighted by the vendor's published domain percentages, with a learning mode (check each answer, read why the others are wrong) and an exam mode (timer, flags, question map). Questions the learner saw recently go to the back of the queue.
 - **One question per screen** with keyboard controls, and answers kept if the tab closes.
-- **Progress tracking**: lessons done, a "pick up where you left off" link, simulation history with domain scores, a backup file (browser) or data export (desktop app).
+- **Progress tracking**: lessons done, a "pick up where you left off" link, simulation history with domain scores, a progress backup file.
 - **Certification paths** by level and role, with adjacent skills.
 - **Cobalt Studio interface**: product-first course catalog with live search (`/` shortcut) and vendor filter tabs, light and dark themes, one-click copy on lesson code blocks, mobile layout, and full right-to-left support.
 
@@ -144,27 +102,25 @@ Reviewers and native speakers are very welcome: see [CONTRIBUTING.md](CONTRIBUTI
 
 ## How it is built
 
-- **Go**, one binary, server-rendered HTML, no client framework. SQLite (pure Go driver, no cgo), so one build script produces every desktop package.
+- **Go** renders HTML from templates without a client framework.
 - **Browser edition**: `oca static` renders every page through the same templates into plain files, with the question banks as JSON, a service worker for offline use and a small script (`static.js`) that keeps progress in the browser. The `pages` workflow builds it and publishes it to GitHub Pages on push to `main`.
 - Strict security headers (CSP without `unsafe-inline`), CSRF tokens, rate limits, parameterized SQL only.
 - `app/scan.sh` runs gofmt, vet, all tests, the style lint, the content rules, govulncheck and gosec. CI runs the same script.
 - Content lives as Markdown and YAML under `content/<vendor>/<exam>/<lang>/`, exam facts under `data/`. Exam facts (languages, question counts, time limits, passing scores) are recorded only after they are checked on the vendor's own page, with the URL and the date.
 - The same binary can also run as a hosted site (`oca serve`) with accounts, two-step sign-in, a consent ledger and retention jobs. Deploy files and runbooks are in `app/deploy/` and `docs/`. A hosted version is not the current focus.
 
-Run it from source (Linux, macOS or WSL, Go 1.27.5 or newer):
+Build and check the site with Go 1.27.5 or newer.
 
 ```
 cd app
-go run ./cmd/oca local          # offline edition, opens http://127.0.0.1:8642/
 go run ./cmd/oca static -out ../_site -base ""   # browser edition
 go run ./cmd/oca check          # content rules
 sh scan.sh                      # full check, same as CI
-sh deploy/desktop.sh            # build the six desktop packages into app/dist/desktop/
 ```
 
 ## Status
 
-Preview. The application, the content, the browser edition and the offline packages work; expert review of the content is in progress. Contributions from certified professionals, especially reviewers and native speakers, are welcome.
+Preview. Expert review of the content is in progress. Contributions from certified professionals, especially reviewers and native speakers, are welcome.
 
 ## Rules the content follows
 
