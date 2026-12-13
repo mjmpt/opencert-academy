@@ -1,0 +1,18 @@
+---
+id: cka-q-0030
+exam: cka
+lang: zh-hans
+scenario: "创建名为 app-config 的 ConfigMap 时，需要添加一个 literal key。"
+question: "输入用于设置 LOG_LEVEL=INFO 的 kubectl create configmap literal flag：____"
+options:
+  - { id: a, text: "--set LOG_LEVEL=INFO" }
+  - { id: b, text: "--from-file=LOG_LEVEL=INFO" }
+  - { id: c, text: "--from-literal=LOG_LEVEL=INFO" }
+  - { id: d, text: "--literal LOG_LEVEL INFO" }
+explanation:
+  correct: "create configmap 使用 --from-literal=KEY=VALUE，直接设置 literal key 和 value。"
+  wrong:
+    a: "--set 不是这里的 create configmap flag。"
+    b: "--from-file 接收 file path，并将文件名作为 key。"
+    d: "这个命令格式中 key 与 value 的分隔方式不正确。"
+---

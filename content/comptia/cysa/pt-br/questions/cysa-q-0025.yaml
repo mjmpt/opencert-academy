@@ -1,0 +1,20 @@
+id: cysa-q-0025
+exam: cysa
+lang: pt-br
+scenario: 'A equipe consegue corrigir um item nesta semana. A: CVSS 9.8 em um servidor de teste isolado. B: CVSS 7.5 na VPN exposta à internet e listada no catálogo CISA KEV. C: CVSS 8.1 em uma biblioteca interna com EPSS de 0.02.'
+question: Qual item deve ser corrigido primeiro?
+options:
+- id: a
+  text: A, porque tem a maior pontuação CVSS
+- id: b
+  text: B, porque está exposto à internet e há exploração conhecida
+- id: c
+  text: C, porque está em uma biblioteca usada por muitos aplicativos
+- id: d
+  text: Nenhum até a próxima janela trimestral
+explanation:
+  correct: A exposição e as evidências de exploração ativa têm mais peso que uma pontuação base maior. A listagem no KEV, junto com a exposição à internet, torna B a prioridade mais urgente.
+  wrong:
+    a: O servidor está isolado e não há relato de exploração.
+    c: O EPSS baixo indica que a exploração em breve é improvável.
+    d: Exploração conhecida em um sistema exposto exige ação rápida.

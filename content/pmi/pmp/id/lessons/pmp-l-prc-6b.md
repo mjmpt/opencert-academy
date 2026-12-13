@@ -54,7 +54,7 @@ finance committee pack (extract, month 18)
 PV 100000, EV 85000, AC 95000, BAC 400000
 CV -10000 (85000-95000), SV -15000 (85000-100000)
 CPI 85000/95000 = 0.895, SPI 85000/100000 = 0.850
-EAC 400000/0.895 = 447059, ETC 352059, VAC -47059
+EAC 400000/(85000/95000) ≈ 447059, ETC 352059, VAC -47059
 decision requested: release contingency for ground risk, committee decision on residual
 ```
 

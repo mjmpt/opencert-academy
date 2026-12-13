@@ -1,0 +1,18 @@
+---
+id: cka-q-0071
+exam: cka
+lang: ja
+scenario: "PVCがPendingのままで、eventにはprovisioner parameterのerrorが記録されています。"
+question: "修正が必要な可能性が高いStorageClass fieldはどれですか。"
+options:
+  - { id: a, text: "allowVolumeExpansion flag" }
+  - { id: b, text: "metadata namespace field" }
+  - { id: c, text: "reclaimPolicy値" }
+  - { id: d, text: "CSI driverへ渡すparameters" }
+explanation:
+  correct: "provisioner eventがdriver parameterの不備を示す場合、driver optionを指定するparameters mapを確認します。"
+  wrong:
+    a: "expansion flagはresizeを制御し、初回作成には関係しません。"
+    b: "StorageClassはcluster scopeのobjectで、namespace fieldはありません。"
+    c: "reclaim policyはclaim削除後に作用し、provisioning時の設定ではありません。"
+---

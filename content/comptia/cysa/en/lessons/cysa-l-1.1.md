@@ -8,6 +8,10 @@ title: "System and network architecture for security operations"
 summary: "How logging, operating systems, cloud and container platforms, identity, encryption and segmentation shape what an analyst can see and stop."
 origin: ai-draft
 sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "Guide to Computer Security Log Management (NIST SP 800-92)"
+    checked: 2026-12-13
+    expect: ["Guide to Computer Security Log Management"]
   - url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
     title: "SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)"
     checked: 2026-11-23
@@ -28,7 +32,7 @@ status: draft
 
 ## Scenario
 
-A payroll fraud ticket lands on your desk. Someone changed the bank details of 14 employees on a Friday night. The HR application says the change came from a manager account. The VPN gateway shows that account logged in from Lisbon at 21:58. The domain controller shows the same account authenticating from the office at 21:55. Your analyst colleague says the logs prove nothing, because the application server clock is seven minutes ahead of the others. You have three log sources, three time zones in the exports, and a manager who wants a timeline by Monday. This lesson is about the plumbing that makes that timeline possible: where logs come from, how they are collected, and what makes them trustworthy.
+A payroll fraud ticket lands on your desk. Someone changed the bank details of 14 employees on a Friday night. The HR application says the change came from a manager account. The VPN gateway shows that account logged in from Lisbon at 21:58. The domain controller shows the same account authenticating from the office at 21:55. Your analyst colleague says the logs prove nothing, because the application server clock is seven minutes ahead of the others. You have three log sources, one clock running fast, and a manager who wants a timeline by Monday. This lesson is about the plumbing that makes that timeline possible: where logs come from, how they are collected, and what makes them trustworthy.
 
 ## What you need to know
 
@@ -77,7 +81,7 @@ Correlation needs two things in every event: an accurate timestamp and a stable 
 
 Back to the payroll case. You build the timeline in four moves.
 
-**1. Normalize time.** Query each source and convert to UTC. The VPN export uses UTC, the domain controller exports local time (UTC+0 in winter, so the same here), and the HR application reports UTC+0 with an obvious offset. You measure the skew with a known event: a scheduled job that appears in both the app and the domain controller logs every night at 02:00:00 shows the app clock as 02:07:04. The offset is +7 minutes 4 seconds. After correction, the HR change happened at 21:56:12 UTC, after the office logon (21:55:03) and before the VPN login (21:58:20 corrected from the raw VPN timestamp, which was already correct).
+**1. Normalize time.** Query each source and convert to UTC. The VPN export uses UTC, the domain controller exports local time (UTC+0 in winter, so the same here), and the HR application reports UTC+0 with an obvious offset. You measure the skew with a known event: a scheduled job that appears in both the app and the domain controller logs every night at 02:00:00 shows the app clock as 02:07:04. The offset is +7 minutes 4 seconds. After correction, the HR change happened at 21:56:12 UTC, after the office logon (21:55:03) and before the VPN login (21:58:20 UTC, unchanged).
 
 ```text
 # Domain controller, Security log (event 4624, logon type 3), UTC
@@ -90,15 +94,15 @@ Back to the payroll case. You build the timeline in four moves.
 2026-11-20T22:03:16Z user=mrodrigues action=UpdateBankDetails target=emp_00871
 ```
 
-Corrected, the HR event is at 21:56:12Z, three minutes before the VPN login from Lisbon. The manager account was already in use from the office workstation PC-0412 when the change happened. The Lisbon login came later. That reorders the story: the attacker either used the office session first or the office workstation is compromised, and the VPN session followed.
+After clock correction, the HR event occurred at 21:56:12Z, 2 minutes and 8 seconds before the Lisbon VPN login. The domain controller recorded an earlier logon from PC-0412. That makes the workstation worth checking. These records alone cannot identify the device that submitted the change or establish that PC-0412 was compromised.
 
-**2. Pivot on identity.** Search the SIEM for `mrodrigues` across all sources in the window.
+**2. Pivot on identity.** Keep the original logs. Export the incident window from all three sources to a working table named `events`. Map both `TargetUserName` and `user` to `account`. Label each `source` as `dc`, `vpn` or `hr`. Store the recorded timestamps as Unix seconds in `raw_utc`. This SQL query subtracts 424 seconds only from the HR records in this window. Verify the skew again before applying that adjustment to another period.
 
-```text
-index=auth OR index=vpn OR index=app user=mrodrigues earliest=-4h
-| eval _time_utc=strftime(_time,"%Y-%m-%dT%H:%M:%SZ")
-| sort 0 _time
-| table _time_utc source host src_ip action result
+```sql
+SELECT source, raw_utc, raw_utc - CASE WHEN source = 'hr' THEN 424 ELSE 0 END AS corrected_utc
+FROM events
+WHERE account = 'mrodrigues'
+ORDER BY corrected_utc
 ```
 
 **3. Check coverage.** The endpoint agent on PC-0412 reported nothing between 21:30 and 22:30. Is the host quiet, or is it not logging? Look for the last heartbeat. If the agent stopped at 21:29, that gap is itself a finding.
@@ -123,7 +127,7 @@ Keep logs long enough for the slowest detection you realistically have. Many int
 
 ## Common pitfalls
 
-- **Trusting timestamps without checking the clock.** Always confirm skew with a shared event before you build a timeline. Mixed time zones in exports cause more wrong timelines than any attacker trick.
+- **Trusting timestamps without checking the clock.** Always confirm skew with a shared event before you build a timeline. Check the time zone separately from clock skew.
 - **Assuming a log source exists because the product supports it.** Verify that the audit policy is on, the agent is running and events arrive. A silent source looks the same as a quiet one.
 - **Collecting everything and tuning nothing.** Terabytes of debug logs hide the six events you need. Decide what each log source answers, then collect for that purpose.
 - **Letting admins edit their own logs.** If the person who administers a server can also purge its audit trail, you lack separation of duties.

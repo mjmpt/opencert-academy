@@ -1,0 +1,16 @@
+id: cysa-q-0008
+exam: cysa
+lang: es
+scenario: "Un correo afirma proceder de billing@supplier.example. El encabezado muestra que SPF se aprobó para otro dominio de sobre, no hay firma DKIM y el dominio del campo From no coincide."
+question: "¿Qué comprobación identificaría que el dominio visible del remitente no está autenticado?"
+options:
+  - { id: a, text: "Solo SPF" }
+  - { id: b, text: "Una búsqueda DNS inversa en el servidor del destinatario" }
+  - { id: c, text: "La versión de TLS usada entre los servidores de correo" }
+  - { id: d, text: "La alineación de DMARC" }
+explanation:
+  correct: "DMARC comprueba que el dominio visible en From se alinee con un dominio autenticado mediante SPF o DKIM. En este caso, ninguno se alinea, por lo que DMARC falla y el mensaje suplanta al remitente."
+  wrong:
+    a: "SPF se aprobó para el dominio de sobre, que no es el dominio visible en From."
+    b: "El servidor del destinatario no es el objeto de esta comprobación."
+    c: "El cifrado del transporte no demuestra la identidad del remitente."

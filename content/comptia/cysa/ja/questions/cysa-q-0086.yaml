@@ -1,0 +1,20 @@
+id: cysa-q-0086
+exam: cysa
+lang: ja
+scenario: レッドチームとSOCが連携し、技法を1つずつ実行しながら、その場で検知を調整しています。
+question: この演習は何と呼ばれますか。
+options:
+- id: a
+  text: 机上演習
+- id: b
+  text: 脆弱性スキャン
+- id: c
+  text: ブラックボックステスト
+- id: d
+  text: Purple Team演習
+explanation:
+  correct: Purple Team演習では攻撃側と防御側が協力し、検知を改善します。
+  wrong:
+    a: 話し合いだけです。
+    b: 弱点を自動確認します。
+    c: テスターに情報を与えない方式です。

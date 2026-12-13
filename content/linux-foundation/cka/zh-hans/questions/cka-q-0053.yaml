@@ -1,0 +1,22 @@
+---
+id: cka-q-0053
+exam: cka
+lang: zh-hans
+scenario: NetworkPolicy 已应用，但所有地方的 流量 都没有变化。
+question: 平台最可能缺少什么前提条件？
+options:
+- id: a
+  text: metrics server 安装
+- id: b
+  text: 默认 StorageClass
+- id: c
+  text: ingress controller Pod
+- id: d
+  text: 能够执行 NetworkPolicy 的 CNI plugin
+explanation:
+  correct: 只有集群 CNI 实现了 NetworkPolicy enforcement，这些 policy object 才会生效。
+  wrong:
+    a: metrics 用于 autoscaling 报告，不负责 policy data plane。
+    b: storage provisioning 与 packet filtering enforcement 无关。
+    c: ingress controller 配置 HTTP edge，不负责执行 Pod network policy。
+---

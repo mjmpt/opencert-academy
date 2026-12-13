@@ -1,0 +1,20 @@
+id: cysa-q-0101
+exam: cysa
+lang: es
+scenario: Es posible que el correo electrónico esté vulnerado durante un incidente activo, pero el equipo de respuesta debe coordinarse.
+question: ¿Cómo debería comunicarse?
+options:
+- id: a
+  text: Mediante el sistema de correo vulnerado
+- id: b
+  text: No comunicarse
+- id: c
+  text: Por un canal fuera de banda preparado con antelación
+- id: d
+  text: En redes sociales públicas
+explanation:
+  correct: Los canales fuera de banda protegen las comunicaciones de respuesta.
+  wrong:
+    a: El atacante podría leerlas.
+    b: Se requiere coordinación.
+    d: Expone detalles.

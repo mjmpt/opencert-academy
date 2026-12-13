@@ -1,0 +1,18 @@
+---
+id: cka-q-0076
+exam: cka
+lang: ja
+scenario: "cacheがblock storageのPVにReadWriteManyを要求していますが、bindingしません。"
+question: "根本的な不一致は何ですか。"
+options:
+  - { id: a, text: "block volumeでは対応できないaccess modeを要求している" }
+  - { id: b, text: "PVC sizeがPVより大きい" }
+  - { id: c, text: "StorageClassにdefault annotationがない" }
+  - { id: d, text: "reclaim policyをDeleteにすべき" }
+explanation:
+  correct: "ReadWriteManyには複数同時mountが可能なfile storage機能が必要で、block volumeでは対応できません。"
+  wrong:
+    b: "この条件ではsizeも一致しており、問題はaccess modeです。"
+    c: "default annotationはclassの選択に関係し、機能の適合性は変えません。"
+    d: "reclaimはbinding後の削除時に作用し、mode照合には関係しません。"
+---

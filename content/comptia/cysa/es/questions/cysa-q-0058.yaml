@@ -1,0 +1,20 @@
+id: cysa-q-0058
+exam: cysa
+lang: es
+scenario: Un SOC recibe una fuente con direcciones IP y dominios vinculados a un grupo de ransomware.
+question: ¿Qué tipo de inteligencia de amenazas es?
+options:
+- id: a
+  text: Estratégica
+- id: b
+  text: Solo operativa
+- id: c
+  text: Indicadores tácticos o técnicos
+- id: d
+  text: Política abierta
+explanation:
+  correct: Los indicadores como las direcciones IP y los dominios son inteligencia técnica y táctica.
+  wrong:
+    a: Tendencias generales para la dirección.
+    b: Detalles y contexto de campañas.
+    d: No es un tipo de inteligencia.

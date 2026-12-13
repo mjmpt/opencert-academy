@@ -35,7 +35,7 @@ review:
     by: ''
     date: ''
 status: draft
-exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 ---
 
 ## Scenario

@@ -1,0 +1,20 @@
+id: cysa-q-0079
+exam: cysa
+lang: ja
+scenario: CVSSベクトルにAV:N/AC:L/PR:N/UI:Nとあります。
+question: アナリストが分かることは何ですか。
+options:
+- id: a
+  text: 物理アクセスが必要
+- id: b
+  text: 攻撃者に管理者権限が必要
+- id: c
+  text: ユーザーがリンクをクリックする必要
+- id: d
+  text: 複雑度が低く、権限もユーザー操作も必要とせずネットワーク経由で悪用できる
+explanation:
+  correct: これらの基本評価項目は、悪用しやすいリモート脆弱性を示します。
+  wrong:
+    a: AV:Nはネットワーク経由を意味します。
+    b: PR:Nは権限不要を意味します。
+    c: UI:Nはユーザー操作不要を意味します。

@@ -13,4 +13,6 @@ sources:
     title: "Guía del examen AWS Certified Developer Associate (DVA-C02) (AWS)"
     checked: 2026-11-24
 ---
+El último día para presentar el examen DVA-C02 fue el 30 de noviembre de 2026. Este curso cubre esa versión anterior. El examen vigente es DVA-C03.
+
 El curso sigue los cuatro dominios de la guía del examen, con entre dos y seis lecciones por cada tarea. Cada lección parte de una situación real (una versión fallida, una tabla con limitación de solicitudes, una clave filtrada) y termina con código, comandos de CLI o plantillas que funcionan. El examen de práctica tiene 65 preguntas en 130 minutos, con puntuación en la escala de AWS de 100 a 1000 y una nota de aprobado de 720.

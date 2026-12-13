@@ -1,0 +1,15 @@
+id: gail-q-0053
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma seguradora internacional planeja usar um assistente de sinistros em vários países para apólices especializadas de seguro-saúde."
+question: "Selecione as DUAS limitações de modelos de base que a equipe deve considerar antes do lançamento."
+options:
+  - { id: a, text: "Benchmarks de equidade se concentram bastante no inglês, então a qualidade pode variar em outros idiomas e dialetos" }
+  - { id: b, text: "Modelos de base aplicam automaticamente revisão humana quando um caso é incomum" }
+  - { id: c, text: "Casos extremos raros e domínios especializados podem causar excesso de confiança ou respostas superficiais" }
+  - { id: d, text: "Exceder o limite máximo de tokens do modelo ativa automaticamente classificadores de segurança mais rigorosos" }
+explanation:
+  correct: "Muitas avaliações de equidade priorizam o inglês. Teste os demais idiomas e dialetos. Casos raros e especializados exigem grounding com fontes específicas e revisão humana para evitar erros apresentados com convicção."
+  wrong:
+    b: "A equipe precisa definir quando encaminhar casos para revisão humana. O modelo não cria esse fluxo sozinho."
+    d: "Exceder os limites de tokens pode impedir que classificadores de segurança sejam aplicados como esperado."

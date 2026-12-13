@@ -1,0 +1,20 @@
+id: cysa-q-0068
+exam: cysa
+lang: es
+scenario: Un escaneo debe comprobar los parches instalados y la configuración local de los servidores, no solo los puertos abiertos.
+question: ¿Qué tipo de escaneo corresponde?
+options:
+- id: a
+  text: Escaneo con credenciales o autenticado
+- id: b
+  text: Escaneo externo sin autenticación
+- id: c
+  text: Solo supervisión pasiva de red
+- id: d
+  text: Barrido de ping
+explanation:
+  correct: Los escaneos con credenciales inician sesión para leer los niveles de parches y la configuración.
+  wrong:
+    b: Solo muestra los servicios expuestos.
+    c: Ve tráfico, no la configuración local.
+    d: Solo encuentra hosts.

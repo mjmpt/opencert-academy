@@ -1,0 +1,20 @@
+id: cysa-q-0051
+exam: cysa
+lang: pt-br
+scenario: Um servidor apresenta conexões HTTPS de saída para um novo IP a cada cinco minutos, com tamanhos de pacote idênticos, durante a noite.
+question: Qual categoria de indicador é essa?
+options:
+- id: a
+  text: Porta inesperada
+- id: b
+  text: Comportamento de beaconing
+- id: c
+  text: Esgotamento de largura de banda
+- id: d
+  text: Instalação de software não autorizado
+explanation:
+  correct: Conexões de saída regulares e uniformes são um indicador de beaconing.
+  wrong:
+    a: A porta 443 é comum.
+    c: Os volumes são pequenos.
+    d: O tráfego, por si só, não mostra isso.

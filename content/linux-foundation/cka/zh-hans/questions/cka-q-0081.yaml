@@ -1,0 +1,18 @@
+---
+id: cka-q-0081
+exam: cka
+lang: zh-hans
+scenario: "通过 PVC status 确认 claim 与 volume 已完成匹配。"
+question: "输入成功绑定的 claim status phase 值：____"
+options:
+  - { id: a, text: "Available" }
+  - { id: b, text: "Ready" }
+  - { id: c, text: "Attached" }
+  - { id: d, text: "Bound" }
+explanation:
+  correct: "PVC status phase 为 Bound，表示 binder 已为 claim 匹配或创建 volume。"
+  wrong:
+    a: "Available 是绑定前的 PV phase，不是 claim 的结果。"
+    b: "Ready 是 node condition 中的词汇，不是 PVC phase。"
+    c: "Attached 描述 volume 已附加到 node 的阶段，不是 claim binding phase。"
+---

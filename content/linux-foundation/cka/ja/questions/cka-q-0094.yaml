@@ -1,0 +1,18 @@
+---
+id: cka-q-0094
+exam: cka
+lang: ja
+scenario: "containerが30秒ごとにcrashし、現在のlogには原因が見つかりません。"
+question: "異常終了時の記録はどのlogに残っていますか。"
+options:
+  - { id: a, text: "edgeのIngress access log" }
+  - { id: b, text: "describe出力のnode condition" }
+  - { id: c, text: "直近のrestart後の現在container logだけ" }
+  - { id: d, text: "停止したcontainer instanceのprevious log" }
+explanation:
+  correct: "kubectl logs --previousは、crashの原因が出力された前のcontainer instanceのstreamを取得します。"
+  wrong:
+    a: "edge logには外部requestが記録され、processの異常終了内容はありません。"
+    b: "conditionはnode healthを要約し、application logではありません。"
+    c: "現在のstreamはrestartで始まり直し、crash前の出力が残らないことがあります。"
+---

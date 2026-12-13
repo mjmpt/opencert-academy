@@ -1,0 +1,18 @@
+---
+id: cka-q-0091
+exam: cka
+lang: ja
+scenario: "node全体の負荷は低く見えますが、あるPodがCPU requestの4倍を消費しています。"
+question: "noisy neighbourの危険を特定するには、どの2つの表示を使いますか。"
+options:
+  - { id: a, text: "top nodesだけ" }
+  - { id: b, text: "Ingress logだけ" }
+  - { id: c, text: "CPU順に並べたtop podsと、describe nodeの割り当て済みresource" }
+  - { id: d, text: "PVCのBound状態だけ" }
+explanation:
+  correct: "Podの順位から消費者を特定し、nodeの割り当てresourceから瞬間使用量を超えた予約状況を確認できます。"
+  wrong:
+    a: "全体の平均では個別の過剰消費workloadが隠れます。"
+    b: "edge logにはresource accountingの情報がありません。"
+    d: "binding状態からCPU消費量は分かりません。"
+---

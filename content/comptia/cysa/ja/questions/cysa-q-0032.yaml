@@ -1,0 +1,20 @@
+id: cysa-q-0032
+exam: cysa
+lang: ja
+scenario: アナリストはフィッシングインシデントで悪意あるIPアドレスを見つけ、同じIPへ接続した他の被害者と、そのIPから配信されたマルウェアファミリーを調べました。
+question: アナリストが使っているモデルはどれですか。
+options:
+- id: a
+  text: Cyber Kill Chain
+- id: b
+  text: OSSTMM
+- id: c
+  text: CVSS
+- id: d
+  text: Diamond Model of Intrusion Analysis
+explanation:
+  correct: Diamond Modelは、攻撃者、能力、インフラストラクチャ、被害者を関連付けます。アナリストはインフラストラクチャなどの特徴を起点に、他の要素をたどります。
+  wrong:
+    a: Kill Chainは段階の順序を示しますが、特徴間の関連付けには重点を置きません。
+    b: これはテストの方法論です。
+    c: これは脆弱性のスコアを付けます。

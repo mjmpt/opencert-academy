@@ -26,7 +26,7 @@ Raportowanie wskaźników oceniaj na podstawie tego, czy obliczono i śledzono w
 
 ### Prognozowanie uczciwie uwzględnia wyniki w pozostałych pracach
 
-**Prognozowanie uczciwie uwzględnia wyniki w pozostałych pracach**: Szacowanie kosztu końcowego polega na przeniesieniu bieżącej efektywności na pozostałe prace. Szacunek końcowy przy użyciu wskaźnika efektywności kosztowej to budżet na zakończenie podzielony przez ten wskaźnik: 400000 podzielone przez 0,895 daje około 447059. Szacowany koszt do zakończenia to prognozowany koszt końcowy pomniejszony o dotychczasowe wydatki: 447059 minus 95000 daje około 352059. Odchylenie końcowe to 400000 minus 447059, czyli około -47059. To prognozowane przekroczenie budżetu przy obecnej efektywności. Prognoza jasno podaje swoje założenie: pozostałe prace będą przebiegać z wykazaną dotąd efektywnością kosztową. Jeśli komisja uzna, że ryzyko związane z gruntem już minęło, może poprosić o prognozę uwzględniającą zarówno dotychczasowe, jak i przyszłe wyniki. Prognoza oparta na wskaźniku efektywności pozostaje jednak uczciwą podstawą decyzji.
+**Prognozowanie uczciwie uwzględnia wyniki w pozostałych pracach**: Szacowanie kosztu końcowego polega na przeniesieniu bieżącej efektywności na pozostałe prace. Szacunek końcowy przy użyciu wskaźnika efektywności kosztowej to budżet na zakończenie podzielony przez ten wskaźnik: 400000 podzielone przez (85000/95000) daje około 447059. Szacowany koszt do zakończenia to prognozowany koszt końcowy pomniejszony o dotychczasowe wydatki: 447059 minus 95000 daje około 352059. Odchylenie końcowe to 400000 minus 447059, czyli około -47059. To prognozowane przekroczenie budżetu przy obecnej efektywności. Prognoza jasno podaje swoje założenie: pozostałe prace będą przebiegać z wykazaną dotąd efektywnością kosztową. Jeśli komisja uzna, że ryzyko związane z gruntem już minęło, może poprosić o prognozę uwzględniającą zarówno dotychczasowe, jak i przyszłe wyniki. Prognoza oparta na wskaźniku efektywności pozostaje jednak uczciwą podstawą decyzji.
 
 Prognozowanie oceniaj na podstawie tego, czy obliczono szacunek końcowy, szacowany koszt do zakończenia i odchylenie końcowe oraz podano założenie dotyczące efektywności.
 
@@ -54,7 +54,7 @@ pakiet dla komisji finansowej (wyciąg, miesiąc 18)
 PV 100000, EV 85000, AC 95000, BAC 400000
 CV -10000 (85000-95000), SV -15000 (85000-100000)
 CPI 85000/95000 = 0,895, SPI 85000/100000 = 0,850
-EAC 400000/0,895 = 447059, ETC 352059, VAC -47059
+EAC 400000/(85000/95000) ≈ 447059, ETC 352059, VAC -47059
 wymagana decyzja: uruchomić rezerwę na nieprzewidziane wydatki z powodu ryzyka dotyczącego gruntu, komisja decyduje o pozostałej kwocie
 ```
 

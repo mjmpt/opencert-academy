@@ -4,9 +4,9 @@ exams:
     vendor: Google Cloud
     name: "Professional Cloud Network Engineer"
     code: Professional Cloud Network Engineer
-    version: "Exam guide v2.6, effective October 17, 2026 for English exams"
+    version: "Course based on Professional Cloud Network Engineer exam guide v2.6"
     target_for_content: true
-    version_notes: "The current official guide is v2.6 and applies to English exams taken on or after October 17, 2026. Google does not state a numbered exam version or retirement date. The exam page remains current as of 2026-12-12."
+    version_notes: "The course uses v2.6, which gives October 17 without a year. On 2026-12-13 Google linked a different English guide with approximate weights of 21%, 20%, 16%, 16%, 14% and 13%. The Japanese guide also differs. The effective dates are unconfirmed."
     exam_languages: [en, ja]
     language_notes: "Google lists English and Japanese on the certification page. Polish is not listed."
     question_count: "50 to 60 multiple choice questions"
@@ -18,9 +18,11 @@ exams:
     price_usd: "$200 plus tax where applicable"
     retirement: "not stated"
     level: professional
-    checked: 2026-12-12
+    checked: 2026-12-13
     notes: "No prerequisites. Google recommends 3 or more years of industry experience, including 1 or more years designing and managing Google Cloud solutions. Certification validity is 2 years."
     sources:
+      - https://services.google.com/fh/files/misc/professional_cloud_network_engineer_exam_guide_japanese.pdf
+      - https://services.google.com/fh/files/misc/042426_professional_cloud_network_engineer_exam_guide_english.pdf
       - https://cloud.google.com/learn/certification/cloud-network-engineer
       - https://services.google.com/fh/files/misc/v2.6_professional_cloud_network_engineer_exam_guide_english.pdf
     domains:

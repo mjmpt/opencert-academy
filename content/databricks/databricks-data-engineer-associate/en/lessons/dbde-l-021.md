@@ -1,7 +1,7 @@
 ---
 id: dbde-l-021
 exam: databricks-data-engineer-associate
-exam_version: Exam guide effective May 4, 2026
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
 objective_ids:
 - dbde-cicd-1
 lang: en

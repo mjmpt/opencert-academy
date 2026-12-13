@@ -1,0 +1,31 @@
+id: dva3-q-0079
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A function uses one database connection per invocation. During spikes, Lambda scales beyond the database limit of 50 connections."
+question: "Which setting protects the database?"
+options:
+  - { id: a, text: "Reserved concurrency of 50 on the function" }
+  - { id: b, text: "Provisioned concurrency of 50" }
+  - { id: c, text: "A longer timeout" }
+  - { id: d, text: "Larger memory" }
+answer: [a]
+explanation:
+  correct: "Reserved concurrency caps this function at 50 simultaneous executions. That helps when each execution uses one connection, but it does not guarantee a database connection cap if an execution opens multiple connections or a pool keeps idle connections. Set connection-pool limits or use a database proxy when the database limit must be enforced."
+  wrong:
+    b: "Pre-initializes environments but does not cap scaling above 50."
+    c: "Increases connection hold time."
+    d: "Does not limit concurrency."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html
+    title: "Configuring reserved concurrency"
+    checked: 2026-12-13
+    expect: ["provisioned concurrency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

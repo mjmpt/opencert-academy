@@ -1,0 +1,16 @@
+id: dva3-q-0307
+exam: dva-c03
+lang: es
+scenario: "Un pod de EKS ya arrancó, pero la aplicación sigue cargando datos de referencia y no puede atender solicitudes. El equipo quiere retirarlo de los endpoints de servicio hasta que esté listo."
+question: "¿Qué sonda debe informar de este estado?"
+options:
+  - { id: a, text: "Una sonda de liveness que fuerce un reinicio por cualquier demora de inicio." }
+  - { id: b, text: "Un filtro de métricas de CloudWatch." }
+  - { id: c, text: "Una sonda de readiness." }
+  - { id: d, text: "Un plan de uso de API Gateway." }
+explanation:
+  correct: "Una sonda de readiness controla si el pod está listo para recibir tráfico. Una sonda de liveness detecta un proceso bloqueado que puede necesitar reinicio."
+  wrong:
+    a: "Una demora de inicio no significa por sí sola que el proceso esté bloqueado."
+    b: "Un filtro de métricas crea métricas a partir de eventos de registro coincidentes."
+    d: "Un plan de uso administra claves de API, límites y cuotas."

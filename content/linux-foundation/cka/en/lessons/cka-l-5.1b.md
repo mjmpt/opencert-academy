@@ -8,14 +8,14 @@ title: "Node incidents in practice: pressure, eviction, and recovery"
 summary: "Handle memory and disk pressure evictions, recover nodes, and verify workloads reschedule correctly."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
-    title: "Debugging Clusters (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Debugging"]
-  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-    title: "Deployments (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+    title: "Node-pressure Eviction (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["node-pressure eviction", "Pod Priority"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+    title: "Logging Architecture (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["Log rotation"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -24,15 +24,15 @@ status: draft
 
 ## Scenario
 
-A node under disk pressure evicts pods mid-incident while memory pressure threatens the API tier. Logs fill disks with preventable rotation failures. The administrator frees image cache, fixes log rotation, respects QoS eviction order, and watches workloads reschedule to healthy nodes. Node recovery operations complete the troubleshooting pair with cluster conditions.
+A node under disk pressure evicts pods mid-incident while memory pressure threatens the API tier. Logs fill disks with preventable rotation failures. The administrator frees image cache, fixes log rotation, checks memory requests and pod priority, and watches workloads reschedule to healthy nodes. Node recovery operations complete the troubleshooting pair with cluster conditions.
 
 ## What you need to know
 
 ### Pressure conditions trigger kubelet eviction
 
-When node memory falls below reserved thresholds, kubelet evicts BestEffort then Burstable pods exceeding requests until pressure clears. DiskPressure evicts for nodefs and imagefs exhaustion. PIDPressure limits process creation. Eviction chooses victims by QoS and usage relative to requests. The scenario disk pressure came from unrotated container logs and stale images consuming nodefs. Reading eviction events in pod status explains missing pods better than controller suspicion.
+Under memory pressure, kubelet ranks eligible pods by whether usage exceeds requests, pod Priority, and usage relative to requests. QoS classes provide a useful clue, but BestEffort is not guaranteed to be evicted before every Burstable pod in all cases. DiskPressure can indicate low space or too few free inodes. For disk space, check which filesystem crossed its threshold. The storage counted against each pod depends on the filesystem layout. For inode or PID starvation, relative pod priority determines the order. Review the node-pressure eviction documentation before inferring the victim order from QoS alone. The scenario disk pressure came from unrotated container logs and stale images consuming nodefs. Reading eviction events in pod status explains missing pods better than controller suspicion.
 
-Evictions follow QoS order under pressure. Pod status records eviction reasons.
+Identify the scarce resource before you predict the eviction order. Pod status records eviction reasons.
 
 ### Recovery frees real resources, not hopes
 
@@ -75,16 +75,16 @@ Conditions confirm disk pressure as the eviction trigger. Failed pod inspection 
 
 | Pressure | Victim order | Recovery lever |
 |---|---|---|
-| MemoryPressure | BestEffort first, then Burstable over requests | Rightsize or add capacity |
-| DiskPressure | Pods by usage and QoS scoring | Images, logs, orphan data |
-| PIDPressure | Process creation blocked | Leaking workloads identified |
+| MemoryPressure | Request overage, Priority, and usage relative to requests | Rightsize workloads or add capacity |
+| DiskPressure | Low free space or inodes on a monitored filesystem | Images, logs, orphan data |
+| PIDPressure | Few available process IDs | Leaking workloads identified |
 
 ## Common pitfalls
 
 - **Restarting evicted pods onto sick node.** Pressure evicts again. Cordon until recovered.
 - **Deleting logs without rotation fix.** Growth recurs within hours. Cap generation sources.
 - **Blaming controllers for evictions.** Kubelet acted on conditions. Read pod status reasons.
-- **Ignoring QoS in victim surprises.** BestEffort dies first by design. Classify critical pods.
+- **Ignoring QoS in victim surprises.** QoS is only one clue to ranking. Check request values, Priority, and usage.
 - **Closing incidents without hardening.** Preventable pressure returns. File preventive actions.
 
 ## Exam focus
@@ -97,7 +97,7 @@ Conditions confirm disk pressure as the eviction trigger. Failed pod inspection 
 ## Summary
 
 - The disk pressure eviction storm comes first: read current cluster state before changing anything.
-- **Pressure conditions trigger kubelet eviction**: When node memory falls below reserved thresholds, kubelet evicts BestEffort then Burstable pods exceeding requests until pressure clears.
+- **Pressure conditions trigger kubelet eviction**: Under memory pressure, kubelet ranks eligible pods by whether usage exceeds requests, pod Priority, and usage relative to requests. QoS classes provide a useful clue, but BestEffort is not guaranteed to be evicted before every Burstable pod in all cases.
 - **Recovery frees real resources, not hopes**: Disk recovery clears unused images with crictl or runtime tools, rotates or caps logs, and removes orphaned data after ownership checks.
 - **Rescheduling must land within disruption budgets**: Evicted managed pods recreate on other nodes through controllers, respecting PodDisruptionBudgets during voluntary moves but not under forced evictions where availability already suffered.
 - **Post-incident hardening prevents recurrence**: Log rotation limits per container, image garbage collection thresholds, node alerts on pressure conditions, and request sizing from usage all emerge from the incident.

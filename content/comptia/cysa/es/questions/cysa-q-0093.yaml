@@ -1,0 +1,20 @@
+id: cysa-q-0093
+exam: cysa
+lang: es
+scenario: Un analista debe demostrar que una imagen de disco no se modificó entre su adquisición y su presentación ante el tribunal.
+question: ¿Qué lo respalda?
+options:
+- id: a
+  text: El nombre del archivo
+- id: b
+  text: Solo el tamaño de la imagen
+- id: c
+  text: Hashes criptográficos coincidentes y un registro de cadena de custodia
+- id: d
+  text: Una captura de pantalla de la carpeta
+explanation:
+  correct: Los hashes demuestran la integridad y la cadena de custodia documenta el manejo.
+  wrong:
+    a: Se puede cambiar.
+    b: No es una prueba.
+    d: No es una prueba.

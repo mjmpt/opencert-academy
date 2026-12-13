@@ -1,0 +1,20 @@
+id: cysa-q-0043
+exam: cysa
+lang: es
+scenario: El programa de vulnerabilidades quiere una métrica que muestre si los equipos corrigen a tiempo los problemas críticos.
+question: ¿Qué métrica corresponde?
+options:
+- id: a
+  text: Cantidad total de escaneos realizados
+- id: b
+  text: Cantidad de CVE publicados en todo el mundo
+- id: c
+  text: Cantidad de licencias de escáner
+- id: d
+  text: Porcentaje de hallazgos críticos corregidos dentro del SLA
+explanation:
+  correct: La corrección dentro del SLA mide la puntualidad respecto de un objetivo y muestra tendencias. El tiempo medio de corrección por gravedad es una métrica relacionada.
+  wrong:
+    a: Mide actividad, no resultados.
+    b: Está fuera del control del programa.
+    c: Es un costo.

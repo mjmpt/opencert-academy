@@ -1,0 +1,16 @@
+id: cysa-q-0048
+exam: cysa
+lang: es
+scenario: "Los registros de firewalls, servidores y servicios en la nube usan zonas horarias y formatos distintos, lo que dificulta su correlación."
+question: "¿Qué debería mejorar primero el SOC?"
+options:
+  - { id: a, text: "Comprar más almacenamiento" }
+  - { id: b, text: "Eliminar los registros antiguos" }
+  - { id: c, text: "Desactivar el registro en la nube" }
+  - { id: d, text: "Centralizar los registros con sincronización horaria y normalización" }
+explanation:
+  correct: "La gestión de registros requiere una hora y formatos consistentes para permitir el análisis."
+  wrong:
+    a: "No corrige los problemas de correlación."
+    b: "Eliminaría evidencia."
+    c: "Reduciría la visibilidad."

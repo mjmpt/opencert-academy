@@ -1,0 +1,16 @@
+id: cysa-q-0013
+exam: cysa
+lang: pt-br
+scenario: "Os analistas gastam 15 minutos em cada relato de phishing, copiando URLs para sites de reputação, pesquisando no gateway de e-mail e excluindo cópias. As etapas são sempre as mesmas."
+question: "Qual é a melhor melhoria?"
+options:
+  - { id: a, text: "Um playbook SOAR que enriqueça o relato, encontre cópias e as coloque em quarentena após aprovação do analista" }
+  - { id: b, text: "Contratar outro analista para o turno da noite" }
+  - { id: c, text: "Desativar o botão para relatar phishing" }
+  - { id: d, text: "Aumentar a severidade de todos os relatos de phishing" }
+explanation:
+  correct: "Etapas repetitivas e bem definidas são ideais para automação SOAR. Manter a aprovação humana para a ação final equilibra velocidade e controle."
+  wrong:
+    b: "Isso aumenta o custo sem corrigir o processo repetitivo."
+    c: "Isso oculta ameaças."
+    d: "Alterar a severidade não reduz o trabalho."

@@ -1,7 +1,7 @@
 ---
 id: pcap-l-5.3.2
 exam: pcap
-exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+exam_version: "PCAP-31-04 blueprint version 1.5, last revised 2026-11-02"
 objective_ids: [pcap-5.3.2]
 lang: en
 title: "Transforming and filtering iterables with map() and filter()"

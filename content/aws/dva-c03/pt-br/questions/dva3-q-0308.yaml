@@ -1,0 +1,16 @@
+id: dva3-q-0308
+exam: dva-c03
+lang: pt-br
+scenario: "Uma equipe inicia a instrumentação de um novo aplicativo e pergunta se deve depender do SDK e do daemon do X-Ray para futuras melhorias de rastreamento."
+question: "Qual orientação corresponde ao cronograma atual de suporte do X-Ray pela AWS?"
+options:
+  - { id: a, text: "Usar OpenTelemetry na nova instrumentação e enviar rastreamentos para o AWS X-Ray quando necessário." }
+  - { id: b, text: "Criar novos recursos que dependam de lançamentos do SDK do X-Ray." }
+  - { id: c, text: "Parar de coletar rastreamentos porque o serviço X-Ray foi descontinuado." }
+  - { id: d, text: "Substituir rastreamentos apenas por texto nos logs do aplicativo." }
+explanation:
+  correct: "A AWS lista o SDK e o daemon do X-Ray em modo de manutenção a partir de 25 de fevereiro de 2026 e recomenda migrar a instrumentação para OpenTelemetry. O AWS X-Ray ainda pode receber rastreamentos."
+  wrong:
+    b: "O modo de manutenção limita os lançamentos do SDK e do daemon a problemas de segurança e não adiciona novos recursos."
+    c: "O serviço continua aceitando rastreamentos e integrações do OpenTelemetry."
+    d: "Logs e rastreamentos fornecem telemetria e contexto de solução de problemas diferentes."

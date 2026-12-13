@@ -1,0 +1,20 @@
+id: cka-q-0059
+exam: cka
+lang: zh-hans
+scenario: 一条 route 将流量发送到两个 backend。stable backend 的 weight 为 90，canary 应接收 10% 流量。
+question: 请输入 canary backend 完整的 backendRefs weight 字段：____
+options:
+- id: a
+  text: 'weight: 0.1'
+- id: b
+  text: 'weight: 10'
+- id: c
+  text: 'weight: 90'
+- id: d
+  text: 'percent: 10'
+explanation:
+  correct: '两个 backend 的相对 weight 为 10 和 90 时形成 10:90 的比例；两者均可用时，canary 获得 10% 流量。'
+  wrong:
+    a: 'weight 字段要求整数，小数无效。'
+    c: 'stable backend 的 weight 为 90 时，canary 若设为 90，就不会得到 10% 流量。'
+    d: '字段名是 weight，不是 percent。'

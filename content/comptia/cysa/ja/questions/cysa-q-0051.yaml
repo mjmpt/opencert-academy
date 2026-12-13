@@ -1,0 +1,20 @@
+id: cysa-q-0051
+exam: cysa
+lang: ja
+scenario: 夜間、サーバーから5分ごとに新しいIPアドレスへのHTTPS接続があり、パケットサイズも同一です。
+question: これはどのカテゴリの指標ですか。
+options:
+- id: a
+  text: 想定外のポート
+- id: b
+  text: ビーコン通信
+- id: c
+  text: 帯域幅の枯渇
+- id: d
+  text: 未許可ソフトウェアのインストール
+explanation:
+  correct: 規則的で均一な外向き接続はビーコン通信の指標です。
+  wrong:
+    a: ポート443は一般的です。
+    c: 通信量は少量です。
+    d: 通信だけでは示されません。

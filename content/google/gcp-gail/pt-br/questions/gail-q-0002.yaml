@@ -1,0 +1,16 @@
+id: gail-q-0002
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma equipe de call center usa no Agent Studio um prompt longo com oito exemplos few-shot para classificar chamados de suporte em JSON. A formatação ainda falha em 16% dos chamados e os custos de tokens de entrada aumentam."
+question: "Qual próximo passo corrige melhor a inconsistência de formatação e reduz a latência e o custo dos tokens do prompt?"
+options:
+  - { id: a, text: "Mudar para aprendizado não supervisionado e agrupar os chamados sem rótulos de destino" }
+  - { id: b, text: "Reescrever o prompt como uma narrativa ainda mais longa, com mais vinte exemplos em linha" }
+  - { id: c, text: "Trocar o modelo de base por um modelo de difusão para classificar texto" }
+  - { id: d, text: "Reunir exemplos rotulados verificados e executar supervised fine-tuning no Gemini Enterprise Agent Platform" }
+explanation:
+  correct: "Quando prompts ficam muito longos ou ainda não atendem a uma formatação rigorosa, supervised fine-tuning adapta o modelo com pares rotulados de entrada e saída para seguir esquemas sem instruções extensas."
+  wrong:
+    a: "Aprendizado não supervisionado encontra grupos sem rótulos predefinidos, mas não impõe esquemas JSON rigorosos."
+    b: "Mais exemplos em linha aumentariam ainda mais tokens, latência e custo de inferência."
+    c: "Modelos de difusão criam mídia, como imagens, e não classificam texto estruturado."

@@ -1,0 +1,31 @@
+id: dva3-q-0045
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer finds an API key committed to a Git repository last year, then deleted in a later commit."
+question: "What must happen first?"
+options:
+  - { id: a, text: "Rotate or revoke the key, because it remains in the repository history" }
+  - { id: b, text: "Nothing, since a later commit deleted it" }
+  - { id: c, text: "Make the repository private" }
+  - { id: d, text: "Encrypt the repository" }
+answer: [a]
+explanation:
+  correct: "A leaked secret must be treated as compromised and rotated; then move it to a secrets store."
+  wrong:
+    b: "The key is still in history and may be copied."
+    c: "Does not undo past exposure."
+    d: "Does not revoke a leaked key."
+sources:
+  - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+    title: "What is AWS Secrets Manager?"
+    checked: 2026-12-13
+    expect: ["secret", "rotation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dva3-q-0001
+exam: dva-c03
+lang: zh-hans
+scenario: "在私有子网中运行的理赔应用调用 Amazon Bedrock 模型。安全团队要求模型流量不得经过 Internet 网关或 NAT 设备。工作负载已具有访问获批模型所需的 IAM 权限。"
+question: "哪项更改可以提供所需的私有网络路径？"
+options:
+  - { id: a, text: "使用 AWS PrivateLink 为所需的 Bedrock API 创建接口 VPC 端点" }
+  - { id: b, text: "为应用程序角色附加 AmazonBedrockFullAccess 托管策略" }
+  - { id: c, text: "启用模型调用日志并写入同一区域的 S3 存储桶" }
+  - { id: d, text: "将模型名称添加到 Bedrock Guardrails 拒绝主题策略" }
+explanation:
+  correct: "Bedrock 接口端点使用 AWS PrivateLink，让 VPC 无需 Internet 网关或 NAT 即可私有连接到受支持的 API。IAM 权限仍然必需。"
+  wrong:
+    b: "托管策略会扩大授权范围，但不会改变网络路径，而且权限超出所需范围。"
+    c: "调用日志控制请求和响应的存储位置，但不会创建私有网络路径。"
+    d: "拒绝主题策略评估内容，不会改变网络连接。"

@@ -1,0 +1,20 @@
+id: cysa-q-0027
+exam: cysa
+lang: pt-br
+scenario: Uma revisão de código encontra um formulário de login que monta a instrução SQL concatenando a entrada do usuário à consulta.
+question: Qual mitigação trata a causa raiz?
+options:
+- id: a
+  text: Usar consultas parametrizadas
+- id: b
+  text: Adicionar um CAPTCHA ao formulário
+- id: c
+  text: Criptografar o banco de dados em repouso
+- id: d
+  text: Ocultar erros do banco de dados dos usuários
+explanation:
+  correct: Consultas parametrizadas mantêm a entrada do usuário como dado, nunca como código SQL, removendo a falha de injeção. Validação de entrada e contas de banco de dados com privilégio mínimo acrescentam camadas de proteção.
+  wrong:
+    b: Isso dificulta bots, mas não impede injeção.
+    c: A criptografia não impede comandos injetados.
+    d: É útil, mas não impede a injeção.

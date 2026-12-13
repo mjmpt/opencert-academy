@@ -1,0 +1,31 @@
+id: dva3-q-0203
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service log group receives events that can contain customer health identifiers. The security team wants matching sensitive values masked for most readers while approved responders can inspect originals."
+question: "Which AWS control fits?"
+options:
+  - { id: a, text: "Configure a CloudWatch Logs data protection policy and tightly restrict logs:Unmask" }
+  - { id: b, text: "Encrypt the log group and grant every operator read access" }
+  - { id: c, text: "Enable model invocation logging for every request" }
+  - { id: d, text: "Add an IAM deny for logs:Unmask to the application role only" }
+answer: [a]
+explanation:
+  correct: "CloudWatch Logs data protection policies can audit and mask selected sensitive identifiers. Principals with logs:Unmask can view originals, so scope that permission to approved responders."
+  wrong:
+    b: "Encryption protects stored logs but does not mask values from authorized readers."
+    c: "Invocation logging is unrelated to masking application log events."
+    d: "Denying only the application role leaves other principals unrestricted."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html
+    title: "Help protect sensitive log data with masking (CloudWatch Logs)"
+    checked: 2026-12-13
+    expect: ["audit and mask sensitive data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

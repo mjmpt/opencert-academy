@@ -1,0 +1,31 @@
+id: dva3-q-0017
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A latency-sensitive API function has slow first requests after each deployment and at the start of the business day."
+question: "Which setting removes cold starts for expected traffic?"
+options:
+  - { id: a, text: "Reserved concurrency" }
+  - { id: b, text: "A longer timeout" }
+  - { id: c, text: "Provisioned concurrency on the function's alias" }
+  - { id: d, text: "Asynchronous invocation" }
+answer: [c]
+explanation:
+  correct: "Provisioned concurrency keeps a number of initialized execution environments ready on a version or alias."
+  wrong:
+    a: "Guarantees and caps capacity but does not pre-initialize environments."
+    b: "Does not affect initialization."
+    d: "Changes how the function is called, not cold starts."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html
+    title: "Configuring reserved concurrency for a function"
+    checked: 2026-12-13
+    expect: ["provisioned concurrency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

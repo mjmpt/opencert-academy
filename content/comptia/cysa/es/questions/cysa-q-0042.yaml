@@ -1,0 +1,20 @@
+id: cysa-q-0042
+exam: cysa
+lang: es
+scenario: Un parche crítico para un servidor ERP se retrasa porque el contrato con el proveedor exige que este certifique cualquier cambio del sistema operativo, lo que tarda 60 días.
+question: ¿Cómo debería describirse esta situación en el informe de vulnerabilidades?
+options:
+- id: a
+  text: Como un falso positivo
+- id: b
+  text: Como un elemento cerrado
+- id: c
+  text: Como un impedimento para la corrección por un acuerdo con el proveedor, con una propuesta de control compensatorio
+- id: d
+  text: Como una transferencia del riesgo al proveedor
+explanation:
+  correct: Los acuerdos, como los SLA y los memorandos de entendimiento, pueden ralentizar la corrección. El informe debe identificar el impedimento, proponer controles compensatorios y escalarlo al responsable de la decisión.
+  wrong:
+    a: La vulnerabilidad es real.
+    b: No se ha corregido nada.
+    d: El contrato retrasa la corrección, pero no transfiere el impacto.

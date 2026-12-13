@@ -1,0 +1,18 @@
+---
+id: cka-q-0092
+exam: cka
+lang: zh-hans
+scenario: "今天用量很平稳，但每次 rollout surge 都会耗尽 node 容量。"
+question: "用哪个视角可以预测这种重复出现的压力？"
+options:
+  - { id: a, text: "将 describe node 中已分配的 request 总和与 allocatable 比较" }
+  - { id: b, text: "CoreDNS query rate" }
+  - { id: c, text: "Service endpoint 数量" }
+  - { id: d, text: "只看当前 top pods snapshot" }
+explanation:
+  correct: "预留资源总量可以预测 surge 期间的调度压力；实时用量 snapshot 会低估已经承诺的需求。"
+  wrong:
+    b: "query rate 衡量 DNS 负载，不反映可分配余量。"
+    c: "endpoint 数描述 discovery，不描述容量预留。"
+    d: "snapshot 不会显示 placement 时已经预留的 surge 资源。"
+---

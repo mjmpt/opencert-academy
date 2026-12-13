@@ -1,0 +1,20 @@
+id: cysa-q-0080
+exam: cysa
+lang: pt-br
+scenario: Uma regra de firewall que bloqueia um serviço vulnerável é usada porque o servidor ainda não pode receber patch.
+question: Que tipo de controle é esse?
+options:
+- id: a
+  text: Detectivo
+- id: b
+  text: Dissuasório
+- id: c
+  text: Compensatório
+- id: d
+  text: Corretivo
+explanation:
+  correct: Controles compensatórios reduzem o risco quando o controle principal não é possível.
+  wrong:
+    a: Detecta eventos.
+    b: Desencoraja ações.
+    d: Corrige após um evento.

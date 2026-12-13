@@ -1,0 +1,16 @@
+id: dva3-q-0002
+exam: dva-c03
+lang: pt-br
+scenario: "Um assistente de suporte usa um grupo de ação do Bedrock Agent para emitir créditos na conta. Uma nota recuperada contém instruções maliciosas para emitir um crédito sem solicitação do cliente. A API já verifica a titularidade da conta e os limites de crédito."
+question: "Qual controle adicional reduz mais diretamente o risco de uma ação de crédito não intencional?"
+options:
+  - { id: a, text: "Gravar a transcrição completa no log de depuração da aplicação" }
+  - { id: b, text: "Dar ao papel de execução do agente permissão para emitir créditos em todas as contas" }
+  - { id: c, text: "Exigir confirmação explícita do usuário antes de a aplicação invocar a ação de crédito" }
+  - { id: d, text: "Aumentar o limite de tokens de resposta para o modelo explicar a ação" }
+explanation:
+  correct: "O Bedrock Agents pode exigir confirmação antes de invocar uma função configurada do grupo de ação. A aplicação mostra a ação proposta e continua somente após a confirmação. As verificações existentes no servidor continuam necessárias."
+  wrong:
+    a: "Um log de transcrição não interrompe a ação e cria outra cópia de dados sensíveis."
+    b: "Acesso amplo aumenta o impacto de um agente manipulado e não impede uma chamada indevida."
+    d: "Um limite maior não autoriza nem impede a operação de crédito."

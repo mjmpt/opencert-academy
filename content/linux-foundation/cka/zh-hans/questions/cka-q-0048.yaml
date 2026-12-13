@@ -1,0 +1,22 @@
+---
+id: cka-q-0048
+exam: cka
+lang: zh-hans
+scenario: 一个 node 上的 Pod 无法连接其他 node 上的 Pod，但同 node 流量 正常。
+question: 最可能涉及哪个层？
+options:
+- id: a
+  text: Service selector
+- id: b
+  text: Service 的 CoreDNS record
+- id: c
+  text: Ingress path rule
+- id: d
+  text: 负责 node 间 Pod networking 的 CNI 配置
+explanation:
+  correct: 同 node 通信成功而跨 node Pod IP 通信失败，通常指向 CNI routing 或 overlay 配置。
+  wrong:
+    a: selector 影响 Service endpoint，不影响直接访问 Pod IP。
+    b: 只有 IP networking 正常后，DNS 才能解析名称。
+    c: Ingress 工作于 Pod network fabric 之外的 HTTP edge。
+---

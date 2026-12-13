@@ -1,0 +1,20 @@
+id: cysa-q-0040
+exam: cysa
+lang: pt-br
+scenario: Um responsável faz uma imagem forense do disco de um notebook e precisa provar depois que a cópia analisada é idêntica ao original.
+question: Qual etapa fornece essa comprovação?
+options:
+- id: a
+  text: Compactar a imagem
+- id: b
+  text: Calcular e registrar hashes SHA-256 do original e da cópia
+- id: c
+  text: Criptografar a cópia com a chave do analista
+- id: d
+  text: Fotografar o notebook
+explanation:
+  correct: Hashes criptográficos correspondentes demonstram que a cópia é idêntica bit a bit. Analistas trabalham na cópia e preservam o original sem alterações.
+  wrong:
+    a: A compactação não prova que os dados são iguais.
+    c: A criptografia protege a confidencialidade.
+    d: As fotos documentam a condição, não a integridade dos dados.

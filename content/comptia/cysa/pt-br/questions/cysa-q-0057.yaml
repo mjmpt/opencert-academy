@@ -1,0 +1,20 @@
+id: cysa-q-0057
+exam: cysa
+lang: pt-br
+scenario: Um analista quer pesquisar em todos os endpoints um hash de arquivo e encerrar imediatamente os processos correspondentes.
+question: Qual ferramenta é adequada?
+options:
+- id: a
+  text: Somente um painel SIEM
+- id: b
+  text: Um coletor NetFlow
+- id: c
+  text: Um scanner de vulnerabilidades
+- id: d
+  text: Uma plataforma EDR
+explanation:
+  correct: EDR permite pesquisar em toda a frota e executar ações de resposta nos endpoints.
+  wrong:
+    a: Permite pesquisar, mas não executar ações nos endpoints.
+    b: Fornece resumos de rede.
+    c: Não permite resposta ao vivo.

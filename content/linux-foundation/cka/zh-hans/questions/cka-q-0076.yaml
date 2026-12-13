@@ -1,0 +1,18 @@
+---
+id: cka-q-0076
+exam: cka
+lang: zh-hans
+scenario: "cache 请求 block storage PV 使用 ReadWriteMany，但一直无法绑定。"
+question: "根本不匹配是什么？"
+options:
+  - { id: a, text: "该 access mode 超出了 block volume 的能力" }
+  - { id: b, text: "PVC size 大于 PV" }
+  - { id: c, text: "StorageClass 缺少默认 annotation" }
+  - { id: d, text: "reclaim policy 应该设为 Delete" }
+explanation:
+  correct: "ReadWriteMany 需要支持多个并发挂载的 file-backed 能力，block volume 无法满足。"
+  wrong:
+    b: "题设中 size 也匹配，真正的阻碍是 access mode。"
+    c: "默认 annotation 决定 class 选择，不决定能力是否兼容。"
+    d: "reclaim 在绑定和删除之后起作用，不参与 mode 匹配。"
+---

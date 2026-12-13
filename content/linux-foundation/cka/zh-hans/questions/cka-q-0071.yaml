@@ -1,0 +1,18 @@
+---
+id: cka-q-0071
+exam: cka
+lang: zh-hans
+scenario: "PVC 一直处于 Pending，event 中出现 provisioner parameter 错误。"
+question: "最可能需要修正哪个 StorageClass 字段？"
+options:
+  - { id: a, text: "allowVolumeExpansion flag" }
+  - { id: b, text: "metadata namespace field" }
+  - { id: c, text: "reclaimPolicy 值" }
+  - { id: d, text: "传给 CSI driver 的 parameters" }
+explanation:
+  correct: "provisioner event 指明 driver 参数无效时，应检查引用 driver option 的 parameters map。"
+  wrong:
+    a: "扩展 flag 控制 resize，不负责初始创建。"
+    b: "StorageClass 是 cluster-scoped object，没有 namespace 字段。"
+    c: "reclaim policy 在 claim 删除后起作用，不在 provisioning 时起作用。"
+---

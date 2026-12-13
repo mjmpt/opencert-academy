@@ -7,29 +7,25 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "Old incident logs vanished before the investigation window closed."
-question: "Which runtime behaviour most likely rotated them away?"
+scenario: "A node records container stdout and stderr locally, and older entries disappear after the configured retention limit is reached."
+question: "Which Kubernetes mechanism coordinates the local container log rotation?"
 options:
-  - { id: a, text: "Container log rotation by size and count limits in the runtime" }
-  - { id: b, text: "ConfigMap updates deleting log files" }
-  - { id: c, text: "HPA scale down discarding node logs" }
-  - { id: d, text: "Endpoint slice churn clearing stdout" }
+  - { id: a, text: "Kubelet working with the container runtime to rotate container logs" }
+  - { id: b, text: "The application rotating its own files inside a mounted volume" }
+  - { id: c, text: "The API server enforcing a retention period on pod events" }
+  - { id: d, text: "The logging backend expiring copies of exported records" }
 answer: [a]
 explanation:
-  correct: "Kubelet and runtime rotation caps retained container history by size, evicting oldest incident evidence first."
+  correct: "Kubelet works with the container runtime to rotate container logs. The exact thresholds depend on kubelet configuration and runtime integration."
   wrong:
-    b: "Configuration objects do not manage node log retention."
-    c: "Scaling changes pod counts without rotating surviving pod logs this way."
-    d: "Discovery objects do not touch container stdout buffers."
+    b: "The application can rotate its own files. It does not manage the node log files for container stdout and stderr."
+    c: "Events and container logs have separate lifecycles. Event expiration does not rotate container logs."
+    d: "A backend retention policy applies to exported records. It does not manage the local container log files."
 sources:
-  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
-    title: "Debugging Clusters (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Debugging"]
-  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-    title: "Deployments (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+    title: "Logging Architecture (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["log rotation", "container runtime"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

@@ -1,0 +1,20 @@
+id: cka-q-0044
+exam: cka
+lang: ja
+scenario: メモリ圧迫時、同じpriorityで、各requestが256 MiBの対象podが2つあります。Xは512 MiB、Yは320 MiBを使用しています。
+question: どちらのPodが先にeviction対象となりますか。
+options:
+- id: a
+  text: kubeletがnodeを無作為に選ぶ
+- id: b
+  text: Pod名のalphabetical順
+- id: c
+  text: Pod Xは使用量がrequestをより大きく超えているため
+- id: d
+  text: 常に作成timestamp順
+explanation:
+  correct: 'どちらもrequest超過でpriorityは同じです。Xはrequestを256 MiB、Yは64 MiB超過しているため、Xが先です。QoS classだけではeviction順序は決まりません。'
+  wrong:
+    a: 'Yの超過量はXより小さく、この条件ではYが先になりません。'
+    b: 'priorityが同じ場合、requestを超える使用量で区別します。'
+    d: '測定された超過量で判断でき、起動時刻を比べる必要はありません。'

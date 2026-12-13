@@ -1,0 +1,20 @@
+id: cysa-q-0049
+exam: cysa
+lang: pt-br
+scenario: Um analista precisa decidir onde posicionar um sensor de rede para observar o tráfego entre uma camada web e uma camada de banco de dados no mesmo datacenter.
+question: Qual posição oferece a visibilidade necessária?
+options:
+- id: a
+  text: Um TAP ou uma porta SPAN no segmento interno entre as camadas
+- id: b
+  text: Somente na borda da internet
+- id: c
+  text: Em uma estação de trabalho de usuário
+- id: d
+  text: No servidor de backup
+explanation:
+  correct: Para observar o tráfego leste-oeste, é preciso posicionar sensores nos segmentos internos.
+  wrong:
+    b: Não captura o tráfego leste-oeste.
+    c: Segmento incorreto.
+    d: Não tem relação.

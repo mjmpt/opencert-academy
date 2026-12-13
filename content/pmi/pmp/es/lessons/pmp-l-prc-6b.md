@@ -26,7 +26,7 @@ Juzgue los informes de índices según CPI y SPI se calculen, se tiendan y se ex
 
 ### El pronóstico aplica honestamente el desempeño al trabajo restante
 
-**El pronóstico aplica honestamente el desempeño al trabajo restante**: Estimar el costo final proyecta la eficiencia actual sobre el trabajo restante. La estimación al completar usando el índice de costo es el presupuesto al completar dividido por el CPI: 400000 dividido por 0.895 es cerca de 447059. La estimación hasta completar es ese pronóstico menos el gasto hasta la fecha: 447059 menos 95000 es cerca de 352059. La varianza al completar es 400000 menos 447059, cerca de negativo 47059, el sobrecosto pronosticado con la eficiencia actual. El pronóstico declara su supuesto claramente: el trabajo futuro procede con la eficiencia de costo demostrada. Si el comité cree que el riesgo del suelo ahora se agotó, puede solicitar un pronóstico mezclado, pero la cifra basada en eficiencia permanece como la línea base honesta para decidir.
+**El pronóstico aplica honestamente el desempeño al trabajo restante**: Estimar el costo final proyecta la eficiencia actual sobre el trabajo restante. La estimación al completar usando el índice de costo es el presupuesto al completar dividido por el CPI: 400000 dividido por (85000/95000) es aproximadamente 447059. La estimación hasta completar es ese pronóstico menos el gasto hasta la fecha: 447059 menos 95000 es cerca de 352059. La varianza al completar es 400000 menos 447059, cerca de negativo 47059, el sobrecosto pronosticado con la eficiencia actual. El pronóstico declara su supuesto claramente: el trabajo futuro procede con la eficiencia de costo demostrada. Si el comité cree que el riesgo del suelo ahora se agotó, puede solicitar un pronóstico mezclado, pero la cifra basada en eficiencia permanece como la línea base honesta para decidir.
 
 Juzgue el pronóstico según EAC, ETC y VAC se calculen con el supuesto de eficiencia declarado.
 
@@ -54,7 +54,7 @@ finance committee pack (extract, month 18)
 PV 100000, EV 85000, AC 95000, BAC 400000
 CV -10000 (85000-95000), SV -15000 (85000-100000)
 CPI 85000/95000 = 0.895, SPI 85000/100000 = 0.850
-EAC 400000/0.895 = 447059, ETC 352059, VAC -47059
+EAC 400000/(85000/95000) ≈ 447059, ETC 352059, VAC -47059
 decision requested: release contingency for ground risk, committee decision on residual
 ```
 

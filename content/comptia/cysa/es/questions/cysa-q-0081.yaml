@@ -1,0 +1,20 @@
+id: cysa-q-0081
+exam: cysa
+lang: es
+scenario: La dirección decide no corregir una vulnerabilidad de bajo riesgo en un sistema que se retirará en dos meses y documenta la decisión.
+question: ¿Qué respuesta al riesgo representa?
+options:
+- id: a
+  text: Aceptación del riesgo
+- id: b
+  text: Transferencia del riesgo
+- id: c
+  text: Evitación del riesgo
+- id: d
+  text: Mitigación del riesgo
+explanation:
+  correct: Los riesgos aceptados deben documentarse con un responsable y una fecha de vencimiento.
+  wrong:
+    b: Transfiere el riesgo a otra parte.
+    c: Detiene la actividad.
+    d: Reduce el riesgo.

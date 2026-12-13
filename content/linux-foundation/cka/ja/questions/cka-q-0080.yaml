@@ -1,0 +1,18 @@
+---
+id: cka-q-0080
+exam: cka
+lang: ja
+scenario: "claimはBoundですが、Podはattach errorでPendingのままです。"
+question: "binding後に障害が移ったlayerはどれですか。"
+options:
+  - { id: a, text: "PV reclaim policyの評価" }
+  - { id: b, text: "CSI node pluginによるvolume attachとmount" }
+  - { id: c, text: "StorageClassのdefault annotation" }
+  - { id: d, text: "PVC selectorの照合" }
+explanation:
+  correct: "binding後のPendingは、Podとvolume eventに報告されるdriver attachまたはmount段階の問題を示します。"
+  wrong:
+    a: "reclaim評価はclaim削除時に行われ、Pod起動時ではありません。"
+    c: "default annotationはclaim作成時のclass選択に使われています。"
+    d: "Bound statusになった時点で照合は成功しています。"
+---

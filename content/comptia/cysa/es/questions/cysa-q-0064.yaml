@@ -1,0 +1,20 @@
+id: cysa-q-0064
+exam: cysa
+lang: es
+scenario: Distintos analistas gestionan de maneras distintas el mismo tipo de alerta y obtienen resultados diferentes.
+question: ¿Qué debería introducirse?
+options:
+- id: a
+  text: Playbooks estandarizados para los tipos de alerta habituales
+- id: b
+  text: Más paneles
+- id: c
+  text: Menos fuentes de registros
+- id: d
+  text: Turnos más largos
+explanation:
+  correct: Los playbooks hacen que las respuestas sean coherentes y repetibles.
+  wrong:
+    b: No estandarizan las acciones.
+    c: Se pierde visibilidad.
+    d: No guarda relación.

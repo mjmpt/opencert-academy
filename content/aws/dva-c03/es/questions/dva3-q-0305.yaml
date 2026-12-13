@@ -1,0 +1,16 @@
+id: dva3-q-0305
+exam: dva-c03
+lang: es
+scenario: "Un desarrollador quiere ayuda de IA para preparar una comprobación posterior al despliegue de una publicación existente en CodePipeline. La etapa de producción ya tiene una acción de aprobación manual."
+question: "¿Qué enfoque utiliza herramientas de IA de AWS dentro del flujo indicado?"
+options:
+  - { id: a, text: "Permitir que un asistente de IA cree un pipeline nuevo y se conceda permisos de producción." }
+  - { id: b, text: "Usar AWS Quick para escritorio para delegar una tarea de programación en Kiro, revisar el script de validación y ejecutarlo en el pipeline existente manteniendo la aprobación." }
+  - { id: c, text: "Omitir la aprobación configurada porque el código generado pasó localmente." }
+  - { id: d, text: "Pedir al asistente que despliegue directamente con credenciales de administrador." }
+explanation:
+  correct: "AWS Quick para escritorio puede delegar trabajo de programación a un agente como Kiro. Un script de validación revisado puede ejecutarse dentro del flujo existente y las aprobaciones y permisos configurados siguen controlando la publicación."
+  wrong:
+    a: "La tarea es apoyar el trabajo en un pipeline existente; los roles aprobados siguen controlando los permisos de producción."
+    c: "Una prueba local no sustituye la acción de aprobación del pipeline."
+    d: "Un despliegue directo con credenciales de administrador elude los controles de publicación existentes."

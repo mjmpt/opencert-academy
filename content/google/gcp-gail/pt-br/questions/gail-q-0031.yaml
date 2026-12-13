@@ -1,0 +1,16 @@
+id: gail-q-0031
+exam: gcp-gail
+lang: pt-br
+scenario: "Seis meses após implantar Gemini Enterprise, o diretor de TI precisa comprovar se as equipes de Finanças e Jurídico usam a ferramenta e se a qualidade da pesquisa melhorou."
+question: "Qual recurso integrado do Gemini Enterprise fornece métricas de adoção e qualidade da pesquisa?"
+options:
+  - { id: a, text: "Analytics, com painel interativo no console desenvolvido com Looker" }
+  - { id: b, text: "Workflow Builder, que permite criar automações de chat em várias etapas" }
+  - { id: c, text: "Agent Identity Auth Manager, que gerencia acesso delegado de ferramentas por OAuth 2.0" }
+  - { id: d, text: "Blended search, que combina resultados de vários repositórios de dados conectados" }
+explanation:
+  correct: "Analytics do Gemini Enterprise oferece um painel no console desenvolvido com Looker para tendências de uso, qualidade da pesquisa e engajamento, complementando rastreamentos de Observability e usage audit logs."
+  wrong:
+    b: "Workflow Builder cria agentes personalizados, não painéis de adoção em toda a empresa."
+    c: "Auth Manager protege credenciais das ferramentas, não mostra tendências de qualidade da pesquisa e engajamento."
+    d: "Blended search reúne respostas para usuários, não mede a adoção por administradores."

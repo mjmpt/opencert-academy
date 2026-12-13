@@ -1,0 +1,35 @@
+id: dva3-q-0309
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an outage, an AI coding assistant suggests that a Lambda error comes from a missing response field. The team has CloudWatch logs and an X-Ray trace for the failed request."
+question: "How should the developer use the suggestion?"
+options:
+  - { id: a, text: "Compare it with the logs and trace, reproduce the request in a test environment, and verify the fix before release." }
+  - { id: b, text: "Apply it directly to production because the assistant identified the cause." }
+  - { id: c, text: "Delete the trace because the suggestion is sufficient evidence." }
+  - { id: d, text: "Increase Lambda memory without checking the error details." }
+answer: [a]
+explanation:
+  correct: "AI assistance can suggest a cause, while the logs, trace, and a controlled reproduction provide evidence to verify it."
+  wrong:
+    b: "An AI suggestion is not proof of the root cause and should not bypass review."
+    c: "The trace contains evidence about the failing request path."
+    d: "Memory changes do not address every application error."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html
+    title: "Content Domain 4: Troubleshooting and Optimization (DVA-C03)"
+    checked: 2026-12-13
+    expect: ["Use AWS AI tools to analyze errors and to generate troubleshooting suggestions"]
+  - url: https://aws.amazon.com/documentation-overview/kiro/
+    title: "Kiro Documentation (AWS)"
+    checked: 2026-12-13
+    expect: ["debug tricky issues", "generate new features"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: cysa-q-0007
+exam: cysa
+lang: es
+scenario: "Un correo sospechoso con una factura llegó a muchos usuarios. Debe encontrar todos los hosts internos que se conectaron al dominio de la URL adjunta durante los últimos 30 días. Las capturas completas de paquetes solo se conservan durante 24 horas."
+question: "¿Qué fuente de datos es la más adecuada?"
+options:
+  - { id: a, text: "Captura completa de paquetes del switch central" }
+  - { id: b, text: "Registros de flujo y registros DNS consultados en el SIEM" }
+  - { id: c, text: "Informe de sandbox sobre el archivo adjunto" }
+  - { id: d, text: "Base de datos del escáner de vulnerabilidades" }
+explanation:
+  correct: "Los datos de flujo y los registros DNS ocupan poco espacio, por lo que pueden conservarse durante meses. Permiten saber quién se comunicó con qué destino y cuándo. Una consulta del SIEM sobre ambos datos encuentra rápidamente todos los hosts."
+  wrong:
+    a: "Solo incluye las últimas 24 horas."
+    c: "El sandbox muestra el comportamiento del archivo, no qué hosts se conectaron."
+    d: "Los escáneres registran debilidades, no conexiones."

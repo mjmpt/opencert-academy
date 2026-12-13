@@ -1,0 +1,20 @@
+id: cysa-q-0029
+exam: cysa
+lang: es
+scenario: No se puede aplicar un parche a un sistema de laboratorio heredado. El equipo lo coloca en su propia VLAN y configura reglas de firewall para permitir el acceso solo desde dos estaciones de trabajo de administración.
+question: ¿Qué tipo de control es este aislamiento?
+options:
+- id: a
+  text: Disuasorio
+- id: b
+  text: Compensatorio
+- id: c
+  text: Correctivo
+- id: d
+  text: Administrativo
+explanation:
+  correct: Cuando no es posible aplicar el control habitual, como instalar un parche, una alternativa que reduce el mismo riesgo es un control compensatorio. El aislamiento también es un control técnico preventivo.
+  wrong:
+    a: Los controles disuasorios desalientan. Este restringe el acceso.
+    c: Los controles correctivos solucionan el problema después del incidente.
+    d: Se trata de un control técnico.

@@ -1,0 +1,22 @@
+---
+id: cka-q-0061
+exam: cka
+lang: zh-hans
+scenario: route 显示 Accepted False，原因是 hostname conflict。
+question: 应从哪里开始诊断？
+options:
+- id: a
+  text: 查看 HTTPRoute 的 parent status condition 和 listener hostname
+- id: b
+  text: 立即重启 backend Pod
+- id: c
+  text: 删除 GatewayClass
+- id: d
+  text: 检查 StorageClass provisioner
+explanation:
+  correct: Gateway API status condition 会明确说明接纳状态和冲突原因，应先查看这些信息再猜测重启。
+  wrong:
+    b: 重启 backend 无法修复 listener hostname 冲突。
+    c: 删除 GatewayClass 会破坏所有 route 的 实现 选择。
+    d: storage 与 route attachment 语义无关。
+---

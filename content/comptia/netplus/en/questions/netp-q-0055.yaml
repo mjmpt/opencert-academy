@@ -21,10 +21,10 @@ explanation:
     c: "4U."
     d: "Rack width, not height."
 sources:
-  - url: https://csrc.nist.gov/glossary/term/availability
-    title: "Availability (NIST CSRC glossary)"
-    checked: 2026-11-24
-    expect: ["availability"]
+  - url: https://docs.oracle.com/cd/F12285_01/docs.84/Glossary/GUID-7D2A84DA-54F3-4699-AEBD-CC4E5478372B.htm
+    title: "U (Oracle Glossary)"
+    checked: 2026-12-13
+    expect: ["One rack unit (1U) is 44.45 mm (1.75 in) high"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

@@ -1,0 +1,16 @@
+id: dva3-q-0001
+exam: dva-c03
+lang: es
+scenario: "Una aplicación de siniestros se ejecuta en subredes privadas y llama a un modelo de Amazon Bedrock. El equipo exige que el tráfico del modelo no pase por una puerta de enlace de Internet ni por un dispositivo NAT. La carga ya tiene el permiso de IAM necesario para el modelo aprobado."
+question: "¿Qué cambio proporciona la ruta de red privada solicitada?"
+options:
+  - { id: a, text: "Crear un endpoint de VPC de interfaz para la API de Bedrock necesaria mediante AWS PrivateLink" }
+  - { id: b, text: "Asociar la política administrada AmazonBedrockFullAccess al rol de la aplicación" }
+  - { id: c, text: "Habilitar el registro de invocaciones del modelo en un bucket de S3 de la misma región" }
+  - { id: d, text: "Agregar el nombre del modelo a una política de temas denegados de Bedrock Guardrails" }
+explanation:
+  correct: "Un endpoint de interfaz de Bedrock usa AWS PrivateLink para proporcionar conectividad privada desde la VPC a las API compatibles sin una puerta de enlace de Internet ni NAT. IAM sigue siendo necesario."
+  wrong:
+    b: "Una política amplia cambia la autorización, no la ruta de red, y concede más acceso del necesario."
+    c: "El registro controla dónde se guardan las solicitudes y respuestas. No crea una ruta privada."
+    d: "Una política de temas evalúa el contenido. No cambia la conectividad."

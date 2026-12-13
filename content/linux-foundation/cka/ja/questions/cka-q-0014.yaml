@@ -1,0 +1,18 @@
+---
+id: cka-q-0014
+exam: cka
+lang: ja
+scenario: "valuesの誤りを含むupgradeを、revision 1へ戻す必要があります。"
+question: "release node-exporterをrevision 1へ戻すhelm rollback commandを入力してください: ____"
+options:
+  - { id: a, text: "helm undo node-exporter 1" }
+  - { id: b, text: "helm upgrade --rollback node-exporter" }
+  - { id: c, text: "helm rollback node-exporter 1" }
+  - { id: d, text: "helm revert 1 node-exporter" }
+explanation:
+  correct: "helm rollback release revisionは、指定したrevisionに記録されたmanifestを再適用します。"
+  wrong:
+    a: "helm undoはHelm rollbackのcommand形式ではありません。"
+    b: "この方法では、revision番号を指定して記録済みrevisionへ戻すことを表せません。"
+    d: "この形式のhelm revert commandはありません。"
+---

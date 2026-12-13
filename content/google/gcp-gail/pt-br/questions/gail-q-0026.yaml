@@ -1,0 +1,15 @@
+id: gail-q-0026
+exam: gcp-gail
+lang: pt-br
+scenario: "A vice-presidente de engenharia apresenta à equipe de ML a infraestrutura de alto desempenho do Google Cloud e os controles de colaboração em ciência de dados."
+question: "Selecione os DOIS recursos do Google Cloud para computação otimizada de IA e notebooks corporativos gerenciados."
+options:
+  - { id: a, text: "Gemini para uso pessoal em gemini.google.com para treinar slices TPU distribuídos durante várias semanas" }
+  - { id: b, text: "AI Hypercomputer, uma arquitetura de supercomputador que integra hardware e software para treinar, ajustar e executar modelos de IA" }
+  - { id: c, text: "Colab Enterprise, com notebooks gerenciados e segurança e conformidade integradas do Google Cloud" }
+  - { id: d, text: "Filtros do Agent Gallery Marketplace para compilar operações TensorFlow personalizadas em C++" }
+explanation:
+  correct: "AI Hypercomputer otimiza o treinamento, o ajuste e a execução de modelos em todo o sistema; Colab Enterprise oferece notebooks gerenciados dentro do perímetro de segurança do Google Cloud."
+  wrong:
+    a: "Gemini para uso pessoal é um chat Web individual, não executa treinamento TPU distribuído."
+    d: "Agent Gallery permite pesquisar agentes empresariais pré-criados, não compilar operações TensorFlow C++."

@@ -10,20 +10,24 @@ origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/explain-reasoning
     title: "Instruct the model to explain its reasoning"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Think step by step", "thinking process"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts
     title: "Design multimodal prompts"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["multimodal inputs", "Troubleshoot a multimodal prompt"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling
     title: "Introduction to function calling"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Multimodal function calling", "thought signatures"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies
     title: "Overview of prompting strategies"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Prompt iteration strategies", "Incorrect Chain of Thought"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+    title: "Content generation parameters"
+    checked: 2026-12-13
+    expect: ["custom values for token sampling parameters"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -57,7 +61,7 @@ Gemini models accept **multimodal inputs** including text, images, audio, video,
 - **Specify the output format.** Request Markdown tables or JSON objects for structured extraction.
 - **Focus on the relevant part of an image.** Tell the model which printed table, box label, or region matters most, and ask it to describe the image before answering.
 
-When a multimodal prompt fails, teams must determine whether the model misunderstood the media or failed the downstream reasoning. Diagnostic prompting isolates the root cause: first ask the model "Describe what is in this image" to check perception, then add "Please explain why" to expose reasoning errors. Teams can also adjust sampling parameters: Google Cloud suggests starting multimodal prompts at temperature 0.4, lowering temperature (toward 0) if hallucinations occur, and tuning `top-P` (default 1.0) to control token randomness. When referencing Cloud Storage (`gs://`) media inputs, ensure the Agent Platform Service Agent (and the caller for the Interactions API) holds the `roles/storage.objectViewer` permission, and note that Grounding with Google Search must be disabled when processing Cloud Storage media inputs.
+When a multimodal prompt fails, teams must determine whether the model misunderstood the media or failed the downstream reasoning. Diagnostic prompting isolates the root cause: first ask the model "Describe what is in this image" to check perception, then add "Please explain why" to expose reasoning errors. For models that support custom sampling parameters, Google Cloud suggests starting multimodal prompts at temperature 0.4, lowering temperature if hallucinations occur, and tuning `top-P` (default 1.0) to control token randomness. Check model support before using these settings. When referencing Cloud Storage (`gs://`) media inputs, ensure the Agent Platform Service Agent (and the caller for the Interactions API) has the `roles/storage.objectViewer` role.
 
 ### Reasoning with external tools through function calling
 
@@ -66,7 +70,7 @@ Advanced enterprise prompts often pair multi-step reasoning with external tool e
 To keep multi-step tool reasoning accurate across turns, Google Cloud recommends:
 
 - **Preserve thought signatures.** When a model returns a function call alongside reasoning, retain and pass back **thought signatures** (or use stateful `previous_interaction_id` in the Interactions API) so the model preserves its reasoning state across tool turns.
-- **Use low temperature and focused tool sets.** Set temperature to 0 or a low value for more deterministic tool arguments, and keep active tools focused (ideally 10 to 20) with clear OpenAPI descriptions.
+- **Use supported sampling settings and a focused tool set.** On models that support custom sampling, use a low temperature when reliable tool arguments matter. Check the target model before setting sampling parameters. Keep only relevant tools active; Google suggests a maximum of 10 to 20 and describes this as guidance, not a hard platform limit. Write clear function descriptions and schemas.
 - **Validate impactful actions.** Always confirm with a human user before executing functions that update a database or place orders.
 
 ### Systematic prompt iteration and the prompt health checklist
@@ -97,7 +101,8 @@ Diagnostic Check (Isolate Perception vs. Reasoning):
 -> Result: Model read SKU-402 correctly but counted stacked boxes twice.
 
 Version 2 (Multimodal Step-by-Step + Tool Use):
-System instruction: "You are a warehouse inventory auditor. Temperature = 0."
+System instruction: "You are a warehouse inventory auditor."
+Generation configuration for a model that supports custom temperature: `temperature: 0`.
 Prompt:
 "1. Identify every visible SKU label on the front row of the shelf photo.
  2. Count visible cartons per SKU step by step before stating totals.
@@ -113,7 +118,7 @@ Separating visual inspection, step-by-step counting, external threshold lookup, 
 
 - **Putting the final answer before reasoning in CoT examples.** Reversed examples teach the model to commit to an answer before thinking through the steps.
 - **Skipping visual diagnostics when multimodal prompts fail.** Tweaking wording blindly wastes time when the real bug is misreading a cropped label or lacking Cloud Storage read permissions.
-- **Leaving temperature high during structured extraction or tool calls.** High randomness increases hallucinations and malformed tool arguments; lower temperature toward 0 when precision matters.
+- **Leaving temperature high during structured extraction or tool calls.** High randomness increases hallucinations and malformed tool arguments; test a lower temperature if the model supports custom sampling.
 - **Dropping thought signatures between multi-turn function calls.** Omitting thought signatures breaks continuity in models that rely on preserved reasoning across tool steps.
 - **Using emotional pressure or conflicting rules during iteration.** Flattery or threats harm modern model quality, and contradictory instructions confuse tool selection and formatting.
 
@@ -121,7 +126,7 @@ Separating visual inspection, step-by-step counting, external threshold lookup, 
 
 - Know how explaining reasoning step by step (chain-of-thought) improves accuracy on complex tasks, why reasoning must precede the final answer, and how to separate thinking steps in JSON or XML.
 - Understand multimodal prompt design best practices: specific instructions, visual few-shot examples, splitting visual and calculation steps, image focus, and diagnostic prompting ("Describe what is in this image" plus "Please explain why").
-- Recognize multimodal function calling, the role of thought signatures across tool turns, low temperature for reliable tool calls, and human validation before database writes.
+- Recognize multimodal function calling, the role of thought signatures across tool turns, model-specific sampling controls for tool calls, and human validation before database writes.
 - Apply Google Cloud's prompt iteration strategies: fix typos and ambiguity, remove overt manipulation, resolve conflicting rules, and split overloaded prompts.
 - Remember Cloud Storage `gs://` access requirements (`roles/storage.objectViewer`) and sampling parameter adjustments (temperature and `top-P`) for multimodal troubleshooting.
 

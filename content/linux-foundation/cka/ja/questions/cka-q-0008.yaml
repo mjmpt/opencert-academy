@@ -1,0 +1,18 @@
+---
+id: cka-q-0008
+exam: cka
+lang: ja
+scenario: "チーム全員がクラスターを管理できるようにadmin.conf kubeconfigを共有しました。"
+question: "この運用が危険な理由はどれですか。"
+options:
+  - { id: a, text: "ファイルのコピーを持つ人に、制限のないクラスター管理権限を与える" }
+  - { id: b, text: "admin kubeconfig fileは数分で期限切れになる" }
+  - { id: c, text: "nodeはコピーされたkubeconfig fileを自動的に拒否する" }
+  - { id: d, text: "kubeconfig fileは別のmachineへコピーできない" }
+explanation:
+  correct: "admin.confはfile形式のcluster rootです。共有すると、個人を追跡できないまま制限のない管理権限を配布します。"
+  wrong:
+    b: "kubeconfig credentialは、既定で数分後に期限切れにはなりません。"
+    c: "nodeはkubeconfigのコピーをsecurity eventとして検知しません。"
+    d: "コピーしたkubeconfigは使えるため、それがまさにリスクです。"
+---

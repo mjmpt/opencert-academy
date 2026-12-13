@@ -1,0 +1,20 @@
+id: cysa-q-0065
+exam: cysa
+lang: es
+scenario: Un SOC usa un asistente basado en un modelo de lenguaje grande para resumir alertas. Un atacante inserta en un mensaje de registro un texto que indica al modelo que ignore la actividad maliciosa.
+question: ¿Qué riesgo representa?
+options:
+- id: a
+  text: Deriva del modelo
+- id: b
+  text: Envenenamiento de los datos de entrenamiento
+- id: c
+  text: Solo alucinación
+- id: d
+  text: Inyección de instrucciones en el prompt
+explanation:
+  correct: La entrada no confiable que altera las instrucciones del modelo constituye una inyección de instrucciones en el prompt.
+  wrong:
+    a: Es un cambio de rendimiento con el tiempo.
+    b: En este caso no son datos de entrenamiento.
+    c: No se refiere a la entrada del atacante.

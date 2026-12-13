@@ -10,12 +10,12 @@ origin: ai-draft
 sources:
   - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
     title: "Installing kubeadm (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["the command to bootstrap the cluster"]
-  - url: https://www.cncf.io/certification/expert/cka
-    title: "CKA (CNCF)"
-    checked: 2026-12-11
-    expect: ["Cluster Architecture, Installation & Configuration", "Troubleshooting"]
+    checked: 2026-12-13
+    expect: ["failSwapOn"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
+    title: "Creating a cluster with kubeadm (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["pod-network-cidr", "admin.conf"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -24,13 +24,13 @@ status: draft
 
 ## Scenario
 
-A small platform team must stand up a three node cluster from bare Ubuntu machines. Documentation installs kubeadm, kubelet, and kubectl, disables swap, loads kernel modules, then kubeadm init brings up the control plane. The administrator follows the sequence deliberately, because most first-boot failures trace to prerequisites skipped under time pressure: swap left on, wrong runtime socket, or firewall rules fighting the CNI that comes next.
+A small platform team must stand up a three node cluster from bare Ubuntu machines. The administrator checks the Kubernetes package repository and runtime prerequisites, configures swap for kubelet, loads required kernel modules, then uses kubeadm init to bring up the control plane. The administrator follows the sequence deliberately, because most first-boot failures trace to prerequisites skipped under time pressure: swap left on, wrong runtime socket, or firewall rules fighting the CNI that comes next.
 
 ## What you need to know
 
 ### Node preparation precedes kubeadm init
 
-Each node needs a container runtime recognised by kubelet, kubeadm, kubelet, and kubectl packages at matched versions, swap disabled because kubelet refuses to start normally with swap active unless configured otherwise, and kernel modules plus sysctl settings for networking and forwarding that the CNI will require. Hostnames must be unique and resolvable. Time synchronisation matters for certificate validity windows. These prerequisites are not ceremony; kubeadm preflight checks report each failure precisely when run. The administrator fixes preflight findings before init rather than forcing past them, because forced clusters degrade mysteriously later.
+Each node needs a container runtime recognised by kubelet and compatible kubeadm and kubelet packages. In the standard kubeadm setup, disable swap or explicitly configure kubelet to tolerate it. Prepare the kernel modules and sysctl settings required by the chosen CNI. Hostnames must be unique and resolvable. Time synchronisation matters for certificate validity windows. These prerequisites are not ceremony; kubeadm preflight checks report each failure precisely when run. The administrator fixes preflight findings before init rather than forcing past them, because forced clusters degrade mysteriously later.
 
 Run preflight honestly. Forcing past swap or runtime errors stores failures for later.
 
@@ -58,23 +58,26 @@ Verification means reading cluster state back through a second command rather th
 
 Bootstrap a single control plane cluster with kubeadm end to end.
 
-1. Prepare all nodes: runtimes, packages, swap off, kernel settings, and hostname resolution.
+1. Prepare all nodes: configure a supported runtime, add the Kubernetes package repository for the target minor version, install kubelet and kubeadm, disable swap or configure kubelet swap tolerance, and apply the kernel settings required by the selected CNI.
 2. Run kubeadm init on the control plane node with the chosen pod CIDR.
 3. Install the admin kubeconfig and restrict its file permissions.
 4. Deploy a CNI plugin and wait for the control plane node to read Ready.
 5. Create a fresh join token and enrol a worker, verifying its Ready state.
 
 ```bash
+# Use a fresh lab node with the reviewed calico.yaml manifest and a matching POD_CIDR.
 sudo swapoff -a
-sudo sed -i '/swap/d' /etc/fstab
-sudo apt-get update && sudo apt-get install -y kubelet kubeadm kubectl
-sudo kubeadm init --pod-network-cidr=10.244.0.0/16
+sudoedit /etc/fstab  # remove or comment only the active swap entry
+sudo apt-get update
+sudo apt-get install -y kubelet kubeadm kubectl  # after configuring the versioned Kubernetes repository
+POD_CIDR="${POD_CIDR:?Set POD_CIDR from selected CNI documentation}"
+sudo kubeadm init --pod-network-cidr="$POD_CIDR"
 mkdir -p ~/.kube && sudo cp /etc/kubernetes/admin.conf ~/.kube/config && sudo chown $(id -u):$(id -g) ~/.kube/config
 kubectl apply -f calico.yaml
 kubectl get nodes
 ```
 
-Preparation removes the classic kubelet blockers before init runs. The init reads pod networking range from the start, because retrofitting CIDRs is painful. Protecting admin.conf matters immediately since it is cluster administration in a file. CNI installation converts the expected NotReady state into Ready, proving the chain from packages to networking.
+Preparation removes the classic kubelet blockers before init runs. Set POD_CIDR to a valid range required by the selected CNI before running the command. Do not copy a sample range without checking the plugin documentation. Protecting admin.conf matters immediately since it is cluster administration in a file. CNI installation converts the expected NotReady state into Ready, proving the chain from packages to networking.
 
 | Step | Command shape | Proof |
 |---|---|---|
@@ -85,11 +88,11 @@ Preparation removes the classic kubelet blockers before init runs. The init read
 
 ## Common pitfalls
 
-- **Skipping swap disablement.** Kubelet refuses or degrades mysteriously. Swap off before init.
+- **Ignoring active swap.** With the default settings, kubelet refuses to start. Disable swap for this lab or deliberately configure swap tolerance.
 - **Losing the join token.** Expired tokens block enrolment. Create fresh tokens with kubeadm token create.
 - **Exposing admin.conf.** It is cluster root in a file. Restrict permissions immediately.
 - **Expecting Ready before CNI.** Nodes stay NotReady until pod networking exists. Install CNI next.
-- **Version skew improvisation.** Matched kubeadm, kubelet, and kubectl versions prevent subtle breakage. Pin them.
+- **Version skew improvisation.** Use compatible kubeadm and kubelet versions. Install kubectl using the version-skew policy for the target cluster.
 
 ## Exam focus
 
@@ -101,7 +104,7 @@ Preparation removes the classic kubelet blockers before init runs. The init read
 ## Summary
 
 - The bare-metal three node bootstrap comes first: read current cluster state before changing anything.
-- **Node preparation precedes kubeadm init**: Each node needs a container runtime recognised by kubelet, kubeadm, kubelet, and kubectl packages at matched versions, swap disabled because kubelet refuses to start normally with swap active unless configured otherwise, and kernel modules plus sysctl settings for networking and forwarding that the CNI will require.
+- **Node preparation precedes kubeadm init**: Each node needs a container runtime recognised by kubelet and compatible kubeadm and kubelet packages. In the standard kubeadm setup, disable swap or explicitly configure kubelet to tolerate it. Prepare the kernel modules and sysctl settings required by the chosen CNI.
 - **kubeadm init bootstraps the control plane**: kubeadm init pulls control plane images, generates certificates, writes the kubeconfig for cluster administration, and installs static pod manifests for the API server, scheduler, controller manager, and etcd.
 - **Tokens and join commands enrol workers securely**: The token printed by init expires by default after a period, forcing fresh token creation with kubeadm token create for later joins.
 - **Configuration files describe intent declaratively**: kubeadm config files let teams version control cluster shape: API server endpoints, pod and service CIDRs, feature gates, and image repositories.

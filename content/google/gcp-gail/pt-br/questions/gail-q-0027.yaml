@@ -1,0 +1,16 @@
+id: gail-q-0027
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma auditoria de segurança encontra funcionários colando contratos confidenciais de fornecedores no site Gemini público e gratuito (`gemini.google.com`)."
+question: "Por que esses funcionários devem migrar do Gemini para uso pessoal para o Gemini Enterprise?"
+options:
+  - { id: a, text: "Gemini Enterprise aplica Workforce Identity Federation (SSO), ACLs de origem, CMEK e VPC Service Controls e garante que dados de clientes não treinem modelos de base" }
+  - { id: b, text: "Gemini para uso pessoal exige que cada funcionário configure Terraform e clusters Kubernetes manualmente" }
+  - { id: c, text: "Gemini Enterprise permite que funcionários compartilhem credenciais pessoais @gmail.com entre departamentos" }
+  - { id: d, text: "Gemini para uso pessoal funciona apenas offline e não se conecta ao Google Search" }
+explanation:
+  correct: "Diferentemente do Gemini para uso pessoal, Gemini Enterprise protege dados organizacionais sob termos de privacidade empresarial, aplica SSO e ACLs de origem e oferece controles como CMEK, VPC Service Controls e Cloud Audit Logs."
+  wrong:
+    b: "Gemini para uso pessoal é um aplicativo Web pessoal sem configuração de Terraform ou Kubernetes."
+    c: "Gemini Enterprise usa IAM empresarial e SSO, não contas pessoais compartilhadas."
+    d: "Gemini para uso pessoal se conecta online ao Google Search e a extensões pessoais, mas não tem controles empresariais de conformidade."

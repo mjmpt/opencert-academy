@@ -55,7 +55,7 @@ Los grupos de Auto Scaling, vistos antes, añaden y quitan capacidad. Para el re
 ### Otras funciones de rendimiento
 
 - **La hibernación** guarda la RAM en EBS y reanuda rápido, útil para aplicaciones de arranque lento.
-- **Elastic Inference y los aceleradores** añaden aceleración para la inferencia.
+- Para un modelo que resume texto, pruebe las instancias **EC2 Inf2**. Usan chips AWS Inferentia2 para acelerar la inferencia. Compare la latencia con la misma tasa de solicitudes.
 - **Dedicated Hosts y Dedicated Instances** atienden necesidades de licencias y cumplimiento, no de rendimiento.
 - **Nitro Enclaves** aíslan el procesamiento sensible.
 - **Reservas de capacidad** garantizan capacidad en una AZ.

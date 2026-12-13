@@ -1,0 +1,18 @@
+---
+id: cka-q-0075
+exam: cka
+lang: zh-hans
+scenario: "删除 claim 时绝不能销毁 database volume 的唯一副本。"
+question: "哪种 reclaim policy 可以保护数据？"
+options:
+  - { id: a, text: "用于旧版 NFS share 的清空型 Recycle" }
+  - { id: b, text: "保留 PV 和数据并进入 Released 状态以供人工处理的 Retain" }
+  - { id: c, text: "随 claim 删除 cloud volume 的 Delete" }
+  - { id: d, text: "class 的 Immediate binding mode" }
+explanation:
+  correct: "Retain 会在 claim 删除后保留 volume data，并将 PV 标为 Released，等待人工处理。"
+  wrong:
+    a: "Recycle 会清除共享内容，适用于已过时的 NFS 流程。"
+    c: "Delete 是该要求明确要避免的破坏性 policy。"
+    d: "binding 时间与删除后的数据保留无关。"
+---

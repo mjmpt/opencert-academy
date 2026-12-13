@@ -1,0 +1,20 @@
+id: cysa-q-0072
+exam: cysa
+lang: ja
+scenario: スキャナーがサーバー上の脆弱なApacheバージョンを報告しましたが、実際には同じバージョン文字列のまま、ベンダーのバックポート修正が適用されています。
+question: この指摘は何ですか。
+options:
+- id: a
+  text: 真陽性
+- id: b
+  text: 偽陰性
+- id: c
+  text: 偽陽性
+- id: d
+  text: ゼロデイ
+explanation:
+  correct: バージョン文字列に基づく検出は、バックポート済み修正を誤って報告する場合があります。
+  wrong:
+    a: 脆弱性は存在しません。
+    b: これは脆弱性を見逃した場合です。
+    d: 関係ありません。

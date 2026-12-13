@@ -22,8 +22,7 @@ exams:
     checked: 2026-12-12
     notes: "JNCIA-SEC is the prerequisite certification. Juniper certifications are valid for three years. Juniper reports pass/fail immediately."
     sources:
-      - https://www.juniper.net/us/en/training/certification/tracks/security/jncis-sec.html/
-      - https://www.juniper.net/content/dam/www/assets/flyers/us/en/security-specialist-jncis-sec.pdf
+      - https://www.juniper.net/us/en/training/certification/tracks/security/jncis-sec.html
     domains:
       - id: jsec-idp
         name: "Intrusion Detection and Prevention (IDP)"

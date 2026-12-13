@@ -1,4 +1,4 @@
-# Salesforce Certified Platform Administrator. Facts read in the Salesforce Certified Platform Administrator Exam Guide and the Administrator Certification Prep material on Salesforce Help and Trailhead on 2026-12-11: 60 scored multiple choice questions plus up to five unscored, 105 minutes, English passing score 68%, eight outline sections with weights summing to 100%.
+# Salesforce Certified Platform Administrator. Facts read in the Salesforce Certified Platform Administrator Exam Guide and the Administrator Certification Prep material on Salesforce Help and Trailhead on 2026-12-11: 60 scored multiple choice questions plus up to five unscored, 105 minutes, English and Japanese passing score 68%, eight outline sections with weights summing to 100%.
 # Only section titles and weights are stored here, shortened. Lessons explain the platform in our own words from Salesforce documentation.
 exams:
   - id: sf-admin
@@ -9,17 +9,17 @@ exams:
     target_for_content: true
     version_notes: "The current outline adds an Agentforce section at 8% and weights Data and Analytics Management highest at 17% (exam guide, read 2026-12-11). Content follows that outline only."
     exam_languages: [en, ja]
-    language_notes: "The exam guide states passing scores for the English and Japanese versions (read 2026-12-11). Recorded here; other languages are to confirm. Only English content ships in this round."
+    language_notes: "Salesforce lists English and Japanese. Both course languages are available."
     question_count: "60 scored, plus up to 5 unscored"
-    question_types: [multiple choice, multiple select]
+    question_types: [multiple choice, multiple select]  # Multiple select remains unconfirmed in the exam guide.
     duration_minutes: 105
-    passing_score: "68% (English version)"
+    passing_score: "68% (English and Japanese)"
     aliases: ["Salesforce Administrator", "ADM-201", "Platform Administrator", "Salesforce Certified Administrator"]
     practice: { questions: 60, minutes: 105, scale_min: 0, scale_max: 100, pass: 68, percent: true }
     price_usd: "200"
     retirement: "not stated; validity requires the yearly maintenance badge on Trailhead (exam guide read 2026-12-11)"
     level: associate
-    checked: 2026-12-11
+    checked: 2026-12-13
     notes: "No prerequisite. Salesforce expects platform administrator experience; the exam tests setup, governing and optimizing data, processes and user access across Sales, Service and Collaboration features (exam guide)."
     sources:
       - https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1

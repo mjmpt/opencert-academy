@@ -15,7 +15,7 @@ exams:
     duration_minutes: 90
     passing_score: "75%"
     aliases: [KCA, "Kyverno Certified Associate"]
-    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true, estimated: [questions, pass], note: "The practice count, duration, and percent threshold mirror Linux Foundation multiple choice exam guidance. They are practice settings, not a promise about a particular KCA exam form." }
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true }
     price_usd: 250
     retirement: "not stated on the active certification page or candidate guidance checked 2026-12-13"
     level: associate

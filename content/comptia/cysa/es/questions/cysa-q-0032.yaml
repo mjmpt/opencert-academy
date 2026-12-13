@@ -1,0 +1,20 @@
+id: cysa-q-0032
+exam: cysa
+lang: es
+scenario: En un incidente de phishing, un analista encuentra una dirección IP maliciosa y busca otras víctimas que se comunicaron con ella y la familia de malware que distribuyó.
+question: ¿Qué modelo utiliza el analista?
+options:
+- id: a
+  text: Cyber Kill Chain
+- id: b
+  text: OSSTMM
+- id: c
+  text: CVSS
+- id: d
+  text: Diamond Model of Intrusion Analysis
+explanation:
+  correct: Diamond Model relaciona adversario, capacidad, infraestructura y víctima. Los analistas parten de un elemento, como la infraestructura, para investigar los demás.
+  wrong:
+    a: Kill Chain ordena las etapas, pero no se centra en pivotar entre elementos.
+    b: Es una metodología de pruebas.
+    c: Puntúa vulnerabilidades.

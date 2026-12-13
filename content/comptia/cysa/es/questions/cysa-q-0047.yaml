@@ -1,0 +1,16 @@
+id: cysa-q-0047
+exam: cysa
+lang: es
+scenario: "Una empresa pasa de una red plana a una arquitectura que verifica cada solicitud de acceso, sin importar la ubicación de red."
+question: "¿Qué modelo describe esta arquitectura?"
+options:
+  - { id: a, text: "Solo defensa en profundidad" }
+  - { id: b, text: "Zero Trust" }
+  - { id: c, text: "Seguridad perimetral" }
+  - { id: d, text: "Aislamiento físico de la red" }
+explanation:
+  correct: "Zero Trust verifica continuamente la identidad, el dispositivo y el contexto para cada acceso."
+  wrong:
+    a: "La defensa en profundidad usa controles por capas, pero no define la verificación de cada solicitud."
+    c: "La seguridad perimetral confía en la red interna."
+    d: "El aislamiento físico separa sistemas, pero no describe las verificaciones por solicitud."

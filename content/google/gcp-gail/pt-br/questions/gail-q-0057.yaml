@@ -1,0 +1,16 @@
+id: gail-q-0057
+exam: gcp-gail
+lang: pt-br
+scenario: "Durante toda a conversa, um assistente de atendimento deve agir como especialista em cobrança, responder com cortesia e usar tabelas Markdown concisas."
+question: "Onde a equipe deve definir essa persona persistente e a regra de formatação?"
+options:
+  - { id: a, text: "No parâmetro stopSequences" }
+  - { id: b, text: "No texto da consulta de cada usuário durante a execução" }
+  - { id: c, text: "Em uma política IAM de um bucket do Cloud Storage" }
+  - { id: d, text: "No parâmetro systemInstruction" }
+explanation:
+  correct: "Instruções do sistema são processadas antes da entrada do usuário e persistem entre turnos. Por isso, systemInstruction é o local adequado para definir persona, função, tom e formato consistentes."
+  wrong:
+    a: "Sequências de parada interrompem a geração ao encontrar textos exatos. Não definem persona nem formato de tabela."
+    b: "Repetir diretivas nas mensagens dos usuários não impõe limites persistentes no nível do sistema entre turnos."
+    c: "Políticas IAM controlam permissões de recursos, não tom de conversa ou layout da saída."

@@ -1,0 +1,20 @@
+id: cysa-q-0087
+exam: cysa
+lang: pt-br
+scenario: Um engenheiro de detecção quer usar um ID comum para rotular uma regra que detecta comandos PowerShell codificados.
+question: Qual referência é adequada?
+options:
+- id: a
+  text: Um ID CVE
+- id: b
+  text: Um ID de técnica ATT&CK, como T1059.001
+- id: c
+  text: Um vetor CVSS
+- id: d
+  text: Um número de porta
+explanation:
+  correct: IDs ATT&CK rotulam técnicas de adversários de maneira consistente.
+  wrong:
+    a: Identifica vulnerabilidades.
+    c: Pontua vulnerabilidades.
+    d: Identifica um serviço de rede.

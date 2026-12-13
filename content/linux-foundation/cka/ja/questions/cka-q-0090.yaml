@@ -1,0 +1,18 @@
+---
+id: cka-q-0090
+exam: cka
+lang: ja
+scenario: "新規clusterでkubectl topを実行するとmetrics not availableになります。"
+question: "何のcomponentがありませんか。"
+options:
+  - { id: a, text: "ingress controller" }
+  - { id: b, text: "default StorageClass" }
+  - { id: c, text: "metrics server集約pipeline" }
+  - { id: d, text: "PodDisruptionBudget" }
+explanation:
+  correct: "resource metricには、kubeletをscrapeしてmetrics APIへ渡すmetrics serverが必要です。kubectl topはこれを参照します。"
+  wrong:
+    a: "edge controllerは使用量metricを提供しません。"
+    b: "StorageClassはvolumeをprovisionし、使用量dataには関係しません。"
+    d: "disruption budgetはevictionを制御し、metrics pipelineには関係しません。"
+---

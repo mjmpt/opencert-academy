@@ -1,7 +1,7 @@
 ---
 id: ica-l-005
 exam: istio-ica
-exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+exam_version: ICA curriculum released 2025-08-12
 objective_ids:
 - istio-ica-installation-3
 lang: en

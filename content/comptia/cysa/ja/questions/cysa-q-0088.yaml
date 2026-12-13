@@ -1,0 +1,20 @@
+id: cysa-q-0088
+exam: cysa
+lang: ja
+scenario: チームは連絡先一覧を更新し、バックアップをテストし、机上演習を実施します。
+question: これはインシデント対応のどのフェーズですか。
+options:
+- id: a
+  text: 準備
+- id: b
+  text: 封じ込め
+- id: c
+  text: 根絶
+- id: d
+  text: 復旧
+explanation:
+  correct: 準備ではインシデントの前に対応能力を整えます。
+  wrong:
+    b: インシデントの最中です。
+    c: 原因を取り除きます。
+    d: 業務を復旧します。

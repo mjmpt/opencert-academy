@@ -9,18 +9,20 @@ exams:
     version_notes: "The Linux Foundation certification page and linked CNCF curriculum present the active outline without an exam version number."
     exam_languages: [en]
     language_notes: "The Linux Foundation exam language table lists KCSA in English only. German, Japanese, Simplified Chinese, and Polish are not listed for KCSA. Checked 2026-12-13."
-    question_count: "to confirm (not stated on official pages checked)"
+    question_count: 60
     question_types: [multiple choice]
     duration_minutes: 90
-    passing_score: "to confirm (not stated on official pages checked)"
+    passing_score: "75%"
     aliases: [KCSA, "Kubernetes and Cloud Native Security Associate"]
-    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "The vendor does not publish an item count or raw percentage threshold on the pages checked. 60 questions and 70% are OCA practice estimates. The 90-minute duration matches the vendor's stated exam duration." }
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true }
     price_usd: 250
     retirement: "not stated on the official pages checked"
     level: associate
     checked: 2026-12-13
     notes: "Active online, proctored, multiple-choice exam. The certification is valid for two years. No prerequisites are stated."
     sources:
+      - https://docs.linuxfoundation.org/tc-docs/certification/faq-mc
+      - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
       - https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/
       - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
       - https://github.com/cncf/curriculum/blob/main/KCSA_Curriculum.pdf

@@ -1,0 +1,20 @@
+id: cysa-q-0064
+exam: cysa
+lang: ja
+scenario: 同じ種類のアラートを、アナリストごとに異なる方法で処理し、結果もばらばらです。
+question: 導入すべきものは何ですか。
+options:
+- id: a
+  text: 一般的なアラート種別向けの標準プレイブック
+- id: b
+  text: ダッシュボードの追加
+- id: c
+  text: ログソースの削減
+- id: d
+  text: 勤務時間の延長
+explanation:
+  correct: プレイブックにより、対応を一貫させて繰り返せるようになります。
+  wrong:
+    b: 対応を標準化できません。
+    c: 可視性を失います。
+    d: 関係ありません。

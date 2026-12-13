@@ -13,4 +13,4 @@ sources:
     title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
     checked: 2026-11-23
 ---
-One lesson per exam topic of version 2.0. CLI examples use common IOS syntax; practise them in a lab or simulator. Cisco publishes neither the question count nor the passing score, so the practice exam uses estimates and marks them as such.
+This course covers CCNA v2.0, available from February 3, 2027. February 2, 2027 is the last day to take v1.1. CLI examples use common IOS syntax; practise them in a lab or simulator. Cisco publishes neither the question count nor the passing score, so the practice exam uses estimates and marks them as such.

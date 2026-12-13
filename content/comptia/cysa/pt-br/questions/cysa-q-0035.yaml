@@ -1,0 +1,20 @@
+id: cysa-q-0035
+exam: cysa
+lang: pt-br
+scenario: Malware foi confirmado em três servidores. A equipe os isolou da rede.
+question: Qual fase deve vir em seguida?
+options:
+- id: a
+  text: Preparação
+- id: b
+  text: Lições aprendidas
+- id: c
+  text: Erradicação
+- id: d
+  text: Detecção
+explanation:
+  correct: Após a contenção, a erradicação remove o malware, a persistência e a causa da entrada. Depois vêm a recuperação e as atividades posteriores ao incidente.
+  wrong:
+    a: Essa etapa ocorre antes dos incidentes.
+    b: Ela ocorre após a recuperação.
+    d: O malware já foi detectado.

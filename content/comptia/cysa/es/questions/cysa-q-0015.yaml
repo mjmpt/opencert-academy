@@ -1,0 +1,20 @@
+id: cysa-q-0015
+exam: cysa
+lang: es
+scenario: Un gerente del SOC quiere una cifra que muestre si la automatización redujo el tiempo entre la alerta y la contención.
+question: ¿Qué métrica corresponde?
+options:
+- id: a
+  text: Cantidad de reglas del SIEM
+- id: b
+  text: Tiempo medio de respuesta
+- id: c
+  text: Cantidad de vulnerabilidades encontradas
+- id: d
+  text: Volumen total de registros por día
+explanation:
+  correct: El tiempo medio de respuesta mide cuánto se tarda en actuar después de la detección. Compararlo antes y después de automatizar muestra el efecto.
+  wrong:
+    a: La cantidad no dice nada sobre la rapidez.
+    c: Mide el análisis de vulnerabilidades, no la velocidad de respuesta.
+    d: El volumen no mide la velocidad.

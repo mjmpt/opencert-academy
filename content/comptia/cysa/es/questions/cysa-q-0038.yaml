@@ -1,0 +1,20 @@
+id: cysa-q-0038
+exam: cysa
+lang: es
+scenario: EDR muestra actividad de ransomware en un servidor de archivos que sigue funcionando. El equipo legal prevé un litigio.
+question: ¿Qué debería hacer primero el responsable para contenerlo y preservar las pruebas?
+options:
+- id: a
+  text: Aislar el servidor con el aislamiento de red de EDR y capturar la memoria
+- id: b
+  text: Desconectar de inmediato el cable de alimentación
+- id: c
+  text: Restaurar el servidor desde la copia de seguridad de anoche
+- id: d
+  text: Ejecutar un análisis antivirus completo y eliminar las detecciones
+explanation:
+  correct: El aislamiento de red detiene la propagación y mantiene el sistema activo para recoger pruebas volátiles, como la memoria. Recójalas primero según su volatilidad.
+  wrong:
+    b: Destruye las pruebas de memoria.
+    c: Restaurar antes de determinar el alcance puede destruir pruebas y reintroducir la infección.
+    d: Cambia las pruebas y puede pasar por alto la persistencia.

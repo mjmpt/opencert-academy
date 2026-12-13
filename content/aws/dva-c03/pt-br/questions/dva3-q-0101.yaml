@@ -1,0 +1,16 @@
+id: dva3-q-0101
+exam: dva-c03
+lang: pt-br
+scenario: 'Uma equipe usa um assistente de código com IA para rascunhar um manipulador do AWS Lambda com base em uma especificação curta. O assistente sugere uma dependência e uma ação IAM que a especificação não solicitou.'
+question: 'O que o desenvolvedor deve fazer antes de mesclar a alteração?'
+options:
+  - { id: a, text: 'Mesclá-la porque o assistente gerou código com base na especificação' }
+  - { id: b, text: 'Revisar o código e as permissões e executar os testes e as verificações de segurança do projeto' }
+  - { id: c, text: 'Conceder permissões de administrador à função para que o código funcione' }
+  - { id: d, text: 'Remover a especificação e confiar nos testes gerados' }
+explanation:
+  correct: 'O código gerado é uma proposta. Revise a lógica e as permissões de privilégio mínimo e execute os mesmos testes e verificações de segurança usados para outros códigos. As demais opções ignoram a revisão ou ampliam o acesso sem justificativa.'
+  wrong:
+    a: "Uma sugestão da ferramenta não é uma aprovação. A revisão continua necessária."
+    c: "Permissões de administrador violam o privilégio mínimo e não validam o código."
+    d: "Testes gerados podem repetir as lacunas da solicitação e não substituem a especificação."

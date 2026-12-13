@@ -1,0 +1,16 @@
+id: dva3-q-0023
+exam: dva-c03
+lang: es
+scenario: "Una tabla de sesiones debe marcar los registros para su eliminación después de 24 horas, sin una tarea de borrado programada."
+question: "¿Qué función debe usar el desarrollador?"
+options:
+  - { id: a, text: "Un trabajo nocturno con Scan y DeleteItem" }
+  - { id: b, text: "DynamoDB Streams" }
+  - { id: c, text: "Recuperación a un momento dado (point-in-time recovery)" }
+  - { id: d, text: "Time to Live (TTL) con un atributo de marca de caducidad" }
+explanation:
+  correct: "TTL de DynamoDB marca un elemento para su eliminación asíncrona después de la marca de tiempo Unix. La expiración no fija una hora exacta de borrado y las eliminaciones TTL no consumen capacidad de escritura."
+  wrong:
+    a: "Consume lecturas y escrituras y requiere código."
+    b: "Registra los cambios; no elimina elementos."
+    c: "Es una función de copias de seguridad."

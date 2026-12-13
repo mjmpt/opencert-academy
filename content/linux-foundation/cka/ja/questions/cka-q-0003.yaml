@@ -1,0 +1,18 @@
+---
+id: cka-q-0003
+exam: cka
+lang: ja
+scenario: "監査で、広いグループに対しsecretsへのverb *を許可するRoleBindingが見つかりました。"
+question: "適切な是正方針はどれですか。"
+options:
+  - { id: a, text: "監査を簡単にするため、そのグループをcluster-adminに加える" }
+  - { id: b, text: "wildcard grantは効率的なので維持する" }
+  - { id: c, text: "wildcard verbを明示したverbに置き換え、可能ならresourceNamesでsecretsへのアクセスを限定する" }
+  - { id: d, text: "グループとそのグループが所有するすべてのPodを削除する" }
+explanation:
+  correct: "wildcardは将来追加されるresourceにも権限を広げます。verbを明示しresourceNamesを使うと最小権限に戻せます。"
+  wrong:
+    a: "cluster-adminにすると問題を解決せず、権限をさらに広げます。"
+    b: "wildcard verbは、新しいresourceの追加に伴って権限が気付かず広がるため監査上の問題です。"
+    d: "workloadの削除は、policy設計の問題に対する不適切な対応です。"
+---

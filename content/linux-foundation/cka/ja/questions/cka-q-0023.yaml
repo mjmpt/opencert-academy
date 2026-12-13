@@ -1,0 +1,18 @@
+---
+id: cka-q-0023
+exam: cka
+lang: ja
+scenario: "管理者がproductionに残ったinstanceを整理するため、CRDを削除します。"
+question: "見落としていた可能性が高い影響はどれですか。"
+options:
+  - { id: a, text: "CRDを削除すると、そのkindのすべてのinstanceも削除される" }
+  - { id: b, text: "instanceが次のCRD versionへ自動変換される" }
+  - { id: c, text: "storage versionのinstanceだけが削除される" }
+  - { id: d, text: "etcdに孤立したcopyが残るのでinstanceは引き続きqueryできる" }
+explanation:
+  correct: "CRDを削除するとtype登録と全instanceが削除されます。破壊的なlifecycleの動作です。"
+  wrong:
+    b: "削除時にversion変換やmigrationは行われません。"
+    c: "definitionとともにすべてのversionのinstanceが消えます。"
+    d: "CRDの削除後にquery可能な孤立instanceは残りません。"
+---

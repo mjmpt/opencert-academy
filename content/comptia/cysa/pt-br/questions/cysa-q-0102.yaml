@@ -1,0 +1,20 @@
+id: cysa-q-0102
+exam: cysa
+lang: pt-br
+scenario: Os invasores permaneceram na rede por seis dias antes de serem detectados.
+question: Qual métrica descreve isso?
+options:
+- id: a
+  text: Tempo médio de resposta
+- id: b
+  text: Dwell time, ou tempo de permanência
+- id: c
+  text: Atingimento do SLA
+- id: d
+  text: Taxa de falsos positivos
+explanation:
+  correct: Dwell time mede por quanto tempo os invasores permanecem sem ser detectados.
+  wrong:
+    a: Tempo entre detecção e contenção.
+    c: Trata do gerenciamento de vulnerabilidades.
+    d: Mede a qualidade dos alertas.

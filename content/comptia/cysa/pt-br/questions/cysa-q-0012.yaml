@@ -1,0 +1,16 @@
+id: cysa-q-0012
+exam: cysa
+lang: pt-br
+scenario: "Uma equipe de segurança quer compartilhar indicadores com um grupo do setor em um formato que as ferramentas dos parceiros possam importar automaticamente e indicar até onde cada relatório pode ser repassado."
+question: "Qual combinação atende a esses requisitos?"
+options:
+  - { id: a, text: "Relatórios PDF e e-mail" }
+  - { id: b, text: "Syslog e NetFlow" }
+  - { id: c, text: "Vetores CVSS e pontuações EPSS" }
+  - { id: d, text: "STIX por TAXII, com rótulos Traffic Light Protocol" }
+explanation:
+  correct: "STIX estrutura informações sobre ameaças e TAXII as transporta. Os rótulos TLP indicam até onde um relatório pode ser compartilhado. O NIST SP 800-150 aborda práticas seguras de compartilhamento."
+  wrong:
+    a: "As ferramentas não conseguem importar PDFs de forma confiável."
+    b: "São formatos de logs e fluxo, não de compartilhamento de inteligência."
+    c: "Esses padrões avaliam vulnerabilidades, não compartilham inteligência."

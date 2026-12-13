@@ -1,0 +1,18 @@
+---
+id: cka-q-0041
+exam: cka
+lang: ja
+scenario: "liveness checkが外部のpayment dependencyを調べており、障害中にすべてのPodがrestartします。"
+question: "この大量restartを起こした設計ミスは何ですか。"
+options:
+  - { id: a, text: "containerにCPU requestがない" }
+  - { id: b, text: "livenessのperiodが長すぎる" }
+  - { id: c, text: "livenessは内部の健全性だけを調べるべきで、依存先の状態はreadinessで扱う" }
+  - { id: d, text: "常にlivenessをstartup probeで置き換えるべきである" }
+explanation:
+  correct: "依存先に連動したlivenessは、下流の障害を大量restartに変えてしまいます。外部依存を含む確認はreadinessで行います。"
+  wrong:
+    a: "requestはschedulingやmetricに影響しますが、probeの意味は変えません。"
+    b: "検査を遅くするとrestart stormの発生を遅らせますが、原因は解決しません。"
+    d: "startup probeは起動猶予を設けるもので、依存関係の連動を解決しません。"
+---

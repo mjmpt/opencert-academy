@@ -1,0 +1,20 @@
+id: cysa-q-0076
+exam: cysa
+lang: es
+scenario: Dos vulnerabilidades tienen CVSS 9.8. Una está en la lista CISA KEV y expuesta a Internet; la otra es interna y no tiene exploits conocidos.
+question: ¿Cuál debería corregirse primero?
+options:
+- id: a
+  text: La incluida en KEV y expuesta a Internet
+- id: b
+  text: La interna
+- id: c
+  text: Tienen la misma prioridad; elija al azar
+- id: d
+  text: Ninguna, la puntuación CVSS es demasiado alta para corregirlas
+explanation:
+  correct: La explotación conocida y la exposición aumentan la prioridad más allá de la puntuación base.
+  wrong:
+    b: Tiene menor exposición y no se conoce su explotación.
+    c: El contexto es importante.
+    d: No es un motivo válido.

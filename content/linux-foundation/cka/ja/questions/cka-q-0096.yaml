@@ -1,0 +1,22 @@
+---
+id: cka-q-0096
+exam: cka
+lang: ja
+scenario: application logには異常がありませんが、sidecar proxy logにはupstream resetがあります。
+question: 証拠の確認順で起きている誤りはどれですか。
+options:
+- id: a
+  text: logをeventと照合している
+- id: b
+  text: main container streamだけ読み、sidecar streamを無視している
+- id: c
+  text: 障害中にtimestampを使っている
+- id: d
+  text: application logだけを全面的に信用している
+explanation:
+  correct: 複数containerのPodでは証拠がstreamごとに分かれます。application logだけではsidecar障害を見落とします。
+  wrong:
+    a: eventとの照合はプラットフォーム側の原因とlogを結び付ける正しい方法です。
+    c: timestampは証拠の順序を並べるのに役立ちます。
+    d: 誤りは1つのstreamだけを見ることです。
+---

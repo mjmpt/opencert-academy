@@ -1,0 +1,20 @@
+id: cysa-q-0041
+exam: cysa
+lang: es
+scenario: La junta solicita una visión del riesgo de vulnerabilidades. El equipo de seguridad suele enviar una exportación de escaneo de 90 páginas.
+question: ¿Qué debería recibir la junta?
+options:
+- id: a
+  text: Un resumen de una página con tendencias, riesgos principales expresados en términos de negocio y resultados frente a los SLA
+- id: b
+  text: La exportación completa con todos los detalles de CVE
+- id: c
+  text: Registros sin procesar del SIEM
+- id: d
+  text: Una lista con las direcciones IP de todos los hosts
+explanation:
+  correct: Los informes deben adaptarse a su audiencia. La dirección necesita tendencias, riesgos clave y decisiones; los responsables necesitan listas detalladas de tareas.
+  wrong:
+    b: Demasiado detallado para la audiencia.
+    c: No responde a la solicitud.
+    d: Los detalles carecen de contexto para la dirección.

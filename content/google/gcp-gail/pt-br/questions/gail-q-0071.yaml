@@ -1,0 +1,16 @@
+id: gail-q-0071
+exam: gcp-gail
+lang: pt-br
+scenario: "Auditores descobrem que cinco agentes de compras e RH compartilham uma chave de conta de serviço de longa duração. Não conseguem identificar o agente ou usuário que iniciou uma consulta ao banco."
+question: "Como Agent Identity resolve essa exposição?"
+options:
+  - { id: a, text: "Armazenando chaves de API compartilhadas no systemInstruction de cada agente" }
+  - { id: b, text: "Desativando registros de auditoria para solicitações delegadas de usuários" }
+  - { id: c, text: "Emitindo para cada agente uma identidade SPIFFE exclusiva com certificados de curta duração e registros de auditoria do agente e do usuário" }
+  - { id: d, text: "Concedendo funções básicas Owner a todos os agentes em toda a organização" }
+explanation:
+  correct: "Agent Identity atribui a cada agente uma identidade SPIFFE criptográfica exclusiva, apoiada por certificados X.509 de 24 horas, proteção mTLS ou DPoP e registros que identificam o agente e o usuário iniciador."
+  wrong:
+    a: "Incluir credenciais em prompts ou instruções do sistema expõe segredos e impede atribuição por agente."
+    b: "Agent Identity melhora a capacidade de auditoria ao registrar agente e usuário delegante, não desativa registros."
+    d: "Funções básicas violam o menor privilégio e ampliam o impacto possível em recursos não relacionados."

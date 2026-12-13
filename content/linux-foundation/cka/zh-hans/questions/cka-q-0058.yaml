@@ -1,0 +1,22 @@
+---
+id: cka-q-0058
+exam: cka
+lang: zh-hans
+scenario: application 团队 要将 route 连接到 平台 团队 声明的共享入口。
+question: 哪个 Gateway API resource 声明该入口的 listener 和 hostname？
+options:
+- id: a
+  text: Service 上的 Ingress class annotation
+- id: b
+  text: 只有 parentRefs 的 HTTPRoute
+- id: c
+  text: 带有 listener 并附加到 GatewayClass 的 Gateway
+- id: d
+  text: 权限对象 ReferenceGrant
+explanation:
+  correct: Gateway 声明 listener、port、protocol 和 hostname，并由 实现 配置，可供多个 route 共享。
+  wrong:
+    a: Ingress annotation 属于旧版 Ingress model。
+    b: HTTPRoute 会附加到 Gateway，但不声明入口 listener。
+    d: ReferenceGrant 允许引用，不声明 listener。
+---

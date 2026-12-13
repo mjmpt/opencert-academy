@@ -1,0 +1,16 @@
+id: cysa-q-0014
+exam: cysa
+lang: pt-br
+scenario: "Cada analista trata os alertas de malware de uma forma: alguns isolam os hosts, outros apenas abrem chamados, e os códigos de encerramento variam. O gerente quer automatizar a resposta."
+question: "O que deve ser feito primeiro?"
+options:
+  - { id: a, text: "Comprar um SIEM novo" }
+  - { id: b, text: "Automatizar as etapas usadas pelo analista mais rápido" }
+  - { id: c, text: "Definir e documentar um playbook padrão com severidades e códigos de encerramento compartilhados" }
+  - { id: d, text: "Desativar alertas de baixa severidade" }
+explanation:
+  correct: "Padronize antes de automatizar. Um playbook documentado oferece um processo consistente, que pode ser medido e então automatizado com segurança."
+  wrong:
+    a: "Uma ferramenta nova não corrige um processo inconsistente."
+    b: "Isso automatiza os hábitos de uma pessoa, não um processo acordado."
+    d: "Isso reduz o volume, mas não elimina a inconsistência."

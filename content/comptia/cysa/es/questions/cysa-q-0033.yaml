@@ -1,0 +1,20 @@
+id: cysa-q-0033
+exam: cysa
+lang: es
+scenario: Un ingeniero de detección quiere saber para qué técnicas de ataque tiene reglas el SOC y dónde hay brechas. Usa identificadores como T1566 y T1059.001.
+question: ¿Qué marco corresponde?
+options:
+- id: a
+  text: Cyber Kill Chain
+- id: b
+  text: MITRE ATT&CK
+- id: c
+  text: Traffic Light Protocol
+- id: d
+  text: NIST SP 800-40
+explanation:
+  correct: ATT&CK cataloga tácticas y técnicas con identificadores. Es la herramienta estándar para asignar cobertura de detección y planificar búsquedas.
+  wrong:
+    a: Tiene siete etapas, pero no esos identificadores de técnicas.
+    c: TLP indica límites de difusión.
+    d: Trata la gestión de parches.

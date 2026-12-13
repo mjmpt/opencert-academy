@@ -1,0 +1,20 @@
+id: cka-q-0060
+exam: cka
+lang: ja
+scenario: HTTPRouteはplatform Gatewayにattach済みですが、backend Serviceは別namespaceにあり、そのbackendについてRefNotPermittedが報告されています。
+question: backend参照を許可する変更はどれですか。
+options:
+- id: a
+  text: backend Serviceのnamespaceに、その参照を許可するReferenceGrantを作成する
+- id: b
+  text: route用のLoadBalancer Service
+- id: c
+  text: cluster全体に2つ目のGatewayClass
+- id: d
+  text: そのnamespace用のIngressClass
+explanation:
+  correct: '参照先namespaceのReferenceGrantがnamespace間backend参照を許可できます。Gateway listenerのallowedRoutesはRouteのGateway attachmentを別途制御します。'
+  wrong:
+    b: '許可は対象Serviceを所有するnamespaceから与えます。'
+    c: 'Routeはすでにattachしています。listener ruleはnamespace間backend参照を許可しません。'
+    d: 'GatewayClassはcluster-scopedでcontrollerを選びますが、このServiceへのアクセスは許可しません。'

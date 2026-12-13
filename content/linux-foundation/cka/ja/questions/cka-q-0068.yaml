@@ -1,0 +1,18 @@
+---
+id: cka-q-0068
+exam: cka
+lang: ja
+scenario: "Podから、存在するServiceのFQDNにnslookupを実行するとNXDOMAINになります。"
+question: "NXDOMAINが示す状態は何ですか。"
+options:
+  - { id: a, text: "応答対象zoneのdata内にその名前が存在しない" }
+  - { id: b, text: "resolverへ到達できずtimeoutしている" }
+  - { id: c, text: "ServiceのTLS certificateが一致しない" }
+  - { id: d, text: "EndpointSliceが空である" }
+explanation:
+  correct: "NXDOMAINは権威ある不存在の応答で、timeoutやendpoint data不足とは異なります。"
+  wrong:
+    b: "timeoutはresolverへ到達できないことを示し、不存在の回答ではありません。"
+    c: "通常のDNS存在確認にTLSは関係しません。"
+    d: "sliceが空でもaddressなしの応答となり、Service nameのNXDOMAINにはなりません。"
+---

@@ -1,0 +1,16 @@
+id: dva3-q-0305
+exam: dva-c03
+lang: pt-br
+scenario: "Um desenvolvedor quer ajuda de IA para preparar uma verificação pós-implantação para um lançamento existente do CodePipeline. O estágio de produção já tem uma ação de aprovação manual."
+question: "Qual abordagem usa ferramentas de IA da AWS nesse fluxo?"
+options:
+  - { id: a, text: "Deixar um assistente de IA criar um novo pipeline e conceder a si próprio permissões de produção." }
+  - { id: b, text: "Usar o AWS Quick para desktop para delegar uma tarefa de programação ao Kiro, revisar o script de validação e executá-lo no pipeline existente mantendo a aprovação." }
+  - { id: c, text: "Ignorar a aprovação configurada porque o código gerado passou localmente." }
+  - { id: d, text: "Pedir ao assistente que implante diretamente com credenciais de administrador." }
+explanation:
+  correct: "O AWS Quick para desktop pode encaminhar trabalho de programação a um agente como o Kiro. Um script de validação revisado pode ser executado no fluxo existente, enquanto as aprovações e permissões configuradas continuam controlando o lançamento."
+  wrong:
+    a: "A tarefa é apoiar o trabalho em um pipeline existente; os perfis aprovados continuam controlando as permissões de produção."
+    c: "Um teste local não substitui a ação de aprovação do pipeline."
+    d: "A implantação direta com credenciais de administrador contorna os controles de lançamento existentes."

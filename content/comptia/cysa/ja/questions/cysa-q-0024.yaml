@@ -1,0 +1,20 @@
+id: cysa-q-0024
+exam: cysa
+lang: ja
+scenario: チームは、インターセプトプロキシ経由で細工したリクエストを送信し、Webアプリケーションのインジェクションやクロスサイトスクリプティングの問題を探したいと考えています。
+question: この作業に適したツールはどれですか。
+options:
+- id: a
+  text: OWASP ZAPまたはBurp Suite
+- id: b
+  text: Nmap
+- id: c
+  text: クラウドポスチャ管理ツール
+- id: d
+  text: ディスクフォレンジック一式
+explanation:
+  correct: ZAPとBurp SuiteはインターセプトプロキシおよびWebスキャナーとして動作します。OWASP Top 10などのリスクを対象に、Webアプリケーションの入力処理を検証するためのツールです。
+  wrong:
+    b: ポートとサービスを調べるもので、Web入力の欠陥は探しません。
+    c: クラウドの設定を確認するツールです。
+    d: 証拠イメージを解析するツールです。

@@ -1,0 +1,18 @@
+---
+id: cka-q-0098
+exam: cka
+lang: zh-hans
+scenario: "Service DNS 名称能解析，但连接立即失败。"
+question: "下一步如何区分 endpoint 与 backend？"
+options:
+  - { id: a, text: "更改 StorageClass 默认值" }
+  - { id: b, text: "提高 HPA maxReplicas" }
+  - { id: c, text: "列出 EndpointSlice，然后直接对 Pod IP 执行 curl" }
+  - { id: d, text: "重启 ingress controller" }
+explanation:
+  correct: "EndpointSlice 能验证转发目标；直接 curl Pod IP 可绕过 Service 机制，验证 backend 是否可达。"
+  wrong:
+    a: "storage 默认值与连接路径无关。"
+    b: "扩容无法修复 selector 或 port forwarding 问题。"
+    d: "重启 edge 组件不能诊断内部 endpoint 或 backend。"
+---

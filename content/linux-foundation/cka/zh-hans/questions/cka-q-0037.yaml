@@ -1,0 +1,18 @@
+---
+id: cka-q-0037
+exam: cka
+lang: zh-hans
+scenario: "负载在 target 附近波动时，replica 数快速反复增减。"
+question: "HPA 的哪个 behavior 字段可以减少频繁 scale down？"
+options:
+  - { id: a, text: "提高 maxReplicas" }
+  - { id: b, text: "behavior 配置中的 scale down stabilization window" }
+  - { id: c, text: "完全移除 minReplicas" }
+  - { id: d, text: "只提高 CPU target 百分比" }
+explanation:
+  correct: "stabilization 会延迟 scale down 决策，避免短暂负载下降导致 fleet 反复缩小。"
+  wrong:
+    a: "提高上限会允许更大范围的波动。"
+    c: "移除下限会在低谷期间危及可用性，并可能加剧波动。"
+    d: "改变 target 会移动平衡点，但不会提供时间上的抑制。"
+---

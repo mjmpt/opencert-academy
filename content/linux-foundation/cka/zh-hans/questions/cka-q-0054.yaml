@@ -1,0 +1,18 @@
+---
+id: cka-q-0054
+exam: cka
+lang: zh-hans
+scenario: "只有集群内部的 client 可以通过 DNS 名称访问 API。"
+question: "哪种 Service type 合适？"
+options:
+  - { id: a, text: "暴露 public address 的 LoadBalancer" }
+  - { id: b, text: "作为集群内部默认类型的 ClusterIP" }
+  - { id: c, text: "将 cloud hostname 设为别名的 ExternalName" }
+  - { id: d, text: "对外开放每个 node 的 NodePort" }
+explanation:
+  correct: "ClusterIP 分配仅能在集群内访问的 virtual IP 和 DNS 名称。"
+  wrong:
+    a: "LoadBalancer 会让不需要访问的外部 client 也能到达。"
+    c: "ExternalName 为外部 DNS 名称创建别名，不会映射内部 Pod backend。"
+    d: "NodePort 会将 Service 暴露到集群边界之外。"
+---

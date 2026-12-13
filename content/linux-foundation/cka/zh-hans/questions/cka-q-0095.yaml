@@ -1,0 +1,18 @@
+---
+id: cka-q-0095
+exam: cka
+lang: zh-hans
+scenario: "需要获取 api container 前一个 instance 的 log。"
+question: "输入用于读取前一个 container 输出的 kubectl logs flag：____"
+options:
+  - { id: a, text: "--previous" }
+  - { id: b, text: "--last-logs" }
+  - { id: c, text: "--prior" }
+  - { id: d, text: "--before-restart" }
+explanation:
+  correct: "--previous 可以在 crashloop 诊断中选择前一个 container instance 的 log。"
+  wrong:
+    b: "--last-logs 不是指定前一个 instance 的 flag。"
+    c: "--prior 不是有效的 flag 拼写。"
+    d: "--before-restart 不是这里的 kubectl logs flag。"
+---

@@ -1,4 +1,4 @@
-# NVIDIA, exam NCA-GENL. Facts read on 2026-12-05 from https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+# NVIDIA, exam NCA-GENL. Facts read on 2026-12-13 from https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
 exams:
   - id: nca-genl
     vendor: NVIDIA
@@ -7,20 +7,20 @@ exams:
     version: "not stated on the page"
     target_for_content: true
     exam_languages: [en]
-    language_notes: "Language as listed on the certification page on 2026-12-05: English."
+    language_notes: "NVIDIA lists English."
     question_count: "50-60"
     question_types: [multiple choice]
     duration_minutes: 60
     passing_score: "to confirm (not on the page)"
     aliases: ["NCA-GENL", "NVIDIA Generative AI LLM Associate", "NCAGENL"]
-    practice: { questions: 50, minutes: 60, scale_min: 0, scale_max: 100, pass: 70 }
+    practice: { questions: 50, minutes: 60, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "The 70% practice target is an OCA estimate. NVIDIA does not list a numeric passing score on the exam page." }
     price_usd: 125
     retirement: not stated
     level: associate
-    checked: 2026-12-05
+    checked: 2026-12-13
     sources:
       - https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
-    notes: "AI-related. Delivered through Certiverse (per search summary of the page, to confirm). Valid two years; recertify by retaking. Prerequisite: basic understanding of generative AI and LLMs. Practice block pass mark is a placeholder, not vendor data. Some objective wording was truncated or de-duplicated when read; objectives repeated by NVIDIA in several domains are listed once, in the first domain. Re-read the page before writing content."
+    notes: "NVIDIA lists basic knowledge of generative AI and LLMs as a prerequisite. Exam access requires a Certiverse account. Certification is valid for two years and can be renewed by retaking the exam. Repeated objectives appear under their first domain."
     domains:
       - id: genl-1
         name: Core Machine Learning and AI Knowledge
@@ -51,7 +51,7 @@ exams:
           - { id: genl-3.1, name: Assist in model training and training optimization under the supervision of a senior team member }
           - { id: genl-3.2, name: "Assist in preparing (e.g., scraping, tokenization) large datasets for pretraining, fine-tuning, and RLHF" }
           - { id: genl-3.3, name: Assist in the design and conduct of hardware or software tests for LLM applications }
-          - { id: genl-3.4, name: "Assist in the evaluation of current or emerging technologies to consider factors such as cost, portability (wording truncated, to confirm)" }
+          - { id: genl-3.4, name: "Help assess current or emerging technologies for cost, portability, compatibility and usability" }
           - { id: genl-3.5, name: "Awareness of, and/or participation in, data collection from human subjects (e.g., RLHF)" }
           - { id: genl-3.6, name: Evaluate and refine existing models / benchmarking }
           - { id: genl-3.7, name: Executes experimentation to evaluate models and pipelines }

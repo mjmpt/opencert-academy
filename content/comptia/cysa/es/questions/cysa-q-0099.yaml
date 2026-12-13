@@ -1,0 +1,20 @@
+id: cysa-q-0099
+exam: cysa
+lang: es
+scenario: Un equipo cierra tickets en cuanto se programa un parche, por lo que su cumplimiento del SLA parece perfecto, pero los nuevos escaneos siguen detectando las vulnerabilidades.
+question: ¿Qué debería cambiar?
+options:
+- id: a
+  text: Eliminar los nuevos escaneos
+- id: b
+  text: Aumentar los plazos del SLA
+- id: c
+  text: Informar solo la cantidad de tickets
+- id: d
+  text: Detener el reloj del SLA solo cuando un nuevo escaneo confirme la corrección
+explanation:
+  correct: Verificar la corrección permite mantener métricas fiables.
+  wrong:
+    a: Oculta el problema.
+    b: No corrige la medición.
+    c: Es el mismo problema.

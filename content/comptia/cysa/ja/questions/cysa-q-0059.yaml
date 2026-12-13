@@ -1,0 +1,20 @@
+id: cysa-q-0059
+exam: cysa
+lang: ja
+scenario: アナリストは攻撃者が横方向移動にWMIを使うという仮説を立て、アラートなしにログから証拠を検索しています。
+question: これはどの活動ですか。
+options:
+- id: a
+  text: インシデントの封じ込め
+- id: b
+  text: 脅威ハンティング
+- id: c
+  text: 脆弱性スキャン
+- id: d
+  text: 侵入テスト
+explanation:
+  correct: ハンティングは仮説に基づいて脅威を能動的に検索します。
+  wrong:
+    a: 確認済みインシデントに続く作業です。
+    c: 弱点を探します。
+    d: 許可を得た攻撃シミュレーションです。

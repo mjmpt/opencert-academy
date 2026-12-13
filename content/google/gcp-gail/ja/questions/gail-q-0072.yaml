@@ -7,10 +7,10 @@ options:
   - { id: a, text: "各エージェントのユーザープロンプトに正規表現のルールを埋め込む" }
   - { id: b, text: "受信トラフィックと送信トラフィックのために、Agent Gateway に Model Armor のポリシーを設定する" }
   - { id: c, text: "外部の MCP サーバーすべてで temperature を 0.0 に設定する" }
-  - { id: d, text: "ライブのユーザーのペイロードを墨消しするために、INSPECT_ONLY モードのみに頼る" }
+  - { id: d, text: "ライブのユーザーペイロードの検出値を削除または置換するために、INSPECT_ONLY のみに頼る" }
 explanation:
   correct: "Agent Gateway に Model Armor をデプロイすると、Client-to-Agent の受信と Agent-to-Anywhere の送信の検査が統合されます。これにより、プロンプトインジェクション、脱獄、MCP のペイロードのリスクを一箇所で検出できます。"
   wrong:
     a: "エージェントごとのプロンプトルールは作業を重複させ、インジェクション攻撃によって容易に回避されます。"
     c: "サンプリングの temperature はモデルのトークンのランダム性を制御するものであり、ゲートウェイのトラフィックをインジェクションについて検査するものではありません。"
-    d: "INSPECT_ONLY はログの墨消しのみを行います。ライブのトラフィックを墨消しするには、de-identify テンプレートを使った INSPECT_AND_BLOCK が必要です。"
+    d: "INSPECT_ONLY はログの機微なデータを削除するだけで、ライブのペイロードは変更しません。ライブトラフィック内の検出値の削除には、de-identify テンプレートと INSPECT_AND_BLOCK が必要です。検出値を代替文字列に置換する処理は別の変換です。"

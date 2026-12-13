@@ -1,0 +1,22 @@
+---
+id: cka-q-0083
+exam: cka
+lang: zh-hans
+scenario: kubelet 停止上报后，node 显示 Ready Unknown。
+question: 首先查看哪项 host 证据可以解释机制？
+options:
+- id: a
+  text: Ingress access log
+- id: b
+  text: Pod application log
+- id: c
+  text: node 上的 kubelet journal
+- id: d
+  text: StorageClass parameter map
+explanation:
+  correct: kubelet journal 会直接记录受影响 node 上的 运行时、CNI、certificate 和上报问题。
+  wrong:
+    a: edge log 无法诊断 node agent 故障。
+    b: Pod log 显示的是 node 停止上报之后的 workload 影响。
+    d: provisioner parameter 是 cluster object，与 kubelet 上报无关。
+---

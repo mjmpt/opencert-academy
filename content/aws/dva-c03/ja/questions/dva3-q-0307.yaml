@@ -1,0 +1,16 @@
+id: dva3-q-0307
+exam: dva-c03
+lang: ja
+scenario: "EKS の Pod は起動しましたが、アプリケーションは参照データを読み込み中で、リクエストを処理できません。準備が整うまでサービスエンドポイントから除外したいと考えています。"
+question: "この状態を通知する probe はどれですか。"
+options:
+  - { id: a, text: "起動の遅れごとに再起動を強制する liveness probe" }
+  - { id: b, text: "CloudWatch メトリクスフィルター" }
+  - { id: c, text: "readiness probe" }
+  - { id: d, text: "API Gateway の使用量プラン" }
+explanation:
+  correct: "readiness probe は Pod がトラフィックを受け取る準備ができているかを制御します。liveness probe は再起動が必要な停止プロセスを扱います。"
+  wrong:
+    a: "起動に時間がかかるだけではプロセスが停止したとは言えません。"
+    b: "メトリクスフィルターは一致するログイベントからメトリクスを作成します。"
+    d: "使用量プランは API キー、スロットリング、クォータを管理します。"

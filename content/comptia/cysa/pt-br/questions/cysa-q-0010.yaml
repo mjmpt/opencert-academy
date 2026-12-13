@@ -1,0 +1,16 @@
+id: cysa-q-0010
+exam: cysa
+lang: pt-br
+scenario: "Um relatório do setor diz que um grupo invasor entra em hospitais por uma falha de VPN e depois instala uma ferramenta legítima de suporte remoto. Nenhum alerta foi disparado no seu hospital, que usa a mesma VPN."
+question: "Qual é a melhor próxima etapa?"
+options:
+  - { id: a, text: "Bloquear imediatamente todas as ferramentas de suporte remoto no firewall" }
+  - { id: b, text: "Esperar o fabricante do EDR publicar assinaturas" }
+  - { id: c, text: "Executar uma busca proativa baseada na hipótese de que as técnicas do grupo foram usadas aqui" }
+  - { id: d, text: "Adicionar os IPs do relatório a uma lista de monitoramento e encerrar o caso" }
+explanation:
+  correct: "Uma busca orientada por hipótese consulta logs de VPN, inventário de software e dados de rede em busca das técnicas do grupo. Os achados iniciam a resposta a incidentes. Mesmo sem achados, a busca pode gerar novas detecções."
+  wrong:
+    a: "Isso pode interromper o suporte sem evidências de comprometimento."
+    b: "Esperar deixa aberta uma possível lacuna."
+    d: "Indicadores de IP mudam rapidamente, e essa ação ignora as técnicas."

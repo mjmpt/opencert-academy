@@ -1,0 +1,18 @@
+---
+id: cka-q-0004
+exam: cka
+lang: zh-hans
+scenario: "原 join token 已过期，现在需要为 worker 创建新 token。"
+question: "输入创建新 token 的 kubeadm 命令形式：____"
+options:
+  - { id: a, text: "kubeadm init token" }
+  - { id: b, text: "kubectl create token worker-join" }
+  - { id: c, text: "kubeadm token create" }
+  - { id: d, text: "kubeadm join token new" }
+explanation:
+  correct: "kubeadm token create 会输出一个带过期时间的新 token。添加 --print-join-command 还会输出用于加入集群的 join command。"
+  wrong:
+    a: "kubeadm init token 不是创建 token 的命令形式。"
+    b: "kubectl create token 创建用于 API 身份验证的 service account token，不是 kubeadm join token。"
+    d: "kubeadm join 使用 token，而不是创建 token。"
+---

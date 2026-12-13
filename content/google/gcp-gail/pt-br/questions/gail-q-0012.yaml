@@ -1,0 +1,16 @@
+id: gail-q-0012
+exam: gcp-gail
+lang: pt-br
+scenario: "Pesquisadores de ML precisam treinar por semanas um grande modelo de embeddings para recomendações. Predominam operações matriciais densas em lotes enormes."
+question: "Que recurso do Google Cloud foi projetado para essa carga?"
+options:
+  - { id: a, text: "CPUs padrão no Compute Engine, pois lotes pequenos maximizam a vazão de operações matriciais" }
+  - { id: b, text: "Aceleradores locais de borda, pois o treinamento de recomendações não exige divisão de rede" }
+  - { id: c, text: "Contêineres sem servidor do Cloud Run sem aceleradores, pois a matemática matricial escala linearmente com a E/S do host" }
+  - { id: d, text: "Cloud TPUs, ASICs personalizados com memória de alta largura de banda no chip e slices conectados" }
+explanation:
+  correct: "As Cloud TPUs são ASICs do Google para operações matriciais intensivas. A memória HBM integrada e os slices interconectados permitem treinar grandes modelos de embeddings por semanas."
+  wrong:
+    a: "CPUs atendem protótipos pequenos e tarefas limitadas por E/S, não treinamentos matriciais de grandes lotes por várias semanas."
+    b: "Treinar embeddings nessa escala exige aceleradores interconectados na nuvem. Dispositivos de borda não bastam."
+    c: "Contêineres serverless sem aceleradores não oferecem HBM nem arrays sistólicos para esse treinamento."

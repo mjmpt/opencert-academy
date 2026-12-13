@@ -1,0 +1,18 @@
+---
+id: cka-q-0036
+exam: cka
+lang: zh-hans
+scenario: "container 没有设置 CPU request，但 HPA target 已经配置。"
+question: "为什么基于利用率的扩缩容会异常？"
+options:
+  - { id: a, text: "HPA 会自动用 node 容量代替 request" }
+  - { id: b, text: "利用率计算会用 limit 代替 request" }
+  - { id: c, text: "metrics server 会自动生成合理的默认 request" }
+  - { id: d, text: "CPU 利用率等于用量除以 request；缺少 request 就无法计算" }
+explanation:
+  correct: "利用率百分比以 request 为基准。没有 request 就没有分母，因此 target 会保持 unknown 或失去意义。"
+  wrong:
+    a: "Pod metric 利用率的分母不是 node 容量。"
+    b: "limit 限制用量上限，但不会作为利用率基准。"
+    c: "metrics server 不会通过虚构默认值来补救缺少的 container request。"
+---

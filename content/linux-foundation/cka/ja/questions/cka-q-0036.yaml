@@ -1,0 +1,18 @@
+---
+id: cka-q-0036
+exam: cka
+lang: ja
+scenario: "containerのCPU requestが未設定ですが、HPA targetは設定されています。"
+question: "利用率によるscaleが正しく動かない理由はどれですか。"
+options:
+  - { id: a, text: "HPAは自動的にrequestの代わりにnode容量を使う" }
+  - { id: b, text: "利用率計算ではlimitがrequestの代わりになる" }
+  - { id: c, text: "metrics serverが適切な既定requestを作成する" }
+  - { id: d, text: "CPU利用率は使用量をrequestで割るため、requestがないと計算できない" }
+explanation:
+  correct: "利用率のpercentageはrequestを基準に計算します。requestがないと分母がなく、targetがunknownか意味のない値になります。"
+  wrong:
+    a: "Pod metricの利用率の分母にnode容量は使いません。"
+    b: "limitは使用量の上限であり、利用率の基準ではありません。"
+    c: "container requestがない場合に自動で作成して補うことはありません。"
+---

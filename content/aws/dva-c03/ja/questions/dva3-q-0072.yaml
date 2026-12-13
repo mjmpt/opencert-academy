@@ -1,0 +1,16 @@
+id: dva3-q-0072
+exam: dva-c03
+lang: ja
+scenario: "API Gateway REST API の Lambda プロキシ統合が 502 Bad Gateway を返します。ログには、関数がエラーなく終了し、プレーンな文字列を返したことが示されています。"
+question: "原因は何ですか？"
+options:
+  - { id: a, text: "関数の応答が、statusCode と body を含む必要なプロキシ形式になっていません。headers は省略できます。" }
+  - { id: b, text: "関数がタイムアウトした" }
+  - { id: c, text: "スロットリング" }
+  - { id: d, text: "呼び出しの権限が不足している" }
+explanation:
+  correct: "Lambda プロキシ統合では、API Gateway は statusCode と body を含む JSON オブジェクトを想定します。headers は省略できます。別の応答形式では 502 が発生することがあります。"
+  wrong:
+    b: "ログには、関数が終了したことが示されています。"
+    c: "その場合は 429 が返されます。"
+    d: "通常は、無効な権限というメッセージを伴う 500 を返します。"

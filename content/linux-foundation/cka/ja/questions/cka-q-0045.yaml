@@ -1,0 +1,18 @@
+---
+id: cka-q-0045
+exam: cka
+lang: ja
+scenario: "nodeに空きcapacityがあるのに、namespace quotaがPod作成を拒否します。"
+question: "この拒否を適用している仕組みはどれですか。"
+options:
+  - { id: a, text: "Podを遠ざけるnode taint" }
+  - { id: b, text: "admission段階で適用されるResourceQuotaのnamespace全体の上限" }
+  - { id: c, text: "単一containerに対するLimitRangeの最大値" }
+  - { id: d, text: "schedulerの配置失敗" }
+explanation:
+  correct: "ResourceQuotaはnode capacityにかかわらず、namespace全体のhard limitを超える作成をadmissionで拒否します。"
+  wrong:
+    a: "taintはschedulingに影響しますが、admissionでの拒否にはなりません。"
+    c: "LimitRangeは個別Pod specの範囲を定め、namespace合計は制限しません。"
+    d: "schedulerによる配置は、admissionに受け入れられた後に行われます。"
+---

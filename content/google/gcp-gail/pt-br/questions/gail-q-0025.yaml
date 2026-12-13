@@ -1,0 +1,16 @@
+id: gail-q-0025
+exam: gcp-gail
+lang: pt-br
+scenario: "Analistas de operações reclamam que toda pequena solicitação de automação aguarda meses por uma sprint de engenharia em Python."
+question: "Qual ferramenta do Agent Platform permite que pessoas sem especialização técnica criem visualmente ciclos de raciocínio e refinem prompts?"
+options:
+  - { id: a, text: "Contêineres de serving Hex-LLM em Cloud TPUs" }
+  - { id: b, text: "Compilador de álgebra linear XLA" }
+  - { id: c, text: "Node pools do Google Kubernetes Engine" }
+  - { id: d, text: "Tela low-code do Agent Studio" }
+explanation:
+  correct: "Agent Studio oferece uma tela low-code para analistas e equipes de produto testarem modelos, refinarem prompts e criarem fluxos multiagente visualmente, sem desenvolver todo o backend."
+  wrong:
+    a: "Hex-LLM é um contêiner de serving TPU de alto desempenho para engenheiros de infraestrutura, não uma ferramenta visual de prompts."
+    b: "XLA compila operações tensoriais para TPUs e não oferece uma interface low-code de fluxos."
+    c: "GKE gerencia clusters de contêineres, não oferece design visual de prompts e agentes."

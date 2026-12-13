@@ -1,0 +1,18 @@
+---
+id: cka-q-0024
+exam: cka
+lang: zh-hans
+scenario: "多个 CRD version 中只能有一个负责存储数据，其余 version 用于转换。"
+question: "输入用于标记 storage version 的 versions list 字段：____"
+options:
+  - { id: a, text: "stored: true" }
+  - { id: b, text: "storage: true" }
+  - { id: c, text: "versionType: storage" }
+  - { id: d, text: "primary: true" }
+explanation:
+  correct: "必须在恰好一个 served version 的 entry 中设置 storage 为 true，让它负责持久化数据。"
+  wrong:
+    a: "stored 不是这里的 CRD version 字段名。"
+    c: "versionType 不会在 CRD schema 中选择 storage version。"
+    d: "primary 不是用于标记 storage version 的标志。"
+---

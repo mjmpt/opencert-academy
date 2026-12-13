@@ -1,0 +1,18 @@
+---
+id: cka-q-0085
+exam: cka
+lang: zh-hans
+scenario: "需要按时间顺序排列 cluster event，构建 incident 时间线。"
+question: "输入按创建时间排序的 kubectl event listing 后续参数：____"
+options:
+  - { id: a, text: "--sort-by=.metadata.creationTimestamp" }
+  - { id: b, text: "--timeline" }
+  - { id: c, text: "--order=time" }
+  - { id: d, text: "--sort-by=creation" }
+explanation:
+  correct: "kubectl get events --sort-by=.metadata.creationTimestamp 可以按时间生成 incident timeline。"
+  wrong:
+    b: "--timeline 不是 kubectl get events flag。"
+    c: "--order=time 不是 event 排序 flag 形式。"
+    d: "--sort-by=creation 在这里不是存在的 field path。"
+---

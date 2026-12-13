@@ -1,0 +1,20 @@
+id: cka-q-0097
+exam: cka
+lang: zh-hans
+scenario: node 在本地记录 container stdout 和 stderr，达到配置的保留上限后，较早的输出会消失。
+question: 哪个 Kubernetes 机制协调本地 container log rotation？
+options:
+- id: a
+  text: kubelet 与 container runtime 协作轮转 container log
+- id: b
+  text: ConfigMap 更新删除了 log file
+- id: c
+  text: HPA scale down 丢弃 node log
+- id: d
+  text: EndpointSlice 变化清除了 stdout buffer
+explanation:
+  correct: 'kubelet 与 container runtime 协作轮转 container log。具体阈值取决于 kubelet 配置和 runtime 集成。'
+  wrong:
+    b: '应用可以轮转自己的文件，但不会管理 node 上 container stdout 和 stderr 对应的日志文件。'
+    c: 'Event 与 container log 生命周期不同。Event 过期不会轮转 container log。'
+    d: '后端保留策略适用于已导出的记录，不管理本地 container log 文件。'

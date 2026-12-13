@@ -1,0 +1,18 @@
+---
+id: cka-q-0009
+exam: cka
+lang: zh-hans
+scenario: "需要将运行 Kubernetes 1.30 的集群升级到 1.32。"
+question: "哪条升级路径受支持？"
+options:
+  - { id: a, text: "跳过 kubeadm upgrade，只编辑 binary 版本" }
+  - { id: b, text: "将 kubelet 升级到比 API server 高两个 minor 版本" }
+  - { id: c, text: "使用 kubeadm upgrade apply 从 1.30 直接跳到 1.32" }
+  - { id: d, text: "先升级 control plane，再逐个 minor 版本升级并经过 1.31" }
+explanation:
+  correct: "受支持的升级必须一次前进一个 minor 版本，并在 skew policy 允许范围内先升级 control plane。"
+  wrong:
+    a: "不运行 kubeadm upgrade 而只替换 binary，会跳过配置迁移步骤。"
+    b: "kubelet 不能超出 skew 限制，领先 API server 两个版本。"
+    c: "跳过 minor 版本是不受支持的路径，会绕过版本间的 API。"
+---

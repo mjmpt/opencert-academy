@@ -1,0 +1,22 @@
+---
+id: cka-q-0056
+exam: cka
+lang: zh-hans
+scenario: Service port 是 80，但 Pod 监听 8080；endpoint 已存在，流量 仍然失败。
+question: 哪个 mapping 字段可能仍是默认值？
+options:
+- id: a
+  text: selector label 不匹配
+- id: b
+  text: targetPort 仍默认等于 Service port
+- id: c
+  text: clusterIP 分配错误
+- id: d
+  text: sticky session affinity 设置
+explanation:
+  correct: targetPort 默认与 Service port 相同，因此 80 会连接到错误位置，而 backend 监听 8080。应明确设置 targetPort。
+  wrong:
+    a: endpoint 已存在，说明 selector 匹配。
+    c: Service 可以解析，说明 clusterIP 分配成功。
+    d: affinity 影响 backend 之间的流量分布，不影响 port 是否正确。
+---

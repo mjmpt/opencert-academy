@@ -1,0 +1,16 @@
+id: gail-q-0077
+exam: gcp-gail
+lang: pt-br
+scenario: "Após alterações no prompt, um agente de atendimento às vezes recomenda um concorrente. Os filtros padrão de conteúdo nocivo não emitem alertas."
+question: "Qual camada usa um segundo modelo rápido para verificar se as respostas seguem a política de proteção da marca?"
+options:
+  - { id: a, text: "Gemini as a Filter" }
+  - { id: b, text: "Acompanhamento padrão do ciclo de vida do modelo" }
+  - { id: c, text: "Truncamento máximo de tokens de saída" }
+  - { id: d, text: "Modelos de prompt com variáveis entre chaves" }
+explanation:
+  correct: "O Gemini as a Filter usa um segundo modelo rápido, como Gemini Flash ou Flash-Lite, para detectar riscos sutis à marca e desvios das políticas internas."
+  wrong:
+    b: "O cronograma define o prazo de suporte aos endpoints. Ele não fiscaliza a proteção da marca."
+    c: "Limitar tokens pode interromper frases sem verificar as políticas."
+    d: "Modelos de prompt substituem variáveis de entrada para testes em lote. Não classificam a segurança da marca nas respostas."

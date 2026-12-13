@@ -1,0 +1,20 @@
+id: cysa-q-0011
+exam: cysa
+lang: es
+scenario: Dos analistas no se ponen de acuerdo sobre si bloquear un dominio mencionado en una fuente gratuita de inteligencia de amenazas. La fuente marca el dato con baja confianza y el dominio pertenece a un proveedor de pagos que usa la empresa.
+question: ¿Qué debería orientar la decisión?
+options:
+- id: a
+  text: Bloquear siempre todos los dominios incluidos en una fuente
+- id: b
+  text: El nivel de confianza y la pertinencia de la inteligencia, contrastados con pruebas internas
+- id: c
+  text: La cantidad de fuentes a las que está suscrito el equipo
+- id: d
+  text: Si la fuente es gratuita o de pago
+explanation:
+  correct: La calidad de la inteligencia depende de su actualidad, pertinencia, precisión y confianza. La información de baja confianza debe motivar comprobaciones en los datos propios antes de aplicar un bloqueo que pueda interrumpir servicios.
+  wrong:
+    a: Un bloqueo con baja confianza puede detener procesos de negocio.
+    c: La cantidad no mide la calidad.
+    d: El costo no determina la precisión.

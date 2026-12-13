@@ -10,24 +10,32 @@ origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models
     title: "Google models"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["deep work in complex", "long-horizon coding and autonomous", "Generates full-length music tracks"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma
     title: "Use Gemma open models"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["available in several sizes", "Mobile devices and laptops", "trained with human language"]
   - url: https://gemma.ai/
     title: "Gemma Documentation"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Our most capable open models", "Quantization-Aware Training", "Tool calling"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/overview
     title: "Generate videos with Agent Platform"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Text to video", "First and last frames", "reproducible video outputs"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts
     title: "Design multimodal prompts"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Clear and detailed prompts", "Specify the output format", "degree of randomness"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+    title: "Content generation parameters"
+    checked: 2026-12-13
+    expect: ["custom values for token sampling parameters"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
+    title: "Model versions and lifecycle"
+    checked: 2026-12-13
+    expect: ["gemini-live-2.5-flash-native-audio"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -44,12 +52,12 @@ A consumer-goods and media company wants to standardize its foundation model por
 
 Gemini is Google's flagship family of multimodal foundation models designed to understand and generate across text, code, images, audio, and video. Within Gemini Enterprise Agent Platform, Gemini models span distinct capability and price tiers so teams never overpay for compute:
 
-- **Frontier and Pro reasoning models.** `Gemini 4 Argon` and `Gemini 4 Carbon` excel at deep work in complex, real-world tasks across coding, finance, legal, cybersecurity, and science, featuring configurable thinking levels and long-output generation up to 1 million tokens (with `Gemini 4 Argon`, `Gemini 4 Carbon`, and `Gemini 4 Neon` also offering allowlisted defensive cybersecurity variants). `Gemini 2.5 Pro` and preview `Gemini 3.1 Pro` provide adaptive thinking with a 1 million token context window for complex agentic workflows and coding.
-- **Workhorse and speed tiers.** `Gemini 3.8 Flash` is built for long-horizon coding and autonomous agents; `Gemini 4 Hydrogen` and `Gemini 3.5 Flash` deliver fast agentic execution and tool use; and `Gemini 3.1 Flash-Lite`, `Gemini 3.5 Flash-Lite`, and `Gemini 2.5 Flash-Lite` serve high-volume, latency-sensitive, cost-efficient traffic.
-- **Live voice and speech models.** `Gemini 3.8 Live` and `Gemini 2.5 Flash with Gemini Live API` support real-time conversational audio interactions, while `Gemini 3.8 Flash TTS` and `Gemini 3.8 Flash-Lite TTS` provide expressive text-to-speech synthesis.
-- **Gemini image models.** For visual creation and editing, Google provides `Gemini Nano Banana 2.1`, `Gemini 3.1 Flash Image`, `Gemini 3.1 Flash-Lite Image` (`Nano Banana 2 Lite`), `Gemini 3 Pro Image` (reasoning-enhanced composition, legible text rendering, and character consistency across up to 14 reference inputs), and `Gemini 2.5 Flash Image`. All Gemini models support over 100 languages.
+- **Frontier and Pro reasoning models.** `Gemini 4 Argon` and `Gemini 4 Carbon` excel at deep work in complex, real-world tasks. Argon supports long-output generation up to 1 million tokens. Defensive cybersecurity variants of `Gemini 4 Argon`, `Gemini 4 Carbon`, and `Gemini 4 Neon` are available by allowlist. Google documents a 1 million token context window for Gemini 4 Hydrogen and preview Gemini 3.1 Pro. Gemini 2.5 Pro was retired on October 20, 2026.
+- **Workhorse and speed tiers.** `Gemini 3.8 Flash` is built for long-horizon coding and autonomous agents; `Gemini 4 Hydrogen` and `Gemini 3.5 Flash` deliver fast agentic execution and tool use; and `Gemini 3.1 Flash-Lite` and `Gemini 3.5 Flash-Lite` serve high-volume, latency-sensitive, cost-efficient traffic.
+- **Live voice and speech models.** `Gemini 3.8 Live` supports real-time conversational audio interactions. The native-audio version of Gemini 2.5 Flash retired on December 13, 2026, so treat it as historical, while `Gemini 3.8 Flash TTS` and `Gemini 3.8 Flash-Lite TTS` provide expressive text-to-speech synthesis.
+- **Gemini image models.** For visual creation and editing, Google provides `Gemini Nano Banana 2.1`, `Gemini 3.1 Flash Image`, `Gemini 3.1 Flash-Lite Image` (`Nano Banana 2 Lite`), `Gemini 3 Pro Image` (reasoning-enhanced composition, legible text rendering, and character consistency across up to 14 reference inputs), and `Gemini 2.5 Flash Image`, scheduled to retire on March 15, 2027. Google lists Gemini 3.1 Flash-Lite Image as its replacement. All Gemini models support over 100 languages.
 
-When teams call Gemini with images, PDFs, audio, or video, prompt quality matters. Google's multimodal prompt design guidance recommends four practices: give clear and detailed instructions (for example, asking the model to parse times and cities into a list instead of broadly describing an airport board), include few-shot examples to lock in formatting, split complex visual reasoning tasks into step-by-step instructions, and specify Markdown or JSON output formats. Teams can also tune sampling parameters such as temperature (default starting point 0.4; lower toward 0 to reduce hallucinations and increase determinism) and top-P (default 1.0), and verify that the Agent Platform Service Agent holds `roles/storage.objectViewer` when reading `gs://` media inputs.
+When teams call Gemini with images, PDFs, audio, or video, prompt quality matters. Google's multimodal prompt design guidance recommends four practices: give clear and detailed instructions (for example, asking the model to parse times and cities into a list instead of broadly describing an airport board), include few-shot examples to lock in formatting, split complex visual reasoning tasks into step-by-step instructions, and specify Markdown or JSON output formats. For models that support sampling controls, Google suggests starting temperature at 0.4 for most use cases and reducing it if clear hallucinations occur. Defaults and available controls vary by model. Verify that the Agent Platform Service Agent holds `roles/storage.objectViewer` when reading `gs://` media inputs.
 
 ### Gemma: lightweight open-weights models for flexible deployment
 
@@ -88,7 +96,7 @@ The consumer-goods and media company assigns each of its four teams to a matchin
 Portfolio Assignment and Multimodal Prompt Refinement
 
 1. Team-to-Model Mapping
-   * Legal contract review       -> Gemini 4 Argon (deep reasoning, 1M token context)
+   * Legal contract review       -> Gemini 4 Hydrogen (1M token context)
    * Marketing image + video     -> Gemini 3 Pro Image (up to 14 refs) + Veo 3.1 / Omni 1.2 Flash
    * Customer chat + voice agent -> Gemini 3.1 Flash-Lite + Gemini 3.8 Live / Flash TTS
    * Field engineer laptop tool  -> Gemma 4 E4B (instruction-tuned, local via Ollama/llama.cpp)
@@ -98,7 +106,7 @@ Portfolio Assignment and Multimodal Prompt Refinement
    Problem         : Returns a generic paragraph instead of structured fields.
    Refined prompt  : "Parse the product name, net weight, and allergen list from this image
                       into JSON format. Think step by step if any text is partially obscured."
-   Sampling config : temperature = 0.2 (low randomness to curb hallucinations), top-P = 1.0
+   Sampling config : Use only controls supported by the selected model; validate required JSON fields in the application.
    Storage check   : Grant roles/storage.objectViewer to Agent Platform Service Agent for gs:// URIs.
 ```
 
@@ -109,7 +117,7 @@ By matching each workload to its exact modality and hosting tier, the company av
 - **Using a flagship reasoning model for simple high-volume chat.** Frontier models like Gemini 4 Argon excel at complex legal or financial reasoning, whereas Flash-Lite models keep high-volume traffic fast and affordable.
 - **Deploying pretrained Gemma without tuning.** Pretrained base Gemma variants are not trained for chat instructions; use instruction-tuned variants out of the box or fine-tune the pretrained base first.
 - **Writing vague multimodal prompts.** Asking a model to simply describe an image yields prose; explicitly state required fields, JSON or Markdown format, and step-by-step reasoning.
-- **Leaving temperature high on extraction tasks.** High temperature increases token randomness and hallucination risk; start around 0.4 or lower for factual extraction and parsing.
+- **Assuming sampling controls are supported by every model.** Check model-specific documentation before setting temperature, top-P, or top-K. Google documents models where custom sampling values are ignored.
 - **Forgetting Cloud Storage IAM permissions for media files.** Multimodal `gs://` requests fail with HTTP 403 unless the Agent Platform Service Agent (and the caller for the Interactions API) has `roles/storage.objectViewer`.
 
 ## Exam focus
@@ -117,7 +125,7 @@ By matching each workload to its exact modality and hosting tier, the company av
 - Know the Gemini tiers on Agent Platform: frontier/Pro models (up to 1 million token context, configurable thinking), Flash workhorse and Flash-Lite cost-efficient models, Live/TTS audio models, and Gemini image models.
 - Understand Gemma as Google's family of lightweight open-weights models that run across Agent Platform, GKE, or local edge devices, including specialized variants like CodeGemma, PaliGemma, ShieldGemma 2, and MedGemma.
 - Recognize Veo 3.1 and Gemini Omni 1.2 Flash for video generation, editing, and upscaling (plus `generation_config.seed` for reproducibility), Lyria for music generation, and Embeddings for semantic retrieval.
-- Apply multimodal prompt design best practices: specific instructions, few-shot examples, task decomposition, output format rules, and temperature/top-P tuning.
+- Apply multimodal prompt design best practices: specific instructions, few-shot examples, task decomposition, output format rules, and model-specific sampling controls.
 - Match business scenarios to model families based on modality, latency, cost, context length, and open-weights versus managed API requirements.
 
 ## Summary
@@ -125,5 +133,5 @@ By matching each workload to its exact modality and hosting tier, the company av
 - Gemini provides managed multimodal models across frontier reasoning (up to 1M tokens), high-speed Flash-Lite tiers, real-time voice/TTS, and image generation/editing.
 - Gemma delivers open-weight models in sizes ranging from edge devices (E2B/E4B) to server clusters (27B/31B), alongside domain variants for code, vision, safety, translation, and healthcare.
 - Veo 3.1 and Gemini Omni 1.2 Flash generate, extend, edit, and upscale videos from text or reference frames, while Lyria creates music tracks and Embeddings power vector search.
-- Effective multimodal prompts pair clear instructions, few-shot examples, step-by-step decomposition, and explicit output formats with low temperature for deterministic tasks.
+- Effective multimodal prompts pair clear instructions, few-shot examples, step-by-step decomposition, and explicit output formats and use sampling controls only when the selected model supports them. Do not assume they guarantee deterministic output.
 - Matching each business unit to the right model family optimizes cost, latency, data governance, and deployment flexibility across cloud and edge environments.

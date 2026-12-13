@@ -1,0 +1,20 @@
+id: cysa-q-0028
+exam: cysa
+lang: es
+scenario: Un vector CVSS muestra AV:N, PR:N y UI:N para una falla en un servidor web público.
+question: ¿Qué indican estas métricas base al analista?
+options:
+- id: a
+  text: La falla requiere acceso físico, privilegios altos y ayuda del usuario
+- id: b
+  text: La falla solo afecta a la disponibilidad
+- id: c
+  text: El fabricante publicó un exploit
+- id: d
+  text: Se puede atacar por la red, sin privilegios ni interacción del usuario
+explanation:
+  correct: 'Vector de ataque: red, privilegios requeridos: ninguno e interacción del usuario: ninguna describen condiciones de ataque sencillas. Elevan la puntuación y la urgencia en sistemas expuestos.'
+  wrong:
+    a: Estos valores indican lo contrario.
+    b: Estas métricas no describen el impacto.
+    c: La madurez del exploit es una métrica de amenaza distinta.

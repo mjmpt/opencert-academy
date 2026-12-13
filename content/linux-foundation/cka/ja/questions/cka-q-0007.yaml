@@ -1,0 +1,22 @@
+---
+id: cka-q-0007
+exam: cka
+lang: ja
+scenario: kubeadm initが正常終了した後も、control planeノードがNotReadyのままです。
+question: この状態を最もよく説明する不足コンポーネントはどれですか。
+options:
+- id: a
+  text: etcd memberの数が足りない
+- id: b
+  text: admin kubeconfigの権限がoperatorを制限している
+- id: c
+  text: CNI pluginが未導入で、Pod networkingが存在しない
+- id: d
+  text: ingress controllerがない
+explanation:
+  correct: CNIがPod networkingを提供するまでnodeはNotReadyのままです。CNI導入前には想定される状態です。
+  wrong:
+    a: 単一control planeではetcdは同じnode上で動くため、このような初期readinessの阻害要因ではありません。
+    b: kubeconfigの権限はoperatorのアクセスに影響しますが、node conditionの報告には影響しません。
+    d: ingress controllerは外部トラフィックをrouteするもので、node readinessの条件ではありません。
+---

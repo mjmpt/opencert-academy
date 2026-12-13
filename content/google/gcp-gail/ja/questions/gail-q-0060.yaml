@@ -7,9 +7,9 @@ options:
   - { id: a, text: "few-shot の例では、推論の手順より前に最終的な数を配置する" }
   - { id: b, text: "まず画像を説明させ、その後で理由を説明させ、認識と推論を分離する" }
   - { id: c, text: "すべての Cloud Storage のメディア入力と併せて、Google 検索によるグラウンディングを有効にする" }
-  - { id: d, text: "gs:// へのアクセスには roles/storage.objectViewer を付与し、ハルシネーションが起きた場合は temperature を0に近づける" }
+  - { id: d, text: "gs:// へのアクセスには roles/storage.objectViewer を付与し、カスタムサンプリングに対応するモデルではハルシネーションが起きた場合に temperature を下げる" }
 explanation:
-  correct: "診断用のプロンプトは、推論の前に画像の説明を確認することで、画像の読み取りミスと誤ったロジックを切り分けます。また、Cloud Storage のメディア入力には roles/storage.objectViewer が必要であり、temperature を下げると視覚的なハルシネーションが減ります。"
+  correct: "診断用のプロンプトは、推論の前に画像の説明を確認することで、画像の読み取りミスと誤ったロジックを切り分けます。カスタムサンプリングパラメータに対応するモデルでは、temperature を下げるとハルシネーションを抑えられる場合があります。Cloud Storage のメディア入力には roles/storage.objectViewer が必要であり、Interactions API では呼び出し元にも必要です。"
   wrong:
     a: "推論より前に答えを置くことはアンチパターンであり、推論の正確さを下げます。"
-    c: "Cloud Storage のメディア入力を処理する際は、Google 検索によるグラウンディングを無効にする必要があります。"
+    c: "Google 検索によるグラウンディングは公開ウェブのコンテキストを追加するもので、Cloud Storage のメディアを読むためには不要です。公開ウェブの情報が必要なタスクでのみ使用してください。"

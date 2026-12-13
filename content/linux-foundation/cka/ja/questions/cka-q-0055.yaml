@@ -1,0 +1,18 @@
+---
+id: cka-q-0055
+exam: cka
+lang: ja
+scenario: "bare metal上でLoadBalancer Serviceを作成すると、kubectl get serviceのexternal IPがpendingのままです。"
+question: "何が不足していますか。"
+options:
+  - { id: a, text: "headless clusterIP設定" }
+  - { id: b, text: "backend Podのreadiness probe" }
+  - { id: c, text: "外部addressを割り当てる実装。cloud連携がない場合は別途必要" }
+  - { id: d, text: "load balancer用のdefault StorageClass" }
+explanation:
+  correct: "external IPがpendingなのは、cloud controllerまたはbare metal providerがaddressを割り当てていないことを示します。"
+  wrong:
+    a: "headless設定は内部discoveryを変えますが、external IPの割り当ては行いません。"
+    b: "backendのreadinessはendpointに影響しますが、external IP割り当てには影響しません。"
+    d: "StorageClassはvolumeをprovisionし、load balancer addressは割り当てません。"
+---

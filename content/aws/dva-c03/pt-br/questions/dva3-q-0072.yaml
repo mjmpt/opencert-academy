@@ -1,0 +1,16 @@
+id: dva3-q-0072
+exam: dva-c03
+lang: pt-br
+scenario: "Uma API REST do API Gateway usa uma integração proxy do Lambda e retorna 502 Bad Gateway. Os logs mostram que a função terminou sem erros e retornou uma string simples."
+question: "Qual é a causa?"
+options:
+  - { id: a, text: "A resposta da função não está no formato proxy exigido, incluindo statusCode e body. Headers são opcionais." }
+  - { id: b, text: "A função excedeu o tempo limite" }
+  - { id: c, text: "Throttling" }
+  - { id: d, text: "Falta a permissão de invocação" }
+explanation:
+  correct: "Na integração proxy do Lambda, o API Gateway espera um objeto JSON com statusCode e body. Headers são opcionais. Outro formato de resposta pode gerar 502."
+  wrong:
+    b: "Os logs mostram que ela terminou."
+    c: "Retornaria 429."
+    d: "Normalmente retorna 500, com uma mensagem de permissões inválidas."

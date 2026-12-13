@@ -1,0 +1,20 @@
+id: cysa-q-0084
+exam: cysa
+lang: pt-br
+scenario: Na Cyber Kill Chain, qual etapa vem imediatamente depois da entrega?
+question: Escolha a etapa.
+options:
+- id: a
+  text: Reconhecimento
+- id: b
+  text: Comando e controle
+- id: c
+  text: Exploração
+- id: d
+  text: Ações sobre os objetivos
+explanation:
+  correct: Após a entrega vem a exploração, seguida da instalação.
+  wrong:
+    a: Primeira etapa.
+    b: Etapa posterior.
+    d: Etapa final.

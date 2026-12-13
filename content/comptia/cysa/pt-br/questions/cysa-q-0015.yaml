@@ -1,0 +1,16 @@
+id: cysa-q-0015
+exam: cysa
+lang: pt-br
+scenario: "Um gerente de SOC quer um indicador que mostre se a automação reduziu o tempo entre o alerta e a contenção."
+question: "Qual métrica é mais adequada?"
+options:
+  - { id: a, text: "Quantidade de regras no SIEM" }
+  - { id: b, text: "Tempo médio de resposta" }
+  - { id: c, text: "Quantidade de vulnerabilidades encontradas" }
+  - { id: d, text: "Volume total de logs por dia" }
+explanation:
+  correct: "O tempo médio de resposta mede quanto tempo se leva para agir após a detecção. Compará-lo antes e depois da automação mostra o efeito dela."
+  wrong:
+    a: "A quantidade de regras não informa a velocidade."
+    c: "Essa métrica mede a verificação de vulnerabilidades, não a velocidade da resposta."
+    d: "O volume não mede velocidade."

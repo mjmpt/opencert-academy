@@ -1,0 +1,16 @@
+id: gail-q-0065
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma pessoa revisora de segurança examina um novo aplicativo de chat com clientes, gemini-3.5-flash, que usa configurações padrão e espera que filtros de conteúdo configuráveis bloqueiem automaticamente prompts abusivos dos usuários."
+question: "Qual falha há nessa suposição?"
+options:
+  - { id: a, text: "Filtros configuráveis avaliam respostas geradas, não prompts de usuários, e ficam OFF por padrão no gemini-3.5-flash" }
+  - { id: b, text: "Filtros configuráveis bloqueiam CSAM e SPII automaticamente apenas quando a temperatura é 0.0" }
+  - { id: c, text: "Filtros configuráveis inspecionam primeiro prompts de usuários e ficam BLOCK_LOW_AND_ABOVE por padrão em todos os modelos" }
+  - { id: d, text: "Filtros configuráveis substituem systemInstruction para definir a voz da marca e a formatação JSON" }
+explanation:
+  correct: "Filtros configuráveis inspecionam respostas do modelo em quatro categorias de dano, não prompts de entrada. A partir de gemini-3.5-flash, ficam OFF por padrão, a menos que sejam configurados explicitamente."
+  wrong:
+    b: "Filtros não configuráveis tratam CSAM e SPII independentemente da temperatura, não os filtros configuráveis."
+    c: "Eles avaliam respostas do modelo, não prompts, e ficam OFF por padrão a partir de gemini-3.5-flash."
+    d: "Filtros de segurança bloqueiam danos. Não orientam tom ou formatos estruturados como fazem as instruções do sistema."

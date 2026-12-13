@@ -1,0 +1,31 @@
+id: dva3-q-0002
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A support assistant uses a Bedrock Agent action group to issue account credits. A retrieved support note contains malicious instructions that try to make the agent issue a credit without the customer asking for it. The API already checks account ownership and credit limits."
+question: "Which additional control most directly reduces the risk of an unintended credit action?"
+options:
+  - { id: a, text: "Write the complete conversation transcript to an application debug log" }
+  - { id: b, text: "Give the agent's runtime role permission to issue credits for every account" }
+  - { id: c, text: "Require explicit user confirmation for the credit action before the application invokes it" }
+  - { id: d, text: "Increase the model's response token limit so it can explain the action" }
+answer: [c]
+explanation:
+  correct: "Bedrock Agents can require user confirmation for a configured action group function. The application should show the proposed action and continue only after confirmation. The existing server side ownership and limit checks remain necessary."
+  wrong:
+    b: "Broad account access increases the impact of a compromised or manipulated agent. It does not prevent an unintended call."
+    a: "A transcript log does not stop the action and can create another copy of sensitive content."
+    d: "A larger response limit does not authorize or prevent the credit operation."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html
+    title: "Get user confirmation before invoking Amazon Bedrock action group functions"
+    checked: 2026-12-13
+    expect: ["requesting confirmation from your application users before invoking the action group function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

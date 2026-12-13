@@ -1,0 +1,18 @@
+---
+id: cka-q-0006
+exam: cka
+lang: zh-hans
+scenario: "control plane 初始化后，需要让 worker 加入集群。"
+question: "输入 worker 执行的加入命令，以 join 形式开头：____"
+options:
+  - { id: a, text: "kubectl join node" }
+  - { id: b, text: "kubeadm join <endpoint>" }
+  - { id: c, text: "kubeadm init --worker" }
+  - { id: d, text: "kubelet join cluster" }
+explanation:
+  correct: "worker 使用 kubeadm join，并指定 init 或 token create 输出的 endpoint、token 和 CA hash。"
+  wrong:
+    a: "kubectl 没有用于 kubeadm 加入流程的 node join 命令。"
+    c: "kubeadm init 用于启动 control plane，不用于 worker 加入。"
+    d: "join 命令会配置 kubelet，而不是将 kubelet 作为 join 命令运行。"
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0054
+exam: cysa
+lang: ja
+scenario: アナリストは先週、どの社内ホストが外部IPと通信したか調べる必要がありますが、完全なパケットキャプチャは稼働していませんでした。
+question: 最も役立つデータソースはどれですか。
+options:
+- id: a
+  text: ウイルス対策シグネチャ
+- id: b
+  text: DHCPログだけ
+- id: c
+  text: NetFlowまたはIPFIXのフローレコード
+- id: d
+  text: プリンターログ
+explanation:
+  correct: フローレコードはパケットキャプチャがなくても接続の概要を記録します。
+  wrong:
+    a: 接続の記録ではありません。
+    b: アドレスの割り当て記録です。
+    d: 関係ありません。

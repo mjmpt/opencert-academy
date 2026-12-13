@@ -1,0 +1,16 @@
+id: cysa-q-0001
+exam: cysa
+lang: es
+scenario: "Durante una investigación, no es posible ordenar de manera fiable los eventos del firewall, un controlador de dominio y un servidor de nóminas. El reloj del servidor de nóminas está atrasado siete minutos."
+question: "¿Qué control habría evitado este problema?"
+options:
+  - { id: a, text: "Aumentar el nivel de registro a depuración en todos los servidores" }
+  - { id: b, text: "Cifrar los archivos de registro en reposo" }
+  - { id: c, text: "Sincronizar todos los sistemas con la misma fuente NTP fiable" }
+  - { id: d, text: "Conservar los registros localmente durante más tiempo" }
+explanation:
+  correct: "Para correlacionar eventos de varias fuentes, todos los sistemas deben usar la misma hora precisa. Una fuente NTP común mantiene las marcas de tiempo alineadas y permite construir una cronología."
+  wrong:
+    a: "Añadir más detalles no corrige las marcas de tiempo incorrectas."
+    b: "El cifrado protege la confidencialidad, no la precisión de la hora."
+    d: "La retención no corrige la desviación del reloj."

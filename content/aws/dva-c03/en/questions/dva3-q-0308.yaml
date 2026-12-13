@@ -1,0 +1,35 @@
+id: dva3-q-0308
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team is starting a new instrumented application and asks whether to build around the X-Ray SDK and daemon for future tracing enhancements."
+question: "What guidance matches AWS’s current X-Ray support timeline?"
+options:
+  - { id: a, text: "Use OpenTelemetry for new instrumentation and send traces to AWS X-Ray where needed." }
+  - { id: b, text: "Build new features that depend on X-Ray SDK releases." }
+  - { id: c, text: "Stop collecting traces because the X-Ray service is discontinued." }
+  - { id: d, text: "Replace traces with application log strings only." }
+answer: [a]
+explanation:
+  correct: "AWS lists X-Ray SDKs and the daemon in maintenance mode starting February 25, 2026, and recommends migrating instrumentation to OpenTelemetry. AWS X-Ray can still receive traces."
+  wrong:
+    b: "Maintenance mode limits SDK and daemon releases to security issues, without new feature enhancements."
+    c: "The service continues to support traces and OpenTelemetry integrations."
+    d: "Logs and traces provide different telemetry and troubleshooting context."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html
+    title: "Content Domain 4: Troubleshooting and Optimization (DVA-C03)"
+    checked: 2026-12-13
+    expect: ["Implement tracing by using AWS services and tools"]
+  - url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html
+    title: "X-Ray SDK and Daemon Support timeline"
+    checked: 2026-12-13
+    expect: ["Maintenance mode", "OpenTelemetry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

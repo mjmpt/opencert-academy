@@ -1,0 +1,16 @@
+id: dva3-q-0003
+exam: dva-c03
+lang: es
+scenario: "Un desarrollador habilita los logs de invocación del modelo de Amazon Bedrock al investigar errores intermitentes. El modelo recibe datos de reclamaciones. El equipo necesita diagnósticos habituales, pero no ha aprobado guardar prompts ni respuestas sin procesar."
+question: "¿Qué debe hacer el desarrollador para el diagnóstico normal de producción?"
+options:
+  - { id: a, text: "Incluir los datos de reclamaciones en metadatos de solicitud para buscarlos sin registrar el prompt" }
+  - { id: b, text: "Enviar prompts completos a CloudWatch Logs porque el grupo está cifrado" }
+  - { id: c, text: "Copiar solicitudes y respuestas completas a un bucket de S3 con retención prolongada" }
+  - { id: d, text: "Mantener desactivado el registro de cargas y guardar IDs de solicitud, estado, latencia y categorías de error" }
+explanation:
+  correct: "Los logs de invocación pueden incluir entradas y salidas del modelo. Los identificadores y metadatos operativos permiten diagnosticar sin registrar el contenido de reclamaciones."
+  wrong:
+    a: "Los metadatos también quedan registrados; deben contener etiquetas operativas, no datos de clientes."
+    b: "El cifrado no elimina el contenido sensible ni limita quién puede leer los logs."
+    c: "S3 es un destino compatible, pero guardar cargas completas por mucho tiempo contradice la minimización."

@@ -1,0 +1,16 @@
+id: gail-q-0022
+exam: gcp-gail
+lang: pt-br
+scenario: "Durante uma auditoria de segurança do Model Garden, uma pessoa responsável por compliance pergunta como o Google Cloud trata modelos do Hugging Face Hub que contêm malware ou são sinalizados por possível execução remota de código."
+question: "Como o Model Garden distingue modelos inseguros de modelos suspeitos de terceiros no Hugging Face?"
+options:
+  - { id: a, text: "Modelos inseguros e suspeitos são implantados automaticamente sem avisos" }
+  - { id: b, text: "Modelos inseguros e suspeitos são excluídos permanentemente do Google Cloud Storage" }
+  - { id: c, text: "Modelos inseguros executam em um sandbox gratuito do Google AI Studio, enquanto modelos suspeitos são bloqueados" }
+  - { id: d, text: "Modelos inseguros são bloqueados para implantação, enquanto modelos suspeitos ou capazes de execução remota de código são sinalizados para revisão manual de segurança" }
+explanation:
+  correct: "Model Garden examina modelos do Hugging Face Hub em busca de malware, arquivos pickle, camadas Keras Lambda e segredos. Bloqueia modelos inseguros e sinaliza modelos suspeitos para revisão antes da implantação."
+  wrong:
+    a: "Model Garden examina ativamente checkpoints do Hugging Face e não ignora artefatos inseguros silenciosamente."
+    b: "Model Garden aplica controles de implantação e sinalizações, em vez de excluir repositórios externos."
+    c: "Google AI Studio não é um sandbox de quarentena para checkpoints do Model Garden."

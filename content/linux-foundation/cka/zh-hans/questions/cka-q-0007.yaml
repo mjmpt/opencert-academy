@@ -1,0 +1,22 @@
+---
+id: cka-q-0007
+exam: cka
+lang: zh-hans
+scenario: kubeadm init 顺利完成后，control plane 节点 仍处于 NotReady 状态。
+question: 最可能缺少哪个组件？
+options:
+- id: a
+  text: etcd member 数量不足
+- id: b
+  text: admin kubeconfig 权限限制了 operator
+- id: c
+  text: 尚未安装 CNI plugin，因此没有 Pod networking
+- id: d
+  text: 缺少 ingress controller
+explanation:
+  correct: CNI 提供 Pod networking 之前，node 会保持 NotReady。因此在部署 CNI 前看到这种状态是预期的。
+  wrong:
+    a: 单 control plane 的 etcd 是堆叠运行的，不会以这种方式阻止初始 readiness。
+    b: kubeconfig 权限影响 operator 访问，不影响 node condition 的报告。
+    d: ingress controller 用于路由外部流量，不是 node readiness 的门槛。
+---

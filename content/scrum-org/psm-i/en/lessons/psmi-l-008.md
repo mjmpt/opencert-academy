@@ -12,7 +12,7 @@ sources:
   title: The 2020 Scrum Guide
   checked: '2026-12-13'
   expect:
-  - The Product Backlog evolves as the team learns and makes priorities visible
+  - an emergent, ordered list
   - Product Backlog refinement is the act
   - The purpose of the Sprint Review
   - inspect the results and adjust for the next Sprint

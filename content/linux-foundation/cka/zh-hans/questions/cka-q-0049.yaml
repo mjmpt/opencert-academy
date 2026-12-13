@@ -1,0 +1,17 @@
+---
+id: cka-q-0049
+exam: cka
+lang: zh-hans
+scenario: "计划在扁平 Pod network 中执行 connectivity 检查。"
+question: "选择哪两项测试最能区分 CNI 与 Service 故障？"
+options:
+  - { id: a, text: "从 client Pod 对 ClusterIP Service 执行 curl" }
+  - { id: b, text: "查看 ingress controller log 中的 TLS error" }
+  - { id: c, text: "从另一 node 的 Pod 直接对 Pod IP 执行 curl" }
+  - { id: d, text: "列出 StorageClass 并查看 provisioner 名称" }
+explanation:
+  correct: "直接测试 Pod IP 可以检查 CNI routing；测试 ClusterIP 则检查其上层的 Service layer，因此能区分两个故障域。"
+  wrong:
+    b: "TLS edge log 用于检查 ingress 终止过程，不适用于这里的 Pod network 诊断。"
+    d: "StorageClass 描述 volume provisioning，与 packet path 无关。"
+---

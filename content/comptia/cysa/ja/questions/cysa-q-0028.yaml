@@ -1,0 +1,20 @@
+id: cysa-q-0028
+exam: cysa
+lang: ja
+scenario: 公開Webサーバーの脆弱性を示すCVSSベクトルにAV:N、PR:N、UI:Nとあります。
+question: この基本評価項目から何が分かりますか。
+options:
+- id: a
+  text: 物理アクセス、高い権限、ユーザーの操作が必要である
+- id: b
+  text: 可用性だけに影響する
+- id: c
+  text: ベンダーがエクスプロイトを公開した
+- id: d
+  text: ネットワーク経由で、権限もユーザー操作も必要とせず攻撃できる
+explanation:
+  correct: Attack VectorがNetwork、Privileges RequiredがNone、User InteractionがNoneであることは、攻撃の条件が容易であることを示します。スコアが上がり、公開システムでは緊急度も高まります。
+  wrong:
+    a: これらの値は反対の条件を示します。
+    b: これらの指標は影響範囲を示しません。
+    c: エクスプロイトの成熟度は脅威指標であり、これらの項目とは別です。

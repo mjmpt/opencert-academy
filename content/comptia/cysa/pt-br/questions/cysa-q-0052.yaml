@@ -1,0 +1,20 @@
+id: cysa-q-0052
+exam: cysa
+lang: pt-br
+scenario: Uma conta de usuário faz login em dois países com 20 minutos de diferença.
+question: Como se chama esse indicador?
+options:
+- id: a
+  text: Deslocamento impossível
+- id: b
+  text: Escalonamento de privilégios
+- id: c
+  text: Exfiltração de dados
+- id: d
+  text: Varredura de portas
+explanation:
+  correct: Logins de locais distantes em um intervalo impossível sugerem uso indevido de credenciais.
+  wrong:
+    b: É outro comportamento.
+    c: Não há esse indício.
+    d: Não há esse indício.

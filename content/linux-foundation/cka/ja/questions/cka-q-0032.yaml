@@ -1,0 +1,18 @@
+---
+id: cka-q-0032
+exam: cka
+lang: ja
+scenario: "productionの動的設定にimmutable ConfigMapを作成しました。"
+question: "更新しようとするとどうなりますか。"
+options:
+  - { id: a, text: "ConfigMapがSecretに変換される" }
+  - { id: b, text: "更新が黙って適用されるのは新しいPodだけである" }
+  - { id: c, text: "ConfigMapがimmutableなのでAPIが更新を拒否する" }
+  - { id: d, text: "クラスター全体のPodが自動restartする" }
+explanation:
+  correct: "immutable objectはAPIでの変更を拒否し、共有設定の誤編集を防ぎます。"
+  wrong:
+    a: "object kindはConfigMapからSecretへ変換されません。"
+    b: "immutableな設定が部分的に黙って適用されることはありません。"
+    d: "拒否された更新によってPodがrestartすることはありません。"
+---

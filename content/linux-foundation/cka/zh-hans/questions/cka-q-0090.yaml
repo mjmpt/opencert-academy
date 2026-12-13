@@ -1,0 +1,18 @@
+---
+id: cka-q-0090
+exam: cka
+lang: zh-hans
+scenario: "在新集群中运行 kubectl top 时，返回 metrics not available 错误。"
+question: "缺少哪个 component？"
+options:
+  - { id: a, text: "ingress controller" }
+  - { id: b, text: "默认 StorageClass" }
+  - { id: c, text: "metrics server 聚合 pipeline" }
+  - { id: d, text: "PodDisruptionBudget" }
+explanation:
+  correct: "resource metrics 需要 metrics server scrape kubelet 并将数据提供给 metrics API，再由 kubectl top 查询。"
+  wrong:
+    a: "edge controller 不提供用量 metrics。"
+    b: "StorageClass 创建 volume，不负责用量数据。"
+    d: "disruption budget 管理 eviction，不负责 metrics pipeline。"
+---

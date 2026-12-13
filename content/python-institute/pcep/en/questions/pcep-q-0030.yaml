@@ -1,6 +1,6 @@
 id: pcep-q-0030
 exam: pcep
-exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+exam_version: "PCEP-30-03 blueprint version 1.5, last revised 2026-11-02"
 objective_ids: [pcep-1.4.2]
 type: single
 difficulty_target: hard
@@ -15,11 +15,11 @@ options:
   - { id: d, text: "str(3.5)" }
 answer: [a]
 explanation:
-  correct: "int() accepts only strings that look like whole numbers. Use int(float(\"3.5\")) for this case."
+  correct: "A string passed to int() must represent an integer, so int(\"3.5\") raises ValueError. A float argument is allowed and int(3.5) truncates toward zero to 3."
   wrong:
     b: "A valid decimal string converts."
     c: "A float converts by truncation."
-    d: "Anything can be converted to text."
+    d: "str(3.5) returns the text '3.5', so it does not raise ValueError."
 sources:
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python Library Reference)"

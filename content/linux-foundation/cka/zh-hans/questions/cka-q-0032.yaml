@@ -1,0 +1,18 @@
+---
+id: cka-q-0032
+exam: cka
+lang: zh-hans
+scenario: "管理员为 production 热配置创建了 immutable ConfigMap。"
+question: "尝试更新时会发生什么？"
+options:
+  - { id: a, text: "ConfigMap 会转换为 Secret" }
+  - { id: b, text: "更新会静默地只应用于新 Pod" }
+  - { id: c, text: "由于 ConfigMap 是 immutable，API 会拒绝更新" }
+  - { id: d, text: "集群中的 Pod 会自动重启" }
+explanation:
+  correct: "immutable object 会被 API 拒绝修改，以保护共享的热配置，避免意外编辑。"
+  wrong:
+    a: "对象类型不会从 ConfigMap 自动转换成 Secret。"
+    b: "immutable 不会造成静默的部分应用。"
+    d: "被拒绝的更新不会导致 Pod 重启。"
+---

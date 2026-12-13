@@ -1,0 +1,20 @@
+id: cysa-q-0091
+exam: cysa
+lang: pt-br
+scenario: Um incidente afeta um site público, não expõe dados e pode ser resolvido em uma hora usando backups.
+question: Quais fatores determinam a severidade?
+options:
+- id: a
+  text: Somente a quantidade de alertas
+- id: b
+  text: Somente a identidade do invasor
+- id: c
+  text: A pontuação CVSS do servidor
+- id: d
+  text: Impacto funcional, impacto sobre as informações e capacidade de recuperação
+explanation:
+  correct: A severidade considera o impacto no negócio, o impacto sobre os dados e a capacidade de recuperação.
+  wrong:
+    a: Não é suficiente.
+    b: Muitas vezes é desconhecida.
+    c: É uma medida de vulnerabilidade.

@@ -1,0 +1,16 @@
+id: cysa-q-0049
+exam: cysa
+lang: es
+scenario: "Un analista debe decidir dónde colocar un sensor de red para observar el tráfico entre las capas web y de base de datos de un mismo centro de datos."
+question: "¿Qué ubicación proporciona la visibilidad necesaria?"
+options:
+  - { id: a, text: "Un TAP o puerto SPAN en el segmento interno entre ambas capas" }
+  - { id: b, text: "Solo en el perímetro de Internet" }
+  - { id: c, text: "En una estación de trabajo de usuario" }
+  - { id: d, text: "En el servidor de copias de seguridad" }
+explanation:
+  correct: "Para observar el tráfico este-oeste, los sensores deben ubicarse en los segmentos internos."
+  wrong:
+    b: "No permite observar el tráfico este-oeste."
+    c: "Está en el segmento equivocado."
+    d: "No guarda relación con el tráfico entre las capas."

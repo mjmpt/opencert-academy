@@ -1,26 +1,26 @@
-# NVIDIA, exam NCA-AIIO. Facts read on 2026-12-05 from https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
+# NVIDIA, exam NCA-AIIO. Facts read on 2026-12-13 from https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
 exams:
   - id: nca-aiio
     vendor: NVIDIA
-    name: "NVIDIA-Certified Associate: AI Infrastructure and Operations (NCA-AIIO)"
+    name: "NVIDIA-Certified Associate AI Infrastructure and Operations (NCA-AIIO)"
     code: NCA-AIIO
     version: "not stated on the page"
     target_for_content: true
     exam_languages: [en]
-    language_notes: "to confirm: language not captured when the page was read."
+    language_notes: "NVIDIA lists English."
     question_count: "50"
-    question_types: ["to confirm (not captured; NCA-GENL page says multiple choice)"]
+    question_types: [to confirm]
     duration_minutes: 60
     passing_score: "to confirm (not on the page)"
     aliases: ["NCA-AIIO", "NVIDIA AI Infrastructure and Operations Associate", "NCAAIIO"]
-    practice: { questions: 50, minutes: 60, scale_min: 0, scale_max: 100, pass: 70 }
+    practice: { questions: 50, minutes: 60, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [pass], note: "The 70% practice target is an OCA estimate. NVIDIA does not list a numeric passing score on the exam page." }
     price_usd: 125
     retirement: not stated
     level: associate
-    checked: 2026-12-05
+    checked: 2026-12-13
     sources:
       - https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
-    notes: "AI-related, infrastructure side (GPU, networking, data center). Valid two years; recertify by retaking. Practice block pass mark is a placeholder, not vendor data. Full name of the exam as shown by NVIDIA to confirm."
+    notes: "NVIDIA requires a Certiverse account. Certification is valid for two years and can be renewed by retaking the exam."
     domains:
       - id: aiio-1
         name: Essential AI Knowledge

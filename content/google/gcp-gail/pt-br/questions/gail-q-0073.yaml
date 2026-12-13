@@ -1,0 +1,15 @@
+id: gail-q-0073
+exam: gcp-gail
+lang: pt-br
+scenario: "A equipe de SecOps quer centralizar a detecção de configurações incorretas, desvios na postura de segurança e ameaças aos agentes em execução no Gemini Enterprise Agent Platform."
+question: "Selecione os DOIS recursos oferecidos pelo Security Command Center nesse ambiente."
+options:
+  - { id: a, text: "Ajuste automático de modelos por parâmetros quando o tom das respostas muda" }
+  - { id: b, text: "Detecção de vulnerabilidades em configurações incorretas, credenciais expostas e benchmarks de compliance" }
+  - { id: c, text: "Detecção e mitigação de ameaças, além de monitoramento de desvios na postura de segurança e Agent Anomaly Detection" }
+  - { id: d, text: "Substituição de políticas IAM Principal Access Boundary por buckets públicos abertos" }
+explanation:
+  correct: "O Security Command Center identifica configurações incorretas e falhas de conformidade. Também detecta ameaças, alerta sobre desvios de postura e oferece Agent Anomaly Detection em produção."
+  wrong:
+    a: "O Security Command Center monitora postura e ameaças, sem treinar modelos."
+    d: "O Security Command Center aplica e audita controles que protegem os recursos."

@@ -1,0 +1,22 @@
+---
+id: cka-q-0050
+exam: cka
+lang: zh-hans
+scenario: 将 ingress list 为空且 policyTypes 为 Ingress 的 policy 应用于 database Pod。
+question: 在支持 policy 的 CNI 中，流量 会如何处理？
+options:
+- id: a
+  text: 除非添加 allow rule，否则到所选 Pod 的所有 ingress 都会被拒绝
+- id: b
+  text: 默认允许所有 ingress
+- id: c
+  text: Pod 会失去 IP 地址
+- id: d
+  text: 只拒绝 egress，而不拒绝 ingress
+explanation:
+  correct: policy type 为 Ingress 且没有 allow rule 时，所选 Pod 的 ingress 默认拒绝。
+  wrong:
+    b: Ingress policy 中规则为空，就是 default deny 的配置。
+    c: policy 用于过滤 流量，不会更改 Pod 地址。
+    d: 方向由 policyTypes 决定，因此此 policy 不影响 egress。
+---

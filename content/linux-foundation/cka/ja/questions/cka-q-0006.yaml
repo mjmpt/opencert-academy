@@ -1,0 +1,18 @@
+---
+id: cka-q-0006
+exam: cka
+lang: ja
+scenario: "control planeの初期化後、workerをクラスターに参加させる必要があります。"
+question: "workerが実行するjoinコマンドを、join形式から始めて入力してください: ____"
+options:
+  - { id: a, text: "kubectl join node" }
+  - { id: b, text: "kubeadm join <endpoint>" }
+  - { id: c, text: "kubeadm init --worker" }
+  - { id: d, text: "kubelet join cluster" }
+explanation:
+  correct: "workerでは、initまたはtoken createが表示したendpoint、token、CA hashを指定してkubeadm joinを実行します。"
+  wrong:
+    a: "kubectlにはkubeadmの参加処理に使うnode join commandはありません。"
+    c: "kubeadm initはcontrol planeを初期化するもので、workerの参加には使いません。"
+    d: "join commandでkubeletを構成するため、kubelet自体をjoin commandとして実行しません。"
+---

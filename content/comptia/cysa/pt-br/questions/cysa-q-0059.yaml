@@ -1,0 +1,20 @@
+id: cysa-q-0059
+exam: cysa
+lang: pt-br
+scenario: Um analista formula a hipótese de que invasores usam WMI para movimentação lateral e procura evidências nos logs sem que haja um alerta.
+question: Que atividade é essa?
+options:
+- id: a
+  text: Contenção de incidente
+- id: b
+  text: Busca proativa por ameaças (threat hunting)
+- id: c
+  text: Varredura de vulnerabilidades
+- id: d
+  text: Teste de penetração
+explanation:
+  correct: A busca proativa por ameaças (threat hunting) procura ameaças de forma proativa com base em hipóteses.
+  wrong:
+    a: Ocorre após um incidente confirmado.
+    c: Encontra falhas.
+    d: Simula um ataque autorizado.

@@ -1,0 +1,16 @@
+id: dva3-q-0303
+exam: dva-c03
+lang: pt-br
+scenario: "Um desenvolvedor usa o Kiro para elaborar testes unitários com base em uma especificação de recurso revisada. Os testes passam localmente, mas a equipe precisa de evidências confiáveis antes de mesclar a alteração."
+question: "O que o desenvolvedor deve fazer em seguida?"
+options:
+  - { id: a, text: "Aceitar os testes gerados sem revisão porque passaram uma vez." }
+  - { id: b, text: "Revisar as verificações conforme os critérios de aceitação, adicionar casos de limite ausentes e executá-los no pipeline." }
+  - { id: c, text: "Substituir testes de integração por testes unitários gerados." }
+  - { id: d, text: "Ignorar relatórios de teste porque o assistente resumiu os resultados." }
+explanation:
+  correct: "O Kiro pode gerar código e testes com base em prompts ou especificações. Revise os testes conforme o comportamento esperado, execute-os na compilação e mantenha o resultado associado ao artefato."
+  wrong:
+    a: "Um teste aprovado ainda pode verificar o comportamento errado ou deixar de cobrir falhas."
+    c: "Testes unitários e de integração cobrem comportamentos e ambientes diferentes."
+    d: "Um resumo não substitui os resultados de teste do pipeline."

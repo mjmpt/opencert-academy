@@ -7,23 +7,23 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "An operations team sends product label photos to Gemini to extract net weights and allergen lists, but the responses come back as unpredictable prose paragraphs with occasional invented fields."
-question: "Which two multimodal prompt adjustments best enforce accurate, deterministic structured extraction?"
+question: "Which pair of prompt changes best helps Gemini return structured product-label data?"
 options:
-  - { id: a, text: "Specify JSON output format with step-by-step instructions and lower temperature toward 0 to reduce randomness" }
-  - { id: b, text: "Raise temperature above 1.0 and remove output format instructions so the model writes freely" }
+  - { id: a, text: "Give a clear extraction task and specify JSON output with the required fields" }
+  - { id: b, text: "Use an open-ended request and let the model infer which fields are required" }
   - { id: c, text: "Send only the image without a text task instruction so the model infers the schema" }
   - { id: d, text: "Grant storage.admin permissions instead of storage.objectViewer and omit few-shot examples" }
 answer: [a]
 explanation:
-  correct: "Google's multimodal prompting guidance recommends clear instructions, explicit JSON or Markdown output formats, step-by-step decomposition, and lowering temperature toward 0 to curb hallucinations."
+  correct: "Google's multimodal prompting guidance recommends clear instructions and explicit output formats. Naming the required fields in the JSON request makes the expected structure clear; the application should still validate returned data."
   wrong:
-    b: "Raising temperature increases randomness and hallucination risk, and omitting format rules produces prose."
+    b: "An open-ended request leaves the model to guess the required structure."
     c: "Multimodal prompts need clear, detailed instructions rather than relying on the model to guess requirements."
     d: "The service agent only needs roles/storage.objectViewer for gs:// files, and few-shot examples improve formatting."
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts
     title: "Design multimodal prompts"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["degree of randomness"]
 review:
   expert: { by: "", date: "" }

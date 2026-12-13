@@ -1,0 +1,20 @@
+id: cysa-q-0010
+exam: cysa
+lang: es
+scenario: Un informe sectorial indica que un grupo atacante accede a hospitales mediante una vulnerabilidad de VPN y luego instala una herramienta legítima de soporte remoto. No se han activado alertas en su hospital, que usa la misma VPN.
+question: ¿Cuál es el mejor paso siguiente?
+options:
+- id: a
+  text: Bloquear de inmediato todas las herramientas de soporte remoto en el firewall
+- id: b
+  text: Esperar a que el proveedor de EDR publique firmas
+- id: c
+  text: Realizar una búsqueda de amenazas a partir de la hipótesis de que el grupo usó esas técnicas aquí
+- id: d
+  text: Añadir las direcciones IP del informe a una lista de vigilancia y cerrar el caso
+explanation:
+  correct: Una búsqueda basada en hipótesis examina los registros de VPN, el inventario de software y los datos de red en busca de las técnicas del grupo. Si hay hallazgos, se inicia la respuesta a incidentes. Si no los hay, se pueden crear nuevas detecciones.
+  wrong:
+    a: Podría interrumpir el soporte sin pruebas de una vulneración.
+    b: Esperar deja abierta una posible brecha de detección.
+    d: Los indicadores IP cambian rápidamente; este paso no detecta las técnicas.

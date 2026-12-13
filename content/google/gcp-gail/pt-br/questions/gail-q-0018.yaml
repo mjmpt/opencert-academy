@@ -1,0 +1,16 @@
+id: gail-q-0018
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma equipe de marketing cria vídeos de campanha no Agent Platform Media Studio e precisa reproduzi-los durante revisões com clientes."
+question: "Qual recurso permite gerar vídeos reproduzíveis no Gemini Enterprise Agent Platform?"
+options:
+  - { id: a, text: "Trocar Veo 3.1 por Embeddings for Text antes da renderização" }
+  - { id: b, text: "Definir top-P como 0.0 em solicitações do Cloud Speech-to-Text" }
+  - { id: c, text: "Configurar generation_config.seed nas solicitações de geração de vídeo" }
+  - { id: d, text: "Usar Agent Gateway para armazenar em cache cada quadro no BigQuery" }
+explanation:
+  correct: "As APIs de geração de vídeo do Agent Platform aceitam generation_config.seed para produzir saídas reproduzíveis, além de recursos como texto para vídeo e transições entre primeiro e último quadro."
+  wrong:
+    a: "Embeddings gera arrays vetoriais para pesquisa, não clipes de vídeo reproduzíveis."
+    b: "Cloud Speech-to-Text transcreve áudio em texto e não controla a reprodutibilidade de geração de vídeo."
+    d: "Agent Gateway governa tráfego de ferramentas e políticas do Model Armor, não define uma seed para síntese de vídeo."

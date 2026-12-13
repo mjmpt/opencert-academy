@@ -1,0 +1,16 @@
+id: dva3-q-0102
+exam: dva-c03
+lang: zh-hans
+scenario: "支持服务必须在同一个交互式响应中返回工单摘要。团队可能切换受支持的模型，并希望使用同一个消息接口。"
+question: '开发人员应使用哪种集成方式？'
+options:
+  - { id: a, text: '使用 InvokeModel 并为每个模型编写请求和响应适配器' }
+  - { id: b, text: '使用为受支持模型提供通用消息接口的 Converse API' }
+  - { id: c, text: '对每个支持请求使用异步推理' }
+  - { id: d, text: '在 Amazon Bedrock AgentCore Runtime 代理中运行模型' }
+explanation:
+  correct: "Converse API 为受支持的模型提供一致的消息接口。InvokeModel 仍可使用，但请求负载可能因模型而异。异步推理会改变结果的交付时机，因此无法满足同一响应的要求，也不会统一请求格式。"
+  wrong:
+    a: "可以使用 InvokeModel，但请求和响应负载可能因模型而异，因此团队需要维护适配器。"
+    c: "异步推理会改变响应交付时机，也不会规范化模型特定的请求格式。它不适用于同一响应的工作流。"
+    d: "AgentCore Runtime 支持代理应用程序。它不是直接模型推理的通用消息 API。"

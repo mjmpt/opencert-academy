@@ -10,35 +10,35 @@ origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents
     title: "Agents overview"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Agent Studio", "Agent Gateway", "Agent Registry"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling
     title: "Introduction to function calling"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Fetching data", "Taking action", "OpenAPI schema format"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/agent-garden
     title: "Agent Garden"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Ready-to-use samples", "private data stores"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank
     title: "Agent Platform Memory Bank"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["long-term memories", "Memory poisoning"]
   - url: https://docs.cloud.google.com/document-ai/docs/overview
     title: "Document AI overview"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["unstructured data from documents", "Form Parser"]
   - url: https://docs.cloud.google.com/speech-to-text/docs
     title: "Cloud Speech-to-Text documentation"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Google speech recognition", "text transcription"]
   - url: https://docs.cloud.google.com/natural-language/docs
     title: "Cloud Natural Language documentation"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["sentiment analysis", "entity analysis"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/migrate-google-ai
     title: "Migrate from Google AI Studio to Gemini Enterprise Agent Platform"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Google AI Studio", "Provisioned Throughput"]
 review:
   expert: { by: "", date: "" }
@@ -134,7 +134,7 @@ This workflow keeps sensitive customer files inside a governed Google Cloud peri
 
 ## Common pitfalls
 
-- **Giving an agent too many active tools at once.** Supplying dozens of overlapping functions degrades tool selection accuracy; keep the active tool set focused, ideally 10 to 20 relevant tools, or select tools dynamically by conversation context.
+- **Giving an agent too many active tools at once.** Supplying too many overlapping functions can increase the risk of incorrect or suboptimal tool selection. Keep only relevant tools active and aim for a suggested maximum of around 10 to 20; this is guidance, not a minimum or hard cap. If the catalog is larger, select tools dynamically by conversation context.
 - **Executing high-impact writes without validation.** Allowing function calling to update a database or submit an order without user confirmation risks costly mistakes when model arguments are wrong.
 - **Writing vague function and parameter descriptions.** Models rely on schema names, descriptions, and strong parameter types (such as enums and integers) to pick the right tool and supply valid inputs.
 - **Leaving production apps on Google AI Studio free tier.** Running regulated or customer-facing workloads on personal API keys sacrifices SLAs, HIPAA and SOC2 compliance, VPC controls, and enterprise data privacy commitments.

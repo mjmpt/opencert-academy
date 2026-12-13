@@ -1,0 +1,17 @@
+---
+id: cka-q-0101
+exam: cka
+lang: ja
+scenario: "変更時間帯にDNS障害、Service到達不能、flow timeoutが重なりました。"
+question: "複数の障害を切り分ける方法を2つ選んでください。"
+options:
+  - { id: a, text: "各症状をDNS、slice、policy、配置の証拠に対応付ける" }
+  - { id: b, text: "時間帯内に全workloadを一斉restartする" }
+  - { id: c, text: "最も遅い修正が終わるまで原因は1つだと仮定する" }
+  - { id: d, text: "異なるnode上のclient Podからprobeを繰り返す" }
+explanation:
+  correct: "症状ごとに証拠を整理すれば独立した障害を区別できます。配置を変えてprobeを繰り返すとnode局所の原因を絞れます。"
+  wrong:
+    b: "一斉restartは診断状態を消し、原因の特定を困難にします。"
+    c: "原因を1つと決めつけると、複数の独立障害を見落とします。"
+---

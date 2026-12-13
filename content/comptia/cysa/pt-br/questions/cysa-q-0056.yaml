@@ -1,0 +1,20 @@
+id: cysa-q-0056
+exam: cysa
+lang: pt-br
+scenario: Um e-mail afirma ter sido enviado pelo CEO da empresa, mas o servidor receptor informa uma falha DMARC.
+question: O que isso informa ao analista?
+options:
+- id: a
+  text: A mensagem falhou nas verificações de autenticação do domínio e provavelmente é falsificada
+- id: b
+  text: A caixa de correio está cheia
+- id: c
+  text: A mensagem está criptografada
+- id: d
+  text: O remetente usou uma VPN
+explanation:
+  correct: DMARC se baseia em SPF e DKIM para verificar o domínio de envio.
+  wrong:
+    b: Não tem relação.
+    c: Não tem relação.
+    d: Isso não é indicado.

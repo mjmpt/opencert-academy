@@ -1,0 +1,20 @@
+id: cysa-q-0087
+exam: cysa
+lang: es
+scenario: Un ingeniero de detección quiere una referencia común para etiquetar una regla que detecta comandos de PowerShell codificados.
+question: ¿Qué referencia corresponde?
+options:
+- id: a
+  text: Un identificador CVE
+- id: b
+  text: Un identificador de técnica ATT&CK, como T1059.001
+- id: c
+  text: Un vector CVSS
+- id: d
+  text: Un número de puerto
+explanation:
+  correct: Los identificadores ATT&CK etiquetan de manera uniforme las técnicas de los adversarios.
+  wrong:
+    a: Identifica vulnerabilidades.
+    c: Puntúa vulnerabilidades.
+    d: Servicio de red.

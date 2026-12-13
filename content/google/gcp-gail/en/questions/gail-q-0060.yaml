@@ -11,19 +11,23 @@ question: "Select the TWO troubleshooting steps recommended for multimodal promp
 options:
   - { id: a, text: "Place the final count before any reasoning steps in few-shot examples" }
   - { id: b, text: "Ask the model to describe the image first and then explain why, separating perception from reasoning" }
-  - { id: c, text: "Enable Grounding with Google Search alongside all Cloud Storage media inputs" }
-  - { id: d, text: "Grant roles/storage.objectViewer for gs:// access and lower temperature toward 0 if hallucinations occur" }
+  - { id: c, text: "Add Grounding with Google Search to every Cloud Storage media request" }
+  - { id: d, text: "Check roles/storage.objectViewer for the service agent and lower temperature for hallucinations if the model supports custom sampling" }
 answer: [b, d]
 explanation:
-  correct: "Diagnostic prompting separates image misreads from faulty logic by checking description before reasoning, while Cloud Storage media inputs require roles/storage.objectViewer and lower temperature reduces visual hallucinations."
+  correct: "Diagnostic prompting separates image misreads from faulty logic by checking description before reasoning, and a lower temperature can reduce hallucinations on models that support it. Check bucket read access for the service agent and, for the Interactions API, the caller. The Storage Object Viewer role provides this access."
   wrong:
     a: "Putting answers before reasoning is an anti-pattern that reduces reasoning accuracy."
-    c: "Grounding with Google Search must be disabled when processing Cloud Storage media inputs."
+    c: "Google Search adds public web context. It cannot grant bucket access or verify the actual contents of a shelf photo. Check tool compatibility before combining it with media inputs."
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts
     title: "Design multimodal prompts"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Troubleshoot a multimodal prompt"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+    title: "Content generation parameters"
+    checked: 2026-12-13
+    expect: ["custom values for token sampling parameters"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

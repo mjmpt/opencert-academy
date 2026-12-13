@@ -1,0 +1,20 @@
+id: cysa-q-0097
+exam: cysa
+lang: pt-br
+scenario: Um dispositivo médico controlado pelo fabricante não pode receber patch e o fabricante não informou uma data.
+question: Como isso deve ser tratado no relatório de vulnerabilidades?
+options:
+- id: a
+  text: Removê-lo das varreduras
+- id: b
+  text: Marcá-lo como corrigido
+- id: c
+  text: Registrar uma exceção com controles compensatórios, responsável e data de expiração
+- id: d
+  text: Desconectar imediatamente todos os dispositivos
+explanation:
+  correct: Impedimentos à correção devem ser tratados por meio de exceções documentadas.
+  wrong:
+    a: Oculta o risco.
+    b: É incorreto.
+    d: Ignora o impacto no atendimento ao paciente.

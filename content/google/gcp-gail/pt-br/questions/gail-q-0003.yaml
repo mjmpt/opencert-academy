@@ -1,0 +1,15 @@
+id: gail-q-0003
+exam: gcp-gail
+lang: pt-br
+scenario: "A equipe quer ajustar o Gemini no Agent Platform para gerar SQL verificável em várias etapas e adotar um tom acolhedor no atendimento."
+question: "Selecione as DUAS associações corretas entre objetivos e métodos de ajuste do Gemini Enterprise Agent Platform."
+options:
+  - { id: a, text: "Reinforcement learning fine-tuning usa funções de recompensa para pontuar trajetórias de raciocínio candidatas e funciona bem em tarefas verificáveis, como gerar código ou SQL" }
+  - { id: b, text: "Preference tuning precisa apenas de um corpus de documentos sem rótulos para gerar recompensas de verificação de SQL" }
+  - { id: c, text: "Preference tuning parte do supervised fine-tuning e otimiza pares de respostas escolhidas e rejeitadas para ajustar tom subjetivo e utilidade" }
+  - { id: d, text: "Reinforcement learning fine-tuning atualiza todos os parâmetros por fine-tuning completo, em vez de usar adaptadores com eficiência de parâmetros" }
+explanation:
+  correct: "RLFT pontua trajetórias de raciocínio candidatas em uma escala de [-1, 1] usando funções de recompensa programáticas ou avaliadores automáticos para tarefas verificáveis com várias etapas. Preference tuning usa pares escolhidos e rejeitados para alinhar estilo de conversa e utilidade."
+  wrong:
+    b: "Preference tuning otimiza preferências humanas em pares de respostas escolhidas e rejeitadas, não corpora sem rótulos nem recompensas de SQL."
+    d: "No Agent Platform, o RLFT atualiza apenas um adaptador LoRA, preservando os parâmetros do modelo base."

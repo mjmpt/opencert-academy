@@ -1,0 +1,20 @@
+id: cysa-q-0071
+exam: cysa
+lang: pt-br
+scenario: Está planejada uma varredura externa da aplicação web da empresa em produção.
+question: O que deve estar definido primeiro?
+options:
+- id: a
+  text: Um firewall novo
+- id: b
+  text: Um servidor maior
+- id: c
+  text: Desativar todos os logs
+- id: d
+  text: Autorização por escrito, escopo definido e horário acordado com os responsáveis
+explanation:
+  correct: Os testes precisam de autorização e regras de engajamento.
+  wrong:
+    a: Não é pré-requisito.
+    b: Não é pré-requisito.
+    c: Está incorreto.

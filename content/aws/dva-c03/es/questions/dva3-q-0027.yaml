@@ -1,0 +1,16 @@
+id: dva3-q-0027
+exam: dva-c03
+lang: es
+scenario: "Una caché delante de una base de datos de productos debe mantener los datos en caché alineados con las actualizaciones poco frecuentes de la base de datos, y las escrituras son poco frecuentes."
+question: "¿Qué estrategia de caché encaja?"
+options:
+  - { id: a, text: "Carga diferida (lazy loading) solo con un TTL largo" }
+  - { id: b, text: "Sin caché" }
+  - { id: c, text: "Cachear solo en los fallos de lectura y no invalidar nunca" }
+  - { id: d, text: "Escritura directa (write-through): actualizar la caché cada vez que se escribe en la base de datos" }
+explanation:
+  correct: "Write-through actualiza la caché como parte de la ruta de escritura de la aplicación. Puede reducir la obsolescencia si cada escritura actualiza ambos almacenes, pero no garantiza por sí sola coherencia estricta ante fallos o solicitudes simultáneas."
+  wrong:
+    a: "Los datos pueden quedar desactualizados hasta que termine el TTL."
+    b: "Los datos están actualizados, pero se pierde la ventaja de rendimiento."
+    c: "Los datos quedan desactualizados tras las actualizaciones."

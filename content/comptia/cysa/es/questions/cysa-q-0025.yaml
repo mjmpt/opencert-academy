@@ -1,0 +1,20 @@
+id: cysa-q-0025
+exam: cysa
+lang: es
+scenario: 'El equipo solo puede corregir un elemento esta semana. A: CVSS 9.8 en un servidor de pruebas aislado. B: CVSS 7.5 en la VPN expuesta a Internet, incluida en el catálogo CISA KEV. C: CVSS 8.1 en una biblioteca interna con EPSS de 0.02.'
+question: ¿Cuál debería corregir primero?
+options:
+- id: a
+  text: A, porque tiene la puntuación CVSS más alta
+- id: b
+  text: B, porque está expuesto a Internet y se sabe que se explota
+- id: c
+  text: C, porque es una biblioteca usada por muchas aplicaciones
+- id: d
+  text: Ninguno hasta la siguiente ventana trimestral
+explanation:
+  correct: La exposición y las pruebas de explotación activa tienen más peso que una puntuación base más alta. La inclusión en KEV y la exposición a Internet hacen que B sea más urgente.
+  wrong:
+    a: El servidor está aislado y no se ha informado de su explotación.
+    c: El EPSS bajo indica que es poco probable que se explote pronto.
+    d: La explotación conocida de un sistema expuesto requiere una acción rápida.

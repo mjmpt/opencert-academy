@@ -26,7 +26,7 @@ Beurteilen Sie die Indexberichterstattung danach, ob Kosten und Termin Leistungs
 
 ### Prognose wendet Leistung ehrlich auf verbleibende Arbeit an
 
-**Prognose wendet Leistung ehrlich auf verbleibende Arbeit an**: Die Endkosten zu schätzen projiziert aktuelle Effizienz auf verbleibende Arbeit. Die Schätzung bei Fertigstellung mit dem Kostenindex ist Budget bei Fertigstellung geteilt durch den Kosten Leistungsindex: 400000 geteilt durch 0.895 ist etwa 447059. Die Schätzung bis zur Fertigstellung ist diese Prognose minus Ausgaben bis heute: 447059 minus 95000 ist etwa 352059. Die Abweichung bei Fertigstellung ist 400000 minus 447059, etwa negativ 47059, die prognostizierte Überschreitung bei aktueller Effizienz. Die Prognose nennt ihre Annahme klar: Künftige Arbeit läuft mit der nachgewiesenen Kosteneffizienz weiter. Glaubt der Ausschuss, das Bodenrisiko sei nun erschöpft, kann er eine gemischte Prognose verlangen, aber die effizienzbasierte Zahl bleibt die ehrliche Basislinie für die Entscheidung.
+**Prognose wendet Leistung ehrlich auf verbleibende Arbeit an**: Die Endkosten zu schätzen projiziert aktuelle Effizienz auf verbleibende Arbeit. Die Schätzung bei Fertigstellung mit dem Kostenindex ist Budget bei Fertigstellung geteilt durch den Kosten Leistungsindex: 400000 geteilt durch (85000/95000) ist ungefähr 447059. Die Schätzung bis zur Fertigstellung ist diese Prognose minus Ausgaben bis heute: 447059 minus 95000 ist etwa 352059. Die Abweichung bei Fertigstellung ist 400000 minus 447059, etwa negativ 47059, die prognostizierte Überschreitung bei aktueller Effizienz. Die Prognose nennt ihre Annahme klar: Künftige Arbeit läuft mit der nachgewiesenen Kosteneffizienz weiter. Glaubt der Ausschuss, das Bodenrisiko sei nun erschöpft, kann er eine gemischte Prognose verlangen, aber die effizienzbasierte Zahl bleibt die ehrliche Basislinie für die Entscheidung.
 
 Beurteilen Sie die Prognose danach, ob Schätzung bei Fertigstellung, Schätzung bis zur Fertigstellung und Abweichung bei Fertigstellung mit festgelegter Effizienzannahme berechnet werden.
 
@@ -54,7 +54,7 @@ finance committee pack (extract, month 18)
 PV 100000, EV 85000, AC 95000, BAC 400000
 CV -10000 (85000-95000), SV -15000 (85000-100000)
 CPI 85000/95000 = 0.895, SPI 85000/100000 = 0.850
-EAC 400000/0.895 = 447059, ETC 352059, VAC -47059
+EAC 400000/(85000/95000) ≈ 447059, ETC 352059, VAC -47059
 decision requested: release contingency for ground risk, committee decision on residual
 ```
 

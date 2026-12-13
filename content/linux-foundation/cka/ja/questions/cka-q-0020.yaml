@@ -1,0 +1,22 @@
+---
+id: cka-q-0020
+exam: cka
+lang: ja
+scenario: 設定ファイルでcontainerdのkubelet CRI socket pathを特定する必要があります。
+question: '標準のcontainerd CRI socket pathを入力してください: ____'
+options:
+- id: a
+  text: /run/containerd/containerd.sock
+- id: b
+  text: /var/run/docker.sock
+- id: c
+  text: /etc/kubernetes/kubelet.conf
+- id: d
+  text: /run/crio/crio.sock
+explanation:
+  correct: containerdは既定で/run/containerd/containerd.sockにCRI socketを公開します。
+  wrong:
+    b: docker.sockは従来のDocker daemon socketであり、ここでのcontainerd CRI endpointではありません。
+    c: kubelet.confはkubelet設定fileのpathで、実行環境 socketではありません。
+    d: crio.sockはCRI-O 実行環境のinstallationで使うsocketです。
+---

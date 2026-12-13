@@ -1,0 +1,16 @@
+id: cysa-q-0004
+exam: cysa
+lang: pt-br
+scenario: "Os logs do firewall mostram que uma estação de trabalho envia cerca de 300 bytes para o mesmo IP externo a cada 60 segundos, com alguns segundos de variação aleatória, há três dias, inclusive à noite e no fim de semana."
+question: "Qual é a explicação mais provável que o analista deve investigar primeiro?"
+options:
+  - { id: a, text: "Beaconing de malware com um servidor de comando e controle" }
+  - { id: b, text: "Um usuário transmitindo vídeo durante o fim de semana" }
+  - { id: c, text: "Um ataque de negação de serviço contra a estação de trabalho" }
+  - { id: d, text: "Renovação normal de concessão DHCP" }
+explanation:
+  correct: "Conexões de saída pequenas e regulares, com leve jitter, correspondem a malware verificando um servidor de comando e controle. O próximo passo é identificar o processo que abriu a conexão."
+  wrong:
+    b: "A transmissão de vídeo movimenta grandes volumes, não pacotes pequenos e regulares."
+    c: "O tráfego é de saída e tem volume muito baixo."
+    d: "O DHCP se comunica com o servidor DHCP local, não com um IP externo a cada minuto."

@@ -1,0 +1,20 @@
+id: cysa-q-0072
+exam: cysa
+lang: pt-br
+scenario: Um scanner informa uma versão vulnerável do Apache em um servidor que, na verdade, executa uma correção retroportada pelo fabricante, mas mantém a mesma string de versão.
+question: Que tipo de achado é esse?
+options:
+- id: a
+  text: Verdadeiro positivo
+- id: b
+  text: Falso negativo
+- id: c
+  text: Falso positivo
+- id: d
+  text: Zero-day
+explanation:
+  correct: A detecção baseada na versão pode informar incorretamente um problema quando a correção foi retroportada.
+  wrong:
+    a: A vulnerabilidade não está presente.
+    b: Esse seria um problema não detectado.
+    d: Não tem relação.

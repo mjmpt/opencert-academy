@@ -1,0 +1,22 @@
+---
+id: cka-q-0010
+exam: cka
+lang: zh-hans
+scenario: 一份 HA 设计提议使用两台 stacked control plane 节点 来实现 quorum。
+question: 为什么两台是最不合适的数量？
+options:
+- id: a
+  text: 两台 node 之间无法共享 certificate
+- id: b
+  text: 两个成员的多数票需要两者都在线，因此任意一台故障都会失去 quorum
+- id: c
+  text: 两台 node 无法运行 etcd
+- id: d
+  text: load balancer 不能将流量发送到两个 endpoint
+explanation:
+  correct: 两个 member 的 quorum 要求两者都在线，因此失去任意一台都会停止写入。奇数数量可以容忍故障。
+  wrong:
+    a: 在 control plane 节点 之间共享 certificate 是标准做法。
+    c: 两节点 etcd cluster 在成员故障前可以运行，脆弱性正是问题所在。
+    d: load balancer 可以处理任意数量的 endpoint。
+---

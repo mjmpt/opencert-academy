@@ -29,7 +29,7 @@ summary: "Agent Search、Grounding with Google Search、Gemini for customer expe
 顧客向けのアプリで **Grounding with Google Search** をデプロイすることには、特定の運用上およびコンプライアンス上のルールが伴います。
 
 - **検索候補の表示要件。** API の応答に **Google Search Suggestions**（以前は Search Entry Points と呼ばれていました）が含まれる場合、本番のアプリケーションは、サービス固有の規約と料金の条件に基づく免除が適用されない限り、提供された検索候補のチップを表示しなければなりません。チップは、提供された HTML と CSS（`renderedContent`）を使って描画し、グラウンディングされた応答の幅に合わせ、ライトモードとダークモードの両方に綺麗に適応させ、中間画面や、並べて表示される競合する検索結果を挟まずに、タップすると直接 Search の結果ページに遷移させる必要があります。
-- **設定と上限。** Google は、検索のグラウンディングの結果を最適にするために、temperature を `1.0` に設定することを推奨しています。このサービスの既定の上限は、1 日あたり **100 万件のグラウンディングプロンプト** です。緯度と経度（`latLng`）による地理的なローカライズをサポートし、特定のドメインの除外（`exclude_domains`）を許可し、`robots.txt` の `Google-Extended` を通じた発行者のオプトアウトを尊重します。
+- **設定と上限。** カスタム temperature に対応するモデルでは、Google は検索のグラウンディングの開始値として `1.0` を推奨しています。設定前に対象モデルを確認してください。このサービスの既定の上限は、1 日あたり **100 万件のグラウンディングプロンプト** です。緯度と経度（`latLng`）による地理的なローカライズをサポートし、特定のドメインの除外（`exclude_domains`）を許可し、`robots.txt` の `Google-Extended` を通じた発行者のオプトアウトを尊重します。
 - **ツールの組み合わせと Gemini 3 の請求。** Gemini API では、同じ `generateContent` のリクエストで、検索ツール（`googleSearch`）と検索以外のツール（関数呼び出しや RAG Engine の取得など）を混在させることはできません。複数のツールは、すべてのツールが検索ツールである場合にのみサポートされます。**Gemini 3** モデルでは、課金は Gemini が生成し Search に送信した検索クエリごとに数えられます。つまり、1 つの複雑な顧客のプロンプトが、複数の課金対象の検索クエリを引き起こすことがあります。
 
 ### Gemini for customer experience：コマース、サポート、コーチング
@@ -79,13 +79,13 @@ OMNICHANNEL RETAIL CX ARCHITECTURE
 
 - **1 回の API 呼び出しで Google Search のグラウンディングと関数呼び出しを組み合わせること。** Gemini API は、同じ `generateContent` の呼び出しで `googleSearch` と、関数呼び出しや RAG Engine などの検索以外のツールを混在させたリクエストを拒否します。検索以外のツールは、別々のリクエストまたはオーケストレーションのステップに分けてください。
 - **Google Search のグラウンディングの応答から検索候補を取り除くこと。** Grounding with Google Search が Search Suggestions を返す場合、指定どおりにチップを表示しない（スタイルを変更する、幅を合わせない、Search の結果ページへの直接のタップをさせない）と、免除の対象でない限り、表示要件に違反します。
-- **Google Search のグラウンディングに、顧客向けの temperature を低い既定値のままにしておくこと。** Google は、過度に制限的な設定ではなく、最適な Grounding with Google Search の結果のために、temperature を `1.0` にすることを推奨しています。
+- **Google Search のグラウンディングに、顧客向けの temperature を低い既定値のままにしておくこと。** カスタム temperature に対応するモデルでは、Google は過度に制限的な設定を避けるため、Grounding with Google Search に `1.0` を推奨しています。変更前に対象モデルを確認してください。
 - **ストアフロントの検索とポリシーに関する Q&A を、切り離されたサイロとして扱うこと。** **Customer Experience Agent Studio** が **Shopping agent** とグラウンディングされたポリシーのデータストアに直接接続されていれば、サポートの間に、顧客がカートや注文のコンテキストを繰り返し伝える必要はありません。
 - **Gemini 3 の Search グラウンディングのクエリごとの課金を無視すること。** 1 つの複雑なプロンプトが、Gemini 3 に複数の課金対象の Google Search クエリを発行させることがあるため、高いトラフィックの下では、プロンプトの設計とクエリの分岐を監視してください。
 
 ## 試験のポイント
 
-- **Grounding with Agent Search**（最大 10 件の独自の Web サイトまたは Cloud Storage のドキュメントデータストア、IAM で制御、インラインの引用）と、**Grounding with Google Search**（公開された Web の知識、1 日あたり最大 100 万プロンプト、検索候補の表示ルール、temperature `1.0`）のどちらを選ぶかを知る。
+- **Grounding with Agent Search**（最大 10 件の独自の Web サイトまたは Cloud Storage のドキュメントデータストア、IAM で制御、インラインの引用）と、**Grounding with Google Search**（公開された Web の知識、1 日あたり最大 100 万プロンプト、検索候補の表示ルール、およびカスタム temperature に対応するモデル向けの `1.0` 推奨値）のどちらを選ぶかを知る。
 - 単一の `generateContent` の呼び出しで `googleSearch` と検索以外のツールを組み合わせることに対する **Gemini API** の制限を知り、**Gemini 3** が生成された検索クエリごとにどのように課金するかを理解する。
 - Google Cloud のドキュメントに記載されている **Gemini for customer experience**（**Gemini for CX**）の製品を特定する。**AI Commerce Search**、**Shopping agent**、**Customer Experience Agent Studio**、**Agent Assist**（**AI Coach** と **AI Trainer**）、**Customer Experience Insights**、**Food Ordering agent**。
 - **Customer Experience Agent Studio** を **Shopping agent** と接続することで、発見とサポートの間で顧客の履歴が保持される仕組みを理解する。

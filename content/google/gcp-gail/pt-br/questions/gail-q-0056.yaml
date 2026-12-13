@@ -1,0 +1,16 @@
+id: gail-q-0056
+exam: gcp-gail
+lang: pt-br
+scenario: "Um analista classifica chamados com um prompt zero-shot. A cada execução, variam os nomes dos campos JSON e a redação."
+question: "Como ajustar o prompt para padronizar o formato e a redação?"
+options:
+  - { id: a, text: "Adicionar exemplos few-shot de entrada e saída delimitados por XML junto com instruções claras" }
+  - { id: b, text: "Remover todas as instruções para que o modelo escolha livremente sua estrutura" }
+  - { id: c, text: "Armazenar os nomes de campos JSON desejados em um cofre de gerenciamento de chaves secretas" }
+  - { id: d, text: "Aumentar a temperatura para 2.0 para que cada ticket receba um layout criativo" }
+explanation:
+  correct: "Prompts few-shot usam exemplos consistentes de entrada e saída, geralmente separados por marcações como <EXAMPLE>, para orientar formato, redação e tom."
+  wrong:
+    b: "Remover instruções aumenta a inconsistência em vez de padronizar os campos de saída."
+    c: "Cofres secretos protegem credenciais. Não orientam a formatação de texto de um modelo de linguagem."
+    d: "Uma temperatura maior aumenta a aleatoriedade e torna a formatação menos previsível."

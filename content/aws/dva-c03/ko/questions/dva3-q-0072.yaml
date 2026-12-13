@@ -1,0 +1,16 @@
+id: dva3-q-0072
+exam: dva-c03
+lang: ko
+scenario: "API Gateway REST API의 Lambda 프록시 통합이 502 Bad Gateway를 반환합니다. 로그를 보면 함수는 오류 없이 끝났고, 일반 문자열을 반환했습니다."
+question: "원인은 무엇입니까?"
+options:
+  - { id: a, text: "함수 응답이 statusCode와 body를 포함하는 필수 프록시 형식이 아닙니다. headers는 생략할 수 있습니다." }
+  - { id: b, text: "함수가 시간 초과되었다" }
+  - { id: c, text: "제한(throttling)이 걸렸다" }
+  - { id: d, text: "호출 권한이 없다" }
+explanation:
+  correct: "Lambda 프록시 통합에서 API Gateway는 statusCode와 body가 있는 JSON 객체를 예상합니다. headers는 선택 항목입니다. 다른 응답 형식은 502를 일으킬 수 있습니다."
+  wrong:
+    b: "로그에는 함수가 끝났다고 나옵니다."
+    c: "이 경우에는 429가 반환됩니다."
+    d: "이 경우에는 보통 잘못된 권한 메시지와 함께 500이 반환됩니다."

@@ -1,0 +1,18 @@
+---
+id: cka-q-0072
+exam: cka
+lang: zh-hans
+scenario: "volume 被 provision 到错误的 zone，无法 attach 到已调度的 Pod。"
+question: "哪种 binding mode 可以避免此类故障？"
+options:
+  - { id: a, text: "等到 Pod placement 已知后再 provision 的 WaitForFirstConsumer" }
+  - { id: b, text: "所有 class 均使用 Immediate binding" }
+  - { id: c, text: "手动 binding mode selector label" }
+  - { id: d, text: "class 上的 Retain reclaim policy" }
+explanation:
+  correct: "延迟 binding 会等 scheduler 选定 zone 后再 provision，避免 zone 限定的 driver 将 volume 创建在错误区域。"
+  wrong:
+    b: "Immediate provisioning 正是导致 volume 在错误 zone 创建的行为。"
+    c: "selector label 用于匹配静态 volume，不会延迟 provisioning。"
+    d: "reclaim 决定删除后的处理方式，与 placement 时机无关。"
+---

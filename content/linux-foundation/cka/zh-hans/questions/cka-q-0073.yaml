@@ -1,0 +1,18 @@
+---
+id: cka-q-0073
+exam: cka
+lang: zh-hans
+scenario: "只能有一个 StorageClass 作为 PVC 未填写 storageClassName 时使用的 class。"
+question: "输入用于标记默认 class 的 annotation key：____"
+options:
+  - { id: a, text: "class/is-default" }
+  - { id: b, text: "storageclass.kubernetes.io/is-default-class" }
+  - { id: c, text: "storageclass/default: true" }
+  - { id: d, text: "provisioner/default" }
+explanation:
+  correct: "恰好在一个 StorageClass 上设置 is-default-class annotation，才能指定默认行为。"
+  wrong:
+    a: "class/is-default 是自创名称，不会影响平台行为。"
+    c: "storageclass/default 不是 Kubernetes 使用的 annotation key 格式。"
+    d: "provisioner/default 不是这里定义的默认标记 annotation。"
+---

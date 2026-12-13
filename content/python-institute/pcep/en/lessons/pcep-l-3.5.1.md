@@ -1,7 +1,7 @@
 ---
 id: pcep-l-3.5.1
 exam: pcep
-exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+exam_version: "PCEP-30-03 blueprint version 1.5, last revised 2026-11-02"
 objective_ids: [pcep-3.5.1]
 lang: en
 title: "Strings, quotes, indexing and slicing"

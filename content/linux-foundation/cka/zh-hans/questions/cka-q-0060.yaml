@@ -1,0 +1,21 @@
+id: cka-q-0060
+exam: cka
+lang: zh-hans
+scenario: HTTPRoute 已附加到 platform Gateway，但其 backend Service 位于另一个 namespace，route
+  对该 backend 报告 RefNotPermitted。
+question: 哪项更改可以授权该 backend 引用？
+options:
+- id: a
+  text: 在 backend Service 所在 namespace 创建允许该引用的 ReferenceGrant
+- id: b
+  text: 供 route 使用的 LoadBalancer Service
+- id: c
+  text: 全 cluster 范围的第二个 GatewayClass
+- id: d
+  text: 该 namespace 的 IngressClass
+explanation:
+  correct: '目标 namespace 中的 ReferenceGrant 可以授权跨 namespace backend 引用。Gateway listener 的 allowedRoutes 则单独控制 Route 是否能附加到 Gateway。'
+  wrong:
+    b: '授权必须由拥有目标 Service 的 namespace 提供。'
+    c: 'Route 已经附加。listener 规则不能授权跨 namespace backend 引用。'
+    d: 'GatewayClass 是 cluster-scoped，用于选择 controller，不能授予对此 Service 的访问权。'

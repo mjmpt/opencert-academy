@@ -7,29 +7,25 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A Deployment selector is edited after pods already exist under different labels."
-question: "What breaks?"
+scenario: "An administrator applies an update that changes the selector of an existing apps/v1 Deployment."
+question: "What should the administrator expect from the API server?"
 options:
-  - { id: a, text: "The Deployment cannot adopt pods whose labels do not match the selector" }
+  - { id: a, text: "The update is rejected because the Deployment selector is immutable" }
   - { id: b, text: "ReplicaSets automatically relabel pods to match" }
   - { id: c, text: "Nothing because selectors are advisory" }
   - { id: d, text: "Only the Service loses endpoints" }
 answer: [a]
 explanation:
-  correct: "Deployment selectors are immutable in effect and must match template labels for the controller to own pods."
+  correct: "For apps/v1 Deployments, selector is immutable. The API server rejects an update that changes it. Create a replacement Deployment if a different selector is required."
   wrong:
-    b: "Controllers never relabel running pods to satisfy selectors."
+    b: "The issue is not automatic relabeling. The API rejects the selector change before controller reconciliation."
     c: "Selectors define ownership precisely, not advisory hints."
-    d: "Endpoint loss is a downstream symptom while ownership failure is primary."
+    d: "The API rejects the selector update; it does not apply the change and remove Service endpoints."
 sources:
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Create a Deployment to rollout a ReplicaSet"]
-  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
-    title: "Debugging Clusters (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Debugging"]
+    checked: 2026-12-13
+    expect: ["selector is immutable"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

@@ -1,0 +1,31 @@
+id: dva3-q-0201
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer must download one private report from an S3 bucket without receiving AWS credentials. The application role can read only the required object."
+question: "Which approach grants temporary access to that object?"
+options:
+  - { id: a, text: "Make the bucket public and remove the policy later" }
+  - { id: b, text: "Create an IAM user and send its access keys to the customer" }
+  - { id: c, text: "Generate a presigned URL for the required S3 operation with a short expiration" }
+  - { id: d, text: "Copy the object to an unauthenticated public website" }
+answer: [c]
+explanation:
+  correct: "A presigned URL grants time-limited access using the permissions of the signer. Anyone who obtains it can use it while valid, so protect it as a bearer token."
+  wrong:
+    a: "Public access exposes the bucket to other callers."
+    b: "Sending long-term keys gives the customer broader credentials that are difficult to contain."
+    d: "A public copy does not provide controlled temporary access."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html
+    title: "Sharing objects with presigned URLs (Amazon S3)"
+    checked: 2026-12-13
+    expect: ["time-limited permission"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

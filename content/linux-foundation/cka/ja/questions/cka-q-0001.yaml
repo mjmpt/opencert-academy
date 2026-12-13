@@ -1,0 +1,18 @@
+---
+id: cka-q-0001
+exam: cka
+lang: ja
+scenario: "開発チームは、1つのnamespace内だけでPodとDeploymentを管理する必要があります。"
+question: "この範囲だけに権限を限定できるRBACオブジェクトの組み合わせはどれですか。"
+options:
+  - { id: a, text: "クラスタースコープで組み込みのeditロールを付与する" }
+  - { id: b, text: "ClusterRoleBindingでグループにcluster-adminを付与する" }
+  - { id: c, text: "そのnamespace内でPodとDeploymentの操作権限を持つRoleを作り、RoleBindingで割り当てる" }
+  - { id: d, text: "すべてのnamespaceでdefault service accountにバインドする" }
+explanation:
+  correct: "namespace内のRoleをRoleBindingで割り当てると、そのnamespace内の指定した操作だけを許可し、それ以上の権限を与えません。"
+  wrong:
+    a: "editをクラスタースコープで付与すると、必要なnamespaceの範囲を超えます。"
+    b: "cluster-adminをClusterRoleBindingで付与すると、クラスター全体の制限のない権限になります。"
+    d: "default service accountへのバインドはPodに権限を与えるもので、人のアクセスを限定する方法ではありません。"
+---

@@ -1,0 +1,16 @@
+id: cysa-q-0005
+exam: cysa
+lang: es
+scenario: "Los registros DNS muestran que un host envía miles de consultas TXT por hora para subdominios largos, de aspecto aleatorio, de un dominio registrado la semana pasada."
+question: "¿Qué actividad indica con más fuerza este patrón?"
+options:
+  - { id: a, text: "Un cliente NTP mal configurado" }
+  - { id: b, text: "Envenenamiento de la caché DNS del resolver" }
+  - { id: c, text: "Exfiltración de datos o comando y control mediante túneles DNS" }
+  - { id: d, text: "Consultas normales a una red de distribución de contenido" }
+explanation:
+  correct: "Codificar datos en etiquetas de subdominio largas y registros TXT de un dominio nuevo es un patrón típico de túnel DNS, usado para comando y control o exfiltración."
+  wrong:
+    a: "NTP no usa consultas DNS TXT de esta manera."
+    b: "El envenenamiento manipula las respuestas del resolver, no las consultas salientes de un único host."
+    d: "Las consultas a CDN no suelen usar etiquetas aleatorias largas ni registros TXT con este volumen."

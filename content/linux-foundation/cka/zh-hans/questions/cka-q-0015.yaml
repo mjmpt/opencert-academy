@@ -1,0 +1,18 @@
+---
+id: cka-q-0015
+exam: cka
+lang: zh-hans
+scenario: "chart 安装所用的明文 values file 中写入了 secrets，并提交到 Git。"
+question: "风险和正确的补救措施是什么？"
+options:
+  - { id: a, text: "Helm 会通过交互提示从 file 中读取 secrets" }
+  - { id: b, text: "Git history 会保留 secrets，因此应使用外部 secret 管理并轮换已暴露的值" }
+  - { id: c, text: "Helm 会自动加密静态 values，因此没有风险" }
+  - { id: d, text: "安装后 values file 会被删除，因此 history 是干净的" }
+explanation:
+  correct: "已提交的 values 会留在 history 中。应使用外部 secret 机制，并轮换已暴露值的签发凭据。"
+  wrong:
+    a: "交互式输入是一种替代做法，不是自动保护。"
+    c: "Helm 不会加密已提交的 values file。"
+    d: "只要相关 branch 仍可访问，从 repository history 中删除的 secrets 依然存在。"
+---

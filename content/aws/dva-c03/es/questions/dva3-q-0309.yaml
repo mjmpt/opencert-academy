@@ -1,0 +1,16 @@
+id: dva3-q-0309
+exam: dva-c03
+lang: es
+scenario: "Durante una interrupción, un asistente de programación con IA sugiere que un error de Lambda se debe a un campo de respuesta ausente. El equipo tiene registros de CloudWatch y una traza de X-Ray de la solicitud fallida."
+question: "¿Cómo debe usar el desarrollador la sugerencia?"
+options:
+  - { id: a, text: "Compararla con los registros y la traza, reproducir la solicitud en un entorno de pruebas y verificar la corrección antes de publicarla." }
+  - { id: b, text: "Aplicarla directamente en producción porque el asistente identificó la causa." }
+  - { id: c, text: "Eliminar la traza porque la sugerencia ya es evidencia suficiente." }
+  - { id: d, text: "Aumentar la memoria de Lambda sin revisar los detalles del error." }
+explanation:
+  correct: "La IA puede sugerir una causa, mientras que los registros, la traza y una reproducción controlada aportan evidencia para verificarla."
+  wrong:
+    b: "Una sugerencia de IA no demuestra la causa raíz ni debe eludir la revisión."
+    c: "La traza contiene evidencia de la ruta de la solicitud que falló."
+    d: "Cambiar la memoria no resuelve todos los errores de aplicación."

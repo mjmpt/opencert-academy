@@ -1,0 +1,20 @@
+id: cysa-q-0060
+exam: cysa
+lang: pt-br
+scenario: Vários bancos querem trocar indicadores de uma campanha de fraude de forma rápida e segura.
+question: O que mais ajuda?
+options:
+- id: a
+  text: Uma comunidade de compartilhamento de informações, como um ISAC, com regras de compartilhamento acordadas
+- id: b
+  text: Publicar em redes sociais públicas
+- id: c
+  text: Manter todos os indicadores em segredo
+- id: d
+  text: Enviar planilhas por e-mail pessoal
+explanation:
+  correct: Comunidades de compartilhamento aceleram a defesa com trocas estruturadas e confiáveis.
+  wrong:
+    b: Expõe detalhes.
+    c: Impede a defesa coletiva.
+    d: Não é controlado.

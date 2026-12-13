@@ -1,0 +1,20 @@
+id: cysa-q-0030
+exam: cysa
+lang: pt-br
+scenario: O responsável pelo negócio de um sistema de folha de pagamento decide que uma falha de risco médio não será corrigida neste trimestre. A decisão, a justificativa e a data de revisão são registradas.
+question: Qual tratamento de risco é esse?
+options:
+- id: a
+  text: Transferência
+- id: b
+  text: Evitação
+- id: c
+  text: Aceitação
+- id: d
+  text: Mitigação
+explanation:
+  correct: A aceitação de risco é uma decisão documentada de uma pessoa com autoridade para conviver com o risco por um período. Ela precisa de um responsável e de uma data de revisão.
+  wrong:
+    a: Nenhuma outra parte assume o impacto.
+    b: A atividade continua.
+    d: Nenhum controle é acrescentado.

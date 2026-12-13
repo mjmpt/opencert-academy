@@ -1,0 +1,20 @@
+id: cysa-q-0096
+exam: cysa
+lang: ja
+scenario: 取締役会は脆弱性リスクが改善しているか知りたがっています。
+question: 報告に示すべきものはどれですか。
+options:
+- id: a
+  text: 重大な露出、SLA準拠率、主要リスクの傾向をビジネス用語で示す
+- id: b
+  text: スキャナーの生データ全体
+- id: c
+  text: 検出したCVE IDすべて
+- id: d
+  text: スキャナーのライセンス費用だけ
+explanation:
+  correct: 報告は読み手に合わせます。経営陣には傾向と判断事項を示します。
+  wrong:
+    b: 詳細すぎます。
+    c: 取締役会には役立ちません。
+    d: 質問と関係ありません。

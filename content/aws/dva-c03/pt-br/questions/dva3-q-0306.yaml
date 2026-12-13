@@ -1,0 +1,16 @@
+id: dva3-q-0306
+exam: dva-c03
+lang: pt-br
+scenario: "Uma atualização de pilha do CloudFormation falhou durante um lançamento. O pipeline mostra que a ação de implantação falhou, mas não identifica qual recurso falhou primeiro."
+question: "O que o desenvolvedor deve inspecionar primeiro?"
+options:
+  - { id: a, text: "Os eventos da pilha e o motivo de status do primeiro evento de falha." }
+  - { id: b, text: "O plano de uso do API Gateway." }
+  - { id: c, text: "Somente o peso do alias Lambda." }
+  - { id: d, text: "A regra de proteção de branches do repositório de origem." }
+explanation:
+  correct: "Os eventos do CloudFormation mostram o status dos recursos e o motivo da falha. O primeiro recurso com falha costuma indicar o problema subjacente."
+  wrong:
+    b: "Um plano de uso controla chaves de API, limitação de solicitações e cotas."
+    c: "O peso de um alias é relevante para desvio de tráfego, não para toda falha de pilha."
+    d: "A proteção de branches não explica um erro de recurso durante a implantação da pilha."

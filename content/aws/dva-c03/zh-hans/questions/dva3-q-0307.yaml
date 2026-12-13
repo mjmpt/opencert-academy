@@ -1,0 +1,16 @@
+id: dva3-q-0307
+exam: dva-c03
+lang: zh-hans
+scenario: "EKS Pod 已启动，但应用程序仍在加载参考数据，暂时无法处理请求。团队希望在其准备就绪前将其移出服务端点。"
+question: "应该由哪种探针报告此状态？"
+options:
+  - { id: a, text: "遇到任何启动延迟都强制重启的 liveness 探针。" }
+  - { id: b, text: "CloudWatch 指标筛选器。" }
+  - { id: c, text: "readiness 探针。" }
+  - { id: d, text: "API Gateway 使用计划。" }
+explanation:
+  correct: "readiness 探针用于控制 Pod 是否准备好接收流量。liveness 探针用于检测可能需要重启的卡住进程。"
+  wrong:
+    a: "单纯启动延迟并不意味着进程卡住。"
+    b: "指标筛选器根据匹配的日志事件创建指标。"
+    d: "使用计划管理 API 密钥、请求限制和配额。"

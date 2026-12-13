@@ -1,7 +1,7 @@
 ---
 id: ica-l-027
 exam: istio-ica
-exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+exam_version: ICA curriculum released 2025-08-12
 objective_ids:
 - istio-ica-troubleshooting-2
 lang: en
@@ -58,7 +58,7 @@ The `SYNCED` indication means a proxy has acknowledged the configuration version
 
 Check the Istiod deployment, pod readiness, recent restarts, and logs in the time window when the change was applied. A Kubernetes readiness check answers whether the pod passes its configured probe. It does not tell you whether a particular proxy accepted every resource. Correlate timestamps from the change, analyzer output, proxy status, and Istiod logs. Filter narrowly by the affected proxy or resource when possible; broad logs can obscure the sequence of events.
 
-Use a client and `istioctl` version compatible with the mesh release when managing or diagnosing a production control plane. The current ICA environment is Istio v1.26, so the operational example below assumes a matching client. A newer analyzer can sometimes provide useful backward-compatible feedback, but mixing tool versions casually can produce confusing results. Record the binary version in the incident notes and avoid installing a different control plane merely to run a diagnostic.
+Use a client and `istioctl` version compatible with the mesh release when managing or diagnosing a production control plane. The example below assumes a client compatible with Istio v1.26. A newer analyzer can sometimes provide useful backward-compatible feedback, but mixing tool versions casually can produce confusing results. Record the binary version in the incident notes and avoid installing a different control plane merely to run a diagnostic.
 
 ## How it works in practice
 

@@ -1,0 +1,20 @@
+id: cysa-q-0036
+exam: cysa
+lang: es
+scenario: Antes de la temporada de fiestas, un minorista quiere probar su nuevo plan de respuesta a incidentes sin tocar los sistemas de producción. La dirección, TI y el equipo legal analizarán un escenario de ransomware en una sala de reuniones.
+question: ¿Cómo se llama este ejercicio?
+options:
+- id: a
+  text: Prueba de penetración
+- id: b
+  text: Ejercicio de simulación de mesa
+- id: c
+  text: Ejercicio a gran escala
+- id: d
+  text: Operación de equipo rojo
+explanation:
+  correct: Un ejercicio de simulación de mesa analiza un escenario mediante una conversación. Permite detectar brechas en funciones, comunicación y toma de decisiones con poco costo.
+  wrong:
+    a: Ataca sistemas reales.
+    c: Usa sistemas y equipos reales.
+    d: Simula a un atacante real contra sistemas activos.

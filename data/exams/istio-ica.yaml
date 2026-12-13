@@ -4,23 +4,24 @@ exams:
     vendor: Linux Foundation
     name: Istio Certified Associate
     code: ICA
-    version: "ICA curriculum released 2025-08-12; exam environment Istio v1.26"
+    version: "ICA curriculum released 2025-08-12"
     target_for_content: true
-    version_notes: "Use the revised domains and competencies published by Linux Foundation. Its program-change page says exams taken on or after 2025-08-12 use the new curriculum and identifies the exam environment as Istio v1.26."
+    version_notes: "The 2025 curriculum announcement described Istio v1.26 at launch. The ICA candidate instructions list Istio v1.31 as of 2026-12-13. Course examples retain v1.26."
     exam_languages: [en, zh-hans, ja]
     language_notes: "The Linux Foundation ICA FAQ explicitly lists English, Simplified Chinese, and Japanese. Polish is not listed as an available exam language. No other exam languages are inferred."
-    question_count: "to confirm (not stated on official pages checked)"
-    question_types: [performance-based, multiple choice]
+    question_count: "15 to 20 performance-based tasks"
+    question_types: [performance-based tasks]
     duration_minutes: 120
     passing_score: "68%"
     aliases: [ICA, "Istio Certified Associate"]
-    practice: { questions: 60, minutes: 120, scale_min: 0, scale_max: 100, pass: 68, percent: true, estimated: [questions, minutes, pass], note: "All practice values are OCA estimates. The vendor does not publish an exam item count. Practice pass percentage is an OCA target modeled on the vendor's 68% exam threshold, not a claim about exam scoring equivalence." }
+    practice: { questions: 60, minutes: 120, scale_min: 0, scale_max: 100, pass: 68, percent: true, estimated: [questions], note: "OCA uses 60 practice questions. The exam has 15 to 20 performance-based tasks." }
     price_usd: 250
     retirement: "not stated on the official pages checked"
     level: associate
     checked: 2026-12-13
-    notes: "Current active ICA exam. Online and remotely proctored. The current Linux Foundation certification page describes it as performance-based and multiple choice. The Linux Foundation FAQ specifies the duration, passing threshold, and available languages."
+    notes: "The ICA candidate instructions specify command-line tasks. The exam is online and remotely proctored."
     sources:
+      - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-ica
       - https://training.linuxfoundation.org/certification/istio-certified-associate-ica/
       - https://training.linuxfoundation.org/istio-certified-associate-ica-program-changes/
       - https://docs.linuxfoundation.org/tc-docs/certification/frequently-asked-questions-ica

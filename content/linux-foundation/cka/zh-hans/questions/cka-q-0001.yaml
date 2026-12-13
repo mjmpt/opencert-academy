@@ -1,0 +1,18 @@
+---
+id: cka-q-0001
+exam: cka
+lang: zh-hans
+scenario: "开发团队只需要在一个 namespace 中管理 Pod 和 Deployment。"
+question: "哪组 RBAC 对象能将权限范围恰好限制在这里？"
+options:
+  - { id: a, text: "在集群范围内授予内置 edit 角色" }
+  - { id: b, text: "通过 ClusterRoleBinding 向该组授予 cluster-admin" }
+  - { id: c, text: "创建一个可操作 Pod 和 Deployment 的 Role，并在该 namespace 中用 RoleBinding 绑定" }
+  - { id: d, text: "在每个 namespace 中绑定到 default service account" }
+explanation:
+  correct: "在 namespace 中创建 Role 并通过 RoleBinding 绑定，只会授予该 namespace 内指定的操作权限，不会扩大范围。"
+  wrong:
+    a: "在集群范围内授予 edit，超出了单个 namespace 的需求。"
+    b: "通过 ClusterRoleBinding 授予 cluster-admin 会开放整个集群的无限制权限。"
+    d: "绑定 default service account 是给 Pod 授权，不是为人员提供受限访问。"
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0065
+exam: cysa
+lang: pt-br
+scenario: Um SOC usa um assistente de modelo de linguagem grande para resumir alertas. Um invasor insere em uma mensagem de log um texto que instrui o modelo a ignorar atividades maliciosas.
+question: Que risco é esse?
+options:
+- id: a
+  text: Desvio do modelo
+- id: b
+  text: Envenenamento dos dados de treinamento
+- id: c
+  text: Somente alucinação
+- id: d
+  text: Injeção de prompt
+explanation:
+  correct: Uma entrada não confiável que altera as instruções do modelo é uma injeção de prompt.
+  wrong:
+    a: Mudança de desempenho ao longo do tempo.
+    b: Neste caso, não se trata dos dados de treinamento.
+    c: Não é a entrada do invasor.

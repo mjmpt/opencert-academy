@@ -1,0 +1,18 @@
+---
+id: cka-q-0079
+exam: cka
+lang: ja
+scenario: "Retain claimを削除した後、PVがReleasedと表示されています。"
+question: "再利用する前に何をする必要がありますか。"
+options:
+  - { id: a, text: "次のclaimへ自動bindingされるのを待つ" }
+  - { id: b, text: "旧claim参照が残るため、dataの判断と手動処理を行う" }
+  - { id: c, text: "すべてのnodeでkubeletをrestartする" }
+  - { id: d, text: "StorageClassを削除する" }
+explanation:
+  correct: "Released PVはdataと旧claim参照を保持します。内容を確認してから、管理者が明示的に処理します。"
+  wrong:
+    a: "Retainはdata保護のため、自動再bindingを防ぎます。"
+    c: "kubelet restartではPV lifecycle stateは変わりません。"
+    d: "classを削除してもReleased volumeの対応責任は解消しません。"
+---

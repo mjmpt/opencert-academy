@@ -1,28 +1,28 @@
-# Facts checked against Databricks official certification page and exam guide on 2026-12-12.
+# Facts checked against Databricks official certification page and exam guide on 2026-12-13.
 exams:
   - id: databricks-data-engineer-associate
     vendor: Databricks
     name: "Databricks Certified Data Engineer Associate"
     code: "Data Engineer Associate"
-    version: "Exam guide effective May 4, 2026"
+    version: "Exam published 2026-05-04, guide updated 2026-08-06"
     target_for_content: true
-    version_notes: "The guide states that this exam version went live May 4, 2026. Its current exam outline is transcribed below as short paraphrases."
+    version_notes: "The August guide covers the exam published on May 4. Its update date refers to the guide."
     exam_languages: [en, ja, pt-br, ko]
     language_notes: "The official page lists English, Japanese, Brazilian Portuguese and Korean. Polish is not listed."
-    question_count: "45 scored questions; exams may also contain unscored items that do not affect the score"
+    question_count: "45 scored questions plus up to 10 unscored items"
     question_types: [multiple choice]
     duration_minutes: 90
     passing_score: "not published; Databricks sets it through statistical analysis"
     aliases: ["Data Engineer Associate", "Databricks Certified Data Engineer Associate"]
-    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass, minutes], note: "OCA practice pool size, duration and 70 percent practice threshold are estimates, not Databricks exam facts. The live exam has 45 scored questions and 90 minutes; its passing score is not published." }
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "OCA uses 60 practice questions and a 70% target. Databricks does not publish a passing score." }
     price_usd: "200 (plus applicable taxes)"
     retirement: "not stated; certification validity is 2 years"
     level: associate
     checked: 2026-12-13
-    notes: "No prerequisite. Databricks recommends at least six months of hands-on experience. Exams may include unscored items."
+    notes: "No prerequisite. Databricks recommends at least six months of hands-on experience. The August guide lists two routes to recertify every two years, the Data Engineer Associate Renewal Exam or the current full exam."
     sources:
       - https://www.databricks.com/learn/certification/data-engineer-associate
-      - https://www.databricks.com/sites/default/files/2026-03/databricks-certified-data-engineer-associate-exam-guide-may-4-2026.pdf
+      - https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Associate-Exam-Guide-August-2026.pdf
     domains:
       - id: dbde-plat
         name: "Databricks Intelligence Platform"

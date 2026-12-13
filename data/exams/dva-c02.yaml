@@ -1,13 +1,12 @@
-# AWS Certified Developer - Associate, exam DVA-C02. Facts read on 2026-11-23 from the AWS
-# certification page and the exam guide on docs.aws.amazon.com (DVA-C02 is still current,
-# exam guide version 2.1 published 2024-12-12; no replacement exam announced on those pages).
+# AWS DVA-C02 historical exam. Original format checked 2026-11-23.
+# Retirement verified 2026-12-13 against the AWS registration announcement.
 exams:
   - id: dva-c02
     vendor: AWS
-    name: "AWS Certified Developer Associate"
+    name: "AWS Certified Developer Associate (retired November 2026)"
     code: DVA-C02
     version: "exam guide version 2.1 (2024-12-12)"
-    target_for_content: true
+    target_for_content: false
     exam_languages: [en, ja, ko, pt-BR, zh-Hans, es-419]
     language_notes: "Languages as listed on the certification page on 2026-11-23."
     question_count: "65 (50 scored, 15 unscored)"
@@ -17,9 +16,10 @@ exams:
     aliases: ["AWS Developer Associate", "Developer Associate", "AWS Certified Developer", "DVAC02", "DVA C02"]
     practice: { questions: 65, minutes: 130, scale_min: 100, scale_max: 1000, pass: 720 }
     price_usd: 150
-    retirement: not stated
+    retirement: "Last test date 2026-11-30. AWS now offers DVA-C03."
     checked: 2026-11-23
     sources:
+      - https://aws.amazon.com/blogs/training-and-certification/register-now-updated-developer-associate-and-solutions-architect-professional-exams/
       - https://aws.amazon.com/certification/certified-developer-associate/
       - https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/developer-associate-02.html
       - https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/dva-02-revisions.html

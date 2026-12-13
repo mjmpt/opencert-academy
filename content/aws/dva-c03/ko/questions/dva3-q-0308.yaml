@@ -1,0 +1,16 @@
+id: dva3-q-0308
+exam: dva-c03
+lang: ko
+scenario: "팀이 새 애플리케이션을 계측하면서 향후 추적 기능을 X-Ray SDK와 데몬에 기반해도 되는지 확인합니다."
+question: "현재 AWS X-Ray 지원 일정에 맞는 지침은 무엇입니까?"
+options:
+  - { id: a, text: "새 계측에는 OpenTelemetry를 사용하고 필요하면 AWS X-Ray로 트레이스를 보냅니다." }
+  - { id: b, text: "X-Ray SDK의 향후 릴리스에 의존하는 기능을 새로 만듭니다." }
+  - { id: c, text: "X-Ray 서비스가 중단되었으므로 트레이스 수집을 멈춥니다." }
+  - { id: d, text: "트레이스를 애플리케이션 로그 문자열로만 바꿉니다." }
+explanation:
+  correct: "AWS는 X-Ray SDK와 데몬이 2026년 2월 25일부터 유지 관리 모드에 들어간다고 안내하며 계측을 OpenTelemetry로 이전할 것을 권장합니다. AWS X-Ray는 계속 트레이스를 받을 수 있습니다."
+  wrong:
+    b: "유지 관리 모드에서는 SDK와 데몬 업데이트가 보안 문제에 한정되며 새 기능은 추가되지 않습니다."
+    c: "서비스는 계속 트레이스와 OpenTelemetry 통합을 지원합니다."
+    d: "로그와 트레이스는 서로 다른 텔레메트리 및 문제 해결 맥락을 제공합니다."

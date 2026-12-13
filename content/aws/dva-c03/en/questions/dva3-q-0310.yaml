@@ -1,0 +1,35 @@
+id: dva3-q-0310
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI coding assistant suggests refactoring a Lambda request path to reduce repeated work. The endpoint currently has high p99 latency and the bill rose after a recent change."
+question: "What should the developer do before accepting the optimization?"
+options:
+  - { id: a, text: "Deploy the refactor to production immediately." }
+  - { id: b, text: "Capture baseline latency, errors, throughput, and cost, then test the change with representative requests and compare results." }
+  - { id: c, text: "Remove the CloudWatch metrics to reduce telemetry cost." }
+  - { id: d, text: "Measure only source-code line count." }
+answer: [b]
+explanation:
+  correct: "An optimization suggestion is a hypothesis. A before-and-after measurement shows whether the change improves performance or cost while preserving behavior."
+  wrong:
+    a: "Immediate production deployment skips validation and measurement."
+    c: "Removing metrics removes evidence needed to evaluate the change."
+    d: "Line count alone does not measure runtime performance or cost."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html
+    title: "Content Domain 4: Troubleshooting and Optimization (DVA-C03)"
+    checked: 2026-12-13
+    expect: ["Use AWS AI tools to identify optimization opportunities"]
+  - url: https://aws.amazon.com/documentation-overview/kiro/
+    title: "Kiro Documentation (AWS)"
+    checked: 2026-12-13
+    expect: ["code", "tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

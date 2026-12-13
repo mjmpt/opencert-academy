@@ -10,7 +10,7 @@ status: draft
 origin: ai-draft
 lang: en
 exam: google-cloud-network-engineer
-exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 id: gcpnet-l-012
 objective_ids:
 - gcp-nw-2.2

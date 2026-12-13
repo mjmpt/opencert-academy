@@ -6,7 +6,7 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A company has 60 VPCs in three Regions. Full-mesh VPC peering would need hundreds of connections. The network team wants one hub where each VPC attaches once and routes are managed centrally."
+scenario: "A company has 60 VPCs in one Region. Full-mesh VPC peering would need 1,770 connections. The network team wants one hub where each VPC attaches once and routes are managed centrally."
 question: "Which AWS service fits this design?"
 options:
   - { id: a, text: "A full mesh of VPC peering connections" }

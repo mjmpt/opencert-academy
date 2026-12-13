@@ -1,0 +1,18 @@
+---
+id: cka-q-0063
+exam: cka
+lang: zh-hans
+scenario: "通过 Ingress 为 shop.example.com 配置 TLS 终止。"
+question: "引用的 TLS Secret 必须放在哪里？"
+options:
+  - { id: a, text: "始终放在 Gateway namespace" }
+  - { id: b, text: "放在 controller 所在的 kube-system" }
+  - { id: c, text: "放在 Ingress object 所在的 namespace" }
+  - { id: d, text: "不需要，Ingress 会内嵌 certificate" }
+explanation:
+  correct: "Ingress TLS block 按名称引用同 namespace 中类型为 kubernetes.io/tls 的 Secret。"
+  wrong:
+    a: "Gateway namespace 适用于 Gateway API reference，不适用于 Ingress TLS。"
+    b: "controller 所在 namespace 不是 Ingress Secret 引用的解析位置。"
+    d: "certificate 由 Secret object 提供，不嵌入 Ingress YAML。"
+---

@@ -10,23 +10,23 @@ origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
     title: "Model versions and lifecycle"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["retirement dates", "recommended upgrades"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation
     title: "Agent evaluation"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Environment simulation", "Multi-turn evaluation"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-online
     title: "Continuous evaluation with online monitors"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["quality drift", "Online Monitors"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview
     title: "Observability overview"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Observability signals", "dual-attribution logging"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-feature-store-with-rag
     title: "Use Feature Store in RAG Engine"
-    checked: 2026-12-12
+    checked: 2026-12-13
     expect: ["FeatureOnlineStore", "vector similarity search"]
 review:
   expert: { by: "", date: "" }
@@ -44,10 +44,10 @@ Six months after launching a customer support agent on Gemini Enterprise Agent P
 
 Generative AI models evolve rapidly, so production teams must manage model lifecycles actively rather than treating a deployed endpoint as permanent. On Gemini Enterprise Agent Platform, generally available (GA) models fall into two lifecycle tiers:
 
-- **Standard 12-month models.** Available for at least 12 months after initial release, with fixed retirement dates that will not move earlier than published.
+- **Standard 12-month models.** Available for at least 12 months after initial release, with published retirement dates that Google will not move earlier.
 - **Shorter availability models.** Remain active until a replacement model is released and a retirement date is announced, providing at least 45 days to migrate once scheduled.
 
-Each retiring model version lists a recommended replacement model ID (for example, migrating from retiring `gemini-2.5-pro` to `gemini-3.8-flash` or `gemini-3.5-flash`). When migrating, teams should update application configurations to point to recommended upgrades, run regression tests across all mission-critical features and prompts, and deploy through standard release pipelines. Treating version migrations as routine operations prevents sudden production outages when older endpoints retire.
+Check the lifecycle table for the exact model variant and any recommended replacements. Gemini 2.5 Pro, Flash and Flash-Lite retired on October 20, 2026. Treat those versions as historical examples. For a current retirement, update application configuration to the recommended replacement, run regression tests across critical features and prompts, and deploy through the standard release pipeline.
 
 ### Structured agent evaluation before and after deployment
 
@@ -86,7 +86,7 @@ Cloud Observability unifies metrics, distributed traces, and logs across Agent P
 | Cloud Observability and auditing | Track health, latency, costs, and security audits | p50/p95/p99 latency, tokens, `is_agentic=true` logs | Inline gateway enforcement; near-real-time logs |
 | Feature Store | Serve low-latency vector embeddings for RAG | BigQuery-backed `FeatureOnlineStore` similarity search | Real-time online retrieval for RAG Engine |
 
-For security and compliance, Gemini Enterprise Agent Platform records **dual-attribution logging** in Cloud Logging. When an agent acts on a user's behalf, audit and execution logs capture both the SPIFFE agent identity and the initiating human identity, tagged with `is_agentic=true`. Teams can route logs to tamper-evident, locked Write-Once-Read-Many (WORM) log buckets (retaining entries from 1 to 3,650 days) or export them to Google SecOps, Pub/Sub, or BigQuery for SIEM analysis. Inline controls in Agent Gateway and Model Armor intercept policy violations synchronously in real time, while **Agent Anomaly Detection** evaluates session telemetry asynchronously to surface `AGENT_SESSION_ANOMALY` findings in Security Command Center. In an active incident, deleting an agent runtime or rerouting revision traffic provides an immediate kill switch, since IAM and Unified Access Policy deny rules can take 2 to 7 minutes or more to propagate.
+For security and compliance, Gemini Enterprise Agent Platform records **dual-attribution logging** in Cloud Logging. When an agent acts on a user's behalf, audit and execution logs capture both the SPIFFE agent identity and the initiating human identity, tagged with `is_agentic=true`. Teams can route logs to tamper-evident, locked Write-Once-Read-Many (WORM) log buckets (retaining entries from 1 to 3,650 days) or export them to Google SecOps, Pub/Sub, or BigQuery for SIEM analysis. Inline controls in Agent Gateway and Model Armor intercept policy violations synchronously in real time, while **Agent Anomaly Detection** evaluates session telemetry asynchronously to surface `AGENT_SESSION_ANOMALY` findings in Security Command Center. During an active incident, policy changes can block new outbound calls. They typically take effect within two minutes, though propagation can take seven minutes or longer. They do not necessarily terminate established streams. For an immediate stop, delete the Agent Runtime deployment or reroute traffic to a known-good revision, and apply a deny rule as well.
 
 One option for low-latency retrieval is **Feature Store**. When provisioned as a `FeatureOnlineStore` with optimized online serving and connected to a BigQuery table via a `FeatureView`, Feature Store acts as a managed vector database for RAG Engine. It runs low-latency vector similarity search (approximate nearest neighbors using `DOT_PRODUCT_DISTANCE`) over large document corpora while supporting VPC Service Controls and CMEK.
 
@@ -121,7 +121,7 @@ Combining automated online scoring with pre-upgrade trace replay lets the team f
 - **Evaluating only final answers instead of full agent traces.** An agent can give a plausible answer after calling the wrong tool or failing silently; inspect multi-turn traces and tool call metrics.
 - **Enabling Online Monitors on 100% of traffic without caps.** Unbounded online evaluation inflates evaluation costs; configure sampling percentages, trace filters, and max samples per run.
 - **Forgetting OpenTelemetry environment attributes.** Online Monitors and observability dashboards remain empty unless agents export required `gen_ai.*` spans and inference event details.
-- **Relying solely on IAM deny propagation during an active breach.** Because policy propagation can take several minutes and does not kill active streams immediately, delete the runtime or reroute traffic for an instant stop.
+- **Relying solely on IAM deny propagation during an active breach.** A deny rule can take minutes to propagate. Existing streams may continue until the next authorization check. Delete the runtime or reroute traffic, and apply the deny rule to block new calls.
 
 ## Exam focus
 

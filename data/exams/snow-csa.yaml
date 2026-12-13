@@ -9,7 +9,7 @@ exams:
     target_for_content: true
     version_notes: "The January 2026 blueprint merged Database Management and Platform Security into one 30% domain and moved Data Migration and Integration to 13%. Content follows that blueprint only."
     exam_languages: [en, ja]
-    language_notes: "The blueprint knowledge article is published in English and Japanese (read 2026-12-11). Recorded here; only English content ships in this round."
+    language_notes: "English and Japanese courses are available. ServiceNow confirms Japanese exam selection in KB0013231. The Japanese blueprint KB0011587 directs readers to the English blueprint for updates. Checked 2026-12-13."
     question_count: "60"
     question_types: [multiple choice, multiple select]
     duration_minutes: 90
@@ -22,6 +22,8 @@ exams:
     checked: 2026-12-11
     notes: "ServiceNow recommends the Welcome to ServiceNow and ServiceNow Administration Fundamentals courses plus hands on instance experience (learning path, read 2026-12-11). Blueprint sub-topics are not an all inclusive list."
     sources:
+      - https://learning.servicenow.com/kb?id=kb_article_view&sysparm_article=KB0013231
+      - https://nowlearning.servicenow.com/kb?id=kb_article_view&sysparm_article=KB0011587
       - https://learning.servicenow.com/lxp/en/certified-system-administrator-mainline-exam-blueprint?id=kb_article_view&sysparm_article=KB0011554
     domains:
       - id: snc-1

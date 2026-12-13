@@ -1,0 +1,18 @@
+---
+id: cka-q-0080
+exam: cka
+lang: zh-hans
+scenario: "claim 已经 Bound，但 Pod 因 attach error 一直处于 Pending。"
+question: "故障已从 binding 转移到哪个层？"
+options:
+  - { id: a, text: "PV reclaim policy 检查" }
+  - { id: b, text: "CSI node plugin 的 volume attach 和 mount 操作" }
+  - { id: c, text: "StorageClass 默认 annotation" }
+  - { id: d, text: "PVC selector 匹配" }
+explanation:
+  correct: "binding 后仍 Pending，说明可能是 driver attach 或 mount 阶段失败；Pod 和 volume event 会报告这些问题。"
+  wrong:
+    a: "reclaim 检查发生在 claim 删除时，而不是 Pod 启动时。"
+    c: "默认 annotation 已在创建 claim 时用于选择 class。"
+    d: "Bound 状态说明匹配已经成功。"
+---

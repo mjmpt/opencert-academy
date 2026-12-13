@@ -1,0 +1,31 @@
+id: dva3-q-0048
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Five Lambda functions share an internal utility library. The team wants to publish a new library version and update each function to use it."
+question: "What should they use?"
+options:
+  - { id: a, text: "Container images for each function" }
+  - { id: b, text: "An S3 bucket the functions download from at startup" }
+  - { id: c, text: "Environment variables" }
+  - { id: d, text: "A Lambda layer" }
+answer: [d]
+explanation:
+  correct: "A Lambda layer is a versioned archive that multiple functions can reference. Publish the new layer version, then update each function configuration to reference that version. Existing functions do not automatically move to the new layer version."
+  wrong:
+    a: "Possible, but heavier than needed and layers would not apply."
+    b: "Adds cold-start time and failure points."
+    c: "Hold configuration, not code."
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html
+    title: "Deploying Lambda functions as .zip file archives"
+    checked: 2026-12-13
+    expect: ["deployment package", "zip"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

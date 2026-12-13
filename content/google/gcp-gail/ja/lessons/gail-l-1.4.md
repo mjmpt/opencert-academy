@@ -16,12 +16,12 @@ summary: "Gemini Enterprise Agent Platform 上で Google の Gemini、Gemma、Ve
 
 Gemini は、テキスト、コード、画像、音声、動画にわたって理解と生成を行うように設計された、Google の主力マルチモーダル基盤モデルファミリーです。Gemini Enterprise Agent Platform 内では、Gemini モデルは明確に異なる機能と価格の階層にまたがるため、チームはコンピュートに対して過剰な支払いをせずに済みます。
 
-- **フロンティアおよび Pro の推論モデル。** `Gemini 4 Argon` と `Gemini 4 Carbon` は、コーディング、金融、法務、サイバーセキュリティ、科学にわたる複雑な実世界のタスクにおける深い作業に優れており、設定可能な思考レベルと最大 100 万トークンの長い出力生成を備えています（`Gemini 4 Argon`、`Gemini 4 Carbon`、`Gemini 4 Neon` は、許可リスト制の防御的サイバーセキュリティのバリアントも提供しています）。`Gemini 2.5 Pro` とプレビュー版の `Gemini 3.1 Pro` は、複雑なエージェントワークフローとコーディングのために、100 万トークンのコンテキストウィンドウを備えた適応的思考を提供します。
-- **主力および高速の階層。** `Gemini 3.8 Flash` は、長期的なコーディングと自律型エージェントのために構築されています。`Gemini 4 Hydrogen` と `Gemini 3.5 Flash` は、高速なエージェントの実行とツールの利用を提供します。`Gemini 3.1 Flash-Lite`、`Gemini 3.5 Flash-Lite`、`Gemini 2.5 Flash-Lite` は、大量処理でレイテンシーに敏感な、コスト効率の高いトラフィックを処理します。
-- **ライブ音声と音声モデル。** `Gemini 3.8 Live` と `Gemini 2.5 Flash with Gemini Live API` は、リアルタイムの会話型音声のやり取りをサポートします。一方、`Gemini 3.8 Flash TTS` と `Gemini 3.8 Flash-Lite TTS` は、表現力のある音声合成を提供します。
-- **Gemini の画像モデル。** 視覚的な作成と編集のために、Google は `Gemini Nano Banana 2.1`、`Gemini 3.1 Flash Image`、`Gemini 3.1 Flash-Lite Image`（`Nano Banana 2 Lite`）、`Gemini 3 Pro Image`（推論を強化した構図、読みやすいテキストの描画、最大 14 件の参照入力にわたるキャラクターの一貫性）、`Gemini 2.5 Flash Image` を提供しています。すべての Gemini モデルは 100 以上の言語をサポートしています。
+- **フロンティアおよび Pro の推論モデル。** `Gemini 4 Argon` と `Gemini 4 Carbon` は複雑な実世界のタスクにおける深い作業に優れています。Argon は最大 100 万トークンの長い出力生成に対応します。`Gemini 4 Argon`、`Gemini 4 Carbon`、`Gemini 4 Neon` の防御的サイバーセキュリティのバリアントは、許可リストを通じて利用できます。Google は Gemini 4 Hydrogen とプレビュー版 Gemini 3.1 Pro について、100 万トークンのコンテキストウィンドウを説明しています。Gemini 2.5 Pro は 2026 年 10 月 20 日に提供終了しました。
+- **主力および高速の階層。** `Gemini 3.8 Flash` は、長期的なコーディングと自律型エージェントのために構築されています。`Gemini 4 Hydrogen` と `Gemini 3.5 Flash` は、高速なエージェントの実行とツールの利用を提供します。`Gemini 3.1 Flash-Lite` と `Gemini 3.5 Flash-Lite` は、大量処理でレイテンシーに敏感な、コスト効率の高いトラフィックを処理します。
+- **ライブ音声と音声モデル。** `Gemini 3.8 Live` は、リアルタイムの会話型音声のやり取りをサポートします。Gemini 2.5 Flash のネイティブ音声版は 2026 年 12 月 13 日に提供終了し、過去の例として扱ってください。一方、`Gemini 3.8 Flash TTS` と `Gemini 3.8 Flash-Lite TTS` は、表現力のある音声合成を提供します。
+- **Gemini の画像モデル。** 視覚的な作成と編集のために、Google は `Gemini Nano Banana 2.1`、`Gemini 3.1 Flash Image`、`Gemini 3.1 Flash-Lite Image`（`Nano Banana 2 Lite`）、`Gemini 3 Pro Image`（推論を強化した構図、読みやすいテキストの描画、最大 14 件の参照入力にわたるキャラクターの一貫性）、`Gemini 2.5 Flash Image` は 2027 年 3 月 15 日に提供終了予定です。Google は Gemini 3.1 Flash-Lite Image を代替モデルとして挙げています。すべての Gemini モデルは 100 以上の言語をサポートしています。
 
-チームが画像、PDF、音声、動画を使って Gemini を呼び出す場合、プロンプトの品質が重要です。Google のマルチモーダルプロンプト設計のガイダンスは、4 つの方法を推奨しています。明確で詳細な指示を与えること（たとえば、空港の掲示板を大まかに説明するのではなく、時刻と都市をリストに解析するようモデルに求める）、書式を固定するために少数ショットの例を含めること、複雑な視覚的推論のタスクを段階的な指示に分割すること、Markdown または JSON の出力形式を指定することです。チームはまた、temperature（デフォルトの開始点は 0.4。ハルシネーションを減らし決定性を高めるために 0 に近づける）や top-P（デフォルトは 1.0）などのサンプリングパラメータを調整できます。さらに、`gs://` のメディア入力を読み取る際には、Agent Platform Service Agent が `roles/storage.objectViewer` を保持していることを確認してください。
+チームが画像、PDF、音声、動画を使って Gemini を呼び出す場合、プロンプトの品質が重要です。Google のマルチモーダルプロンプト設計のガイダンスは、4 つの方法を推奨しています。明確で詳細な指示を与えること（たとえば、空港の掲示板を大まかに説明するのではなく、時刻と都市をリストに解析するようモデルに求める）、書式を固定するために少数ショットの例を含めること、複雑な視覚的推論のタスクを段階的な指示に分割すること、Markdown または JSON の出力形式を指定することです。チームはまた、temperature や top-P などのサンプリングパラメータは、選択したモデルが対応している場合に限り調整できます。Google は、多くの用途で temperature を 0.4 から始め、明らかなハルシネーションがある場合に下げることを提案しています。既定値と利用可能な設定はモデルによって異なります。さらに、`gs://` のメディア入力を読み取る際には、Agent Platform Service Agent が `roles/storage.objectViewer` を保持していることを確認してください。
 
 ### Gemma：柔軟なデプロイのための軽量なオープンウェイトモデル
 
@@ -60,7 +60,7 @@ Gemma モデルは、事前トレーニング済み（ベース版。チュー�
 Portfolio Assignment and Multimodal Prompt Refinement
 
 1. Team-to-Model Mapping
-   * Legal contract review       -> Gemini 4 Argon (deep reasoning, 1M token context)
+   * Legal contract review       -> Gemini 4 Hydrogen (1M token context)
    * Marketing image + video     -> Gemini 3 Pro Image (up to 14 refs) + Veo 3.1 / Omni 1.2 Flash
    * Customer chat + voice agent -> Gemini 3.1 Flash-Lite + Gemini 3.8 Live / Flash TTS
    * Field engineer laptop tool  -> Gemma 4 E4B (instruction-tuned, local via Ollama/llama.cpp)
@@ -70,7 +70,7 @@ Portfolio Assignment and Multimodal Prompt Refinement
    Problem         : Returns a generic paragraph instead of structured fields.
    Refined prompt  : "Parse the product name, net weight, and allergen list from this image
                       into JSON format. Think step by step if any text is partially obscured."
-   Sampling config : temperature = 0.2 (low randomness to curb hallucinations), top-P = 1.0
+   Sampling config : Use only controls supported by the selected model; validate required JSON fields in the application.
    Storage check   : Grant roles/storage.objectViewer to Agent Platform Service Agent for gs:// URIs.
 ```
 
@@ -81,21 +81,21 @@ Portfolio Assignment and Multimodal Prompt Refinement
 - **単純で大量のチャットに、主力の推論モデルを使うこと。** Gemini 4 Argon のようなフロンティアモデルは、複雑な法務や財務の推論に優れていますが、Flash-Lite のモデルは、大量のトラフィックを高速かつ手頃な価格に保ちます。
 - **チューニングせずに事前トレーニング済みの Gemma をデプロイすること。** 事前トレーニング済みのベースの Gemma のバリアントは、チャットの指示に対して訓練されていません。命令チューニング済みのバリアントをそのまま使うか、先に事前トレーニング済みのベースをファインチューニングしましょう。
 - **曖昧なマルチモーダルプロンプトを書くこと。** 画像を単に説明するようモデルに求めると、散文が返ってきます。必要なフィールド、JSON または Markdown の形式、段階的な推論を明示的に指定しましょう。
-- **抽出タスクで temperature を高いままにしておくこと。** temperature が高いと、トークンのランダム性とハルシネーションのリスクが高まります。事実に基づく抽出や解析では、0.4 以下から始めましょう。
+- **すべてのモデルがサンプリング設定に対応すると考えること。** temperature、top-P、top-K を設定する前にモデル別のドキュメントを確認してください。Google はカスタムサンプリング値を無視するモデルについて説明しています。
 - **メディアファイルの Cloud Storage の IAM 権限を忘れること。** Agent Platform Service Agent（および Interactions API の呼び出し元）が `roles/storage.objectViewer` を持っていない限り、マルチモーダルの `gs://` リクエストは HTTP 403 で失敗します。
 
 ## 試験のポイント
 
-- Agent Platform 上の Gemini の階層を理解する。フロンティアや Pro のモデル（最大 100 万トークンのコンテキスト、設定可能な思考）、Flash の主力モデルと Flash-Lite のコスト効率の高いモデル、ライブや TTS の音声モデル、Gemini の画像モデル。
+- Agent Platform 上の Gemini の階層を理解する。フロンティアや Pro のモデル（Argon は最大 100 万トークンの出力に対応し、Hydrogen は 100 万トークンの入力コンテキストを持つ）、Flash の主力モデルと Flash-Lite のコスト効率の高いモデル、ライブや TTS の音声モデル、Gemini の画像モデル。
 - Gemma を、Agent Platform、GKE、またはローカルのエッジデバイス全体で動作する、Google の軽量なオープンウェイトモデルのファミリーとして理解する。CodeGemma、PaliGemma、ShieldGemma 2、MedGemma などの特化したバリアントを含む。
 - 動画の生成、編集、アップスケーリングには Veo 3.1 と Gemini Omni 1.2 Flash を、音楽の生成には Lyria を、セマンティック検索には Embeddings を、それぞれ認識する（再現性のための `generation_config.seed` を含む）。
-- マルチモーダルプロンプト設計のベストプラクティスを適用する。具体的な指示、少数ショットの例、タスクの分解、出力形式のルール、temperature と top-P のチューニング。
+- マルチモーダルプロンプト設計のベストプラクティスを適用する。具体的な指示、少数ショットの例、タスクの分解、出力形式のルール、モデルが対応するサンプリング設定。
 - モダリティ、レイテンシー、コスト、コンテキストの長さ、オープンウェイトとマネージド API の要件に基づいて、ビジネスシナリオをモデルファミリーに対応付ける。
 
 ## まとめ
 
-- Gemini は、フロンティアの推論（最大 100 万トークン）、高速な Flash-Lite の階層、リアルタイムの音声と TTS、画像の生成と編集にわたって、マネージドのマルチモーダルモデルを提供します。
+- Gemini は、フロンティアの推論モデルを含むマネージドなマルチモーダルモデルを提供します。Argon は最大 100 万トークンの出力に対応し、Hydrogen は 100 万トークンの入力コンテキストを持ちます。高速な Flash-Lite 階層、リアルタイム音声と TTS、画像の生成と編集も提供します。
 - Gemma は、エッジデバイス（E2B/E4B）からサーバークラスター（27B/31B）までのサイズのオープンウェイトモデルを提供し、コード、ビジョン、安全性、翻訳、ヘルスケアのためのドメインバリアントも備えています。
 - Veo 3.1 と Gemini Omni 1.2 Flash は、テキストまたは参照フレームから動画を生成、延長、編集、アップスケーリングします。Lyria は音楽トラックを作成し、Embeddings はベクトル検索を支えます。
-- 効果的なマルチモーダルプロンプトは、明確な指示、少数ショットの例、段階的な分解、明示的な出力形式を組み合わせ、決定的なタスクには低い temperature を使います。
+- 効果的なマルチモーダルプロンプトは、明確な指示、少数ショットの例、段階的な分解、明示的な出力形式を組み合わせ、選択したモデルが対応する場合のみサンプリング設定を使い、それが決定性を保証すると考えないでください。
 - 各事業部門を適切なモデルファミリーに対応付けることで、クラウドとエッジの環境全体で、コスト、レイテンシー、データガバナンス、デプロイの柔軟性が最適化されます。

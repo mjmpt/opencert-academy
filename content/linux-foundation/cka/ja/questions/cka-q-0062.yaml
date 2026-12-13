@@ -1,0 +1,22 @@
+---
+id: cka-q-0062
+exam: cka
+lang: ja
+scenario: 3つのhost向けIngress objectが存在しますが、トラフィックがまったくrouteされません。
+question: 何のcomponentが不足していますか。
+options:
+- id: a
+  text: annotation用metrics server
+- id: b
+  text: Ingressを監視してproxyを設定するingress controller
+- id: c
+  text: 内部name向けCoreDNS record
+- id: d
+  text: backend用headless Service
+explanation:
+  correct: Ingress objectは宣言にすぎません。controllerがdata planeを実装するまでroutingされません。
+  wrong:
+    a: metricsはproxy routeを設定しません。
+    c: 内部DNSの名前解決は外部edge routingとは別です。
+    d: headless discoveryはedge controllerの代わりになりません。
+---

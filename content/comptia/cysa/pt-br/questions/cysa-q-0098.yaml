@@ -1,0 +1,20 @@
+id: cysa-q-0098
+exam: cysa
+lang: pt-br
+scenario: Uma política determina que vulnerabilidades críticas devem ser corrigidas em 15 dias.
+question: O que é isso?
+options:
+- id: a
+  text: Uma métrica CVSS
+- id: b
+  text: Um acordo de nível de serviço para correção
+- id: c
+  text: Um feed de inteligência sobre ameaças
+- id: d
+  text: Um playbook
+explanation:
+  correct: SLAs definem tempos máximos de correção por nível de risco.
+  wrong:
+    a: É um elemento de pontuação.
+    c: São indicadores.
+    d: São etapas de resposta.

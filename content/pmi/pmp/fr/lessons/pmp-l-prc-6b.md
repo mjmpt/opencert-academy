@@ -26,7 +26,7 @@ Jugez le reporting des indices selon que l'IPC et l'IPD sont calculés, mis en t
 
 ### La prévision applique honnêtement la performance au travail restant
 
-**La prévision applique honnêtement la performance au travail restant** : estimer le coût final projette l'efficience actuelle sur le travail restant. L'estimation à l'achèvement utilisant l'indice de coûts est le budget à l'achèvement divisé par l'IPC : 400000 divisé par 0,895 est environ 447059. L'estimation pour achever est cette prévision moins la dépense à ce jour : 447059 moins 95000 est environ 352059. La variance à l'achèvement est 400000 moins 447059, environ négatif 47059, le dépassement prévu à l'efficience actuelle. La prévision énonce franchement son hypothèse : le travail futur avance à l'efficience de coûts démontrée. Si le comité croit que le risque du sol est désormais épuisé, il peut demander une prévision mélangée, mais le chiffre fondé sur l'efficience reste la base honnête de décision.
+**La prévision applique honnêtement la performance au travail restant** : estimer le coût final projette l'efficience actuelle sur le travail restant. L'estimation à l'achèvement utilisant l'indice de coûts est le budget à l'achèvement divisé par l'IPC : 400000 divisé par (85000/95000) est environ 447059. L'estimation pour achever est cette prévision moins la dépense à ce jour : 447059 moins 95000 est environ 352059. La variance à l'achèvement est 400000 moins 447059, environ négatif 47059, le dépassement prévu à l'efficience actuelle. La prévision énonce franchement son hypothèse : le travail futur avance à l'efficience de coûts démontrée. Si le comité croit que le risque du sol est désormais épuisé, il peut demander une prévision mélangée, mais le chiffre fondé sur l'efficience reste la base honnête de décision.
 
 Jugez la prévision selon que l'EAC, l'ETC et la VAC sont calculés avec l'hypothèse d'efficience énoncée.
 
@@ -54,7 +54,7 @@ finance committee pack (extract, month 18)
 PV 100000, EV 85000, AC 95000, BAC 400000
 CV -10000 (85000-95000), SV -15000 (85000-100000)
 CPI 85000/95000 = 0.895, SPI 85000/100000 = 0.850
-EAC 400000/0.895 = 447059, ETC 352059, VAC -47059
+EAC 400000/(85000/95000) ≈ 447059, ETC 352059, VAC -47059
 decision requested: release contingency for ground risk, committee decision on residual
 ```
 

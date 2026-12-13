@@ -1,0 +1,22 @@
+---
+id: cka-q-0083
+exam: cka
+lang: ja
+scenario: kubeletからの報告が止まり、nodeがReady Unknownになりました。
+question: 仕組みを確認するため、最初に調べるべきhost側の情報はどれですか。
+options:
+- id: a
+  text: Ingress access log
+- id: b
+  text: Pod application log
+- id: c
+  text: node上のkubelet journal
+- id: d
+  text: StorageClass parameter map
+explanation:
+  correct: kubelet journalには、影響を受けたnodeの実行環境、CNI、certificate、報告障害が直接記録されます。
+  wrong:
+    a: edge logではnode agentの障害を診断できません。
+    b: application logにはnode報告停止後のworkload影響が出ます。
+    d: provisioner parameterはcluster objectであり、kubeletの報告とは無関係です。
+---

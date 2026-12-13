@@ -43,7 +43,7 @@ En lugar de programar comprobaciones de seguridad personalizadas dentro de cada 
 
 - **Protección de cliente a agente (ingreso).** Intercepta los prompts de usuario entrantes y las respuestas salientes del agente (en flujos ADK compatibles con `reasoningEngines.streamQuery`), emitiendo veredictos `ALLOW` o `BLOCK` para detener la inyección de prompts, los intentos de jailbreak y el contenido dañino antes de que lleguen al modelo o al usuario.
 - **Protección de agente a cualquier destino (egreso).** Filtra las comunicaciones entre el agente y los LLM externos, los agentes de terceros (cargas A2A v1) y los servidores de Model Context Protocol (MCP) (`tools/call`, `prompts/get` y errores de ejecución de herramientas MCP), evitando que los datos sensibles salgan o que errores maliciosos de herramientas inyecten prompts.
-- **Redacción de datos sensibles.** Combinar plantillas de Model Armor con plantillas de desidentificación de Sensitive Data Protection bajo `INSPECT_AND_BLOCK` redacta elementos como números de teléfono o identificaciones nacionales cuando solo se activa el detector de Sensitive Data Protection, y bloquea las cargas que infringen varios detectores.
+- **Eliminación de datos sensibles.** Al combinar plantillas de Model Armor con una plantilla de desidentificación de Sensitive Data Protection bajo `INSPECT_AND_BLOCK`, la transformación de redacción elimina el valor detectado, como un número de teléfono o una identificación nacional. Sustituirlo por un marcador, enmascararlo o tokenizarlo son transformaciones distintas. Las cargas que infringen varios detectores se bloquean.
 
 ### Postura continua y monitoreo de amenazas con Security Command Center
 
@@ -54,7 +54,7 @@ En lugar de programar comprobaciones de seguridad personalizadas dentro de cada 
 | Secure AI Framework (SAIF) | Desde el diseño hasta las operaciones | Seis elementos centrales y autoevaluación de riesgos | CISO y responsable de gobernanza de IA |
 | IAM | Aprovisionamiento y acceso en tiempo de ejecución | Vinculaciones de roles, Deny, PAB, condiciones, PAM | Administrador de plataforma en la nube e IAM |
 | Agent Identity | Entorno de ejecución del agente y llamadas a herramientas | SPIFFE ID por agente, X.509 de 24 horas, mTLS/DPoP | Seguridad de plataforma y desarrolladores de agentes |
-| Model Armor en Agent Gateway | Tráfico de ingreso y egreso | Inyección de prompts, jailbreak, redacción de PII | Ingeniero de seguridad de IA |
+| Model Armor en Agent Gateway | Tráfico de ingreso y egreso | Inyección de prompts, jailbreak, eliminación de valores PII detectados | Ingeniero de seguridad de IA |
 | Security Command Center | Monitoreo continuo de la nube | Deriva de postura, amenazas, Agent Anomaly Detection | Equipo de SecOps y de seguridad en la nube |
 
 ## Cómo funciona en la práctica
@@ -91,7 +91,7 @@ Procurement Agent Security Flow
 - **Algunos equipos comparten una cuenta de servicio entre varios agentes de IA.** Las cuentas compartidas favorecen los permisos excesivos y ocultan qué agente realizó cada acción; conviene usar identidades SPIFFE por agente con Agent Identity.
 - **Los equipos olvidan la limpieza de IAM al reemplazar un agente.** Eliminar y volver a desplegar un agente genera un nuevo ID de recurso y un nuevo principal, lo que deja vinculaciones inactivas en las políticas antiguas y bloquea el acceso del reemplazo hasta que se actualicen.
 - **Algunos equipos programan la lógica de filtrado dentro de cada agente.** Aplicar Model Armor en Agent Gateway armoniza las políticas del tráfico de ingreso y de egreso sin duplicar código.
-- **Algunos equipos dependen de `INSPECT_ONLY` cuando se requiere redacción de datos.** Model Armor solo redacta cargas sensibles en el tráfico en vivo con `INSPECT_AND_BLOCK` y una plantilla de desidentificación; `INSPECT_ONLY` redacta solo los registros.
+- **Algunos equipos dependen de `INSPECT_ONLY` cuando se requiere eliminar o sustituir datos sensibles detectados.** Con `INSPECT_AND_BLOCK` y una plantilla de desidentificación, el tráfico en vivo puede eliminar los valores detectados; la sustitución es una transformación distinta. `INSPECT_ONLY` solo elimina datos sensibles de los registros, no de las cargas en vivo.
 - **Algunas organizaciones tratan la seguridad de la IA como una revisión única previa al lanzamiento.** SAIF y Security Command Center enfatizan el monitoreo continuo de la deriva de postura, las anomalías de los agentes y las nuevas técnicas de ataque.
 
 ## Enfoque del examen

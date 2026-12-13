@@ -1,0 +1,20 @@
+id: cka-q-0028
+exam: cka
+lang: zh-hans
+scenario: 管理员提交更新，试图更改现有 apps/v1 Deployment 的 selector。
+question: API server 会发生什么？
+options:
+- id: a
+  text: Deployment selector 不可变，因此 API 会拒绝更新
+- id: b
+  text: ReplicaSet 会自动改写 Pod label 以匹配
+- id: c
+  text: selector 只是提示，因此没有影响
+- id: d
+  text: 只有 Service 会丢失 endpoint
+explanation:
+  correct: 'apps/v1 Deployment 的 selector 不可变。API server 会拒绝更改。若需改用其他 selector，应创建替代 Deployment。'
+  wrong:
+    b: 'API 会在 controller 协调前拒绝更改，不会自动重写 Pod label。'
+    c: 'selector 精确定义对象归属，并非建议性提示。'
+    d: 'API 会拒绝更新，因此更改不会生效，也不会因此移除 Service endpoint。'

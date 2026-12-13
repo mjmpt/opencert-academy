@@ -1,0 +1,20 @@
+id: cysa-q-0070
+exam: cysa
+lang: es
+scenario: Las cargas de trabajo en la nube aparecen y desaparecen en cuestión de horas. Los escaneos de red semanales no detectan muchas de ellas.
+question: ¿Qué mejora la cobertura?
+options:
+- id: a
+  text: Escaneos mensuales
+- id: b
+  text: Escaneo basado en agentes o evaluación nativa de la nube vinculada al inventario de activos
+- id: c
+  text: Escanear solo la red local
+- id: d
+  text: Revisar manualmente algunas instancias
+explanation:
+  correct: Los agentes y las integraciones con la nube evalúan los activos efímeros a medida que aparecen.
+  wrong:
+    a: Empeora la cobertura.
+    c: No detecta la nube.
+    d: No es escalable.

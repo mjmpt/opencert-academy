@@ -1,0 +1,18 @@
+---
+id: cka-q-0077
+exam: cka
+lang: zh-hans
+scenario: "新 volume 必须严格限制为单个 Pod 挂载，比 node 级锁定更严格。"
+question: "输入仅允许一个 Pod 挂载的 access mode：____"
+options:
+  - { id: a, text: "ReadWriteOncePod" }
+  - { id: b, text: "ReadOnlyMany" }
+  - { id: c, text: "ReadWriteMany" }
+  - { id: d, text: "ReadWriteOnce" }
+explanation:
+  correct: "ReadWriteOncePod 将挂载限制在单个 Pod，比 node-scoped 的 ReadWriteOnce 更严格。"
+  wrong:
+    b: "ReadOnlyMany 允许多个 reader，但不允许写入。"
+    c: "ReadWriteMany 允许多个 writer 并发访问。"
+    d: "ReadWriteOnce 的约束不是每次都只能由单个 Pod 挂载。"
+---

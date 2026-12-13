@@ -1,0 +1,20 @@
+id: cysa-q-0054
+exam: cysa
+lang: pt-br
+scenario: Um analista precisa descobrir quais hosts internos se comunicaram com um IP externo na semana passada, mas não havia captura completa de pacotes.
+question: Qual fonte de dados é mais útil?
+options:
+- id: a
+  text: Assinaturas de antivírus
+- id: b
+  text: Somente logs DHCP
+- id: c
+  text: Registros de fluxo NetFlow ou IPFIX
+- id: d
+  text: Logs de impressora
+explanation:
+  correct: Os registros de fluxo resumem conexões mesmo sem captura de pacotes.
+  wrong:
+    a: Não são registros de conexão.
+    b: Registra atribuição de endereços.
+    d: Não tem relação.

@@ -1,0 +1,20 @@
+id: cysa-q-0099
+exam: cysa
+lang: pt-br
+scenario: Uma equipe encerra chamados assim que um patch é agendado. A conformidade com o SLA parece perfeita, mas novas varreduras continuam encontrando as vulnerabilidades.
+question: O que deve mudar?
+options:
+- id: a
+  text: Remover as novas varreduras
+- id: b
+  text: Aumentar as metas do SLA
+- id: c
+  text: Informar somente a quantidade de chamados
+- id: d
+  text: Parar a contagem do SLA somente quando uma nova varredura confirmar a correção
+explanation:
+  correct: A correção verificada mantém as métricas confiáveis.
+  wrong:
+    a: Oculta o problema.
+    b: Não corrige a medição.
+    c: Mantém o mesmo problema.

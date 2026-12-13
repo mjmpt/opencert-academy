@@ -1,0 +1,18 @@
+---
+id: cka-q-0096
+exam: cka
+lang: zh-hans
+scenario: "application log 看起来正常，但 sidecar proxy log 显示 upstream reset。"
+question: "查看证据时犯了什么错误？"
+options:
+  - { id: a, text: "将 log 与 event 关联" }
+  - { id: b, text: "只看 main container stream，忽略 sidecar stream" }
+  - { id: c, text: "在 incident 中使用 timestamp" }
+  - { id: d, text: "只相信 application log" }
+explanation:
+  correct: "多 container Pod 的证据分散在不同 stream 中。只看 application log 会漏掉 sidecar 故障。"
+  wrong:
+    a: "关联 event 和 log 是将平台原因与日志联系起来的正确做法。"
+    c: "timestamp 有助于整理证据发生的顺序。"
+    d: "错误在于只检查一个 stream。"
+---

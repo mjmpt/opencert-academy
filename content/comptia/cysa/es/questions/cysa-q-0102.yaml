@@ -1,0 +1,20 @@
+id: cysa-q-0102
+exam: cysa
+lang: es
+scenario: Los atacantes permanecieron en la red seis días antes de ser detectados.
+question: ¿Qué métrica describe este período?
+options:
+- id: a
+  text: Tiempo medio de respuesta
+- id: b
+  text: Tiempo de permanencia
+- id: c
+  text: Cumplimiento del SLA
+- id: d
+  text: Tasa de falsos positivos
+explanation:
+  correct: El tiempo de permanencia mide cuánto tiempo permanecen los atacantes sin ser detectados.
+  wrong:
+    a: Desde la detección hasta la contención.
+    c: Gestión de vulnerabilidades.
+    d: Calidad de las alertas.

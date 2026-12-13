@@ -10,18 +10,19 @@ exams:
     version_notes: "The Linux Foundation page and CNCF curriculum repository identify the active OTCA exam and current public outline. No numbered exam version or retirement date is published on the pages checked."
     exam_languages: [en]
     language_notes: "The Linux Foundation FAQ's exam-language table lists OTCA in English only. Polish is not listed. German, Japanese, and Simplified Chinese are also not listed for OTCA. PSI secure-browser interface language availability is separate from exam content language. Checked 2026-12-13."
-    question_count: "to confirm (not stated on the official OTCA page, FAQ, or public curriculum)"
+    question_count: 60
     question_types: [multiple choice]
     duration_minutes: 90
-    passing_score: "75% or above"
+    passing_score: "75%"
     aliases: [OTCA, "OpenTelemetry Certified Associate"]
-    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true, estimated: [questions, pass], note: "60 practice questions is an OpenCert Academy estimate, not a confirmed exam question count. The 90-minute duration and 75% passing threshold match the Linux Foundation multiple-choice FAQ." }
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true }
     price_usd: 250
     retirement: "not stated on the official pages checked"
     level: associate
     checked: 2026-12-13
     notes: "Online, remotely proctored multiple-choice exam. The Linux Foundation certification page lists a 12-month exam eligibility window, two exam attempts, and certification validity of two years. No prerequisites."
     sources:
+      - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
       - https://training.linuxfoundation.org/certification/opentelemetry-certified-associate-otca/
       - https://docs.linuxfoundation.org/tc-docs/certification/faq-mc
       - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language

@@ -1,0 +1,18 @@
+---
+id: cka-q-0034
+exam: cka
+lang: zh-hans
+scenario: "新集群中的 HPA 对 CPU 利用率显示 unknown target。"
+question: "最可能缺少哪个前提条件？"
+options:
+  - { id: a, text: "提供 resource metric 的 metrics server，以及 Pod CPU request" }
+  - { id: b, text: "用于冗余的第二个 HPA object" }
+  - { id: c, text: "供 metrics 使用的 LoadBalancer Service" }
+  - { id: d, text: "metrics API 的 NodePort 分配" }
+explanation:
+  correct: "利用率 metric 需要 metrics server 数据，还需要 container request 作为计算百分比的基准。"
+  wrong:
+    b: "重复创建 HPA 不会生成缺失的 metric 数据。"
+    c: "metrics API 是集群内部使用的，不通过 LoadBalancer Service 暴露。"
+    d: "NodePort 用于暴露 Service，不会为 metrics pipeline 提供数据。"
+---

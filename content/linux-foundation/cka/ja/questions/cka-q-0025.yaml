@@ -1,0 +1,18 @@
+---
+id: cka-q-0025
+exam: cka
+lang: ja
+scenario: "image rollout中に、利用可能なPodを3つ未満にしてはいけません。"
+question: "この要件を表すstrategy fieldはどれですか。"
+options:
+  - { id: a, text: "replicaを3つにしたRecreate type" }
+  - { id: b, text: "maxUnavailableを0にし、maxSurgeで希望数を超える追加Podを調整する" }
+  - { id: c, text: "maxSurgeを0にし、maxUnavailableを3にする" }
+  - { id: d, text: "rollout中にreadiness probeを削除する" }
+explanation:
+  correct: "maxUnavailableを0にするとavailabilityが保たれ、追加Podがreadyになった後に旧Podを終了できます。"
+  wrong:
+    a: "Recreateでは新しいPodを起動する前に旧Podをすべて停止します。"
+    c: "maxUnavailableを3にすると、rollout中に希望するPodをすべて停止できます。"
+    d: "readinessを削除すると、availabilityを守るための判定が失われます。"
+---

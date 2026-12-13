@@ -1,0 +1,18 @@
+---
+id: cka-q-0100
+exam: cka
+lang: zh-hans
+scenario: "一个 node 上的 Pod 无法 curl ClusterIP，但其他 node 上的 Pod 可以。"
+question: "问题局限于故障 node 上哪个 component 状态？"
+options:
+  - { id: a, text: "该 node 上 kube-proxy 的配置状态" }
+  - { id: b, text: "全 cluster 的 CoreDNS zone 数据" }
+  - { id: c, text: "API object 中的 Service selector label" }
+  - { id: d, text: "Ingress TLS Secret 所在的 namespace" }
+explanation:
+  correct: "DNS 和 backend 均正常，但只有一个 node 无法访问 ClusterIP，说明该 node 的 kube-proxy forwarding state 可能有问题。"
+  wrong:
+    b: "zone 数据是 cluster-wide 的，应当在所有 node 上都失败。"
+    c: "selector 是集群共享的 API object。"
+    d: "TLS Secret 的位置影响 edge termination，不影响内部 ClusterIP 路径。"
+---

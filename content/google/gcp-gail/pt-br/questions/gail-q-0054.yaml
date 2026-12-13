@@ -1,0 +1,16 @@
+id: gail-q-0054
+exam: gcp-gail
+lang: pt-br
+scenario: "Em três meses, mudanças nas gírias dos clientes e nas linhas de produtos prejudicaram o atendimento de um agente aprovado nos testes iniciais."
+question: "Que recurso do Gemini Enterprise Agent Platform detecta essa queda contínua de qualidade em produção?"
+options:
+  - { id: a, text: "Online Monitors" }
+  - { id: b, text: "Ajuste eficiente em parâmetros" }
+  - { id: c, text: "Agent Platform Feature Store" }
+  - { id: d, text: "C2PA Content Credentials" }
+explanation:
+  correct: "A cada 10 minutos, em geral, os Online Monitors avaliam amostras de traces do OpenTelemetry em produção. Medem a qualidade das respostas e as alucinações e informam desvios ao Cloud Monitoring."
+  wrong:
+    b: "O ajuste adapta pesos do modelo offline usando dados de treinamento. Não monitora tráfego ativo para detectar desvios."
+    c: "Feature Store fornece busca vetorial por similaridade com baixa latência para RAG, não pontua a qualidade de conversas ativas."
+    d: "Content Credentials registram a origem das imagens. Não medem a qualidade de agentes de texto ao longo do tempo."

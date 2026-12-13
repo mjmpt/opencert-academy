@@ -1,7 +1,7 @@
 ---
 id: pmle-l-5.2b
 exam: gcp-pmle
-exam_version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+exam_version: "Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform"
 objective_ids: [pmle-5.2]
 lang: en
 title: "Retraining data freshness: windows, labels and backfills"

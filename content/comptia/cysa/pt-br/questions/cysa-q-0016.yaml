@@ -1,0 +1,16 @@
+id: cysa-q-0016
+exam: cysa
+lang: pt-br
+scenario: "Um assistente de IA no SIEM resume um incidente e menciona um host que não existe no inventário de ativos."
+question: "Qual é a resposta correta?"
+options:
+  - { id: a, text: "Adicionar o nome do host ao inventário" }
+  - { id: b, text: "Desativar permanentemente todos os recursos de IA" }
+  - { id: c, text: "Confiar no resumo porque ele veio do fabricante do SIEM" }
+  - { id: d, text: "Tratar a saída da IA como rascunho e verificá-la nos logs de origem antes de agir" }
+explanation:
+  correct: "Modelos de IA podem produzir afirmações erradas com confiança, chamadas alucinações. Os analistas mantêm uma pessoa no processo e conferem a saída da IA com as evidências."
+  wrong:
+    a: "O host não existe."
+    b: "É uma reação exagerada. A ferramenta ainda economiza tempo quando os resultados são verificados."
+    c: "A origem no fabricante não impede erros."

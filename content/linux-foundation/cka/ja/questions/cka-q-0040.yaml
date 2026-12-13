@@ -1,0 +1,18 @@
+---
+id: cka-q-0040
+exam: cka
+lang: ja
+scenario: "起動に60秒かかるJVM containerが、起動中にlivenessが失敗するため再起動を繰り返します。"
+question: "この再起動loopを解消するprobe設定はどれですか。"
+options:
+  - { id: a, text: "readiness probeを永久に削除する" }
+  - { id: b, text: "livenessのperiodSecondsをさらに短くする" }
+  - { id: c, text: "起動時間をカバーするthresholdのstartup probeを追加し、その後にlivenessで判定する" }
+  - { id: d, text: "containerのCPU limitを引き上げる" }
+explanation:
+  correct: "startup probeが初回成功するまでlivenessは無効になります。periodとthresholdに応じた起動猶予を与えられます。"
+  wrong:
+    a: "readinessを削除してもlivenessによる再起動は止まりません。"
+    b: "livenessを速めると、起動中のcontainerをより早く停止させます。"
+    d: "CPU limitを変えてもprobeの猶予時間は延びません。"
+---

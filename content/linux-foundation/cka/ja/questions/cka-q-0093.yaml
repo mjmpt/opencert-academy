@@ -1,0 +1,17 @@
+---
+id: cka-q-0093
+exam: cka
+lang: ja
+scenario: "monitoring dataを使ってresource requestを適正化します。"
+question: "適切な判断に必要な方法を2つ選んでください。"
+options:
+  - { id: a, text: "specを変える前に使用量をrequestとlimitの両方と比較する" }
+  - { id: b, text: "deployment初日のpeakを永久にrequest値として使う" }
+  - { id: c, text: "topで十分なので割り当て済みresourceを無視する" }
+  - { id: d, text: "1回だけのsampleではなく、継続的なtop値を使う" }
+explanation:
+  correct: "継続的な測定は一時的peakの影響を避け、requestとlimitとの比較で利用率を判断できます。"
+  wrong:
+    b: "一度のpeakを恒久設定にすると、適正化後も過剰な割り当てが残ります。"
+    c: "割り当て表示はsnapshotに出ないsurge時の予約圧力を予測します。"
+---

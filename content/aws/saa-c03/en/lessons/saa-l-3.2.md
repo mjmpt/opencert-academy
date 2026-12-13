@@ -8,6 +8,10 @@ title: "High-performing compute: EC2 instance types, placement groups and elasti
 summary: "Select EC2 instance families, sizes and features that fit the workload, and design elastic compute with Auto Scaling."
 origin: ai-draft
 sources:
+  - url: https://aws.amazon.com/ec2/instance-types/inf2/
+    title: "Amazon EC2 Inf2 instances (AWS)"
+    checked: 2026-12-13
+    expect: ["Inferentia2", "text summarization"]
   - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html
     title: "Amazon EC2 instance types"
     checked: 2026-11-23
@@ -80,7 +84,7 @@ Auto Scaling groups, covered earlier, add and remove capacity. For performance, 
 ### Other performance features
 
 - **Hibernate** saves RAM to EBS and resumes quickly, useful for slow-starting applications.
-- **Elastic Inference and accelerators** attach acceleration for inference.
+- For a model that summarizes text, benchmark **EC2 Inf2** instances. They use AWS Inferentia2 chips to accelerate inference. Compare latency at the same request rate.
 - **Dedicated Hosts and Instances** serve licensing and compliance needs, not performance.
 - **Nitro Enclaves** isolate sensitive processing.
 - **Capacity Reservations** guarantee capacity in an AZ.

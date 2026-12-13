@@ -1,0 +1,18 @@
+---
+id: cka-q-0087
+exam: cka
+lang: zh-hans
+scenario: "API 正常，但 Pod 一直 Pending，且没有 binding event。"
+question: "哪种 component 故障模式最符合？"
+options:
+  - { id: a, text: "整个 cluster 已经失去 etcd quorum" }
+  - { id: b, text: "scheduler 无法绑定 Pod" }
+  - { id: c, text: "CoreDNS resolver 故障" }
+  - { id: d, text: "controller manager 无法更新 endpoint" }
+explanation:
+  correct: "API 健康但 Pod 未绑定，问题可能在负责 object 创建到 binding 阶段的 scheduler。"
+  wrong:
+    a: "quorum 丢失也会明显影响 API 读写。"
+    c: "DNS 故障会导致名称解析错误，不会导致无声的 binding 等待。"
+    d: "controller 故障通常首先会停止现有 object 的 reconciliation。"
+---

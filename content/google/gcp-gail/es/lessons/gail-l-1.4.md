@@ -16,12 +16,12 @@ Un conglomerado de bienes de consumo y medios quiere estandarizar su cartera de 
 
 Gemini es la familia insignia de modelos de base multimodales de Google, diseñada para comprender y generar contenido a partir de texto, código, imágenes, audio y video. Dentro de Gemini Enterprise Agent Platform, los modelos Gemini abarcan niveles distintos de capacidad y precio para que los equipos nunca paguen de más por el cómputo:
 
-- **Modelos de vanguardia y Pro para razonamiento.** `Gemini 4 Argon` y `Gemini 4 Carbon` destacan en el trabajo profundo con tareas complejas del mundo real en programación, finanzas, derecho, ciberseguridad y ciencia, con niveles de pensamiento configurables y generación de salidas largas de hasta 1 millón de tokens (`Gemini 4 Argon`, `Gemini 4 Carbon` y `Gemini 4 Neon` también ofrecen variantes de ciberseguridad defensiva en lista de permitidos). `Gemini 2.5 Pro` y `Gemini 3.1 Pro` en Preview ofrecen pensamiento adaptativo con una ventana de contexto de 1 millón de tokens para flujos de trabajo agénticos complejos y programación.
-- **Niveles de trabajo intensivo y de velocidad.** `Gemini 3.8 Flash` está diseñado para programación de horizonte largo y agentes autónomos; `Gemini 4 Hydrogen` y `Gemini 3.5 Flash` ofrecen ejecución agéntica rápida y uso de herramientas; y `Gemini 3.1 Flash-Lite`, `Gemini 3.5 Flash-Lite` y `Gemini 2.5 Flash-Lite` atienden tráfico de alto volumen, sensible a la latencia y eficiente en costo.
-- **Modelos de voz en vivo y de habla.** `Gemini 3.8 Live` y `Gemini 2.5 Flash with Gemini Live API` admiten interacciones de audio conversacional en tiempo real, mientras que `Gemini 3.8 Flash TTS` y `Gemini 3.8 Flash-Lite TTS` proporcionan síntesis de texto a voz expresiva.
-- **Modelos de imagen de Gemini.** Para la creación y edición visual, Google ofrece `Gemini Nano Banana 2.1`, `Gemini 3.1 Flash Image`, `Gemini 3.1 Flash-Lite Image` (`Nano Banana 2 Lite`), `Gemini 3 Pro Image` (composición mejorada con razonamiento, renderizado legible de texto y consistencia de personajes en hasta 14 entradas de referencia) y `Gemini 2.5 Flash Image`. Todos los modelos Gemini admiten más de 100 idiomas.
+- **Modelos de vanguardia y Pro para razonamiento.** `Gemini 4 Argon` y `Gemini 4 Carbon` destacan en el trabajo profundo con tareas complejas del mundo real. Argon permite generar salidas largas de hasta 1 millón de tokens. Las variantes defensivas de ciberseguridad de `Gemini 4 Argon`, `Gemini 4 Carbon` y `Gemini 4 Neon` están disponibles mediante lista de permitidos. Google documenta una ventana de contexto de 1 millón de tokens para Gemini 4 Hydrogen y Gemini 3.1 Pro en Preview. Gemini 2.5 Pro se retiró el 20 de octubre de 2026.
+- **Niveles de trabajo intensivo y de velocidad.** `Gemini 3.8 Flash` está diseñado para programación de horizonte largo y agentes autónomos; `Gemini 4 Hydrogen` y `Gemini 3.5 Flash` ofrecen ejecución agéntica rápida y uso de herramientas; y `Gemini 3.1 Flash-Lite` y `Gemini 3.5 Flash-Lite` atienden tráfico de alto volumen, sensible a la latencia y eficiente en costo.
+- **Modelos de voz en vivo y de habla.** `Gemini 3.8 Live` admite interacciones de audio conversacional en tiempo real. La versión de audio nativo de Gemini 2.5 Flash se retiró el 13 de diciembre de 2026 y debe tratarse como histórica, mientras que `Gemini 3.8 Flash TTS` y `Gemini 3.8 Flash-Lite TTS` proporcionan síntesis de texto a voz expresiva.
+- **Modelos de imagen de Gemini.** Para la creación y edición visual, Google ofrece `Gemini Nano Banana 2.1`, `Gemini 3.1 Flash Image`, `Gemini 3.1 Flash-Lite Image` (`Nano Banana 2 Lite`), `Gemini 3 Pro Image` (composición mejorada con razonamiento, renderizado legible de texto y consistencia de personajes en hasta 14 entradas de referencia) y `Gemini 2.5 Flash Image`, programado para retirarse el 15 de marzo de 2027. Google indica Gemini 3.1 Flash-Lite Image como reemplazo. Todos los modelos Gemini admiten más de 100 idiomas.
 
-Cuando los equipos llaman a Gemini con imágenes, PDF, audio o video, la calidad del prompt importa. La guía de diseño de prompts multimodales de Google recomienda cuatro prácticas: dar instrucciones claras y detalladas (por ejemplo, pedir que el modelo convierta las horas y ciudades de un panel de aeropuerto en una lista, en lugar de describir el panel de forma general), incluir ejemplos few-shot para fijar el formato, dividir las tareas de razonamiento visual complejo en instrucciones paso a paso y especificar formatos de salida Markdown o JSON. Los equipos también pueden ajustar parámetros de muestreo como la temperatura (punto de partida predeterminado de 0.4; redúzcala hacia 0 para disminuir las alucinaciones y aumentar el determinismo) y el top-P (predeterminado en 1.0), y verificar que el Agent Platform Service Agent tenga `roles/storage.objectViewer` al leer entradas multimedia `gs://`.
+Cuando los equipos llaman a Gemini con imágenes, PDF, audio o video, la calidad del prompt importa. La guía de diseño de prompts multimodales de Google recomienda cuatro prácticas: dar instrucciones claras y detalladas (por ejemplo, pedir que el modelo convierta las horas y ciudades de un panel de aeropuerto en una lista, en lugar de describir el panel de forma general), incluir ejemplos few-shot para fijar el formato, dividir las tareas de razonamiento visual complejo en instrucciones paso a paso y especificar formatos de salida Markdown o JSON. Los equipos también pueden ajustar parámetros de muestreo como la parámetros de muestreo como temperature y top-P solo cuando el modelo elegido los admita. Google sugiere comenzar con temperature 0.4 en la mayoría de los casos y reducirla si se observan alucinaciones claras; los valores predeterminados y los controles disponibles varían según el modelo, y verificar que el Agent Platform Service Agent tenga `roles/storage.objectViewer` al leer entradas multimedia `gs://`.
 
 ### Gemma: modelos abiertos ligeros para un despliegue flexible
 
@@ -60,7 +60,7 @@ El conglomerado de bienes de consumo asigna cada uno de sus cuatro equipos a una
 Portfolio Assignment and Multimodal Prompt Refinement
 
 1. Team-to-Model Mapping
-   * Legal contract review       -> Gemini 4 Argon (deep reasoning, 1M token context)
+   * Legal contract review       -> Gemini 4 Hydrogen (1M token context)
    * Marketing image + video     -> Gemini 3 Pro Image (up to 14 refs) + Veo 3.1 / Omni 1.2 Flash
    * Customer chat + voice agent -> Gemini 3.1 Flash-Lite + Gemini 3.8 Live / Flash TTS
    * Field engineer laptop tool  -> Gemma 4 E4B (instruction-tuned, local via Ollama/llama.cpp)
@@ -70,7 +70,7 @@ Portfolio Assignment and Multimodal Prompt Refinement
    Problem         : Returns a generic paragraph instead of structured fields.
    Refined prompt  : "Parse the product name, net weight, and allergen list from this image
                       into JSON format. Think step by step if any text is partially obscured."
-   Sampling config : temperature = 0.2 (low randomness to curb hallucinations), top-P = 1.0
+   Sampling config : Use only controls supported by the selected model; validate required JSON fields in the application.
    Storage check   : Grant roles/storage.objectViewer to Agent Platform Service Agent for gs:// URIs.
 ```
 
@@ -81,21 +81,21 @@ Al hacer coincidir cada carga de trabajo con su modalidad y su nivel de alojamie
 - **Usar un modelo de razonamiento insignia para un chat simple de alto volumen.** Los modelos de vanguardia como Gemini 4 Argon destacan en el razonamiento legal o financiero complejo, mientras que los modelos Flash-Lite mantienen el tráfico de alto volumen rápido y asequible.
 - **Desplegar Gemma preentrenado sin ajustar.** Las variantes base preentrenadas de Gemma no están entrenadas para seguir instrucciones de chat; utilice las variantes ajustadas a instrucciones, listas para usar, o ajuste primero el modelo base preentrenado.
 - **Escribir prompts multimodales vagos.** Pedir a un modelo que simplemente describa una imagen produce prosa; indique explícitamente los campos requeridos, el formato JSON o Markdown y el razonamiento paso a paso.
-- **Dejar la temperatura alta en tareas de extracción.** Una temperatura alta aumenta la aleatoriedad de los tokens y el riesgo de alucinaciones; comience en torno a 0.4 o menos para la extracción y el análisis factuales.
+- **Suponer que todos los modelos admiten controles de muestreo.** Consulte la documentación del modelo antes de configurar temperature, top-P o top-K. Google documenta modelos que ignoran los valores de muestreo personalizados.
 - **Olvidar los permisos de Cloud Storage para los archivos multimedia.** Las solicitudes multimodales `gs://` fallan con HTTP 403 a menos que el Agent Platform Service Agent (y el llamador de la Interactions API) tenga `roles/storage.objectViewer`.
 
 ## Enfoque del examen
 
-- Conozca los niveles de Gemini en Agent Platform: modelos de vanguardia y Pro (hasta 1 millón de tokens de contexto, pensamiento configurable), Flash como caballo de batalla, Flash-Lite para eficiencia de costo, modelos de voz y TTS en vivo, y modelos de imagen de Gemini.
+- Conozca los niveles de Gemini en Agent Platform: modelos de vanguardia y Pro (Argon admite hasta 1 millón de tokens de salida; Hydrogen tiene una ventana de contexto de entrada de 1 millón), Flash como caballo de batalla, Flash-Lite para eficiencia de costo, modelos de voz y TTS en vivo, y modelos de imagen de Gemini.
 - Entienda que Gemma es la familia de modelos abiertos de pesos ligeros de Google que se ejecuta en Agent Platform, GKE o dispositivos de borde locales, incluidas variantes especializadas como CodeGemma, PaliGemma, ShieldGemma 2 y MedGemma.
 - Reconozca Veo 3.1 y Gemini Omni 1.2 Flash para la generación, edición y escalado de video (además de `generation_config.seed` para la reproducibilidad), Lyria para la generación de música y Embeddings para la recuperación semántica.
-- Aplique las buenas prácticas de diseño de prompts multimodales: instrucciones específicas, ejemplos few-shot, descomposición en tareas, reglas de formato de salida y ajuste de temperatura y top-P.
+- Aplique las buenas prácticas de diseño de prompts multimodales: instrucciones específicas, ejemplos few-shot, descomposición en tareas, reglas de formato de salida y controles de muestreo según el modelo.
 - Asocie escenarios de negocio con familias de modelos según modalidad, latencia, costo, longitud de contexto y necesidades de pesos abiertos frente a API gestionada.
 
 ## Resumen
 
-- Gemini ofrece modelos multimodales gestionados en niveles de razonamiento de vanguardia (hasta 1 millón de tokens), niveles Flash-Lite de alta velocidad, voz y TTS en tiempo real, y generación y edición de imágenes.
+- Gemini ofrece modelos multimodales gestionados en niveles de razonamiento de vanguardia; Argon admite hasta 1 millón de tokens de salida y Hydrogen tiene una ventana de contexto de entrada de 1 millón. También ofrece niveles Flash-Lite de alta velocidad, voz y TTS en tiempo real, y generación y edición de imágenes.
 - Gemma ofrece modelos de pesos abiertos en tamaños que van desde dispositivos de borde (E2B y E4B) hasta clústeres de servidores (27B y 31B), junto con variantes de dominio para código, visión, seguridad, traducción y salud.
 - Veo 3.1 y Gemini Omni 1.2 Flash generan, extienden, editan y escalan videos a partir de texto o fotogramas de referencia, mientras que Lyria crea pistas musicales y Embeddings impulsa la búsqueda vectorial.
-- Los prompts multimodales eficaces combinan instrucciones claras, ejemplos few-shot, descomposición paso a paso y formatos de salida explícitos, con una temperatura baja para tareas deterministas.
+- Los prompts multimodales eficaces combinan instrucciones claras, ejemplos few-shot, descomposición paso a paso y formatos de salida explícitos. Use parámetros de muestreo solo si el modelo elegido los admite y no suponga que garantizan resultados deterministas.
 - Asociar cada unidad de negocio con la familia de modelos adecuada optimiza el costo, la latencia, la gobernanza de datos y la flexibilidad de despliegue entre la nube y el borde.

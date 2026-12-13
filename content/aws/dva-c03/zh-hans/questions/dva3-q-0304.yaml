@@ -1,0 +1,16 @@
+id: dva3-q-0304
+exam: dva-c03
+lang: zh-hans
+scenario: "服务已经作为 Amazon ECS 任务运行。团队希望在无需管理底层服务器的情况下部署经过审查的容器映像，并使用滚动替换。"
+question: "哪种部署组合合适？"
+options:
+  - { id: a, text: "Lambda 层和 API Gateway 使用计划。" }
+  - { id: b, text: "将 EKS 清单应用到无关的 Kubernetes 集群。" }
+  - { id: c, text: "没有部署操作的 CodeBuild 报告。" }
+  - { id: d, text: "使用 Fargate 启动类型的 ECS 任务定义，以及现有 ECS 服务的部署设置。" }
+explanation:
+  correct: "任务定义标识容器映像和任务设置。Fargate 可以在团队无需管理底层服务器的情况下运行受支持的 ECS 任务，而服务设置控制滚动发布。"
+  wrong:
+    a: "层和使用计划不会部署现有 ECS 服务。"
+    b: "这会更换平台，并忽略正在运行的 ECS 服务。"
+    c: "测试报告记录结果，但不会部署容器。"

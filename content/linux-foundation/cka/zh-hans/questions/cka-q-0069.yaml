@@ -1,0 +1,18 @@
+---
+id: cka-q-0069
+exam: cka
+lang: zh-hans
+scenario: "某 namespace 中短 Service 名称解析失败，但 FQDN 在任何地方都能解析。"
+question: "哪项解析因素不同？"
+options:
+  - { id: a, text: "按 resolv.conf template 设置的 Pod search domain 与 ndots 扩展" }
+  - { id: b, text: "StorageClass 默认 annotation" }
+  - { id: c, text: "CoreDNS zone 数据" }
+  - { id: d, text: "Ingress rule host" }
+explanation:
+  correct: "短名称会通过每个 Pod 的 search domain 扩展，而 search domain 随 namespace 而异；FQDN 不需要这种扩展。"
+  wrong:
+    b: "Storage annotation 不参与名称扩展。"
+    c: "名称完整限定后，两种形式都能由 zone 数据解析。"
+    d: "Ingress host 用于 edge routing，不控制 Pod resolver 的 search 行为。"
+---

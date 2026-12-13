@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
     title: "Content generation parameters"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Token sampling parameters", "Stopping parameters"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/adjust-parameter-values
     title: "Experiment with parameter values"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Maximum number of tokens", "recommended starting value"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters
     title: "Safety and content filters"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Configurable content filters", "Non-configurable safety filters"]
 review:
   expert: { by: "", date: "" }
@@ -57,7 +57,7 @@ Beyond sampling randomness, Agent Platform provides parameters to control output
 Safety filters act as a barrier that prevents harmful prompts or responses from passing through, though they do not steer model tone the way system instructions do. Agent Platform applies three distinct filter layers:
 
 - **Non-configurable safety filters.** Always active to block severe harms such as child sexual abuse material (`PROHIBITED_CONTENT`) and Sensitive Personally Identifiable Information (`SPII`).
-- **Configurable content filters.** Evaluate model responses across four harm categories: Hate Speech, Harassment, Sexually Explicit, and Dangerous Content. Each category receives both a probability score and a severity score from `0.0` to `1.0`, grouped into `NEGLIGIBLE`, `LOW`, `MEDIUM`, and `HIGH`. In the Gemini API, the default `SEVERITY` method evaluates both probability and severity, whereas `PROBABILITY` evaluates probability alone. API thresholds include `BLOCK_LOW_AND_ABOVE`, `BLOCK_MEDIUM_AND_ABOVE`, `BLOCK_ONLY_HIGH`, `OFF` (the default starting with `gemini-3.5-flash`), and `BLOCK_NONE` (returns scores without blocking so your app can apply custom rules). In the Google Cloud console, thresholds use probability only (`Off`, `Block few`, `Block some`, `Block most`). Note that configurable content filters evaluate responses, not prompts.
+- **Configurable content filters.** Evaluate model responses across four harm categories: Hate Speech, Harassment, Sexually Explicit, and Dangerous Content. Each category receives both a probability score and a severity score from `0.0` to `1.0`, grouped into `NEGLIGIBLE`, `LOW`, `MEDIUM`, and `HIGH`. In the Gemini API, the default `SEVERITY` method evaluates both probability and severity, whereas `PROBABILITY` evaluates probability alone. Gemini API thresholds include `BLOCK_LOW_AND_ABOVE`, `BLOCK_MEDIUM_AND_ABOVE`, `BLOCK_ONLY_HIGH`, `OFF` (the default for `gemini-3.5-flash` and subsequent models), and `BLOCK_NONE` (returns scores without blocking so your app can apply custom rules). Console thresholds use different labels, and defaults can vary by interface, model, and version, so verify the setting for the API or console you use. In the Google Cloud console, thresholds use probability only (`Off`, `Block few`, `Block some`, `Block most`). Note that configurable content filters evaluate responses, not prompts.
 - **Citation and jailbreak filters.** The Citation filter prevents lengthy replication of existing web text (`RECITATION`) and attaches source citations when needed. On `gemini-3-flash-preview`, an optional free Jailbreak classifier (Preview, off by default) can also block prompts attempting to bypass safety rules.
 
 When a prompt is blocked, `promptFeedback.blockReason` explains why. When a response stops or is cleared (`Candidate.content` emptied), `finishReason` reports codes such as `STOP`, `MAX_TOKENS`, `SAFETY`, `RECITATION`, `SPII`, or `PROHIBITED_CONTENT`.
@@ -100,7 +100,7 @@ When testing both profiles, the engineering lead also checks `finishReason` in l
 - **Starving thinking models with low maxOutputTokens.** Because `maxOutputTokens` counts both thinking tokens and final text, a tight cap can produce empty responses with `finishReason` set to `MAX_TOKENS`.
 - **Relying on temperature 0 or seed for strict determinism.** Even with `temperature` at `0` or a fixed `seed`, small output variations can still occur.
 - **Assuming configurable content filters screen user prompts.** Configurable content filters check generated responses; pair them with system instructions, prompt checks, or dedicated security layers if incoming prompts are untrusted.
-- **Leaving safety thresholds untested.** Overly strict thresholds can block benign medical or insurance terms, while `OFF` (default on `gemini-3.5-flash` and later) leaves configurable response blocking disabled unless explicitly set.
+- **Leaving safety thresholds untested.** Overly strict thresholds can block benign medical or insurance terms, while `OFF` (the Gemini API default for `gemini-3.5-flash` and subsequent models) leaves configurable response blocking disabled unless explicitly set. Check the console or API settings for the specific model and version.
 
 ## Exam focus
 

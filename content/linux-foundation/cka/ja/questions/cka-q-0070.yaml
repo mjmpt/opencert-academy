@@ -1,0 +1,18 @@
+---
+id: cka-q-0070
+exam: cka
+lang: ja
+scenario: "事前にPVを作らず、claimごとに必要に応じてvolumeを作成したいと考えています。"
+question: "どの仕組みがvolumeを動的に作成しますか。"
+options:
+  - { id: a, text: "Pod間で共有するemptyDir volume" }
+  - { id: b, text: "ticketごとに管理者が作るstatic PV" }
+  - { id: c, text: "worker node上のhostPath directory" }
+  - { id: d, text: "PVC requestを契機にCSI provisionerが動くStorageClass" }
+explanation:
+  correct: "StorageClassはprovisionerを指定し、claimのrequest時にvolumeを作ります。これがdynamic provisioningです。"
+  wrong:
+    a: "emptyDirはPod用の一時領域であり、persistent volume provisioningではありません。"
+    b: "手動のstatic provisioningは、dynamic classで解消する作業負担です。"
+    c: "hostPathはdataを単一nodeに固定し、provisioning workflowも提供しません。"
+---

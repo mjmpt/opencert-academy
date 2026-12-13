@@ -1,0 +1,20 @@
+id: cysa-q-0021
+exam: cysa
+lang: es
+scenario: Un escaneo sin credenciales de servidores Linux solo informa puertos abiertos y algunos hallazgos basados en banners. El equipo sospecha que no se informan muchos parches faltantes.
+question: ¿Qué cambio permite ver el estado de los parches con más precisión?
+options:
+- id: a
+  text: Escanear más puertos
+- id: b
+  text: Ejecutar el escaneo desde Internet
+- id: c
+  text: Usar escaneos con credenciales y una cuenta dedicada de mínimo privilegio
+- id: d
+  text: Cambiar a un escáner pasivo
+explanation:
+  correct: Los escaneos con credenciales inician sesión y leen los paquetes instalados, los parches y la configuración, lo que reduce los falsos positivos y negativos. La cuenta de escaneo debe protegerse.
+  wrong:
+    a: Más puertos no muestran los paquetes instalados.
+    b: Los escaneos externos muestran aún menos.
+    d: Las herramientas pasivas ven el tráfico, no las versiones de los paquetes.

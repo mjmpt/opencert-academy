@@ -1,0 +1,18 @@
+---
+id: cka-q-0088
+exam: cka
+lang: zh-hans
+scenario: "watch latency 很高，所有 control plane 操作都同时变慢。"
+question: "哪项共享依赖最能解释这种整体退化？"
+options:
+  - { id: a, text: "某个 application sidecar proxy" }
+  - { id: b, text: "etcd latency 或 member health 问题" }
+  - { id: c, text: "单个 ingress controller Pod" }
+  - { id: d, text: "NodePort range 耗尽" }
+explanation:
+  correct: "etcd 支撑 API write、watch 和 election，因此它的延迟会一致地拖慢整个 control plane。"
+  wrong:
+    a: "application sidecar 无法让全群 watch 都变慢。"
+    c: "edge proxy 不参与 control plane state 操作。"
+    d: "port range 影响暴露 port 分配，不影响 API latency。"
+---

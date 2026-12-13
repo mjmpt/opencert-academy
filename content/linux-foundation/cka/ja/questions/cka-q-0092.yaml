@@ -1,0 +1,18 @@
+---
+id: cka-q-0092
+exam: cka
+lang: ja
+scenario: "今日は使用量が落ち着いていますが、rolloutのたびにnodeが一杯になります。"
+question: "繰り返す逼迫を予測する指標はどれですか。"
+options:
+  - { id: a, text: "describe nodeの割り当て済みresourceにあるrequest合計をallocatableと比較する" }
+  - { id: b, text: "CoreDNS query rate" }
+  - { id: c, text: "Service endpoint数" }
+  - { id: d, text: "現在のtop pods snapshotだけ" }
+explanation:
+  correct: "予約されたresourceの合計はrollout時のscheduling逼迫を予測できます。実使用量のsnapshotは確保済み需要を過小評価します。"
+  wrong:
+    b: "query rateはDNS負荷を測定し、配置可能な余力は示しません。"
+    c: "endpoint数はservice discoveryの情報で、capacity予約ではありません。"
+    d: "snapshotでは配置時に予約されたsurge分が見えません。"
+---

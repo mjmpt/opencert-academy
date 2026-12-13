@@ -1,0 +1,20 @@
+id: cysa-q-0044
+exam: cysa
+lang: pt-br
+scenario: Um jornalista liga para um analista do SOC para perguntar sobre rumores de uma violação de dados de clientes.
+question: O que o analista deve fazer?
+options:
+- id: a
+  text: Confirmar os fatos já conhecidos
+- id: b
+  text: Recusar-se a comentar e encaminhar a solicitação à equipe de comunicação
+- id: c
+  text: Negar que houve qualquer violação
+- id: d
+  text: Enviar ao jornalista a linha do tempo do incidente
+explanation:
+  correct: Somente funções autorizadas, geralmente comunicação com o jurídico, falam com a imprensa. Analistas encaminham solicitações e fornecem os fatos internamente.
+  wrong:
+    a: Analistas não são porta-vozes autorizados.
+    c: É incorreto e prejudicial.
+    d: Isso revela informações confidenciais.

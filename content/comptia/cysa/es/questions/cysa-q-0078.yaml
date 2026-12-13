@@ -1,0 +1,20 @@
+id: cysa-q-0078
+exam: cysa
+lang: es
+scenario: Una vulnerabilidad crítica no se puede corregir durante 60 días porque el proveedor aún no preparó el parche.
+question: ¿Qué debe hacerse mientras tanto?
+options:
+- id: a
+  text: Nada hasta que llegue el parche
+- id: b
+  text: Aplicar controles compensatorios, como reglas de WAF, segmentación y supervisión adicional
+- id: c
+  text: Eliminar el registro de la vulnerabilidad
+- id: d
+  text: Reducir la puntuación CVSS
+explanation:
+  correct: Los controles compensatorios reducen el riesgo hasta que haya una corrección disponible.
+  wrong:
+    a: Deja el riesgo sin tratar.
+    c: Oculta el riesgo.
+    d: No está permitido.

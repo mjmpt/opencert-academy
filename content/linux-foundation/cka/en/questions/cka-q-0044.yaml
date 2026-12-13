@@ -7,29 +7,25 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "Under memory pressure BestEffort pods evict before Burstable neighbours."
-question: "What ordering principle explains the victims?"
+scenario: "Under memory pressure, two eligible pods have equal priority and each requests 256 MiB of memory. Pod X uses 512 MiB and pod Y uses 320 MiB."
+question: "Which pod ranks for eviction first?"
 options:
-  - { id: a, text: "Random node choice by kubelet" }
-  - { id: b, text: "Alphabetical pod name order" }
-  - { id: c, text: "QoS class derived from requests and limits determines eviction priority" }
-  - { id: d, text: "Creation timestamp order always" }
+  - { id: a, text: "Pod Y, because it consumes less memory" }
+  - { id: b, text: "Both pods equally, because their priorities match" }
+  - { id: c, text: "Pod X, because its usage is further above its request" }
+  - { id: d, text: "Whichever pod started earlier, regardless of memory use" }
 answer: [c]
 explanation:
-  correct: "Guaranteed, Burstable, and BestEffort classes order eviction under pressure, with BestEffort first."
+  correct: "Both pods exceed their requests and have equal priority. X exceeds its request by 256 MiB and Y by 64 MiB, so X ranks first. QoS class alone does not determine eviction order."
   wrong:
-    a: "Kubelet eviction follows QoS and usage relative to requests deterministically."
-    b: "Names carry no eviction semantics."
-    d: "Age influences tie handling at most, not class ordering."
+    a: "Y exceeds its request by less than X. Lower usage does not move Y ahead of X here."
+    b: "Equal priorities leave usage above requests to distinguish the pods."
+    d: "The measured excess resolves the order without comparing start times."
 sources:
-  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-    title: "Deployments (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Create a Deployment to rollout a ReplicaSet"]
-  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
-    title: "Cluster Networking (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["networking"]
+  - url: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+    title: "Node-pressure Eviction (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["Pod Priority", "usage relative to requests"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

@@ -1,0 +1,20 @@
+id: cysa-q-0092
+exam: cysa
+lang: es
+scenario: Un servidor vulnerado sigue en funcionamiento. El equipo planea recopilar pruebas.
+question: ¿Qué debe recogerse primero?
+options:
+- id: a
+  text: La memoria
+- id: b
+  text: Las copias de seguridad del mes pasado
+- id: c
+  text: La imagen del disco
+- id: d
+  text: La configuración impresa
+explanation:
+  correct: 'Siga el orden de volatilidad: primero la memoria y luego el disco.'
+  wrong:
+    b: Es lo menos volátil.
+    c: Es menos volátil que la memoria.
+    d: No es volátil.

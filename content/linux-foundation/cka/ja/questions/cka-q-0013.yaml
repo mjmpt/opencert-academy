@@ -1,0 +1,18 @@
+---
+id: cka-q-0013
+exam: cka
+lang: ja
+scenario: "clusterにインストールする前に、chartをレビューする必要があります。"
+question: "インストールせずにmanifestをローカルでrenderするHelm commandはどれですか。"
+options:
+  - { id: a, text: "インストール後にhelm historyを実行する" }
+  - { id: b, text: "chartとvaluesを指定してhelm templateを実行する" }
+  - { id: c, text: "server dry runだけを使ってhelm install --dry-runを実行する" }
+  - { id: d, text: "chartをhelm packageでarchiveにする" }
+explanation:
+  correct: "helm templateはchartとvaluesをrenderし、レビューできるYAMLをローカルに出力します。"
+  wrong:
+    a: "historyはインストール後に記録されたreleaseを読み取ります。"
+    c: "server dry runはclusterへ接続するため、求めているローカルrender確認ではありません。"
+    d: "packageはchart archiveを作成しますが、manifestをrenderしません。"
+---

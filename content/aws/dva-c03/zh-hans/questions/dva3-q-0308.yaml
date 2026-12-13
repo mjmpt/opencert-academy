@@ -1,0 +1,16 @@
+id: dva3-q-0308
+exam: dva-c03
+lang: zh-hans
+scenario: "团队正在为新应用添加检测，并询问未来是否应继续依赖 X-Ray SDK 和守护程序来获取跟踪增强功能。"
+question: "哪项建议符合 AWS 当前的 X-Ray 支持时间表？"
+options:
+  - { id: a, text: "新检测采用 OpenTelemetry，并在需要时将跟踪发送到 AWS X-Ray。" }
+  - { id: b, text: "构建依赖 X-Ray SDK 后续发布的新功能。" }
+  - { id: c, text: "由于 X-Ray 服务已停止，因此停止收集跟踪。" }
+  - { id: d, text: "只用应用程序日志文本替代跟踪。" }
+explanation:
+  correct: "AWS 列出的 X-Ray SDK 和守护程序维护模式自 2026 年 2 月 25 日开始，并建议将检测迁移到 OpenTelemetry。AWS X-Ray 仍可接收跟踪。"
+  wrong:
+    b: "维护模式将 SDK 和守护程序发布限制为安全问题修复，不再提供新功能增强。"
+    c: "该服务仍支持跟踪和 OpenTelemetry 集成。"
+    d: "日志和跟踪提供不同的遥测数据和故障排查上下文。"

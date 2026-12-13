@@ -1,0 +1,21 @@
+id: cka-q-0074
+exam: cka
+lang: zh-hans
+scenario: 一个 database Pod 和一个 maintenance Pod 位于同一 node，需要以 read-write 方式挂载共享 claim。storage
+  driver 支持全部四种 access mode。
+question: 哪种 access mode 允许多个 Pod 在同一 node 上以 read-write 方式挂载，同时限制为一次一个 node？
+options:
+- id: a
+  text: 供共享 reader 使用的 ReadOnlyMany
+- id: b
+  text: ReadWriteOnce
+- id: c
+  text: block volume 忽略 access mode，因此不设置
+- id: d
+  text: 允许并发 writer 的 ReadWriteMany
+explanation:
+  correct: 'ReadWriteOnce 将 read-write 挂载限制为同一时间一个 node。它不表示只能有一个 Pod 使用 volume；具体取决于 driver，同一 node 上多个 Pod 可以挂载。'
+  wrong:
+    a: 'ReadOnlyMany 表示跨 node 的只读挂载。两个 Pod 都需要写权限。'
+    c: 'ReadWriteOncePod 会排除第二个 Pod，即使它位于同一 node。'
+    d: 'ReadWriteMany 允许跨 node 的 read-write 挂载；此工作负载要求限制为一个 node。'

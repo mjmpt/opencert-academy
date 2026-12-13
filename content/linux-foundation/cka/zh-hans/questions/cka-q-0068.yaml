@@ -1,0 +1,18 @@
+---
+id: cka-q-0068
+exam: cka
+lang: zh-hans
+scenario: "Pod 对一个实际存在的 Service FQDN 执行 nslookup，却得到 NXDOMAIN。"
+question: "NXDOMAIN 明确表示什么？"
+options:
+  - { id: a, text: "响应查询的 zone 数据中不存在该名称" }
+  - { id: b, text: "resolver 无法访问并发生 timeout" }
+  - { id: c, text: "Service 的 TLS certificate 不匹配" }
+  - { id: d, text: "EndpointSlice 为空" }
+explanation:
+  correct: "NXDOMAIN 是权威的名称不存在响应，不等同于 timeout 或缺少 endpoint 数据。"
+  wrong:
+    b: "timeout 表示无法访问 resolver，不表示收到名称不存在的响应。"
+    c: "普通 DNS 名称存在性响应与 TLS 无关。"
+    d: "slice 为空会导致没有 address 的响应，但不会让 Service 名称返回 NXDOMAIN。"
+---

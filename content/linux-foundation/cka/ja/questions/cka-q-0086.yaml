@@ -1,0 +1,18 @@
+---
+id: cka-q-0086
+exam: cka
+lang: ja
+scenario: "既存Podは正常に動きますが、kubectl commandがhangします。"
+question: "最初に調べるcontrol plane componentはどれですか。"
+options:
+  - { id: a, text: "scheduler binding eventだけ" }
+  - { id: b, text: "ingress controller Pod log" }
+  - { id: c, text: "metrics serverのtop出力" }
+  - { id: d, text: "API serverの/healthzと/readyz endpoint" }
+explanation:
+  correct: "kubectlの応答停止はAPI serverのhealth endpointから調べ、その応答性を確認します。"
+  wrong:
+    a: "scheduler障害では新規Podが待機しますが、kubectlの読み取りはできます。"
+    b: "edge logではcontrol plane APIの停止を説明できません。"
+    c: "metrics取得の可否はkubectl応答の前提条件ではありません。"
+---

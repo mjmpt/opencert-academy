@@ -1,15 +1,15 @@
-# Google Cloud, exam Professional Machine Learning Engineer. Facts read on 2026-12-05 from the Google Cloud certification page and the English exam guide PDF.
+# Google Cloud, exam Professional Machine Learning Engineer. Facts read on 2026-12-13 from the Google Cloud certification page and the English exam guide PDF.
 exams:
   - id: gcp-pmle
     vendor: Google Cloud
     name: "Professional Machine Learning Engineer"
     code: "to confirm (Google does not print an exam code)"
-    version: "English exam guide PDF at professional_machine_learning_engineer_exam_guide_english.pdf (PDF metadata created 2026-06-25; no version number printed). The certification page also links an older guide, professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf (PDF metadata 2024-09-20, Vertex AI wording, different weights): which one applies to the live exam is to confirm."
+    version: "Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform"
     target_for_content: true
     exam_languages: [en, ja]
-    language_notes: "Languages as listed on the certification page on 2026-12-05."
+    language_notes: "Languages as listed on the certification page on 2026-12-13."
     question_count: "50-60"
-    question_types: [multiple choice, multiple select]
+    question_types: [multiple choice]
     duration_minutes: 120
     passing_score: "to confirm (not stated by Google; results are pass or fail)"
     aliases: ["Google Cloud Machine Learning Engineer", "PMLE", "GCP ML Engineer"]
@@ -17,12 +17,12 @@ exams:
     price_usd: 200
     retirement: not stated
     level: professional
-    checked: 2026-12-05
-    notes: "Domains and weights below are from the 2026-06 guide (weights: 13, 16, 21, 20, 18, 13 percent, total 101 because of rounding by Google). The older 3.1 guide has 13, 14, 18, 20, 22, 13."
+    checked: 2026-12-13
+    notes: "The English and Japanese guides give the same approximate weights. They total 101% after rounding."
     sources:
       - https://cloud.google.com/learn/certification/machine-learning-engineer
-      - https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english.pdf
-      - https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_3.1_final.pdf
+      - https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf
+      - https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_japanese.pdf
     domains:
       - id: pmle-1
         name: Architecting low-code AI solutions

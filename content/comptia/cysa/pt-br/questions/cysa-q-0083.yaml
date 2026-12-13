@@ -1,0 +1,20 @@
+id: cysa-q-0083
+exam: cysa
+lang: pt-br
+scenario: Uma organização contrata um seguro cibernético para cobrir parte dos custos de uma violação.
+question: Qual resposta ao risco é essa?
+options:
+- id: a
+  text: Aceitação
+- id: b
+  text: Transferência
+- id: c
+  text: Evitação
+- id: d
+  text: Mitigação
+explanation:
+  correct: O seguro transfere o impacto financeiro para outra parte.
+  wrong:
+    a: Assumir o risco como está.
+    c: Interromper a atividade.
+    d: Reduzir a probabilidade ou o impacto com controles.

@@ -1,0 +1,18 @@
+---
+id: cka-q-0040
+exam: cka
+lang: zh-hans
+scenario: "启动需要 60 秒的 JVM container 在 warm-up 期间被 liveness 检查杀掉，随后反复重启。"
+question: "添加哪种 probe 可以解决这个循环？"
+options:
+  - { id: a, text: "永久移除 readiness probe" }
+  - { id: b, text: "进一步缩短 liveness periodSeconds" }
+  - { id: c, text: "添加 threshold 覆盖启动时间的 startup probe，再由 liveness 执行判断" }
+  - { id: d, text: "提高 container CPU limit" }
+explanation:
+  correct: "startup probe 首次成功前会禁用 liveness，并根据 period 与 threshold 提供相应的启动宽限时间。"
+  wrong:
+    a: "移除 readiness 不会停止 liveness 重启。"
+    b: "加快 liveness 检查只会更早杀掉启动缓慢的 container。"
+    d: "CPU limit 不会延长 probe 的宽限时间。"
+---

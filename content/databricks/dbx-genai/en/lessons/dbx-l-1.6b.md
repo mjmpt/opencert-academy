@@ -1,7 +1,7 @@
 ---
 id: dbx-l-1.6b
 exam: dbx-genai
-exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+exam_version: "Exam published and guide updated 2026-03-18"
 objective_ids: [gai-1.6]
 lang: en
 title: "Agent Bricks builders in depth: supervision and extraction"

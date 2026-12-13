@@ -1,0 +1,20 @@
+id: cysa-q-0030
+exam: cysa
+lang: es
+scenario: El responsable del negocio de un sistema de nómina decide que una falla de riesgo medio no se corregirá este trimestre. Se registran la decisión, el motivo y la fecha de revisión.
+question: ¿Qué tratamiento del riesgo es este?
+options:
+- id: a
+  text: Transferencia
+- id: b
+  text: Evitación
+- id: c
+  text: Aceptación
+- id: d
+  text: Mitigación
+explanation:
+  correct: La aceptación del riesgo es la decisión documentada de una persona con autoridad de convivir temporalmente con él. Debe tener un responsable y una fecha de revisión.
+  wrong:
+    a: Ninguna otra parte asume el impacto.
+    b: La actividad continúa.
+    d: No se añade ningún control.

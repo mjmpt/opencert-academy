@@ -1,0 +1,22 @@
+---
+id: cka-q-0017
+exam: cka
+lang: zh-hans
+scenario: Pod 卡在 ContainerCreating，并出现 network setup 错误，但 kubelet log 看起来正常。
+question: 哪种 interface 故障最符合这些现象？
+options:
+- id: a
+  text: 负责 host 流量路由的 ingress controller 故障
+- id: b
+  text: 负责配置 Pod networking 的 CNI plugin 故障
+- id: c
+  text: CRI container 运行时 socket 故障
+- id: d
+  text: 负责创建 volume 的 CSI provisioner 故障
+explanation:
+  correct: Pod 创建期间的 network setup 错误指向负责 Pod networking interface 的 CNI plugin。
+  wrong:
+    a: ingress 故障发生在 Pod 已经运行之后，影响 流量 edge 的路由。
+    c: CRI 故障会导致创建 container 时出现 运行时 错误，而不是 networking 配置错误。
+    d: CSI 故障影响 volume provisioning 和 PVC binding，不负责 Pod network interface。
+---

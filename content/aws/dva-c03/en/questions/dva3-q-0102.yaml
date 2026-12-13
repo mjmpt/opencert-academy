@@ -1,0 +1,35 @@
+id: dva3-q-0102
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A support service must return a ticket summary in the same interactive response. The team may switch among supported models and wants one message interface."
+question: 'Which integration should the developer use?'
+options:
+  - { id: a, text: 'Use InvokeModel and write model-specific request and response adapters' }
+  - { id: b, text: 'Use the Converse API, which provides a common message interface across supported models' }
+  - { id: c, text: 'Use asynchronous inference for each support request' }
+  - { id: d, text: 'Run the model inside an Amazon Bedrock AgentCore Runtime agent' }
+answer: [b]
+explanation:
+  correct: "The Converse API supplies a consistent message interface across supported models. InvokeModel remains available with model-specific payloads. Async inference changes when the result is delivered, so it does not meet the same-response requirement or standardize request formats."
+  wrong:
+    a: "InvokeModel can be used, but its request and response payloads can vary by model, so the team would maintain adapters."
+    c: "Async inference changes the response timing and does not normalize model-specific request formats. It does not meet this same-response workflow."
+    d: "AgentCore Runtime supports agent applications. It is not the common message API for direct model inference."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+    title: "Carry out a conversation with the Converse API"
+    checked: 2026-12-13
+    expect: ["Converse API"]
+  - url: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html
+    title: "Converse (Amazon Bedrock Runtime API Reference)"
+    checked: 2026-12-13
+    expect: ["modelId", "stopReason"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

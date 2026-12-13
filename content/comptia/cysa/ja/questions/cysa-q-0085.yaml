@@ -1,0 +1,20 @@
+id: cysa-q-0085
+exam: cysa
+lang: ja
+scenario: アナリストは悪意あるドメインを、他の被害者や、そのドメインを使ったマルウェアファミリーと関連付けました。
+question: インフラストラクチャ、能力、被害者間のこの関連付けを説明するモデルはどれですか。
+options:
+- id: a
+  text: Diamond Model of Intrusion Analysis
+- id: b
+  text: OSIモデル
+- id: c
+  text: CVSS
+- id: d
+  text: STRIDE
+explanation:
+  correct: Diamond Modelは攻撃者、能力、インフラストラクチャ、被害者を結び付けます。
+  wrong:
+    b: ネットワーク層です。
+    c: スコアリングです。
+    d: 脅威モデリングのカテゴリです。

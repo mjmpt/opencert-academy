@@ -10,18 +10,20 @@ exams:
     version_notes: "The official study guide says the exam changed significantly in July 2026. Use that skills measured outline."
     exam_languages: [en]
     language_notes: "The exam-specific Microsoft Learn credential page lists English only, checked 2026-12-12. Polish and other languages are not listed there."
-    question_count: "to confirm (not stated on official pages checked)"
+    question_count: "GitHub generally lists 60 scored questions plus about 10 to 15 pretest items. Counts vary by exam."
     question_types: [multiple choice, interactive components may be included]
     duration_minutes: 100
-    passing_score: "700 (scaled score; scale maximum not stated on the cited pages)"
+    passing_score: "700 on a scale of 1 to 1000"
     aliases: [GH-100, "GitHub Administration"]
-    practice: { questions: 60, minutes: 100, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "The official question count is not stated. 60 practice items is an OCA estimate. The official passing threshold is a scaled score of 700; 70% is an OCA practice estimate, not the vendor's raw-percentage rule. The 100-minute practice duration matches the stated exam duration." }
+    practice: { questions: 60, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "OCA uses 60 practice questions and approximates the scaled score. The vendor does not publish a fixed percentage conversion." }
     price_usd: "to confirm (price varies by country or region)"
     retirement: "not stated on the pages checked"
     level: associate
-    checked: 2026-12-12
-    notes: "Intermediate-level administration of GitHub Enterprise Cloud and Server environments. The proctored exam may include interactive components. Certification validity is listed as two years during the recertification transition. Defensive security administration only."
+    checked: 2026-12-13
+    notes: "Intermediate-level administration of GitHub Enterprise Cloud and Server environments. The proctored exam may include interactive components. The standard validity period is one year. Some credentials due to expire before renewal became available received a six-month extension. Check your Microsoft Learn profile for your expiration date and renewal eligibility. Defensive security administration only."
     sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports
+      - https://learn.github.com/certifications
       - https://learn.microsoft.com/en-us/credentials/certifications/github-administration/
       - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100
     domains:

@@ -1,0 +1,20 @@
+id: cysa-q-0080
+exam: cysa
+lang: ja
+scenario: サーバーにまだパッチを適用できないため、脆弱なサービスをブロックするファイアウォールルールを使っています。
+question: これはどの種類の制御ですか。
+options:
+- id: a
+  text: 検知的
+- id: b
+  text: 抑止的
+- id: c
+  text: 代替的
+- id: d
+  text: 是正的
+explanation:
+  correct: 主たる制御を実施できないときに、代替制御でリスクを低減します。
+  wrong:
+    a: イベントを見つけます。
+    b: 行動を思いとどまらせます。
+    d: 事象の後に修正します。

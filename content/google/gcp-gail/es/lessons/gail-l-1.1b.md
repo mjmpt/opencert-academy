@@ -34,10 +34,10 @@ Para la gobernanza empresarial, Model Garden aplica escaneo activo de vulnerabil
 Elegir un modelo es un compromiso de negocio y de arquitectura basado en siete criterios documentados en las guías de modelos de Agent Platform:
 
 - **Modalidad y capacidades.** Haga coincidir las entradas y salidas con la tarea. Los modelos Gemini manejan texto, imágenes, video, audio y código, además de capacidades especializadas como los modelos de pensamiento, Computer Use para la interacción con interfaces y la detección de cuadros delimitadores. Los modelos de imagen como Gemini Nano Banana 2.1 y Gemini 3 Pro Image crean y editan recursos visuales, Veo 3.1 y Gemini Omni 1.2 Flash generan video, y los modelos Lyria generan música y clips de audio.
-- **Ventana de contexto.** Los documentos largos requieren modelos diseñados para ventanas de contexto grandes. Modelos como Gemini 4 Argon (generación de salidas largas de hasta 1 millón de tokens), Gemini 2.5 Pro (contexto de 1 millón de tokens) y Gemini 3.1 Pro manejan expedientes masivos o bases de código de varios archivos en un solo prompt, mientras que modelos abiertos más pequeños, como Gemma 3, ofrecen una ventana de contexto de 128K.
+- **Ventana de contexto.** Los documentos largos requieren modelos diseñados para ventanas de contexto grandes. Gemini 4 Argon admite la generación de salidas largas de hasta 1 millón de tokens. Ese límite se refiere a la salida, no a la ventana de contexto de entrada. Google documenta una ventana de contexto de 1 millón de tokens para Gemini 4 Hydrogen y para Gemini 3.1 Pro en Preview. Gemini 2.5 Pro se retiró el 20 de octubre de 2026. Confirme los límites actuales antes de dimensionar la carga de trabajo. Gemma 3 ofrece una ventana de contexto de 128K.
 - **Seguridad y gobernanza.** Confirme si el modelo puede regirse por una política de organización de Model Garden, si ha pasado el escaneo de seguridad y si se enruta detrás de Agent Gateway, IAM y los filtros de seguridad integrados.
 - **Disponibilidad y fiabilidad.** Las cargas de producción necesitan ciclos de vida estables. Los modelos Gemini de disponibilidad general (GA) en la vía estándar siguen disponibles durante al menos 12 meses tras su lanzamiento inicial, mientras que los modelos con periodos de disponibilidad más cortos ofrecen al menos 45 días para migrar una vez anunciada una fecha de retiro. Los modelos en Preview quedan excluidos de las garantías de retiro de GA y no deben sustentar los SLA de producción sin un plan de migración.
-- **Costo y rendimiento.** Las tareas de alto volumen y sensibles a la latencia se benefician de niveles más pequeños y rápidos, como Gemini 3.1 Flash-Lite (el modelo más rentable de Google para tráfico LLM de baja latencia) o Gemini 2.5 Flash-Lite, mientras que Gemini 3.5 Flash ofrece un rendimiento de programación y de agentes en paralelo cercano al de Pro a un precio de nivel Flash. El trabajo profundo de varios pasos en finanzas, derecho o ciencia justifica modelos de vanguardia como Gemini 4 Argon o Gemini 4 Carbon. Las opciones de consumo incluyen Standard Pay-as-you-go, Priority Pay-as-you-go y Flex Pay-as-you-go. Tenga en cuenta que los modelos abiertos de Model Garden generan cargos de cómputo por el ajuste, las predicciones en endpoints y Colab Enterprise.
+- **Costo y rendimiento.** Las tareas de alto volumen y sensibles a la latencia se benefician de niveles más pequeños y rápidos, como Gemini 3.1 Flash-Lite (el modelo más rentable de Google para tráfico LLM de baja latencia) o Gemini 3.5 Flash-Lite, mientras que Gemini 3.5 Flash ofrece un rendimiento de programación y de agentes en paralelo cercano al de Pro a un precio de nivel Flash. El trabajo profundo de varios pasos en finanzas, derecho o ciencia justifica modelos de vanguardia como Gemini 4 Argon o Gemini 4 Carbon. Las opciones de consumo incluyen Standard Pay-as-you-go, Priority Pay-as-you-go y Flex Pay-as-you-go. Tenga en cuenta que los modelos abiertos de Model Garden generan cargos de cómputo por el ajuste, las predicciones en endpoints y Colab Enterprise.
 - **Personalización.** Cuando el diseño de prompts no es suficiente, compruebe si el modelo candidato admite el ajuste fino supervisado, el ajuste por preferencias o el ajuste fino por aprendizaje por refuerzo, o si ofrece pesos abiertos para el ajuste en cuadernos personalizados.
 
 ### Casos de uso de negocio: crear, resumir, descubrir y automatizar
@@ -51,9 +51,9 @@ Cada decisión sobre un modelo de base se asocia en última instancia con uno de
 
 | Nivel u opción de modelo | Modelos de ejemplo | Fortalezas típicas | Compromiso clave |
 |---|---|---|---|
-| Vanguardia y Pro para razonamiento | Gemini 4 Argon, Gemini 4 Carbon, Gemini 2.5 Pro | Razonamiento profundo de varios pasos, código, trabajo legal y financiero, hasta 1M de tokens de contexto | Mayor costo por token y latencia que los niveles Flash-Lite |
-| Flash equilibrado de uso general | Gemini 3.8 Flash, Gemini 3.5 Flash, Gemini 2.5 Flash | Código de horizonte largo, agentes autónomos, presupuestos de pensamiento controlados | Menos especializado que Argon en investigación de vanguardia muy profunda |
-| Flash-Lite de alto volumen | Gemini 3.1 Flash-Lite, Gemini 3.5 Flash-Lite, Gemini 2.5 Flash-Lite | Costo y latencia más bajos para tráfico de alto rendimiento | Menor margen de razonamiento profundo en tareas complejas |
+| Vanguardia y Pro para razonamiento | Gemini 4 Argon, Gemini 4 Carbon | Razonamiento profundo y código; Argon admite hasta 1M de tokens de salida, mientras que Gemini 4 Hydrogen tiene una ventana de contexto de entrada de 1M | Mayor costo por token y latencia que los niveles Flash-Lite |
+| Flash equilibrado de uso general | Gemini 3.8 Flash, Gemini 3.5 Flash | Código de horizonte largo, agentes autónomos, presupuestos de pensamiento controlados | Menos especializado que Argon en investigación de vanguardia muy profunda |
+| Flash-Lite de alto volumen | Gemini 3.1 Flash-Lite, Gemini 3.5 Flash-Lite | Costo y latencia más bajos para tráfico de alto rendimiento | Menor margen de razonamiento profundo en tareas complejas |
 | Modelos de socios y abiertos | Claude, Grok, Mistral AI, Gemma, Llama, DeepSeek, Qwen | Diversidad de proveedores, personalización con pesos abiertos, servicio portable | Los modelos abiertos requieren pagar el cómputo de los endpoints y la revisión de seguridad |
 
 ## Cómo funciona en la práctica
@@ -69,8 +69,8 @@ Logistics Model Selection Worksheet (Gemini Enterprise Agent Platform)
    Lifecycle  : GA 12-month track (released May 7, 2026; retired May 7, 2027 or later)
 
 2. Legal vendor contract review (300-page PDFs, complex clause reasoning)
-   Criteria   : 1M token context window, deep multi-step reasoning, citation quality
-   Choice     : Gemini 4 Argon or Gemini 2.5 Pro via MaaS + RAG Engine
+   Criteria   : 1M token input context window, deep multi-step reasoning, citation quality
+   Choice     : Gemini 4 Hydrogen via MaaS + RAG Engine
    Lifecycle  : Monitor retirement schedule; verify migration path before 2026/2027 dates
 
 3. Customer shipment tracking chatbot (low-latency voice/text responses)

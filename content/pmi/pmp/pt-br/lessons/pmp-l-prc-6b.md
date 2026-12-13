@@ -26,7 +26,7 @@ Julgue o relatório de índices se índice de custo e de cronograma estão calcu
 
 ### A previsão aplica o desempenho honestamente ao trabalho restante
 
-**A previsão aplica o desempenho honestamente ao trabalho restante**: Estimar o custo final projeta a eficiência atual sobre o trabalho restante. A estimativa na conclusão pelo índice de custo é o orçamento na conclusão dividido pelo índice: 400000 dividido por 0,895 dá cerca de 447059. A estimativa para completar é essa previsão menos o gasto até a data: 447059 menos 95000 dá cerca de 352059. A variação na conclusão é 400000 menos 447059, cerca de menos 47059, o estouro previsto à eficiência atual. A previsão declara sua premissa claramente: o trabalho futuro prossegue na eficiência de custo demonstrada. Se o comitê acredita que o risco de solo se esgotou, pode pedir uma previsão mista, mas a cifra baseada na eficiência permanece a baseline honesta para decisão.
+**A previsão aplica o desempenho honestamente ao trabalho restante**: Estimar o custo final projeta a eficiência atual sobre o trabalho restante. A estimativa na conclusão pelo índice de custo é o orçamento na conclusão dividido pelo índice: 400000 dividido por (85000/95000) dá aproximadamente 447059. A estimativa para completar é essa previsão menos o gasto até a data: 447059 menos 95000 dá cerca de 352059. A variação na conclusão é 400000 menos 447059, cerca de menos 47059, o estouro previsto à eficiência atual. A previsão declara sua premissa claramente: o trabalho futuro prossegue na eficiência de custo demonstrada. Se o comitê acredita que o risco de solo se esgotou, pode pedir uma previsão mista, mas a cifra baseada na eficiência permanece a baseline honesta para decisão.
 
 Julgue a previsão se estimativa na conclusão, para completar e variação na conclusão estão calculadas com a premissa de eficiência declarada.
 
@@ -54,7 +54,7 @@ finance committee pack (extract, month 18)
 PV 100000, EV 85000, AC 95000, BAC 400000
 CV -10000 (85000-95000), SV -15000 (85000-100000)
 CPI 85000/95000 = 0.895, SPI 85000/100000 = 0.850
-EAC 400000/0.895 = 447059, ETC 352059, VAC -47059
+EAC 400000/(85000/95000) ≈ 447059, ETC 352059, VAC -47059
 decision requested: release contingency for ground risk, committee decision on residual
 ```
 

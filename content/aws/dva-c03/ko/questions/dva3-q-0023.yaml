@@ -1,0 +1,16 @@
+id: dva3-q-0023
+exam: dva-c03
+lang: ko
+scenario: "세션 테이블은 예약된 삭제 작업 없이 24시간 후 레코드를 삭제 대상으로 표시해야 합니다."
+question: "개발자가 어떤 기능을 사용해야 합니까?"
+options:
+  - { id: a, text: "예약된 Scan 및 DeleteItem 작업" }
+  - { id: b, text: "DynamoDB Streams" }
+  - { id: c, text: "시점 복구(Point-in-time recovery)" }
+  - { id: d, text: "만료 타임스탬프 속성을 사용하는 Time to Live (TTL)" }
+explanation:
+  correct: "DynamoDB TTL은 Unix 타임스탬프가 지난 뒤 항목을 비동기 삭제 대상으로 표시합니다. 만료 시각이 정확한 삭제 기한을 보장하지 않으며 TTL 삭제는 쓰기 용량을 소비하지 않습니다."
+  wrong:
+    a: "읽기와 쓰기 비용이 발생하며 코드가 필요합니다."
+    b: "변경 사항을 기록하지만 항목을 삭제하지는 않습니다."
+    c: "백업 기능입니다."

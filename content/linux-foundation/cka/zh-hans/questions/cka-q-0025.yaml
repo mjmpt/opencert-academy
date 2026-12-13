@@ -1,0 +1,18 @@
+---
+id: cka-q-0025
+exam: cka
+lang: zh-hans
+scenario: "image rollout 期间，可用 Pod 数量绝不能少于三个。"
+question: "哪些 strategy 字段能表达此要求？"
+options:
+  - { id: a, text: "使用三个 replica 的 Recreate type" }
+  - { id: b, text: "设置 maxUnavailable 为 0，并用 maxSurge 控制超过期望数的额外 Pod" }
+  - { id: c, text: "设置 maxSurge 为 0，并将 maxUnavailable 设为 3" }
+  - { id: d, text: "rollout 期间删除 readiness probe" }
+explanation:
+  correct: "maxUnavailable 为 0 能保持可用性，先添加额外 Pod 并确认其 ready，再结束旧 Pod。"
+  wrong:
+    a: "Recreate 会先停止所有旧 Pod，然后才启动新 Pod。"
+    c: "maxUnavailable 为 3 允许 rollout 期间所有期望 Pod 都不可用。"
+    d: "删除 readiness 检查会移除保护可用性的门槛。"
+---

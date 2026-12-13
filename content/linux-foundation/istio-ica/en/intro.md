@@ -17,6 +17,10 @@ topics:
 origin: ai-draft
 status: draft
 sources:
+- url: https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-ica
+  title: "Linux Foundation ICA candidate instructions"
+  checked: 2026-12-13
+  expect: ["Istio v1.31"]
 - url: https://istio.io/latest/docs/ambient/overview/
   title: Ambient mode overview
   checked: '2026-12-13'
@@ -38,4 +42,4 @@ sources:
 
 This course prepares administrators to install and operate an Istio service mesh in a Kubernetes environment. It starts with cluster context, `istioctl` profiles, Helm chart order, configuration review, and upgrade planning. It then compares sidecar and ambient data planes and covers workload enrollment and connectivity.
 
-Traffic management topics include ingress gateways, host and path routing, subsets, weighted releases, external services, egress gateways, retries, timeouts, circuit breaking, and controlled fault injection. Security lessons cover workload mutual TLS, JWT request authentication, and authorization policy. The final units use telemetry, `istioctl`, and Envoy proxy configuration to trace requests and diagnose configuration problems. Examples use the ICA exam environment version, Istio v1.26; verify release-specific syntax before applying changes to another version.
+Traffic management topics include ingress gateways, host and path routing, subsets, weighted releases, external services, egress gateways, retries, timeouts, circuit breaking, and controlled fault injection. Security lessons cover workload mutual TLS, JWT request authentication, and authorization policy. The final units use telemetry, `istioctl`, and Envoy proxy configuration to trace requests and diagnose configuration problems. The ICA exam environment uses Istio v1.31. Course examples use v1.26. Check the syntax for your release before applying changes.

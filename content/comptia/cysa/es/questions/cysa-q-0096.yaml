@@ -1,0 +1,20 @@
+id: cysa-q-0096
+exam: cysa
+lang: es
+scenario: La junta quiere saber si el riesgo de vulnerabilidades está mejorando.
+question: ¿Qué debería mostrar el informe?
+options:
+- id: a
+  text: Tendencias de exposición crítica, cumplimiento de los SLA y riesgos clave, expresados en términos de negocio
+- id: b
+  text: La exportación completa del escáner sin procesar
+- id: c
+  text: Cada identificador CVE encontrado
+- id: d
+  text: Solo el costo de las licencias del escáner
+explanation:
+  correct: Adapte los informes a la audiencia. La dirección necesita tendencias y decisiones.
+  wrong:
+    b: Demasiado detallado.
+    c: No le sirve a la junta.
+    d: No responde a la pregunta.

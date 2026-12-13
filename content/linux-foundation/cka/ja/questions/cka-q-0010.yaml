@@ -1,0 +1,22 @@
+---
+id: cka-q-0010
+exam: cka
+lang: ja
+scenario: HA設計でquorumを確保するため、stacked control planeノードを2台にする案が出ています。
+question: 2台が最も不適切な台数である理由はどれですか。
+options:
+- id: a
+  text: 2台のnode間でcertificateを共有できない
+- id: b
+  text: 2台の過半数には2台とも必要なので、どちらか1台を失うとquorumがなくなる
+- id: c
+  text: 2台ではetcdを実行できない
+- id: d
+  text: load balancerは2つのendpointを指定できない
+explanation:
+  correct: memberが2台の場合、quorumには両方の稼働が必要です。1台の障害でwriteが停止します。奇数台数なら障害に耐えられます。
+  wrong:
+    a: control planeノード間でcertificateを共有する構成は一般的です。
+    c: 2 nodeのetcd clusterは一方が故障するまで動作します。その脆弱性が問題です。
+    d: load balancerは任意の数のendpointを扱えます。
+---

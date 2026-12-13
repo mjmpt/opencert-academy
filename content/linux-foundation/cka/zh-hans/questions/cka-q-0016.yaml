@@ -1,0 +1,18 @@
+---
+id: cka-q-0016
+exam: cka
+lang: zh-hans
+scenario: "环境差异导致一个 chart 被分叉成四份副本。"
+question: "哪种 Helm 做法可以避免分叉？"
+options:
+  - { id: a, text: "保留一个 chart，叠加各环境的 values file，并在 helm upgrade 时使用 file flags" }
+  - { id: b, text: "永久将每个环境的 chart 保存在单独的 repository 中" }
+  - { id: c, text: "为每个环境复制 chart directory 并分别编辑" }
+  - { id: d, text: "在所有 template 中加入环境名称的条件判断" }
+explanation:
+  correct: "用 values file 表达环境差异，在安装和升级时将它们应用到同一个 chart。"
+  wrong:
+    b: "使用独立 repository 会让 drift 问题固定下来。"
+    c: "复制 chart 会造成版本差异，并不断增加维护工作。"
+    d: "在 template 中到处加入环境条件，会把分叉问题搬进 chart 内部。"
+---

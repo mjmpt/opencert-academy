@@ -1,0 +1,20 @@
+id: cysa-q-0047
+exam: cysa
+lang: pt-br
+scenario: Uma empresa substitui uma rede plana por uma arquitetura que verifica cada solicitação de acesso, independentemente da localização na rede.
+question: Qual é esse modelo?
+options:
+- id: a
+  text: Somente defesa em profundidade
+- id: b
+  text: Zero Trust
+- id: c
+  text: Segurança de perímetro
+- id: d
+  text: Isolamento físico (air gap)
+explanation:
+  correct: Zero Trust verifica continuamente a identidade, o dispositivo e o contexto de cada acesso.
+  wrong:
+    a: Aplica controles em camadas, mas não define verificação por solicitação.
+    c: Confia na rede interna.
+    d: A separação física da rede.

@@ -1,0 +1,16 @@
+id: dva3-q-0304
+exam: dva-c03
+lang: ko
+scenario: "서비스가 이미 Amazon ECS 태스크로 실행 중입니다. 팀은 기반 서버를 관리하지 않고 검토된 컨테이너 이미지를 배포하며 롤링 교체를 사용하려 합니다."
+question: "어떤 배포 조합이 적절합니까?"
+options:
+  - { id: a, text: "Lambda 계층과 API Gateway 사용량 계획" }
+  - { id: b, text: "관련 없는 Kubernetes 클러스터에 적용하는 EKS 매니페스트" }
+  - { id: c, text: "배포 작업이 없는 CodeBuild 보고서" }
+  - { id: d, text: "Fargate 시작 유형을 사용하는 ECS 태스크 정의와 기존 ECS 서비스 배포 설정" }
+explanation:
+  correct: "태스크 정의는 컨테이너 이미지와 태스크 설정을 식별합니다. Fargate는 기반 서버를 관리하지 않고 지원되는 ECS 태스크를 실행하며 서비스가 롤아웃을 제어합니다."
+  wrong:
+    a: "계층과 사용량 계획은 기존 ECS 서비스를 배포하지 않습니다."
+    b: "실행 중인 ECS 서비스를 무시하고 플랫폼을 바꿉니다."
+    c: "테스트 보고서는 결과를 기록하지만 컨테이너를 배포하지 않습니다."

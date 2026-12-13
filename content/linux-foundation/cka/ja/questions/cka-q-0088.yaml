@@ -1,0 +1,18 @@
+---
+id: cka-q-0088
+exam: cka
+lang: ja
+scenario: "watch latencyが高く、すべてのcontrol plane操作が同時に遅くなっています。"
+question: "複数の劣化を説明する共通依存先はどれですか。"
+options:
+  - { id: a, text: "1つのapplication sidecar proxy" }
+  - { id: b, text: "etcd latencyまたはmember healthの問題" }
+  - { id: c, text: "1つのingress controller Pod" }
+  - { id: d, text: "NodePort rangeの枯渇" }
+explanation:
+  correct: "etcdはAPI write、watch、electionを支えるため、etcdの遅延はcontrol plane全体を一貫して劣化させます。"
+  wrong:
+    a: "application sidecarはcluster全体のwatchを遅くしません。"
+    c: "edge proxyはcontrol plane state操作の外側で動きます。"
+    d: "port rangeは公開用portの割り当てに影響しますが、API latencyには関係しません。"
+---

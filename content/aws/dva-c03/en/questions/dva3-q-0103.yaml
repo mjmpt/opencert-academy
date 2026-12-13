@@ -1,0 +1,31 @@
+id: dva3-q-0103
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A service sends application objects to an AWS API. The API expects JSON, while the application uses typed in-memory objects.'
+question: 'What should the developer do at the integration boundary?'
+options:
+  - { id: a, text: 'Send the in-memory object address to the AWS service' }
+  - { id: b, text: 'Serialize the object to the documented request format and deserialize the response' }
+  - { id: c, text: 'Skip parsing because SDK responses are always valid for the application' }
+  - { id: d, text: 'Convert every value to a string without checking the API schema' }
+answer: [b]
+explanation:
+  correct: 'The application must serialize its data into the service API format and deserialize the response into an application representation. The other choices do not create a valid wire format or validate the contract.'
+  wrong:
+    a: "An in-memory address has meaning only in the current process and is not the JSON API payload."
+    c: "An SDK handles transport details, but application code must still validate and interpret returned data."
+    d: "Stringifying every value can change types and violate the documented request schema."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html
+    title: "DVA-C03 Domain 1 skills"
+    checked: 2026-12-13
+    expect: ["Serialize and deserialize"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,20 @@
+id: cysa-q-0083
+exam: cysa
+lang: es
+scenario: Una organización contrata un seguro cibernético para cubrir parte del costo de una vulneración.
+question: ¿Qué respuesta al riesgo representa?
+options:
+- id: a
+  text: Aceptación
+- id: b
+  text: Transferencia
+- id: c
+  text: Evitación
+- id: d
+  text: Mitigación
+explanation:
+  correct: El seguro transfiere el impacto financiero a otra parte.
+  wrong:
+    a: Asume el riesgo tal como está.
+    c: Detiene la actividad.
+    d: Reduce la probabilidad o el impacto con controles.

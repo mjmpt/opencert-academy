@@ -1,0 +1,17 @@
+---
+id: cka-q-0093
+exam: cka
+lang: zh-hans
+scenario: "团队正依据 monitoring 数据决定如何调整资源 request。"
+question: "选出两种有依据的做法。"
+options:
+  - { id: a, text: "修改 spec 前，同时将用量与 request 和 limit 比较" }
+  - { id: b, text: "永远以 deployment 首日的峰值作为 request" }
+  - { id: c, text: "top 已经够用，因此忽略已分配资源" }
+  - { id: d, text: "使用一段时间内持续的 top 读数，而不是单个样本" }
+explanation:
+  correct: "持续读数可避免单次峰值扭曲结论；与 request 和 limit 比较能正确理解利用率。"
+  wrong:
+    b: "永久按单次峰值配置会导致资源调整后仍过度预留。"
+    c: "已分配资源可预测 snapshot 未显示的 surge 压力。"
+---

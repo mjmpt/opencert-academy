@@ -1,0 +1,16 @@
+id: dva3-q-0302
+exam: dva-c03
+lang: es
+scenario: "Un equipo tiene una REST API con las etapas `test` y `prod`. Los clientes necesitan un nombre de host personalizado estable y una ruta que envíe solicitudes a la etapa correcta."
+question: "¿Qué función de API Gateway conecta la ruta del host con una etapa de API concreta?"
+options:
+  - { id: a, text: "Un plan de uso" }
+  - { id: b, text: "Una plantilla de asignación de respuesta de integración" }
+  - { id: c, text: "Una asignación de API para el dominio personalizado" }
+  - { id: d, text: "Una capa de Lambda" }
+explanation:
+  correct: "Una asignación de API asocia una ruta de dominio personalizado con una API y una etapa."
+  wrong:
+    a: "Un plan de uso administra claves de API, límites de solicitudes y cuotas."
+    b: "Una plantilla de respuesta transforma la respuesta de integración."
+    d: "Una capa de Lambda empaqueta código compartido para funciones."

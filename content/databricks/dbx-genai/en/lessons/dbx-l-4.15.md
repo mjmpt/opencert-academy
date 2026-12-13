@@ -1,7 +1,7 @@
 ---
 id: dbx-l-4.15
 exam: dbx-genai
-exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+exam_version: "Exam published and guide updated 2026-03-18"
 objective_ids: [gai-4.15]
 lang: en
 title: "Developing an appropriate interactive interface for agent scenarios"

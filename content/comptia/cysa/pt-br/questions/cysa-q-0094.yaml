@@ -1,0 +1,20 @@
+id: cysa-q-0094
+exam: cysa
+lang: pt-br
+scenario: Invasores usaram uma conta de serviço em muitos servidores. A equipe removeu o malware de um host e declarou a erradicação concluída.
+question: O que foi esquecido?
+options:
+- id: a
+  text: Nada, a erradicação está concluída
+- id: b
+  text: Redefinir credenciais comprometidas, remover contas dos invasores e verificar persistência nos outros hosts
+- id: c
+  text: Executar somente uma varredura de vulnerabilidades
+- id: d
+  text: Reiniciar o controlador de domínio
+explanation:
+  correct: A erradicação deve remover todos os pontos de apoio, inclusive credenciais.
+  wrong:
+    a: Os pontos de apoio permanecem.
+    c: Não remove os pontos de apoio.
+    d: Não remove o acesso.

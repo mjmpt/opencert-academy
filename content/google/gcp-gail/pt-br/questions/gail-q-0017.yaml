@@ -1,0 +1,16 @@
+id: gail-q-0017
+exam: gcp-gail
+lang: pt-br
+scenario: "A equipe envia ao Gemini fotos de rótulos para extrair pesos líquidos e alérgenos. Recebe texto livre em formatos variados, às vezes com campos inventados."
+question: "Que combinação de dois ajustes favorece a extração estruturada, precisa e previsível?"
+options:
+  - { id: a, text: "Especificar saída JSON com instruções passo a passo e reduzir a temperatura em direção a 0 para diminuir a aleatoriedade" }
+  - { id: b, text: "Elevar a temperatura acima de 1.0 e remover instruções de formato para que o modelo escreva livremente" }
+  - { id: c, text: "Enviar apenas a imagem, sem instrução textual da tarefa, para que o modelo deduza o esquema" }
+  - { id: d, text: "Conceder permissões storage.admin em vez de roles/storage.objectViewer e omitir exemplos few-shot" }
+explanation:
+  correct: "As orientações do Google para prompts multimodais recomendam instruções claras, formatos explícitos JSON ou Markdown, divisão da tarefa em etapas e temperatura próxima de 0 para reduzir alucinações."
+  wrong:
+    b: "Aumentar a temperatura eleva a aleatoriedade e o risco de alucinações. Omitir regras de formato produz prosa livre."
+    c: "Prompts multimodais precisam de instruções claras e detalhadas, não de deixar o modelo adivinhar os requisitos."
+    d: "O agente de serviço precisa apenas de roles/storage.objectViewer para arquivos gs://, e exemplos few-shot ajudam na formatação."

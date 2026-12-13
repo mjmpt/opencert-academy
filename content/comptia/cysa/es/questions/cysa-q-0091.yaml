@@ -1,0 +1,20 @@
+id: cysa-q-0091
+exam: cysa
+lang: es
+scenario: Un incidente afecta a un sitio web público, no expone datos y se puede resolver en una hora a partir de las copias de seguridad.
+question: ¿Qué factores determinan su gravedad?
+options:
+- id: a
+  text: Solo la cantidad de alertas
+- id: b
+  text: Solo la identidad del atacante
+- id: c
+  text: La puntuación CVSS del servidor
+- id: d
+  text: El impacto funcional, el impacto sobre la información y la capacidad de recuperación
+explanation:
+  correct: La gravedad combina el impacto en el negocio, el impacto sobre los datos y la capacidad de recuperación.
+  wrong:
+    a: No basta.
+    b: A menudo se desconoce.
+    c: Es una medida de vulnerabilidad.

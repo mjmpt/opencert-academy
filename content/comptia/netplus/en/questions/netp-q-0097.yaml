@@ -21,10 +21,10 @@ explanation:
     b: "Starts at layer 1."
     d: "Handing to another team."
 sources:
-  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
-    title: "ipconfig (Microsoft Learn)"
-    checked: 2026-11-24
-    expect: ["ipconfig"]
+  - url: https://learn.microsoft.com/en-ca/azure/expressroute/expressroute-troubleshooting-network-performance
+    title: "Troubleshoot network link performance (Microsoft Learn)"
+    checked: 2026-12-13
+    expect: ["Divide and conquer", "Consider all OSI layers"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

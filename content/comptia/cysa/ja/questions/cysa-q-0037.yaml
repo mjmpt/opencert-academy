@@ -1,0 +1,20 @@
+id: cysa-q-0037
+exam: cysa
+lang: ja
+scenario: チームはNIST SP 800-61 Rev. 3に合わせてインシデント対応プログラムを更新します。
+question: Revision 3はインシデント対応をどう位置付けていますか。
+options:
+- id: a
+  text: リスク管理と切り離された独立プロセス
+- id: b
+  text: 侵害が確定した後だけ始まるプロセス
+- id: c
+  text: SOCだけが行う技術的作業
+- id: d
+  text: リスク管理の一環としてNIST Cybersecurity Framework 2.0の機能に組み込む
+explanation:
+  correct: Revision 3はインシデント対応をCSF 2.0の機能（Govern、Identify、Protect、Detect、Respond、Recover）に対応付け、サイバーセキュリティリスク管理全体の一部としています。
+  wrong:
+    a: Revision 3は反対の考え方を示しています。
+    b: 準備と検知も含まれます。
+    c: 組織全体が関係します。

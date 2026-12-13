@@ -4,10 +4,11 @@ exams:
     vendor: Python Institute (OpenEDG)
     name: "PCEP: Certified Entry-Level Python Programmer"
     code: PCEP-30-03
-    version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+    version: "PCEP-30-03 blueprint version 1.5, last revised 2026-11-02"
+    version_notes: "PCEP-30-03 launched on 2026-10-31. The previous exam PCEP-30-02 remains available through 2027-11-30."
     target_for_content: true
     exam_languages: [en]
-    language_notes: "Not listed on the certification page. The site is offered in English and Japanese; exam languages to confirm."
+    language_notes: "Exam languages for PCEP-30-03 remain unconfirmed. English is the course language. The language list for PCEP-30-02 applies to that version only."
     question_count: "35"
     question_types: [single-select, multiple-select, interactive, scenario-based]
     duration_minutes: 50
@@ -17,8 +18,9 @@ exams:
     price_usd: "to confirm (voucher sold in the OpenEDG store, pricing depends on product and currency)"
     retirement: "not stated for PCEP-30-03. Credential validity 5 years."
     level: fundamentals
-    checked: 2026-12-05
+    checked: 2026-12-13
     sources:
+      - https://pythoninstitute.org/pcep-30-02
       - https://pythoninstitute.org/pcep
       - https://pythoninstitute.org/pcep-exam-syllabus
     domains:

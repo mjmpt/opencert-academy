@@ -1,0 +1,20 @@
+id: cysa-q-0089
+exam: cysa
+lang: es
+scenario: NIST SP 800-61 Rev. 3 alinea la respuesta a incidentes con las seis funciones de un marco.
+question: ¿Qué marco es?
+options:
+- id: a
+  text: ISO 9001
+- id: b
+  text: ITIL
+- id: c
+  text: NIST Cybersecurity Framework 2.0
+- id: d
+  text: OWASP Top 10
+explanation:
+  correct: La revisión 3 relaciona la respuesta a incidentes con Govern, Identify, Protect, Detect, Respond y Recover de CSF 2.0.
+  wrong:
+    a: Gestión de calidad.
+    b: Gestión de servicios de TI.
+    d: Riesgos web.

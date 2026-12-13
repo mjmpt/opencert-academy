@@ -1,0 +1,16 @@
+id: cysa-q-0002
+exam: cysa
+lang: es
+scenario: "Una aplicación web se ejecuta en contenedores de corta duración que se reemplazan varias veces por hora. Tras una posible vulneración, el analista descubre que el contenedor que atendió la solicitud maliciosa ya no existe."
+question: "¿Qué debería cambiar el equipo para facilitar investigaciones futuras?"
+options:
+  - { id: a, text: "Desactivar el reemplazo automático de contenedores" }
+  - { id: b, text: "Enviar los registros del contenedor y de la aplicación a una plataforma central a medida que se generan" }
+  - { id: c, text: "Crear cada noche una imagen completa del disco del host de contenedores" }
+  - { id: d, text: "Ejecutar un análisis de vulnerabilidades sin agente en cada contenedor" }
+explanation:
+  correct: "Las cargas de trabajo efímeras desaparecen junto con sus datos locales. Enviar los registros fuera del contenedor casi en tiempo real conserva la información cuando el contenedor ya no existe."
+  wrong:
+    a: "Esto sacrifica disponibilidad, no conserva evidencia de forma escalable."
+    c: "Las imágenes nocturnas no capturan contenedores que solo duran unos minutos."
+    d: "El análisis detecta fallos, pero no conserva evidencia de actividad."

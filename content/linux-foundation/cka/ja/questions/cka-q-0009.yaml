@@ -1,0 +1,18 @@
+---
+id: cka-q-0009
+exam: cka
+lang: ja
+scenario: "Kubernetes 1.30のクラスターを1.32へアップグレードします。"
+question: "サポートされるアップグレード経路はどれですか。"
+options:
+  - { id: a, text: "kubeadm upgradeを省略し、binaryのversionだけ編集する" }
+  - { id: b, text: "API serverより2つ先のminor versionへkubeletをアップグレードする" }
+  - { id: c, text: "kubeadm upgrade applyで1.30から1.32へ直接進める" }
+  - { id: d, text: "control planeから先に、1.31を経由してminor versionを1つずつ上げる" }
+explanation:
+  correct: "サポート対象のアップグレードではminor versionを1段階ずつ進め、skew policyの範囲内でcontrol planeを先に更新します。"
+  wrong:
+    a: "binaryだけを交換しkubeadm upgradeを省くと、設定移行の手順を飛ばします。"
+    b: "skewの制限を超えてkubeletをAPI serverより先行させてはいけません。"
+    c: "minor versionを飛ばすと、version間のAPIを経由しないサポート外の経路になります。"
+---

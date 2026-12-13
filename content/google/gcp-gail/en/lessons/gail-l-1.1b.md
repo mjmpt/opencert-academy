@@ -10,23 +10,23 @@ origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform
     title: "Gemini Enterprise Agent Platform"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Build, scale, govern, and optimize", "Agent Engine", "Observability overview"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models
     title: "Overview of models on Agent Platform"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Google first-party models", "open-weights models", "Model as a Service", "Standard Pay-as-you-go"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models
     title: "Google models"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["1 million token context", "most cost-efficient model", "complex reasoning and coding"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models
     title: "Overview of Model Garden"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["consistent deployment pattern", "Active vulnerability scanning", "Model Garden organization"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
     title: "Model versions and lifecycle"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["generally available (GA) models", "shorter availability periods", "45 days to migrate"]
 review:
   expert: { by: "", date: "" }
@@ -62,10 +62,10 @@ For enterprise governance, Model Garden applies active vulnerability scanning an
 Selecting a model is a business and architectural trade-off across seven criteria documented across Agent Platform model guides:
 
 - **Modality and capabilities.** Match inputs and outputs to the task. Gemini models handle text, images, video, audio, and code, plus specialized capabilities such as thinking models, Computer Use for interface interaction, and bounding box detection. Image models like Gemini Nano Banana 2.1 and Gemini 3 Pro Image create and edit visual assets, Veo 3.1 and Gemini Omni 1.2 Flash generate video, and Lyria models generate music and audio clips.
-- **Context window.** Long documents require models built for large context windows. Models such as Gemini 4 Argon (long-output generation up to 1 million tokens), Gemini 2.5 Pro (1 million token context), and Gemini 3.1 Pro handle massive filings or multi-file codebases in a single prompt, whereas smaller open models such as Gemma 3 offer a 128K context window.
+- **Context window.** Long documents require models built for large context windows. Gemini 4 Argon supports long-output generation up to 1 million tokens. That is an output limit, not a statement about its input context window. Google documents a 1 million token context window for Gemini 4 Hydrogen and preview Gemini 3.1 Pro. Gemini 2.5 Pro was retired on October 20, 2026. Confirm current model limits before sizing a workload; smaller open models such as Gemma 3 offer a 128K context window.
 - **Security and governance.** Confirm whether the model can be governed by a Model Garden organization policy, passed through security scanning, and routed behind Agent Gateway, IAM, and built-in safety filters.
 - **Availability and reliability.** Production workloads need stable lifecycles. Generally available (GA) Gemini models on the standard track remain available for at least 12 months after initial release, while models with shorter availability periods provide at least 45 days to migrate once a retirement date is announced. Preview models are excluded from GA retirement guarantees and should not anchor production SLAs without a migration plan.
-- **Cost and performance.** High-volume, latency-sensitive tasks benefit from smaller, faster tiers such as Gemini 3.1 Flash-Lite (Google's most cost-efficient model for low-latency LLM traffic) or Gemini 2.5 Flash-Lite, while Gemini 3.5 Flash delivers near-Pro coding and parallel agentic performance at Flash-tier pricing. Deep multi-step work across finance, legal, or science justifies frontier models like Gemini 4 Argon or Gemini 4 Carbon. Consumption options include Standard Pay-as-you-go, Priority Pay-as-you-go, and Flex Pay-as-you-go. Note that open models in Model Garden incur compute charges for tuning, endpoint predictions, and Colab Enterprise.
+- **Cost and performance.** High-volume, latency-sensitive tasks benefit from smaller, faster tiers such as Gemini 3.1 Flash-Lite (Google's most cost-efficient model for low-latency LLM traffic) or Gemini 3.5 Flash-Lite, while Gemini 3.5 Flash delivers near-Pro coding and parallel agentic performance at Flash-tier pricing. Deep multi-step work across finance, legal, or science justifies frontier models like Gemini 4 Argon or Gemini 4 Carbon. Consumption options include Standard Pay-as-you-go, Priority Pay-as-you-go, and Flex Pay-as-you-go. Note that open models in Model Garden incur compute charges for tuning, endpoint predictions, and Colab Enterprise.
 - **Customization.** When prompt design is insufficient, check whether the candidate model supports supervised fine-tuning, preference tuning, or reinforcement learning fine-tuning, or offers open weights for custom notebook tuning.
 
 ### Business use cases: create, summarize, discover, and automate
@@ -79,9 +79,9 @@ Every foundation model decision ultimately maps to one of four business value pa
 
 | Model tier or option | Example models | Typical strengths | Key trade-off |
 |---|---|---|---|
-| Frontier and Pro reasoning | Gemini 4 Argon, Gemini 4 Carbon, Gemini 2.5 Pro | Deep multi-step reasoning, coding, legal/finance work, up to 1M token context | Higher per-token cost and latency than Flash-Lite tiers |
-| Balanced Flash workhorse | Gemini 3.8 Flash, Gemini 3.5 Flash, Gemini 2.5 Flash | Long-horizon coding, autonomous agents, controlled thinking budgets | Less specialized for ultra-deep frontier research than Argon |
-| High-volume Flash-Lite | Gemini 3.1 Flash-Lite, Gemini 3.5 Flash-Lite, Gemini 2.5 Flash-Lite | Lowest cost and latency for high-throughput traffic | Narrower deep-reasoning headroom on complex tasks |
+| Frontier and Pro reasoning | Gemini 4 Argon, Gemini 4 Carbon | Deep multi-step reasoning and coding; Argon supports up to 1M output tokens, while Gemini 4 Hydrogen has a 1M input context window | Higher per-token cost and latency than Flash-Lite tiers |
+| Balanced Flash workhorse | Gemini 3.8 Flash, Gemini 3.5 Flash | Long-horizon coding, autonomous agents, controlled thinking budgets | Less specialized for ultra-deep frontier research than Argon |
+| High-volume Flash-Lite | Gemini 3.1 Flash-Lite, Gemini 3.5 Flash-Lite | Lowest cost and latency for high-throughput traffic | Narrower deep-reasoning headroom on complex tasks |
 | Partner and Open models | Claude, Grok, Mistral AI, Gemma, Llama, DeepSeek, Qwen | Vendor diversity, open-weights customization, portable serving | Open models require paying for endpoint compute and security review |
 
 ## How it works in practice
@@ -97,8 +97,8 @@ Logistics Model Selection Worksheet (Gemini Enterprise Agent Platform)
    Lifecycle  : GA 12-month track (released May 7, 2026; retired May 7, 2027 or later)
 
 2. Legal vendor contract review (300-page PDFs, complex clause reasoning)
-   Criteria   : 1M token context window, deep multi-step reasoning, citation quality
-   Choice     : Gemini 4 Argon or Gemini 2.5 Pro via MaaS + RAG Engine
+   Criteria   : 1M token input context window, deep multi-step reasoning, citation quality
+   Choice     : Gemini 4 Hydrogen via MaaS + RAG Engine
    Lifecycle  : Monitor retirement schedule; verify migration path before 2026/2027 dates
 
 3. Customer shipment tracking chatbot (low-latency voice/text responses)
@@ -118,7 +118,7 @@ By routing high-volume extraction to Flash-Lite and reserving frontier reasoning
 
 - **Using a frontier model for every workload.** Routing simple, high-throughput classification or extraction to top-tier reasoning models inflates costs and latency unnecessarily.
 - **Deploying Preview models into production without a fallback.** Preview models lack GA retirement guarantees; production apps need GA models with at least 12 months of availability or a tested migration plan.
-- **Ignoring retirement dates on older GA models.** Models such as Gemini 2.5 Pro and Gemini 2.5 Flash have fixed retirement dates, so teams must monitor replacement IDs in the lifecycle table.
+- **Ignoring retirement dates on older GA models.** Gemini 2.5 Pro, Gemini 2.5 Flash, and Gemini 2.5 Flash-Lite were retired on October 20, 2026. Treat them as historical examples and check Google's model lifecycle table for current replacement IDs before migration.
 - **Assuming open models are free to run on Cloud.** Open-weights models have no proprietary API markup, but you still pay compute charges for custom training, endpoint serving VMs, and Colab Enterprise.
 - **Skipping Model Garden organization policies.** Without org-level allowlists, teams may deploy unvetted or flagged third-party checkpoints that violate security standards.
 

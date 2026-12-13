@@ -10,16 +10,16 @@ exams:
     version_notes: "The study guide states the exam changed significantly in January 2026. This registry follows that version."
     exam_languages: [en, es, pt-br, ko, ja]
     language_notes: "The current certification details page lists English, Spanish, Portuguese (Brazil), Korean and Japanese. Polish is not listed as an exam language; a Polish-localized study guide does not establish a Polish exam offer."
-    question_count: "60 scored multiple-choice questions plus approximately 10 to 15 pretest items"
+    question_count: "GitHub generally lists 60 scored questions plus about 10 to 15 pretest items. Counts vary by exam."
     question_types: [multiple choice]
     duration_minutes: 100
-    passing_score: "700 (scaled score on a 1 to 1000 scale; not equivalent to 70%)"
+    passing_score: "700 on a scale of 1 to 1000"
     aliases: ["GH-900", "GitHub Foundations Certification"]
-    practice: { questions: 60, minutes: 100, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, minutes, pass], note: "OCA practice set size, time limit and local practice threshold are estimates. The actual exam has 60 scored items plus approximately 10 to 15 unscored pretest items in 100 minutes, and uses a scaled passing score of 700. The practice percentage is not equivalent to the vendor threshold." }
+    practice: { questions: 60, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "OCA uses 60 practice questions and approximates the scaled score. The vendor does not publish a fixed percentage conversion." }
     price_usd: "99 (regional pricing may vary)"
     retirement: "No retirement date stated; credential does not require renewal."
     level: fundamentals
-    checked: 2026-12-12
+    checked: 2026-12-13
     notes: "No formal prerequisites. Closed-book and proctored. The current Microsoft Learn details page states 100 minutes; GitHub credentials FAQ describes 60 scored multiple-choice items plus approximately 10 to 15 pretest items."
     sources:
       - https://learn.github.com/certification/GHF

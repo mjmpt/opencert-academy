@@ -1,0 +1,20 @@
+id: cysa-q-0020
+exam: cysa
+lang: es
+scenario: Los portátiles de ventas casi nunca se conectan a la red de la oficina o a la VPN, por lo que el escaneo de red semanal no detecta la mayoría.
+question: ¿Qué método de escaneo resuelve el problema?
+options:
+- id: a
+  text: Escaneo basado en agentes que informe desde el portátil dondequiera que esté
+- id: b
+  text: Escaneos externos desde Internet
+- id: c
+  text: Escaneos internos sin agentes más frecuentes
+- id: d
+  text: Supervisión pasiva en el centro de datos
+explanation:
+  correct: Un agente se ejecuta en el endpoint e informa a la consola por Internet. La cobertura no depende de la ubicación de red.
+  wrong:
+    b: Los routers domésticos ocultan los portátiles.
+    c: Los portátiles siguen sin estar en la red.
+    d: Los portátiles no envían tráfico allí.

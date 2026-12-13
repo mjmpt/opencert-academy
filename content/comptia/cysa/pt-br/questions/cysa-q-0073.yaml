@@ -1,0 +1,20 @@
+id: cysa-q-0073
+exam: cysa
+lang: pt-br
+scenario: Uma varredura de aplicação web informa que a entrada do usuário em uma caixa de pesquisa aparece na página sem codificação.
+question: Qual vulnerabilidade é mais provável?
+options:
+- id: a
+  text: Cross-site scripting
+- id: b
+  text: Referência direta insegura a objeto
+- id: c
+  text: Falsificação de solicitação no servidor (server-side request forgery)
+- id: d
+  text: Estouro de buffer (buffer overflow)
+explanation:
+  correct: Uma entrada refletida sem codificação indica XSS.
+  wrong:
+    b: Trata do acesso a objetos.
+    c: O servidor faz solicitações.
+    d: Corrupção de memória.

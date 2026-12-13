@@ -1,0 +1,20 @@
+id: cysa-q-0031
+exam: cysa
+lang: es
+scenario: Después de la instalación mensual de parches, algunos servidores siguen mostrando las mismas vulnerabilidades en el siguiente escaneo. Nadie comprobó si los parches se instalaron.
+question: ¿Qué paso faltó en el proceso de aplicación de parches?
+options:
+- id: a
+  text: Verificación después de la instalación
+- id: b
+  text: Detección de activos
+- id: c
+  text: Transferencia del riesgo
+- id: d
+  text: Búsqueda de amenazas
+explanation:
+  correct: La gestión de parches incluye comprobar que se instalaron y que la vulnerabilidad ya no está presente, a menudo con otro escaneo. NIST SP 800-40 Rev. 4 trata la aplicación de parches como un proceso de mantenimiento completo.
+  wrong:
+    b: Los servidores ya se conocían.
+    c: No guarda relación con el éxito de los parches.
+    d: La búsqueda de amenazas busca atacantes, no resultados de los parches.

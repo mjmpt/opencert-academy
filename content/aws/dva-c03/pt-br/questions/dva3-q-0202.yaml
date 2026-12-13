@@ -1,0 +1,16 @@
+id: dva3-q-0202
+exam: dva-c03
+lang: pt-br
+scenario: "Uma equipe termina TLS para uma aplicação em um serviço integrado da AWS e quer que a AWS renove o certificado público. O endpoint é uma distribuição do CloudFront."
+question: "Qual opção de certificado atende ao requisito?"
+options:
+  - { id: a, text: "Criar uma autoridade privada em cada dispositivo cliente" }
+  - { id: b, text: "Solicitar um certificado público emitido pelo ACM na região Leste dos EUA (Norte da Virgínia) para o CloudFront" }
+  - { id: c, text: "Armazenar um certificado autoassinado em um bucket do S3" }
+  - { id: d, text: "Emitir o certificado público do ACM somente na região da aplicação" }
+explanation:
+  correct: "O ACM renova automaticamente certificados públicos elegíveis emitidos por ele para serviços integrados. O CloudFront exige o certificado na região Leste dos EUA (Norte da Virgínia), mesmo quando a distribuição atende outros locais. O ACM não renova automaticamente certificados importados."
+  wrong:
+    a: "Uma CA privada emite certificados privados, não um certificado público confiável."
+    c: "Uma cópia no S3 não associa nem renova o certificado do endpoint."
+    d: "O CloudFront tem um requisito específico de região para o certificado."

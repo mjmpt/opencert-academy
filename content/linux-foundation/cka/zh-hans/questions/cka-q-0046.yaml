@@ -1,0 +1,18 @@
+---
+id: cka-q-0046
+exam: cka
+lang: zh-hans
+scenario: "client 固定使用 Pod IP，导致每次 deployment 后连接失效。"
+question: "client 应改用哪个稳定标识？"
+options:
+  - { id: a, text: "node 返回的 Pod hostname" }
+  - { id: b, text: "Pod 内的 container 名称" }
+  - { id: c, text: "由 endpoint 支持的 Service DNS 名称" }
+  - { id: d, text: "worker node 上的 NodePort" }
+explanation:
+  correct: "Pod 被重新创建、IP 地址变化后，Service DNS 名称仍保持稳定。"
+  wrong:
+    a: "node hostname 用于标识机器，不是 workload endpoint。"
+    b: "container 名称属于 Pod 内部结构，不是服务发现标识。"
+    d: "NodePort 可以暴露 Service，但 client 应使用 Service abstraction 作为目标。"
+---

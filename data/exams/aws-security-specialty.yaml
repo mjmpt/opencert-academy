@@ -15,11 +15,11 @@ exams:
     duration_minutes: 170
     passing_score: "750 scaled score (scale 100 to 1,000)"
     aliases: [SCS-C03, "AWS Certified Security Specialty"]
-    practice: { questions: 65, minutes: 170, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [pass], note: "The practice count and time mirror the vendor exam's 65 total questions and 170 minutes. The 70% practice pass mark is an OCA estimate; AWS reports a scaled score and publishes no percent conversion." }
+    practice: { questions: 65, minutes: 170, scale_min: 100, scale_max: 1000, pass: 750, note: "OCA approximates the AWS scale. AWS does not publish a fixed percentage conversion." }
     price_usd: "300 (AWS certification page checked 2026-12-12)"
     retirement: "AWS states the Simplified Chinese, Latin American Spanish, and Brazilian Portuguese versions retire after 2026-12-31. The English, Japanese, and Korean versions have no retirement date stated on the page checked."
     level: expert
-    checked: 2026-12-12
+    checked: 2026-12-13
     notes: "Intended for candidates with an equivalent of 3 to 5 years securing cloud solutions. The exam has 50 scored and 15 unscored questions, and the unscored items are not identified. Passing is 750 on a 100 to 1,000 scaled score."
     sources:
       - https://aws.amazon.com/certification/certified-security-specialty/

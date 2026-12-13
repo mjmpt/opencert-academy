@@ -1,0 +1,18 @@
+---
+id: cka-q-0065
+exam: cka
+lang: ja
+scenario: "shop Ingress ruleにhost matchを指定する必要があります。"
+question: "shop.example.comのrule host fieldを入力してください: ____"
+options:
+  - { id: a, text: "host: shop.example.com" }
+  - { id: b, text: "domain: shop.example.com" }
+  - { id: c, text: "hosts: shop.example.com" }
+  - { id: d, text: "hostname: shop.example.com" }
+explanation:
+  correct: "Ingress ruleは各ruleのhost fieldにvirtual hostを指定します。"
+  wrong:
+    b: "domainはここで使うIngress ruleのfieldではありません。"
+    c: "hostsという複数形はruleのfield名ではありません。"
+    d: "hostnameはGateway listenerのfield名で、Ingress ruleのhostではありません。"
+---

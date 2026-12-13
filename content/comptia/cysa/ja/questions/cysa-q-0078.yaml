@@ -1,0 +1,20 @@
+id: cysa-q-0078
+exam: cysa
+lang: ja
+scenario: ベンダーの修正がまだ用意されていないため、重大な脆弱性に60日間パッチを適用できません。
+question: その間に行うべきことは何ですか。
+options:
+- id: a
+  text: パッチが届くまで何もしない
+- id: b
+  text: WAFルール、セグメンテーション、監視強化などの代替制御を適用する
+- id: c
+  text: 脆弱性の記録を削除する
+- id: d
+  text: CVSSスコアを下げる
+explanation:
+  correct: 代替制御は修正が可能になるまでリスクを低減します。
+  wrong:
+    a: リスクを放置します。
+    c: リスクを隠します。
+    d: 許可されません。

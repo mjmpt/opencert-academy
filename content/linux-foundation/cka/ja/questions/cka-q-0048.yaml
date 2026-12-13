@@ -1,0 +1,18 @@
+---
+id: cka-q-0048
+exam: cka
+lang: ja
+scenario: "あるnodeのPodから別nodeのPodへ接続できませんが、同じnode内の通信は成功します。"
+question: "最も関係するnetwork layerはどれですか。"
+options:
+  - { id: a, text: "Service selector" }
+  - { id: b, text: "Service用CoreDNS record" }
+  - { id: c, text: "Ingress path rule" }
+  - { id: d, text: "node間Pod networkingを設定するCNI" }
+explanation:
+  correct: "node内通信は成功しnode間のPod IP通信が失敗する場合、CNIのroutingやoverlay設定が疑われます。"
+  wrong:
+    a: "selectorはService endpointに影響しますが、Pod IPへの直接到達性には影響しません。"
+    b: "DNSはIP networkingが成立した後に名前を解決します。"
+    c: "IngressはPod networkより外側にあるHTTP edgeで動作します。"
+---

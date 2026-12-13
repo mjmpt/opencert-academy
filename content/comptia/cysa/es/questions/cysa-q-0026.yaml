@@ -1,0 +1,20 @@
+id: cysa-q-0026
+exam: cysa
+lang: es
+scenario: Un gerente pregunta qué significa para una vulnerabilidad una puntuación EPSS de 0.85.
+question: ¿Qué afirmación es correcta?
+options:
+- id: a
+  text: La vulnerabilidad tiene una gravedad de 8.5 sobre 10
+- id: b
+  text: El 85 por ciento de sus hosts está afectado
+- id: c
+  text: Se estima una probabilidad alta de que se explote en la práctica durante los próximos 30 días
+- id: d
+  text: El fabricante publicó un parche para el 85 por ciento de las versiones
+explanation:
+  correct: EPSS, de FIRST, estima la probabilidad de que una vulnerabilidad se explote en la práctica durante los próximos 30 días. Complementa la gravedad de CVSS.
+  wrong:
+    a: Eso describe una gravedad al estilo de CVSS.
+    b: EPSS no mide el entorno de su organización.
+    d: EPSS no trata de parches.

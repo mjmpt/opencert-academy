@@ -1,0 +1,22 @@
+---
+id: cka-q-0050
+exam: cka
+lang: ja
+scenario: 空のingress listとpolicyTypes Ingressを持つpolicyをdatabase Podに適用します。
+question: policyを強制するCNIでは、トラフィックはどうなりますか。
+options:
+- id: a
+  text: 許可ruleを追加するまで、対象Podへのすべてのingressが拒否される
+- id: b
+  text: 既定ですべてのingressが許可される
+- id: c
+  text: PodはIP addressを失う
+- id: d
+  text: ingressではなくegressだけが拒否される
+explanation:
+  correct: Ingress typeのpolicyにallow ruleがない場合、選択されたPodへのingressは既定でdenyになります。
+  wrong:
+    b: Ingress ruleが空のpolicyTypes Ingressはdefault denyの設定です。
+    c: policyはトラフィックをfilterしますが、Pod addressは変更しません。
+    d: 対象directionはpolicyTypesに従うため、このpolicyはegressには適用されません。
+---

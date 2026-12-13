@@ -1,0 +1,20 @@
+id: cysa-q-0027
+exam: cysa
+lang: es
+scenario: Una revisión de código encuentra que un formulario de inicio de sesión crea la sentencia SQL concatenando entradas del usuario en la cadena de consulta.
+question: ¿Qué mitigación aborda la causa raíz?
+options:
+- id: a
+  text: Usar consultas parametrizadas
+- id: b
+  text: Añadir un CAPTCHA al formulario
+- id: c
+  text: Cifrar la base de datos en reposo
+- id: d
+  text: Ocultar los errores de base de datos a los usuarios
+explanation:
+  correct: Las consultas parametrizadas mantienen las entradas del usuario como datos, nunca como código SQL, y eliminan la falla de inyección. La validación de entradas y las cuentas de base de datos con privilegios mínimos añaden capas.
+  wrong:
+    b: Reduce los bots, pero no detiene la inyección.
+    c: El cifrado no evita los comandos inyectados.
+    d: Es útil, pero no impide la inyección.

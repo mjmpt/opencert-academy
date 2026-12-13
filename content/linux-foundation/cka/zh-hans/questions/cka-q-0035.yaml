@@ -1,0 +1,18 @@
+---
+id: cka-q-0035
+exam: cka
+lang: zh-hans
+scenario: "HPA 要将 Deployment api 的 replica 数控制在 3 到 12 个之间，CPU 目标为 60%。"
+question: "输入 kubectl autoscale 指定 CPU percentage 的基本形式：____"
+options:
+  - { id: a, text: "kubectl scale deployment api --hpa=60" }
+  - { id: b, text: "kubectl hpa create api 60 3 12" }
+  - { id: c, text: "kubectl autoscale api --cpu=60 --replicas=3-12" }
+  - { id: d, text: "kubectl autoscale deployment api --cpu-percent=60 --min=3 --max=12" }
+explanation:
+  correct: "标准形式是使用 cpu-percent、min 和 max 参数运行 kubectl autoscale 创建 HPA。"
+  wrong:
+    a: "scale 直接调整 replica，不能声明 HPA target。"
+    b: "kubectl hpa create 不是 autoscale 命令形式。"
+    c: "该命令语法不使用 --cpu 和范围形式的 replica flag 设置 HPA 上下限。"
+---

@@ -1,0 +1,16 @@
+id: dva3-q-0302
+exam: dva-c03
+lang: pt-br
+scenario: "Uma equipe tem uma REST API com os estágios `test` e `prod`. Os clientes precisam de um nome de host personalizado estável e de um caminho que envie as solicitações ao estágio correto."
+question: "Qual recurso do API Gateway conecta o caminho do host a um estágio específico da API?"
+options:
+  - { id: a, text: "Um plano de uso" }
+  - { id: b, text: "Um modelo de mapeamento de resposta de integração" }
+  - { id: c, text: "Um mapeamento de API para o domínio personalizado" }
+  - { id: d, text: "Uma camada Lambda" }
+explanation:
+  correct: "Um mapeamento de API associa um caminho de domínio personalizado a uma API e a um estágio."
+  wrong:
+    a: "Um plano de uso gerencia chaves de API, limitação de solicitações e cotas."
+    b: "Um modelo de resposta transforma a resposta da integração."
+    d: "Uma camada Lambda empacota código compartilhado para funções."

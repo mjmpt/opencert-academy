@@ -1,0 +1,16 @@
+id: dva3-q-0304
+exam: dva-c03
+lang: pt-br
+scenario: "Um serviço já é executado como tarefas do Amazon ECS. A equipe quer implantar uma imagem de contêiner revisada sem gerenciar os servidores subjacentes e usar uma substituição gradual."
+question: "Qual combinação de implantação atende?"
+options:
+  - { id: a, text: "Uma camada Lambda e um plano de uso do API Gateway." }
+  - { id: b, text: "Um manifesto do EKS aplicado a um cluster Kubernetes sem relação." }
+  - { id: c, text: "Um relatório do CodeBuild sem ação de implantação." }
+  - { id: d, text: "Uma definição de tarefa do ECS com o tipo de inicialização Fargate e as configurações de implantação do serviço ECS existente." }
+explanation:
+  correct: "A definição da tarefa identifica a imagem do contêiner e as configurações da tarefa. O Fargate executa tarefas ECS compatíveis sem que a equipe gerencie os servidores subjacentes, enquanto o serviço controla a atualização gradual."
+  wrong:
+    a: "Camadas e planos de uso não implantam o serviço ECS existente."
+    b: "Isso muda de plataforma e ignora o serviço ECS em execução."
+    c: "Um relatório de teste registra resultados, mas não implanta o contêiner."

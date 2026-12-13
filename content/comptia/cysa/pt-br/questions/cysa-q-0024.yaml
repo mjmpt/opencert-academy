@@ -1,0 +1,20 @@
+id: cysa-q-0024
+exam: cysa
+lang: pt-br
+scenario: Uma equipe quer encontrar problemas de injeção e cross-site scripting em uma aplicação web, enviando solicitações preparadas por meio de um proxy de interceptação.
+question: Qual ferramenta é adequada para essa tarefa?
+options:
+- id: a
+  text: OWASP ZAP ou Burp Suite
+- id: b
+  text: Nmap
+- id: c
+  text: Uma ferramenta de gerenciamento da postura de segurança na nuvem
+- id: d
+  text: Um conjunto de análise forense de discos
+explanation:
+  correct: ZAP e Burp Suite funcionam como proxies de interceptação e scanners web. Foram criados para testar como a aplicação trata entradas diante de riscos como os do OWASP Top 10.
+  wrong:
+    b: A ferramenta mapeia portas e serviços, não falhas de entrada web.
+    c: A ferramenta verifica configurações na nuvem.
+    d: Essa ferramenta analisa imagens forenses.

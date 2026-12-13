@@ -1,0 +1,18 @@
+---
+id: cka-q-0087
+exam: cka
+lang: ja
+scenario: "APIは正常ですが、PodがPendingのままでbinding eventがありません。"
+question: "どのcomponent障害の特徴に合いますか。"
+options:
+  - { id: a, text: "cluster全体でetcd quorumを失っている" }
+  - { id: b, text: "schedulerがPodをbindできない" }
+  - { id: c, text: "CoreDNS resolverの障害" }
+  - { id: d, text: "controller managerがendpointを更新できない" }
+explanation:
+  correct: "APIは正常でPodがbindされない場合、object作成からbindingまでを担当するschedulerの障害が考えられます。"
+  wrong:
+    a: "quorum喪失ならAPIの読み書きも明らかに劣化します。"
+    c: "DNS障害では名前解決が失敗しますが、bindingなしのPendingにはなりません。"
+    d: "controller障害ではまず既存objectのreconciliationが止まります。"
+---

@@ -1,0 +1,18 @@
+---
+id: cka-q-0084
+exam: cka
+lang: ja
+scenario: "1つのnode上のPodが失敗し、他nodeでは同じworkloadが成功します。eventにnetwork plugin errorがあります。"
+question: "原因を調べる間、どのように影響を封じ込めますか。"
+options:
+  - { id: a, text: "全namespaceにdefault deny NetworkPolicyを適用する" }
+  - { id: b, text: "Deploymentを直ちに削除する" }
+  - { id: c, text: "nodeをcordonして、壊れたnetwork上への新規配置を止める" }
+  - { id: d, text: "cluster全体でPod CPU limitを上げる" }
+explanation:
+  correct: "cordonすると修復中のnodeへの新規schedulingを止められ、障害の封じ込めになります。"
+  wrong:
+    a: "全体のpolicyを一括変更すると、診断に無関係な変更が増えます。"
+    b: "node単位の障害なのにworkloadを削除するとサービスを止めます。"
+    d: "limitを変えてもnodeのCNI設定は修正されません。"
+---

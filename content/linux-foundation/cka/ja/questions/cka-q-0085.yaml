@@ -1,0 +1,18 @@
+---
+id: cka-q-0085
+exam: cka
+lang: ja
+scenario: "障害timelineを作るため、cluster eventを時系列に並べます。"
+question: "作成時刻で並べ替えるkubectl event listingの続き部分を入力してください: ____"
+options:
+  - { id: a, text: "--sort-by=.metadata.creationTimestamp" }
+  - { id: b, text: "--timeline" }
+  - { id: c, text: "--order=time" }
+  - { id: d, text: "--sort-by=creation" }
+explanation:
+  correct: "kubectl get events --sort-by=.metadata.creationTimestampで時系列のincident timelineを作れます。"
+  wrong:
+    b: "--timelineはkubectl get eventsのflagではありません。"
+    c: "--order=timeはeventのsort flag形式ではありません。"
+    d: "--sort-by=creationはここで使うfield pathではありません。"
+---

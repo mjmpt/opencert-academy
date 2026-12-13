@@ -33,7 +33,7 @@ Los modelos Gemini aceptan **entradas multimodales**, como texto, imágenes, aud
 - **Especifique el formato de salida.** Solicite tablas Markdown u objetos JSON para la extracción estructurada.
 - **Céntrese en la parte relevante de la imagen.** Indique al modelo qué tabla impresa, etiqueta de caja o región es más importante, y pídale que describa la imagen antes de responder.
 
-Cuando un prompt multimodal falla, los equipos deben determinar si el modelo malinterpretó el medio o si falló el razonamiento posterior. El prompting diagnóstico aísla la causa raíz: primero pregunte al modelo "Describa lo que hay en esta imagen" para comprobar la percepción y, después, añada "Explique por qué" para exponer los errores de razonamiento. Los equipos también pueden ajustar los parámetros de muestreo: Google Cloud sugiere empezar los prompts multimodales con una temperatura de 0.4, bajarla (hacia 0) si aparecen alucinaciones y ajustar `top-P` (por defecto 1.0) para controlar la aleatoriedad de los tokens. Al hacer referencia a entradas multimedia de Cloud Storage (`gs://`), asegúrese de que el Agent Platform Service Agent (y el llamador de la API de Interactions) tenga el permiso `roles/storage.objectViewer`, y tenga en cuenta que Grounding with Google Search debe estar desactivado al procesar entradas multimedia de Cloud Storage.
+Cuando un prompt multimodal falla, los equipos deben determinar si el modelo malinterpretó el medio o si falló el razonamiento posterior. El prompting diagnóstico aísla la causa raíz: primero pregunte al modelo "Describa lo que hay en esta imagen" para comprobar la percepción y, después, añada "Explique por qué" para exponer los errores de razonamiento. En los modelos que admiten parámetros de muestreo personalizados, Google Cloud sugiere empezar con temperature 0.4 y reducirla si aparecen alucinaciones; también se puede ajustar `top-P` (por defecto 1.0) para controlar la aleatoriedad de los tokens. Al hacer referencia a entradas multimedia de Cloud Storage (`gs://`), asegúrese de que el Agent Platform Service Agent (y el llamador de la API de Interactions) tenga el permiso `roles/storage.objectViewer`.
 
 ### Razonamiento con herramientas externas mediante llamadas a funciones
 
@@ -42,7 +42,7 @@ Los prompts empresariales avanzados suelen combinar el razonamiento de varios pa
 Para mantener la exactitud del razonamiento con herramientas a lo largo de los turnos, Google Cloud recomienda:
 
 - **Conserve las firmas de pensamiento (thought signatures).** Cuando un modelo devuelve una llamada a función junto con su razonamiento, conserve y devuelva las **firmas de pensamiento** (o use `previous_interaction_id` con estado en la API de Interactions), para que el modelo mantenga su estado de razonamiento a lo largo de los turnos con herramientas.
-- **Use una temperatura baja y conjuntos de herramientas acotados.** Fije la temperatura en 0 o en un valor bajo para obtener argumentos de herramienta más deterministas, y mantenga las herramientas activas centradas (idealmente entre 10 y 20) con descripciones OpenAPI claras.
+- **Use parámetros de muestreo compatibles y un conjunto de herramientas enfocado.** En los modelos que admiten muestreo personalizado, use una temperatura baja cuando importen argumentos de herramienta fiables. Compruebe el modelo de destino antes de establecer parámetros de muestreo. Mantenga activas solo las herramientas pertinentes; Google sugiere un máximo de 10 a 20 como orientación, no como límite estricto de la plataforma. Escriba descripciones y esquemas de funciones claros.
 - **Valide las acciones de alto impacto.** Confirme siempre con un usuario humano antes de ejecutar funciones que actualicen una base de datos o realicen pedidos.
 
 ### Iteración sistemática de prompts y lista de comprobación de salud del prompt
@@ -73,7 +73,8 @@ Diagnostic Check (Isolate Perception vs. Reasoning):
 -> Result: Model read SKU-402 correctly but counted stacked boxes twice.
 
 Version 2 (Multimodal Step-by-Step + Tool Use):
-System instruction: "You are a warehouse inventory auditor. Temperature = 0."
+System instruction: "You are a warehouse inventory auditor."
+Generation configuration for a model that supports custom temperature: `temperature: 0`.
 Prompt:
 "1. Identify every visible SKU label on the front row of the shelf photo.
  2. Count visible cartons per SKU step by step before stating totals.

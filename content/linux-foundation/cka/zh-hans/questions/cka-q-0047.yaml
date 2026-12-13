@@ -1,0 +1,22 @@
+---
+id: cka-q-0047
+exam: cka
+lang: zh-hans
+scenario: 同一个 Pod 中的 container 能通过 localhost 稳定地互相访问。
+question: 哪项 network namespace 特性使其成为可能？
+options:
+- id: a
+  text: 默认情况下，Pod 会共享 node 的 network namespace
+- id: b
+  text: Pod 中的 container 共享包含 loopback 的同一个 network namespace
+- id: c
+  text: Service 会把 localhost 改写为 Pod IP
+- id: d
+  text: CNI 会为每个 container 分配不同的 localhost
+explanation:
+  correct: Pod 中的 container 共享 network namespace，因此同一 Pod 内的 sidecar 共用 localhost。
+  wrong:
+    a: 共享 node namespace 是 hostNetwork 例外，不是 Pod 的默认行为。
+    c: Service 机制不会改写 loopback 流量。
+    d: CNI 配置 Pod interface，不会为每个 container 分隔 loopback。
+---

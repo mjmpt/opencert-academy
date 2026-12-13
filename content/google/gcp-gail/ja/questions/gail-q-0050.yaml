@@ -7,7 +7,7 @@ options:
   - { id: a, text: "モデルが選択肢を見逃さないように、150 のエンタープライズ API をすべて同時にアクティブなプロンプトに組み込む" }
   - { id: b, text: "Agent Garden のすぐに使えるサンプルから始め、FinOps、コンプライアンス、CI/CD 向けの Application Design Center テンプレートを使って本番ワークフローをデプロイする" }
   - { id: c, text: "モデルが引数の型を自由に推測できるように、OpenAPI スキーマのパラメータの説明と enum を省略する" }
-  - { id: d, text: "アクティブなツールセットを関連性の高い10から20の関数に絞り、Agent Registry と Agent Gateway を通じて外向きのツール呼び出しを管理する" }
+  - { id: d, text: "アクティブなツールセットを関連する関数に絞り、最大 10～20 個に保ち、Agent Registry と Agent Gateway を通じて外向きのツール呼び出しを管理する" }
 explanation:
   correct: "Agent Garden には、Application Design Center のエンタープライズ向けテンプレートとともに、すぐに使える RAG とサポートのサンプルが用意されています。アクティブなツールを絞り込み、Agent Registry と Agent Gateway を通じて呼び出しを管理することで、正確性とセキュリティを確保できます。"
   wrong:

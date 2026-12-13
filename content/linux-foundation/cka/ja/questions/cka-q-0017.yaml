@@ -1,0 +1,22 @@
+---
+id: cka-q-0017
+exam: cka
+lang: ja
+scenario: PodがContainerCreatingで止まり、network setup errorが出ています。kubelet logには異常がありません。
+question: どのinterfaceの障害が最も当てはまりますか。
+options:
+- id: a
+  text: hostへのroutingを行うingress controller
+- id: b
+  text: Pod networkingを設定するCNI plugin
+- id: c
+  text: CRI container実行環境 socket
+- id: d
+  text: volumeを作成するCSI provisioner
+explanation:
+  correct: Pod作成中のnetwork setup errorは、Pod networking interfaceを担うCNI pluginの問題を示します。
+  wrong:
+    a: ingressの障害は、Podが稼働してトラフィック edgeに到達した後のroutingで発生します。
+    c: CRIの障害では実行環境 errorでcontainer作成が失敗し、network設定の失敗とは異なります。
+    d: CSIの障害はvolume provisionやPVC bindingに影響しますが、Pod network interfaceには影響しません。
+---

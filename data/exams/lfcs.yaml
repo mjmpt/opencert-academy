@@ -15,7 +15,7 @@ exams:
     duration_minutes: 120
     passing_score: "67%"
     aliases: [LFCS, "Linux Foundation Certified System Administrator"]
-    practice: { questions: 20, minutes: 120, scale_min: 0, scale_max: 100, pass: 67, percent: true, estimated: [questions, minutes, pass], note: "20 practice tasks and 120 minutes are OCA practice estimates. The vendor confirms 17-20 exam tasks and a 2-hour duration. The 67% practice threshold mirrors the published vendor pass threshold; the practice item count and scoring implementation are estimates." }
+    practice: { questions: 20, minutes: 120, scale_min: 0, scale_max: 100, pass: 67, percent: true, estimated: [questions], note: "OCA uses 20 practice questions. The exam has 17 to 20 performance-based tasks." }
     price_usd: "$445 (exam only; regional checkout pricing may vary)"
     retirement: "not stated on the official pages checked"
     level: associate

@@ -1,0 +1,20 @@
+id: cysa-q-0082
+exam: cysa
+lang: pt-br
+scenario: Patches são implantados em todos os servidores de uma só vez, sem testes, e uma aplicação crítica para de funcionar.
+question: Qual prática faltou?
+options:
+- id: a
+  text: Transferência de risco
+- id: b
+  text: Busca proativa por ameaças
+- id: c
+  text: Varredura de vulnerabilidades
+- id: d
+  text: Testes e implantação em etapas como parte do gerenciamento de patches
+explanation:
+  correct: Teste os patches e implante-os em etapas, com planos de reversão.
+  wrong:
+    a: Não tem relação.
+    b: Não tem relação.
+    c: O problema já foi encontrado.

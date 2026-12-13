@@ -1,0 +1,18 @@
+---
+id: cka-q-0067
+exam: cka
+lang: ja
+scenario: "PodがCrashLoopingを始めた後、CoreDNS設定を調べます。"
+question: "kube-system内でCorefileを保持するConfigMap名を入力してください: ____"
+options:
+  - { id: a, text: "kube-dns" }
+  - { id: b, text: "dns-config" }
+  - { id: c, text: "corefile" }
+  - { id: d, text: "coredns" }
+explanation:
+  correct: "kube-system namespaceのcoredns ConfigMapにCorefileのserver blockが保存されています。"
+  wrong:
+    a: "kube-dnsはCoreDNSに対応するService名で、Corefileを持つConfigMap名ではありません。"
+    b: "dns-configはここで使われる標準ConfigMap名ではありません。"
+    c: "corefileは内容の名称で、object名ではありません。"
+---

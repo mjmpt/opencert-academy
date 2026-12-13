@@ -1,0 +1,16 @@
+id: dva3-q-0301
+exam: dva-c03
+lang: es
+scenario: "Un pipeline prueba una imagen de ECR etiquetada como `release`. Otra publicación puede sobrescribir esa etiqueta, pero producción debe ejecutar la misma imagen que superó la prueba."
+question: "¿Qué debe hacer el equipo?"
+options:
+  - { id: a, text: "Activar la inmutabilidad de etiquetas en el repositorio de ECR y promover el digest de la imagen probada." }
+  - { id: b, text: "Seguir sobrescribiendo la etiqueta `release` en cada compilación." }
+  - { id: c, text: "Volver a compilar la imagen desde el código fuente en el host de producción." }
+  - { id: d, text: "Usar la etiqueta `latest` como identificador de producción." }
+explanation:
+  correct: "La inmutabilidad de etiquetas de ECR impide sobrescribir una etiqueta existente. Promover el digest identifica la imagen exacta que se probó."
+  wrong:
+    b: "Una etiqueta mutable puede apuntar a otra imagen después de la prueba."
+    c: "Una nueva compilación puede generar un artefacto distinto del que se probó."
+    d: "La etiqueta móvil `latest` no identifica una publicación fija."

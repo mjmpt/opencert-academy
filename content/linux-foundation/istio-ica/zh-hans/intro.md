@@ -12,6 +12,10 @@ topics:
 - 工作负载身份、双向 TLS、JWT 身份验证和授权策略
 - 遥测、代理配置、控制平面状态和配置分析
 sources:
+- url: https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-ica
+  title: "Linux Foundation ICA candidate instructions"
+  checked: 2026-12-13
+  expect: ["Istio v1.31"]
 - url: https://istio.io/latest/docs/ambient/overview/
   title: Ambient mode overview
   checked: '2026-12-13'
@@ -33,4 +37,4 @@ sources:
 
 本课程帮助管理员在 Kubernetes 环境中安装和运行 Istio 服务网格。课程从集群上下文、`istioctl` 配置文件、Helm chart 顺序、配置审查和升级规划开始。随后比较 Sidecar 和 ambient 数据平面，并介绍工作负载接入和连接。
 
-流量管理主题包括入口网关、主机和路径路由、子集、加权发布、外部服务、出口网关、重试、超时、断路和受控故障注入。安全课程涵盖工作负载双向 TLS、JWT 请求身份验证和授权策略。最后几个单元使用遥测、`istioctl` 和 Envoy 代理配置来跟踪请求并诊断配置问题。示例使用 ICA 考试环境版本 Istio v1.26；将更改应用于其他版本前，请核实该版本对应的语法。
+流量管理主题包括入口网关、主机和路径路由、子集、加权发布、外部服务、出口网关、重试、超时、断路和受控故障注入。安全课程涵盖工作负载双向 TLS、JWT 请求身份验证和授权策略。最后几个单元使用遥测、`istioctl` 和 Envoy 代理配置来跟踪请求并诊断配置问题。ICA 考试环境使用 Istio v1.31。本课程示例使用 v1.26。应用更改前，请检查所用版本对应的语法。

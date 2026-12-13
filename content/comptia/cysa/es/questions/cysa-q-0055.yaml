@@ -1,0 +1,20 @@
+id: cysa-q-0055
+exam: cysa
+lang: es
+scenario: Se debe ejecutar un archivo adjunto sospechoso de forma segura para observar su comportamiento.
+question: ¿Qué herramienta corresponde?
+options:
+- id: a
+  text: Un escáner de vulnerabilidades
+- id: b
+  text: Un sandbox de malware
+- id: c
+  text: Un filtro de paquetes
+- id: d
+  text: Un administrador de contraseñas
+explanation:
+  correct: Los sandboxes ejecutan muestras de forma aislada y registran su comportamiento.
+  wrong:
+    a: Busca debilidades.
+    c: Bloquea tráfico.
+    d: Almacena credenciales.

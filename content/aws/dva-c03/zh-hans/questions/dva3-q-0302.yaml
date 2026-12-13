@@ -1,0 +1,16 @@
+id: dva3-q-0302
+exam: dva-c03
+lang: zh-hans
+scenario: "团队有一个包含 `test` 和 `prod` 阶段的 REST API。客户端需要稳定的自定义主机名，并通过路径将请求发送到预期 API 阶段。"
+question: "API Gateway 的哪项功能可以将主机名路径连接到特定 API 阶段？"
+options:
+  - { id: a, text: "使用计划" }
+  - { id: b, text: "集成响应映射模板" }
+  - { id: c, text: "自定义域的 API 映射" }
+  - { id: d, text: "Lambda 层" }
+explanation:
+  correct: "API 映射将自定义域路径关联到 API 和阶段。"
+  wrong:
+    a: "使用计划管理 API 密钥、请求限制和配额。"
+    b: "集成响应模板用于转换集成响应。"
+    d: "Lambda 层用于打包函数共享代码。"

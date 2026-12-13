@@ -4,10 +4,11 @@ exams:
     vendor: Python Institute (OpenEDG)
     name: "PCAP: Certified Associate Python Programmer"
     code: PCAP-31-04
-    version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCAP-31-03; retirement date of 31-03 to confirm)"
+    version: "PCAP-31-04 blueprint version 1.5, last revised 2026-11-02"
+    version_notes: "PCAP-31-04 launched on 2026-10-31. The previous exam PCAP-31-03 remains available through 2027-11-30."
     target_for_content: true
     exam_languages: [en]
-    language_notes: "Not listed on the certification page. The site is offered in English and Japanese; exam languages to confirm."
+    language_notes: "Exam languages for PCAP-31-04 remain unconfirmed. English is the course language. The language list for PCAP-31-03 applies to that version only."
     question_count: "42"
     question_types: [single-select, multiple-select, interactive, code-based, scenario-based]
     duration_minutes: 65
@@ -17,8 +18,9 @@ exams:
     price_usd: "to confirm (voucher sold in the OpenEDG store)"
     retirement: "not stated for PCAP-31-04. Credential validity 5 years."
     level: associate
-    checked: 2026-12-05
+    checked: 2026-12-13
     sources:
+      - https://pythoninstitute.org/pcap-31-03
       - https://pythoninstitute.org/pcap
       - https://pythoninstitute.org/pcap-exam-syllabus
     domains:

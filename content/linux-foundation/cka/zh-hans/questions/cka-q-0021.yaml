@@ -1,0 +1,22 @@
+---
+id: cka-q-0021
+exam: cka
+lang: zh-hans
+scenario: 新的 平台.example.com Application kind 必须能够通过 kubectl get applications 查询。
+question: 首先必须安装什么？
+options:
+- id: a
+  text: 能够接收该 kind 的 ingress controller
+- id: b
+  text: 在 namespace 外拥有 cluster-admin 权限的 ServiceAccount
+- id: c
+  text: 用于注册 group、kind、plural、scope 和 version 的 CustomResourceDefinition
+- id: d
+  text: 名为 applications 的 Deployment
+explanation:
+  correct: CRD 会向 API server 注册该 kind，之后 kubectl 才会将其 instance 当作原生对象处理。
+  wrong:
+    a: Ingress routing 不会注册 API kind。
+    b: ServiceAccount 用于验证调用方身份，不负责定义 kind。
+    d: Deployment 会运行 controller，但不能创建 API type。
+---

@@ -1,0 +1,16 @@
+id: dva3-q-0201
+exam: dva-c03
+lang: es
+scenario: "Un cliente debe descargar un informe privado de un bucket de S3 sin recibir credenciales de AWS. El rol de la aplicación puede leer solo el objeto necesario."
+question: "¿Qué enfoque concede acceso temporal a ese objeto?"
+options:
+  - { id: a, text: "Hacer público el bucket y quitar la política más tarde" }
+  - { id: b, text: "Crear un usuario de IAM y enviar sus claves de acceso al cliente" }
+  - { id: c, text: "Generar una URL prefirmada para la operación de S3 requerida con un vencimiento breve" }
+  - { id: d, text: "Copiar el objeto a un sitio público sin autenticación" }
+explanation:
+  correct: "Una URL prefirmada concede acceso temporal con los permisos de quien la firma. Cualquiera que la obtenga puede usarla mientras siga vigente; protéjala como una credencial portadora."
+  wrong:
+    a: "El acceso público expone el bucket a otros usuarios."
+    b: "Las claves de larga duración conceden credenciales más amplias que son difíciles de contener."
+    d: "Una copia pública no ofrece acceso temporal controlado."

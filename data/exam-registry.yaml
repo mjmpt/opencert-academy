@@ -196,7 +196,9 @@ exams:
     target_for_content: true
     exam_languages: [en, ja, es, pt, fr]
     language_notes: "Renewal exam: English and Japanese only. Sample questions: English only."
-    question_count: "50-60 multiple choice (renewal exam: 20)"
+    question_count: "50-60 (renewal exam: 20)"
+    question_types: [multiple choice, multiple select]
+    checked: 2026-12-13
     duration_minutes: 90
     passing_score: not stated
     aliases: ["Cloud Digital Leader", "Google Cloud Digital Leader", "CDL"]
@@ -253,6 +255,8 @@ exams:
     exam_name: HPE Network Campus Access Associate Exam
     code: HPE6-A85
     version: "recommended course: Campus Access Fundamentals, Rev. 26.31"
+    version_notes: "The HPE6-A85 Exam Preparation Guide is revision 10, August 2026. Rev. 26.31 identifies the recommended course."
+    checked: 2026-12-13
     target_for_content: true
     exam_languages: [en, ja, es-419]
     question_count: 60
@@ -265,6 +269,8 @@ exams:
     sources:
       - https://certification-learning.hpe.com/tr/datacard/certification/ACA-CamAcss
       - https://certification-learning.hpe.com/tr/datacard/Exam/HPE6-A85
+      - https://certification-learning.hpe.com/tr/datasheet/exam/HPE6-A85
+      - https://certification-learning.hpe.com/tr/datacard/course/0001215478
     domains:
       - id: a85-1
         name: Plan the Solution
@@ -314,7 +320,7 @@ exams:
     code: 200-301
     version: "v2.0, first test date 2027-02-03"
     target_for_content: true
-    version_notes: "v1.1 last test date 2027-02-02. Content is built for v2.0 only, because it will be live before our CCNA track is."
+    version_notes: "Cisco lists 2027-02-02 as the last test date for v1.1 and 2027-02-03 as the first for v2.0. This course covers v2.0 only. Checked 2026-12-13."
     exam_languages: [en, ja]
     question_count: not stated
     question_types: [performance-based, multiple choice, drag-and-drop]
