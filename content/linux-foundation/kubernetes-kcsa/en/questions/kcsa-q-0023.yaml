@@ -1,0 +1,44 @@
+id: kcsa-q-0023
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A self-managed cluster runs replicated kube-controller-manager instances for availability. The change
+  reviewer asks how the instances coordinate which one executes the active control loops.
+question: Which configuration behavior is intended to coordinate an active manager among replicated instances?
+options:
+- id: a
+  text: Enable leader election so a candidate gains leadership before executing the main loop.
+- id: b
+  text: Disable leader election so every manager processes control loops independently.
+- id: c
+  text: Let the scheduler select the active manager based on pending Pod priority.
+- id: d
+  text: Bind every manager to cluster-admin so API requests establish the active instance.
+answer:
+- a
+explanation:
+  correct: Leader election coordinates replicated components, with a candidate gaining leadership before it executes
+    the main loop.
+  wrong:
+    b: Running replicated managers without the documented coordination design can allow conflicting active behavior.
+    c: The scheduler assigns Pods to nodes. It does not choose which controller manager instance is active.
+    d: Broad API permissions do not elect a leader. They increase privilege without solving coordination.
+sources:
+- url: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/
+  title: kube-controller-manager command reference
+  checked: '2026-12-13'
+  expect:
+  - Start a leader election client and gain leadership before executing the main loop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

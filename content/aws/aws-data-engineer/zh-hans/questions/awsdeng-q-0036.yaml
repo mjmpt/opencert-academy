@@ -1,0 +1,20 @@
+id: awsdeng-q-0036
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 一个 Kinesis 生产者团队提议在 Avro 记录中添加一个可选字段。消费者团队已升级其应用程序，并且必须继续读取更改前生成的记录。
+question: 哪种 AWS Glue Schema Registry 兼容模式符合此消费者对相邻版本的要求？
+options:
+- id: a
+  text: NONE，因为它保证会针对先前版本执行兼容性检查。
+- id: b
+  text: FORWARD，因为较旧的消费者只需读取所有较旧的记录。
+- id: c
+  text: DISABLED，因为它允许注册，同时跳过版本控制。
+- id: d
+  text: BACKWARD，因为较新的消费者必须读取上一版本的架构生成的数据。
+explanation:
+  correct: 使用较新架构的消费者可通过 BACKWARD 模式读取当前和上一版本的架构。
+  wrong:
+    a: NONE 接受版本而不执行兼容性检查，也不保证兼容性。
+    b: FORWARD 关注的是先前版本的消费者读取使用后续架构写入的数据的能力。
+    c: DISABLED 会阻止为该架构添加新版本。

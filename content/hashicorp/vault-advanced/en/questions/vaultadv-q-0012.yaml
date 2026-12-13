@@ -1,0 +1,48 @@
+id: vaultadv-q-0012
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An Enterprise Vault operator removed a failed voter from a Raft cluster. The repaired server still has
+  its former local Raft data directory, and the change plan calls for adding that same host back as a fresh member.
+question: Which recovery step is required before the operator attempts to rejoin the host?
+options:
+- id: a
+  text: Stop Vault, delete the removed node's old Raft data directory, and restart it.
+- id: b
+  text: Restore the old directory over the active leader's Raft path.
+- id: c
+  text: Keep Vault running and change only the node_id to a new value.
+- id: d
+  text: Rejoin the host as a non-voter so its existing data is accepted.
+answer:
+- a
+explanation:
+  correct: After a peer is removed, HashiCorp documents stopping Vault and deleting that node's existing Raft data
+    before restarting it to rejoin. The deletion must target only the removed host's local directory.
+  wrong:
+    b: The leader's data directory is authoritative cluster state. Replacing it with a removed peer's local copy
+      risks data loss and is not the documented rejoin process.
+    c: Changing an identifier does not clear the old cluster state. The removed server's Raft data must be cleared
+      before it joins again.
+    d: Non-voting membership is an Enterprise read-scaling option, not a way to bypass stale local Raft state after
+      removal.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/integrated-storage
+  title: Integrated Storage (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - delete any existing Raft data on the removed node before adding it back
+  - Integrated Storage is bootstrapped during the initialization process
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

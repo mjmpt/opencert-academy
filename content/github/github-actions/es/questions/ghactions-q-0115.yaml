@@ -1,0 +1,27 @@
+id: ghactions-q-0115
+exam: github-actions
+lang: es
+scenario: La política de una empresa permite únicamente fuentes de acciones revisadas. Un flujo de trabajo hace
+  referencia a una acción de terceros mediante una etiqueta de lanzamiento mutable, y la organización quiere que
+  la revisión de código permitida permanezca estable entre revisiones.
+question: ¿Qué cambio aborda mejor ese requisito y conserva la política de lista de permitidos?
+options:
+- id: a
+  text: Fijar la acción aprobada a su SHA completo de commit revisado y mantener su fuente entre las permitidas.
+- id: b
+  text: Permitir todas las acciones de Marketplace y luego confiar en el nombre de la etiqueta para identificar
+    la versión.
+- id: c
+  text: Copiar el nombre de la acción en el resumen del flujo de trabajo para que los revisores puedan encontrarlo
+    más tarde.
+- id: d
+  text: Permitir cualquier acción publicada por un propietario con una insignia de verificación.
+explanation:
+  correct: Un SHA completo fija la referencia del flujo de trabajo a una revisión específica. La fuente aún debe
+    cumplir la política vigente y el proceso de revisión.
+  wrong:
+    b: Una etiqueta mutable puede apuntar más adelante a código diferente, y permitir todas las acciones elimina
+      la restricción de fuentes.
+    c: Un resumen documenta una ejecución, pero no restringe la referencia de la dependencia ni las fuentes permitidas.
+    d: La verificación del editor es una señal de identidad, no una garantía de que se haya revisado cada revisión
+      de una acción ni de que deba permitirse.

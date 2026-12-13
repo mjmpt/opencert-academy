@@ -1,0 +1,45 @@
+id: psmi-q-0083
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A housing cooperative collects requests for a resident portal. The Product Owner wants to keep work visible
+  and connect it to the current product goal.
+question: Which approach best fits Scrum?
+options:
+- id: a
+  text: Keep separate department lists and let each department assign its own priority.
+- id: b
+  text: Maintain one emergent, ordered Product Backlog as the source of Scrum Team work.
+- id: c
+  text: Ask the Scrum Master to approve every request before adding it.
+- id: d
+  text: Freeze the list at the start of the quarter so stakeholders can rely on it.
+answer:
+- b
+explanation:
+  correct: Scrum uses one emergent, ordered Product Backlog as the single source of work undertaken by the Scrum
+    Team, supporting visibility and alignment with the Product Goal.
+  wrong:
+    a: Separate department priority lists fragment the source of work and leave ordering unclear across the team.
+    c: The Scrum Master helps the team use Scrum but does not approve each request for the Product Owner.
+    d: A frozen quarterly list conflicts with an emergent backlog that is updated as needs and learning change.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The single source of work
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

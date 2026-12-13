@@ -1,0 +1,48 @@
+id: cca-q-0045
+exam: cilium-cca
+objective_ids:
+- cilium-cca-installation-configuration-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team installs Cilium in a generic Linux Kubernetes cluster.
+question: Which prerequisite is explicitly listed in the generic installation guide?
+options:
+- id: a
+  text: The cluster must use Windows worker nodes
+- id: b
+  text: The cluster must disable the Kubernetes API
+- id: c
+  text: The cluster must already run an external etcd datastore
+- id: d
+  text: The Linux kernel must be version 5.10 or newer
+answer:
+- d
+explanation:
+  correct: The generic installation guide lists Linux kernel 5.10 or later. Check distribution-specific equivalents
+    in the system requirements before ruling out a distribution with backported features.
+  wrong:
+    a: The generic guide calls for Linux nodes. Windows workers cannot meet its Linux kernel requirement.
+    b: The agent needs the Kubernetes API to learn about workloads and networking resources.
+    c: The generic installation uses Kubernetes custom resources for storage, so a separate etcd cluster is unnecessary.
+sources:
+- url: https://docs.cilium.io/en/stable/installation/k8s-install-helm/
+  title: Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - Linux kernel >= 5.10
+- url: https://docs.cilium.io/en/stable/operations/system_requirements/
+  title: Cilium system requirements
+  checked: '2026-12-13'
+  expect:
+  - RHEL 8.10
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

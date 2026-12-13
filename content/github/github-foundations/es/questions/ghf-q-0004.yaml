@@ -1,0 +1,26 @@
+id: ghf-q-0004
+exam: github-foundations
+lang: es
+scenario: Un ingeniero registra una confirmación local, pero un revisor no encuentra el cambio propuesto en el proyecto
+  alojado del equipo.
+question: ¿Qué afirmación explica mejor las funciones implicadas?
+options:
+- id: a
+  text: GitHub registra automáticamente cada confirmación local, mientras que Git solo muestra archivos alojados.
+- id: b
+  text: GitHub es el sistema de control de versiones, mientras que Git es su interfaz de solicitudes de incorporación
+    de cambios.
+- id: c
+  text: Git crea el historial local y un push comparte las confirmaciones con un repositorio remoto alojado en GitHub.
+- id: d
+  text: Una confirmación crea una solicitud de incorporación de cambios y GitHub la integra sin una rama remota.
+explanation:
+  correct: Git registra la confirmación localmente. Un push transfiere las confirmaciones a un repositorio remoto
+    que GitHub puede alojar.
+  wrong:
+    a: Una confirmación local no se envía automáticamente a GitHub. Git administra el historial local y las operaciones
+      de intercambio.
+    b: Git es el sistema de control de versiones. GitHub es una plataforma que aloja repositorios de Git y ofrece
+      herramientas de colaboración.
+    d: Una confirmación no crea una solicitud de incorporación de cambios. Una solicitud de incorporación de cambios
+      es una propuesta en GitHub para revisar e integrar cambios de una rama.

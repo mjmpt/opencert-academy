@@ -1,0 +1,44 @@
+id: gcd-q-0016
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization registers an external Kubernetes cluster in a fleet.
+question: Which component supports its management connectivity to Google Cloud?
+options:
+- id: a
+  text: A Connect Agent installed on the external cluster.
+- id: b
+  text: A Cloud NAT gateway that carries all workload traffic through the fleet host project.
+- id: c
+  text: A VM instance group that replaces the external control plane.
+- id: d
+  text: A Cloud Run revision attached to each Kubernetes namespace.
+answer:
+- a
+explanation:
+  correct: Google Cloud documents the Connect Agent for establishing control-plane connectivity when an external
+    cluster joins a fleet. It does not imply application traffic transits the host project.
+  wrong:
+    b: Cloud NAT is a networking option, not the fleet registration connectivity component.
+    c: A managed instance group manages VM instances. Fleet registration leaves the external control plane in place.
+    d: Cloud Run revisions do not establish Kubernetes fleet membership.
+sources:
+- url: https://docs.cloud.google.com/kubernetes-engine/docs/fleets-overview
+  title: Fleet management overview
+  checked: '2026-12-13'
+  expect:
+  - a logical grouping of Kubernetes clusters and other resources
+  - Connect Agent
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

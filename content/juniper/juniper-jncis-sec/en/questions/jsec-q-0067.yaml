@@ -1,0 +1,46 @@
+id: jsec-q-0067
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A change reviewer needs a read-only summary of which node is primary for each redundancy group and whether
+  failovers occurred.
+question: Which operational command should the reviewer run first?
+options:
+- id: a
+  text: show chassis cluster control-plane statistics
+- id: b
+  text: show chassis cluster data-plane statistics
+- id: c
+  text: show chassis cluster interfaces
+- id: d
+  text: show chassis cluster status
+answer:
+- d
+explanation:
+  correct: The status command reports node roles, redundancy-group status, and failover information.
+  wrong:
+    a: Control-plane statistics show heartbeat and related counters, not the concise role summary requested.
+    b: Data-plane statistics report synchronized-object counters such as RTOs, not the role summary.
+    c: Interface output helps inspect cluster links and monitored interfaces, but it is not the primary role and
+      failover summary.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/topic-map/security-chassis-cluster-verification.html
+  title: Configure Chassis Cluster and Verification (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - Verify the chassis cluster status
+  - failover status
+  - and redundancy group information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

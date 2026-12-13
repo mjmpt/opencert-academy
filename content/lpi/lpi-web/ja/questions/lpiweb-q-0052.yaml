@@ -1,0 +1,20 @@
+id: lpiweb-q-0052
+exam: lpi-web
+lang: ja
+scenario: 管理者はプロジェクトディレクトリにreport.jsという名前のファイルを用意しており、インストール済みのNode.jsランタイムを使って実行する必要があります。
+question: プロジェクトディレクトリからそのファイルを実行するコマンドはどれですか？
+options:
+- id: a
+  text: npm install report.js
+- id: b
+  text: node report.js
+- id: c
+  text: npm init report.js
+- id: d
+  text: node install report.js
+explanation:
+  correct: node実行ファイルは、引数としてパスを指定するとJavaScriptファイルを実行します。
+  wrong:
+    a: npm installはパッケージをインストールするもので、アプリケーションのエントリポイントとしてJavaScriptファイルを実行するものではありません。
+    c: npm initはパッケージのメタデータを初期化するか、指定されたイニシャライザーを呼び出します。
+    d: Node.jsでこのJavaScriptファイルを起動するために必要なコマンドはinstallではありません。

@@ -1,0 +1,43 @@
+id: ghf-q-0077
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator is replacing a phone used for TOTP and still has access to the old phone.
+question: What is the safest sequence?
+options:
+- id: a
+  text: Delete the old app, then begin recovery if the new phone fails
+- id: b
+  text: Copy recovery codes into a public repository for team access
+- id: c
+  text: Disable 2FA until the new phone is configured
+- id: d
+  text: Enroll and test the new method, verify recovery access, then retire the old method
+answer:
+- d
+explanation:
+  correct: Test the replacement and confirm recovery while the old factor still works.
+  wrong:
+    a: Deleting the working method first creates lockout risk.
+    b: Recovery codes are sensitive credentials and must not be public.
+    c: Disabling protection is unnecessary and may affect organization access.
+sources:
+- url: https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa
+  title: Securing your account with two-factor authentication (2FA) (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can set up a variety of recovery methods to access your account if you lose your two-factor authentication
+    credentials.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

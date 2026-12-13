@@ -1,0 +1,20 @@
+id: ckad-q-0072
+exam: ckad
+lang: zh-hans
+scenario: 带有正确 Host 标头的请求匹配了一条 Ingress 规则，但控制器返回上游错误。该 Ingress 指向端口为 8080 的 Service `orders`。
+question: 接下来检查哪一项最有助于隔离后端连接问题？
+options:
+- id: a
+  text: 使用相同的 Service 后端再创建一条 host 规则。
+- id: b
+  text: 不检查控制器就将 Ingress 路径改为 ImplementationSpecific。
+- id: c
+  text: 检查 Service 端口映射，以及它是否有就绪的端点。
+- id: d
+  text: 将 Service 后端替换为当前 Pod IP。
+explanation:
+  correct: 确认 host 和 path 匹配后，应验证指定的 Service 是否公开了端口 8080，并将流量路由到就绪的端点。
+  wrong:
+    a: 重复的 host 规则无法修复 Service 映射或端点健康状况。
+    b: 更改路径解释方式与已匹配路由的上游故障无关。
+    d: Ingress 后端引用 Service。Pod 变化时，Service 会提供稳定的寻址方式。

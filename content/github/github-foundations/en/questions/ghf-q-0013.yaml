@@ -1,0 +1,42 @@
+id: ghf-q-0013
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer has a small deployment-script change that is not ready to affect the repository default branch.
+question: Which first workflow action creates an isolated place for the proposed change?
+options:
+- id: a
+  text: Create a descriptive branch
+- id: b
+  text: Merge directly to the default branch
+- id: c
+  text: Delete the default branch
+- id: d
+  text: Open a discussion without a branch
+answer:
+- a
+explanation:
+  correct: GitHub Flow starts by creating a branch, which provides a separate place for proposed work.
+  wrong:
+    b: That immediately changes the default branch and bypasses the intended isolation.
+    c: The default branch is not removed to begin a work item.
+    d: A discussion can exchange ideas but does not create an isolated code change.
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-flow
+  title: GitHub flow
+  checked: '2026-12-13'
+  expect:
+  - By creating a branch, you create a space to work without affecting the default branch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

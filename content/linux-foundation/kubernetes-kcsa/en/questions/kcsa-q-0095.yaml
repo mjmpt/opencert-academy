@@ -1,0 +1,44 @@
+id: kcsa-q-0095
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment identity can create RoleBindings. The team says the permission is needed so its automation
+  can attach approved application roles.
+question: What is the central escalation concern with granting this permission?
+options:
+- id: a
+  text: The identity may bind a role with rights it should not be able to grant.
+- id: b
+  text: The permission forces all Pods in the namespace to run as root.
+- id: c
+  text: The permission disables authentication on the API server.
+- id: d
+  text: RoleBindings can only attach roles that contain no permissions.
+answer:
+- a
+explanation:
+  correct: The bind capability can bypass built-in safeguards by allowing a subject to attach roles with rights
+    it does not already possess.
+  wrong:
+    b: RBAC binding does not directly set a container's Linux user identity.
+    c: Binding permissions do not disable API server authentication.
+    d: A RoleBinding attaches a Role or ClusterRole and can grant its listed permissions within the binding scope.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: Role Based Access Control Good Practices
+  checked: '2026-12-13'
+  expect:
+  - Avoid providing wildcard permissions when possible
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

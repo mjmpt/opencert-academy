@@ -1,0 +1,21 @@
+id: ghactions-q-0083
+exam: github-actions
+lang: es
+scenario: Una organización quiere que los trabajos hospedados accedan a un servicio privado dentro de una red virtual de Azure,
+  sin requerir tráfico saliente público fijo.
+question: ¿Qué diseño coincide con la capacidad documentada de GitHub?
+options:
+- id: a
+  text: Configurar redes privadas de Azure para ejecutores de mayor tamaño aptos y conectar el grupo de ejecutores a la VNET
+- id: b
+  text: Permitir todos los rangos públicos de Actions en la subred privada
+- id: c
+  text: Configurar una IP pública estática en un ejecutor macOS de mayor tamaño
+- id: d
+  text: Agregar una regla de firewall entrante desde el servicio privado a GitHub
+explanation:
+  correct: Correcto. Los ejecutores de mayor tamaño aptos pueden conectarse a recursos de una VNET de Azure configurada.
+  wrong:
+    b: Los rangos públicos amplios no crean conectividad con una VNET privada.
+    c: Los ejecutores macOS de mayor tamaño no admiten IP estáticas.
+    d: Esto invierte la dirección de la conexión; el trabajo debe iniciar el acceso al servicio.

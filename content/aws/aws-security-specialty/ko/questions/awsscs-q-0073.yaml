@@ -1,0 +1,21 @@
+id: awsscs-q-0073
+exam: aws-security-specialty
+lang: ko
+scenario: 풀 리퀘스트에 조직에서 요구하는 암호화 속성이 없는 스토리지 리소스를 포함한 CloudFormation 템플릿이 추가됩니다. 팀은 배포 전에 작성자가 실패를 확인하기를 원하며, CI
+  파이프라인에서 정책 검사를 실행할 수 있습니다.
+question: 팀이 조기 피드백을 위해 추가해야 하는 제어는 무엇입니까?
+options:
+- id: a
+  text: 리소스가 생성된 후 이를 평가하는 AWS Config 규칙
+- id: b
+  text: 자동화된 빌드의 CloudFormation Guard 검증 단계
+- id: c
+  text: 스택 작업이 완료된 후에만 구성되는 CloudFormation Hook
+- id: d
+  text: 템플릿에 암호화를 삽입하는 서비스 제어 정책
+explanation:
+  correct: Guard는 JSON 또는 YAML 구성을 정책 규칙과 비교해 평가하며, 배포 전에 자동화된 빌드에서 실행할 수 있습니다.
+  wrong:
+    a: AWS Config는 배포 후 기록된 리소스 구성을 평가하므로, 요청된 배포 전 작성자 피드백을 제공하지 않습니다.
+    c: Hook은 구성된 CloudFormation 작업을 허용하기 전에 평가하지만, 명시된 요구 사항은 팀의 빌드 파이프라인에서 템플릿을 검사하는 것입니다.
+    d: SCP는 보안 주체가 API를 호출할 수 있는지 제어합니다. 제출된 템플릿의 속성을 편집하거나 삽입하지는 않습니다.

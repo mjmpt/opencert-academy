@@ -1,0 +1,20 @@
+id: ica-q-0019
+exam: istio-ica
+lang: zh-hans
+scenario: 某运维团队使用 Helm 安装了 Istio，正在准备金丝雀发布。一名审核人员发现，运行手册中只有一个新的 `istioctl install` 命令，没有记录 Helm 发布名称或值。
+question: 在变更窗口开始前，最重要的修正是什么？
+options:
+- id: a
+  text: 移除当前的 Helm 发布，使新安装从空命名空间开始。
+- id: b
+  text: 使用 `helm template`，并假设它按与 Helm 相同的顺序应用资源。
+- id: c
+  text: 保留 Helm 管理的工作流，检查当前发布和配置值，并遵循特定版本的 Helm 升级指南。
+- id: d
+  text: 省略自定义值，这样 chart 就会自动选择之前的设置。
+explanation:
+  correct: 团队应根据安装方式选择升级流程，保留发布标识和配置，并使用目标版本对应的文档化 Helm 路径。
+  wrong:
+    a: 在了解当前安装情况之前移除发布可能造成中断，也无法保留金丝雀或回滚计划。
+    b: Helm 文档说明，与 Helm 安装相比，渲染后的清单在资源应用顺序和环境特定注意事项方面可能有所不同。
+    d: 省略值可能改变行为，因为在新命令中，不能保证会从先前状态推断出该发布的自定义设置。

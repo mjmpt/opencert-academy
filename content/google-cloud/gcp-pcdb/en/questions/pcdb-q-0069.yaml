@@ -1,0 +1,44 @@
+id: pcdb-q-0069
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Spanner deployment must remain available across a regional disruption and serve applications in multiple
+  geographic locations.
+question: What should drive the instance configuration choice?
+options:
+- id: a
+  text: The number of application databases, without considering their location.
+- id: b
+  text: The option with the most regions, regardless of residency constraints.
+- id: c
+  text: The documented placement options, location requirements, latency needs, and tested workload.
+- id: d
+  text: The current average CPU only.
+answer:
+- c
+explanation:
+  correct: Spanner instance configuration determines resource placement; location, availability, latency, and residency
+    requirements guide selection.
+  wrong:
+    a: Database count alone does not determine the required placement topology.
+    b: More locations can conflict with residency constraints and can change latency and cost.
+    d: Average CPU is insufficient to choose placement or satisfy regional availability needs.
+sources:
+- url: https://docs.cloud.google.com/spanner/docs/instance-configurations
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - instance configurations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

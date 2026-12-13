@@ -1,0 +1,27 @@
+id: ghactions-q-0116
+exam: github-actions
+lang: pt-br
+scenario: Um fluxo de trabalho de um repositório falha porque uma ação está bloqueada pela política de ações selecionadas
+  da organização. A ação é necessária para um fluxo de trabalho de implantação, e a equipe de segurança ainda não
+  revisou o código-fonte dela.
+question: O que a equipe de plataforma deve fazer primeiro?
+options:
+- id: a
+  text: Desativar a política da organização até que todos os fluxos de trabalho dos repositórios sejam aprovados.
+- id: b
+  text: Adicionar um curinga para todas as ações de cada fabricante usado pelo repositório.
+- id: c
+  text: Conceder ao fluxo de trabalho um token com permissões mais amplas para contornar a falha da política.
+- id: d
+  text: Revisar o código-fonte e a revisão exatos da ação e, em seguida, solicitar uma exceção de escopo restrito,
+    se aprovada.
+explanation:
+  correct: A equipe deve primeiro estabelecer confiança na dependência exata. Se aprovada, pode adicionar a menor
+    exceção de política necessária e documentar a responsabilidade.
+  wrong:
+    a: Desativar a política remove o controle de todos os fluxos de trabalho afetados, em vez de resolver a decisão
+      sobre essa dependência.
+    b: Um curinga amplo para fabricantes pode permitir ações sem relação com a necessidade e compromete o objetivo
+      de uma política que seleciona fontes específicas.
+    c: As permissões do token controlam o acesso à API e não resolvem uma política de elegibilidade de ações; permissões
+      mais amplas também aumentam o impacto.

@@ -1,0 +1,45 @@
+id: cba-q-0026
+exam: cba
+objective_ids:
+- cba-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment command supplies --config app-config.production.yaml, and the team expects shared app settings
+  from app-config.yaml to remain active.
+question: What should the deployment configuration do?
+options:
+- id: a
+  text: Set BACKSTAGE_ENV to production and omit all file flags.
+- id: b
+  text: Pass both app-config.yaml and app-config.production.yaml explicitly.
+- id: c
+  text: Keep only the production file because default files always load first.
+- id: d
+  text: Copy every shared setting into the production file to avoid file merging.
+answer:
+- b
+explanation:
+  correct: When config flags are supplied, they select the files to load. Include the base file explicitly when
+    the deployment needs its values.
+  wrong:
+    a: BACKSTAGE_ENV can select environment-based files, but that does not make the stated config flag include the
+      base file.
+    c: Supplying config flags replaces the default selection, so the base file is not implicitly added.
+    d: Duplicating shared settings makes the overlay harder to maintain and is unnecessary when both files are selected.
+sources:
+- url: https://backstage.io/docs/conf/
+  title: Static Configuration in Backstage
+  checked: '2026-12-13'
+  expect:
+  - --config
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

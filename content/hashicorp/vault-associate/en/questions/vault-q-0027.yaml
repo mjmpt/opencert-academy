@@ -1,0 +1,45 @@
+id: vault-q-0027
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A capability check confirms `read` for the application token and path. The application's request to enumerate
+  that location fails.
+question: What is the best interpretation of these results?
+options:
+- id: a
+  text: The check confirms read for that token and path, but list is a separate capability and must be checked.
+- id: b
+  text: The application must be using an expired token because read and list are identical.
+- id: c
+  text: The path is necessarily wrong because a capability check succeeded.
+- id: d
+  text: The policy should grant wildcard capabilities across all mounts.
+answer:
+- a
+explanation:
+  correct: A read result does not imply list. Check the exact list endpoint and effective capability before changing
+    scope. The token can be valid, the path can be correct, and a global wildcard is not justified.
+  wrong:
+    b: Read and list are not identical, so a read result does not establish list access or token expiry.
+    c: The check confirms read for that token and path; the list operation can still be denied.
+    d: A global wildcard is far broader than the one missing operation. Check list on the exact endpoint.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/capabilities
+  title: token capabilities command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault token capabilities
+  - capabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

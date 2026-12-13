@@ -1,0 +1,45 @@
+id: cks-q-0021
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a credential review, an operator discovers a manually created Secret containing a ServiceAccount
+  token used by a Pod on Kubernetes v1.37. The application runs inside the cluster and only needs its own API identity.
+question: Which migration approach best follows current Kubernetes credential guidance?
+options:
+- id: a
+  text: Keep the Secret and copy its token into the container image for stable access.
+- id: b
+  text: Replace the Secret with a ClusterRoleBinding that includes all API verbs.
+- id: c
+  text: Delete the ServiceAccount and let each Pod create its own token Secret.
+- id: d
+  text: Use the Pod's projected, automatically managed ServiceAccount token and remove the obsolete Secret path.
+answer:
+- d
+explanation:
+  correct: Kubernetes obtains short-lived Pod credentials through TokenRequest and mounts them using a projected
+    volume. Removing the old Secret path avoids continued use of a static credential.
+  wrong:
+    a: An image is an unsafe place for a persistent bearer token, and this retains the legacy credential.
+    b: A binding changes authorization, not token lifecycle, and granting all verbs violates least privilege.
+    c: Pods do not independently create an appropriate per-Pod token Secret through this procedure; deleting the
+      account would also disrupt the workload identity.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/
+  title: Managing Service Accounts (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - using TokenRequest to obtain short-lived API access tokens is recommended instead
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

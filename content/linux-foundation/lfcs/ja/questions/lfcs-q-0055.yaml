@@ -1,0 +1,20 @@
+id: lfcs-q-0055
+exam: lfcs
+lang: ja
+scenario: 技術者は、/dev/vdcが承認済み変更で新たに接続された未使用ディスクであることを確認しました。ホスト標準ではext4が求められています。
+question: そのデバイスに必要なファイルシステムを作成するコマンドはどれですか？
+options:
+- id: a
+  text: sudo mount -t ext4 /dev/vdc /srv/data
+- id: b
+  text: sudo mkfs.ext4 /dev/vdc
+- id: c
+  text: sudo fsck -A /dev/vdc
+- id: d
+  text: sudo blkid /dev/vdc
+explanation:
+  correct: mkfs.ext4は、確認済みの対象デバイス上でext4ファイルシステム作成ツールを実行します。
+  wrong:
+    a: mountは既存のファイルシステムをディレクトリに接続します。ファイルシステム構造は作成しません。
+    c: fsckはファイルシステムを検査するコマンドであり、フォーマット用のユーティリティではありません。-Aオプションもext4の作成を指示するものではありません。
+    d: blkidは、デバイスをフォーマットせずに、認識されたブロックデバイスの属性とシグネチャを報告します。

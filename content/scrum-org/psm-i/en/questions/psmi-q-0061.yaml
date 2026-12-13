@@ -1,0 +1,47 @@
+id: psmi-q-0061
+exam: psm-i
+objective_ids:
+- psmi-people-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After a retrospective, the team agrees its review format excludes quieter participants.
+question: Who should decide how to improve the format?
+options:
+- id: a
+  text: The Product Owner should decide because the Review concerns the product.
+- id: b
+  text: The Scrum Master should select a standard format for all future reviews.
+- id: c
+  text: The Scrum Team should inspect the issue and choose an improvement to try.
+- id: d
+  text: The loudest stakeholder should determine the process.
+answer:
+- c
+explanation:
+  correct: The Scrum Team can inspect how the format affects participation and choose an improvement to try.
+  wrong:
+    a: The Review's product focus does not make the Product Owner the decision maker for the team's process improvement.
+    b: Imposing one format bypasses the team's inspection and adaptation.
+    d: Stakeholder influence does not give one person authority over the Scrum Team's process.
+sources:
+- url: https://www.scrum.org/pathway/scrum-master/developing-people-and-teams/facilitating
+  title: 'Scrum Master Learning Path: Facilitation'
+  checked: '2026-12-13'
+  expect:
+  - facilitation principles
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Sprint Review is a working session
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

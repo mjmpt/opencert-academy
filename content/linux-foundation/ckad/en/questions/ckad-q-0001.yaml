@@ -1,0 +1,42 @@
+id: ckad-q-0001
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A build passed in staging. Production must run the same bytes, and the release tag can be reassigned.
+question: Which image reference best preserves the tested artifact identity?
+options:
+- id: a
+  text: A new build from the same source commit
+- id: b
+  text: The latest tag in the same repository
+- id: c
+  text: A branch name passed as the image value
+- id: d
+  text: A digest reference recorded from the staging registry
+answer:
+- d
+explanation:
+  correct: A digest identifies the image content that passed staging. Promotion can retain that exact artifact.
+  wrong:
+    a: Rebuilding can produce different bytes even from the same source.
+    b: The latest tag can move
+    c: A branch name is not an image identity
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A container image represents binary data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

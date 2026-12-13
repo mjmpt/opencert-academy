@@ -1,0 +1,20 @@
+id: awsdeng-q-0065
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某安全工程师正在审查数据湖使用的客户管理 KMS 密钥。团队希望了解哪种策略是控制该密钥使用权限的主要资源级机制。
+question: 工程师应首先检查哪种策略？
+options:
+- id: a
+  text: 附加到查询用户的 IAM 权限边界。
+- id: b
+  text: 附加到该密钥的 KMS 密钥策略。
+- id: c
+  text: 数据前缀的 S3 生命周期配置。
+- id: d
+  text: Lake Formation 行筛选器表达式。
+explanation:
+  correct: KMS 密钥策略是控制 KMS 密钥访问权限的主要方式。IAM 策略和授权也可能参与授权过程。
+  wrong:
+    a: 权限边界可以限制 IAM 身份的权限，但它不是密钥的主要资源策略。
+    c: S3 生命周期规则用于管理对象保留操作，而不是 KMS 密钥授权。
+    d: 行筛选器控制查询返回哪些行，不控制使用 KMS 密钥的权限。

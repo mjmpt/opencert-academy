@@ -1,0 +1,28 @@
+id: awsscs-q-0041
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa gerencia o acesso da força de trabalho a oito contas da AWS por meio de grupos corporativos. Um funcionário
+  muda de equipe, mas usuários locais do IAM permanecem em várias contas. O arquiteto de segurança quer um único lugar para
+  atribuir acesso às contas da AWS por função profissional.
+question: Qual projeto atende melhor a esse requisito?
+options:
+- id: a
+  text: Crie um usuário do IAM para cada funcionário em cada conta e copie a associação a grupos para grupos locais do IAM.
+- id: b
+  text: Use uma instância organizacional do IAM Identity Center com conjuntos de permissões atribuídos a grupos da força de
+    trabalho e a contas selecionadas.
+- id: c
+  text: Crie um usuário compartilhado do IAM por função profissional e distribua a senha pelo diretório corporativo.
+- id: d
+  text: Armazene a chave de acesso de cada funcionário no provedor de identidade corporativo e permita que os usuários selecionem
+    um número de conta.
+explanation:
+  correct: Uma instância organizacional pode atribuir centralmente conjuntos de permissões a usuários ou grupos em várias
+    contas da AWS. Isso oferece um caminho gerenciado de acesso para a força de trabalho e reduz identidades duplicadas locais
+    às contas.
+  wrong:
+    a: Replicar usuários e grupos do IAM em cada conta mantém o ciclo de vida inconsistente que o projeto pretende eliminar.
+    c: Identidades compartilhadas ocultam qual pessoa realizou uma ação e fazem com que a revogação afete todos os usuários
+      da credencial compartilhada.
+    d: Um provedor de identidade deve autenticar a força de trabalho, não atuar como repositório de chaves de acesso da AWS
+      de longa duração.

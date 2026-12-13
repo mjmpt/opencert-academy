@@ -1,0 +1,20 @@
+id: pmp-q-0033
+exam: pmp
+lang: pl
+scenario: Kierownik projektu sporządza mapę interesariuszy, wpisując wyłącznie nazwy organizacji. W każdym warsztacie uczestniczą młodsi pracownicy, ale nie pojawiają się osoby uprawnione do zatwierdzania decyzji.
+question: Na czym polega wada?
+options:
+- id: a
+  text: Na mapie uwzględniono zbyt wiele organizacji
+- id: b
+  text: Warsztaty odbywają się zbyt często
+- id: c
+  text: Z interesariuszami z natury nie da się nawiązać współpracy
+- id: d
+  text: Na mapie brakuje imiennie wskazanych osób, ich ról, potrzeb i uprawnień decyzyjnych
+explanation:
+  correct: Zaangażowanie wymaga wskazania osób odpowiedzialnych, a nie samych nazw organizacji. Udział młodszych pracowników bez upoważnienia marnuje czas obu stron.
+  wrong:
+    a: Czterdzieści organizacji może być właściwą liczbą, jeśli zaangażowane są wskazane z imienia i nazwiska osoby.
+    b: Częstotliwość ma mniejsze znaczenie niż zaangażowanie właściwych osób.
+    c: Ludzie angażują się, gdy zwraca się do nich z uwzględnieniem ich rzeczywistej roli i potrzeb.

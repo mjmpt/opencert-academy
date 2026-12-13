@@ -1,0 +1,20 @@
+id: awsdop-q-0028
+exam: aws-devops-pro
+lang: ja
+scenario: 運用責任者は、AWS リソースの構成をルールに照らして継続的に評価し、準拠していない設定を特定する必要があります。
+question: この継続的な評価に最も適したサービスはどれですか？
+options:
+- id: a
+  text: AWS Config
+- id: b
+  text: AWS SAM
+- id: c
+  text: CloudFormation 変更セット
+- id: d
+  text: AWS CDK
+explanation:
+  correct: AWS Config はリソース構成とコンプライアンスを評価します。インフラストラクチャの作成やデプロイではなく、継続的な評価に対応します。
+  wrong:
+    b: SAM はサーバーレスアプリケーションのモデリングとデプロイをサポートするもので、一般的なコンプライアンス評価には対応しません。
+    c: 変更セットは提案されたスタック更新をプレビューするもので、継続的なコンプライアンス監視ではありません。
+    d: CDK はインフラストラクチャを作成するフレームワークで、CloudFormation テンプレートを合成します。

@@ -1,0 +1,46 @@
+id: gcd-q-0043
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Cloud Run service splits traffic across two revisions. Each revision has its own maximum instance setting.
+  During a rollout, total service instances exceed either revision’s configured maximum.
+question: Which explanation should the operator check first?
+options:
+- id: a
+  text: The service-level maximum is automatically doubled when a rollout starts.
+- id: b
+  text: The maximum applies independently to each revision, so aggregate instances across revisions can exceed one
+    revision’s limit.
+- id: c
+  text: Minimum instances are counted as maximum instances during a traffic split.
+- id: d
+  text: Cloud Run has ignored the limits and the operator should delete one revision immediately.
+answer:
+- b
+explanation:
+  correct: A per-revision maximum limits each revision separately, so the sum of instances across revisions can
+    exceed either individual limit.
+  wrong:
+    a: The scenario describes per-revision maximums, not an automatically doubled service-level maximum during rollout.
+    c: Minimum instances concern baseline capacity and do not become maximum instances during a traffic split.
+    d: Exceeding one revision’s limit in aggregate is consistent with independent per-revision limits and does not
+      by itself show they were ignored.
+sources:
+- url: https://docs.cloud.google.com/run/docs/about-instance-autoscaling
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - About instance autoscaling in Cloud Run services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

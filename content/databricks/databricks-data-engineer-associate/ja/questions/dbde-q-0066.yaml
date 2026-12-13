@@ -1,0 +1,20 @@
+id: dbde-q-0066
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: 本番デプロイでは、1回限りの管理された検証のために明示的なウェアハウスIDが必要です。ターゲットマッピングにはすでに warehouse_id が設定されています。
+question: どのコマンド値が優先されますか？
+options:
+- id: a
+  text: databricks.yml のトップレベルのデフォルト値
+- id: b
+  text: ターゲット変数マッピング
+- id: c
+  text: variable-overrides.json の値
+- id: d
+  text: bundle コマンドに指定された --var の値
+explanation:
+  correct: bundle コマンドで明示的に指定した --var の値は、環境変数、オーバーライドファイル、ターゲットマッピング、デフォルト値より優先されます。
+  wrong:
+    a: より優先度の高い値が指定されていない場合は、トップレベルのデフォルト値が使用されます。
+    b: ターゲットマッピングは、コマンドに指定した明示的な --var より優先度が低くなります。
+    c: 変数オーバーライドファイルは、コマンドラインの --var 値より優先度が低くなります。

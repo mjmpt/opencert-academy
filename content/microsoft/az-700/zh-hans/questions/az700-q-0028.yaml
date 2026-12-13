@@ -1,0 +1,19 @@
+id: az700-q-0028
+exam: az-700
+lang: zh-hans
+scenario: 某组织希望其两个本地站点之间的流量通过 Microsoft 网络传输。
+question: 实施之前，设计团队应确定哪两项？
+options:
+- id: a
+  text: 在符合条件的 ExpressRoute 线路上启用 Global Reach
+- id: b
+  text: 为站点到站点路径配置 Azure 专用对等互连
+- id: c
+  text: 确认每条线路及其位置都支持预期的连接
+- id: d
+  text: 在两个客户边缘路由器上部署 FastPath
+explanation:
+  correct: Global Reach 通过本地站点各自的 ExpressRoute 线路连接这些站点。设计必须确认相关线路和位置支持所选连接方式。
+  wrong:
+    b: 专用对等互连通过网关将 Azure VNet 连接到本地路由。它不是用于连接客户站点的功能。
+    d: FastPath 不会部署在客户边缘路由器上，也不会连接客户站点。

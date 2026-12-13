@@ -1,0 +1,44 @@
+id: lpidev-q-0060
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A corporate reporting application needs an HTTPS route through the cluster's existing ingress proxy. Its
+  internal API Service already selects ready Pods, but the new routing object has no effect.
+question: Which dependency should the operator verify first?
+options:
+- id: a
+  text: That an Ingress controller is installed, healthy, and configured to handle the route.
+- id: b
+  text: That each backend Pod has a NodePort assigned by its ReplicaSet.
+- id: c
+  text: That the Service selector is changed to match the ingress controller Pods.
+- id: d
+  text: That the Deployment replaces the Service with a LoadBalancer object.
+answer:
+- a
+explanation:
+  correct: An Ingress resource describes HTTP routing, but a controller must implement that routing for it to have
+    effect.
+  wrong:
+    b: Backend Pods do not require individual NodePorts for an Ingress controller to route to a Service.
+    c: The Service should select application backends, not the ingress controller's own Pods.
+    d: A Deployment manages workload Pods and does not replace the Service or determine the cluster's ingress implementation.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Service (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Ingress
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

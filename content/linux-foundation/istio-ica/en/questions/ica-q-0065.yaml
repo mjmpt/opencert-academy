@@ -1,0 +1,45 @@
+id: ica-q-0065
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-troubleshooting-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team applies a VirtualService, but the analyzer reports that its referenced host is not present in the
+  mesh. The object is stored in Kubernetes, and no traffic change is visible.
+question: What should the operator check first?
+options:
+- id: a
+  text: The host name and namespace references in the VirtualService and related service resources.
+- id: b
+  text: The Envoy access log format on every workload in the cluster.
+- id: c
+  text: The CPU request configured for each Istiod container.
+- id: d
+  text: The TLS certificate expiration date on the public ingress gateway.
+answer:
+- a
+explanation:
+  correct: The reported missing host is a configuration relationship issue. Check the spelling, namespace, and corresponding
+    service before investigating unrelated runtime settings.
+  wrong:
+    b: Access logs may help explain an observed request, but the analyzer has already identified a missing configuration
+      reference.
+    c: Resource sizing does not resolve a VirtualService host that has no matching service in the mesh.
+    d: Gateway certificate validity affects TLS at the edge, not whether this route host resolves to a mesh service.
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/
+  title: Diagnose your Configuration with Istioctl Analyze (Istio)
+  checked: '2026-12-13'
+  expect:
+  - istioctl analyze is a diagnostic tool that can detect potential issues with your Istio configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

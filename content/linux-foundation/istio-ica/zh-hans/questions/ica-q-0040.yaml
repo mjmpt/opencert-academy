@@ -1,0 +1,20 @@
+id: ica-q-0040
+exam: istio-ica
+lang: zh-hans
+scenario: 运维团队使用 ServiceEntry 为外部数据库供应商登记主机名。API 接受了该对象，但网格应用发出的调用因连接超时而失败。代理配置列出了该服务及其 DNS 地址。
+question: 根据这些观察结果，哪项诊断结论最有依据？
+options:
+- id: a
+  text: 服务已登记并解析，因此团队应分别测试网络可达性和远程监听器。
+- id: b
+  text: 必须用 DestinationRule 替换 ServiceEntry，因为注册表条目无法描述外部主机。
+- id: c
+  text: 网格已自动为外部数据库创建了 Kubernetes Pod。
+- id: d
+  text: 超时证明网格控制平面拒绝了 ServiceEntry 配置。
+explanation:
+  correct: 代理中显示了该服务及其已解析的地址，这表明登记和名称解析均已完成。发生超时仍需检查路由、网络路径、防火墙和远程服务监听器。
+  wrong:
+    b: ServiceEntry 专门用于将外部服务添加到 Istio 注册表中。DestinationRule 可以添加策略，但不能替代服务登记。
+    c: 登记用于描述流量元数据；Istio 不会为外部数据库供应商配置 Pod。
+    d: 代理显示已登记的服务及其已解析的地址，这与配置被拒绝的情况不符。仅凭超时无法确定控制平面拒绝了配置。

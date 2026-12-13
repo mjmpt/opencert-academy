@@ -1,0 +1,46 @@
+id: pcpp1-q-0009
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A status publisher sends events through either an HTTP client or a local test recorder. The publisher
+  needs only a `send(event)` operation and must not expose the client's connection-management methods.
+question: Which design best keeps the publisher independent of the transport implementation?
+options:
+- id: a
+  text: Derive the publisher from the HTTP client and override its connection methods for the recorder.
+- id: b
+  text: Create a subclass for every transport and duplicate the publisher's event validation in each one.
+- id: c
+  text: Copy all public attributes from the selected client onto the publisher during initialization.
+- id: d
+  text: Store a sender object on the publisher and delegate `send(event)` to it.
+answer:
+- d
+explanation:
+  correct: The publisher uses a sender collaborator and depends on its narrow operation. An alternate recorder can
+    implement the same contract without making the publisher a kind of HTTP client.
+  wrong:
+    a: The publisher is not an HTTP client subtype. Inheriting its connection API creates coupling and does not
+      naturally model a recorder.
+    b: Validation belongs to the publisher's responsibility and should not be duplicated for each transport. A contained
+      sender can vary independently.
+    c: Copying a transport's interface hides the dependency and exposes methods the publisher does not own or need.
+sources:
+- url: https://docs.python.org/3/tutorial/classes.html
+  title: Classes (Python Tutorial)
+  checked: '2026-12-13'
+  expect:
+  - classes provide a means of bundling data and functionality together
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

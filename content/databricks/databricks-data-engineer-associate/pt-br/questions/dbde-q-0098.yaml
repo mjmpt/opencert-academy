@@ -1,0 +1,22 @@
+id: dbde-q-0098
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um analista consegue consultar uma tabela, mas relata que uma máscara ABAC não entra em vigor após uma mudança de
+  workspace. Agora, o job usa compute padrão em um runtime mais antigo.
+question: O que o administrador deve verificar primeiro?
+options:
+- id: a
+  text: Se o usuário tem BROWSE no catálogo pai.
+- id: b
+  text: Se a política foi convertida em uma instrução GRANT direta.
+- id: c
+  text: Se a tabela tem uma chave primária.
+- id: d
+  text: Se a configuração de compute atende aos requisitos documentados para políticas ABAC.
+explanation:
+  correct: As políticas de filtro de linhas e máscara de coluna ABAC exigem compute compatível, incluindo serverless ou configurações
+    compatíveis de runtime e modo de acesso.
+  wrong:
+    a: BROWSE afeta a descoberta de metadados e não determina se o compute pode avaliar uma máscara ABAC.
+    b: Uma máscara ABAC continua sendo uma restrição de política e não é convertida em uma concessão direta.
+    c: Uma chave primária não é o pré-requisito de compute para a avaliação de políticas ABAC.

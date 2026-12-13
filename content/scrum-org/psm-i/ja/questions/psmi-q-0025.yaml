@@ -1,0 +1,20 @@
+id: psmi-q-0025
+exam: psm-i
+lang: ja
+scenario: Developer は Sprint Goal に向けた進捗を検査し、翌日の計画について合意する必要があります。
+question: この目的に役立つイベントはどれですか？
+options:
+- id: a
+  text: Sprint Planning
+- id: b
+  text: Daily Scrum
+- id: c
+  text: Sprint Review
+- id: d
+  text: Sprint Retrospective
+explanation:
+  correct: Daily Scrum では、Developer が Sprint Goal に向けた進捗を検査し、翌日に向けて計画を適応できます。
+  wrong:
+    a: Sprint Planning では Sprint Goal を設定し、Sprint の作業を計画します。
+    c: Sprint Review では Sprint の成果を検査し、ステークホルダーと今後の適応について話し合います。
+    d: Sprint Retrospective では、品質と有効性を向上させる方法を特定します。

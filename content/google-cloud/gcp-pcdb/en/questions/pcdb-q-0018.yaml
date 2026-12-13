@@ -1,0 +1,44 @@
+id: pcdb-q-0018
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A database team confirms that application connections use TLS, but the audit finds that the application
+  account can modify unrelated schemas.
+question: Which change addresses the authorization finding?
+options:
+- id: a
+  text: Require a longer TLS certificate validity period.
+- id: b
+  text: Move the database to a subnet with a different CIDR.
+- id: c
+  text: Restrict the database user's grants to the required schema operations.
+- id: d
+  text: Enable a larger connection pool for the application.
+answer:
+- c
+explanation:
+  correct: SQL grants determine what the database identity can do after connecting, so the account should receive
+    only needed privileges.
+  wrong:
+    a: TLS protects the connection path and does not narrow SQL permissions.
+    b: A subnet change affects network addressing, not privileges already granted to the database user.
+    d: Pool size controls concurrent sessions and has no authorization effect.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/configure-ssl-instance
+  title: Configure SSL for Cloud SQL (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - SSL/TLS certificates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

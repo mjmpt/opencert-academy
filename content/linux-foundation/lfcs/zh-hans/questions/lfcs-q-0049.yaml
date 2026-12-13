@@ -1,0 +1,20 @@
+id: lfcs-q-0049
+exam: lfcs
+lang: zh-hans
+scenario: 一张维护工单批准向现有卷组添加一块空的 40 GiB 磁盘。管理员已确认其稳定设备 ID，并确认其中没有需要保留的数据。
+question: 将该设备添加到卷组之前，使用哪条命令将其初始化以供 LVM 使用？
+options:
+- id: a
+  text: vgcreate
+- id: b
+  text: mkfs.xfs
+- id: c
+  text: lvcreate
+- id: d
+  text: pvcreate
+explanation:
+  correct: pvcreate 会写入 LVM 物理卷元数据，使设备可以加入卷组。必须核实目标设备的身份，因为此操作会修改设备。
+  wrong:
+    a: vgcreate 使用物理卷创建新的卷组。题目要求先初始化已确认的磁盘。
+    b: mkfs.xfs 会在块设备上创建 XFS 文件系统，不会将其准备为 LVM 物理卷。
+    c: lvcreate 从现有卷组的空闲扩展块中分配逻辑卷。它不会将原始设备初始化为 PV。

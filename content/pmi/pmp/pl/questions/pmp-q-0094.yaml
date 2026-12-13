@@ -1,0 +1,16 @@
+id: pmp-q-0094
+exam: pmp
+lang: pl
+scenario: 'Pozostały dwie opcje realizacji: zbudować całą platformę i dopiero wtedy ją uruchomić albo wdrożyć ograniczoną wersję w jednym regionie. Dowody wartości są skąpe, a popyt niepewny.'
+question: 'Który mechanizm pomoże dokonać wyboru?'
+options:
+  - { id: a, text: 'Identify value components' }
+  - { id: b, text: 'Examine business value throughout' }
+  - { id: c, text: 'Evaluate delivery options to demonstrate value' }
+  - { id: d, text: 'Prioritise work based on value' }
+explanation:
+  correct: 'Wyraźnym mechanizmem jest ocena opcji realizacji pod kątem wykazania wartości. Ograniczony zakres pozwala szybciej sprawdzić wartość przy mniejszych kosztach już poniesionych.'
+  wrong:
+    a: 'Składniki określają wartość. Scenariusz dotyczy kształtu realizacji.'
+    b: 'Bieżąca analiza następuje po wyborze jednej z opcji.'
+    d: 'Priorytetyzacja porządkuje prace, a ocena opcji wybiera sposób realizacji.'

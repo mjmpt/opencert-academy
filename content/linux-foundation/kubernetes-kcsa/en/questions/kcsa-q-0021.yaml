@@ -1,0 +1,54 @@
+id: kcsa-q-0021
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After a sensitive ConfigMap is changed, incident responders need to identify
+  the principal, API operation, target resource, and outcome. The privacy team has
+  not approved storing complete object bodies in central logs.
+question: Which audit approach best supports the investigation while minimizing recorded
+  payload data?
+options:
+- id: a
+  text: Grant all responders cluster-admin so they can infer the caller from live
+    RBAC bindings.
+- id: b
+  text: Record metadata for the relevant resource and write verbs, then protect and
+    retain the audit destination.
+- id: c
+  text: Record every request and response body at the highest level in a broadly readable
+    log bucket.
+- id: d
+  text: Disable API auditing and rely on the current object value to identify the
+    change author.
+answer:
+- b
+explanation:
+  correct: Metadata auditing can capture identity, verb, resource, and outcome without
+    routinely recording the full object body. The destination still needs access controls
+    and retention.
+  wrong:
+    d: The current object does not preserve who made an earlier change. Disabling
+      audit removes useful request evidence.
+    c: Full bodies may contain secrets or personal data, and broad log access increases
+      exposure.
+    a: Current permissions do not prove who performed a past request. Cluster-admin
+      grants do not create an audit trail.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing
+  checked: '2026-12-13'
+  expect:
+  - Metadata
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

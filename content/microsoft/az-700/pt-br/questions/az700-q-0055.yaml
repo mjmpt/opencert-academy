@@ -1,0 +1,21 @@
+id: az700-q-0055
+exam: az-700
+lang: pt-br
+scenario: Um spoke de declarações precisa acessar pelo nome uma API HTTPS de um fornecedor. Sua rota já
+  aponta para o Azure Firewall.
+question: Qual tipo de regra representa melhor o requisito de destino?
+options:
+- id: a
+  text: Uma regra de rede para todas as portas TCP de saída
+- id: b
+  text: Uma regra de aplicativo para o FQDN aprovado e HTTPS
+- id: c
+  text: Uma regra NAT que traduza o endereço de origem do spoke
+- id: d
+  text: Uma regra DNS personalizada no Firewall Manager
+explanation:
+  correct: Uma regra de aplicativo expressa um protocolo de aplicativo compatível e um destino nomeado.
+  wrong:
+    a: Uma regra de rede abrangente é menos específica e não expressa um destino de aplicativo por FQDN.
+    c: As regras NAT traduzem endereços ou portas e não definem essa permissão de saída para um aplicativo.
+    d: O Firewall Manager gerencia políticas e roteamento, mas não oferece um tipo de regra DNS.

@@ -1,0 +1,45 @@
+id: pcdb-q-0031
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production application runs on a Compute Engine VM and uses the Auth Proxy. Its service account has
+  the Cloud SQL Client role, but the proxy cannot call the Cloud SQL Admin API. A test from a developer laptop succeeds.
+question: Which workload-specific setting should the administrator inspect along with the IAM binding?
+options:
+- id: a
+  text: The VM's access scopes for the Cloud SQL Admin API
+- id: b
+  text: The Cloud SQL database's table grants for the application's service account
+- id: c
+  text: The developer's local gcloud active account
+- id: d
+  text: The Spanner database IAM policy in the same project
+answer:
+- a
+explanation:
+  correct: Google documents that a Compute Engine VM needs an appropriate access scope as well as a service account
+    with Cloud SQL Client. The VM's scope can block API use despite a correct IAM binding.
+  wrong:
+    b: Table grants are evaluated by the database after the proxy establishes the connection and the user logs in.
+    c: The developer account does not control the VM's runtime identity or access scopes, so a laptop success does
+      not validate the VM setup.
+    d: A Spanner policy does not authorize the Cloud SQL Admin API call made by this proxy.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/roles-and-permissions
+  title: Cloud SQL roles and permissions
+  checked: '2026-12-13'
+  expect:
+  - appropriate access scope configured
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

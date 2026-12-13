@@ -1,0 +1,19 @@
+id: pmp-q-0198
+exam: pmp
+lang: pl
+scenario: Podczas przeglądu ryzyk trzeba przekazać grupie sterującej informacje o narażeniu. Obecnie grupa dowiaduje się o problemach dopiero po ich wystąpieniu.
+question: Które dwie praktyki najlepiej wspierają komunikowanie ryzyka? (Wybierz dwie odpowiedzi.)
+options:
+- id: a
+  text: Raportowanie wyłącznie o zmaterializowanych problemach
+- id: b
+  text: Ograniczenie szczegółowych informacji o ryzyku do zespołu realizującego projekt
+- id: c
+  text: Raportowanie najważniejszych zagrożeń wraz z oczekiwaną wartością pieniężną, statusem reakcji i bliskością progu uruchamiającego reakcję
+- id: d
+  text: Prowadzenie rejestru jako aktualizowanego na bieżąco dokumentu uwzględnianego w raportach o statusie
+explanation:
+  correct: Raportowanie oparte na poziomie narażenia i aktualizowany rejestr pozwalają informować o ryzyku, zanim się zmaterializuje. Raportowanie wyłącznie o incydentach jest opóźnione, a ukrywanie ryzyk przed zespołem nadzorującym ogranicza widoczność narażenia.
+  wrong:
+    a: Raportowanie wyłącznie o incydentach oznacza zarządzanie tym, co już się wydarzyło.
+    b: Rejestry dostępne tylko dla zespołu pozbawiają osoby nadzorujące sygnałów o narażeniu.

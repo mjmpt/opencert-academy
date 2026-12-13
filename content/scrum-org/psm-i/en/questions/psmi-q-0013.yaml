@@ -1,0 +1,43 @@
+id: psmi-q-0013
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A manager assigns each Developer a task and insists that no one change assignments, even after a specialist
+  becomes unavailable.
+question: What Scrum principle is most directly undermined?
+options:
+- id: a
+  text: The Sprint Review’s stakeholder participation
+- id: b
+  text: The Product Goal commitment
+- id: c
+  text: The Product Owner’s authority to cancel a Sprint
+- id: d
+  text: The Developers’ self-management of who does what, when, and how
+answer:
+- d
+explanation:
+  correct: Scrum Teams internally decide who does what, when, and how.
+  wrong:
+    a: The scenario concerns team organization, not Review attendance.
+    b: Product Goal is a future state in the Product Backlog.
+    c: Only Product Owner may cancel an obsolete Sprint, unrelated to assignment control.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Commitment, Focus, Openness, Respect, and Courage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

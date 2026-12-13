@@ -1,0 +1,20 @@
+id: psmi-q-0049
+exam: psm-i
+lang: zh-hans
+scenario: 一支 Scrum 团队选择的工作量超出了可用产能，而两名成员报告了计划休假。
+question: 哪项行动最能支持自我管理？
+options:
+- id: a
+  text: 保留原始预测，并要求 Scrum Master 加班。
+- id: b
+  text: 让经理平均分配任务，使每个人都有事可做。
+- id: c
+  text: 让 Developers 根据更新后的可用时间调整预测和 Sprint 计划。
+- id: d
+  text: 移除 Sprint 目标，让每个人自行选择互不相关的工作。
+explanation:
+  correct: Developers 可以调整预测和计划，使其反映实际可用时间，同时继续追求 Sprint 目标。
+  wrong:
+    a: 保留不切实际的预测会掩盖休假带来的影响，而且 Scrum Master 的职责不是提供额外产能。
+    b: 经理不会分配 Developers 的任务；Developers 自行管理工作。
+    d: Sprint 目标为 Sprint 提供重点，不会为了适应产能变化而移除。

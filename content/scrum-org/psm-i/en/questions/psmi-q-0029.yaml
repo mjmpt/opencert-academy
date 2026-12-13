@@ -1,0 +1,44 @@
+id: psmi-q-0029
+exam: psm-i
+objective_ids:
+- psmi-framework-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: At Sprint Planning, a manager says the Developers must decompose every item into tasks and assigns task
+  owners.
+question: What is the correct Scrum interpretation?
+options:
+- id: a
+  text: Stakeholders vote on individual task ownership
+- id: b
+  text: The Product Owner decides how items become Increments
+- id: c
+  text: The Scrum Master assigns tasks to preserve the timebox
+- id: d
+  text: Developers plan how chosen work gets done at their sole discretion
+answer:
+- d
+explanation:
+  correct: Developers decide how to turn selected Product Backlog items into a usable Increment; task breakdown
+    may help but is not mandatory.
+  wrong:
+    a: Stakeholders do not assign task ownership; Developers manage their own work.
+    b: The Product Owner orders the Product Backlog and clarifies value, but Developers plan how to do the work.
+    c: The Scrum Master supports the team and does not assign tasks or owners.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - sole discretion of the Developers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

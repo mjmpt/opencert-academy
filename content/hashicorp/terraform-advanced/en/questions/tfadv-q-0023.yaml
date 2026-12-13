@@ -1,0 +1,48 @@
+id: tfadv-q-0023
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A CI job runs Terraform from different checkout directories. A module reads a checked-in policy template,
+  but the current expression uses a relative path that succeeds only when the shell starts in the repository root.
+question: Which change makes the file reference resolve from the module containing the expression?
+options:
+- id: a
+  text: Prefix the template path with path.module and retain the templates subdirectory.
+- id: b
+  text: Wrap the relative path in abspath and keep the runner working directory fixed.
+- id: c
+  text: Use fileset to convert the relative path into a dependency on the module.
+- id: d
+  text: Replace the template path with path.root so every child module uses its own directory.
+answer:
+- a
+explanation:
+  correct: path.module identifies the directory containing the module, so prefixing the checked-in template path
+    makes the reference independent of the shell's starting directory.
+  wrong:
+    b: abspath makes a path absolute relative to the process context, so it does not reliably anchor the file to
+      the module source.
+    c: fileset enumerates matching names and does not create dependency graph edges or anchor a path to the module
+      by itself.
+    d: path.root identifies the root module directory, not each child module's directory, so it does not meet the
+      stated module-relative requirement.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/functions/file
+  title: Terraform file function
+  checked: '2026-12-13'
+  expect:
+  - file(path)
+  - path.module
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

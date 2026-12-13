@@ -1,0 +1,22 @@
+id: lfcs-q-0055
+exam: lfcs
+lang: de
+scenario: Ein Techniker hat bestätigt, dass /dev/vdc die neu angeschlossene, leere Festplatte aus einer genehmigten
+  Änderung ist. Der Hoststandard schreibt ext4 vor.
+question: Welcher Befehl erstellt das erforderliche Dateisystem auf diesem Gerät?
+options:
+- id: a
+  text: sudo mount -t ext4 /dev/vdc /srv/data
+- id: b
+  text: sudo mkfs.ext4 /dev/vdc
+- id: c
+  text: sudo fsck -A /dev/vdc
+- id: d
+  text: sudo blkid /dev/vdc
+explanation:
+  correct: mkfs.ext4 ruft den ext4-Dateisystemersteller auf dem bestätigten Zielgerät auf.
+  wrong:
+    a: mount bindet ein vorhandenes Dateisystem in ein Verzeichnis ein. Der Befehl erstellt keine Dateisystemstrukturen.
+    c: fsck überprüft Dateisysteme und ist kein Formatierungsprogramm. Die Option -A fordert nicht zur Erstellung
+      eines ext4-Dateisystems auf.
+    d: blkid meldet erkannte Attribute und Signaturen von Blockgeräten, ohne das Gerät zu formatieren.

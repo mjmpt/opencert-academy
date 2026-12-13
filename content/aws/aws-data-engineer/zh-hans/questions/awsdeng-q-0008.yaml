@@ -1,0 +1,20 @@
+id: awsdeng-q-0008
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某个 JDBC 源有一个数值型修订字段，该字段对每个客户都会频繁从 1 重新开始。团队希望 Glue 书签能够识别新行。
+question: 将该字段选为书签键之前，工程师应做什么？
+options:
+- id: a
+  text: 确认该键在所选数据集中单调递增或递减；如果不满足，则选择合适的键。
+- id: b
+  text: 每次运行后按修订字段对目标表排序。
+- id: c
+  text: 启用书签，并假设重复值始终安全。
+- id: d
+  text: 将源转换为 S3，但不更改任何数据摄取逻辑。
+explanation:
+  correct: 用户定义的 JDBC 书签键必须按所选方向严格单调；重复的修订值不符合此要求。
+  wrong:
+    b: 对输出排序不会改变源键行为或书签边界。
+    c: 重复的键值可能导致增量跟踪不可靠。
+    d: S3 使用对象级书签行为，这并不会自动转换 JDBC 行语义。

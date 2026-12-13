@@ -1,0 +1,47 @@
+id: cnpe-q-0051
+exam: cnpe
+objective_ids:
+- cnpe-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team needs to reject Deployments above a replica threshold. The rule uses only fields in each
+  API request, must apply to labeled namespaces, and the clusters all run a version that supports stable ValidatingAdmissionPolicy.
+question: Which design avoids adding a network service to the admission request path while keeping scope explicit?
+options:
+- id: a
+  text: Put a replica check in a mutating webhook and have it rewrite excessive values without telling the requester.
+- id: b
+  text: Define a CEL ValidatingAdmissionPolicy and attach a binding scoped to the labeled namespaces.
+- id: c
+  text: Run a policy controller that queries an external database for each Deployment request.
+- id: d
+  text: Add a cluster-wide RBAC rule that denies create requests when replicas exceed the threshold.
+answer:
+- b
+explanation:
+  correct: Native ValidatingAdmissionPolicy evaluates CEL in the control plane and its binding scopes the policy.
+    This requirement needs neither an external data lookup nor object mutation.
+  wrong:
+    a: A mutating webhook introduces a network dependency and silently changes the requested value instead of rejecting
+      an excessive request transparently.
+    c: The external database lookup adds the network service dependency that the requirement explicitly avoids,
+      and no external data is needed for this threshold.
+    d: RBAC authorizes identities and verbs. It does not express a field-level replica limit on each submitted object.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
+  title: Validating Admission Policy (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Validating admission policies offer a declarative, in-process alternative to validating admission webhooks
+  - ValidatingAdmissionPolicyBinding links the above resources together and provides scoping
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

@@ -1,0 +1,44 @@
+id: kca-q-0032
+exam: kca
+objective_ids:
+- kca-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer chooses `kyverno apply --cluster` to evaluate resources for a policy. The command completes,
+  but the engineer is unsure which environment was checked.
+question: Which input should be verified first?
+options:
+- id: a
+  text: The installed CLI package manager, which selects a cluster automatically.
+- id: b
+  text: The local directory name containing the policy file.
+- id: c
+  text: The current Kubernetes context or the explicit context supplied to the command.
+- id: d
+  text: The admission controller replica count, which determines the CLI destination.
+answer:
+- c
+explanation:
+  correct: Cluster mode evaluates against the current Kubernetes context, so confirm that context and any explicit
+    context selection.
+  wrong:
+    a: The installation method does not choose the target cluster context.
+    b: A directory name does not select the Kubernetes cluster for a cluster-backed evaluation.
+    d: Controller replicas affect the cluster installation and do not determine the CLI context.
+sources:
+- url: https://kyverno.io/docs/subprojects/kyverno-cli/
+  title: Kyverno CLI (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Evaluate policies against resources in the current Kubernetes context
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

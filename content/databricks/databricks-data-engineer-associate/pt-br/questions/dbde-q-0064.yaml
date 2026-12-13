@@ -1,0 +1,22 @@
+id: dbde-q-0064
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um job de sinistros precisa usar um nome de catálogo separado em preparação e produção. O executor de CI tem um
+  valor antigo de BUNDLE_VAR_claims_catalog definido, enquanto databricks.yml define valores nos dois destinos.
+question: Qual valor a CLI resolverá primeiro?
+options:
+- id: a
+  text: O valor padrão de nível superior em variables
+- id: b
+  text: O valor no mapeamento do destino selecionado
+- id: c
+  text: O valor de BUNDLE_VAR_claims_catalog
+- id: d
+  text: O valor no arquivo JSON de substituição do destino
+explanation:
+  correct: O valor existente de BUNDLE_VAR_claims_catalog no ambiente tem precedência maior que os mapeamentos de destino
+    e o valor padrão de nível superior, portanto será resolvido primeiro.
+  wrong:
+    a: O valor padrão de nível superior só é usado quando nenhum valor de precedência maior fornece essa variável.
+    b: O mapeamento do destino selecionado tem precedência inferior ao valor de ambiente BUNDLE_VAR_ presente no executor.
+    d: Um arquivo de substituição de variável não tem precedência sobre o valor de ambiente BUNDLE_VAR_.

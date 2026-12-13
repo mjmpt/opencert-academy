@@ -1,0 +1,20 @@
+id: awsdeng-q-0026
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 数据工程师需要 Athena 和 AWS Glue 作业发现 S3 数据湖中文件的列和位置。
+question: 哪个 AWS 组件提供共享表元数据？
+options:
+- id: a
+  text: S3 存储类别配置。
+- id: b
+  text: DynamoDB 全局二级索引。
+- id: c
+  text: IAM 权限边界。
+- id: d
+  text: AWS Glue Data Catalog。
+explanation:
+  correct: Data Catalog 是持久化的技术元数据存储，其中的表按数据库组织，AWS 分析服务可以使用这些定义。
+  wrong:
+    a: 存储类别描述对象存储行为，不描述表架构和元数据。
+    b: DynamoDB 索引支持通过备用键访问 DynamoDB 数据，不是共享数据湖目录。
+    c: IAM 权限边界会限制权限，但不会编目数据集结构。

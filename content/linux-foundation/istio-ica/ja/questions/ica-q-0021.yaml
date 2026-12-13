@@ -1,0 +1,20 @@
+id: ica-q-0021
+exam: istio-ica
+lang: ja
+scenario: プラットフォームエンジニアが内部 API 用の Kubernetes Service を作成しました。api.example.test 宛ての外部 HTTPS リクエストを、メッシュのエッジ経由でその Service に到達させる必要があります。
+question: エッジリスナーを設定し、一致するリクエストを Service にルーティングする Istio リソースの組み合わせはどれですか？
+options:
+- id: a
+  text: API 用の ServiceEntry と、パブリックホスト名用の DestinationRule。
+- id: b
+  text: リスナー用の Gateway と、ホストのマッチングおよびバックエンドへのルーティング用の VirtualService。
+- id: c
+  text: ホスト用の PeerAuthentication と、Service ポート用の Sidecar リソース。
+- id: d
+  text: ロードバランサー用の WorkloadEntry と、パス用の AuthorizationPolicy。
+explanation:
+  correct: Gateway がエッジリスナーを設定します。VirtualService はルートをその Gateway にバインドし、宛先として Kubernetes Service を選択します。
+  wrong:
+    a: ServiceEntry は Kubernetes のサービスディスカバリーの対象外にある Service を登録します。DestinationRule は宛先のポリシーを設定するもので、エッジリスナーや HTTP ルートは作成しません。
+    c: PeerAuthentication はワークロードの mTLS 動作を制御し、Sidecar はプロキシのスコープと egress の可視性を設定します。どちらの組み合わせも、この HTTP ホストを公開しません。
+    d: WorkloadEntry は Kubernetes 外部のワークロードを表します。AuthorizationPolicy はアクセス可否を制御するもので、パブリックリスナーやバックエンドへのルートは設定しません。

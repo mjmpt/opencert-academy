@@ -1,0 +1,45 @@
+id: cnpe-q-0022
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team has registered a WorkspaceRequest custom resource so application teams can submit a constrained
+  environment request. A new request object is accepted by the API server, but no namespace or quota appears afterward.
+question: Which additional component is required to act on the accepted request and create those resources?
+options:
+- id: a
+  text: A controller that watches WorkspaceRequest objects and reconciles their desired state.
+- id: b
+  text: A second CRD that copies the request object into another API version.
+- id: c
+  text: A kubeconfig context that selects the application team's namespace.
+- id: d
+  text: A catalog descriptor that lists the requested quota in component metadata.
+answer:
+- a
+explanation:
+  correct: A CRD registers and validates an API type. A controller observes objects of that type and performs reconciliation,
+    including creating dependent resources.
+  wrong:
+    b: A second API schema does not implement provisioning behavior.
+    c: A context selects a cluster and namespace for a client. It does not watch requests or create resources.
+    d: A catalog descriptor records entity information. It does not reconcile Kubernetes resources.
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+  title: Custom Resources
+  checked: '2026-12-13'
+  expect:
+  - Custom Resources
+  - Custom Resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

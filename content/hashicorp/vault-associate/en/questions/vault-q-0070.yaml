@@ -1,0 +1,44 @@
+id: vault-q-0070
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operator enables an engine under the custom path `team-secrets/`. A teammate asks whether
+  the new path grants every authenticated client access.
+question: What does the mount path establish?
+options:
+- id: a
+  text: Read permission for all authenticated tokens.
+- id: b
+  text: The API namespace where requests for that engine are routed.
+- id: c
+  text: A database connection regardless of the mounted engine type.
+- id: d
+  text: A permanent policy grant on the new path.
+answer:
+- b
+explanation:
+  correct: The mount path identifies where the engine's endpoints are addressed.
+  wrong:
+    a: Mounting an engine does not grant token capabilities.
+    c: A database connection is specific to database engine configuration, not every mount.
+    d: Policies control authorization separately from engine mounting.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets
+  title: Secrets Engines | Vault
+  checked: '2026-12-12'
+  expect:
+  - Secrets engines
+  - KV secrets engine
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

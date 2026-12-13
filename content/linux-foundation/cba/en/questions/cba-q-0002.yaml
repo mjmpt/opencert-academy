@@ -1,0 +1,43 @@
+id: cba-q-0002
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer has generated a local Backstage app and wants to start its development processes.
+question: Which command should the engineer run from the project directory?
+options:
+- id: a
+  text: '`npm publish`'
+- id: b
+  text: '`git checkout production`'
+- id: c
+  text: '`docker push backstage`'
+- id: d
+  text: '`yarn start`'
+answer:
+- d
+explanation:
+  correct: The getting-started guide directs the operator into the generated directory and starts the app with `yarn
+    start`, which runs frontend and backend processes.
+  wrong:
+    a: Publishing a package does not start the local Backstage application.
+    b: Changing a Git branch does not launch either application process.
+    c: Pushing an image is not the local development start command.
+sources:
+- url: https://backstage.io/docs/getting-started/
+  title: Standalone Installation (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - start the app using the yarn start command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: pcpp1-q-0024
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A telemetry collector subclasses `dict` and implements `__missing__` to return `"default-zone"` for a
+  missing `zone` key without changing the mapping.
+question: Which check still reports that `zone` is absent after `collector["zone"]` returned the fallback?
+options:
+- id: a
+  text: '`collector["zone"]`, because bracket access bypasses subclass hooks.'
+- id: b
+  text: '`collector.get("zone")`, because it invokes `__missing__` first.'
+- id: c
+  text: '`len(collector)`, because it counts the fallback as an implicit entry.'
+- id: d
+  text: '`"zone" in collector`, because membership tests stored keys.'
+answer:
+- d
+explanation:
+  correct: Membership checks whether the key is present in the mapping. A non-storing `__missing__` result does
+    not add the key, so membership remains false.
+  wrong:
+    a: Bracket lookup is the operation that may invoke a dict subclass's `__missing__` method.
+    b: '`get` returns its own default for an absent key and does not invoke `__missing__`.'
+    c: '`len` counts stored entries. A value returned by a hook without assignment is not an entry.'
+sources:
+- url: https://docs.python.org/3/library/collections.html
+  title: Container datatypes
+  checked: '2026-12-13'
+  expect:
+  - dict subclass that calls a factory function to supply missing values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

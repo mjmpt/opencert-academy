@@ -1,0 +1,21 @@
+id: dbde-q-0041
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma agregação em lote tem muitas tarefas de shuffle pequenas. O engenheiro confirma que o AQE está habilitado e
+  quer que o Spark escolha o particionamento do shuffle com base no plano e no tamanho da entrada.
+question: Qual configuração é a escolha documentada para shuffle com otimização automática?
+options:
+- id: a
+  text: spark.sql.shuffle.partitions = 200
+- id: b
+  text: spark.sql.shuffle.partitions = auto
+- id: c
+  text: spark.databricks.optimizer.adaptive.enabled = false
+- id: d
+  text: spark.sql.adaptive.coalescePartitions.enabled = false
+explanation:
+  correct: A documentação do AQE informa que auto habilita o shuffle com otimização automática para cargas de trabalho compatíveis.
+  wrong:
+    a: 200 é o padrão documentado, não a configuração de otimização automática.
+    c: Desabilitar o AQE remove o comportamento adaptativo, em vez de pedir que ele escolha o particionamento do shuffle.
+    d: Desabilitar a coalescência vai contra a redução de partições de shuffle em excesso.

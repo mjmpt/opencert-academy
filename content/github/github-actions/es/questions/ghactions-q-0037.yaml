@@ -1,0 +1,25 @@
+id: ghactions-q-0037
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo del repositorio declara push únicamente para etiquetas que coincidan con v*. La página de ejecución
+  muestra el evento push y la referencia refs/tags/v3.1.0.
+question: ¿Qué detalle de configuración explica mejor por qué esta ejecución podía iniciarse?
+options:
+- id: a
+  text: El evento push actualizó una etiqueta que coincide con el filtro v* del flujo de trabajo.
+- id: b
+  text: La página de ejecución dedujo una solicitud de incorporación de cambios a partir del mensaje de confirmación.
+- id: c
+  text: Todo evento push inicia un flujo de trabajo, independientemente de sus filtros.
+- id: d
+  text: Una condición del trabajo convirtió una actualización de rama en un evento de etiqueta.
+explanation:
+  correct: El evento registrado es push y la referencia es una etiqueta de versión que coincide con v*. El filtro explica
+    por qué podía iniciarse.
+  wrong:
+    b: Un mensaje de confirmación no cambia el tipo de evento que se muestra en la ejecución ni lo convierte en un evento
+      de solicitud de incorporación de cambios.
+    c: El filtro de etiquetas del flujo de trabajo limita las referencias push que coinciden, por lo que una inserción normal
+      en una rama no coincidiría con esta declaración.
+    d: Una condición del trabajo controla su ejecución después de que se inicia una ejecución del flujo de trabajo. No convierte
+      el evento desencadenante ni la referencia.

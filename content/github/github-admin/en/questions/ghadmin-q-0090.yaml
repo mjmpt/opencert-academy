@@ -1,0 +1,44 @@
+id: ghadmin-q-0090
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A network team uses a specific GitHub Actions domain list for outbound control in Azure.
+question: How should it keep that list current?
+options:
+- id: a
+  text: Check GitHub's published meta endpoint weekly and update network controls as needed.
+- id: b
+  text: Add every domain from all public DNS zones to avoid workflow failures.
+- id: c
+  text: Update it only when a developer reports that a workflow failed.
+- id: d
+  text: Export the list once during network setup and retain it unchanged.
+answer:
+- a
+explanation:
+  correct: GitHub publishes Actions domain requirements through its meta endpoint and says more specific lists should
+    be checked weekly.
+  wrong:
+    b: An unrestricted domain policy defeats the purpose of limiting outbound destinations.
+    c: Reactive updates can leave jobs failing after requirements change; the documented cadence is weekly for specific
+      lists.
+    d: Requirements can change, so a one-time export can become stale.
+sources:
+- url: https://docs.github.com/en/organizations/managing-organization-settings/configuring-private-networking-for-github-hosted-runners-in-your-organization
+  title: Configuring private networking for GitHub-hosted runners in your organization
+  checked: '2026-12-13'
+  expect:
+  - check for new domains on a weekly basis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

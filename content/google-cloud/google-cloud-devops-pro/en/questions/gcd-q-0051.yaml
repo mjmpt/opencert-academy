@@ -1,0 +1,44 @@
+id: gcd-q-0051
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team needs an automated check that signs in to a test application, submits a non-persistent request,
+  and records execution status and latency.
+question: Which monitoring feature best fits this requirement?
+options:
+- id: a
+  text: A TCP uptime check against the application load balancer
+- id: b
+  text: A Cloud Monitoring synthetic monitor running a scripted test
+- id: c
+  text: A log-based metric counting successful login messages
+- id: d
+  text: A dashboard chart using the application request counter
+answer:
+- b
+explanation:
+  correct: A synthetic monitor runs a test script and records execution status and latency, making it suitable for
+    a multi-step workflow.
+  wrong:
+    a: A TCP check tests endpoint reachability but cannot execute a scripted user workflow.
+    c: A log-based metric counts matching events but does not generate test traffic.
+    d: A dashboard visualizes emitted metrics and does not execute the test.
+sources:
+- url: https://docs.cloud.google.com/monitoring/synthetic-monitors/create
+  title: Create a synthetic monitor (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Create a synthetic monitor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

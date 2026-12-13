@@ -1,0 +1,21 @@
+id: awsdop-q-0033
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 一家公司将成员账户添加到 AWS Organizations，并希望 CloudFormation StackSets 自动向之后添加的账户部署基准配置。该公司希望由 AWS 创建所需的 StackSets
+  角色。
+question: 哪种配置可以满足需求？
+options:
+- id: a
+  text: 使用自主管理权限，但不配置目标账户角色
+- id: b
+  text: 使用服务托管权限并启用自动部署
+- id: c
+  text: 仅从管理账户部署 CDK 构造
+- id: d
+  text: 允许 CloudFormation 操作的 SCP
+explanation:
+  correct: 服务托管权限可与 Organizations 集成、创建所需角色，并支持自动部署到组织中新添加的账户。
+  wrong:
+    a: 自主管理权限要求操作人员创建并维护必要的角色。
+    c: CDK 构造是一种编写基础设施的抽象，本身不会配置 StackSet 自动部署。
+    d: SCP 控制权限上限，不会部署堆栈或创建服务角色。

@@ -1,0 +1,47 @@
+id: cca-q-0024
+exam: cilium-cca
+objective_ids:
+- cilium-cca-service-mesh-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retailer uses several Cilium Ingress resources with a shared load balancer. During a planned change,
+  an engineer proposes switching one Ingress to dedicated mode to avoid a prefix conflict.
+question: Which operational concern should be included in the change plan?
+options:
+- id: a
+  text: The change automatically removes the backend Deployments.
+- id: b
+  text: The change converts the Ingress into an HTTPRoute without creating a Gateway.
+- id: c
+  text: The change disables TLS termination for every Ingress in the cluster.
+- id: d
+  text: Reconfiguration may assign a new load balancer address and terminate active backend connections.
+answer:
+- d
+explanation:
+  correct: Cilium documents that changing an Ingress load balancer mode can reconfigure the resource, potentially
+    assign a new address, and terminate active backend connections.
+  wrong:
+    a: The documented effect concerns load balancer reconfiguration and connections. It does not say that backend
+      Deployments are deleted.
+    b: Ingress load balancer mode does not translate an Ingress into Gateway API resources. Those resources require
+      a separate migration.
+    c: A mode change on an Ingress does not by itself disable TLS for every other Ingress.
+sources:
+- url: https://docs.cilium.io/en/stable/network/servicemesh/ingress/
+  title: Kubernetes Ingress Support (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - active connections to backends of the Ingress may be terminated
+  - new load balancer IP address
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

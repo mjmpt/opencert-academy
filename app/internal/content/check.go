@@ -63,6 +63,23 @@ var AllowedSourceDomains = []string{
 	"helm.sh", "gateway-api.sigs.k8s.io",
 	// RHCSA firewalld upstream man pages (docs.redhat.com answers the link checker with 403).
 	"firewalld.org",
+	// Certification bodies and official project documentation for new courses.
+	"scrum.org", "scrumguides.org", "istqb.org", "sjsi.org", "isaca.org", "docs.github.com", "cli.github.com",
+	"prometheus.io", "opentelemetry.io", "sre.google", "kyverno.io", "cilium.io", "opengitops.dev",
+	"backstage.io", "istio.io", "redis.io", "kubernetes.github.io", "fluxcd.io", "argo-cd.readthedocs.io",
+	"lpi.org", "docker.com", "git-scm.com", "w3.org", "whatwg.org", "jenkins.io", "docs.gitlab.com",
+	// LPI DevOps tools, software licenses and the Redis Python client.
+	"12factor.net", "agilemanifesto.org", "docs.fluentbit.io", "docs.opensearch.org", "docs.podman.io",
+	"grafana.com", "opensource.org", "spdx.org", "redis.readthedocs.io",
+	// LPI web development, Python testing and cloud native platform tools.
+	"docs.npmjs.com", "expressjs.com", "sqlite.org", "coverage.readthedocs.io",
+	"docs.crossplane.io", "argo-rollouts.readthedocs.io", "spiffe.io", "dora.dev", "book.kubebuilder.io",
+	// LFCS manuals and CNPE software supply chain references.
+	"chrony-project.org", "dnf5.readthedocs.io", "docs.openssl.org", "libvirt.org", "man.openbsd.org",
+	"manpages.debian.org", "www.debian.org", "nginx.org", "oss.anchore.com", "sssd.io",
+	"haproxy.com", "networkmanager.dev", "openssh.org",
+	// Upstream reference documentation for the CKS course.
+	"docs.sigstore.dev", "falco.org", "kubernetes-sigs.github.io", "trivy.dev", "netfilter.org", "slsa.dev", "spdx.dev",
 }
 
 // ContentLanguages are the languages a content file may be written in. Course
@@ -72,12 +89,12 @@ var AllowedSourceDomains = []string{
 var ContentLanguages = map[string]bool{
 	"en": true, "pt-br": true, "es": true,
 	"ja": true, "zh-hans": true, "zh-hant": true, "ko": true,
-	"de": true, "fr": true, "id": true, "ar": true, "it": true, "ru": true,
+	"de": true, "fr": true, "id": true, "ar": true, "it": true, "pl": true, "ru": true,
 }
 
 // LangOrder is the display order of languages (same as the site's language
 // menu), used when listing which languages a course is available in.
-var LangOrder = []string{"en", "es", "pt-br", "fr", "de", "it", "zh-hans", "hi", "ar", "bn", "ru", "ur", "id", "ja", "ko", "zh-hant"}
+var LangOrder = []string{"en", "es", "pt-br", "fr", "de", "it", "pl", "zh-hans", "hi", "ar", "bn", "ru", "ur", "id", "ja", "ko", "zh-hant"}
 
 var validStatus = map[string]bool{"draft": true, "in-review": true, "published": true, "needs-recheck": true, "retired": true}
 var validTypes = map[string]bool{"single": true, "multi": true, "fill": true}
@@ -200,6 +217,10 @@ func (lib *Library) Check() []Problem {
 		}
 		// Generator stubs that slip past the other rules ship a literal
 		// placeholder stem or explanation to learners.
+		scenario := strings.TrimRight(strings.TrimSpace(q.Scenario), ".?!。？！")
+		if scenario != "" && scenario == strings.TrimRight(strings.TrimSpace(q.Question), ".?!。？！") {
+			add(q.Path, "scenario duplicates the entire question")
+		}
 		if strings.EqualFold(strings.TrimSpace(q.Scenario), "placeholder scenario") {
 			add(q.Path, "scenario is a placeholder stub")
 		}
@@ -210,9 +231,19 @@ func (lib *Library) Check() []Problem {
 			add(q.Path, "correct explanation is a placeholder stub")
 		}
 		opts := map[string]bool{}
+		optionText := map[string]string{}
 		for _, o := range q.Options {
-			if o.ID == "" || strings.TrimSpace(o.Text) == "" {
+			// Preserve case and internal spacing, which can matter in code.
+			text := strings.TrimSpace(o.Text)
+			if prev, dup := optionText[text]; dup {
+				add(q.Path, "duplicate option text for %q and %q", prev, o.ID)
+			}
+			optionText[text] = o.ID
+			if o.ID == "" || text == "" {
 				add(q.Path, "option with empty id or text")
+			}
+			if strings.EqualFold(strings.TrimSpace(q.Question), text) {
+				add(q.Path, "question text duplicates option %q", o.ID)
 			}
 			if opts[o.ID] {
 				add(q.Path, "duplicate option id %q", o.ID)
@@ -267,7 +298,10 @@ func (lib *Library) Check() []Problem {
 			}
 			correct[a] = true
 		}
-		for id := range q.Explanation.Wrong {
+		for id, reason := range q.Explanation.Wrong {
+			if opts[strings.TrimSpace(reason)] {
+				add(q.Path, "wrong explanation for %q contains only an option ID", id)
+			}
 			if !opts[id] {
 				add(q.Path, "wrong explanation for unknown option %q", id)
 			} else if correct[id] {
@@ -276,6 +310,8 @@ func (lib *Library) Check() []Problem {
 		}
 		if strings.TrimSpace(q.Explanation.Correct) == "" {
 			add(q.Path, "missing explanation for the correct answer")
+		} else if opts[strings.TrimSpace(q.Explanation.Correct)] {
+			add(q.Path, "correct explanation contains only an option ID")
 		}
 		for id := range opts {
 			if !correct[id] && strings.TrimSpace(q.Explanation.Wrong[id]) == "" {
@@ -357,6 +393,15 @@ func checkSourceURL(raw string) string {
 	}
 	if u.Scheme != "https" {
 		return "must use https"
+	}
+	// These upstream projects publish their documentation on GitHub.
+	// Only the specific project pages are approved, not user content elsewhere.
+	switch raw {
+	case "https://github.com/cncf/curriculum/blob/main/cks/README.md",
+		"https://github.com/actions/runner-images/blob/main/README.md",
+		"https://github.com/SELinuxProject/selinux-notebook/blob/main/src/policy_config_files.md",
+		"https://github.com/GoogleContainerTools/distroless":
+		return ""
 	}
 	if !allowedHost(u.Hostname()) {
 		return "domain is not on the allowed vendor list"

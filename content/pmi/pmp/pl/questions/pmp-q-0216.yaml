@@ -1,0 +1,19 @@
+id: pmp-q-0216
+exam: pmp
+lang: pl
+scenario: Zmiana technologiczna, polegająca na pojawieniu się nowej, dojrzałej platformy, może sprawić, że wybrany stos technologiczny zestarzeje się w horyzoncie projektu.
+question: Które dwie reakcje najlepiej pozwolą ocenić zmianę zewnętrzną? (Wybierz dwie odpowiedzi).
+options:
+- id: a
+  text: Monitorować zmianę technologiczną i ocenić jej wpływ na architekturę, umiejętności oraz harmonogram
+- id: b
+  text: Ustalić priorytety elementów rejestru zadań według narażenia na dezaktualizację i znaczenia dla ochrony uzgodnionych rezultatów
+- id: c
+  text: Natychmiast zmienić stos technologiczny bez przeprowadzania oceny
+- id: d
+  text: Zignorować ocenę technologiczną, ponieważ plan został zatwierdzony jako bazowy
+explanation:
+  correct: Właściwe działanie obejmuje monitorowanie zmiany i reakcję na poziomie rejestru zadań, z priorytetami ustalonymi według narażenia. Pochopna zmiana i ignorowanie ryzyka w imię zatwierdzonego planu pomijają ocenę.
+  wrong:
+    c: Natychmiastowa zmiana bez analizy wpływu zastępuje znane ryzyko nieznanym.
+    d: Zatwierdzony plan nie zatrzymuje zmian technologicznych.

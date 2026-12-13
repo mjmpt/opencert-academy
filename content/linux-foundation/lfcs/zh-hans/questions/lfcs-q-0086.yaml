@@ -1,0 +1,20 @@
+id: lfcs-q-0086
+exam: lfcs
+lang: zh-hans
+scenario: TLS 证书链经过一个中间证书，而该证书未包含在计算机批准的根证书包中。管理员持有该中间证书文件，并且必须在不将其作为信任锚的情况下进行测试。
+question: 哪个命令会将中间证书作为链构建输入，同时保留 `roots.pem` 作为信任来源？
+options:
+- id: a
+  text: '`openssl verify -CAfile intermediate.pem -untrusted roots.pem site.pem`'
+- id: b
+  text: '`openssl x509 -in site.pem -noout -issuer -CAfile roots.pem`'
+- id: c
+  text: '`openssl verify -no-CAfile -untrusted intermediate.pem site.pem`'
+- id: d
+  text: '`openssl verify -CAfile roots.pem -untrusted intermediate.pem site.pem`'
+explanation:
+  correct: '`-CAfile` 提供受信任的证书，而 `-untrusted` 提供用于构建证书链的可能颁发者证书。'
+  wrong:
+    a: 这颠倒了预期用途，并将中间证书文件设为配置的信任来源。
+    b: '`openssl x509` 显示证书字段；此调用不是证书链验证流程。'
+    c: 禁用 CA 文件会移除指定的信任锚，因此无法针对 `roots.pem` 进行测试。

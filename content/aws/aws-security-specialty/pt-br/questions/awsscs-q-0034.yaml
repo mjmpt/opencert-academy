@@ -1,0 +1,26 @@
+id: awsscs-q-0034
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um grupo de operações está desativando um bastion que aceita SSH de entrada. Suas instâncias do EC2 são gerenciadas
+  pelo Systems Manager, e a equipe de segurança exige sessões interativas centralizadas sem uma porta de administração de
+  entrada.
+question: Qual abordagem atende mais diretamente ao requisito?
+options:
+- id: a
+  text: Manter o SSH aberto e distribuir uma nova chave privada compartilhada a cada mês.
+- id: b
+  text: Usar um perfil de instância do EC2 como terminal interativo para todos os administradores.
+- id: c
+  text: Substituir o bastion por um endereço IP público em cada instância e desativar a rotação de chaves.
+- id: d
+  text: Usar o Session Manager com permissões de operador restritas e registro de sessões configurado.
+explanation:
+  correct: O Session Manager oferece acesso interativo a nós gerenciados sem abrir portas de entrada. A definição do alvo
+    pelo IAM e o registro de sessões atendem às necessidades de autorização e evidências.
+  wrong:
+    a: A rotação de chaves não remove o caminho de SSH de entrada nem o problema de responsabilização por chaves compartilhadas,
+      portanto não atende ao requisito de acesso declarado.
+    c: Endereços públicos expõem cada host diretamente, e desativar a rotação aumenta o risco das credenciais em vez de centralizar
+      a administração.
+    b: Um perfil de instância fornece credenciais ao software em uma instância. Ele não é um mecanismo de acesso interativo
+      para administradores.

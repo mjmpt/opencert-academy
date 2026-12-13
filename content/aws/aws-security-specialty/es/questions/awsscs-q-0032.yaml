@@ -1,0 +1,26 @@
+id: awsscs-q-0032
+exam: aws-security-specialty
+lang: es
+scenario: Un equipo de contenedores quiere recibir hallazgos cuando se divulgue una vulnerabilidad en un paquete
+  de lenguaje de programación, incluso para imágenes que se publicaron antes de la divulgación. Su repositorio contiene
+  imágenes activas y archivadas.
+question: ¿Qué diseño de análisis satisface mejor el requisito para las imágenes activas?
+options:
+- id: a
+  text: Usar únicamente el análisis básico de ECR cuando los desarrolladores publiquen una imagen.
+- id: b
+  text: Usar el análisis mejorado de ECR con análisis continuo para los repositorios.
+- id: c
+  text: Ejecutar Patch Manager cada noche en el repositorio de ECR.
+- id: d
+  text: Habilitar la supervisión del tiempo de ejecución de GuardDuty sin configurar el análisis de imágenes.
+explanation:
+  correct: El análisis mejorado se integra con Inspector, incluye vulnerabilidades en paquetes de lenguajes de programación
+    y puede actualizar continuamente los resultados a medida que aparecen nuevas vulnerabilidades.
+  wrong:
+    a: El análisis básico cubre vulnerabilidades del sistema operativo y su modo de análisis al publicar una imagen
+      no satisface el requisito indicado de seguimiento continuo de paquetes de lenguajes de programación.
+    c: Patch Manager aplica actualizaciones a los nodos administrados. No es el control que analiza las imágenes
+      del registro en busca de vulnerabilidades en paquetes.
+    d: La supervisión del tiempo de ejecución busca comportamientos sospechosos de las cargas de trabajo. No proporciona
+      los hallazgos continuos solicitados sobre paquetes de las imágenes activas.

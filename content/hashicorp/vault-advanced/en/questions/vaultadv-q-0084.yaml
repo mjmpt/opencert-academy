@@ -1,0 +1,45 @@
+id: vaultadv-q-0084
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-8a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A receiving application must validate that a wrapped response came from its configured authentication
+  method. The team also expects Agent to renew that token automatically.
+question: Which design statement should guide the review?
+options:
+- id: a
+  text: Sink wrapping preserves the authentication method creation path and automatic renewal.
+- id: b
+  text: Either wrapping location preserves method-origin validation and automatic renewal.
+- id: c
+  text: Method wrapping supports origin validation, but Agent cannot unwrap and renew that wrapped token.
+- id: d
+  text: Disable wrapping because auto-auth cannot renew any token written to a sink.
+answer:
+- c
+explanation:
+  correct: Method-wrapped tokens retain the method's creation-path context, but Agent cannot unwrap and
+    renew them.
+  wrong:
+    a: Sink wrapping uses the generic wrapping endpoint and does not preserve the authentication method
+      creation path.
+    b: The two wrapping locations have different origin-validation and renewal behavior.
+    d: Sink wrapping can allow Agent to continue renewal; wrapping does not universally prevent renewal.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/agent-and-proxy/autoauth
+  title: What is Auto-authentication?
+  checked: '2026-12-13'
+  expect:
+  - Auto-authentication simplifies client authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

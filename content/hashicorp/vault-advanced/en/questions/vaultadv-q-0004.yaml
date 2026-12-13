@@ -1,0 +1,43 @@
+id: vaultadv-q-0004
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment company places Vault behind a reverse proxy. The security review confirms TLS from clients to
+  the proxy but finds that the proxy forwards API traffic to Vault over plain HTTP.
+question: Which change best closes the identified transit exposure?
+options:
+- id: a
+  text: Add a second client certificate check at the public proxy only.
+- id: b
+  text: Restrict the Vault listener to a private subnet and leave HTTP enabled.
+- id: c
+  text: Enable and validate TLS on the proxy-to-Vault connection as well.
+- id: d
+  text: Encrypt the Raft filesystem and retain plaintext API traffic internally.
+answer:
+- c
+explanation:
+  correct: End-to-end TLS protects traffic across every network segment, including the proxy-to-Vault hop.
+  wrong:
+    a: Client certificate checks at the front door do not encrypt the separate upstream connection.
+    b: A private subnet limits reachability but does not encrypt traffic on that segment.
+    d: At-rest storage encryption does not protect API requests while they cross the network.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/production-hardening
+  title: Production hardening (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Use end-to-end TLS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

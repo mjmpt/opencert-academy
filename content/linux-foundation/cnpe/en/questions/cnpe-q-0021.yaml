@@ -1,0 +1,47 @@
+id: cnpe-q-0021
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform API currently serves `v1alpha1` and stores objects in that version. A tested conversion webhook
+  and `v1beta1` schema are ready. The team wants new writes persisted as `v1beta1` while old clients continue to
+  read and write `v1alpha1` during migration.
+question: Which version configuration matches that rollout goal?
+options:
+- id: a
+  text: Mark both versions served, set v1beta1 as storage, and keep v1alpha1 non-storage.
+- id: b
+  text: Mark both versions served and both versions as storage.
+- id: c
+  text: Mark v1alpha1 unserved and storage, then mark v1beta1 served but not storage.
+- id: d
+  text: Mark v1beta1 unserved and storage, then disable conversion until clients migrate.
+answer:
+- a
+explanation:
+  correct: Served versions remain available to clients, while one version is selected for storage. The new version
+    can be storage while the old version remains served for compatibility, with conversion handling differing schemas.
+  wrong:
+    b: A CRD has one and only one storage version, so both cannot be marked storage.
+    c: This disables the old client version and leaves new writes stored in the old shape, contrary to the migration
+      goal.
+    d: An unserved version is unavailable to clients, and disabling required conversion risks incorrect representation
+      between differing schemas.
+sources:
+- url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+  title: Extend the Kubernetes API with CustomResourceDefinitions
+  checked: '2026-12-13'
+  expect:
+  - One and only one version must be marked as the storage version.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

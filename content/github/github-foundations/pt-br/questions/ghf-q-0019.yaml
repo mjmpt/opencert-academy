@@ -1,0 +1,25 @@
+id: ghf-q-0019
+exam: github-foundations
+lang: pt-br
+scenario: Um revisor está longe de uma estação de trabalho e precisa limpar uma menção, ler uma pull request e deixar
+  um comentário de revisão usando um telefone aprovado.
+question: Qual cliente atende melhor a essa tarefa?
+options:
+- id: a
+  text: GitHub Desktop, que é o único cliente móvel com suporte
+- id: b
+  text: GitHub Mobile, que oferece suporte a notificações e à colaboração em pull requests
+- id: c
+  text: Um repositório de modelos, que sincroniza comentários de revisão com o telefone
+- id: d
+  text: Uma ramificação Git local, que envia notificações push
+explanation:
+  correct: O GitHub Mobile foi projetado para triagem e colaboração em Android e iOS, incluindo a leitura e a revisão
+    de pull requests. O Desktop é para trabalhar em repositórios locais no Windows e no macOS. Um modelo define
+    o conteúdo inicial, e uma ramificação é uma linha de trabalho no Git, não um cliente de notificações.
+  wrong:
+    a: O GitHub Desktop está disponível para Windows e macOS e destina-se ao trabalho com repositórios locais, não
+      a ser um cliente móvel.
+    c: Um modelo fornece arquivos iniciais para um novo repositório; ele não transporta comentários de revisão nem
+      notificações.
+    d: Uma ramificação é uma linha paralela de trabalho no repositório e não envia notificações push.

@@ -1,0 +1,45 @@
+id: ghadmin-q-0031
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Support asks for diagnostics from a GHES cluster experiencing replication delays.
+question: Which collection choice best fits the topology?
+options:
+- id: a
+  text: Collect an extended bundle from every node before checking available disk space.
+- id: b
+  text: Run the standalone bundle command on an arbitrary node and assume it represents the cluster.
+- id: c
+  text: Export only the appliance license because replication status is not diagnostic data.
+- id: d
+  text: Use the cluster-aware support bundle utility and follow the version-specific guidance.
+answer:
+- d
+explanation:
+  correct: Replication delays involve cluster behavior, so the cluster-aware utility and version-specific instructions
+    are the appropriate way to collect representative diagnostics.
+  wrong:
+    a: Collecting extended bundles from every node before checking disk space risks exhausting storage and exceeds
+      the stated need.
+    b: A standalone bundle from an arbitrary node may omit cluster-wide information needed to diagnose replication
+      delays.
+    c: A license export does not capture the logs and system data relevant to replication troubleshooting.
+sources:
+- url: https://docs.github.com/en/enterprise-server@3.23/admin/administering-your-instance/administering-your-instance-from-the-command-line/command-line-utilities
+  title: Command-line utilities
+  checked: '2026-12-13'
+  expect:
+  - ghe-cluster-support-bundle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

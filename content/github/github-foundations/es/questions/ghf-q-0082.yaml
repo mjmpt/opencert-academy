@@ -1,0 +1,26 @@
+id: ghf-q-0082
+exam: github-foundations
+lang: es
+scenario: Una empresa multinacional aprovisiona las identidades de desarrolladores desde su proveedor de identidad
+  y exige que solo trabajen en repositorios propiedad de la empresa. Sus desarrolladores no necesitan publicar repositorios
+  públicos ni contribuir a proyectos ajenos a la empresa.
+question: ¿Qué modelo de cuenta se ajusta mejor a este límite de identidad y colaboración?
+options:
+- id: a
+  text: Miembros de la organización que usan cuentas personales con invitaciones a repositorios
+- id: b
+  text: Equipos de repositorio sincronizados desde perfiles de usuario públicos
+- id: c
+  text: Colaboradores externos con acceso a los repositorios de toda la organización
+- id: d
+  text: Enterprise Managed Users vinculados al proveedor de identidad
+explanation:
+  correct: Enterprise Managed Users permite que la empresa administre las identidades de sus miembros mediante un
+    proveedor de identidad y limita su colaboración al contexto de la empresa.
+  wrong:
+    a: Las cuentas personales pueden unirse a una organización, pero el requisito indicado es administrar el ciclo
+      de vida de las identidades desde la empresa.
+    b: Los equipos organizan el acceso, pero no hacen que las cuentas de usuario sean administradas por un proveedor
+      de identidad.
+    c: Los colaboradores externos son para quienes necesitan acceso a repositorios seleccionados sin pertenecer
+      a la organización; no proporcionan el modelo de identidad administrada solicitado.

@@ -1,0 +1,44 @@
+id: ghf-q-0063
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A contributor makes a small edit in github.dev but has not committed it. They plan to switch browsers
+  before returning to the work.
+question: What is the safest next step?
+options:
+- id: a
+  text: Close the browser because edits are automatically pushed
+- id: b
+  text: Assume GitHub has already stored the edit in the repository
+- id: c
+  text: Create a Codespace and expect it to import browser local storage
+- id: d
+  text: Commit the change to the intended branch before switching
+answer:
+- d
+explanation:
+  correct: The web editor keeps work in browser local storage until it is committed, so committing makes the change
+    durable in repository history.
+  wrong:
+    a: Edits are not automatically committed or pushed by closing the browser.
+    b: Uncommitted edits are not yet saved as a repository change.
+    c: A Codespace does not automatically import the browser editor local storage.
+sources:
+- url: https://docs.github.com/en/codespaces/the-githubdev-web-based-editor
+  title: Using VS Code for the Web from GitHub (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Your work is saved in the browser's local storage until you commit it
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

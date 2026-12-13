@@ -1,0 +1,47 @@
+id: vault-q-0105
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8b
+type: single
+difficulty_target: hard
+sources:
+- url: https://developer.hashicorp.com/vault/docs/configuration/storage
+  title: Storage | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - some backends support high availability while others provide a more robust backup
+    and restoration process
+origin: ai-draft
+lang: en
+scenario: An architecture team compares integrated and external storage for a production
+  service.
+question: Which evaluation is most complete?
+options:
+- id: a
+  text: Select whichever backend has the shortest configuration file.
+- id: b
+  text: Assume every backend has identical quorum and restore behavior.
+- id: c
+  text: Compare documented HA, backup, restore, dependencies, and the team’s ability
+    to operate each design.
+- id: d
+  text: Choose an external backend because barrier encryption applies only to Raft.
+answer:
+- c
+explanation:
+  correct: Backend trade-offs include HA support, backup and restoration, dependencies,
+    and operational ownership.
+  wrong:
+    a: Configuration length does not establish availability or recovery suitability.
+    b: Backend capabilities and restoration procedures differ and must be checked
+      individually.
+    d: The barrier encrypts stored data regardless of the selected supported backend.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

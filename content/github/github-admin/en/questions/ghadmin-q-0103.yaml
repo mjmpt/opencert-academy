@@ -1,0 +1,42 @@
+id: ghadmin-q-0103
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reviewer needs to identify who removed a team from a repository yesterday.
+question: Which evidence source should the enterprise administrator search first?
+options:
+- id: a
+  text: Review the integration client request count for the entire month.
+- id: b
+  text: Search the enterprise audit log for the relevant team or repository permission event.
+- id: c
+  text: Inspect current branch contents and infer the actor from the commit author.
+- id: d
+  text: Ask each team member to export their local shell history.
+answer:
+- b
+explanation:
+  correct: The enterprise audit log supports searching for documented administrative actions and their actors.
+  wrong:
+    a: B measures API activity, not the access change itself.
+    c: C commit authorship does not establish who changed team access.
+    d: D local shell history is incomplete and is not the enterprise audit record.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - You can search an extensive list of audited actions in your enterprise.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

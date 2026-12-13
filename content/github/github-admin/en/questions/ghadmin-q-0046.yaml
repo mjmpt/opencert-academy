@@ -1,0 +1,43 @@
+id: ghadmin-q-0046
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A finance analyst needs the enterprise's current consumed license count and has billing-manager access
+  to GitHub Enterprise Cloud.
+question: Where should the analyst look for detailed enterprise license use?
+options:
+- id: a
+  text: Open repository insights and total active contributors.
+- id: b
+  text: Open the organization audit log and count member events.
+- id: c
+  text: Open the enterprise security overview and export alerts.
+- id: d
+  text: Open Billing and licensing, then select Licensing.
+answer:
+- d
+explanation:
+  correct: Enterprise Billing and licensing leads to the Licensing view, where consumed license use is shown.
+  wrong:
+    a: Contributor activity is not the documented licensing measure.
+    b: Audit events do not replace the enterprise licensing report.
+    c: Security overview reports security data, not license consumption.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/billing/how-tos/manage-plan-and-licenses/view-enterprise-usage
+  title: Viewing usage for your GitHub Enterprise plan
+  checked: '2026-12-13'
+  expect:
+  - Click Licensing to show detailed information on license use
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

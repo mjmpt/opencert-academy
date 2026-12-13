@@ -1,0 +1,46 @@
+id: ckad-q-0032
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.3
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The `worker` container is the suspected source of a memory alert in a multi-container Pod. The
+  operator needs container-level metrics for that Pod.
+question: 'Complete `kubectl top pod catalog-6d75c7d9d4-q7w5n -n shop ____` with the flag that displays
+  metrics for each container in the Pod.'
+options:
+- id: a
+  text: --containers
+- id: b
+  text: --sum
+- id: c
+  text: --no-headers
+- id: d
+  text: --use-protocol-buffers
+answer:
+- a
+explanation:
+  correct: The `--containers` flag displays metrics for containers within the Pod.
+  wrong:
+    b: '`--sum` aggregates the reported metrics rather than displaying each container separately.'
+    c: '`--no-headers` removes the header row; it does not change the metric granularity.'
+    d: This output encoding option does not select per-container metrics.
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/
+  title: kubectl top pod (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - --containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- --containers

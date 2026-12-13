@@ -1,0 +1,16 @@
+id: pmp-q-0084
+exam: pmp
+lang: pl
+scenario: 'Zakres został opisany na piśmie, ale nigdy nie uzgodniony. Dwie grupy finansują sprzeczne interpretacje, a koszty obu obciążają projekt.'
+question: 'Który mechanizm pominięto?'
+options:
+  - { id: a, text: 'Obtain stakeholder agreement on project scope' }
+  - { id: b, text: 'Define scope' }
+  - { id: c, text: 'Break down scope into work packages' }
+  - { id: d, text: 'Plan resources' }
+explanation:
+  correct: 'Wskazanym mechanizmem jest uzgodnienie zakresu. Brak uzgodnienia pozwala równoległym interpretacjom pochłaniać budżet.'
+  wrong:
+    b: 'Zakres został opisany. Nie został uzgodniony.'
+    c: 'Podział nieuzgodnionego zakresu utrwala rozbieżności.'
+    d: 'Przydzielenie zasobów do nieuzgodnionego zakresu finansuje konflikt.'

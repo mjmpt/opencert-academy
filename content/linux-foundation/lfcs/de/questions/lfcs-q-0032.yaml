@@ -1,0 +1,25 @@
+id: lfcs-q-0032
+exam: lfcs
+lang: de
+scenario: Ein Server unter 198.51.100.18/24 erreicht ein entferntes Subnetz über 198.51.100.1. Während eines Vorfalls muss
+  das Team wissen, welche Schnittstelle und Quelladresse der Kernel für 192.0.2.44 auswählt.
+question: Welche schreibgeschützte Abfrage liefert die Routenentscheidung für dieses Ziel?
+options:
+- id: a
+  text: ip route show dev 192.0.2.44
+- id: b
+  text: ip route get 192.0.2.44
+- id: c
+  text: ip neigh get 192.0.2.44 dev ens192
+- id: d
+  text: ip link set dev ens192 up
+explanation:
+  correct: '`ip route get` weist den Kernel an, den Pfad für ein bestimmtes Ziel aufzulösen, und zeigt den ausgewählten Routenkontext
+    an, etwa Gerät und Quelladresse.'
+  wrong:
+    a: '`show dev` filtert Routen nach dem Namen eines Ausgabegeräts. Der angegebene Wert ist eine Zieladresse, daher wird
+      keine zielspezifische Suche angefordert.'
+    c: Bei einer Nachbarabfrage wird eine Zuordnung zur Sicherungsschicht auf einem angegebenen lokalen Gerät ermittelt. Ein
+      entferntes geroutetes Ziel wird normalerweise stattdessen zum nächsten Hop aufgelöst.
+    d: Dies ändert den administrativen Linkstatus und liefert keine Routenentscheidung für ein Ziel. Es könnte den Netzwerkzugriff
+      des Servers unterbrechen.

@@ -1,0 +1,47 @@
+id: lfcs-q-0066
+exam: lfcs
+objective_ids:
+- lfcs-storage-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team adds an NFS automount unit and wants it to wait for network readiness. They propose placing After=network-online.target
+  on the .automount unit.
+question: What is the soundest configuration decision?
+options:
+- id: a
+  text: Keep that ordering on .automount because it performs the network mount itself.
+- id: b
+  text: Set User=nfs on .automount so the remote server can establish readiness.
+- id: c
+  text: Put network-specific mount ordering on the paired mount unit and avoid that ordering on .automount.
+- id: d
+  text: Nest another automount beneath the first to isolate network ordering.
+answer:
+- c
+explanation:
+  correct: The mount unit handles the filesystem operation and systemd supplies network dependencies there; systemd
+    warns that ordering the automount after network-online can create a cycle.
+  wrong:
+    a: The automount unit supervises path access; it does not perform the filesystem mount, and the proposed ordering
+      can form a cycle.
+    b: User= is not a useful mount-unit setting, and assigning it to the automount does not express network readiness.
+    d: Nested automounts are discouraged because establishing the inner point pins the outer mount and defeats its
+      purpose.
+sources:
+- url: https://www.freedesktop.org/software/systemd/man/latest/systemd.automount.html
+  title: systemd.automount (systemd)
+  checked: '2026-12-13'
+  expect:
+  - should not set After= or Requires= for mount dependencies here
+  - should not be nested
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

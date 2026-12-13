@@ -1,0 +1,44 @@
+id: pcpp1-q-0034
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.12
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A monitoring service receives an object that may be a Device instance or an instance of a Device subclass.
+  The service must accept either form when checking the object against the Device hierarchy.
+question: Which check matches that requirement?
+options:
+- id: a
+  text: Use type(item) to retrieve the class, then compare it with Device by identity.
+- id: b
+  text: Use Device.__dict__ to determine the runtime class of item.
+- id: c
+  text: Use isinstance(item, Device) to accept Device instances and its subclasses.
+- id: d
+  text: Use type(Device) to retrieve the runtime class of item.
+answer:
+- c
+explanation:
+  correct: isinstance checks whether the value is an instance of the class or a subclass, matching the hierarchy
+    requirement.
+  wrong:
+    a: type(item) returns the direct class, but exact identity comparison with Device excludes subclasses.
+    b: Device.__dict__ describes the class namespace, not the runtime type of an unrelated value.
+    d: type(Device) returns the metaclass of the class object, usually type, not the class of item.
+sources:
+- url: https://docs.python.org/3/library/functions.html#isinstance
+  title: Python built-in function isinstance
+  checked: '2026-12-13'
+  expect:
+  - Return True if the object argument is an instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: cca-q-0049
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-cluster-mesh-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team wants pods in two trusted Kubernetes clusters to communicate without routing application
+  packets through an extra proxy.
+question: Which Cluster Mesh property supports this design?
+options:
+- id: a
+  text: Enable a single shared Kubernetes API server so both clusters use one control plane.
+- id: b
+  text: Cilium agents program datapaths using local and synchronized remote state, and pod traffic goes directly
+    between nodes.
+- id: c
+  text: Expose every workload through a public load balancer and rely on external DNS only.
+- id: d
+  text: Replace the Cilium datapath with a mandatory application proxy between every pod.
+answer:
+- b
+explanation:
+  correct: Cluster Mesh synchronizes remote state so Cilium can program node datapaths for direct pod traffic between
+    clusters.
+  wrong:
+    a: Cluster Mesh connects separate clusters; it does not require merging their Kubernetes API servers.
+    c: Public load balancers and external DNS are not required for direct pod-to-pod connectivity.
+    d: Cluster Mesh uses the Cilium datapath and does not require a proxy between every pod.
+sources:
+- url: https://docs.cilium.io/en/stable/network/clustermesh/intro/
+  title: Multi-Cluster (Cluster Mesh), Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - single trust domain
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

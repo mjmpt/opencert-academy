@@ -1,0 +1,44 @@
+id: lfcs-q-0003
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A persistent sysctl file contains the desired value, but after a reboot the live value differs. Two files
+  assign the same key, and one filename sorts later than the other.
+question: What should the administrator inspect first to determine which setting takes effect?
+options:
+- id: a
+  text: The shell history of the administrator who last logged in.
+- id: b
+  text: The order of network interfaces shown by ip link.
+- id: c
+  text: The configuration directories, duplicate assignments, and lexicographic file order.
+- id: d
+  text: The service restart count for the application that uses the setting.
+answer:
+- c
+explanation:
+  correct: sysctl.d processes configuration from multiple directories and applies filename ordering, so a later
+    assignment may override the desired value.
+  wrong:
+    a: Shell history may reveal interactive commands but cannot establish which boot configuration assignment wins.
+    b: Interface enumeration does not explain precedence between sysctl configuration files.
+    d: An application restart count is not relevant to the kernel configuration load order.
+sources:
+- url: https://man7.org/linux/man-pages/man5/sysctl.d.5.html
+  title: sysctl.d(5), Linux manual pages
+  checked: '2026-12-13'
+  expect:
+  - All configuration files are sorted by their filename
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

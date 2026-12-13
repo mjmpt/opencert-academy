@@ -1,0 +1,20 @@
+id: pmp-q-0044
+exam: pmp
+lang: pl
+scenario: Podczas rozpoczęcia projektu uzgodniono oczekiwania. Osiem miesięcy później, pod wpływem marketingu dostawcy, użytkownicy oczekują funkcji wycofanych z zakresu projektu w drugim miesiącu.
+question: Co powinien zrobić kierownik?
+options:
+- id: a
+  text: Obwinić użytkowników za to, że nie przeczytali zakresu
+- id: b
+  text: Ponownie uzgodnić oczekiwania na podstawie aktualnych informacji o zakresie i rezultatach, rozmawiając z zainteresowanymi interesariuszami
+- id: c
+  text: Po cichu ponownie dodać wycofane funkcje
+- id: d
+  text: Odesłać użytkowników do slajdów z pierwotnego spotkania rozpoczynającego projekt
+explanation:
+  correct: Oczekiwania ulegają zmianom i trzeba je ponownie uzgadniać. Omówienie aktualnych informacji pozwala odnieść oczekiwania do rzeczywistego zakresu bez obwiniania kogokolwiek.
+  wrong:
+    a: Obwinianie zniechęca do słuchania i uniemożliwia uzgodnienie oczekiwań.
+    c: Ciche ponowne dodanie funkcji narusza dyscyplinę zarządzania bazą odniesienia.
+    d: Stare slajdy nie odpowiadają na obecne oczekiwania.

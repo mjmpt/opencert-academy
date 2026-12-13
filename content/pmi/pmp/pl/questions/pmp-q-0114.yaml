@@ -1,0 +1,23 @@
+id: pmp-q-0114
+exam: pmp
+lang: pl
+scenario: Dostawca spełnia wszystkie wskaźniki umowne, ale rezultat usługi rozczarowuje, ponieważ wskaźniki
+  mierzą czas reakcji, a nie jakość rozwiązania problemu.
+question: Które działania w obszarze zaopatrzenia są najlepszą odpowiedzią?
+options:
+- id: a
+  text: Natychmiastowe rozwiązanie umowy bez dowodów
+- id: b
+  text: Uznanie wskaźników za prawdziwe, ponieważ zapisano je w umowie
+- id: c
+  text: Ponowny pomiar tych samych wskaźników z większą dokładnością
+- id: d
+  text: Weryfikacja celów umowy względem rezultatów, ocena jakości rozwiązywania problemów oraz zmiana
+    celów w ramach ładu zarządczego
+explanation:
+  correct: Weryfikacja celów i ocena wyników względem rzeczywistych rezultatów ujawniają manipulowanie
+    wskaźnikami. Można spełnić wskaźniki umowne, a jednocześnie nie osiągnąć celów.
+  wrong:
+    a: Rozwiązanie umowy bez dowodów grozi sporem.
+    b: Wskaźniki umowne są narzędziami, a nie prawdą z samej definicji.
+    c: Dokładniejszy pomiar niewłaściwych wskaźników pogłębia zniekształcenie.

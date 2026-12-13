@@ -1,0 +1,21 @@
+id: az700-q-0009
+exam: az-700
+lang: ko
+scenario: 한 회사가 워크로드 VNet을 허브 VNet과 피어링하고 두 번째 워크로드 VNet도 같은 허브와 피어링합니다. 첫 번째 워크로드의 VM이 두 번째 워크로드의 VM에 연결할 수 없습니다.
+question: 의도한 전이 경로를 제공하려면 네트워크 엔지니어는 무엇을 변경해야 합니까?
+options:
+- id: a
+  text: Deploy or select a supported hub routing design, then configure the required routes and forwarding through
+    its router or NVA.
+- id: b
+  text: Enable gateway transit on both workload peerings, which makes the hub forward every spoke flow automatically.
+- id: c
+  text: Create a third peering resource between the two workload VNets without checking their address ranges.
+- id: d
+  text: Add an NSG allow rule to each VM subnet because peering routes are transitive but security rules block them.
+explanation:
+  correct: VNet 피어링은 스포크 간 전이 라우팅을 자동으로 제공하지 않습니다. 허브 라우터 또는 NVA에 명시적으로 경로와 전달을 구성하면 의도한 경로를 제공할 수 있습니다.
+  wrong:
+    b: 게이트웨이 전송은 지원되는 게이트웨이 시나리오에서 게이트웨이 연결을 공유합니다. 허브를 범용 전이 라우터로 만들지는 않습니다.
+    c: 접두사가 겹치지 않고 정책이 허용하면 직접 피어링을 선택할 수 있지만, 요청된 허브 전이 경로를 구성하지는 않습니다.
+    d: NSG 규칙은 흐름을 허용할 수 있지만 누락된 경로를 만들거나 피어링을 전이 가능하게 하지는 않습니다.

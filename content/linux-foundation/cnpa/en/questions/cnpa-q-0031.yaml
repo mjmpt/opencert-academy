@@ -1,0 +1,43 @@
+id: cnpa-q-0031
+exam: cnpa
+objective_ids:
+- cnpa-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Kubernetes administrator applies a NetworkPolicy that should restrict ingress to a billing deployment,
+  but an unwanted test connection still succeeds.
+question: What platform condition should be checked first?
+options:
+- id: a
+  text: Whether the selected telemetry exporter supports trace links
+- id: b
+  text: Whether the namespace has a default service account token
+- id: c
+  text: Whether the billing pods use structured application logs
+- id: d
+  text: Whether the cluster network plugin enforces NetworkPolicy
+answer:
+- d
+explanation:
+  correct: Kubernetes NetworkPolicy behavior depends on a network plugin that implements and enforces the API.
+  wrong:
+    a: Trace export does not determine packet filtering behavior.
+    b: Service account token settings do not establish NetworkPolicy enforcement.
+    c: Log structure can help diagnose a request but does not enforce the network rule.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Kubernetes Network Policies
+  checked: '2026-12-13'
+  expect:
+  - network plugin
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

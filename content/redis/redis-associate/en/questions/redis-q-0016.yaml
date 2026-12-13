@@ -1,0 +1,43 @@
+id: redis-q-0016
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An equipment record stores completed inspections in a JSON array at $.checks. The Python service must
+  add a new inspection after the existing final item.
+question: Which RedisJSON operation matches this change?
+options:
+- id: a
+  text: Set the document root to the new inspection object.
+- id: b
+  text: Append the inspection value at the $.checks array path.
+- id: c
+  text: Read the full document and write it unchanged.
+- id: d
+  text: Replace $.checks with a one-element array.
+answer:
+- b
+explanation:
+  correct: JSON.ARRAPPEND adds values after the last element of the selected array.
+  wrong:
+    a: A root replacement discards the rest of the equipment record.
+    c: A read followed by an unchanged write does not add the new inspection.
+    d: Replacing the array with one element removes the existing inspection entries.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/json/
+  title: JSON (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Append the JSON values into the array at path after the last element
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

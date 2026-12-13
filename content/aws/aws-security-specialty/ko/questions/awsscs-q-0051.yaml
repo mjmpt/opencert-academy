@@ -1,0 +1,21 @@
+id: awsscs-q-0051
+exam: aws-security-specialty
+lang: ko
+scenario: 데이터 파이프라인이 Amazon S3 버킷으로 객체 요청을 보냅니다. 검토 결과 클라이언트 하나가 HTTP를 사용하고 있으며, 팀은 자격 증명 정책에서 액세스를 허용하더라도 버킷 자체에서
+  평문 요청을 거부하도록 하려 합니다.
+question: 최소 TLS 버전을 지정하지 않고 HTTPS를 가장 잘 강제하는 버킷 정책 조건은 무엇입니까?
+options:
+- id: a
+  text: 모든 PutObject 요청에 서버 측 암호화를 요구합니다.
+- id: b
+  text: s3:TlsVersion이 1.2보다 클 때 요청을 거부합니다.
+- id: c
+  text: 소스 IP가 VPC CIDR 범위에 있을 때만 요청을 허용합니다.
+- id: d
+  text: aws:SecureTransport가 false일 때 요청을 거부합니다.
+explanation:
+  correct: aws:SecureTransport는 요청이 HTTPS를 사용했는지 평가합니다. 값이 false인 경우 명시적 거부를 적용하면 특정 TLS 버전을 제한하지 않고 평문 전송을 차단합니다.
+  wrong:
+    a: 서버 측 암호화는 객체를 수신한 후 저장된 객체를 보호합니다. 요청 페이로드가 HTTP를 통해 도착하는 것은 방지하지 않습니다.
+    b: TLS 버전에 대한 초과 비교는 HTTPS만 허용한다는 의미가 아니며, 최소 버전 요구 사항과 반대 방향으로 버전을 제한합니다.
+    c: 소스 IP 조건은 네트워크의 출처를 제한하지만 요청이 암호화된 전송을 사용하는지는 판단하지 않습니다.

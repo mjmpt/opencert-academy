@@ -1,0 +1,46 @@
+id: jsec-q-0016
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A warehouse SRX sends an application packet to a remote site through a route-based IPsec VPN. The WAN
+  capture shows an outer packet addressed to the peer gateway.
+question: Which destination remains in the original protected packet after tunnel-mode encapsulation?
+options:
+- id: a
+  text: The remote application host address from the original packet.
+- id: b
+  text: The local SRX public interface address.
+- id: c
+  text: The peer gateway public address only.
+- id: d
+  text: The local tunnel interface address in every case.
+answer:
+- a
+explanation:
+  correct: Tunnel mode carries the original packet inside a new outer packet. Its inner destination remains the
+    remote application host.
+  wrong:
+    b: The local public address serves as an outer endpoint address, not the original packet destination.
+    c: The peer gateway is the outer destination. The inner destination identifies the protected host.
+    d: A tunnel interface may be part of the route-based forwarding design, but it does not replace the original
+      packet destination.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/topic-map/ipsec-security-associations-overview.html
+  title: IPsec Security Associations Overview (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - outer IP header specifies
+  - inner IP header specifies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

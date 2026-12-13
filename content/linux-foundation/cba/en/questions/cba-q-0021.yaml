@@ -1,0 +1,46 @@
+id: cba-q-0021
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team has a deployed Backstage app that combines a catalog page with two organization-specific
+  features. An engineer says the app itself implements every feature.
+question: Which description best reflects the framework roles?
+options:
+- id: a
+  text: The app is a backend plugin, and core refers only to the frontend theme.
+- id: b
+  text: Core is the deployed portal, the app is its database, and plugins are user accounts.
+- id: c
+  text: Plugins contain the app configuration, while core stores every organization-specific feature.
+- id: d
+  text: Core supplies shared functionality, the app composes an organizational instance, and plugins provide features.
+answer:
+- d
+explanation:
+  correct: Backstage distinguishes shared core, an app instance maintained by an organization, and plugins that
+    add functionality.
+  wrong:
+    a: An app is not simply a backend plugin, and core includes shared framework capabilities.
+    b: The app is not a database, and plugins are features rather than accounts.
+    c: The app composes plugins; core is not the storage location for every custom feature.
+sources:
+- url: https://backstage.io/docs/overview/architecture-overview/
+  title: Architecture overview (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Core
+  - app represents a deployed instance
+  - Plugins
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,28 @@
+id: ghactions-q-0116
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo de un repositorio falla porque una acción está bloqueada por la política de acciones
+  seleccionadas de su organización. La acción se necesita para un flujo de trabajo de implementación, y el equipo
+  de seguridad aún no ha revisado su código fuente.
+question: ¿Qué debería hacer primero el equipo de plataforma?
+options:
+- id: a
+  text: Deshabilitar la política de la organización hasta que todos los flujos de trabajo de los repositorios se
+    ejecuten correctamente.
+- id: b
+  text: Añadir un comodín para todas las acciones de cada editor que use el repositorio.
+- id: c
+  text: Asignar al flujo de trabajo un token con más permisos para que pueda eludir el bloqueo de la política.
+- id: d
+  text: Revisar el código fuente y la revisión exactos de la acción; después, solicitar una excepción de alcance
+    limitado si se aprueba.
+explanation:
+  correct: El equipo debería establecer primero la confianza en la dependencia exacta. Si se aprueba, puede añadir
+    la excepción mínima necesaria a la política y documentar quién es responsable.
+  wrong:
+    a: Deshabilitar la política elimina el control para todos los flujos de trabajo afectados, en vez de resolver
+      la decisión sobre esta dependencia.
+    b: Un comodín amplio para editores puede permitir acciones no relacionadas y contraviene el propósito de una
+      política que selecciona las fuentes permitidas.
+    c: Los permisos del token rigen el acceso a la API y no resuelven una política de elegibilidad de acciones;
+      además, ampliar los permisos aumenta el impacto potencial.

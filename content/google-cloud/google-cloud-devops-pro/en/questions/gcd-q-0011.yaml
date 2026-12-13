@@ -1,0 +1,49 @@
+id: gcd-q-0011
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A private pool peers with a shared VPC. A private managed database is separately peered with that shared
+  VPC, but the build times out.
+question: Which network property best explains the failure?
+options:
+- id: a
+  text: Cloud Deploy only accepts Cloud Run images.
+- id: b
+  text: Cloud Build steps cannot share data across containers.
+- id: c
+  text: VPC peering is not transitive across the shared VPC.
+- id: d
+  text: Artifact Registry requires the default worker pool.
+answer:
+- c
+explanation:
+  correct: The documented topology has multiple peered networks. VPC peering does not provide transitive connectivity,
+    so the pool cannot reach the separately peered managed service through that chain.
+  wrong:
+    a: The failure concerns a network path from a build worker, not a Cloud Deploy runtime restriction.
+    b: Build steps share a local Docker network; this does not explain VPC reachability.
+    d: Artifact Registry can be used with private network designs when connectivity is configured.
+sources:
+- url: https://docs.cloud.google.com/build/docs/private-pools/use-in-private-network
+  title: Using Cloud Build in a private network
+  checked: '2026-12-13'
+  expect:
+  - lack of transitive peering
+- url: https://docs.cloud.google.com/build/docs/overview
+  title: Overview of Cloud Build
+  checked: '2026-12-13'
+  expect:
+  - local Docker network named
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

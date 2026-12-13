@@ -1,0 +1,20 @@
+id: ckad-q-0046
+exam: ckad
+lang: zh-hans
+scenario: 在 `billing` 命名空间中创建第三个副本时，某个 Deployment 被拒绝。API 响应指出 requests.memory 配额超限。节点仍有可用内存。
+question: 运维人员首先应检查什么？
+options:
+- id: a
+  text: 调度器配置，因为 API 配额检查发生在放置 Pod 时
+- id: b
+  text: 容器内存限制，然后逐步调低，直到 API 接受该 Pod
+- id: c
+  text: 节点镜像缓存，因为可用内存统计不包含已缓存的层
+- id: d
+  text: 命名空间 ResourceQuota 中 requests.memory 的用量，以及副本的资源请求
+explanation:
+  correct: 拒绝信息指出了命名空间配额维度。将其已用值和硬上限与副本的资源请求进行比较。节点有可用内存并不能覆盖命名空间准入限制。请求配额与调度容量是两个不同概念。
+  wrong:
+    b: 响应指出的是 requests.memory，而不是运行时内存限制。
+    c: 镜像缓存状态不会决定 ResourceQuota 的计量。
+    a: 配额准入发生在调度器放置已准入的 Pod 之前。

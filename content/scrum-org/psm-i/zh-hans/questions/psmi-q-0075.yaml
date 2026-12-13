@@ -1,0 +1,20 @@
+id: psmi-q-0075
+exam: psm-i
+lang: zh-hans
+scenario: 某项发布预测假设团队保持稳定，但两名 Developers 被调派去处理紧急支持工作。
+question: 接下来最好的做法是什么？
+options:
+- id: a
+  text: 保留旧预测，以免让利益相关者不安。
+- id: b
+  text: 使用当前信息更新预测，并说明假设发生了变化。
+- id: c
+  text: 移除 Definition of Done 检查，以弥补影响。
+- id: d
+  text: 要求团队加班，直到达到原定日期。
+explanation:
+  correct: 人员调派改变了预测中的人员配置假设，因此应使用当前信息并沟通由此产生的变化。
+  wrong:
+    a: 明知假设不成立仍保留基于该假设的预测，会误导利益相关者。
+    c: Definition of Done 检查用于保障质量，不应为了满足预测而取消。
+    d: 加班无法可靠地恢复产能，也不是制定预测的可靠依据。

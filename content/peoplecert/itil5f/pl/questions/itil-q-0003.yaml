@@ -1,0 +1,19 @@
+id: itil-q-0003
+exam: itil5f
+lang: pl
+scenario: "Szablon zgłoszenia prosi analityka o podanie terminu określającego to, co usługa umożliwia konsumentowi, w odróżnieniu od tego, jak niezawodnie działa."
+question: "Wpisz termin określający to, co usługa umożliwia konsumentowi: ____"
+options:
+  - { id: a, text: "Output" }
+  - { id: b, text: "Sponsor" }
+  - { id: c, text: "Warranty" }
+  - { id: d, text: "Utility" }
+accept:
+  - "Utility"
+fold_case: true
+explanation:
+  correct: "Utility opisuje przydatność związaną z tym, co umożliwia usługa, oraz z ograniczeniami, które usuwa."
+  wrong:
+    a: "Output to namacalny lub niematerialny produkt końcowy. Pytanie dotyczy właściwości umożliwiającej działanie."
+    b: "Sponsor to rola upoważniająca do inwestycji. Nie jest to właściwość usługi."
+    c: "Warranty określa zapewnienie wydajności, a nie to, co usługa umożliwia."

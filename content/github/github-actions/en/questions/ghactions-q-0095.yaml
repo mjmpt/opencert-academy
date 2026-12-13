@@ -1,0 +1,51 @@
+id: ghactions-q-0095
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator updates an organization secret through the REST API and then lists the organization's
+  secrets to confirm the update. The list response contains the secret name and timestamps but no value.
+question: What should the administrator do to verify runtime access without exposing the credential?
+options:
+- id: a
+  text: Request the secret again with an administrative token that has broader read permissions.
+- id: b
+  text: Decode the encrypted value returned by the API using the organization public key.
+- id: c
+  text: Run a controlled workflow in an allowed repository that checks whether the secret is nonempty without printing
+    it.
+- id: d
+  text: Add a temporary step that prints the full `secrets` context to the workflow log.
+answer:
+- c
+explanation:
+  correct: Secret listing returns metadata rather than cleartext. A controlled workflow can test availability without
+    printing the secret value.
+  wrong:
+    a: Increasing read permissions does not change the API's metadata-only behavior for stored secret values.
+    b: The API does not return the stored encrypted secret value for retrieval, and the public key is for encryption
+      rather than decryption.
+    d: Printing the context would expose credentials in logs and is not a safe verification method.
+sources:
+- url: https://docs.github.com/en/rest/actions/secrets
+  title: REST API endpoints for GitHub Actions Secrets
+  checked: '2026-12-13'
+  expect:
+  - without revealing their encrypted values
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - use the secrets context
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

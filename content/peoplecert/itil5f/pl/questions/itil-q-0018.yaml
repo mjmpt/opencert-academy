@@ -1,0 +1,16 @@
+id: itil-q-0018
+exam: itil5f
+lang: pl
+scenario: "Dostawca produktu cyfrowego sprzedaje platformę firmie. Firma oferuje następnie tę platformę, obsługiwaną przez własnych pracowników, tysiącom klientów końcowych jako swoją usługę."
+question: "Które stwierdzenie najlepiej odróżnia tu dostawcę usług od dostawcy produktu?"
+options:
+  - { id: a, text: "Klienci końcowi są dostawcami usług" }
+  - { id: b, text: "Dostawca produktu i dostawca usług to pojęcia wymienne" }
+  - { id: c, text: "Dostawca produktu dostarcza produkt. Firma, łącząc ten produkt z własnymi zasobami i zdolnościami, staje się dostawcą usług dla swoich klientów" }
+  - { id: d, text: "Firma jest wyłącznie odbiorcą, więc nie może świadczyć usług" }
+explanation:
+  correct: "Dostawca produktu sprzedaje zasoby wspierające usługi. Organizacja, która łączy produkty z własnymi zdolnościami, by obsługiwać odbiorców, działa jako dostawca usług."
+  wrong:
+    a: "Klienci końcowi korzystają z usługi. Nie świadczą jej."
+    b: "Te pojęcia określają różne role w relacji. Organizacja może być odbiorcą w jednej relacji, a dostawcą w innej."
+    d: "Odbiorcy produktu dostawcy często stają się dostawcami usług dla własnych klientów. Taka wielopoziomowa relacja jest normalna."

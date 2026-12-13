@@ -1,0 +1,22 @@
+id: ghf-q-0074
+exam: github-foundations
+lang: es
+scenario: Un equipo quiere un gráfico que muestre únicamente el trabajo abierto con la etiqueta de seguridad para
+  la próxima iteración.
+question: ¿Qué configuración se ajusta mejor a la solicitud?
+options:
+- id: a
+  text: 'Gráfico histórico, eje X: tiempo, sin filtro'
+- id: b
+  text: 'Gráfico actual, eje X: iteración, filtro por la etiqueta de seguridad y el estado abierto'
+- id: c
+  text: 'Gráfico actual, eje X: responsable, filtro por estado cerrado'
+- id: d
+  text: Gráfico histórico, agrupación por repositorio y elementos completados archivados
+explanation:
+  correct: Un gráfico actual con filtros de iteración, etiqueta y estado se ajusta a esta consulta de la cola de
+    trabajo.
+  wrong:
+    a: Una serie temporal histórica no se centra en la cola de trabajo de la iteración actual.
+    c: El responsable y el estado cerrado no se ajustan a la solicitud.
+    d: Esta configuración se ajusta a la vista actual y sus filtros.

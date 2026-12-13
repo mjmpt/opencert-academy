@@ -1,0 +1,20 @@
+id: ghf-q-0016
+exam: github-foundations
+lang: pt-br
+scenario: Um mantenedor está documentando um código de resposta curto em uma issue do GitHub.
+question: Qual sintaxe de formatação melhor distingue esse valor literal curto do texto corrido?
+options:
+- id: a
+  text: Um cabeçalho de nível dois
+- id: b
+  text: Uma lista numerada
+- id: c
+  text: Código em linha
+- id: d
+  text: Um bloco delimitado por cercas que abrange toda a issue
+explanation:
+  correct: O código em linha marca valores literais curtos, como nomes de arquivos e identificadores.
+  wrong:
+    a: Um cabeçalho cria o título de uma seção, não uma formatação técnica em linha.
+    b: Uma lista numerada expressa itens ordenados.
+    d: Um bloco delimitado por cercas destina-se a código ou saída com várias linhas.

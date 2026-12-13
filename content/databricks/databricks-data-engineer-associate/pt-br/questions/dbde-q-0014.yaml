@@ -1,0 +1,21 @@
+id: dbde-q-0014
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um proprietário de dados quer que a ingestão continue enquanto os engenheiros inspecionam novos campos
+  antes de promovê-los a colunas tipadas.
+question: Qual modo é o mais apropriado?
+options:
+- id: a
+  text: addNewColumns sem monitoramento de reinicialização
+- id: b
+  text: failOnNewColumns
+- id: c
+  text: none sem uma coluna de dados resgatados
+- id: d
+  text: rescue
+explanation:
+  correct: O modo rescue retém campos inesperados na coluna de dados resgatados e não evolui o esquema declarado.
+  wrong:
+    a: Esse modo atualiza o esquema e para o fluxo, exigindo uma reinicialização gerenciada.
+    b: Esse modo para e exige uma atualização do esquema ou a remoção da entrada problemática.
+    c: Sem uma coluna de dados resgatados, novos campos podem ser ignorados.

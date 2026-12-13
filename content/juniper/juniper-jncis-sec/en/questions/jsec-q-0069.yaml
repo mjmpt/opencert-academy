@@ -1,0 +1,46 @@
+id: jsec-q-0069
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A reviewer sees repeated RG1 failovers after a link alarm. Someone proposes reducing the monitored interface
+  weight immediately so the active node stays primary.
+question: What should the operator do before changing the monitoring weight?
+options:
+- id: a
+  text: Disable all monitoring so the cluster stops recording failures
+- id: b
+  text: Increase preemption so the original node regains ownership
+- id: c
+  text: Correlate monitor failures with interface, log, and service-path evidence
+- id: d
+  text: Clear counters and commit the lower weight to see if the alert returns
+answer:
+- c
+explanation:
+  correct: Correlating monitor state, logs, and the affected path identifies whether the monitored failure reflects
+    a real loss of service reachability.
+  wrong:
+    a: Disabling monitoring can hide an actual forwarding failure and removes useful fault evidence.
+    b: Preemption changes preferred ownership behavior; it does not repair or explain the link alarm.
+    d: Clearing evidence and changing weight first makes diagnosis harder and can mask a valid failover condition.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/topic-map/security-chassis-cluster-interface-monitoring.html
+  title: Monitor Chassis Cluster Interfaces (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - Verify the chassis cluster status
+  - failover status
+  - and redundancy group information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

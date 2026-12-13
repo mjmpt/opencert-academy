@@ -1,0 +1,48 @@
+id: vaultadv-q-0024
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1h
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An HA Vault cluster shares storage across its active and standby nodes. After an approved change, an operator
+  needs to advance the encryption key used for new storage writes while preserving access to historical records.
+question: Which operation and expected key-ring behavior fit the change?
+options:
+- id: a
+  text: Rekey the barrier so each node receives a new independent encryption key.
+- id: b
+  text: Regenerate the root token because root tokens encrypt storage records.
+- id: c
+  text: Run `vault operator rotate` separately on every server and remove the previous key afterward.
+- id: d
+  text: Run `vault operator rotate` once for the cluster; new writes use the latest key and older keys remain available
+    for decryption.
+answer:
+- d
+explanation:
+  correct: Rotation installs a new encryption key for new writes. Older key-ring entries remain available to decrypt
+    data encrypted under earlier versions, and the operation is cluster-scoped in HA because the nodes share storage.
+  wrong:
+    a: Rekeying replaces unseal or recovery shares. It does not create independent per-server encryption keys.
+    b: A root token authorizes API operations. It is not the key used to encrypt storage records.
+    c: Rotation is per cluster in HA, not a separate operation on each server. Removing historical keys can make
+      older ciphertext unreadable.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/operator/rotate
+  title: operator rotate command (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - new key encrypts new data
+  - older keys in the ring decrypt older data
+  - runs per-cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,19 @@
+id: az700-q-0028
+exam: az-700
+lang: zh-hant
+scenario: 組織希望兩個內部部署網站之間的流量使用 Microsoft 網路。
+question: 請選出設計團隊在實作前應確認的兩個項目。
+options:
+- id: a
+  text: 在符合條件的 ExpressRoute 電路上啟用 Global Reach
+- id: b
+  text: 為網站間路徑設定 Azure 私人對等互連
+- id: c
+  text: 確認每條電路和每個位置都支援預定的連線
+- id: d
+  text: 在兩部客戶邊緣路由器上部署 FastPath
+explanation:
+  correct: Global Reach 會透過 ExpressRoute 電路連接內部部署網站。設計必須確認相關電路和位置支援所選的連線方式。
+  wrong:
+    b: 私人對等互連會透過閘道連接 Azure VNet 與內部部署路由。它不是連結客戶網站的功能。
+    d: FastPath 不會部署在客戶邊緣路由器上，也不會連接客戶網站。

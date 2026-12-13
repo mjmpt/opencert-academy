@@ -1,0 +1,45 @@
+id: pcdb-q-0038
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Cloud SQL dashboard has metric gaps during a period when application requests failed. CPU and active
+  connections also rose sharply.
+question: What should the operator do to investigate whether resource pressure contributed to the missing points?
+options:
+- id: a
+  text: Compare the gap interval with resource graphs and engine logs
+- id: b
+  text: Disable monitoring until the charts become continuous
+- id: c
+  text: Treat every missing point as zero database utilization
+- id: d
+  text: Increase the project quota for database instances
+answer:
+- a
+explanation:
+  correct: Correlating CPU, memory, connections, and engine logs can show whether exhaustion or restarts coincide
+    with missing telemetry.
+  wrong:
+    b: Disabling monitoring removes evidence needed to determine whether the database or telemetry path is impaired.
+    c: A gap is missing observation, not a measured zero, and resource pressure can interrupt metric collection.
+    d: An instance-count quota does not explain a metric collection gap or high connection counts on an existing
+      instance.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/troubleshooting
+  title: Troubleshooting Cloud SQL
+  checked: '2026-12-13'
+  expect:
+  - compare the metric gap time window with graphs for CPU utilization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

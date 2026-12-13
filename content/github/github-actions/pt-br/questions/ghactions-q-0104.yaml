@@ -1,0 +1,28 @@
+id: ghactions-q-0104
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe de engenharia de lançamento recebe nomes de ramificação por uma entrada de dispatch e usa um deles para
+  selecionar um arquivo de relatório. A variável do shell está entre aspas, mas o seletor de arquivos também aceita sintaxe
+  de caminhos.
+question: O que o autor do fluxo de trabalho deve fazer antes de usar o valor como seletor de relatório?
+options:
+- id: a
+  text: Converter o nome da ramificação para maiúsculas, pois cadeias de caracteres em maiúsculas não podem conter travessia
+    de diretório.
+- id: b
+  text: Confiar nas aspas do shell porque elas impedem todo tipo de interpretação por ferramentas posteriores.
+- id: c
+  text: Conceder permissão de escrita em contents ao trabalho para que o GitHub valide o caminho selecionado.
+- id: d
+  text: Validar o valor conforme o formato permitido para nomes de ramificação e de relatório e, em seguida, usar a interface
+    segura de argumentos do seletor.
+explanation:
+  correct: O transporte por variável de ambiente e as aspas do shell tratam da análise do shell e da divisão de palavras,
+    mas o seletor de arquivos que recebe o valor tem sua própria semântica de caminhos. Valide o formato permitido e passe
+    o valor pela interface prevista da ferramenta.
+  wrong:
+    a: Converter para maiúsculas é uma transformação, não uma política de caminhos. Isso não determina se o valor corresponde
+      a um relatório permitido.
+    b: Uma variável do shell entre aspas não é automaticamente segura para um programa que interpreta seu argumento como caminho
+      ou padrão.
+    c: A permissão de escrita no repositório não valida a entrada e aumenta o impacto de uma etapa comprometida.

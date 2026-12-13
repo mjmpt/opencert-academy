@@ -1,0 +1,43 @@
+id: pcdb-q-0055
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer's staging Cloud SQL instance should receive a scheduled system update before production so
+  the team can run acceptance tests.
+question: Which maintenance setting best creates a rollout interval for staging validation?
+options:
+- id: a
+  text: Add a deny period to both instances for the entire quarter
+- id: b
+  text: Configure staging for an earlier maintenance timing week than production
+- id: c
+  text: Increase the database storage allocation before the update
+- id: d
+  text: Disable maintenance notifications for the production project
+answer:
+- b
+explanation:
+  correct: Earlier rollout timing for staging can provide time to test before production's later scheduled update.
+  wrong:
+    a: A deny period postpones maintenance and does not create a staging-first sequence.
+    c: Storage allocation is unrelated to the relative maintenance rollout timing.
+    d: Disabling notifications reduces visibility and does not control rollout order.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/maintenance
+  title: Maintenance updates on Cloud SQL instances (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Maintenance timing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

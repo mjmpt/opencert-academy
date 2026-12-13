@@ -1,0 +1,45 @@
+id: redis-q-0008
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python service uses redis-py to create a device record with model and status fields. A later update
+  changes only status, and a maintenance check needs the mapping returned as Python strings.
+question: Which client setup and update behavior fits the requirement?
+options:
+- id: a
+  text: Use decode_responses=False and expect hset to replace fields omitted from its mapping.
+- id: b
+  text: Use decode_responses=True and expect hset to delete every field not included in its mapping.
+- id: c
+  text: Use decode_responses=True and expect hset to create or update supplied fields while retaining other fields.
+- id: d
+  text: Use decode_responses=False and store each field name as a separate Redis key automatically.
+answer:
+- c
+explanation:
+  correct: The redis-py guide shows decode_responses=True for string responses, and HSET changes supplied fields
+    without deleting unrelated fields.
+  wrong:
+    a: Disabling response decoding does not produce Python strings, and HSET does not replace the complete hash.
+    b: Response decoding is appropriate, but omission from HSET does not delete existing fields.
+    d: redis-py does not convert hash fields into independent keys, and disabling decoding does not meet the stated
+      return type.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/
+  title: redis-py guide (Python)
+  checked: '2026-12-13'
+  expect:
+  - decode_responses=True
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

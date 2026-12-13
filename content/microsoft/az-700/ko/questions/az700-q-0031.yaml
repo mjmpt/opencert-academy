@@ -1,0 +1,20 @@
+id: az700-q-0031
+exam: az-700
+lang: ko
+scenario: 팀에서 허브가 Microsoft 관리형이라는 이유로 연결된 지사 네트워크와 같은 주소 범위에 허브를 배치하자고 제안합니다.
+question: 올바른 설계 대응은 무엇입니까?
+options:
+- id: a
+  text: 고유한 허브 프리픽스를 예약하고 연결된 네트워크 범위와 대조해 확인한다
+- id: b
+  text: 허브 라우터가 지사 주소를 변환하므로 주소 중복을 허용한다
+- id: c
+  text: 주소 중복을 허용하는 Basic SKU를 사용한다
+- id: d
+  text: ExpressRoute Direct를 사용하도록 설정해 주소 지정 제약을 없앤다
+explanation:
+  correct: IPAM 할당에 없는 프리픽스를 예약해 허브와 지사 경로를 명확하게 구분합니다.
+  wrong:
+    b: Virtual WAN은 주소 공간이 중복되어도 변환을 통해 고유한 라우팅을 자동으로 제공하지 않습니다.
+    c: Basic SKU로 주소 중복 문제를 해결할 수 없습니다.
+    d: ExpressRoute Direct는 허브 주소 계획과 관련이 없습니다.

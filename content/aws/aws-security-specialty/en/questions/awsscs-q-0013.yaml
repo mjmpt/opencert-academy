@@ -1,0 +1,45 @@
+id: awsscs-q-0013
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A CloudTrail trail reports a value in `LatestCloudWatchLogsDeliveryError`, while S3 delivery is current.
+question: Which repair should the responder investigate?
+options:
+- id: a
+  text: Correct the CloudWatch Logs role policy used by the trail.
+- id: b
+  text: Add CloudWatch Logs permissions to the S3 bucket policy.
+- id: c
+  text: Enable an opt-in Region in every member account without checking the trail Region.
+- id: d
+  text: Change the S3 bucket encryption key policy only.
+answer:
+- a
+explanation:
+  correct: AWS identifies the CloudWatch Logs delivery error field and directs operators to check the CloudWatch
+    Logs role policy.
+  wrong:
+    b: S3 bucket policies govern S3 access and do not authorize delivery to CloudWatch Logs.
+    c: Region enrollment is relevant to missing member activity, but the reported error identifies the Logs destination
+      path.
+    d: An S3 encryption key policy does not address the separate CloudWatch Logs role authorization error.
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-troubleshooting.html
+  title: Troubleshooting issues with an organization trail
+  checked: '2026-12-13'
+  expect:
+  - LatestCloudWatchLogsDeliveryError
+  - CloudWatch Logs role policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

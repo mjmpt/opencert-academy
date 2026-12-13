@@ -1,0 +1,42 @@
+id: vault-q-0109
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8d
+type: single
+difficulty_target: easy
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/replication
+  title: Vault Enterprise replication | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+    - Vault Enterprise replication copies data from one Vault cluster, the primary, to one or more other Vault clusters, the secondaries.
+origin: ai-draft
+lang: en
+scenario: A company wants a second Vault Enterprise cluster to remain ready for promotion after a regional outage. It does not need the second cluster to serve ordinary requests during normal operation.
+question: Which replication goal matches this requirement?
+options:
+- id: a
+  text: Disaster recovery replication with a warm standby secondary.
+- id: b
+  text: Performance replication to serve users near the secondary region.
+- id: c
+  text: Integrated storage Raft replication between two separate clusters.
+- id: d
+  text: A second active primary that accepts independent writes.
+answer:
+- a
+explanation:
+  correct: DR replication maintains a warm standby that can be promoted after primary failure.
+  wrong:
+    b: Performance replication serves regional requests during normal operations.
+    c: Integrated storage is a within-cluster storage architecture, not cross-cluster replication.
+    d: Independent primaries risk conflicting state and data loss.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

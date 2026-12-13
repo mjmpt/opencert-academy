@@ -1,0 +1,25 @@
+id: ghactions-q-0123
+exam: github-actions
+lang: es
+scenario: Una organización cambia durante una auditoría la configuración de retención de artefactos de su repositorio
+  de 30 a 60 días. Está previsto que un artefacto de la ejecución del mes pasado venza según la política anterior.
+question: ¿Qué debe esperar el administrador para ese artefacto existente?
+options:
+- id: a
+  text: Recibe automáticamente el nuevo período de 60 días a partir de la fecha del cambio de política.
+- id: b
+  text: Se vuelve permanente porque la configuración de retención solo se aplica a las cargas nuevas.
+- id: c
+  text: Se convierte en una caché de dependencias y sigue las reglas de retención de caché.
+- id: d
+  text: Conserva su fecha de vencimiento actual, a menos que se gestione por separado mediante el proceso admitido
+    para artefactos.
+explanation:
+  correct: Un cambio en la retención del repositorio se aplica a los elementos creados posteriormente y no extiende
+    retroactivamente la vida útil de un artefacto existente.
+  wrong:
+    a: El cambio de política no reinicia el período de retención de un artefacto creado por una ejecución anterior
+      del flujo de trabajo.
+    b: Los artefactos existentes no se vuelven permanentes. Siguen sujetos a su fecha de vencimiento actual y a
+      los controles aplicables para su administración.
+    c: Los artefactos y las cachés de dependencias tienen propósitos distintos y comportamientos de retención independientes.

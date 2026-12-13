@@ -1,0 +1,51 @@
+id: ica-q-0015
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production change adds two related settings to an Istio control plane installation managed with istioctl.
+  The team wants reviewers to see the complete proposed configuration and retain it for the next maintenance window.
+question: Which approach best fits this production change?
+options:
+- id: a
+  text: Put the settings in application pod annotations and rely on Istio to treat them as control plane values.
+- id: b
+  text: Add separate one-off `--set` flags to an operator's shell history and discard them after installation.
+- id: c
+  text: Change the active Kubernetes context name to include both requested settings.
+- id: d
+  text: Create an `IstioOperator` YAML file with the settings and pass it to `istioctl install -f`.
+answer:
+- d
+explanation:
+  correct: An `IstioOperator` file records installation configuration in a reviewable artifact, and `istioctl install
+    -f` applies that file.
+  wrong:
+    a: Pod annotations can influence selected workload behavior, but they do not substitute for control plane installation
+      configuration.
+    b: '`--set` is useful for compact commands, but relying on untracked shell history leaves the production configuration
+      difficult to reproduce and review.'
+    c: A Kubernetes context selects a cluster. Its name does not configure Istio settings.
+sources:
+- url: https://istio.io/latest/docs/setup/install/istioctl/
+  title: Install with Istioctl (Istio)
+  checked: '2026-12-13'
+  expect:
+  - strongly recommended for production
+- url: https://istio.io/latest/docs/setup/additional-setup/customize-installation/
+  title: Customizing the installation configuration (Istio)
+  checked: '2026-12-13'
+  expect:
+  - specified in a YAML file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

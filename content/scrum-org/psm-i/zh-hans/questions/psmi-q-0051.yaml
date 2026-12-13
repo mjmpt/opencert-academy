@@ -1,0 +1,20 @@
+id: psmi-q-0051
+exam: psm-i
+lang: zh-hans
+scenario: 供应商故障威胁到一个已选定的产品待办事项，但仍可通过其他方法实现 Sprint 目标。
+question: 开发人员首先应该怎么做？
+options:
+- id: a
+  text: 因为一个已选定的事项受阻，所以取消 Sprint。
+- id: b
+  text: 请 Scrum Master 选择一个替代事项并分配负责人。
+- id: c
+  text: 继续执行原定任务顺序，等待供应商恢复服务。
+- id: d
+  text: 与产品负责人协作讨论范围，并调整 Sprint 待办事项列表，同时不放弃目标。
+explanation:
+  correct: 开发人员和产品负责人可以澄清范围并调整 Sprint 待办事项列表，同时维持 Sprint 目标。
+  wrong:
+    a: 如果 Sprint 目标仍可实现，仅有一个事项受阻并不是取消 Sprint 的理由。
+    b: Scrum Master 负责促进协作和指导，但不会选择替代工作，也不会分配其负责人。
+    c: 等待供应商恢复服务忽视了现有的替代方案，也会延误调整。

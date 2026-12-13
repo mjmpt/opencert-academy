@@ -1,0 +1,46 @@
+id: az700-q-0046
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A consumer engineer creates a private endpoint using a partner service alias. The endpoint remains pending,
+  and the application connection times out.
+question: What action must happen before the connection can carry traffic?
+options:
+- id: a
+  text: The consumer must change the endpoint NIC to a static public IP
+- id: b
+  text: The provider must approve the private endpoint connection request
+- id: c
+  text: The consumer must create a VNet peering connection to the provider
+- id: d
+  text: The provider must add the consumer subnet to a public DNS record
+answer:
+- b
+explanation:
+  correct: Private endpoint connections can require manual provider approval and pending connections are not active
+    for traffic.
+  wrong:
+    a: A private endpoint uses a private address in the consumer VNet rather than a public IP.
+    c: Private Link service avoids requiring direct VNet peering between provider and consumer.
+    d: A public DNS record does not approve the provider-side connection or create the private data path.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: otca-q-0049
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A software company wants applications to send telemetry through a shared tier that applies common processing
+  and owns backend credentials. It also needs a Collector close to each node for host data.
+question: Which deployment arrangement meets both requirements?
+options:
+- id: a
+  text: Run only a gateway and collect host data from the backend
+- id: b
+  text: Run separate exporters in each application with no Collector
+- id: c
+  text: Run a sidecar only for the shared backend credentials
+- id: d
+  text: Run node agents that forward to a gateway tier
+answer:
+- d
+explanation:
+  correct: Node agents collect near the hosts, while a gateway provides the shared processing and export tier.
+  wrong:
+    a: A backend does not collect host signals on behalf of the local nodes.
+    b: This removes the requested shared Collector tier and spreads backend handling to applications.
+    c: A sidecar is scoped to a pod and does not provide node-wide collection by itself.
+sources:
+- url: https://opentelemetry.io/docs/collector/deploy/
+  title: Deploy the Collector (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Agent deployment pattern
+  - Gateway deployment pattern
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

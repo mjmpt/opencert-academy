@@ -1,0 +1,20 @@
+id: awsdop-q-0042
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 一项机群补丁扫描报告了缺失的更新，但变更委员会尚未批准安装。
+question: 哪项后续步骤可以在不更改节点的情况下完成评估？
+options:
+- id: a
+  text: 对所有生产节点启动安装操作
+- id: b
+  text: 运行仅扫描的 Patch Manager 操作并查看合规性结果
+- id: c
+  text: 使用 State Manager 强制执行操作系统主版本升级
+- id: d
+  text: 将扫描报告视为所有更新都可以安全安装的证明
+explanation:
+  correct: 仅扫描的 Patch Manager 操作会评估缺失的更新并提供合规性结果，但不会安装更新。
+  wrong:
+    a: 安装操作会更改节点，并会在获得变更批准之前应用更新。
+    c: 强制执行主版本升级会更改操作系统，超出所请求的评估范围。
+    d: 扫描可以识别缺失的更新，但无法证明每项更新都可以安全安装或已获准安装。

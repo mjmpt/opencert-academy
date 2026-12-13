@@ -1,0 +1,46 @@
+id: jsec-q-0035
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A monitoring ticket says an SRX has not received a changed indicator from an external feed within one
+  minute. The external source is integrated as a third-party SecIntel feed.
+question: Which troubleshooting expectation is best supported by Juniper's documented feed behavior?
+options:
+- id: a
+  text: Feed update intervals vary by category, and unchanged content may produce no new download.
+- id: b
+  text: The firewall downloads every feed continuously, regardless of category or content changes.
+- id: c
+  text: Every integrated feed is refreshed at the customer-feed interval of 60 seconds.
+- id: d
+  text: Integrated feeds use the same fixed expiration time as infected-host entries.
+answer:
+- a
+explanation:
+  correct: Juniper documents category-specific intervals and notes that no content is downloaded when there is no
+    new update. The operator should identify the exact feed category and check its configured path.
+  wrong:
+    b: Feed requests are not equivalent to continuous downloads. Juniper notes that no new content is downloaded
+      when there is no update.
+    c: The documented 60-second interval applies to customer feeds in the cited table, not every integrated feed.
+    d: Feed expiration is determined by the feed TTL and varies by feed; the documentation does not define one shared
+      expiration for these categories.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-admin-guide/topics/concept/atp-cloud-cloud-feed-overview.html
+  title: Cloud Feeds for Juniper ATP Cloud (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - if there is no new content, no updates are downloaded at that time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

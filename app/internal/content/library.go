@@ -1,12 +1,14 @@
 package content
 
 import (
+	"archive/zip"
 	"bytes"
 	"fmt"
 	"html/template"
 	"io/fs"
 	"math"
 	"os"
+	"path"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -25,10 +27,15 @@ type Library struct {
 	Questions []*Question
 	Paths     *Paths // certification paths from data/paths.yaml; nil when the file is absent
 
-	exams      map[string]*Exam
-	objectives map[string]objRef // objective or skill ID -> where it sits
-	intros     map[string]*Intro // "exam/lang"
-	introList  []*Intro
+	// Read-only indices built after translation inheritance. Preserve the
+	// sorted input order for fallbacks, checkpoints and simulation seeding.
+	lessonsByExam map[string][]*Lesson
+	questionsByID map[string][]*Question
+	englishByExam map[string][]*Question
+	exams         map[string]*Exam
+	objectives    map[string]objRef // objective or skill ID -> where it sits
+	intros        map[string]*Intro // "exam/lang"
+	introList     []*Intro
 }
 
 type objRef struct {
@@ -41,6 +48,12 @@ type objRef struct {
 // Load reads data/exam-registry.yaml and every lesson and question under content/.
 // Folders whose name starts with "_" (templates) are skipped.
 func Load(root string) (*Library, error) {
+	return LoadExams(root, nil)
+}
+
+// LoadExams keeps the complete registry and path graph, but only walks the
+// selected content/<vendor>/<exam> trees. An empty selection loads everything.
+func LoadExams(root string, ids []string) (*Library, error) {
 	lib := &Library{Root: root, intros: map[string]*Intro{}}
 	raw, err := os.ReadFile(filepath.Join(root, "data", "exam-registry.yaml"))
 	if err != nil {
@@ -76,22 +89,46 @@ func Load(root string) (*Library, error) {
 		return nil, err
 	}
 
+	selected := make(map[string]bool, len(ids))
+	for _, id := range ids {
+		id = strings.TrimSpace(id)
+		if lib.Exam(id) == nil {
+			return nil, fmt.Errorf("unknown exam %q", id)
+		}
+		selected[id] = true
+	}
+	// Desktop packages store the same tree in a single archive. Read it
+	// directly so installation and startup never need to extract files.
+	// A portable upgrade may leave an older loose content tree in place.
+	var tree fs.FS = os.DirFS(root)
+	archive, err := zip.OpenReader(filepath.Join(root, "data", "content.zip"))
+	if err == nil {
+		defer archive.Close()
+		tree = archive
+	} else if !os.IsNotExist(err) {
+		return nil, fmt.Errorf("open packaged course content: %w", err)
+	}
 	md := Markdown()
-	dir := filepath.Join(root, "content")
-	err = filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
+	err = fs.WalkDir(tree, "content", func(rel string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
 		if d.IsDir() {
-			if p != dir && strings.HasPrefix(d.Name(), "_") {
-				return filepath.SkipDir
+			if strings.HasPrefix(d.Name(), "_") || (len(selected) > 0 && path.Dir(path.Dir(rel)) == "content" && !selected[d.Name()]) {
+				return fs.SkipDir
 			}
 			return nil
 		}
-		rel, _ := filepath.Rel(root, p)
-		rel = filepath.ToSlash(rel)
+		ext := strings.ToLower(path.Ext(rel))
+		if ext != ".md" && ext != ".yaml" && ext != ".yml" {
+			return nil
+		}
+		raw, err := fs.ReadFile(tree, rel)
+		if err != nil {
+			return fmt.Errorf("%s: %w", rel, err)
+		}
 		if d.Name() == "intro.md" {
-			in, err := loadIntro(p, md)
+			in, err := loadIntro(raw, md)
 			if err != nil {
 				return fmt.Errorf("%s: %w", rel, err)
 			}
@@ -100,16 +137,16 @@ func Load(root string) (*Library, error) {
 			lib.intros[in.Exam+"/"+in.Lang] = in
 			return nil
 		}
-		switch strings.ToLower(filepath.Ext(p)) {
+		switch ext {
 		case ".md":
-			l, err := loadLesson(p, md)
+			l, err := loadLesson(raw, md)
 			if err != nil {
 				return fmt.Errorf("%s: %w", rel, err)
 			}
 			l.Path = rel
 			lib.Lessons = append(lib.Lessons, l)
 		case ".yaml", ".yml":
-			q, err := loadQuestion(p)
+			q, err := loadQuestion(raw)
 			if err != nil {
 				return fmt.Errorf("%s: %w", rel, err)
 			}
@@ -118,12 +155,24 @@ func Load(root string) (*Library, error) {
 		}
 		return nil
 	})
-	if err != nil && !os.IsNotExist(err) {
+	if err != nil {
 		return nil, err
 	}
 	sort.Slice(lib.Lessons, func(i, j int) bool { return naturalLess(lib.Lessons[i].ID, lib.Lessons[j].ID) })
 	sort.Slice(lib.Questions, func(i, j int) bool { return lib.Questions[i].ID < lib.Questions[j].ID })
 	lib.inheritTranslations()
+	lib.lessonsByExam = make(map[string][]*Lesson)
+	lib.questionsByID = make(map[string][]*Question)
+	lib.englishByExam = make(map[string][]*Question)
+	for _, l := range lib.Lessons {
+		lib.lessonsByExam[l.Exam] = append(lib.lessonsByExam[l.Exam], l)
+	}
+	for _, q := range lib.Questions {
+		lib.questionsByID[q.ID] = append(lib.questionsByID[q.ID], q)
+		if q.Lang == "en" {
+			lib.englishByExam[q.Exam] = append(lib.englishByExam[q.Exam], q)
+		}
+	}
 	return lib, nil
 }
 
@@ -248,14 +297,14 @@ func (lib *Library) ObjectiveOf(id string) string { return lib.objectives[id].Ob
 func (lib *Library) LessonsFor(exam, lang string) []*Lesson {
 	var out []*Lesson
 	seen := map[string]bool{}
-	for _, l := range lib.Lessons {
-		if l.Exam == exam && l.Lang == lang {
+	for _, l := range lib.lessonsByExam[exam] {
+		if l.Lang == lang {
 			out = append(out, l)
 			seen[l.ID] = true
 		}
 	}
-	for _, l := range lib.Lessons {
-		if l.Exam == exam && l.Lang == "en" && !seen[l.ID] {
+	for _, l := range lib.lessonsByExam[exam] {
+		if l.Lang == "en" && !seen[l.ID] {
 			out = append(out, l)
 		}
 	}
@@ -268,8 +317,8 @@ func (lib *Library) LessonsFor(exam, lang string) []*Lesson {
 // least one lesson; the course page says where lessons fall back to English.
 func (lib *Library) CourseLangs(exam string) []string {
 	have := map[string]bool{}
-	for _, l := range lib.Lessons {
-		if l.Exam == exam && l.Status != "retired" {
+	for _, l := range lib.lessonsByExam[exam] {
+		if l.Status != "retired" {
 			have[l.Lang] = true
 		}
 	}
@@ -285,8 +334,8 @@ func (lib *Library) CourseLangs(exam string) []string {
 // Lesson finds one lesson, falling back to English.
 func (lib *Library) Lesson(exam, id, lang string) *Lesson {
 	var fallback *Lesson
-	for _, l := range lib.Lessons {
-		if l.Exam == exam && l.ID == id {
+	for _, l := range lib.lessonsByExam[exam] {
+		if l.ID == id {
 			if l.Lang == lang {
 				return l
 			}
@@ -301,14 +350,12 @@ func (lib *Library) Lesson(exam, id, lang string) *Lesson {
 // Question finds one question by ID, preferring the given language.
 func (lib *Library) Question(id, lang string) *Question {
 	var fallback *Question
-	for _, q := range lib.Questions {
-		if q.ID == id {
-			if q.Lang == lang {
-				return q
-			}
-			if q.Lang == "en" {
-				fallback = q
-			}
+	for _, q := range lib.questionsByID[id] {
+		if q.Lang == lang {
+			return q
+		}
+		if q.Lang == "en" {
+			fallback = q
 		}
 	}
 	return fallback
@@ -319,10 +366,7 @@ func (lib *Library) Question(id, lang string) *Question {
 // Items flagged needs-recheck or retired never appear.
 func (lib *Library) QuestionPool(exam string, allowDrafts bool) []*Question {
 	var out []*Question
-	for _, q := range lib.Questions {
-		if q.Exam != exam || q.Lang != "en" {
-			continue
-		}
+	for _, q := range lib.englishByExam[exam] {
 		switch q.Status {
 		case "published":
 			out = append(out, q)
@@ -335,11 +379,7 @@ func (lib *Library) QuestionPool(exam string, allowDrafts bool) []*Question {
 	return out
 }
 
-func loadLesson(path string, md goldmark.Markdown) (*Lesson, error) {
-	raw, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
+func loadLesson(raw []byte, md goldmark.Markdown) (*Lesson, error) {
 	raw = bytes.ReplaceAll(raw, []byte("\r\n"), []byte("\n"))
 	if !bytes.HasPrefix(raw, []byte("---\n")) {
 		return nil, fmt.Errorf("missing front matter")
@@ -402,11 +442,7 @@ func isCJKPunct(r rune) bool {
 	return (r >= 0x3000 && r <= 0x303f) || (r >= 0xff00 && r <= 0xffef)
 }
 
-func loadQuestion(path string) (*Question, error) {
-	raw, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
+func loadQuestion(raw []byte) (*Question, error) {
 	q := &Question{}
 	dec := yaml.NewDecoder(bytes.NewReader(raw))
 	dec.KnownFields(true)

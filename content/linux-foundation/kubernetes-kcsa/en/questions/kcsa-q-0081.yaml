@@ -1,0 +1,50 @@
+id: kcsa-q-0081
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A compromised Pod wrote unexpected files to a mounted claim. The claim may
+  also hold regulated records, and the incident team has not checked the storage reclaim
+  configuration.
+question: What is the safest immediate storage response?
+options:
+- id: a
+  text: Recreate the Pod with the same mount so the application can overwrite the
+    files.
+- id: b
+  text: Isolate the volume from new workloads, preserve authorized evidence, and determine
+    data-retention and reclaim behavior before deletion.
+- id: c
+  text: Delete the claim and assume the backing storage and its contents are erased.
+- id: d
+  text: Delete the namespace first, then decide whether records were required.
+answer:
+- b
+explanation:
+  correct: Persistent storage can have a lifecycle separate from a Pod. Preserve evidence
+    and establish retention and reclaim behavior before destructive cleanup.
+  wrong:
+    c: Claim deletion does not establish that the backing data is erased; reclaim
+      behavior must be checked.
+    a: Reattaching untrusted storage risks exposing another workload and can alter
+      evidence.
+    d: Namespace deletion can remove objects without resolving storage lifecycle or
+      regulated data obligations.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: Persistent Volumes
+  checked: '2026-12-13'
+  expect:
+  - Lifecycle of a volume and claim
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

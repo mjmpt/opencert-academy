@@ -1,0 +1,45 @@
+id: lpiweb-q-0056
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-035.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A technician submits a URL-encoded form to an Express route. The route reads `req.body.summary`, but it
+  is undefined for every submission.
+question: Which change should be made before registering that route?
+options:
+- id: a
+  text: Set the view engine to EJS so it parses incoming fields.
+- id: b
+  text: Add URL-encoded body parsing middleware before the route.
+- id: c
+  text: Mount the public directory after the route handler.
+- id: d
+  text: Replace the POST route with a static file mount.
+answer:
+- b
+explanation:
+  correct: URL-encoded form parsing middleware populates req.body, and it must run before handlers that use the
+    parsed fields.
+  wrong:
+    a: A view engine renders templates. It does not parse the request body.
+    c: Static middleware serves files and does not parse submitted form fields. Its order here does not fix the
+      missing parser.
+    d: A static file mount cannot process the submitted values or replace an application POST handler.
+sources:
+- url: https://expressjs.com/en/guide/using-middleware/
+  title: Using middleware (Express)
+  checked: '2026-12-13'
+  expect:
+  - request-response cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

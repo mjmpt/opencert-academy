@@ -1,0 +1,44 @@
+id: az700-q-0027
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A network architect is comparing ExpressRoute Direct with Premium. The requirement is a dedicated port
+  handoff at a supported peering site.
+question: Which option describes that requirement?
+options:
+- id: a
+  text: Premium circuit tier
+- id: b
+  text: ExpressRoute Direct
+- id: c
+  text: FastPath
+- id: d
+  text: Global Reach
+answer:
+- b
+explanation:
+  correct: ExpressRoute Direct is the dedicated port handoff model. Premium is a circuit tier that extends geographic
+    reach.
+  wrong:
+    a: Premium changes reach and related capabilities. It does not specify a dedicated physical handoff.
+    c: FastPath is a feature for eligible gateway traffic paths.
+    d: Global Reach connects customer sites through ExpressRoute circuits.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Microsoft Learn documentation
+  checked: '2026-12-12'
+  expect:
+  - Layer 3 connectivity between your on-premises network and the Microsoft cloud
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,23 @@
+id: ghactions-q-0099
+exam: github-actions
+lang: es
+scenario: Un repositorio público permite etiquetas de versión procedentes de ramas aprobadas, requiere un revisor y aplica
+  un temporizador de 20 minutos a producción. Un operador propone eliminar al revisor porque el temporizador ya está configurado.
+question: ¿Qué afirmación explica mejor el efecto de mantener ambos controles?
+options:
+- id: a
+  text: El temporizador verifica de forma independiente el contenido de la versión antes de permitir la implementación.
+- id: b
+  text: El revisor restringe el patrón de etiquetas mientras el temporizador verifica la rama de origen.
+- id: c
+  text: El temporizador añade una demora, mientras que el revisor toma una decisión de aprobación humana.
+- id: d
+  text: El temporizador hace disponibles los secretos del entorno mientras el revisor comprueba los registros después.
+explanation:
+  correct: El temporizador de espera retrasa el trabajo durante el intervalo configurado. Por separado, el revisor obligatorio
+    decide si debe continuar la implementación en espera.
+  wrong:
+    a: Un temporizador de espera no inspecciona una versión ni evalúa su contenido.
+    b: Las políticas de ramas de implementación controlan si una etiqueta o rama es apta; el revisor aprueba el trabajo.
+    d: Los secretos del entorno están disponibles después de que se cumplan las reglas de protección, no durante el temporizador
+      ni únicamente después de una revisión posterior a la implementación.

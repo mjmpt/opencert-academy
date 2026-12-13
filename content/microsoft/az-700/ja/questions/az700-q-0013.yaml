@@ -1,0 +1,19 @@
+id: az700-q-0013
+exam: az-700
+lang: ja
+scenario: VM が宛先に接続できません。運用担当者は、指定したフローが NSG によってブロックされているかどうかと、Azure がその宛先に対して選択する次ホップの両方を特定する必要があります。
+question: これらの質問に直接答える Network Watcher のチェックはどれですか。2 つ選択してください。
+options:
+- id: a
+  text: 時間の経過に伴うエンドポイント間の接続状態を報告する Connection Monitor。
+- id: b
+  text: 指定したインターフェイスとフロー タプルに対する IP flow verify。
+- id: c
+  text: トラフィック分析なしで Azure が選択したルートを特定するパケット キャプチャ。
+- id: d
+  text: VM インターフェイスと宛先アドレスに対する Next hop。
+explanation:
+  correct: IP flow verify は、指定したフローに対する NSG の判定を評価します。Next hop は、VM インターフェイスと宛先に対して選択されたルートの次ホップを報告します。
+  wrong:
+    a: Connection Monitor は継続的な接続監視に使用します。NSG の判定と選択された次ホップの組み合わせを直接確認するものではありません。
+    c: パケット キャプチャはパケット レベルの証拠を提供しますが、Azure によるルート選択を直接報告しません。

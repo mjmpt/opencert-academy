@@ -1,0 +1,20 @@
+id: az700-q-0042
+exam: az-700
+lang: zh-hans
+scenario: 某 Front Door 源站组有两个运行正常的应用程序源站，两者都应接收常规流量。其中一个源站应获得另一个源站两倍的流量份额。
+question: 哪个设置可以表达预期的流量分配？
+options:
+- id: a
+  text: Give the first origin a lower numeric priority and leave weights equal
+- id: b
+  text: Assign relative weights of two to one at the same priority
+- id: c
+  text: Disable health probes so both origins remain eligible
+- id: d
+  text: Set the origin host header to the preferred origin hostname
+explanation:
+  correct: Front Door 源站支持使用优先级实现主源站和备份行为，并使用权重分配流量。
+  wrong:
+    a: 优先级表示首选顺序和故障转移顺序，不表示同一层级后端之间的相对流量份额。
+    c: 禁用探测会移除基于运行状况的资格判定，无法表达二比一的流量分配。
+    d: 主机标头用于支持应用程序路由和证书行为，不用于设置源站流量比例。

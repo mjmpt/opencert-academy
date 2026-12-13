@@ -1,0 +1,49 @@
+id: kcsa-q-0043
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.9
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer applies a NetworkPolicy that isolates payment Pods for
+  ingress. The API accepts the object, but a test connection from an unapproved namespace
+  still reaches a payment Pod.
+question: What should the engineer verify first?
+options:
+- id: a
+  text: Whether the cluster network implementation supports NetworkPolicy enforcement
+- id: b
+  text: Whether the payment Service has a stable cluster IP address
+- id: c
+  text: Whether the payment Deployment uses a readiness probe
+- id: d
+  text: Whether the API server enables anonymous authentication
+answer:
+- a
+explanation:
+  correct: Kubernetes accepts the API object independently of whether the network
+    implementation enforces it. The engineer should confirm policy support and configuration,
+    then test traffic.
+  wrong:
+    b: A Service provides a stable address and backend selection, but that does not
+      establish whether NetworkPolicy is enforced.
+    d: API server authentication is not the first explanation for a pod traffic rule
+      that appears ineffective.
+    c: A readiness probe affects endpoint readiness, not whether the network implementation
+      enforces NetworkPolicy.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

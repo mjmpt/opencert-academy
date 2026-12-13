@@ -1,0 +1,24 @@
+id: ghactions-q-0045
+exam: github-actions
+lang: pt-br
+scenario: Uma execução de pull request do commit `abc123` falhou apenas no macOS com runtime 22. Uma correção foi enviada
+  posteriormente como `def456`, mas o gerente de lançamento quer repetir o job com falha da execução original para fazer uma
+  comparação.
+question: O que um novo processamento do job com falha vai testar?
+options:
+- id: a
+  text: O commit mais recente no branch padrão, independentemente do evento que iniciou a execução.
+- id: b
+  text: O contexto do workflow e do commit da execução original para esse job da matriz.
+- id: c
+  text: Todas as combinações da matriz que usam o arquivo de workflow alterado.
+- id: d
+  text: Somente a etapa que falhou, omitindo toda a configuração anterior.
+explanation:
+  correct: Reexecutar o job selecionado repete o trabalho da execução de workflow existente e não atualiza o commit testado
+    para uma alteração posterior.
+  wrong:
+    a: O head atual do branch não substitui o contexto de execução de uma execução antiga.
+    c: Um novo processamento de job com falha tem como alvo o trabalho que falhou, não todas as expansões da matriz nem uma
+      definição mais recente do workflow.
+    d: O job é executado novamente; a execução não se limita a retomar a partir da etapa que falhou.

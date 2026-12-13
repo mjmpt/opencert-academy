@@ -1,0 +1,48 @@
+id: awsdop-q-0101
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company begins managing Security Hub CSPM across its organization. It currently uses legacy central
+  configuration and plans to attach a declarative policy to one organizational unit.
+question: What should the security team do to avoid an uncovered account configuration during the change?
+options:
+- id: a
+  text: Disable AWS Config in the OU because declarative policies record all resource configurations.
+- id: b
+  text: Attach the declarative policy first, then assume every central configuration association remains centrally
+    managed.
+- id: c
+  text: Use the documented import process and plan the migration because declarative policies and central configuration
+    are mutually exclusive.
+- id: d
+  text: Create a separate central configuration policy for the OU and attach both policy types.
+answer:
+- c
+explanation:
+  correct: The documented migration process is needed because declarative policies and legacy central configuration
+    are mutually exclusive; planning the import avoids leaving accounts without intended settings.
+  wrong:
+    a: AWS Config records resource configuration and evaluates rules; it does not replace Security Hub configuration
+      management.
+    b: Attaching a declarative policy does not preserve central configuration management for existing associations.
+    d: The two configuration approaches cannot be attached together as separate policy types.
+sources:
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/orgs-policies-and-central-config.html
+  title: Declarative policies and central configuration in Security Hub CSPM
+  checked: '2026-12-13'
+  expect:
+  - The two mechanisms are mutually exclusive
+  - use the import tool
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

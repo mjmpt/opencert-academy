@@ -1,0 +1,37 @@
+id: cba-q-0054
+exam: cba
+objective_ids:
+- cba-3.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team finds that a repository descriptor is fetched, but the catalog does not process it because
+  its kind is not permitted by the configured policy.
+question: What should the administrator review to confirm the kind is allowed?
+options:
+- id: a
+  text: The catalog rules that define permitted entity kinds.
+- id: b
+  text: The frontend route table for the entity page.
+- id: c
+  text: The browser's language preference.
+- id: d
+  text: The repository's default branch protection setting.
+answer:
+- a
+explanation:
+  correct: Catalog rules control which entity kinds are accepted for ingestion.
+  wrong:
+    b: A frontend route affects navigation and does not permit a kind in the catalog.
+    c: Language preference changes presentation, not ingestion policy.
+    d: Branch protection may govern source changes but does not define catalog entity-kind rules.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/configuration/
+  title: Catalog Configuration (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Rules are added either in a separate catalog.rules key
+  - add rules to the catalog
+status: draft
+exam_version: Current public CBA curriculum, unversioned

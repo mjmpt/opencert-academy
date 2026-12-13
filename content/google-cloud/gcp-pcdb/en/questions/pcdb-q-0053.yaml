@@ -1,0 +1,50 @@
+id: pcdb-q-0053
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Bigtable team has six nodes available and must choose between increasing
+  one cluster from three to six nodes or adding a second three-node cluster for regional
+  resilience.
+question: Which statement accurately describes the write-capacity tradeoff?
+options:
+- id: a
+  text: Both choices double write throughput because the total node count is six
+- id: b
+  text: The second cluster doubles writes, while adding nodes only improves reads
+- id: c
+  text: Adding nodes can increase write capacity, while replication adds resilience
+    and may reduce write throughput
+- id: d
+  text: Replication removes cross-cluster work, so it always uses fewer CPU resources
+answer:
+- c
+explanation:
+  correct: Adding nodes to the original cluster can increase its write throughput;
+    replicated clusters must also process propagated changes, so writes do not increase
+    and can slow.
+  wrong:
+    a: Equal total node counts do not make the topologies equivalent because replicated
+      writes consume capacity in both clusters.
+    b: The documented comparison says the added nodes can improve writes, whereas
+      a second cluster is primarily a resilience and placement choice.
+    d: Replication requires clusters to exchange changes and uses CPU resources for
+      that work, rather than removing overhead.
+sources:
+- url: https://docs.cloud.google.com/bigtable/docs/replication-performance
+  title: Replication and performance (Bigtable)
+  checked: '2026-12-13'
+  expect:
+  - it does not increase write throughput
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

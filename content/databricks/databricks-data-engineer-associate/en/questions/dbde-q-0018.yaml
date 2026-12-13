@@ -1,0 +1,43 @@
+id: dbde-q-0018
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production CDC pipeline has a successful initial snapshot but downstream freshness starts falling behind.
+question: What is the most useful operational response?
+options:
+- id: a
+  text: Recreate the pipeline repeatedly until the lag disappears.
+- id: b
+  text: Assume the snapshot proves ongoing change capture is healthy.
+- id: c
+  text: Check source access and connector requirements, then compare source timestamps with destination freshness.
+- id: d
+  text: Grant all analysts permission to use the source connection.
+answer:
+- c
+explanation:
+  correct: An initial snapshot does not prove ongoing capture is healthy. Monitor source and destination freshness
+    and investigate source or pipeline constraints.
+  wrong:
+    a: Repeated recreation obscures ownership and lineage without identifying the cause.
+    b: A snapshot only verifies an initial load, not continued incremental processing.
+    d: Analyst read needs do not justify source credential use.
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect
+  title: Lakeflow Connect connector concepts
+  checked: '2026-12-13'
+  expect:
+  - Managed connectors produce ingestion pipelines that are governed by Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

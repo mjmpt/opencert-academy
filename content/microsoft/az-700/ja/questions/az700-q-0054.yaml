@@ -1,0 +1,20 @@
+id: az700-q-0054
+exam: az-700
+lang: ja
+scenario: VNet Manager のセキュリティ管理者規則が管理フローを拒否しています。管理者が NSG の許可規則を追加しましたが、フローは引き続き拒否されます。
+question: この結果の理由は何ですか。
+options:
+- id: a
+  text: NSG 規則は VNet Manager 規則より先に評価されるため、許可規則の優先度が高い。
+- id: b
+  text: ASG は常にセキュリティ管理者規則と NSG 規則の両方をオーバーライドする。
+- id: c
+  text: NSG が関連付けられると、Bastion はすべての管理トラフィックを自動的に拒否する。
+- id: d
+  text: セキュリティ管理者規則は NSG 規則より先に評価される。
+explanation:
+  correct: VNet Manager のセキュリティ管理者規則は NSG 規則より先に評価されるため、中央の拒否をローカル NSG の許可で覆すことはできません。
+  wrong:
+    a: 評価順序はこの説明と逆です。
+    b: ASG は NSG 規則で使用する参照情報であり、中央ポリシーや NSG ポリシーをオーバーライドしません。
+    c: NSG が関連付けられても、Bastion がフローを自動的に拒否することはありません。

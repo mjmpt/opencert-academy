@@ -1,0 +1,45 @@
+id: gdp-q-0004
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team wants to load raw relational extracts first, retain them for replay, and use SQL to produce curated
+  tables.
+question: Which approach should the team choose?
+options:
+- id: a
+  text: ETL, because every source extract is transformed before it is loaded
+- id: b
+  text: Streaming, because the data arrives on a schedule
+- id: c
+  text: External querying, because the raw table must be retained
+- id: d
+  text: ELT, because data is loaded before transformation in BigQuery
+answer:
+- d
+explanation:
+  correct: ELT loads data first and transforms it in the target platform. BigQuery documents this pattern with CREATE
+    TABLE AS SELECT.
+  wrong:
+    a: ETL transforms before loading, the reverse of the described order.
+    b: Scheduled arrival does not make a workload streaming.
+    c: Retaining raw data in BigQuery is not the same as querying data that remains external.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/external-data-sources
+  title: Introduction to external data sources (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - For extract-load-transform (ELT) workloads
+  - writing the cleaned result into BigQuery storage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

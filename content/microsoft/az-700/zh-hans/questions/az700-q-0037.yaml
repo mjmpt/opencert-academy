@@ -1,0 +1,21 @@
+id: az700-q-0037
+exam: az-700
+lang: zh-hans
+scenario: 某零售网站使用一个主机名提供店面，并为 `/orders/` 下的请求使用单独的后端池。两项服务共用同一个 Application Gateway
+  前端。
+question: 哪种路由配置满足要求？
+options:
+- id: a
+  text: 使用带有匹配路径映射和后端池的基于路径的规则
+- id: b
+  text: 使用根据查询字符串选择池的基本规则
+- id: c
+  text: 为两个 URL 路径配置 Traffic Manager 加权配置文件
+- id: d
+  text: 为订单后端配置入站 NAT 规则
+explanation:
+  correct: 基于路径的 Application Gateway 规则可以通过侦听器将不同 URL 路径导向不同的后端池。
+  wrong:
+    b: 基本规则会将侦听器请求转发到一种后端行为；Application Gateway 路径映射匹配的是路径，而不是查询字符串。
+    c: Traffic Manager 返回 DNS 终结点应答，无法根据 HTTP URL 路径选择后端。
+    d: 入站 NAT 会将前端端口映射到特定实例，不会跨池路由 HTTP 路径。

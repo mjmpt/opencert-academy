@@ -1,0 +1,21 @@
+id: ghactions-q-0083
+exam: github-actions
+lang: pt-br
+scenario: Uma organização quer que jobs hospedados acessem um serviço privado dentro de uma rede virtual do Azure, sem exigir
+  saída pública fixa.
+question: Qual projeto corresponde ao recurso documentado pelo GitHub?
+options:
+- id: a
+  text: Configurar a rede privada do Azure para executores maiores elegíveis e conectar o grupo de executores à VNET
+- id: b
+  text: Permitir todos os intervalos públicos do Actions na sub-rede privada
+- id: c
+  text: Configurar um IP público estático em um executor maior macOS
+- id: d
+  text: Adicionar uma regra de firewall de entrada do serviço privado para o GitHub
+explanation:
+  correct: Correto. Executores maiores elegíveis podem se conectar a recursos em uma VNET configurada do Azure.
+  wrong:
+    b: Intervalos públicos amplos não criam conectividade com uma VNET privada.
+    c: Executores maiores macOS não oferecem suporte a IPs estáticos.
+    d: Isso inverte a direção da conexão; o job precisa iniciar o acesso ao serviço.

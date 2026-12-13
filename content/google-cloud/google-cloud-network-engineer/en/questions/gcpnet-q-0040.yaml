@@ -1,0 +1,42 @@
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service owner wants responses distributed between two healthy endpoints at a configured ratio.
+question: Which Cloud DNS policy should they evaluate?
+options:
+- id: a
+  text: Geolocation routing
+- id: b
+  text: Weighted round robin routing
+- id: c
+  text: DNS peering
+- id: d
+  text: Outbound forwarding
+answer:
+- b
+explanation:
+  correct: Weighted round robin assigns weights to DNS targets for response distribution.
+  wrong:
+    a: Geolocation routes by query source geography.
+    c: Peering shares a VPC DNS resolution order.
+    d: Outbound forwarding sends queries to external resolvers.
+sources:
+- url: https://cloud.google.com/dns/docs/routing-policies-overview
+  title: DNS routing policies and health checks (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - You can configure DNS routing policies for resource record sets in private or public zones
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: gcpnet-q-0040

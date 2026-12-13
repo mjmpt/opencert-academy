@@ -1,0 +1,43 @@
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: cnpa-q-0056
+objective_ids:
+- cnpa-3.3
+difficulty_target: medium
+scenario: A release policy requires human approval before production. Tests, artifact publication, and staging rollout
+  run automatically.
+question: Which statement is accurate?
+options:
+- id: a
+  text: This cannot be continuous delivery because one step is manual
+- id: b
+  text: This is continuous deployment because staging is automatic
+- id: c
+  text: This can be continuous delivery because a validated release is ready for controlled promotion
+- id: d
+  text: Production approval replaces rollout health checks
+answer:
+- c
+explanation:
+  correct: Continuous delivery can keep releases ready while requiring production approval.
+  wrong:
+    a: A manual gate is compatible with continuous delivery.
+    b: Automatic staging does not mean automatic production deployment.
+    d: Approval does not prove service health.
+sources:
+- url: https://docs.gitlab.com/ee/ci/
+  title: Official operational guidance
+  checked: '2026-12-13'
+  expect:
+  - workflow

@@ -1,0 +1,45 @@
+id: pcpp1-q-0008
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A monitoring subclass defines its own `__init__(self, endpoint, region)` and stores `region`. The base
+  class initializer validates the endpoint and stores it. A test shows the subclass instance has no `endpoint` attribute.
+question: Which change should restore the base class invariant during construction?
+options:
+- id: a
+  text: Add `self.endpoint = endpoint` to every method that reads the endpoint.
+- id: b
+  text: Rename the subclass initializer to `create` so Python calls both methods.
+- id: c
+  text: Add `super().__init__(endpoint)` in the subclass initializer.
+- id: d
+  text: Call `Base.__init__` automatically by assigning `Base` to the instance.
+answer:
+- c
+explanation:
+  correct: Defining a child `__init__` replaces inherited lookup for that method. Calling `super().__init__(endpoint)`
+    deliberately invokes the next initializer and preserves base setup.
+  wrong:
+    a: Repeating assignment at read sites duplicates initialization policy and bypasses validation in the base initializer.
+    b: Python does not automatically call an inherited initializer after a differently named method. `create` is
+      not a constructor hook.
+    d: Assigning a class name to an instance does not invoke its initializer or change the instance's type.
+sources:
+- url: https://docs.python.org/3/tutorial/classes.html
+  title: Classes (Python Tutorial)
+  checked: '2026-12-13'
+  expect:
+  - a derived class can override any methods of its base class or classes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

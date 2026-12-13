@@ -1,0 +1,36 @@
+id: redis-q-0057
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service is moving one key between logical databases on a standalone Redis server. The destination database
+  already contains the same key name.
+question: What result should the application expect from MOVE?
+options:
+- id: a
+  text: The destination value is overwritten and the command returns one.
+- id: b
+  text: The source is renamed and the destination database index is ignored.
+- id: c
+  text: The key is left in the source database and the command returns zero.
+- id: d
+  text: Both keys are merged and the command returns the merged value size.
+answer:
+- c
+explanation:
+  correct: MOVE does nothing when the key already exists in the destination database and returns zero.
+  wrong:
+    a: MOVE does not overwrite the destination key. An existing destination prevents the move.
+    b: MOVE changes the logical database location, not the key name, and the destination index is required.
+    d: Redis does not merge values as part of MOVE. The command returns an integer condition result.
+sources:
+- url: https://redis.io/docs/latest/commands/move/
+  title: MOVE command
+  checked: '2026-12-13'
+  expect:
+  - When key already exists in the destination database
+status: draft

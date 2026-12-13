@@ -1,0 +1,44 @@
+id: awsdop-q-0104
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company adds several AWS accounts and wants management events from the management and member accounts
+  delivered to one S3 archive across enabled Regions.
+question: Which design best meets the audit requirement?
+options:
+- id: a
+  text: Create a separate single-Region trail in each workload account
+- id: b
+  text: Create a multi-Region organization trail with a centrally controlled S3 destination
+- id: c
+  text: Use an AWS Config aggregator as the API event archive
+- id: d
+  text: Enable GuardDuty in the management account and export its findings
+answer:
+- b
+explanation:
+  correct: An organization trail can include management and member account events across enabled Regions, with a
+    central S3 bucket as the archive destination.
+  wrong:
+    a: Separate single-Region trails do not provide one centrally managed, organization-wide archive design.
+    c: A Config aggregator collects configuration and compliance data, not CloudTrail API management events.
+    d: GuardDuty findings are security detections, not an archive of account management events.
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html
+  title: CloudTrail concepts
+  checked: '2026-12-13'
+  expect:
+  - same Amazon S3 bucket
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

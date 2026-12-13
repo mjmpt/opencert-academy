@@ -1,0 +1,44 @@
+id: psmi-q-0063
+exam: psm-i
+objective_ids:
+- psmi-people-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a one-to-one, a Developer says code reviews feel unsafe because comments are public.
+question: What should the Scrum Master do first?
+options:
+- id: a
+  text: Move all reviews to private messages immediately.
+- id: b
+  text: Tell the Developer to ignore comments that feel harsh.
+- id: c
+  text: Ask for a specific example and what a safer, useful review would look like.
+- id: d
+  text: Announce that the team has a psychological safety problem.
+answer:
+- c
+explanation:
+  correct: A concrete example and the Developer's description of a useful alternative clarify the concern before
+    action is chosen.
+  wrong:
+    a: Moving reviews to private messages immediately prescribes a fix without understanding the situation or team
+      impact.
+    b: Dismissing the comments does not address the reported lack of safety or usefulness.
+    d: Publicly labeling the team can expose the Developer and assumes a diagnosis before exploring evidence.
+sources:
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Coaching, Mentoring and Teaching
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

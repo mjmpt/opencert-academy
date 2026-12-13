@@ -1,0 +1,43 @@
+id: gdp-q-0055
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A design team reads event exports every day for active dashboards. The files are currently in Standard
+  storage.
+question: What is the best initial choice?
+options:
+- id: a
+  text: Set the bucket default to Nearline and assume existing objects change class.
+- id: b
+  text: Move them directly to Archive because they are older than one day.
+- id: c
+  text: Keep the objects in Standard while frequent reads continue.
+- id: d
+  text: Use lifecycle deletion to lower the cost of each dashboard query.
+answer:
+- c
+explanation:
+  correct: Frequent reads and uncertain access fit Standard.
+  wrong:
+    a: Changing a bucket default does not change existing objects.
+    b: Archive has retrieval charges and is intended for infrequent access.
+    d: Deletion removes data rather than selecting a storage class.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/storage-classes
+  title: Storage classes
+  checked: '2026-12-13'
+  expect:
+  - Storage class set for an object affects the object's availability and pricing model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: ghactions-q-0111
+exam: github-actions
+objective_ids:
+- gha-secure-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization uses a protected `production` environment and OIDC federation. The workflow token permission
+  is enabled, but engineers assume that this alone prevents an unapproved deployment from obtaining cloud access.
+question: Which control arrangement correctly separates the responsibilities?
+options:
+- id: a
+  text: Put approval logic in the cloud role name and leave the provider trust policy broad
+- id: b
+  text: Rely on environment approval alone and grant the cloud role administrator access
+- id: c
+  text: 'Remove `id-token: write` and grant `GITHUB_TOKEN` repository administration instead'
+- id: d
+  text: Keep environment approval rules in GitHub, constrain cloud trust claims, and limit the cloud role permissions
+answer:
+- d
+explanation:
+  correct: Environment protection gates the GitHub job, provider claims decide whether the identity is trusted,
+    and role permissions limit the resulting cloud access.
+  wrong:
+    a: A role name does not enforce approval, and a broad trust policy can accept unintended workflow identities.
+    b: Approval is useful but does not replace provider-side identity conditions or least-privilege cloud permissions.
+    c: Repository administration is unrelated to requesting an OIDC token and adds excessive GitHub access.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers
+  title: Configuring OpenID Connect in cloud providers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - you must define at least one condition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

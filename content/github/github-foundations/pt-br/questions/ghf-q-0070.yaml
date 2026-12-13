@@ -1,0 +1,22 @@
+id: ghf-q-0070
+exam: github-foundations
+lang: pt-br
+scenario: Um mantenedor solicita repetidamente aos novos autores de issues de acessibilidade a URL da página afetada
+  e as etapas para reproduzir o problema. Cada resposta ainda precisa de uma breve revisão antes de ser publicada.
+question: Qual recurso reduz melhor a digitação repetitiva e preserva essa revisão?
+options:
+- id: a
+  text: Um responsável atribuído automaticamente a cada nova issue
+- id: b
+  text: Uma resposta salva que o mantenedor seleciona e edita antes de publicar
+- id: c
+  text: Um marco que contém todos os relatos de acessibilidade
+- id: d
+  text: Uma visualização do projeto agrupada por repositório
+explanation:
+  correct: Uma resposta salva fornece texto reutilizável para comentários e pode ser editada antes de ser publicada
+    em uma issue específica.
+  wrong:
+    a: Um responsável registra a atribuição, não um texto reutilizável de comunicação.
+    c: Um marco agrupa issues e pull requests, mas não fornece um modelo de resposta.
+    d: Uma visualização do projeto altera a forma como os itens são apresentados e não prepara um comentário.

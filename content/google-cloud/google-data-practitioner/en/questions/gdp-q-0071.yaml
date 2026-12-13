@@ -1,0 +1,43 @@
+id: gdp-q-0071
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company has analysts in three sales regions. Each analyst may see all fields for customers assigned
+  to their own region, but not other regions.
+question: Which control most directly represents this boundary?
+options:
+- id: a
+  text: Row-level security scoped to the authorized region
+- id: b
+  text: A policy tag on every column in the table
+- id: c
+  text: CMEK with a separate key for each analyst
+- id: d
+  text: TLS between the analyst workstation and BigQuery
+answer:
+- a
+explanation:
+  correct: The requirement is which records are visible, which is the purpose of row-level controls.
+  wrong:
+    b: Column-level tags govern fields, not which records are visible.
+    c: Separate encryption keys do not directly express query row authorization.
+    d: TLS protects transfer but does not filter query results by region.
+sources:
+- url: https://docs.cloud.google.com/docs/security/security-best-practices-catalog/data-management?hl=en
+  title: Limit geographic records
+  checked: '2026-12-13'
+  expect:
+  - Use BigQuery row-level security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: cks-q-0019
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team deploys a stateless image processor in a namespace. The process handles files from a mounted volume
+  and has no Kubernetes API client, but the Pod template does not name a ServiceAccount.
+question: Which change most directly reduces unnecessary API credential exposure for this workload?
+options:
+- id: a
+  text: Set automountServiceAccountToken to false in the Pod specification.
+- id: b
+  text: Bind the default ServiceAccount to the view ClusterRole.
+- id: c
+  text: Create a long-lived token Secret for the default ServiceAccount.
+- id: d
+  text: Move the Pod into a namespace with a different default account name.
+answer:
+- a
+explanation:
+  correct: The Pod-level automount setting prevents automatic service account API credential mounting for that Pod.
+  wrong:
+    b: A RoleBinding adds authorization and does not remove a mounted credential.
+    c: A manually created token Secret adds a persistent credential path and is not suitable for a workload with
+      no API requirement.
+    d: Kubernetes assigns the namespace's default ServiceAccount when the Pod omits an identity, regardless of the
+      account's name.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+  title: Configure Service Accounts for Pods (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - If you don't want the kubelet to automatically mount a ServiceAccount's API credentials
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

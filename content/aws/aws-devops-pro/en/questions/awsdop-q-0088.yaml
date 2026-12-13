@@ -1,0 +1,45 @@
+id: awsdop-q-0088
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An EventBridge rule currently matches every event from a database service. It must start remediation only
+  for a completed backup of one staging resource.
+question: What is the strongest improvement?
+options:
+- id: a
+  text: Keep the broad rule and add a longer retry interval.
+- id: b
+  text: Constrain the event pattern by account, Region, resource, and completion state, then validate the resource
+    in the target.
+- id: c
+  text: Match on source only and use the event description as the resource identifier.
+- id: d
+  text: Remove the target role restrictions so the event can reach any resource.
+answer:
+- b
+explanation:
+  correct: A narrow structural pattern reduces unwanted invocations, and target-side validation independently confirms
+    eligibility.
+  wrong:
+    a: Retry intervals affect delivery behavior, not whether an event matches.
+    c: Source-only matching is broad, while free-form descriptions should not be trusted as identifiers.
+    d: Broad role access increases impact and does not improve event selection.
+sources:
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html
+  title: event pattern
+  checked: '2026-12-13'
+  expect:
+  - event pattern
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

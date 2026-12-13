@@ -1,0 +1,47 @@
+id: ghadmin-q-0104
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An incident team needs a repeatable weekly collection of enterprise audit events for analysis. The current
+  collector stops after the first page and stores no query details.
+question: What is the most important correction?
+options:
+- id: a
+  text: Use a dedicated least-privilege collector, handle pagination, and record query window and collection completeness.
+- id: b
+  text: Replace the collector with screenshots of the first page.
+- id: c
+  text: Use an administrator personal token and omit failures from the report.
+- id: d
+  text: Collect Git events only and treat them as equivalent to administrative audit events.
+answer:
+- a
+explanation:
+  correct: A reliable API collection must preserve authorization scope, retrieve all pages, and disclose gaps and
+    query parameters.
+  wrong:
+    b: Screenshots capture a view, not a complete machine-readable history with pagination and query metadata for
+      weekly analysis.
+    c: A personal administrator token creates unnecessary dependency on one person and suppressing failures conceals
+      collection gaps.
+    d: Git events, such as pushes, are distinct from administrative audit events and cannot stand in for the requested
+      event stream.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/using-the-audit-log-api-for-your-enterprise
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - API endpoints for enterprise audit logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

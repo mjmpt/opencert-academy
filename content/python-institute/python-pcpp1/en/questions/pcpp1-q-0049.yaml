@@ -1,0 +1,43 @@
+id: pcpp1-q-0049
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A technician clicks a form button, but its handler ran when the window was built and the button does nothing
+  later.
+question: Which assignment makes the handler run when the button is activated?
+options:
+- id: a
+  text: Set command to the handler function without parentheses
+- id: b
+  text: Set command to the handler call with empty parentheses
+- id: c
+  text: Set textvariable to the handler function
+- id: d
+  text: Bind the handler as the button's geometry manager
+answer:
+- a
+explanation:
+  correct: The button stores the callable and invokes it on activation.
+  wrong:
+    b: This calls the function during construction and stores its result.
+    c: textvariable connects display data, not an activation callback.
+    d: Geometry managers arrange widgets and do not register actions.
+sources:
+- url: https://docs.python.org/3/library/tkinter.html
+  title: tkinter reference
+  checked: '2026-12-13'
+  expect:
+  - The tkinter package
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

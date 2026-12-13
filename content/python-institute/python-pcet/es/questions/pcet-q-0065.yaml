@@ -1,0 +1,24 @@
+id: pcet-q-0065
+exam: python-pcet
+lang: es
+scenario: Una sonda de prueba de Python genera nombres sintéticos y encuentra uno que provoca un fallo de visualización.
+  La ejecución usó `random.Random(417)` y el informe del fallo actualmente solo registra la semilla.
+question: ¿Qué evidencia debería conservar el probador para facilitar la reproducción del hallazgo?
+options:
+- id: a
+  text: La semilla, la entrada real que provoca el fallo, el contexto del entorno de ejecución y los pasos para
+    llegar a la pantalla.
+- id: b
+  text: Solo el nombre del módulo aleatorio que usa la sonda.
+- id: c
+  text: La captura de pantalla con el valor de entrada difuminado y sin pasos escritos.
+- id: d
+  text: Una nueva semilla aleatoria que produzca un conjunto diferente de nombres.
+explanation:
+  correct: La semilla puede ayudar a repetir la generación; conservar el valor real y los detalles del entorno evita
+    depender de cambios en el generador o en el entorno de ejecución.
+  wrong:
+    b: Indicar el generador no identifica el valor generado ni las condiciones que dejaron al descubierto el problema.
+    c: Una imagen censurada puede proteger la información, pero sin la entrada sintética y los pasos de reproducción
+      quizá no permita un diagnóstico fiable.
+    d: Cambiar la semilla descarta la secuencia conocida que provoca el fallo y no conserva la evidencia del fallo.

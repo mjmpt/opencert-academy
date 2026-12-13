@@ -1,0 +1,28 @@
+id: awsscs-q-0031
+exam: aws-security-specialty
+lang: es
+scenario: Un equipo de finanzas ejecuta dos servicios de ECS. El agente de tareas necesita descargar imágenes y publicar registros,
+  mientras que el código de procesamiento de facturas necesita leer un prefijo de S3 y actualizar una cola. Los auditores
+  descubrieron que ambas funciones comparten actualmente un único rol con permisos amplios.
+question: ¿Cómo debería separar el equipo estos permisos?
+options:
+- id: a
+  text: Conceder todos los permisos al rol de ejecución y eliminar el rol de tarea.
+- id: b
+  text: Incluir los permisos para imágenes y registros en el rol de tarea, y el acceso de negocio en el rol de ejecución.
+- id: c
+  text: Conceder permisos de inicio al rol de ejecución y solo los permisos necesarios para el código de facturación al rol
+    de tarea.
+- id: d
+  text: Almacenar claves de acceso separadas para el agente y la aplicación en la imagen.
+explanation:
+  correct: El rol de ejecución permite operaciones de inicio del servicio, como la recuperación de imágenes y el registro
+    configurado. El rol de tarea proporciona permisos al código de la aplicación, por lo que puede limitarse a los recursos
+    de facturación.
+  wrong:
+    a: Eliminar el rol de tarea obliga al código de la aplicación a usar permisos destinados al agente del servicio e impide
+      establecer un límite claro entre identidades.
+    b: Esto invierte las funciones previstas. La recuperación de imágenes y el registro del servicio corresponden a las operaciones
+      de ejecución, mientras que las llamadas de la aplicación a S3 y a la cola usan su rol de tarea.
+    d: Las claves estáticas incluidas en una imagen persisten en sus copias y requieren rotación manual. Los roles de ECS
+      proporcionan las credenciales temporales adecuadas para las cargas de trabajo.

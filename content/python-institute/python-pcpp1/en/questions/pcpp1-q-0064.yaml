@@ -1,0 +1,45 @@
+id: pcpp1-q-0064
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'An operations script must retrieve a maintenance-window record from a documented resource URL. It must
+  not change server state.
+
+  '
+question: Which HTTP method is the appropriate default for this read operation?
+options:
+- id: a
+  text: '`GET`'
+- id: b
+  text: '`DELETE`'
+- id: c
+  text: '`PATCH`'
+- id: d
+  text: '`POST`'
+answer:
+- a
+explanation:
+  correct: '`GET` is the usual HTTP method for reading a resource without requesting a state change.'
+  wrong:
+    b: '`DELETE` requests removal of a resource.'
+    c: '`PATCH` requests a partial update under the API''s documented contract.'
+    d: '`POST` commonly submits data to create a resource or perform an API-defined action.'
+sources:
+- url: https://docs.python.org/3/library/urllib.request.html
+  title: urllib.request, Extensible library for opening URLs
+  checked: '2026-12-13'
+  expect:
+  - Request object
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

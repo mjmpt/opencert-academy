@@ -1,0 +1,16 @@
+id: itil-q-0054
+exam: itil5f
+lang: pl
+scenario: "Potok codziennie przebudowuje, testuje i promuje zmianę w systemie płacowym, a środowiska są automatycznie tworzone i usuwane. Właściciel usługi ma nazwać ten wzorzec dostarczania."
+question: "Które terminy opisują ten wzorzec?"
+options:
+  - { id: a, text: "Manual release and quarterly test" }
+  - { id: b, text: "Operating model design" }
+  - { id: c, text: "Continuous integration, continuous delivery, and continuous deployment practices" }
+  - { id: d, text: "Disaster recovery only" }
+explanation:
+  correct: "CI, CD i automatyzacja wdrożeń opisują częste, poparte dowodami, zautomatyzowane przechodzenie od kompilacji do środowisk produkcyjnych."
+  wrong:
+    a: "Codzienne zautomatyzowane potoki są przeciwieństwem kwartalnych, ręcznych ceremonii."
+    b: "Projektowanie modelu operacyjnego dotyczy ładu organizacyjnego. Nie nazywa wzorca potoku."
+    d: "Odzyskiwanie po awarii dotyczy przywracania działania po poważnym zakłóceniu, a nie zwykłego rytmu dostarczania."

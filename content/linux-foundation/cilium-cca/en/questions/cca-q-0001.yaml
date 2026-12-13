@@ -1,0 +1,43 @@
+id: cca-q-0001
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-architecture-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is designing a Kubernetes cluster and needs a component to provide Pod networking and
+  enforce workload network policy.
+question: Which responsibility best describes Cilium in this design?
+options:
+- id: a
+  text: Scheduling Pods onto nodes based on resource requests.
+- id: b
+  text: Running application readiness checks for every container.
+- id: c
+  text: Storing desired Kubernetes objects in the API server.
+- id: d
+  text: Providing the cluster networking implementation and datapath controls.
+answer:
+- d
+explanation:
+  correct: Cilium can act as a CNI networking implementation and apply network controls for workloads.
+  wrong:
+    a: Pod placement is the Kubernetes scheduler's responsibility.
+    b: Readiness probes are configured in workload specifications and evaluated by Kubernetes components.
+    c: The Kubernetes API server stores and serves API objects.
+sources:
+- url: https://docs.cilium.io/en/stable/overview/intro/
+  title: Introduction to Cilium and Hubble
+  checked: '2026-12-13'
+  expect:
+  - Cilium as a CNI plugin
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

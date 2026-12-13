@@ -1,0 +1,25 @@
+id: pcet-q-0033
+exam: python-pcet
+lang: es
+scenario: Un revisor observa que un analizador estático informa de una advertencia de nomenclatura desconocida en
+  una función auxiliar de un módulo de conciliación financiera. El proyecto tiene una excepción documentada para
+  los nombres que coinciden con un formato de archivo externo.
+question: ¿Cuál es el siguiente paso más responsable durante la revisión?
+options:
+- id: a
+  text: Rechazar el cambio porque toda advertencia automatizada demuestra que la implementación tiene defectos.
+- id: b
+  text: Eliminar la configuración del analizador estático para que la advertencia no afecte a cambios futuros.
+- id: c
+  text: Ignorar todas las advertencias porque las comprobaciones de estilo no pueden detectar ningún problema útil.
+- id: d
+  text: Comprobar el requisito de nomenclatura y el contexto local; después, corregir el problema o documentar de
+    forma acotada la excepción justificada.
+explanation:
+  correct: Los resultados de las comprobaciones estáticas requieren contexto. El revisor debe evaluar la regla del
+    proyecto y documentar una excepción justificada y acotada, o corregir el problema.
+  wrong:
+    a: Una advertencia es una señal que conviene investigar, no una prueba automática de un defecto de comportamiento.
+    b: Eliminar la configuración de todo el proyecto oculta resultados futuros y no resuelve este caso.
+    c: Las comprobaciones estáticas pueden detectar problemas configurados, aunque no pueden demostrar que todo
+      sea correcto.

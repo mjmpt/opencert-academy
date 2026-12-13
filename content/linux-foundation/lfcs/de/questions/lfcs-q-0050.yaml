@@ -1,0 +1,25 @@
+id: lfcs-q-0050
+exam: lfcs
+lang: de
+scenario: In der Volume Group eines Servers sind 120 GiB frei. Das Daten-LV ist 300 GiB groß, und das Dateisystem
+  darauf ist zu 94 Prozent belegt. Eine Änderung genehmigt, diesem LV 25 GiB hinzuzufügen.
+question: Welche Aktion weist dem Logical Volume die genehmigte zusätzliche Kapazität zu?
+options:
+- id: a
+  text: lvextend mit einer expliziten Vergrößerung um 25 GiB für das Daten-LV ausführen.
+- id: b
+  text: mkfs auf dem vorhandenen Logical Volume ausführen, um die Dateisystemzuweisung zu aktualisieren.
+- id: c
+  text: vgextend für die Volume Group mit dem bereits vorhandenen Physical Volume ausführen.
+- id: d
+  text: pvcreate erneut auf dem vorhandenen PV ausführen, um nicht verwendete physische Extents freizugeben.
+explanation:
+  correct: lvextend weist einem vorhandenen Logical Volume freie Extents der Volume Group zu. Anschließend muss
+    das Dateisystem separat nach dem dafür unterstützten Verfahren vergrößert werden.
+  wrong:
+    b: Eine Neuformatierung mit mkfs birgt das Risiko, vorhandene Daten zu zerstören. Sie vergrößert das aktuelle
+      Dateisystem nicht auf sichere Weise.
+    c: vgextend fügt einer Volume Group ein Physical Volume hinzu. Die Gruppe verfügt bereits über freie Kapazität,
+      und diese Aktion würde sie dem LV nicht zuweisen.
+    d: pvcreate initialisiert ein Gerät für LVM und kann identifizierende Metadaten überschreiben. Es gibt keine
+      Extents frei und vergrößert das gewünschte LV nicht.

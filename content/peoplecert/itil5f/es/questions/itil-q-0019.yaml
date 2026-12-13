@@ -1,0 +1,29 @@
+id: itil-q-0019
+exam: itil5f
+lang: es
+scenario: Un minorista lanza un servicio nuevo. El plan detalla el software y los
+  contratos con proveedores, pero no menciona las competencias del personal, los incentivos
+  ni los pasos del nuevo proceso.
+question: ¿Qué deficiencia muestra esto respecto a las cuatro dimensiones?
+options:
+- id: a
+  text: Las cuatro dimensiones solo se aplican a grandes empresas
+- id: b
+  text: No hay deficiencia. Las dimensiones relevantes son la tecnología y los socios
+- id: c
+  text: Las cuestiones de personal y procesos corresponden a Recursos Humanos, nunca
+    al diseño del servicio
+- id: d
+  text: El plan omite las organizaciones y las personas, así como los flujos de valor
+    y los procesos, por lo que no puede prestar el servicio de forma integral
+explanation:
+  correct: Las cuatro dimensiones son las organizaciones y las personas, los socios
+    y proveedores, la información y la tecnología, y los flujos de valor y los procesos.
+    Un servicio viable aborda las cuatro.
+  wrong:
+    a: La prestación integral es el propósito del modelo de las dimensiones, sea cual
+      sea el tamaño de la organización.
+    b: El software y los contratos cubren solo dos dimensiones. La falta de las otras
+      dos explica muchos fallos de lanzamiento.
+    c: Las competencias, la cultura y el diseño de procesos determinan si la tecnología
+      produce resultados. Son aspectos esenciales del servicio.

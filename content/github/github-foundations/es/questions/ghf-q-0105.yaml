@@ -1,0 +1,23 @@
+id: ghf-q-0105
+exam: github-foundations
+lang: es
+scenario: Varios equipos usan una Action interna, pero nadie sabe quién se encarga cuando deja de funcionar tras
+  un cambio.
+question: ¿Qué debería añadir primero el grupo responsable?
+options:
+- id: a
+  text: Una copia independiente de la Action para cada consumidor.
+- id: b
+  text: Acceso de escritura para toda la organización con el fin de agilizar las correcciones.
+- id: c
+  text: Un modelo de asistencia y un equipo de responsables de mantenimiento claramente definido.
+- id: d
+  text: Una configuración de visibilidad pública para aumentar el número de usuarios.
+explanation:
+  correct: Un equipo de responsables de mantenimiento y un modelo de asistencia definidos aclaran quién se encarga
+    de los fallos y las solicitudes de los usuarios.
+  wrong:
+    a: Las copias separadas fragmentan el uso y hacen que cada consumidor sea responsable de su propia versión.
+    b: El acceso de escritura para toda la organización aumenta el riesgo y no identifica quién se encarga de la
+      asistencia.
+    d: La visibilidad pública expone la Action a un público más amplio, pero no establece quién le da asistencia.

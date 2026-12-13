@@ -1,0 +1,16 @@
+id: pmp-q-0022
+exam: pmp
+lang: pl
+scenario: "W interdyscyplinarnym zespole są naukowiec zajmujący się danymi, kierownik wsparcia i dwóch programistów, którzy nie znają jeszcze tej dziedziny. Wstępne plany pomijają obserwacje kierownika wsparcia dotyczące wzorców incydentów."
+question: "Jakie zachowanie przywódcze skoryguje tę sytuację?"
+options:
+  - { id: a, text: "Poprosić kierownika wsparcia, by zamiast tego przesyłał zgłoszenia" }
+  - { id: b, text: "Ograniczyć zespół wyłącznie do programistów" }
+  - { id: c, text: "Wspierać różnorodne doświadczenia, umiejętności i perspektywy zespołu, aktywnie włączając każdą specjalność w podejmowanie decyzji" }
+  - { id: d, text: "Podporządkować się specjalności reprezentowanej przez większość" }
+explanation:
+  correct: "Docenianie różnorodnego doświadczenia jest wyraźnie wskazanym czynnikiem wspierającym. Aktywne włączanie poszczególnych specjalności w decyzje pozwala uwzględnić wiedzę o incydentach, zanim projekt zostanie zatwierdzony."
+  wrong:
+    a: "Przesyłanie zgłoszeń jest wolniejsze i mniej skuteczne niż udział w pracach zespołu."
+    b: "Usunięcie specjalności pozbawia projekt potrzebnego zakresu wiedzy."
+    d: "Podejmowanie decyzji większością głosów marnuje wiedzę mniejszości, za którą projekt płaci."

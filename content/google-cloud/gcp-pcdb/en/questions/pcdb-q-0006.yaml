@@ -1,0 +1,44 @@
+id: pcdb-q-0006
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A telemetry service will add a fixed stream of records each day. Product owners expect a seasonal doubling
+  of traffic, while retention policy is still under review.
+question: Which planning approach best captures both uncertainties?
+options:
+- id: a
+  text: Model ingest, retention, and seasonal demand separately, then validate scenarios against telemetry.
+- id: b
+  text: Apply one growth percentage to compute, storage, and network without distinguishing causes.
+- id: c
+  text: Size to the theoretical maximum and omit future measurement.
+- id: d
+  text: Forecast storage from today's total and assume it will stay constant.
+answer:
+- a
+explanation:
+  correct: Separate drivers reveal how retention affects accumulated data while seasonal traffic affects peak workload,
+    and measurements can refine assumptions.
+  wrong:
+    b: Different drivers affect resource dimensions differently, so one factor obscures the forecast.
+    c: An unexplained maximum wastes cost and removes the feedback needed to revise the plan.
+    d: A constant-storage assumption ignores ongoing ingest and unresolved retention.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/introduction
+  title: Cloud SQL overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - As your database's usage grows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

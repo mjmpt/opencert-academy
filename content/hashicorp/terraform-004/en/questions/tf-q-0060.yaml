@@ -1,0 +1,42 @@
+id: tf-q-0060
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4f
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A module must wait for one network policy resource, and no input value can carry the relationship.
+question: What should the reviewer consider before adding module-level `depends_on`?
+options:
+- id: a
+  text: It guarantees application health checks complete
+- id: b
+  text: It changes only the module output display order
+- id: c
+  text: It affects the whole module, so prefer a narrower resource or value dependency when possible
+- id: d
+  text: It causes Terraform to ignore dependencies already inferred
+answer:
+- c
+explanation:
+  correct: A module dependency is broad, so a narrower relationship is preferable when it can represent the prerequisite.
+  wrong:
+    a: Terraform graph order does not prove application-level health.
+    b: depends_on is about graph ordering, not output display sequence.
+    d: Explicit edges do not erase inferred graph relationships.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on
+  title: depends_on Meta-Argument
+  checked: '2026-12-12'
+  expect:
+  - depends_on
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

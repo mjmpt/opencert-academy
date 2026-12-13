@@ -1,0 +1,47 @@
+id: tfadv-q-0012
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations engineer runs cleanup from a repository containing separate test and production backends.
+  The workspace label is `staging` in both accounts, and a fresh destroy plan lists a production database.
+question: What should the engineer do before approving or applying the plan?
+options:
+- id: a
+  text: Add -auto-approve so the pipeline cannot pause on the database action.
+- id: b
+  text: Stop, verify the backend and cloud identity, then correct the target context and create a newly reviewed
+    plan.
+- id: c
+  text: Run terraform destroy again from the same directory to refresh the proposal.
+- id: d
+  text: Remove the database address from state so Terraform omits it from the plan.
+answer:
+- b
+explanation:
+  correct: A workspace label alone does not establish which backend or cloud account is active. The unexpected production
+    database is a scope mismatch; verify context, correct it, and review a plan generated for the intended environment.
+  wrong:
+    a: Auto-approval only removes the interactive confirmation. It does not verify the account or make the database
+      deletion safe.
+    c: Repeating the command without changing or verifying context can recreate the same dangerous proposal and
+      does not resolve the mismatch.
+    d: Removing the address from state can orphan the real database and corrupt Terraform ownership tracking.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: terraform plan command reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - The plan command alone does not actually carry out the proposed changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

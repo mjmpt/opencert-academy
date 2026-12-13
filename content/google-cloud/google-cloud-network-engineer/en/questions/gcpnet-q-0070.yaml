@@ -1,0 +1,46 @@
+id: gcpnet-q-0070
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-6.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance VPC must steer selected TCP flows through two self-managed inspection VMs. The network team
+  wants resilient backends and plans to use policy based routing for the selected source and destination ranges.
+question: Which next hop should the policy based route specify?
+options:
+- id: a
+  text: The primary network interface IP address of one inspection VM.
+- id: b
+  text: The partner network's Cloud Router BGP peer address.
+- id: c
+  text: A forwarding rule for an internal passthrough Network Load Balancer with the inspection VMs as backends.
+- id: d
+  text: The destination subnet's default gateway address.
+answer:
+- c
+explanation:
+  correct: A policy based route uses an internal passthrough Network Load Balancer as its next hop. The load balancer
+    can distribute matching packets to the inspection VM backends.
+  wrong:
+    a: Policy based routes do not use an arbitrary VM interface address as the next hop. Place the appliance backends
+      behind the supported internal passthrough load balancer.
+    b: A BGP peer address is used for control plane routing, not as the policy based route's appliance next hop.
+    d: The destination subnet's gateway does not identify a load balanced inspection service and would not direct
+      these packets to the appliance backends.
+sources:
+- url: https://docs.cloud.google.com/vpc/docs/policy-based-routes
+  title: Policy-based routes (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Policy-based routes let you select a next hop based on more than a packet's destination IP address
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

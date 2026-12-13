@@ -1,0 +1,21 @@
+id: cks-q-0017
+exam: cks
+lang: zh-hans
+scenario: 按照预期，部署用 ServiceAccount 可以在 `staging` 中更新 Deployment。但检查还显示，尽管没有生产环境的 RoleBinding，它也能在 `production` 中更新 Deployment。
+question: 管理员应先检查什么，以查明意外生产权限的来源？
+options:
+- id: a
+  text: ServiceAccount 令牌的过期时间和投射卷设置。
+- id: b
+  text: 所有 ClusterRoleBinding 及其主体组，然后检查所引用 ClusterRole 的规则。
+- id: c
+  text: Pod 的就绪探针和 Deployment 的发布历史。
+- id: d
+  text: 生产环境命名空间中的 ResourceQuota 和 LimitRange 对象。
+explanation:
+  correct: ClusterRoleBinding 可以在整个集群范围内授予命名空间级权限，包括生产环境。检查其主体和所引用 ClusterRole 的规则，可以查明 ServiceAccount 身份或其所属组是否获得了 update
+    动词权限。
+  wrong:
+    a: 令牌有效期影响凭据是否有效，不影响哪些 RBAC 规则可以授权该身份。
+    c: 探针和发布历史涉及工作负载健康状况和变更历史，与授权无关。
+    d: 配额和限制约束资源消耗和取值，不影响是否通过 RBAC 决策授权更新 Deployment。

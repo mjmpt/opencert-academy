@@ -1,0 +1,47 @@
+id: dbde-q-0033
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A support report must list every left-side order whose customer key has no match in the approved customer
+  set. It does not need customer attributes.
+question: Which join behavior expresses this directly?
+options:
+- id: a
+  text: Inner join.
+- id: b
+  text: Left outer join followed by a filter on an arbitrary customer field.
+- id: c
+  text: Full outer join.
+- id: d
+  text: Left anti join.
+answer:
+- d
+explanation:
+  correct: A left anti join returns left rows without a matching right row and is suited to an unmatched-record
+    report. Inner joins remove unmatched rows. Outer joins can retain more data than needed and require extra conditions.
+  wrong:
+    a: This choice does not meet the stated transformation requirement. Inner join.
+    b: This choice does not meet the stated transformation requirement. Left outer join followed by a filter on
+      an arbitrary customer field.
+    c: This choice does not meet the stated transformation requirement. Full outer join.
+sources:
+- url: https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join
+  title: JOIN
+  checked: '2026-12-13'
+  expect:
+  - Returns the rows that have matching values
+  - Returns all values from the left table reference
+  - If you omit the join_criteria
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

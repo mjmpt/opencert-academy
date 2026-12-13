@@ -1,0 +1,26 @@
+id: lfcs-q-0045
+exam: lfcs
+lang: de
+scenario: Nachdem ein Server mit bond0 unter br0 konfiguriert wurde, funktioniert die Remoteverwaltung nicht mehr. Die Hostadresse
+  befindet sich weiterhin auf enp2s0, das nun ein Bridge-Mitglied ist, während die Standardroute weiterhin dieses physische
+  Gerät angibt.
+question: Welche Korrektur stellt die vorgesehene Layer-3-Konfiguration des Hosts am besten wieder her?
+options:
+- id: a
+  text: Eine zweite Standardroute über enp3s0 hinzufügen und die Adresse auf enp2s0 belassen.
+- id: b
+  text: Die Hostadresse und Route bond0 zuweisen, während es Bridge-Port bleibt.
+- id: c
+  text: Die Hostadresse und Route mithilfe des aktiven Netzwerkmanagers auf br0 verschieben.
+- id: d
+  text: Die Hostadresse auf lo legen und einen Eintrag in der Bridge-Weiterleitungsdatenbank hinzufügen.
+explanation:
+  correct: Wenn der Host am überbrückten Segment teilnimmt, gehört seine Layer-3-Konfiguration auf die Bridge-Schnittstelle.
+    Persistente Änderungen sollten über den aktiven Netzwerkmanager des Systems erfolgen.
+  wrong:
+    a: Eine zweite Route behebt nicht, dass die Adresse an ein Bridge-Mitglied gebunden ist, und kann eine mehrdeutige Auswahl
+      des Ausgangs verursachen.
+    b: Der Bond ist in diesem Entwurf selbst ein Bridge-Port. Die Hostadresse dort abzulegen, widerspricht daher dem vorgesehenen
+      Bridge-Endpunkt.
+    d: Loopback ist auf den Host beschränkt. Ein Eintrag in der Weiterleitungsdatenbank ordnet MAC-Adressen lediglich Bridge-Ports
+      zu.

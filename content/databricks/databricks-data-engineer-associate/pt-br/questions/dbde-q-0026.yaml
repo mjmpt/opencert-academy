@@ -1,0 +1,23 @@
+id: dbde-q-0026
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um pipeline do Auto Loader detecta um novo campo JSON e atualiza seu esquema persistido. A próxima gravação falha
+  porque a tabela Delta de destino rejeita a coluna adicionada.
+question: O que o engenheiro deve fazer?
+options:
+- id: a
+  text: Desabilitar o rastreamento de esquema para que o pipeline não consiga detectar o novo campo.
+- id: b
+  text: Presumir que o Auto Loader altera automaticamente o esquema de todas as tabelas posteriores.
+- id: c
+  text: Configurar a evolução do esquema para a tabela de destino ou atualizar explicitamente esse esquema de destino.
+- id: d
+  text: Converter a tabela de destino em um diretório de arquivos sem governança.
+explanation:
+  correct: O esquema do Auto Loader e o esquema da tabela Delta de destino são separados. O esquema de destino também precisa
+    evoluir ou ser atualizado por meio de DDL antes que a gravação possa aceitar a coluna adicionada.
+  wrong:
+    a: Desabilitar o rastreamento oculta a alteração, mas não resolve a incompatibilidade no destino.
+    b: Os componentes de evolução do esquema operam de forma independente, portanto o Auto Loader não garante automaticamente
+      a evolução do esquema da tabela de destino.
+    d: Alterar o destino do armazenamento não resolve o contrato de esquema e enfraquece o projeto da tabela governada.

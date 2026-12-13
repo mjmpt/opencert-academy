@@ -1,0 +1,20 @@
+id: az700-q-0046
+exam: az-700
+lang: zh-hant
+scenario: 消費者端工程師使用合作夥伴服務別名建立私人端點。端點仍處於擱置狀態，且應用程式連線逾時。
+question: 在連線能夠承載流量之前，必須先執行哪一項動作？
+options:
+- id: a
+  text: 消費者必須將端點 NIC 變更為靜態公用 IP
+- id: b
+  text: 供應商必須核准私人端點連線要求
+- id: c
+  text: 消費者必須與供應商建立 VNet 對等互連
+- id: d
+  text: 供應商必須將消費者子網路加入公用 DNS 記錄
+explanation:
+  correct: 供應商必須核准私人端點連線要求。擱置中的連線尚不能傳輸流量。
+  wrong:
+    a: 私人端點使用消費者 VNet 中的私人位址，而非公用 IP。
+    c: Private Link 服務不要求供應商與消費者的 VNet 直接進行對等互連。
+    d: 公用 DNS 記錄不會核准供應商端的連線，也不會建立私人資料路徑。

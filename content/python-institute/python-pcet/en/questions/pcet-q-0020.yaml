@@ -1,0 +1,46 @@
+id: pcet-q-0020
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A library import service passes narrow tests, but a recent release mapped the database field member_status
+  to a different JSON key than the notice adapter accepts. The team can run both components against a temporary
+  database and local receiver.
+question: Which additional check most directly targets this failure?
+options:
+- id: a
+  text: Add another unit test for the string formatting helper alone.
+- id: b
+  text: Increase the number of browser tests for unrelated account pages.
+- id: c
+  text: Review statement coverage for the database model without exercising the adapter.
+- id: d
+  text: Add an integration test that imports a record and inspects the receiver payload.
+answer:
+- d
+explanation:
+  correct: The defect lies at the boundary between real components. An integration check can verify that the field
+    survives the path into the receiver payload.
+  wrong:
+    a: A helper test may verify local formatting, but it does not exercise the database-to-adapter mapping where
+      the mismatch occurred.
+    b: More tests for unrelated pages do not provide evidence about this import contract.
+    c: Executing model statements does not establish that the adapter receives the expected key or value.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test fixture represents the preparation needed to perform one or more tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

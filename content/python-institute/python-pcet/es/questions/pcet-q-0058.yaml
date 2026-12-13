@@ -1,0 +1,23 @@
+id: pcet-q-0058
+exam: python-pcet
+lang: es
+scenario: Un equipo ejecuta su suite de unittest de Python con Coverage.py y quiere que el informe distinga las sentencias
+  de código fuente ejecutadas de las que no se ejecutaron.
+question: ¿Qué mide Coverage.py de forma predeterminada?
+options:
+- id: a
+  text: La cantidad de aserciones que pasaron en cada método de prueba.
+- id: b
+  text: La cantidad de casos de prueba detectados por unittest.
+- id: c
+  text: La fracción de requisitos vinculados a pruebas automatizadas.
+- id: d
+  text: La cobertura de líneas o sentencias del código Python medido.
+explanation:
+  correct: Coverage.py mide de forma predeterminada la cobertura de líneas o sentencias e indica qué código medido se ejecutó
+    y cuál no.
+  wrong:
+    a: Coverage registra la ejecución del código, no la cantidad de aserciones aprobadas.
+    b: La detección de pruebas encuentra pruebas y es independiente de la medición de cobertura.
+    c: La trazabilidad de requisitos es una práctica de planificación y no se infiere automáticamente mediante la medición
+      de líneas.

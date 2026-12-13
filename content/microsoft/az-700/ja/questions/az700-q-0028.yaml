@@ -1,0 +1,19 @@
+id: az700-q-0028
+exam: az-700
+lang: ja
+scenario: ある組織は、2 つのオンプレミス拠点間のトラフィックに Microsoft ネットワークを使用したいと考えています。
+question: 実装前に設計チームが特定すべき項目を 2 つ選択してください。
+options:
+- id: a
+  text: 対象となる ExpressRoute 回線で Global Reach を有効にする
+- id: b
+  text: 拠点間のパス用に Azure プライベート ピアリングを構成する
+- id: c
+  text: 各回線とロケーションが意図した接続をサポートすることを確認する
+- id: d
+  text: 両方の顧客エッジ ルーターに FastPath をデプロイする
+explanation:
+  correct: Global Reach は ExpressRoute 回線を介してオンプレミス拠点を接続します。設計では、関連する回線とロケーションが選択した接続をサポートすることを確認する必要があります。
+  wrong:
+    b: プライベート ピアリングは、ゲートウェイを介して Azure VNet をオンプレミスのルートに接続します。顧客拠点同士を接続する機能ではありません。
+    d: FastPath は顧客エッジ ルーターにデプロイするものではなく、顧客拠点を接続する機能でもありません。

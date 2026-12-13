@@ -1,0 +1,45 @@
+id: jsec-q-0004
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-idp-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A firewall administrator has configured a regular IDP signature package retrieval and needs to prove that
+  the package is active after a scheduled run.
+question: Which operational sequence verifies both package retrieval and database installation?
+options:
+- id: a
+  text: Review download status, run the install command, and then review install status.
+- id: b
+  text: Run check-server and treat its remote version response as proof of installation.
+- id: c
+  text: Run show security idp before retrieval and infer the later installation result.
+- id: d
+  text: Commit the security policy again without checking either package status.
+answer:
+- a
+explanation:
+  correct: Download status confirms retrieval. The install command applies staged content, and install status reports
+    the database update result.
+  wrong:
+    b: check-server tests access to the signature server and reports remote version information. It does not retrieve
+      or install the package.
+    c: A pre-update database display cannot prove that a later package was retrieved or installed.
+    d: A policy commit does not replace the package download and install workflow or its status checks.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/idp-policy/topics/topic-map/security-idp-basic-configuration.html
+  title: IDP Basic Configuration (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - Check the security package download status
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

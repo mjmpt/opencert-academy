@@ -1,0 +1,25 @@
+id: ghactions-q-0005
+exam: github-actions
+lang: pt-br
+scenario: Um fluxo de trabalho reutilizável central precisa de uma credencial de assinatura. O repositório chamador
+  armazena essa credencial como PACKAGE_KEY, e os revisores de segurança querem que o ponto de chamada mostre exatamente
+  qual segredo é compartilhado.
+question: Qual configuração do chamador atende melhor ao requisito?
+options:
+- id: a
+  text: 'Use secrets: inherit para que todos os segredos da organização sejam enviados ao fluxo de trabalho chamado.'
+- id: b
+  text: Coloque PACKAGE_KEY em with e marque-o como oculto no resumo do fluxo de trabalho.
+- id: c
+  text: Associe PACKAGE_KEY ao nome do segredo declarado, sob a chave secrets do trabalho.
+- id: d
+  text: Adicione PACKAGE_KEY às entradas de workflow_dispatch com o tipo string.
+explanation:
+  correct: Associar explicitamente o segredo do chamador ao segredo declarado do fluxo de trabalho chamado expõe
+    somente a credencial pretendida e torna a interface fácil de revisar.
+  wrong:
+    a: A herança passa um conjunto mais amplo de segredos disponíveis e contraria o pedido do revisor por uma associação
+      restrita e nomeada.
+    b: with é usado para entradas comuns, e ocultar um valor em um resumo não torna segura a passagem de entradas.
+    d: As entradas de execução manual são fornecidas por quem inicia o fluxo de trabalho e não são o mecanismo adequado
+      para recuperar um segredo armazenado.

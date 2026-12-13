@@ -1,0 +1,37 @@
+id: cba-q-0057
+exam: cba
+objective_ids:
+- cba-3.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A small platform team has five centrally maintained descriptors and wants explicit change review for every
+  source addition.
+question: Which catalog ingestion approach best fits this limited, curated set?
+options:
+- id: a
+  text: Disable the catalog backend and let each browser import YAML.
+- id: b
+  text: Scan every public repository in the hosting organization.
+- id: c
+  text: Build a custom provider before confirming any repeated ingestion need.
+- id: d
+  text: Declare the descriptor URLs in catalog.locations under reviewed application configuration.
+answer:
+- d
+explanation:
+  correct: Static URL locations suit a small curated set and can be managed through application configuration review.
+  wrong:
+    a: Browser-side import does not provide the catalog backend ingestion workflow described.
+    b: Organization-wide discovery is broader than needed and expands scope unnecessarily.
+    c: A custom provider adds implementation and ownership work without a demonstrated requirement.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/configuration/
+  title: Catalog Configuration (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Locations are added to the catalog under the catalog.locations key
+  - static configuration
+status: draft
+exam_version: Current public CBA curriculum, unversioned

@@ -1,0 +1,20 @@
+id: ica-q-0052
+exam: istio-ica
+lang: zh-hans
+scenario: 策略作者添加了两个单独的 `from` 条目，一个用于受信任的网关主体，另一个用于管理员命名空间，并认为两者都必须匹配。结果规则允许任一来源访问。
+question: 作者应如何表达预期的组合限制？
+options:
+- id: a
+  text: 使用 AUDIT 操作，以便代理组合来源匹配项而不授予访问权限
+- id: b
+  text: 创建两条规则，每个来源一条，因为规则之间采用 AND 组合
+- id: c
+  text: 将一个来源约束移到 DestinationRule 中，另一个保留在 AuthorizationPolicy 中
+- id: d
+  text: 将两个必需的来源约束放在同一个来源匹配项中，并验证最终语义
+explanation:
+  correct: 同一个来源匹配项中的约束可以组合起来，以同时要求主体和命名空间条件。请验证策略语义并测试两种身份。
+  wrong:
+    a: AUDIT 会记录已配置的匹配行为，但不能用于组合授权条件。
+    b: 分开的规则是可选项，因此任一规则都可能授权请求。
+    c: DestinationRule 不提供请求来源授权。

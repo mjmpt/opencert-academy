@@ -1,0 +1,43 @@
+id: redis-q-0059
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python job reads a text status through redis-py and receives bytes. The status is stored as UTF-8 text,
+  and the service expects Python strings.
+question: Which client setting addresses the representation?
+options:
+- id: a
+  text: Use a pipeline because pipelines decode responses.
+- id: b
+  text: Issue HELLO before every GET command.
+- id: c
+  text: Change the Redis key name so Redis stores a Python string.
+- id: d
+  text: Set decode_responses=True when creating the Redis client.
+answer:
+- d
+explanation:
+  correct: decode_responses=True makes redis-py decode byte responses into Python strings using the configured encoding.
+  wrong:
+    a: Pipelining batches commands but does not configure response decoding.
+    b: HELLO negotiates the Redis protocol and does not configure redis-py to decode responses.
+    c: Redis stores string values as bytes and does not change response type based on the key name.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/
+  title: redis-py guide (Python)
+  checked: '2026-12-13'
+  expect:
+  - All responses are returned as bytes in Python
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

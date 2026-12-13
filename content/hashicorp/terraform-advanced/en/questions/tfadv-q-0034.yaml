@@ -1,0 +1,47 @@
+id: tfadv-q-0034
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-3a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release engineer adds a Terraform CLI compatibility rule to the root module after the build runner receives
+  an unapproved binary update. The runner must reject incompatible versions, while software installation remains
+  managed by its image pipeline.
+question: What does the required_version setting do when the runner starts Terraform?
+options:
+- id: a
+  text: It checks whether the running CLI version is acceptable and stops if it is not.
+- id: b
+  text: It installs the newest CLI version that satisfies the configured range.
+- id: c
+  text: It selects the provider package version recorded for each resource type.
+- id: d
+  text: It pins all remote module releases in the provider lock file.
+answer:
+- a
+explanation:
+  correct: The terraform block's required_version setting constrains the Terraform CLI and Terraform exits when
+    the running version is outside that constraint.
+  wrong:
+    b: The setting is a compatibility check, not a binary installer; the runner image or another installation process
+      supplies Terraform.
+    c: Provider package constraints belong in required_providers, and selected provider packages are recorded separately.
+    d: Module releases are controlled by module source and version settings, not by required_version or the provider
+      lock file.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/block/terraform
+  title: Terraform block reference
+  checked: '2026-12-13'
+  expect:
+  - Specifies which version of the Terraform CLI is allowed to run the configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

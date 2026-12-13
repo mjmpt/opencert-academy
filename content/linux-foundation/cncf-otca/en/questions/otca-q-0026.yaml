@@ -1,0 +1,45 @@
+id: otca-q-0026
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team deploys one service to staging and production. Both deployments set OTEL_CONFIG_FILE,
+  while the production manifest also sets OTEL_TRACES_SAMPLER. The configuration file does not reference that variable.
+question: How should the team make the intended production sampler effective?
+options:
+- id: a
+  text: Keep the manifest value because environment variables always override YAML
+- id: b
+  text: Move the sampler choice into the configuration file or explicitly reference a supported substitution
+- id: c
+  text: Rename OTEL_CONFIG_FILE so the SDK merges both configuration sources
+- id: d
+  text: Set OTEL_SERVICE_NAME to the sampler name
+answer:
+- b
+explanation:
+  correct: With OTEL_CONFIG_FILE set, other environment variables are ignored unless referenced in the configuration
+    file. Put the sampler in the active model or explicitly reference a supported substitution.
+  wrong:
+    a: The specification says unreferenced environment variables are ignored when file configuration is selected.
+    c: Renaming the selector does not create merge behavior and may prevent the file from loading.
+    d: OTEL_SERVICE_NAME configures service identity, not trace sampling.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/
+  title: Environment Variable Specification
+  checked: '2026-12-13'
+  expect:
+  - OTEL_CONFIG_FILE
+  - all other environment variables besides those referenced in the configuration file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

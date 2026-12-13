@@ -1,0 +1,25 @@
+id: az700-q-0036
+exam: az-700
+lang: it
+scenario: Due aree web usano il routing per priorità di Traffic Manager. Il monitoraggio rileva un guasto dell’endpoint
+  primario, ma alcuni utenti continuano a raggiungerlo per diversi minuti.
+question: Quale spiegazione descrive meglio questo comportamento?
+options:
+- id: a
+  text: Traffic Manager continua a fare da proxy per le sessioni stabilite verso l’area guasta.
+- id: b
+  text: Un profilo con priorità richiede una modifica manuale della zona DNS prima del failover.
+- id: c
+  text: Un backup integro viene escluso finché la sua priorità non viene modificata per corrispondere a quella del
+    primario.
+- id: d
+  text: Le risposte DNS memorizzate nella cache possono continuare a indirizzare i client all’endpoint precedente.
+explanation:
+  correct: Traffic Manager restituisce risposte DNS e i resolver ricorsivi o i client possono conservare i risultati
+    nella cache finché non li aggiornano.
+  wrong:
+    a: Traffic Manager non è un proxy di sessione e non trasporta la connessione applicativa già stabilita.
+    b: Il monitoraggio e il routing per priorità selezionano un endpoint disponibile senza richiedere modifiche
+      manuali alla zona.
+    c: Gli endpoint con priorità sono ordinati. Un backup può essere restituito quando gli endpoint con priorità
+      superiore risultano degradati.

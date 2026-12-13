@@ -1,0 +1,46 @@
+id: awsscs-q-0068
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workload role has an IAM policy allowing an API action, but calls from its member account are denied
+  after the account joins a production OU. The parent OU has an SCP that does not permit that action.
+question: What change addresses the actual policy boundary?
+options:
+- id: a
+  text: Attach another IAM allow policy to the role, leaving the organization policy unchanged.
+- id: b
+  text: Move the role into the management account without changing the workload design.
+- id: c
+  text: Add an account tag naming the action so AWS Organizations permits it.
+- id: d
+  text: Review and revise the applicable SCP path, then retain the required IAM grant.
+answer:
+- d
+explanation:
+  correct: The effective permissions are bounded by applicable organization policies and IAM grants. The SCP path
+    must permit the action, while the role still needs an IAM grant.
+  wrong:
+    a: An identity allow cannot restore an action excluded by an applicable SCP higher in the hierarchy.
+    b: Moving workload identities into the management account changes the security boundary and does not resolve
+      the member-account policy design safely.
+    c: Tags do not override the permission ceiling unless a policy explicitly uses them as conditions, which this
+      scenario does not establish.
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (SCPs) (AWS)
+  checked: '2026-12-13'
+  expect:
+  - maximum available permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

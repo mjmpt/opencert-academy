@@ -1,0 +1,20 @@
+id: ghf-q-0022
+exam: github-foundations
+lang: ja
+scenario: リポジトリを訪れた人がプロジェクトの目的を理解し、最初のセットアップ手順を見つける必要があります。
+question: この最初の案内を提供するファイルはどれですか？
+options:
+- id: a
+  text: CODEOWNERS
+- id: b
+  text: SECURITY.md
+- id: c
+  text: README.md
+- id: d
+  text: LICENSE
+explanation:
+  correct: READMEはプロジェクトを紹介し、通常は利用開始に役立つ情報を提供します。CODEOWNERSはレビュー担当者を示し、SECURITY.mdは脆弱性の報告方法を説明し、LICENSEは再利用条件を伝えます。
+  wrong:
+    a: CODEOWNERSはパスごとのレビュー担当者を示すものであり、訪問者向けのプロジェクト紹介ではありません。
+    b: SECURITY.mdは脆弱性の報告方法を説明するもので、一般的な目的やセットアップについての説明ではありません。
+    d: LICENSEは再利用条件を示すもので、プロジェクトの概要や初期セットアップを説明するものではありません。

@@ -1,0 +1,46 @@
+id: lfcs-q-0086
+exam: lfcs
+objective_ids:
+- lfcs-essential-commands-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A TLS certificate chains through an intermediate that is not included in the machine's approved root bundle.
+  The administrator has the intermediate file and must test without trusting it as an anchor.
+question: Which command supplies the intermediate as chain-building input while keeping `roots.pem` as the trust
+  source?
+options:
+- id: a
+  text: '`openssl verify -CAfile intermediate.pem -untrusted roots.pem site.pem`'
+- id: b
+  text: '`openssl x509 -in site.pem -noout -issuer -CAfile roots.pem`'
+- id: c
+  text: '`openssl verify -no-CAfile -untrusted intermediate.pem site.pem`'
+- id: d
+  text: '`openssl verify -CAfile roots.pem -untrusted intermediate.pem site.pem`'
+answer:
+- d
+explanation:
+  correct: '`-CAfile` provides the trusted certificates, while `-untrusted` supplies possible issuer certificates
+    for chain construction.'
+  wrong:
+    a: This reverses the intended roles and makes the intermediate file the configured trust source.
+    b: '`openssl x509` displays certificate fields; this invocation is not the chain verification workflow.'
+    c: Disabling the CA file removes the specified trust anchors, so this cannot test against `roots.pem`.
+sources:
+- url: https://docs.openssl.org/master/man1/openssl-verify/
+  title: openssl-verify, OpenSSL Documentation
+  checked: '2026-12-13'
+  expect:
+  - This command verifies certificate chains
+  - -CAfile file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

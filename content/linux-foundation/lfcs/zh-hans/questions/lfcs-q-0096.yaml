@@ -1,0 +1,20 @@
+id: lfcs-q-0096
+exam: lfcs
+lang: zh-hans
+scenario: systemd 服务在批处理期间的内存使用量急剧上升。运维人员希望在达到最终边界之前触发内存压力控制和回收，并为失控的内存使用设置最后保障上限。
+question: 哪种单元策略最符合这两个目标？
+options:
+- id: a
+  text: 将 MemoryMax 设为主要限流机制，并将 MemoryHigh 设为无限回退值。
+- id: b
+  text: 将 MemoryHigh 设为主要压力控制机制，并将 MemoryMax 设为最终绝对边界。
+- id: c
+  text: 设置 PAM 软 nproc 限制，并在服务启动后使用 Bash ulimit 控制服务。
+- id: d
+  text: 将 TasksMax 用于内存压力控制，并将 CPUQuota 设为绝对内存上限。
+explanation:
+  correct: systemd 文档将 MemoryHigh 说明为内存控制的主要机制，将 MemoryMax 说明为绝对限制和最后一道防线。
+  wrong:
+    a: 这颠倒了预期用途；当 MemoryMax 无法限制内存使用时，它可能会触发 OOM killer。
+    c: PAM nproc 统计适用登录会话中的进程，而运维人员的 shell 无法追溯设置服务的 cgroup 内存策略。
+    d: TasksMax 控制任务数，CPUQuota 控制 CPU 分配；两者都不是内存边界。

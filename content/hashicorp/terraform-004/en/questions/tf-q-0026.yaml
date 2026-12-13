@@ -1,0 +1,51 @@
+id: tf-q-0026
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A repository’s provider lock file changes after a deliberate provider upgrade.
+question: What should the reviewer do?
+options:
+- id: a
+  text: Assume the version constraint alone records the exact selection.
+- id: b
+  text: Delete the lock file so each runner chooses a provider version independently.
+- id: c
+  text: Move the lock file into the plugin cache.
+- id: d
+  text: Review and commit the lock file change with the dependency update.
+answer:
+- d
+explanation:
+  correct: The lock file records selected provider versions and checksums, so review and commit intentional lock
+    file changes.
+  wrong:
+    a: A version constraint permits a range of versions. The lock file records the concrete provider selection used
+      by the configuration.
+    b: Deleting the lock file removes a reproducible provider selection and may let each runner select a different
+      compatible version.
+    c: The plugin cache is an installation cache, not the version-controlled dependency selection record.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/init
+  title: Initialize the Terraform working directory
+  checked: '2026-12-12'
+  expect:
+  - downloading and installing provider plugins
+  - downloading modules
+- url: https://developer.hashicorp.com/terraform/language/providers/configuration
+  title: Provider block reference for the Terraform configuration language
+  checked: '2026-12-12'
+  expect:
+  - provider blocks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

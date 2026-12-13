@@ -1,0 +1,20 @@
+id: cks-q-0066
+exam: cks
+lang: zh-hans
+scenario: 更新后的 Falco 规则已成功部署，但响应人员报告，其中一个条件使用了配置的事件源无法提供的字段。
+question: 安全工程师应验证什么，以恢复可靠的检测？
+options:
+- id: a
+  text: 命名空间具有与规则名称相同的 Pod Security 标签。
+- id: b
+  text: 部署后已刷新镜像漏洞数据库。
+- id: c
+  text: 事件源和运行版本支持这些条件字段和事件。
+- id: d
+  text: 告警严重性为可用的最高优先级。
+explanation:
+  correct: Falco 字段取决于事件源和事件上下文，因此必须针对已部署的配置检查字段是否受支持。
+  wrong:
+    a: Pod Security 标签用于管理准入策略，不会使运行时事件字段变得可用。
+    b: 漏洞数据的新鲜度与运行时规则字段支持是两回事。
+    d: 优先级会影响告警分类，但不会影响条件能否正确评估。

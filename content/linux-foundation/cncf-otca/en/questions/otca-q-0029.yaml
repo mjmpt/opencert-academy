@@ -1,0 +1,43 @@
+id: otca-q-0029
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A checkout trace contains a root span and a payment child span. Both have the same trace ID, and the child
+  records the root span ID as its parent.
+question: What does this relationship indicate?
+options:
+- id: a
+  text: The payment span is an independent trace with a copied timestamp.
+- id: b
+  text: The payment span is a log record that has no operation timing.
+- id: c
+  text: The root span was generated from a metric aggregation.
+- id: d
+  text: The payment operation is represented as child work in the checkout trace.
+answer:
+- d
+explanation:
+  correct: A shared trace ID and parent reference connect the payment span to the checkout operation.
+  wrong:
+    a: A span in the same trace with the root span as parent is not an independent trace.
+    b: A span represents timed work; a log record is a different signal.
+    c: Trace parentage describes related spans, not metric aggregation.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/traces/
+  title: Traces (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Spans are the building blocks of Traces.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: vault-q-0035
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A long-running telemetry daemon must keep its Vault session alive and has a secure renewal loop.
+question: Which credential design supports that requirement?
+options:
+- id: a
+  text: A token accessor supplied as the daemon credential.
+- id: b
+  text: A batch token, because batch tokens renew without stored state.
+- id: c
+  text: A root token with a long requested TTL.
+- id: d
+  text: A service token configured to be renewable, with a tested renewal path.
+answer:
+- d
+explanation:
+  correct: A service token can be renewable when configured, and the daemon can use its renewal path to maintain
+    access within applicable limits.
+  wrong:
+    a: An accessor is a management reference for a token, not a bearer credential for authenticating the daemon.
+    b: Batch tokens are not renewable, so they cannot support this renewal design.
+    c: A long requested TTL does not make root access appropriate or remove maximum lifetime controls.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/create
+  title: token create command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault token create
+  - orphan
+  - periodic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

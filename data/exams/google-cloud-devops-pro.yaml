@@ -1,0 +1,64 @@
+# Verified against Google's certification page and exam guide on 2026-12-12.
+exams:
+  - id: google-cloud-devops-pro
+    vendor: Google Cloud
+    name: "Professional Cloud DevOps Engineer"
+    code: Professional Cloud DevOps Engineer
+    version: "Exam guide live November 23, 2026"
+    target_for_content: true
+    version_notes: "Google says the new English guide applies to exams on or after November 23, 2026. No numbered exam version or retirement date is stated. The Japanese guide transition date is unclear."
+    exam_languages: [en, ja]
+    language_notes: "Google lists English and Japanese. Polish is not listed."
+    question_count: "50 to 60 multiple choice questions"
+    question_types: [multiple choice]
+    duration_minutes: 120
+    passing_score: "to confirm (not stated on the official page or guide)"
+    aliases: ["Professional Cloud DevOps Engineer", "Google Cloud DevOps Engineer"]
+    practice: { questions: 60, minutes: 120, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "The 60 item practice size and 70 percent practice threshold are OCA estimates. Google publishes a 50 to 60 item exam range and no numeric pass mark." }
+    price_usd: "200 plus tax where applicable"
+    retirement: "not stated"
+    level: professional
+    checked: 2026-12-12
+    notes: "No prerequisites. Google recommends 3 or more years of industry experience, including 1 or more years designing and managing production systems using Google Cloud. The certification is valid for 2 years."
+    sources:
+      - https://cloud.google.com/learn/certification/cloud-devops-engineer
+      - https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf
+    domains:
+      - id: gcd-1
+        name: "Establish foundational infrastructure and organizational governance"
+        weight: "~18%"
+        objectives:
+          - { id: gcd-1.1, name: "Design organization resource hierarchy, shared networking, monitoring, IAM, policies, and data residency" }
+          - { id: gcd-1.2, name: "Manage infrastructure as code, recommended changes, automation, and Provisioned Throughput for agent reliability" }
+          - { id: gcd-1.3, name: "Design CI/CD architecture across Google Cloud, hybrid, and multicloud environments" }
+          - { id: gcd-1.4, name: "Manage runtime environments, fleet clusters, serverless, patching, and agent isolation" }
+          - { id: gcd-1.5, name: "Manage cloud development environments, AI assistance, and MCP servers" }
+      - id: gcd-2
+        name: "Build and maintain CI/CD pipelines for application, infrastructure, and ML workloads"
+        weight: "~30%"
+        objectives:
+          - { id: gcd-2.1, name: "Build delivery pipelines, manage artifacts and triggers, and configure approval flows" }
+          - { id: gcd-2.2, name: "Audit deployments and apply rollout strategies with telemetry-based success measures" }
+          - { id: gcd-2.3, name: "Manage keys, configuration, secrets, and short-lived credentials" }
+          - { id: gcd-2.4, name: "Secure pipelines with vulnerability scanning, supply-chain controls, and environment IAM" }
+      - id: gcd-3
+        name: "Apply site reliability engineering practices"
+        weight: "~18%"
+        objectives:
+          - { id: gcd-3.1, name: "Balance delivery and reliability with SLIs, SLOs, SLAs, and error budgets" }
+          - { id: gcd-3.2, name: "Manage service lifecycle, capacity, autoscaling, and continuous improvement feedback" }
+          - { id: gcd-3.3, name: "Limit incident impact through traffic changes, added capacity, and rollback" }
+      - id: gcd-4
+        name: "Implement observability practices and troubleshoot issues"
+        weight: "~22%"
+        objectives:
+          - { id: gcd-4.1, name: "Collect and optimize logs, metrics, synthetic checks, and telemetry" }
+          - { id: gcd-4.2, name: "Analyze, export, retain, and protect logs and distributed traces" }
+          - { id: gcd-4.3, name: "Manage metrics, dashboards, alerts, and AI-assisted interpretation" }
+          - { id: gcd-4.4, name: "Troubleshoot infrastructure, pipelines, applications, observability, and performance" }
+      - id: gcd-5
+        name: "Optimize performance and cost"
+        weight: "~12%"
+        objectives:
+          - { id: gcd-5.1, name: "Use application and agent performance monitoring and Active Assist recommendations" }
+          - { id: gcd-5.2, name: "Apply FinOps, cost planning, workload optimization, and token consumption optimization" }

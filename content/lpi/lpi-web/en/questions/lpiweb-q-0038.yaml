@@ -1,0 +1,50 @@
+id: lpiweb-q-0038
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'An incident dashboard places a status badge with position: absolute. The badge appears over the ticket
+  title, and the card''s title does not move when the badge is added. The developer wants to keep the badge in the
+  card corner.'
+question: Which pair of changes best keeps the badge anchored to the card while preventing it from covering the
+  title?
+options:
+- id: a
+  text: 'Give the badge position: fixed and add a larger card margin.'
+- id: b
+  text: 'Give the card position: static and offset the badge with top and right.'
+- id: c
+  text: 'Give the title position: absolute and remove the card padding.'
+- id: d
+  text: 'Give the card position: relative and reserve title space for the badge.'
+answer:
+- d
+explanation:
+  correct: The positioned card becomes the badge's containing block. Because an absolute element does not reserve
+    flow space, padding on the title or another explicit layout allocation prevents overlap.
+  wrong:
+    a: Fixed positioning anchors against the viewport-related containing block and does not create room inside the
+      card.
+    b: A static card does not establish the intended positioned ancestor, so the badge can anchor to a more distant
+      containing block.
+    c: Absolutely positioning the title removes it from normal flow too, increasing overlap risk rather than reserving
+      space.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position
+  title: position (MDN)
+  checked: '2026-12-13'
+  expect:
+  - positioned according to the normal flow
+  - nearest positioned ancestor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

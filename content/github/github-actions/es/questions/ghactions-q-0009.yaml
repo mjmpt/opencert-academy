@@ -1,0 +1,24 @@
+id: ghactions-q-0009
+exam: github-actions
+lang: es
+scenario: Un equipo quiere que un paso de informe se ejecute después de que fallen las pruebas, pero el despliegue
+  en producción debe seguir bloqueado a menos que las pruebas y el empaquetado se completen correctamente.
+question: ¿Qué enfoque es más seguro?
+options:
+- id: a
+  text: Usar una condición que tolere los fallos para el informe y mantener el despliegue dependiente de que los
+    trabajos obligatorios se completen correctamente.
+- id: b
+  text: Usar `always()` tanto en el informe como en el despliegue para que los operadores puedan inspeccionar la
+    ejecución.
+- id: c
+  text: 'Establecer `continue-on-error: true` en las pruebas y no usar ninguna condición en el despliegue.'
+- id: d
+  text: Quitar `needs` y usar el orden de los trabajos en el archivo.
+explanation:
+  correct: El informe puede ejecutarse explícitamente después de un fallo. El despliegue debe conservar las dependencias
+    que exigen resultados satisfactorios y no debe heredar la excepción del informe.
+  wrong:
+    b: Hacer que el despliegue se ejecute siempre puede eludir los controles de calidad obligatorios.
+    c: Si se tolera un fallo de las pruebas, estas dejan de bloquear el despliegue de forma fiable.
+    d: El orden de los trabajos en la lista no impone una secuencia.

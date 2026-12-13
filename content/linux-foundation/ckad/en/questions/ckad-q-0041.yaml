@@ -1,0 +1,53 @@
+id: ckad-q-0041
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A custom resource is accepted but remains Pending.
+question: Which checks best distinguish a schema problem from a controller reconciliation problem?
+options:
+- id: a
+  text: Restart every Pod in the namespace and reapply the object.
+- id: b
+  text: Delete the CRD and recreate the custom object.
+- id: c
+  text: Grant cluster-admin to the application service account.
+- id: d
+  text: Inspect the object status and events, then check the operator controller health and logs.
+answer:
+- d
+explanation:
+  correct: An accepted object passed API validation, so status, events, and controller health are the next evidence.
+    CRD deletion is disruptive, excess permissions do not ensure reconciliation, and broad restarts destroy evidence
+    without addressing the controller.
+  wrong:
+    a: Restarting every Pod can disrupt unrelated workloads and does not identify or repair an unhealthy operator.
+      Check the custom object and controller evidence first.
+    b: Deleting a CRD removes its API endpoint and all custom objects stored for that type; recreating it starts
+      empty. That destructive step does not diagnose why the controller left an accepted object Pending.
+    c: The application service account is not the controller being investigated. Granting it cluster-admin is excessive
+      and does not make the operator reconcile the object.
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+  title: Custom Resources (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - resource types added to Kubernetes through API extensions
+- url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+  title: Extend the Kubernetes API with CustomResourceDefinitions (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - When you delete a CustomResourceDefinition, the server will uninstall the RESTful API endpoint and delete all
+    custom objects stored in it.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

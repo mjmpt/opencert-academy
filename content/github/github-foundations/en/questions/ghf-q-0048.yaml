@@ -1,0 +1,42 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0048
+objective_ids:
+- ghf-3.4
+type: single
+difficulty_target: easy
+scenario: A repository team needs contributor-maintained long-form notes about architecture and project procedures.
+question: Which feature is designed for documentation associated with that repository?
+answer:
+- b
+options:
+- id: a
+  text: A secret Gist
+- id: b
+  text: A repository Wiki
+- id: c
+  text: A GitHub Pages custom domain
+- id: d
+  text: A workflow run summary
+explanation:
+  correct: A repository Wiki provides a place for project documentation that contributors can maintain.
+  wrong:
+    a: A Gist is better for focused files, not a maintained project knowledge area.
+    c: A custom domain is a site address, not a documentation authoring area.
+    d: A workflow summary reports automation results.
+sources:
+- url: https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis
+  title: About wikis
+  checked: '2026-12-13'
+  expect:
+  - host documentation for your repository in a wiki

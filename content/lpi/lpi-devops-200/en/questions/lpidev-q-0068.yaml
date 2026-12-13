@@ -1,0 +1,43 @@
+id: lpidev-q-0068
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An inventory worker in namespace stock must read one ConfigMap. It currently has a ClusterRoleBinding
+  that grants list access to Secrets in every namespace. The worker needs only the named ConfigMap.
+question: Which authorization change best reduces the worker's access scope?
+options:
+- id: a
+  text: Keep the ClusterRoleBinding and add a NetworkPolicy for the worker.
+- id: b
+  text: Grant the worker wildcard verbs on all core API resources.
+- id: c
+  text: Create a namespaced Role for get on that ConfigMap and bind the worker with a RoleBinding.
+- id: d
+  text: Move the worker to kube-system and retain its existing binding.
+answer:
+- c
+explanation:
+  correct: A Role and RoleBinding in stock can grant only the needed namespaced read operation to the worker identity.
+  wrong:
+    a: A NetworkPolicy can restrict network paths, but it does not narrow API authorization granted by the binding.
+    b: Wildcard permissions expand access beyond the single required ConfigMap and resource.
+    d: Moving the workload does not narrow the existing cluster-wide grant and places it in a sensitive namespace.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: Role Based Access Control Good Practices (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Assign permissions at the namespace level where possible
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

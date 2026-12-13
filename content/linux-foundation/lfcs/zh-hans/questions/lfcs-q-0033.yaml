@@ -1,0 +1,20 @@
+id: lfcs-q-0033
+exam: lfcs
+lang: zh-hans
+scenario: 一台 Linux 主机可以访问网关，但到某个远程服务的流量会间歇性失败。故障发生时，`ip neigh show dev enp1s0` 将直接连接的网关报告为 `FAILED`。
+question: 这种邻居状态最直接地表明了什么？
+options:
+- id: a
+  text: 远程应用拒绝了 TCP 连接。
+- id: b
+  text: 主机没有到任何目标的路由。
+- id: c
+  text: 邻居验证已耗尽探测次数，仍未成功。
+- id: d
+  text: 接口驱动程序已永久停止传输。
+explanation:
+  correct: '`FAILED` 邻居状态表示邻居验证探测次数已用尽，仍未成功。这会将排查范围缩小到下一跳解析，但无法确定根本故障。'
+  wrong:
+    a: 邻居条目报告的是本地链路地址解析，而不是应用的 TCP 响应或拒绝。
+    b: 邻居状态失败不会移除所有路由。必须分别检查路由表和目标查找结果。
+    d: 此状态无法证明驱动程序发生永久故障。VLAN、对端、地址和暂时性链路状况都可能是原因。

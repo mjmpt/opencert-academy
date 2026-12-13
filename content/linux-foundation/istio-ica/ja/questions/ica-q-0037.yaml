@@ -1,0 +1,21 @@
+id: ica-q-0037
+exam: istio-ica
+lang: ja
+scenario: メッシュ化された名前空間内の決済サービスが、risk.example.net のベンダー API を呼び出す必要があります。ベンダーはパブリック IP アドレスをローテーションしており、メッシュでは REGISTRY_ONLY
+  のアウトバウンドトラフィックを使用しています。
+question: 変動するアドレスを固定せずに、ベンダーのホストを既知のサービスとして扱うには、どの Istio 設定が最適ですか？
+options:
+- id: a
+  text: そのホストに DestinationRule を追加し、それによってサービス検出も作成されるようにする。
+- id: b
+  text: ベンダーの現在の IP を指定した WorkloadEntry を追加し、Kubernetes の Pod として扱う。
+- id: c
+  text: risk.example.net に対して、DNS 解決と必要な TLS ポートを指定した ServiceEntry を追加する。
+- id: d
+  text: メッシュを ALLOW_ANY に変更し、明示的なサービス設定を省略する。
+explanation:
+  correct: ServiceEntry は外部ホストを Istio のレジストリに追加します。アドレスが変わる可能性のあるホスト名には、DNS 解決が適しています。
+  wrong:
+    a: DestinationRule は、メッシュがすでに認識している宛先のポリシーを設定します。外部サービスのレジストリエントリは作成しません。
+    b: WorkloadEntry は、具体的な Kubernetes 外部のワークロードエンドポイントを表します。ベンダーの単一の IP を固定すると古くなる可能性があり、アドレスが変わる SaaS のホスト名も適切に表現できません。
+    d: 該当する設定で ALLOW_ANY にすると、未知の宛先へのパススルーが許可されますが、このシナリオで必要な既知のホストを明示的に登録することはできません。

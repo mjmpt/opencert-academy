@@ -1,0 +1,46 @@
+id: tfadv-q-0017
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team looks up a subnet by ID before creating a database. The data source returns successfully,
+  but its tags show that the subnet is intended for public web services.
+question: Which condition is best suited to reject this unsuitable lookup result before dependent database work
+  proceeds?
+options:
+- id: a
+  text: A postcondition on the subnet data source that asserts the required role tag.
+- id: b
+  text: A variable validation on subnet_id that compares the ID to the returned tag.
+- id: c
+  text: A check block that reports the tag mismatch as a warning.
+- id: d
+  text: A terraform fmt check that enforces the tag value.
+answer:
+- a
+explanation:
+  correct: A data source postcondition can inspect the resolved object's attributes. If it fails, Terraform prevents
+    downstream actions that depend on the result.
+  wrong:
+    b: The variable validation sees the supplied identifier, not the tags returned after Terraform queries the provider.
+    c: A failed check is a warning and does not block the operation, so it is too weak for this required invariant.
+    d: Formatting normalizes source layout and does not evaluate provider results or enforce resource properties.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/validate
+  title: Validate your infrastructure in Terraform (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - postconditions
+  - prevents further downstream actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

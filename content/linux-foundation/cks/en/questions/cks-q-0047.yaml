@@ -1,0 +1,43 @@
+id: cks-q-0047
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A shared build cluster executes customer-supplied plugins. The node team has configured a stronger runtime
+  handler and created its RuntimeClass object.
+question: What must the Pod specify to request that configured handler?
+options:
+- id: a
+  text: Add the handler name to the container image field.
+- id: b
+  text: Add the runtime name to the namespace annotations only.
+- id: c
+  text: Set runtimeClassName in the Pod specification.
+- id: d
+  text: Set hostNetwork to true in the Pod specification.
+answer:
+- c
+explanation:
+  correct: A Pod selects a configured RuntimeClass through its runtimeClassName field.
+  wrong:
+    a: The image field identifies container content and does not select the runtime handler.
+    b: Namespace annotations alone do not request a runtime for a Pod.
+    d: Host networking changes network namespace behavior and does not select a sandbox runtime.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/runtime-class/
+  title: Runtime Class
+  checked: '2026-12-13'
+  expect:
+  - you can specify a runtimeClassName in the Pod spec to use it
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: pmp-q-0099
+exam: pmp
+lang: pl
+scenario: "Wymagania przewidują dwunastu testerów w czwartym miesiącu. Plan zasobów wskazuje dwóch. Nikt nie zauważa rozbieżności, dopóki nie nadchodzi czwarty miesiąc."
+question: "Który czynnik wspierający zawiódł?"
+options:
+  - { id: a, text: "Oszacować nakład pracy" }
+  - { id: b, text: "Określić zasoby i zaplanować je na podstawie wymagań" }
+  - { id: c, text: "Zarządzać potrzebami i dostępnością zasobów oraz je optymalizować" }
+  - { id: d, text: "Zaplanować zamówienia" }
+explanation:
+  correct: "Planowanie zasobów na podstawie wymagań to pierwszy czynnik wspierający. Już podczas planowania można było rozpoznać tę lukę na podstawie samych wymagań."
+  wrong:
+    a: "Szacunki nakładu pracy są podstawą tego działania. Brakującym krokiem jest zaplanowanie zasobów odpowiednio do wymagań."
+    c: "Optymalizacja reaguje na dostępność. W tym scenariuszu luka znajduje się w planie."
+    d: "W tym przypadku zamówienie usług następuje po zaplanowaniu zasobów."

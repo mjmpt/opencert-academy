@@ -1,0 +1,22 @@
+id: pcet-q-0054
+exam: python-pcet
+lang: es
+scenario: Una prueba de una calculadora de impuestos usa actualmente self.assertTrue(calculate_tax(100) == 8). El equipo quiere
+  que los fallos muestren claramente los valores reales y esperados.
+question: ¿Qué aserción de prueba corresponde mejor a esta comprobación?
+options:
+- id: a
+  text: self.assertTrue(calculate_tax(100))
+- id: b
+  text: assert calculate_tax(100) == 8
+- id: c
+  text: self.assertEqual(calculate_tax(100), 8)
+- id: d
+  text: self.assertIs(calculate_tax(100), 8)
+explanation:
+  correct: assertEqual compara directamente el resultado real con el valor esperado y genera un informe de fallo específico.
+  wrong:
+    a: Esto solo comprueba si el valor es verdadero, por lo que muchos resultados distintos de cero pero incorrectos superarían
+      la prueba.
+    b: Esta es una aserción del lenguaje dentro de la prueba, no el método específico de TestCase que se solicita.
+    d: assertIs comprueba la identidad de los objetos, no la igualdad numérica.

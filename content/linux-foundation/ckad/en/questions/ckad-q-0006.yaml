@@ -1,0 +1,44 @@
+id: ckad-q-0006
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A node agent is missing on one pool. The DaemonSet has fewer ready Pods
+  than desired.
+question: Which evidence should be checked first?
+options:
+- id: a
+  text: The CronJob schedule in the same namespace
+- id: b
+  text: The node labels, taints, tolerations, and Pod scheduling events
+- id: c
+  text: The API Deployment replica count
+- id: d
+  text: The Service type used by the application
+answer:
+- b
+explanation:
+  correct: DaemonSet placement depends on eligibility and scheduling constraints,
+    so inspect nodes and events.
+  wrong:
+    a: CronJob schedules are unrelated
+    c: Deployment count does not control DaemonSet Pods
+    d: Service type affects access, not node placement.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A Deployment manages a set of Pods
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

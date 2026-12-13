@@ -1,0 +1,43 @@
+id: dbde-q-0002
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-plat-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A job cluster terminates after a successful nightly transformation. The BI team asks whether the table
+  depends on that compute.
+question: Which explanation should the data engineer give?
+options:
+- id: a
+  text: The table remains in durable storage, while the cluster is a separate execution resource.
+- id: b
+  text: The table is deleted because its transaction log is held in cluster memory.
+- id: c
+  text: The table remains only until the same cluster is restarted.
+- id: d
+  text: The table is copied automatically into Unity Catalog memory at termination.
+answer:
+- a
+explanation:
+  correct: Compute executes work; Delta table data and transaction state are stored in the lakehouse storage layer.
+  wrong:
+    b: Delta table state is represented in storage, not solely in cluster memory.
+    c: The table lifecycle is not tied to restarting the writer cluster.
+    d: Unity Catalog governs objects and access; it is not an in-memory copy of table contents.
+sources:
+- url: https://docs.databricks.com/en/delta/index.html
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - optimized storage layer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

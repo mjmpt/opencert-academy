@@ -1,0 +1,21 @@
+id: ghf-q-0054
+exam: github-foundations
+lang: es
+scenario: Un desarrollador ha revisado una tarea acotada que abarca varios archivos y quiere que Copilot edite archivos y
+  ejecute comandos pertinentes en el IDE.
+question: ¿Qué capacidad de Copilot está diseñada para llevar a cabo esta tarea mediante herramientas?
+options:
+- id: a
+  text: Solo completado en línea
+- id: b
+  text: Modo Agent
+- id: c
+  text: Solo modo Plan
+- id: d
+  text: Cambiar el modelo de chat
+explanation:
+  correct: El modo Agent puede trabajar de forma autónoma en una tarea, usar herramientas, editar archivos y ejecutar comandos.
+  wrong:
+    a: El completado en línea ofrece sugerencias de código, pero no ejecuta una tarea de varios pasos.
+    c: El modo Plan genera un plan de implementación en lugar de llevarlo a cabo.
+    d: Cambiar el modelo no ejecuta una tarea por sí solo.

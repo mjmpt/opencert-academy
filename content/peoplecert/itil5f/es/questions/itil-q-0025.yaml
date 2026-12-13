@@ -1,0 +1,29 @@
+id: itil-q-0025
+exam: itil5f
+lang: es
+scenario: Un equipo insiste en que, según el ciclo de vida, la fase de descubrimiento
+  debe terminar antes de iniciar el diseño, el diseño antes de la construcción y la
+  construcción antes de la operación, sin volver a actividades anteriores.
+question: ¿Qué corrección refleja ITIL (Versión 5)?
+options:
+- id: a
+  text: La iteración significa que las actividades no tienen ningún propósito
+- id: b
+  text: El ciclo de vida solo se aplica después de la puesta en marcha
+- id: c
+  text: Las actividades del ciclo de vida son iterativas, no secuenciales. El trabajo
+    puede volver a fases anteriores a medida que se aprende, y las actividades se
+    solapan en la práctica
+- id: d
+  text: El equipo tiene razón. El ciclo de vida sigue un modelo en cascada estricto
+explanation:
+  correct: El ciclo de vida de productos y servicios incluye descubrir, diseñar, adquirir,
+    construir, realizar la transición, operar, entregar y dar soporte. Las actividades
+    son iterativas, no avanzan en un orden fijo.
+  wrong:
+    a: Cada actividad tiene un propósito definido. La iteración cambia la secuencia,
+      no el propósito.
+    b: El ciclo de vida abarca desde la creación hasta la retirada de productos y
+      servicios, no solo el periodo posterior al lanzamiento.
+    d: Un modelo en cascada rígido ignora los comentarios de la operación y de los
+      consumidores, que suelen modificar el diseño y la construcción.

@@ -1,0 +1,47 @@
+id: kcn-q-0024
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A new node has no cached copy of the image, and its Pod specifies `imagePullPolicy: Never`.'
+question: What should the operator expect?
+options:
+- id: a
+  text: The container cannot start until the image is present locally
+- id: b
+  text: The scheduler will copy the image from another node
+- id: c
+  text: Kubernetes will replace Never with Always
+- id: d
+  text: The runtime will fetch the image regardless
+answer:
+- a
+explanation:
+  correct: Never requires the image to be available locally; it does not request a pull.
+  wrong:
+    b: Kubernetes does not automatically copy local images between nodes.
+    c: Kubernetes does not rewrite the declared pull policy to Always.
+    d: Never does not ask the runtime to fetch a missing image.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/
+  title: Containers
+  checked: '2026-12-12'
+  expect:
+  - container runtime
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  checked: '2026-12-12'
+  expect:
+  - ImagePullBackOff
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

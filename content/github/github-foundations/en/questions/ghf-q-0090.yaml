@@ -1,0 +1,44 @@
+id: ghf-q-0090
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company lets product engineers create repositories but wants to prevent them from creating public repositories.
+  It also needs a separate review process for changing visibility on repositories that already exist.
+question: Which configuration plan addresses both requirements?
+options:
+- id: a
+  text: Require branch reviews and assume repository creation is private
+- id: b
+  text: Set base permissions to read and assume creation is disabled
+- id: c
+  text: Restrict creation visibility and separately restrict visibility changes
+- id: d
+  text: Assign team maintainers and assume existing visibility is locked
+answer:
+- c
+explanation:
+  correct: Repository creation settings constrain what members can create, while changing visibility on existing
+    repositories is a separate control.
+  wrong:
+    a: Branch reviews govern changes to protected branches, not repository creation or visibility changes.
+    b: Base permissions set repository access for members; they do not determine repository creation visibility.
+    d: Team maintainers manage team membership and settings; that role does not lock repository visibility.
+sources:
+- url: https://docs.github.com/en/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization
+  title: Restricting repository creation in your organization
+  checked: '2026-12-13'
+  expect:
+  - does not prevent changing the visibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

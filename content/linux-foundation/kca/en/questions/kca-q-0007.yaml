@@ -1,0 +1,43 @@
+id: kca-q-0007
+exam: kca
+objective_ids:
+- kca-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer submits a Deployment that violates an enforced Kyverno validation rule. Authentication and
+  RBAC checks succeed, but the API returns an admission webhook denial.
+question: At what point was the request rejected?
+options:
+- id: a
+  text: During admission before the accepted object was persisted.
+- id: b
+  text: During node scheduling after a Pod was assigned.
+- id: c
+  text: During container startup on the worker node.
+- id: d
+  text: During image garbage collection on the node.
+answer:
+- a
+explanation:
+  correct: Admission evaluates the API request before an accepted object is persisted.
+  wrong:
+    b: Scheduling follows acceptance and persistence of a Pod object.
+    c: Container startup occurs later on a node and is not part of admission.
+    d: Image garbage collection is a node maintenance task unrelated to the request decision.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+  title: Kubernetes admission controllers
+  checked: '2026-12-13'
+  expect:
+  - after the request is authenticated and authorized
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

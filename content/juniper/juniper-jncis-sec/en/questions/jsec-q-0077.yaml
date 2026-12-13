@@ -1,0 +1,45 @@
+id: jsec-q-0077
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-identity-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A security analyst is explaining how an SRX evaluates a policy that includes a source-identity match.
+  A packet arrives from an address absent from every enabled identity table.
+question: Which identity value is used for policy lookup when no table entry matches the source address?
+options:
+- id: a
+  text: The most recently configured directory group for the firewall administrator.
+- id: b
+  text: The local authentication table's first role, regardless of its address.
+- id: c
+  text: The `unauthenticated-user` identity used for an address with no matching entry.
+- id: d
+  text: The destination zone name copied into the source-identity field.
+answer:
+- c
+explanation:
+  correct: When lookup does not find the packet source address in a user identification table, policy evaluation
+    uses `unauthenticated-user` for the identity condition.
+  wrong:
+    a: An administrator's group has no relationship to a packet from an address with no identity mapping.
+    b: Identity entries are associated with addresses. The first role in a table is not applied globally to unmatched
+      traffic.
+    d: Zone context is a separate policy criterion and does not become a user identity when lookup fails.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/security-policies/topics/topic-map/security-user-role-firewall-policy.html
+  title: User Role Firewall Security Policies (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - the source IP of the traffic is compared to the items in the UIT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: kca-q-0031
+exam: kca
+objective_ids:
+- kca-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A pull request adds a Pod manifest, and the CI job has the policy file and manifest in its checkout. The
+  job must evaluate policy compliance without sending the Pod to the API server.
+question: Which command pattern fits this requirement?
+options:
+- id: a
+  text: Run `kubectl apply` so the API server can evaluate the manifest and discard it afterward.
+- id: b
+  text: Run `kyverno apply policy.yaml --resource pod.yaml` for local evaluation.
+- id: c
+  text: Run `kyverno apply policy.yaml --cluster` so the CLI reads the local manifest.
+- id: d
+  text: Run `kyverno test` without a test folder because it discovers pull request files.
+answer:
+- b
+explanation:
+  correct: The CLI supports local policy evaluation against resource files using `kyverno apply` with `--resource`.
+  wrong:
+    a: The `kubectl apply` command sends the object to the API server and can create it, which the scenario excludes.
+    c: '`--cluster` evaluates against resources in the current Kubernetes context rather than selecting the local
+      file.'
+    d: '`kyverno test` expects test cases and a test manifest in a local folder or Git repository.'
+sources:
+- url: https://kyverno.io/docs/subprojects/kyverno-cli/
+  title: Kyverno CLI (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - kyverno apply /path/to/policy.yaml --resource /path/to/resources.yaml
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

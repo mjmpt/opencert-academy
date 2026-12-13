@@ -1,0 +1,22 @@
+id: awsscs-q-0015
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma função do Lambda recém-invocada não tem grupo de logs após o intervalo de visibilidade esperado. Sua
+  função de execução permite `logs:CreateLogGroup` e `logs:CreateLogStream`, mas não `logs:PutLogEvents`.
+question: Qual é a correção provável mais restrita?
+options:
+- id: a
+  text: Conceder `cloudtrail:PutEventSelectors` à função de execução da função.
+- id: b
+  text: Alterar a configuração de dados ausentes do alarme do CloudWatch para tratá-los como violação.
+- id: c
+  text: Adicionar `sns:Publish` para que o Lambda possa criar fluxos de logs.
+- id: d
+  text: Permitir `logs:PutLogEvents` para os recursos de log configurados para a função.
+explanation:
+  correct: O Lambda requer `logs:PutLogEvents` para carregar eventos de log. As outras ações de criação já estão
+    presentes, então adicione a ação de gravação ausente em um escopo adequado.
+  wrong:
+    a: Os seletores de eventos do CloudTrail não autorizam a entrega de logs do Lambda.
+    b: O tratamento do alarme altera o comportamento da avaliação e não pode criar eventos de log ausentes do produtor.
+    c: A publicação no SNS não é a permissão que o Lambda usa para gravar no CloudWatch Logs.

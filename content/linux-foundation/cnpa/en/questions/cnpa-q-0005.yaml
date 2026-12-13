@@ -1,0 +1,46 @@
+id: cnpa-q-0005
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is choosing its first capability to improve. Developers report that starting a service
+  requires repeated help configuring a build pipeline and its basic deployment checks.
+question: What should the platform team do first to apply a user-centered DevOps approach?
+options:
+- id: a
+  text: Select a portal product and require every team to use its default workflow.
+- id: b
+  text: Observe representative users completing the task and agree on a focused pilot with partner teams.
+- id: c
+  text: Replace the organization’s deployment tools before gathering workflow evidence.
+- id: d
+  text: Measure the platform team’s number of completed infrastructure tickets.
+answer:
+- b
+explanation:
+  correct: Observing users and selecting a pilot with partner teams provides evidence about the actual task and
+    creates a feedback loop for the platform capability.
+  wrong:
+    a: A portal may be useful, but choosing it before understanding user needs risks automating the wrong workflow
+      and imposing an unwanted path.
+    c: Tool replacement is not a substitute for discovering where users experience delay or repeated work.
+    d: Ticket volume measures activity by the platform group, not whether developers can complete the capability
+      more effectively.
+sources:
+- url: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+  title: CNCF Platforms White Paper
+  checked: '2026-12-13'
+  expect:
+  - continuously gather user feedback and measure user activities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

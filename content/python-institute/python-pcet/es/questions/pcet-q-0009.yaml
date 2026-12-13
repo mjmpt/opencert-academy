@@ -1,0 +1,24 @@
+id: pcet-q-0009
+exam: python-pcet
+lang: es
+scenario: Un equipo tiene pruebas unitarias aprobadas para una función de tarifas en Python. Luego, una versión
+  candidata falla cuando el punto de conexión web envía una cadena en lugar del valor numérico esperado.
+question: ¿Cuál es la mejor decisión de prueba antes del lanzamiento?
+options:
+- id: a
+  text: Eliminar las pruebas unitarias porque el punto de conexión ya reveló un defecto.
+- id: b
+  text: Considerar el conjunto de pruebas unitarias como prueba de que el flujo de trabajo implementado es correcto.
+- id: c
+  text: Añadir una comprobación de integración para el punto de conexión y el cálculo de tarifas con entradas representativas.
+- id: d
+  text: Posponer todas las comprobaciones adicionales hasta que el equipo de soporte reciba una queja de un cliente.
+explanation:
+  correct: La falla ocurre en la interacción entre el punto de conexión y el cálculo, por lo que una comprobación
+    de integración puede ejercitar ese límite.
+  wrong:
+    a: Las pruebas unitarias siguen proporcionando evidencia específica y pueden detectar regresiones en el cálculo
+      mismo.
+    b: Las pruebas unitarias cubren determinadas entradas de la función y no establecen que el punto de conexión
+      envíe valores compatibles.
+    d: Esperar una queja deja sin verificar un comportamiento conocido de la versión.

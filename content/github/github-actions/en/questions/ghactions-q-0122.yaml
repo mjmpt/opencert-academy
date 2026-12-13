@@ -1,0 +1,45 @@
+id: ghactions-q-0122
+exam: github-actions
+objective_ids:
+- gha-secure-9
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A compile job creates a signed archive and a test report. A later release-review job must download those
+  exact files after the compile job ends.
+question: Which GitHub Actions feature fits this transfer and preservation requirement?
+options:
+- id: a
+  text: Workflow artifacts uploaded by the compile job and downloaded by the review job.
+- id: b
+  text: A dependency cache keyed only by the branch name.
+- id: c
+  text: A repository variable containing the archive as a string.
+- id: d
+  text: The runner workspace, because dependent jobs share one filesystem.
+answer:
+- a
+explanation:
+  correct: Artifacts preserve files produced by a job and can pass those files to another job in the workflow.
+  wrong:
+    b: Caches reuse files across runs when appropriate. They are not a durable record of the specific output produced
+      by this compile run.
+    c: Repository variables hold configuration values, not a suitable binary transport for archives and reports.
+    d: Jobs do not share their runner filesystem automatically. A dependency orders jobs but does not transfer generated
+      files.
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - share that data with another job
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

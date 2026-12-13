@@ -1,0 +1,21 @@
+id: ghf-q-0048
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe do repositório precisa de notas extensas sobre arquitetura e procedimentos do projeto, mantidas
+  pelos colaboradores.
+question: Qual recurso foi criado para documentação associada a esse repositório?
+options:
+- id: a
+  text: Um Gist secreto
+- id: b
+  text: Uma Wiki do repositório
+- id: c
+  text: Um domínio personalizado do GitHub Pages
+- id: d
+  text: Um resumo da execução do fluxo de trabalho
+explanation:
+  correct: Uma Wiki do repositório oferece um espaço para documentação do projeto que os colaboradores podem manter.
+  wrong:
+    a: Um Gist é melhor para arquivos específicos, não para uma área de conhecimento do projeto mantida continuamente.
+    c: Um domínio personalizado é o endereço de um site, não um espaço para criar documentação.
+    d: Um resumo do fluxo de trabalho relata os resultados da automação.

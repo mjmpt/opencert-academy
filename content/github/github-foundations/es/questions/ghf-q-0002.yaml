@@ -1,0 +1,24 @@
+id: ghf-q-0002
+exam: github-foundations
+lang: es
+scenario: Un equipo distribuido quiere que los colaboradores preparen trabajo de forma independiente desde distintas zonas
+  horarias y luego comprendan cómo se relacionan los cambios propuestos con el proyecto actual.
+question: ¿Qué beneficio del control de versiones responde mejor a la necesidad del equipo?
+options:
+- id: a
+  text: Exige que todos los colaboradores editen el mismo archivo central al mismo tiempo.
+- id: b
+  text: Mantiene un historial compartido que los colaboradores pueden usar para coordinar trabajo por separado.
+- id: c
+  text: Elimina la necesidad de probar los cambios antes de implementarlos.
+- id: d
+  text: Garantiza que los cambios desarrollados por separado nunca entren en conflicto.
+explanation:
+  correct: El historial de control de versiones ofrece a los colaboradores una vista coherente de los cambios registrados
+    y permite trabajar de forma independiente para luego comparar y combinar los cambios.
+  wrong:
+    a: El control de versiones distribuido permite trabajar con copias separadas y no exige editar simultáneamente un único
+      archivo central.
+    c: El historial de versiones no sustituye las pruebas ni los controles de implementación.
+    d: El trabajo por separado aún puede entrar en conflicto. El control de versiones ayuda a detectar y combinar cambios,
+      pero es posible que las personas deban resolver conflictos.

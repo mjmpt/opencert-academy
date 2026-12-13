@@ -1,0 +1,50 @@
+id: ica-q-0012
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A cluster team reviews an IstioOperator overlay and sees a request to disable the Pilot component. Reviewers
+  want the configuration to use the direct component control exposed by the installation API.
+question: Which field should the team use to disable Pilot through the IstioOperator API?
+options:
+- id: a
+  text: '`spec.meshConfig.pilot.enabled: false`'
+- id: b
+  text: '`spec.profile: disabled`'
+- id: c
+  text: '`spec.components.pilot.enabled: false`'
+- id: d
+  text: '`spec.values.pilot.namespace: disabled`'
+answer:
+- c
+explanation:
+  correct: Component enablement is expressed under `components.<component name>`, so Pilot's direct field is `components.pilot.enabled`.
+  wrong:
+    a: '`meshConfig` controls mesh configuration consumed by control plane components. It is not the component enablement
+      path.'
+    b: '`profile` selects an installation profile. `disabled` is not the documented way to turn off one component.'
+    d: '`values` is a chart pass-through and `namespace` does not express whether Pilot is enabled. The installation
+      API has a direct component field for this purpose.'
+sources:
+- url: https://istio.io/latest/docs/setup/additional-setup/customize-installation/
+  title: Customizing the installation configuration (Istio)
+  checked: '2026-12-13'
+  expect:
+  - components.pilot.enabled=false
+- url: https://istio.io/latest/docs/reference/config/istio.operator.v1alpha1/
+  title: IstioOperator Options (Istio)
+  checked: '2026-12-13'
+  expect:
+  - components
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

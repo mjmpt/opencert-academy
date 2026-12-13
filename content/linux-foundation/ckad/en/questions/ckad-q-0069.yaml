@@ -1,0 +1,46 @@
+id: ckad-q-0069
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A selector-based Service resolves in DNS, but EndpointSlices have no ready addresses.
+question: What is the best first diagnostic step?
+options:
+- id: a
+  text: Compare the Service selector to live pod labels, then inspect pod readiness.
+- id: b
+  text: Replace the Service DNS name with a recently observed pod IP.
+- id: c
+  text: Change the Service type to LoadBalancer to create endpoints.
+- id: d
+  text: Delete the EndpointSlices so the control plane recreates matching pods.
+answer:
+- a
+explanation:
+  correct: DNS may resolve the Service even when there are no usable backends. Check selector matches and readiness
+    before investigating later network hops.
+  wrong:
+    b: A Pod IP is a transient workaround that bypasses Service discovery; first find why the Service has no ready
+      endpoints.
+    c: Changing exposure to LoadBalancer does not fix a selector mismatch or an unready Pod, so usable endpoints
+      may still be absent.
+    d: EndpointSlices are controller-managed endpoint records. Deleting one does not create matching Pods or fix
+      selector and readiness problems.
+sources:
+- url: https://kubernetes.io/docs/tasks/access-application-cluster/connecting-frontend-backend/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - frontend exposes the backend using nginx
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

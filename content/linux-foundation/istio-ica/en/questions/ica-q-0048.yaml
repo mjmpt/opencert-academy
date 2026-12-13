@@ -1,0 +1,46 @@
+id: ica-q-0048
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-7
+type: single
+origin: ai-draft
+lang: en
+difficulty_target: medium
+scenario: An API client has a short deadline and retries failed requests. A test team adds a delay fault longer
+  than that deadline, then observes increased request volume.
+question: Which interpretation is most useful?
+options:
+- id: a
+  text: The client may time out before the delayed response completes and retries may multiply requests, so inspect
+    both timeout and retry behavior.
+- id: b
+  text: A delay fault cannot be combined with retries, so the configuration is invalid.
+- id: c
+  text: The proxy ignored the delay because client deadlines override all route behavior.
+- id: d
+  text: The delay changed the destination service port, causing connection reuse.
+answer:
+- a
+explanation:
+  correct: A delay can outlast the caller deadline, and retries can generate additional attempts. Both controls
+    shape the observation and load during the experiment.
+  wrong:
+    b: The behaviors can interact operationally. The key is to account for retries and bound the test, not assume
+      the configuration is invalid.
+    c: The deadline may end the caller wait, but that does not prove the configured fault was ignored.
+    d: A delay fault does not change destination port or connection reuse settings.
+sources:
+- url: https://istio.io/v1.26/docs/tasks/traffic-management/fault-injection/
+  title: Fault Injection (Istio v1.26)
+  checked: '2026-12-13'
+  expect:
+  - delay
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

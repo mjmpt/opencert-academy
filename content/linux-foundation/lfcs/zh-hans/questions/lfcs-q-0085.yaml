@@ -1,0 +1,20 @@
+id: lfcs-q-0085
+exam: lfcs
+lang: zh-hans
+scenario: 部署工单指定了 `reports.example.org`，但运维人员怀疑续期证书仅为另一个虚拟主机签发。
+question: 哪条 OpenSSL 命令可以直接检查证书是否与工单中的主机名匹配？
+options:
+- id: a
+  text: '`openssl x509 -in report.pem -noout -issuer`'
+- id: b
+  text: '`openssl x509 -in report.pem -noout -checkend 86400`'
+- id: c
+  text: '`openssl verify -CAfile roots.pem report.pem`'
+- id: d
+  text: '`openssl x509 -in report.pem -noout -checkhost reports.example.org`'
+explanation:
+  correct: '`-checkhost` 选项会根据请求的 DNS 主机名测试证书。'
+  wrong:
+    a: 颁发者字段标识签署证书的证书颁发机构，而不是服务名称。
+    b: '`-checkend` 会检查有效期范围，不涉及身份名称。'
+    c: 使用 CA 文件进行证书链验证本身不会请求此主机名比较。

@@ -1,0 +1,44 @@
+id: kcsa-q-0055
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team wants developers to see Pod policy violations during submissions while workloads continue
+  to be admitted during a cleanup period.
+question: Which Pod Security Admission mode provides this feedback without rejecting the request?
+options:
+- id: a
+  text: Enforce at the selected policy level.
+- id: b
+  text: Warn at the selected policy level.
+- id: c
+  text: Audit at the selected policy level.
+- id: d
+  text: Privileged at the selected policy level.
+answer:
+- b
+explanation:
+  correct: Warn mode allows the request and returns a warning to the submitting client, which supports a remediation
+    period.
+  wrong:
+    a: Enforce rejects a violating request, so it would interrupt admission.
+    c: Audit records violations in audit events but does not provide the intended requester warning.
+    d: Privileged is a policy level, not an admission mode, and is the least restrictive profile.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission
+  checked: '2026-12-13'
+  expect:
+  - warn
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

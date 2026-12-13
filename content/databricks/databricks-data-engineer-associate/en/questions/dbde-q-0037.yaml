@@ -1,0 +1,45 @@
+id: dbde-q-0037
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A ticketing platform replays identical event rows after a network retry. The source contract guarantees
+  transaction_id is unique only within tenant_id.
+question: Which key should the engineer use to remove exact retries without collapsing separate tenants?
+options:
+- id: a
+  text: transaction_id alone
+- id: b
+  text: event_time and amount
+- id: c
+  text: tenant_id and transaction_id
+- id: d
+  text: Every payload column including ingestion time
+answer:
+- c
+explanation:
+  correct: The source guarantees uniqueness only within a tenant, so the pair tenant_id and transaction_id identifies
+    a retry without merging another tenant’s event.
+  wrong:
+    a: transaction_id alone is not globally unique under the stated contract, so different tenants could be collapsed.
+    b: event_time and amount are not the guaranteed identity fields and can differ between retries or match unrelated
+      events.
+    d: Ingestion time can change on replay, so including it prevents identical source events from matching.
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicates
+  title: DataFrame dropDuplicates reference
+  checked: '2026-12-13'
+  expect:
+  - List of columns to use for duplicate comparison
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

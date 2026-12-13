@@ -1,0 +1,47 @@
+id: ckad-q-0060
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Deployment template now names ServiceAccount report-reader, but an existing Pod still uses its previous
+  identity. What next?
+question: How should the updated ServiceAccount identity reach a running Deployment workload?
+options:
+- id: a
+  text: Delete and recreate the ServiceAccount
+- id: b
+  text: Edit the running Pod status to change its identity
+- id: c
+  text: Grant cluster-admin to the old identity
+- id: d
+  text: Check the template and rollout, then inspect a replacement Pod
+answer:
+- d
+explanation:
+  correct: Identity is selected in the Pod specification, so verify rollout and inspect a newly created Pod. Recreating
+    the account is unnecessary; RBAC does not change the Pod identity, and status is not edited to replace its spec.
+  wrong:
+    a: Recreating the ServiceAccount does not change the identity recorded in an existing Pod. The Deployment must
+      create Pods from its updated template.
+    b: Pod status is observed state and cannot be edited to change identity; serviceAccountName is part of the Pod
+      specification.
+    c: Granting cluster-admin changes permissions, not the ServiceAccount identity already recorded in the Pod template
+      or Pod.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - serviceAccountName
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

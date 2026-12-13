@@ -1,0 +1,45 @@
+id: kcsa-q-0107
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service has onboarded all internal callers and validated probes in staging. Its Istio peer policy still
+  accepts mutual TLS and plaintext connections.
+question: Which change enforces authenticated transport for the selected workload?
+options:
+- id: a
+  text: Remove the workload sidecar so clients connect directly to the application
+- id: b
+  text: Set peer authentication to strict mode after confirming all legitimate clients are compatible
+- id: c
+  text: Add an ALLOW authorization rule that matches every source identity
+- id: d
+  text: Add a metrics rule that reports the number of plaintext connections
+answer:
+- b
+explanation:
+  correct: Strict peer authentication requires mutual TLS for the selected scope. Staging compatibility checks reduce
+    the chance of disrupting valid clients.
+  wrong:
+    a: Removing the proxy removes the mesh enforcement point rather than requiring authenticated transport.
+    c: An authorization rule does not change peer transport authentication, and a broad allow rule weakens access
+      control.
+    d: Reporting plaintext use does not reject plaintext connections.
+sources:
+- url: https://istio.io/latest/docs/ops/best-practices/security/
+  title: Security Best Practices (Istio)
+  checked: '2026-12-13'
+  expect:
+  - migrate to strict mode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: az700-q-0058
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new Application Gateway WAF policy is being evaluated while the team checks
+  for false positives.
+question: Which mode logs matching requests without blocking them?
+options:
+- id: a
+  text: Prevention
+- id: b
+  text: Disabled
+- id: c
+  text: Detection
+- id: d
+  text: Redirect
+answer:
+- c
+explanation:
+  correct: Detection mode monitors and logs matched requests while allowing them to
+    continue.
+  wrong:
+    a: Prevention applies configured actions to matched requests.
+    b: Disabled pauses inspection and bypasses WAF evaluation.
+    d: Redirect is an action setting, not the WAF operating mode described.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/create-waf-policy-ag
+  title: Create Web Application Firewall policies for Application Gateway (Microsoft
+    Learn)
+  checked: '2026-12-13'
+  expect:
+  - In Detection mode, WAF doesn't block any requests
+  - matching WAF rules are logged in the WAF logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

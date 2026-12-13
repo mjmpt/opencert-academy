@@ -1,0 +1,44 @@
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+type: single
+origin: ai-draft
+lang: en
+status: draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+id: awsdeng-q-0039
+objective_ids:
+- awsdeng-store-4
+difficulty_target: medium
+scenario: An AWS Glue Data Catalog table references a schema version. A compatible new version has been registered,
+  and the data owner wants the table to expose the new field to downstream jobs.
+question: What should the data engineer do before switching the table to the new version?
+options:
+- id: a
+  text: Assume the table and every job now use the latest version automatically.
+- id: b
+  text: Delete the prior schema version so the catalog resolves only the new one.
+- id: c
+  text: Change the streaming job's IAM role to force it to read the latest schema.
+- id: d
+  text: Review the schema differences, update the table reference deliberately, and validate dependent jobs.
+answer:
+- d
+explanation:
+  correct: The catalog table is bound to a schema version and should be updated after reviewing differences and
+    assessing downstream jobs.
+  wrong:
+    a: Registering a version does not automatically update every catalog table or running job.
+    b: Deleting the prior version is not a safe migration step and can remove a needed contract for older records.
+    c: Changing authorization does not update the table's schema reference.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/schema-registry-integrations.html
+  title: Integrating with AWS Glue Schema Registry
+  checked: '2026-12-13'
+  expect:
+  - Review the differences between the current and new schema

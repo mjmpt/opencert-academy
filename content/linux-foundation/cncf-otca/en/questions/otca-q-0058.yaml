@@ -1,0 +1,43 @@
+id: otca-q-0058
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A compliance team wants to remove one credential attribute from spans while retaining the rest of each
+  record for troubleshooting.
+question: Which approach best meets the requirement?
+options:
+- id: a
+  text: Configure a filter condition that matches spans containing the credential.
+- id: b
+  text: Use an attributes processor action to delete the credential key.
+- id: c
+  text: Disable the traces pipeline exporter during business hours.
+- id: d
+  text: Convert the trace pipeline into a health-check extension.
+answer:
+- b
+explanation:
+  correct: The attributes processor can delete an attribute while leaving other telemetry fields available.
+  wrong:
+    a: The filter processor drops matching telemetry records rather than removing only one field.
+    c: Disabling export interrupts delivery for all spans and does not selectively redact the field.
+    d: An extension does not transform or export trace records.
+sources:
+- url: https://opentelemetry.io/docs/collector/transforming-telemetry/
+  title: Transforming telemetry (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - update, insert, delete, or replace existing attributes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

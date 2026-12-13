@@ -1,0 +1,44 @@
+id: otca-q-0070
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team upgrades instrumentation and finds that emitted telemetry identifies a newer semantic
+  convention version. Consumers still expect the earlier convention.
+question: What information does the telemetry schema URL primarily provide?
+options:
+- id: a
+  text: The network address of the Collector that created the span.
+- id: b
+  text: The schema version that describes applicable convention transformations.
+- id: c
+  text: The authentication method the backend requires for export.
+- id: d
+  text: A unique identifier for the service instance at runtime.
+answer:
+- b
+explanation:
+  correct: Schema URLs identify a schema version. Consumers can use that context to determine whether a defined
+    transformation is needed.
+  wrong:
+    a: A schema URL does not identify a Collector network endpoint.
+    c: Authentication settings are separate from telemetry schema metadata.
+    d: Service instance identity is resource information, not the purpose of the schema URL.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/schemas/
+  title: Telemetry Schemas
+  checked: '2026-12-13'
+  expect:
+  - Telemetry schemas are identified by Schema URLs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

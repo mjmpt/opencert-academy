@@ -1,0 +1,20 @@
+id: gcpnet-q-0038
+exam: google-cloud-network-engineer
+lang: ja
+scenario: 内部サービスでは、corporate DNS が `corp.example.` の権威 DNS として使用されています。Google Cloud クライアントは、その名前空間を corporate サーバー経由で解決する必要があります。
+question: どの設計が適切ですか？
+options:
+- id: a
+  text: corporate サーバーのアドレスを指定してパブリックゾーンを作成する
+- id: b
+  text: DNS レコードごとに静的ルートを追加する
+- id: c
+  text: ネットワーク到達性なしで DNS ピアリングゾーンを作成する
+- id: d
+  text: corporate DNS リゾルバを転送先とする転送ゾーンを作成する
+explanation:
+  correct: 転送ゾーンは、一致するクエリを選択した外部ネームサーバーに送信します。
+  wrong:
+    a: パブリックゾーンは、プライベートクライアントのクエリを転送するのではなく、レコードを公開します。
+    b: ルートはパケット経路を提供するものであり、名前解決を実行するものではありません。
+    c: ピアリングは別の VPC の名前解決順序を使用するもので、corporate DNS リゾルバに直接問い合わせるものではありません。

@@ -1,0 +1,43 @@
+id: gdp-q-0062
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team changes an age-based deletion threshold from 30 days to 90 days after finding the old policy too
+  aggressive.
+question: What is the safest operational response?
+options:
+- id: a
+  text: Assume no deletion can occur after saving the change.
+- id: b
+  text: Treat the old rule as potentially active for up to 24 hours, then monitor and verify the deployed configuration.
+- id: c
+  text: Expect every eligible object to be processed immediately under the new rule.
+- id: d
+  text: Remove all lifecycle rules and rely on object names as retention controls.
+answer:
+- b
+explanation:
+  correct: Configuration changes can take up to 24 hours to take effect and old behavior may continue.
+  wrong:
+    a: Propagation is not instantaneous.
+    c: Lifecycle actions are asynchronous.
+    d: Names do not enforce retention.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/managing-lifecycles
+  title: Manage object lifecycles
+  checked: '2026-12-13'
+  expect:
+  - Applying a configuration file replaces any existing lifecycle rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

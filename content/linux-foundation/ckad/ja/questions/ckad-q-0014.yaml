@@ -1,0 +1,20 @@
+id: ckad-q-0014
+exam: ckad
+lang: ja
+scenario: チームは、リクエストのちょうど 10 パーセントを canary に送るよう求めています。標準の Service の背後に canary Pod を 1 つ、安定版 Pod を 9 つ配置する案が出ています。
+question: 最善の回答はどれですか？
+options:
+- id: a
+  text: Accept the ratio because Service traffic is always divided evenly by Pod count.
+- id: b
+  text: Set the canary Pod readiness probe slower to reduce its traffic share.
+- id: c
+  text: Use a routing layer with explicit weighting; replica count alone does not guarantee request percentage.
+- id: d
+  text: Create a second Deployment and rely on the Deployment controller to split requests.
+explanation:
+  correct: 標準の Service はエンドポイントを選択しますが、リクエストの重み付けルーティングは表現しません。明示的な重みをサポートするコンポーネントを使用します。
+  wrong:
+    a: クライアントや接続をまたいで、エンドポイント選択が業務上の割合を保証するわけではありません。
+    b: Readiness はエンドポイントとして利用可能かどうかを制御しますが、予測可能なトラフィックの重みは制御しません。
+    d: Deployment はレプリカを調整しますが、リクエストをルーティングしません。

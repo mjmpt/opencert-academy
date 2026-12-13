@@ -1,0 +1,44 @@
+id: pcet-q-0047
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maintenance change extracts a tax calculation from a function that also reads a database. The team wants
+  to keep the extracted calculation easy to test without a database.
+question: Which design gives the calculation the clearest test seam?
+options:
+- id: a
+  text: Let the calculation open a database connection whenever it needs a tax rate.
+- id: b
+  text: Pass the required rate into a calculation function and test its result directly.
+- id: c
+  text: Replace the database with a global object configured by each test.
+- id: d
+  text: Keep the combined function and mock every internal arithmetic operation.
+answer:
+- b
+explanation:
+  correct: Explicit inputs let a unit test verify the calculation without database setup, while a separate caller
+    can own data retrieval.
+  wrong:
+    a: Opening a database inside the calculation preserves the external dependency and makes isolated tests harder.
+    c: A global test object introduces shared mutable state and hides the calculation's dependency.
+    d: Mocking arithmetic tests implementation details and leaves the calculation itself unverified.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest documentation
+  checked: '2026-12-13'
+  expect:
+  - test case is the individual unit of testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

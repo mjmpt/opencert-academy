@@ -1,0 +1,20 @@
+id: psmi-q-0030
+exam: psm-i
+lang: zh-hans
+scenario: 在为期两周的 Sprint 的第八天，一个可用的增量符合完成的定义。
+question: 团队必须等到 Sprint 评审之后才能交付它吗？
+options:
+- id: a
+  text: 否，增量可以在 Sprint 结束前交付
+- id: b
+  text: 是，评审是发布审批关卡
+- id: c
+  text: 是，所有增量只能在 Sprint 结束时发布
+- id: d
+  text: 否，但只有 Scrum Master 可以发布
+explanation:
+  correct: Scrum 指南允许在 Sprint 结束前交付增量；评审不是交付的前提。
+  wrong:
+    b: Sprint 评审是检查成果的机会，不是发布审批关卡。
+    c: 增量可以在 Sprint 期间的任何时间交付，而不仅限于 Sprint 结束时。
+    d: Scrum 指南并未将发布权限专门授予 Scrum Master。

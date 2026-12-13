@@ -1,0 +1,44 @@
+id: lpiweb-q-0034
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A library page uses a content panel with padding and a border. Staff set the panel width to 100%, but
+  its outer edge extends beyond the narrow parent container.
+question: Which change makes the declared width include the panel padding and border?
+options:
+- id: a
+  text: 'Set `margin: border-box` on the panel'
+- id: b
+  text: 'Set `padding: content-box` on the panel'
+- id: c
+  text: 'Set `box-sizing: border-box` on the panel'
+- id: d
+  text: 'Set `width: inherit` on the panel'
+answer:
+- c
+explanation:
+  correct: With border-box sizing, the declared width includes content, padding, and border, so the 100% width remains
+    within the containing block before margins.
+  wrong:
+    a: Margin controls space outside the border and does not change how declared width is calculated.
+    b: Content-box is a sizing mode for box-sizing, not a valid padding value for this goal.
+    d: Inheriting width copies a parent value and still uses the applicable box-sizing model.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing
+  title: box-sizing (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - border-box tells the browser to account for any border and padding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

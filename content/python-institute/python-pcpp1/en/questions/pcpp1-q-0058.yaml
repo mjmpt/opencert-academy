@@ -1,0 +1,45 @@
+id: pcpp1-q-0058
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python client uses TCP to send a small request. A reviewer sees that the code calls `send` once and
+  ignores its return value.
+question: Which adjustment ensures that the entire request is sent or an error is raised?
+options:
+- id: a
+  text: Increase the requested size in the next `recv` call
+- id: b
+  text: Replace the call with `sendall` and retain timeout and error handling
+- id: c
+  text: Call `bind` with the server address before sending
+- id: d
+  text: Convert the request bytes into a tuple of integer values
+answer:
+- b
+explanation:
+  correct: '`sendall` continues sending the supplied bytes until completion or an error. Timeout and exception handling
+    remain necessary.'
+  wrong:
+    a: '`recv` reads incoming data and has no effect on whether the outgoing request was fully sent.'
+    c: A TCP client connects to the server. Binding to the remote server address is not the operation that completes
+      a send.
+    d: Socket send methods accept bytes-like data, not a tuple used as a substitute for transmission logic.
+sources:
+- url: https://docs.python.org/3/library/socket.html
+  title: socket documentation
+  checked: '2026-12-13'
+  expect:
+  - function returns a socket object
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

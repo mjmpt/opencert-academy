@@ -1,0 +1,20 @@
+id: lfcs-q-0009
+exam: lfcs
+lang: zh-hans
+scenario: 一台 Fedora 构建主机需要更新软件包。管理员还需要验证已启用的软件源，并检查软件包是否可用，然后才能允许执行事务。
+question: 哪种工作流程使用 DNF 软件包和仓库控制来完成此任务？
+options:
+- id: a
+  text: 刷新 APT 索引，然后使用 dpkg-query 安装软件包。
+- id: b
+  text: 从任意镜像下载 RPM，如果安装失败就禁用签名检查。
+- id: c
+  text: 检查 dnf repolist 和 repoquery 的结果，然后审查 dnf upgrade 事务。
+- id: d
+  text: 移除仓库文件，然后从软件包缓存运行 dnf install。
+explanation:
+  correct: repolist 用于识别已启用的仓库，repoquery 用于检查可用的软件包元数据，upgrade 用于计算 DNF 事务。审查事务可让管理员发现意外的软件源或移除操作。
+  wrong:
+    a: APT 和 dpkg-query 是 Debian 系工具，因此此工作流程无法检查 Fedora 配置的 DNF 软件源，也无法执行 RPM 事务。
+    b: 任意镜像没有经过验证的信任基础。禁用签名检查会移除重要的验证步骤，而不是诊断故障。
+    d: 移除仓库配置会丢弃软件源定义，无法满足检查候选版本的要求。软件包缓存也可能没有所需版本及其依赖项。

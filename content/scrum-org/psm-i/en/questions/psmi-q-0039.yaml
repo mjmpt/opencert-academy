@@ -1,0 +1,46 @@
+id: psmi-q-0039
+exam: psm-i
+objective_ids:
+- psmi-framework-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team calls its Product Backlog an ordered source of work.
+question: Which description aligns with Scrum?
+options:
+- id: a
+  text: A complete specification that must not change after release planning.
+- id: b
+  text: A report of completed work for the current Sprint only.
+- id: c
+  text: An emergent, ordered list of what is needed to improve the product.
+- id: d
+  text: A plan owned by Developers for delivering one Increment.
+answer:
+- c
+explanation:
+  correct: The Product Backlog is emergent and ordered, and is the single source of work undertaken by the Scrum
+    Team.
+  wrong:
+    a: The backlog can emerge as understanding develops; it is not a frozen complete specification.
+    b: That describes a narrow status report, not the Product Backlog.
+    d: That describes the Sprint Backlog.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: '2026-12-13'
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - The Product Backlog is an emergent, ordered list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

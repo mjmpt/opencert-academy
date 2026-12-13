@@ -1,0 +1,25 @@
+id: ckad-q-0062
+exam: ckad
+objective_ids:
+- ckad-4.8
+type: single
+difficulty_target: medium
+lang: ja
+scenario: Restricted Pod Security Standard を適用している Namespace で、特権モードを要求した Pod が Admission に拒否されました。適切な修正は何ですか？
+question: Restricted による適用で特権モードが拒否された場合、Pod にどの変更を加えればよいですか？
+options:
+- id: a
+  text: Namespace の適用レベルを Privileged に変更する
+- id: b
+  text: Pod により広い ClusterRoleBinding を付与する
+- id: c
+  text: allowPrivilegeEscalation を true に設定する
+- id: d
+  text: 特権モードを削除し、以降に指摘された問題にも対処する
+explanation:
+  correct: Restricted は特権コンテナーを許可しません。その設定を削除し、ほかに報告された制御項目にも対処してください。Namespace のポリシーを緩和するとそのポリシーが損なわれ、昇格を許可するとリスクが高まります。RBAC
+    は Pod Security Admission に影響しません。
+  wrong:
+    a: "強制レベルを Privileged に変えると名前空間の制御を弱めるか回避することになり、Pod を Restricted に準拠させません。"
+    c: "Restricted では権限昇格を無効にする必要があります。true にすると違反が追加されます。"
+    b: "RBAC は API 権限を制御し、Pod Security Admission による Pod spec の検証は変更しません。"

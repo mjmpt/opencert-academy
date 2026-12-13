@@ -1,0 +1,46 @@
+id: tfadv-q-0067
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-5d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During terraform init, a provider downloaded from the organization's mirror fails verification against
+  the recorded package checksums.
+question: What should the administrator do first?
+options:
+- id: a
+  text: Delete .terraform.lock.hcl and rerun init until installation succeeds.
+- id: b
+  text: Run terraform apply so Terraform can refresh the provider checksum from state.
+- id: c
+  text: Add cloud API credentials to the provider block to authorize the download.
+- id: d
+  text: Verify the mirror artifact and provider version against the recorded checksum provenance.
+answer:
+- d
+explanation:
+  correct: A mismatch means the package was not verified against the recorded checksums. Establish that the mirror
+    serves the intended upstream package before changing trusted selections.
+  wrong:
+    a: Removing the lock file can discard the reviewed selection without resolving whether the mirror artifact is
+      trustworthy.
+    b: Apply does not refresh provider package checksums and should not follow an unresolved integrity error.
+    c: Cloud API credentials do not verify a provider package downloaded during initialization.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/files/dependency-lock
+  title: Dependency Lock File
+  checked: '2026-12-13'
+  expect:
+  - doesn't match any of the checksums previously recorded in the dependency lock file
+  - Terraform will also verify that each package it installs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

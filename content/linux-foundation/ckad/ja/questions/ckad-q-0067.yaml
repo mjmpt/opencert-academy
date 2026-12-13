@@ -1,0 +1,25 @@
+id: ckad-q-0067
+exam: ckad
+objective_ids:
+- ckad-5.2
+type: single
+difficulty_target: easy
+lang: ja
+scenario: Service はクラスター内の Pod からのみ到達可能にする必要があります。
+question: 通常、適切な Service タイプはどれですか？
+options:
+- id: a
+  text: デフォルトで内部 Service エンドポイントを提供するため、ClusterIP を使う。
+- id: b
+  text: すべての Service にクラウドアドレスが必要なため、LoadBalancer を使う。
+- id: c
+  text: クラスター内に仮想 IP を作成するため、ExternalName を使う。
+- id: d
+  text: 各バックエンド Pod のアドレスを予約するため、NodePort を使う。
+explanation:
+  correct: ClusterIP はデフォルトの内部向け Service タイプです。NodePort と LoadBalancer はクラスターのネットワーク経路外への公開に使われます。ExternalName は
+    DNS エイリアスを提供します。
+  wrong:
+    d: "NodePort はクラスターのノード上でポートを公開します。各バックエンド Pod にアドレスを予約するものではありません。"
+    b: "LoadBalancer は対応環境で Service を外部ロードバランサー経由で公開するためのもので、クラスター内だけの通信には不要です。"
+    c: "ExternalName は外部名への DNS エイリアスを作成します。クラスター内の仮想 IP は割り当てません。"

@@ -1,0 +1,44 @@
+id: otca-q-0069
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team sees no traces in its backend and is unsure whether the application exporter, Collector receiver,
+  or Collector exporter is failing. A staging endpoint can safely accept a small diagnostic sample.
+question: Which check most directly distinguishes receipt and processing from production destination delivery?
+options:
+- id: a
+  text: Restart the application and compare its CPU utilization.
+- id: b
+  text: Raise the production retry duration before checking pipeline stages.
+- id: c
+  text: Disable receiver authentication to test whether the backend is reachable.
+- id: d
+  text: Send a controlled sample to a local debug exporter and inspect Collector logs.
+answer:
+- d
+explanation:
+  correct: A controlled local exporter can show whether the Collector receives and processes the sample without
+    relying on the production destination.
+  wrong:
+    a: CPU use does not establish whether telemetry entered or passed through the Collector.
+    b: Changing retry settings does not locate the first stage that fails.
+    c: Receiver authentication is unrelated to backend reachability and weakening it creates unnecessary exposure.
+sources:
+- url: https://opentelemetry.io/docs/collector/troubleshooting/
+  title: Collector troubleshooting
+  checked: '2026-12-13'
+  expect:
+  - send a small amount of test data to a Collector configured to output to local logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

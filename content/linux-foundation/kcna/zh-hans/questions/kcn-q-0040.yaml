@@ -1,0 +1,21 @@
+id: kcn-q-0040
+exam: kcna
+lang: zh-hans
+scenario: '某个 Service 没有就绪的后端。其 selector 要求 `app: billing` 和 `track: stable`，而预期就绪的
+  Pod 标签为 `app: billing` 和 `track: current`。最直接的解释是什么？'
+question: 应比较或更正哪项配置？
+options:
+- id: a
+  text: 集群 DNS 系统无法为 Service 分配 ClusterIP
+- id: b
+  text: Pod 需要更大的 CPU 限制，之后才能评估标签
+- id: c
+  text: 必须将 Service 更改为 NodePort 才能发现其后端
+- id: d
+  text: Service selector 与预期 Pod 标签不匹配
+explanation:
+  correct: Service selector 会匹配 Pod 标签。track 的值不同，因此这些 Pod 不会被此 selector 选中。
+  wrong:
+    a: 控制器匹配 selector 并发布端点数据不需要 DNS 解析。
+    b: 资源限制不会改变 Pod 标签是否匹配。
+    c: NodePort 会更改暴露类型，但无法修复 selector 不匹配的问题。

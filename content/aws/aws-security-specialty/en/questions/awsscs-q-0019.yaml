@@ -1,0 +1,46 @@
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+type: single
+origin: ai-draft
+lang: en
+id: awsscs-q-0019
+difficulty_target: medium
+scenario: A security team needs to verify event routing, responder acknowledgement, account ownership lookup, and
+  access to relevant logs while protecting customer workloads.
+question: Which exercise best fits this goal?
+options:
+- id: a
+  text: Run a fault injection experiment against the production payment service and infer responder readiness from
+    service health.
+- id: b
+  text: Hold a tabletop only and assume the log archive permissions are correct.
+- id: c
+  text: Send a synthetic event in a non-production account and trace routing, acknowledgement, owner identification,
+    and log access.
+- id: d
+  text: Generate a real credential theft event in production so the team experiences realistic pressure.
+answer:
+- c
+explanation:
+  correct: A synthetic non-production drill directly tests routing and access while limiting operational risk.
+  wrong:
+    a: A workload fault experiment can test resilience behavior, but service health does not demonstrate event routing
+      or investigator access.
+    b: A tabletop explores decisions and handoffs but cannot prove configured archive permissions work.
+    d: A real credential compromise creates unnecessary risk and exceeds the exercise scope.
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/aspects-of-aws-incident-response.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - verifying appropriate access to the necessary tools and cloud services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

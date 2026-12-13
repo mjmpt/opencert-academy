@@ -1,0 +1,26 @@
+id: awsscs-q-0011
+exam: aws-security-specialty
+lang: es
+scenario: Una organización utiliza un registro de seguimiento para entregar archivos a S3, pero una cuenta miembro no tiene
+  eventos. La Región principal del registro de seguimiento es de suscripción y esa cuenta no la ha habilitado.
+question: ¿Qué debería corregir primero el administrador?
+options:
+- id: a
+  text: Asociar permisos de CloudWatch Logs al rol de la cuenta miembro.
+- id: b
+  text: Conceder permisos de escritura más amplios en la política del bucket de S3.
+- id: c
+  text: Habilitar la Región principal del registro de seguimiento para la cuenta miembro y, después, verificar la actividad
+    nueva.
+- id: d
+  text: Reemplazar el registro de seguimiento de la organización por uno de una sola Región.
+explanation:
+  correct: CloudTrail indica que las cuentas miembro deben suscribirse a la Región principal cuando allí se basa un registro
+    de seguimiento de varias Regiones de una organización. El problema se refiere a la cobertura de cuentas, no a la autorización
+    de entrega a S3.
+  wrong:
+    a: Esto se refiere a la cobertura del registro de seguimiento de una organización en CloudTrail, no a la entrega de CloudWatch
+      Logs.
+    b: Una política de bucket no hace que una cuenta envíe actividad desde una Región que no ha habilitado.
+    d: Un registro de seguimiento de una sola Región reduciría la cobertura y no resolvería la falta de inscripción en la
+      Región.

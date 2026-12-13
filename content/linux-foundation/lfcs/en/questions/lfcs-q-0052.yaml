@@ -1,0 +1,45 @@
+id: lfcs-q-0052
+exam: lfcs
+objective_ids:
+- lfcs-storage-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An incident ticket reports that `/srv/releases` looks empty. `findmnt --target /srv/releases` shows an
+  unexpected filesystem mounted directly on that path.
+question: Why might the expected files still exist even though they are not visible through that path?
+options:
+- id: a
+  text: The mount operation automatically moved them into the mounted filesystem's lost-and-found directory.
+- id: b
+  text: The kernel removes underlying directory entries whenever a filesystem is mounted.
+- id: c
+  text: The `findmnt` command switches the path into a private mount namespace while inspecting it.
+- id: d
+  text: A mount over the directory can hide the underlying directory contents until it is unmounted.
+answer:
+- d
+explanation:
+  correct: A mounted filesystem becomes visible below its mount point, covering the underlying directory view. The
+    hidden files can reappear when that mount is safely removed.
+  wrong:
+    a: Mounting does not relocate files into a filesystem recovery directory. The original directory remains beneath
+      the mount.
+    b: A mount changes path visibility; it does not delete the covered directory entries.
+    c: findmnt reports mount information for the caller's view. It does not create a new namespace as a side effect.
+sources:
+- url: https://www.man7.org/linux/man-pages/man8/findmnt.8.html
+  title: findmnt(8)
+  checked: '2026-12-13'
+  expect:
+  - findmnt will list all mounted filesystems or search for a filesystem
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

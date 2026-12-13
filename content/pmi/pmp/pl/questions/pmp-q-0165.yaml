@@ -1,0 +1,20 @@
+id: pmp-q-0165
+exam: pmp
+lang: pl
+scenario: Sponsor przed uruchomieniem finansowania kolejnego etapu pyta, jak można wyrazić sukces tego projektu w mierzalny sposób.
+question: Który element zasad zarządzania bezpośrednio odpowiada na to pytanie?
+options:
+- id: a
+  text: Deklaracja wizji
+- id: b
+  text: Rejestr ryzyk
+- id: c
+  text: Plan komunikacji
+- id: d
+  text: Mierniki sukcesu określone w ramach zasad zarządzania projektem
+explanation:
+  correct: Określenie mierników sukcesu wspomaga zarządzanie. Warunki uruchomienia finansowania wymagają zdefiniowanych mierników, a nie aspiracji.
+  wrong:
+    a: Wizja wskazuje kierunek. Mierniki określają sukces w sposób mierzalny.
+    b: Ryzyka wymieniają zagrożenia, a nie definiują sukcesu.
+    c: Plany komunikacji służą do przekazywania informacji. Nie definiują sukcesu.

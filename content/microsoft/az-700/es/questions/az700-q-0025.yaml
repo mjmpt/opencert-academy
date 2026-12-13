@@ -1,0 +1,26 @@
+id: az700-q-0025
+exam: az-700
+lang: es
+scenario: Un hospital necesita acceso a Azure a través de fronteras geopolíticas y
+  conecta dos centros de datos locales mediante la red de Microsoft.
+question: ¿Qué nivel de circuito y característica debería evaluar el arquitecto?
+options:
+- id: a
+  text: Nivel Standard con FastPath
+- id: b
+  text: Nivel Local con emparejamiento privado
+- id: c
+  text: Nivel Premium con Global Reach
+- id: d
+  text: ExpressRoute Direct con emparejamiento de Microsoft
+explanation:
+  correct: Premium amplía el alcance del circuito a través de fronteras geopolíticas.
+    Global Reach es la característica que permite intercambiar tráfico entre sitios
+    locales mediante circuitos ExpressRoute.
+  wrong:
+    a: Standard no amplía el alcance a través de fronteras geopolíticas, y FastPath
+      no conecta los dos sitios del cliente.
+    b: Local está diseñado para la conectividad con regiones cercanas y no proporciona
+      alcance entre geografías.
+    d: ExpressRoute Direct es un modelo de conexión física, y el emparejamiento de
+      Microsoft es para servicios públicos compatibles, no para este diseño.

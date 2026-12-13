@@ -1,0 +1,44 @@
+id: ckad-q-0044
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A valid identity has RBAC permission to create a Pod, but the API rejects it because the image registry
+  is disallowed.
+question: Which mechanism is the likely source?
+options:
+- id: a
+  text: Authentication credential validation.
+- id: b
+  text: A RoleBinding that grants verbs.
+- id: c
+  text: An admission controller or admission policy.
+- id: d
+  text: The scheduler assigning a node.
+answer:
+- c
+explanation:
+  correct: Admission can validate or reject an otherwise authorized request before persistence. Authentication establishes
+    identity, RBAC grants the requested action, and scheduling occurs after an object is accepted.
+  wrong:
+    a: "Authentication establishes the caller identity. The scenario says that identity is valid, so the rejection occurs at a later API stage."
+    b: "The RoleBinding already grants create permission. It does not impose an image-registry restriction after authorization."
+    d: "The scheduler assigns a node only after the API accepts the Pod; it does not reject the request for its image registry."
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API
+  checked: '2026-12-12'
+  expect:
+  - human users and Kubernetes service accounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

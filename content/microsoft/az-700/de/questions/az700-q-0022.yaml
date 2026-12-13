@@ -1,0 +1,29 @@
+id: az700-q-0022
+exam: az-700
+objective_ids:
+- az700-connectivity-1
+type: single
+difficulty_target: medium
+lang: de
+scenario: Bei einer Rechenzentrumsmigration gibt es eine kleine Gruppe virtueller Computer, deren Anwendungslizenzen
+  an ihre bestehenden privaten IP-Adressen gebunden sind. Das Netzwerkteam kann das Zielsubnetz über eine S2S-Verbindung
+  routen, aber der Anwendungsverantwortliche kann während dieser Migration keine Adressänderungen genehmigen.
+question: Welchen Entwurf sollte das Team für diesen eingeschränkten Migrationsfall prüfen?
+options:
+- id: a
+  text: Die S2S-Verbindung durch ein Point-to-Site-Gateway für das Serversubnetz ersetzen
+- id: b
+  text: Azure Extended Network für das Subnetz prüfen, einschließlich der dokumentierten Einschränkungen und Voraussetzungen
+- id: c
+  text: Dasselbe Subnetz über BGP aus Azure und lokal bekannt geben, ohne die Topologie zu ändern
+- id: d
+  text: Ein zweites Local Network Gateway mit denselben Präfixen erstellen, um die Adressen beizubehalten
+explanation:
+  correct: Azure Extended Network ist für Fälle vorgesehen, in denen Computer ihre IP-Adressen während einer Migration
+    nicht ändern können. Vor der Auswahl müssen die Anforderungen an Subnetz, Appliance, Routing und Kapazität geprüft
+    werden.
+  wrong:
+    a: Point-to-Site-VPN verbindet einzelne Clientcomputer und erweitert nicht das Serversubnetz für migrierte Workloads.
+    c: Wenn derselbe Präfix von beiden Standorten bekannt gegeben wird, entsteht mehrdeutiges Routing. Dadurch bleibt
+      die Konnektivität der Computer nicht automatisch erhalten.
+    d: Doppelte Local-Network-Gateway-Definitionen erweitern kein Subnetz und machen überlappende Routen nicht sicher.

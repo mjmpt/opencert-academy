@@ -1,0 +1,44 @@
+id: gdp-q-0007
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A very large partitioned table needs recurring checks on newly arriving rows.
+question: Which scan design best matches the stated need?
+options:
+- id: a
+  text: One-time scan with no retained results and no recurring schedule
+- id: b
+  text: Full-table scan limited to a random sample, described as exhaustive
+- id: c
+  text: Incremental scan using a suitable increasing DATE or TIMESTAMP column
+- id: d
+  text: External table query that evaluates no validation rules
+answer:
+- c
+explanation:
+  correct: An incremental scan can focus on the latest increment when a suitable DATE or TIMESTAMP column identifies
+    new records.
+  wrong:
+    a: A one-time run does not meet the recurring requirement and may not preserve useful history.
+    b: A sample is not exhaustive and does not specifically target new rows.
+    d: An external table query alone is not a configured data quality scan with rules.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/data-quality-scan
+  title: Scan for data quality issues (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - SQL expression that evaluates to a boolean
+  - data quality scan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

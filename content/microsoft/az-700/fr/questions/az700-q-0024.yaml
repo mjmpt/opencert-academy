@@ -1,0 +1,34 @@
+id: az700-q-0024
+exam: az-700
+objective_ids:
+- az700-connectivity-2
+type: single
+lang: fr
+scenario: Après qu’une modification a ajouté un sous-réseau d’application privé aux routes P2S approuvées, un employé
+  peut toujours se connecter au VPN, mais ne peut pas accéder à ce sous-réseau. Son package client importé date
+  d’avant la modification, tandis qu’un package nouvellement généré contient la configuration mise à jour.
+question: Quelle est la meilleure prochaine étape pour l’équipe responsable des terminaux ?
+options:
+- id: a
+  text: Augmenter la taille du pool d’adresses P2S en laissant le profil importé inchangé
+- id: b
+  text: Remplacer la passerelle VPN par un NSG afin que le client apprenne la nouvelle route
+- id: c
+  text: Remplacer l’authentification de l’utilisateur par certificat par RADIUS pour actualiser les routes
+- id: d
+  text: Distribuer et importer le profil VPN actuel, puis vérifier la route sur l’appareil
+explanation:
+  correct: Le profil actuel contient la configuration client mise à jour. Son importation et la vérification de
+    la route résultante sur l’appareil permettent de déterminer si le package obsolète est à l’origine du problème
+    d’accessibilité.
+  wrong:
+    a: Augmenter le pool d’adresses modifie les adresses client disponibles, pas les routes du package obsolète.
+    b: Un NSG filtre le trafic. Il ne remplace pas une passerelle VPN et ne distribue pas la configuration des routes
+      client.
+    c: Modifier l’authentification ne met pas à jour un profil client obsolète et n’installe pas la route manquante.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: À propos du VPN point à site (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - proper settings available in the VPN client profile configuration files

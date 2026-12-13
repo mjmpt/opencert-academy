@@ -1,0 +1,20 @@
+id: psmi-q-0044
+exam: psm-i
+lang: zh-hans
+scenario: 两个团队共同开发一个产品时，需要有一项共同标准，才能合并各自的工作。
+question: “完成的定义”正式描述什么？
+options:
+- id: a
+  text: 增量达到规定的产品质量衡量标准时所处的状态。
+- id: b
+  text: 为一个 Sprint 选定的工作及其可执行计划。
+- id: c
+  text: 产品预期达到的未来状态。
+- id: d
+  text: 产品负责人将对条目进行细化的顺序。
+explanation:
+  correct: “完成的定义”描述增量达到规定质量衡量标准时所处的状态。
+  wrong:
+    b: 那是 Sprint 待办事项。
+    c: 那是产品目标。
+    d: 排序属于产品待办事项管理，不属于“完成的定义”。

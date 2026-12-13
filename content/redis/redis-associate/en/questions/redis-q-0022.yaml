@@ -1,0 +1,43 @@
+id: redis-q-0022
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A support dashboard needs the IDs common to the on-call group and the database escalation group, both
+  stored as Redis Sets.
+question: Which Redis operation directly returns the shared members?
+options:
+- id: a
+  text: SINTER over the two group keys
+- id: b
+  text: SDIFF with the on-call key first
+- id: c
+  text: SMEMBERS on the on-call key only
+- id: d
+  text: SUNION over the two group keys
+answer:
+- a
+explanation:
+  correct: SINTER computes the intersection, which contains members present in both input Sets.
+  wrong:
+    b: SDIFF returns members in its first Set that are absent from later Sets, not shared members.
+    c: SMEMBERS returns every on-call member and does not compare the second group.
+    d: SUNION returns members present in either Set, including members unique to one group.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/sets/
+  title: Redis Sets
+  checked: '2026-12-13'
+  expect:
+  - Set intersection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

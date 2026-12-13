@@ -1,0 +1,23 @@
+id: ghf-q-0006
+exam: github-foundations
+lang: pt-br
+scenario: Um mantenedor consegue ver a ramificação de um desenvolvedor no GitHub, mas a equipe ainda não revisou
+  nem implantou a alteração proposta.
+question: O que a plataforma hospedada oferece nesta etapa do fluxo de trabalho?
+options:
+- id: a
+  text: Uma garantia de que a ramificação já foi mesclada à ramificação padrão.
+- id: b
+  text: Prova de que a ramificação passou em todos os testes usados pela organização.
+- id: c
+  text: Uma implantação automática da ramificação no serviço de produção.
+- id: d
+  text: Uma interface de pull request para discutir e revisar alterações na ramificação.
+explanation:
+  correct: O GitHub oferece pull requests para propor alterações e discuti-las com os revisores. As verificações
+    e a implantação dependem dos fluxos de trabalho configurados e das decisões da equipe.
+  wrong:
+    a: Uma ramificação hospedada pode permanecer separada da ramificação padrão até ser mesclada.
+    b: As verificações podem ser configuradas, mas ver uma ramificação não prova que todos os testes obrigatórios
+      foram aprovados.
+    c: A implantação é um fluxo de trabalho separado e não é consequência da hospedagem de uma ramificação.

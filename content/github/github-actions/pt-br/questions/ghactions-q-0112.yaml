@@ -1,0 +1,22 @@
+id: ghactions-q-0112
+exam: github-actions
+lang: pt-br
+scenario: Um fluxo de trabalho faz referência a `acme/build@main`. Os mantenedores do repositório da ação podem
+  enviar alterações para esse branch a qualquer momento.
+question: Qual edição dá ao fluxo de trabalho uma referência estável à revisão da ação que foi analisada?
+options:
+- id: a
+  text: Substituir o branch pelo SHA completo do commit verificado do repositório upstream da ação
+- id: b
+  text: Alterar `main` para a tag `v2`
+- id: c
+  text: Alterar `main` para o nome do branch `stable`
+- id: d
+  text: Manter `main` e adicionar um comentário com o nome da versão
+explanation:
+  correct: Um SHA completo do commit identifica o commit selecionado e não acompanha alterações posteriores no branch
+    ou na tag.
+  wrong:
+    b: Uma tag é um rótulo de versão legível, mas o proprietário do repositório pode alterá-la.
+    c: O nome de um branch ainda aponta para o HEAD atual e pode mudar.
+    d: Um comentário registra a intenção para os mantenedores, mas não altera a referência que o GitHub resolve.

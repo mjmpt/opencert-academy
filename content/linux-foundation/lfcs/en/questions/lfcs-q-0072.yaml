@@ -1,0 +1,45 @@
+id: lfcs-q-0072
+exam: lfcs
+objective_ids:
+- lfcs-essential-commands-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A shell script will parse git status output to alert when repository files are staged. Filenames may contain
+  spaces, and user Git configuration must not change the parser's field layout.
+question: Which status format is intended for stable script parsing?
+options:
+- id: a
+  text: The default long format, because it is designed as a machine protocol.
+- id: b
+  text: The short human format, parsed by splitting every line on spaces.
+- id: c
+  text: Porcelain format, using its documented field and NUL handling where needed.
+- id: d
+  text: The output of git diff, because it always lists every staged and unstaged path together.
+answer:
+- c
+explanation:
+  correct: Git documents porcelain output as suitable for scripts and provides a NUL-delimited form for robust filename
+    handling.
+  wrong:
+    a: The long output is intended for people, is verbose, and may change its format.
+    b: Splitting on spaces breaks when a quoted filename contains whitespace and ignores documented status-column
+      semantics.
+    d: A diff shows content changes, not a stable combined status protocol for all staged and untracked paths.
+sources:
+- url: https://git-scm.com/docs/git-status
+  title: git-status documentation
+  checked: '2026-12-13'
+  expect:
+  - guaranteed not to change in a backwards-incompatible way
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

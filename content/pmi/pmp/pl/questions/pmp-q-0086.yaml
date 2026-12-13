@@ -1,0 +1,16 @@
+id: pmp-q-0086
+exam: pmp
+lang: pl
+scenario: 'W trakcie projektu interesariusz zgłasza funkcję, która została wyraźnie wyłączona z zakresu podczas uzgodnień. Zespół spiera się, czy to ulepszenie, czy niekontrolowane rozszerzanie zakresu.'
+question: 'Który artefakt dotyczący zakresu rozstrzyga spór?'
+options:
+  - { id: a, text: 'Budget availability alone' }
+  - { id: b, text: 'The loudest stakeholder voice' }
+  - { id: c, text: 'The agreed scope statement with inclusions and exclusions, against which the request is assessed' }
+  - { id: d, text: 'Team enthusiasm for the feature' }
+explanation:
+  correct: 'Punktem odniesienia jest uzgodniony zakres z wyraźnie określonymi wyłączeniami. Sam entuzjazm ani dostępny budżet nie zmieniają zakresu.'
+  wrong:
+    a: 'Dostępny budżet może kusić do rozszerzania zakresu bez uzgodnienia.'
+    b: 'Siła głosu nie jest kryterium zakresu.'
+    d: 'Entuzjazm nie zastępuje ładu zarządzania.'

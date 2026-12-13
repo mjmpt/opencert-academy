@@ -1,0 +1,45 @@
+id: otca-q-0063
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A batch consumer receives messages from three producer traces and emits one processing span. The team
+  wants the trace view to show that the processing operation relates to all three messages.
+question: Which tracing relationship best represents this batch operation?
+options:
+- id: a
+  text: Make the processing span a child of whichever message arrived first.
+- id: b
+  text: Start a new root span and discard all message context.
+- id: c
+  text: Store all three trace identifiers as resource attributes.
+- id: d
+  text: Use links from the processing span to the relevant message contexts.
+answer:
+- d
+explanation:
+  correct: Links can associate one operation with multiple independent contexts without claiming that one message
+    is the sole parent.
+  wrong:
+    a: Choosing one message as the parent misrepresents the relationship to the other messages.
+    b: A new root may describe the operation boundary, but discarding the contexts loses the causal associations
+      requested.
+    c: Resource attributes describe the entity emitting telemetry, not parent or link relationships between operations.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/context/
+  title: OpenTelemetry Context specification
+  checked: '2026-12-13'
+  expect:
+  - carries execution-scoped values across API boundaries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

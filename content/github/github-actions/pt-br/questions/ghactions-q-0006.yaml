@@ -1,0 +1,25 @@
+id: ghactions-q-0006
+exam: github-actions
+lang: pt-br
+scenario: Um workflow reutilizável declara um segredo obrigatório. Seu chamador fornece esse nome, mas o segredo
+  da organização não está configurado no repositório chamador nem na organização.
+question: O que o responsável pelo workflow deve esperar e verificar?
+options:
+- id: a
+  text: O segredo pode ser resolvido como uma string vazia, portanto verifique a configuração e valide sua presença.
+- id: b
+  text: A chamada do workflow reutilizável é rejeitada porque os segredos obrigatórios são verificados quanto à
+    existência de valores armazenados.
+- id: c
+  text: O GitHub substitui o segredo por GITHUB_TOKEN porque ele é obrigatório.
+- id: d
+  text: O segredo é copiado automaticamente do ambiente selecionado pelo job chamador.
+explanation:
+  correct: A declaração de obrigatoriedade verifica se o chamador passa o nome do segredo, não se existe um valor
+    armazenado. Um valor omitido ou indisponível pode ser vazio, portanto a configuração e o tratamento em tempo
+    de execução são importantes.
+  wrong:
+    b: O contrato de obrigatoriedade não verifica se o armazenamento de segredos contém um valor preenchido.
+    c: GITHUB_TOKEN é um token separado, fornecido automaticamente, e não preenche um segredo personalizado ausente.
+    d: Um job chamador não pode anexar um ambiente à chamada do workflow reutilizável, e os segredos do ambiente
+      ficam disponíveis quando se seleciona um ambiente em um job do workflow chamado.

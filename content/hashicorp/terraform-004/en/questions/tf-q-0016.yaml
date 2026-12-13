@@ -1,0 +1,50 @@
+id: tf-q-0016
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-2c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A root module manages an application in one AWS account and a logging bucket in a separate account.
+question: Which configuration makes the logging target explicit?
+options:
+- id: a
+  text: Add a second unaliased provider block and rely on block order.
+- id: b
+  text: Add an aliased provider configuration and set the bucket resource provider reference to that alias.
+- id: c
+  text: Set the provider alias only on the terraform block.
+- id: d
+  text: Put the account number in the resource label and omit provider selection.
+answer:
+- b
+explanation:
+  correct: An explicit alias on the provider configuration and resource selects the intended account configuration.
+  wrong:
+    a: A second default configuration for the same provider type is not an explicit account selection. Configure
+      an alias for the secondary account.
+    c: Provider aliases are declared in provider blocks and selected by resources; the `terraform` block does not
+      hold a provider alias.
+    d: A resource label is a Terraform address label, not provider credentials or account routing.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/providers/configuration
+  title: Provider block reference for the Terraform configuration language
+  checked: '2026-12-12'
+  expect:
+  - provider blocks
+  - alias
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Overview of the core Terraform workflow
+  checked: '2026-12-12'
+  expect:
+  - core Terraform workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

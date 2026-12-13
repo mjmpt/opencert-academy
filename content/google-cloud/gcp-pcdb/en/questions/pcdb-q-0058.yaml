@@ -1,0 +1,44 @@
+id: pcdb-q-0058
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During maintenance, a payments API sees dropped database connections while CPU and memory remain within
+  their normal ranges.
+question: Which monitoring design best helps the on-call engineer assess whether the service objective was affected?
+options:
+- id: a
+  text: Page only when database CPU remains above its current peak
+- id: b
+  text: Track application request success and latency beside database connection and operation metrics
+- id: c
+  text: Replace the application dashboard with a storage usage chart
+- id: d
+  text: Measure only whether the Cloud SQL instance responds to a health check
+answer:
+- b
+explanation:
+  correct: User-facing success and latency show service impact, while connection and database metrics provide diagnostic
+    context.
+  wrong:
+    a: CPU can remain normal during connection failures and does not directly measure the user outcome.
+    c: Storage helps track capacity and cost but cannot show whether payment requests succeeded.
+    d: Instance reachability does not prove that the application completed transactions within its objective.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/monitor-instance
+  title: Monitor Cloud SQL instances (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - The Cloud SQL System Insights dashboard helps you detect and analyze system performance problems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

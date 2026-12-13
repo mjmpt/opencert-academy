@@ -1,0 +1,20 @@
+id: cks-q-0073
+exam: cks
+lang: zh-hans
+scenario: 平台团队将镜像文件系统设为只读后，支付 API 出现故障。日志显示程序尝试在 /run/cache 下写入，而应用在 Pod 生命周期内只需要临时缓存数据。
+question: 哪项更改最能在满足此运行时需求的同时保留只读容器根文件系统？
+options:
+- id: a
+  text: 在应用容器的 /run/cache 处挂载范围严格受限的 emptyDir。
+- id: b
+  text: 将 Deployment 中每个容器的 readOnlyRootFilesystem 设为 false。
+- id: c
+  text: 以 root 身份运行应用，使其能够写入镜像文件系统。
+- id: d
+  text: 将运行中容器的文件系统复制到持久卷中。
+explanation:
+  correct: 专用 emptyDir 为应用提供可写的临时路径，同时保持其根文件系统只读。其内容与 Pod 生命周期相关联。
+  wrong:
+    b: 对所有容器禁用此控制会恢复广泛写入能力，而不是仅开放所需路径。
+    c: 使用 root 身份无法实现严格受限的写入范围，还会提高进程权限。
+    d: 复制文件系统无法满足范围受限的临时写入需求，还会引入不必要的持久副本。

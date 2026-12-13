@@ -1,0 +1,47 @@
+id: cks-q-0002
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An API Pod initiates a TCP connection to a database Pod. The API Pod is isolated for egress and the database
+  Pod is isolated for ingress. The API's egress rule matches the database, but no ingress rule matches the API.
+question: What explains why the connection is blocked?
+options:
+- id: a
+  text: The destination ingress policy also needs to allow the connection.
+- id: b
+  text: Every NetworkPolicy must use the same policy name at both endpoints.
+- id: c
+  text: The database must allow a separate rule for response packets.
+- id: d
+  text: A Pod cannot connect to another Pod across a Service boundary.
+answer:
+- a
+explanation:
+  correct: With both endpoints isolated in the relevant directions, source egress and destination ingress must each
+    allow the connection. Reply traffic for an allowed connection is implicit.
+  wrong:
+    b: Policy names do not need to match across source and destination Pods. Each policy selects Pods and describes
+      applicable traffic.
+    c: Reply traffic for an allowed connection is implicitly permitted, so an extra reverse rule is not required
+      for response packets.
+    d: NetworkPolicy applies to connections involving Pods; a Service does not categorically prevent Pod-to-Pod
+      communication.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - both the egress policy on the source pod and the ingress policy on the destination pod need to allow the connection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

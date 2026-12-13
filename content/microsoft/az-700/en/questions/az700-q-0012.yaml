@@ -1,0 +1,45 @@
+id: az700-q-0012
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A vendor requires all outbound connections from an application subnet to originate from a known
+  public IP address. The vendor does not initiate connections into Azure.
+question: Which service best fits this requirement?
+options:
+- id: a
+  text: Azure Route Server, because BGP assigns a stable public source address to each VM.
+- id: b
+  text: A site-to-site VPN gateway, because it translates every internet flow to a fixed address.
+- id: c
+  text: Azure NAT Gateway associated with the application subnet and configured with the approved public
+    IP resource.
+- id: d
+  text: A private DNS zone linked to the VNet, because it controls the source address visible to the vendor.
+answer:
+- c
+explanation:
+  correct: NAT Gateway provides managed outbound source translation for an associated subnet. Its attached
+    public IP resource supplies the egress source address set to coordinate with the vendor.
+  wrong:
+    a: Route Server exchanges routes with NVAs. It does not perform source address translation.
+    b: A VPN gateway provides private connectivity to a site. It is not the subnet outbound SNAT service
+      requested here.
+    d: Private DNS controls name resolution and does not change packet source addresses.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/nat-overview
+    title: "Azure NAT Gateway overview (Microsoft Learn)"
+    checked: 2026-12-12
+    expect: ["A NAT gateway doesn't permit unsolicited inbound connections from the internet"]
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

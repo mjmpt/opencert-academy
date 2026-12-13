@@ -1,0 +1,26 @@
+id: lfcs-q-0054
+exam: lfcs
+lang: de
+scenario: Ein containerisierter Dienst meldet, dass `/data` ein Bind-Mount ist, während die Einbindungsliste des
+  Host-Administrators an diesem Pfad keine Einbindung zeigt. Der Dienst läuft in einem isolierten Mount-Namespace.
+question: Welche Erklärung begründet die unterschiedlichen Beobachtungen am besten?
+options:
+- id: a
+  text: Bind-Mounts duplizieren Dateiinhalte, sodass jede Kopie eine andere Einbindungsliste haben kann.
+- id: b
+  text: Die VFS erlaubt nur dem initialen Mount-Namespace, eingebundene Verzeichnisse zu sehen.
+- id: c
+  text: Der Mount-Namespace des Dienstes kann einen anderen Einbindungsbaum zeigen als die Ansicht der Host-Shell.
+- id: d
+  text: Ein Prozess-Namespace wandelt automatisch jeden Bind-Mount in tmpfs um.
+explanation:
+  correct: Mount-Namespaces isolieren Ansichten des Einbindungsbaums. Bei einer Untersuchung nur der Ansicht der
+    Host-Shell werden möglicherweise Einbindungen nicht angezeigt, die für einen Prozess in einem anderen Namespace
+    sichtbar sind.
+  wrong:
+    a: Ein Bind-Mount stellt einen vorhandenen Verzeichnisbaum an einem anderen Ort bereit. Er erstellt keine unabhängige
+      Kopie der Dateien.
+    b: Mount-Namespaces stellen Prozessen getrennte Einbindungsansichten bereit. Sie sind nicht auf den initialen
+      Namespace beschränkt.
+    d: Die Namespace-Isolierung ändert den Dateisystemtyp eines Bind-Mounts nicht in tmpfs. Quelle und Typ der Einbindung
+      bleiben Eigenschaften, die untersucht werden müssen.

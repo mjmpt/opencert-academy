@@ -1,0 +1,46 @@
+id: cnpe-q-0010
+exam: cnpe
+objective_ids:
+- cnpe-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team has approved a change to an Argo CD application's Git source. They want the cluster-side
+  controller to deploy the reviewed revision, while keeping production deletion behavior unchanged.
+question: Which policy change enables the controller to synchronize changed desired state without enabling pruning?
+options:
+- id: a
+  text: Enable pruning and leave automated sync disabled.
+- id: b
+  text: Enable automated sync and set prune to false.
+- id: c
+  text: Add an ignore rule for every changed resource.
+- id: d
+  text: Disable the application controller and run kubectl apply from CI.
+answer:
+- b
+explanation:
+  correct: Automated sync allows Argo CD to apply changed desired manifests. Pruning is a separate setting, so leaving
+    it false avoids automatic deletion of resources removed from Git.
+  wrong:
+    a: Pruning governs deletion, and with automated sync disabled it does not provide the requested automatic deployment
+      behavior.
+    c: Ignore rules affect comparison of selected differences. They do not enable synchronization of the new revision.
+    d: This moves deployment authority to CI and disables the controller workflow the team intends to use.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Automated Sync Policy (Argo CD)
+  checked: '2026-12-13'
+  expect:
+  - automatically sync an application
+  - desired manifests in Git
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

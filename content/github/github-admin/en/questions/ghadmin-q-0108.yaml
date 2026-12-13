@@ -1,0 +1,47 @@
+id: ghadmin-q-0108
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Support requested a diagnostic bundle for a production instance. The administrator has generated it, but
+  the ticket has no reference number and a team proposes sending it through a public file share.
+question: What should happen next?
+options:
+- id: a
+  text: Publish the bundle on a public share so multiple engineers can download it quickly.
+- id: b
+  text: Associate the bundle with the support ticket and transfer it through the approved support channel with restricted
+    access.
+- id: c
+  text: Attach database files and repository copies to make the bundle complete.
+- id: d
+  text: Paste any credentials found in logs into the ticket for context.
+answer:
+- b
+explanation:
+  correct: The bundle should be associated with the case and transferred through the support process with appropriate
+    evidence controls.
+  wrong:
+    a: A public file share would expose operational logs and configuration data outside the authorized support case.
+    c: The bundle already contains the intended diagnostic material; adding database files and repository copies
+      broadens exposure without improving the requested collection.
+    d: Credentials found in logs must be treated as sensitive and should not be copied into a support ticket; provide
+      relevant, redacted diagnostic context instead.
+sources:
+- url: https://docs.github.com/en/enterprise-server@3.22/admin/monitoring-and-managing-your-instance/monitoring-your-instance/about-support-bundles
+  title: About support bundles for GitHub Enterprise Server
+  checked: '2026-12-13'
+  expect:
+  - include your ticket number to associate it with your case.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

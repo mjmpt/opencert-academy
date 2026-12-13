@@ -1,0 +1,25 @@
+id: lfcs-q-0070
+exam: lfcs
+lang: de
+scenario: Ein Repository für Dienstkonfigurationen enthält eine genehmigte Änderung an einer Unit-Datei und eine
+  unabhängige geänderte Betriebshinweis-Datei. Der Administrator muss die Unit-Änderung für eine Prüfung vorbereiten,
+  ohne den Hinweis einzubeziehen.
+question: Welche Abfolge stellt ausschließlich die genehmigte Unit-Datei bereit und überprüft sie?
+options:
+- id: a
+  text: git add -A ausführen und anschließend git status prüfen.
+- id: b
+  text: git add für den Pfad der Unit-Datei ausführen und anschließend git diff --cached sowie git status prüfen.
+- id: c
+  text: git commit -a ausführen und anschließend das Repository-Protokoll prüfen.
+- id: d
+  text: git restore auf beide Dateien ausführen und anschließend das Ergebnis committen.
+explanation:
+  correct: Das Hinzufügen des angegebenen Pfads beschränkt die Änderung im Index. Der zwischengespeicherte Diff
+    und der Status zeigen, was der nächste Commit enthalten würde.
+  wrong:
+    a: Das Hinzufügen aller Pfade kann den unabhängigen Hinweis und weitere Dateien bereitstellen und verletzt damit
+      den angeforderten Umfang.
+    c: Die Option -a stellt Änderungen an nachverfolgten Dateien umfassend bereit und committet sie, bevor der bereitgestellte
+      Patch geprüft wurde.
+    d: restore ändert den Dateiinhalt, statt die genehmigte Änderung vorzubereiten, und kann Arbeit verwerfen.

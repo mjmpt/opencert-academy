@@ -1,0 +1,42 @@
+id: awsdeng-q-0011
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer must run a Glue transform, then validate the output, and only then notify analysts.
+question: Which design makes this dependency explicit?
+options:
+- id: a
+  text: A cron entry that starts each service at nearby wall-clock times.
+- id: b
+  text: A Lambda function that starts all three services asynchronously and exits.
+- id: c
+  text: A Step Functions state machine with sequential task states and a validation branch before notification.
+- id: d
+  text: A crawler schedule that runs independently of the transform.
+answer:
+- c
+explanation:
+  correct: Sequential states make the task order explicit, and the branch can route invalid output away from notification.
+  wrong:
+    a: Nearby start times do not guarantee that validation waits for the transform or notification waits for validation.
+    b: Asynchronous starts let all three services run without waiting for earlier tasks to finish.
+    d: An independent crawler schedule does not enforce the transform, validation, and notification dependencies.
+sources:
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - automate processes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

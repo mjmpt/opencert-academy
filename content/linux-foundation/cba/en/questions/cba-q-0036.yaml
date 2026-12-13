@@ -1,0 +1,48 @@
+id: cba-q-0036
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Catalog and scaffolder plugins begin reporting database errors at the same time. Their feature-specific
+  logs show different requests, but both use the same configured database service in the backend instance.
+question: Which dependency should the operator examine as a shared failure point?
+options:
+- id: a
+  text: The frontend app extension tree that places both pages in navigation.
+- id: b
+  text: The shared database service and its underlying database health.
+- id: c
+  text: The catalog plugin's entity provider schedule alone.
+- id: d
+  text: The scaffolder plugin's action extension point alone.
+answer:
+- b
+explanation:
+  correct: Database access is a backend service capability that plugins can share. Simultaneous failures across
+    consumers justify checking the common service and its storage dependency before changing independent plugin
+    logic.
+  wrong:
+    a: The frontend extension tree controls UI composition and does not explain matching backend database errors
+      from two plugins.
+    c: A catalog provider schedule concerns ingestion and would not explain database errors from the scaffolder
+      plugin.
+    d: A scaffolder action extension point concerns scaffolder customization. It cannot account for catalog failures
+      at the same time.
+sources:
+- url: https://backstage.io/docs/backend-system/architecture/index/
+  title: Backend System Architecture (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - logging, database access, and reading configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

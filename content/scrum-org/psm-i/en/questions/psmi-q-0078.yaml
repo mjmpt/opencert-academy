@@ -1,0 +1,46 @@
+id: psmi-q-0078
+exam: psm-i
+objective_ids:
+- psmi-products-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After a new reminder feature ships, attendance rises. Several clinics also changed their cancellation
+  policy.
+question: What should the Product Owner conclude?
+options:
+- id: a
+  text: The product has no value because other factors changed.
+- id: b
+  text: The feature caused the increase because it shipped first.
+- id: c
+  text: The evidence is promising but other changes and context should be examined before claiming causation.
+- id: d
+  text: Stop collecting evidence because the trend is positive.
+answer:
+- c
+explanation:
+  correct: The rise is encouraging, but changed cancellation policies and other context could also explain it, so
+    causation needs more evidence.
+  wrong:
+    a: Concurrent policy changes do not show the product lacks value; they make the attendance increase harder to
+      attribute.
+    b: Shipping first establishes sequence, not causation, especially when clinics changed policies at the same
+      time.
+    d: A positive trend does not explain what caused it; continued evidence can guide product decisions.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

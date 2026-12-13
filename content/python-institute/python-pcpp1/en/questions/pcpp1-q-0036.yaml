@@ -1,0 +1,44 @@
+id: pcpp1-q-0036
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.12
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A report platform combines two parent classes from separate libraries. Each parent uses a custom metaclass,
+  and the proposed child class inherits from both.
+question: What should the engineer expect if Python cannot choose a compatible metaclass for the child?
+options:
+- id: a
+  text: Class creation raises TypeError because no candidate metaclass satisfies the bases.
+- id: b
+  text: Python silently uses type and ignores both custom metaclasses.
+- id: c
+  text: The child class is created, but its instances cannot call inherited methods.
+- id: d
+  text: Python delays metaclass selection until the first child instance is constructed.
+answer:
+- a
+explanation:
+  correct: Python must select a metaclass compatible with the metaclasses of its bases; class creation fails when
+    no such candidate exists.
+  wrong:
+    b: Python does not silently discard the base metaclasses to force class construction.
+    c: The incompatibility affects construction of the class object itself, before instance method dispatch.
+    d: The metaclass is selected and used during class definition, not deferred until instance creation.
+sources:
+- url: https://docs.python.org/3/reference/datamodel.html
+  title: Python data model, determining the appropriate metaclass
+  checked: '2026-12-13'
+  expect:
+  - If none of the candidate metaclasses meets that criterion, then the class definition will fail with TypeError
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

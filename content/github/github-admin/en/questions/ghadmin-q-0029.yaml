@@ -1,0 +1,46 @@
+id: ghadmin-q-0029
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A single organization cannot access a repository after a team role change. Other organizations work, and
+  GitHub Status reports no incident.
+question: What is the best first investigation?
+options:
+- id: a
+  text: Compare the repository and organization permissions, team membership, and recent audit events.
+- id: b
+  text: Generate an Enterprise Server support bundle from the organization.
+- id: c
+  text: Open a GitHub Support ticket without collecting the affected repository or user details.
+- id: d
+  text: Disable SAML SSO for the entire enterprise and ask users to sign in again.
+answer:
+- a
+explanation:
+  correct: A change limited to one organization points to local access configuration; checking repository and organization
+    permissions, team membership, and audit events can identify what changed.
+  wrong:
+    b: A GHES support bundle is for Enterprise Server diagnostics, not an Enterprise Cloud repository access issue.
+    c: A support case without the affected repository and user details lacks the information needed to investigate
+      effectively.
+    d: Disabling enterprise-wide SAML is disproportionate and does not test the organization-specific permission
+      change.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/support/contacting-github-support/creating-a-support-ticket
+  title: Creating a support ticket
+  checked: '2026-12-13'
+  expect:
+  - include full URLs, repository names, and usernames
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ckad-q-0034
+exam: ckad
+lang: zh-hans
+scenario: 支持工单报告称，一个运行正常的 API Pod 当前日志流异常冗长。操作员希望先获取有限长度的样本进行初步检查。
+question: Pod `api-7d8f6c6d9c-v2r4p` 中的当前容器有很长的日志流。请补全 `kubectl logs api-7d8f6c6d9c-v2r4p -n web ____`，填入将输出限制为最后 100 行的选项。
+options:
+- id: a
+  text: --previous
+- id: b
+  text: --tail=100
+- id: c
+  text: --since=5m
+- id: d
+  text: --timestamps
+explanation:
+  correct: '`--tail=100` 会将当前容器的输出限制为最后 100 行。'
+  wrong:
+    a: '`--previous` 会选择上一个已终止的容器实例，而不是按行数限制当前输出。'
+    c: '`--since=5m` 按时间选择输出，而不是按行数选择。'
+    d: '`--timestamps` 会添加时间戳，不会将输出限制为 100 行。'

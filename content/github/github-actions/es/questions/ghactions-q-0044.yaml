@@ -1,0 +1,25 @@
+id: ghactions-q-0044
+exam: github-actions
+lang: es
+scenario: 'Una matriz de seis configuraciones excluye `os: windows-latest` junto con `runtime: 20`. Los otros valores
+  de eje son Ubuntu y los tiempos de ejecución 20, 22 y 24.'
+question: ¿Cuántos trabajos de matriz base quedan después de esta exclusión?
+options:
+- id: a
+  text: Cuatro, porque se eliminan ambas combinaciones de Windows con tiempos de ejecución más recientes.
+- id: b
+  text: Cinco, porque solo se elimina el par Windows 20.
+- id: c
+  text: Tres, porque excluir Windows elimina ese valor de eje por completo.
+- id: d
+  text: Dos, porque ambos valores mencionados en la entrada se eliminan por completo.
+explanation:
+  correct: El producto base tiene seis pares y la entrada coincide exactamente con un par, por lo que quedan cinco
+    configuraciones.
+  wrong:
+    a: La exclusión elimina solo Windows con el tiempo de ejecución 20, por lo que las dos combinaciones más recientes
+      de Windows siguen ejecutándose.
+    c: La exclusión especifica tanto un sistema operativo como un tiempo de ejecución, así que no elimina todas
+      las configuraciones de Windows.
+    d: La exclusión de matriz elimina las combinaciones coincidentes en lugar de eliminar globalmente los valores
+      de eje indicados.

@@ -1,0 +1,46 @@
+id: prom-q-0013
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-discovery
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team adds API replicas every deployment and already maintains a machine-generated JSON inventory
+  of their addresses. Operators want Prometheus to track inventory changes without editing each target by hand.
+question: Which discovery approach best fits this inventory workflow?
+options:
+- id: a
+  text: Configure file-based service discovery to read the generated target groups.
+- id: b
+  text: Use a fixed static target list and schedule an engineer to update it after each deployment.
+- id: c
+  text: Push application samples directly into Prometheus whenever a replica starts.
+- id: d
+  text: Use metric relabeling to create targets from labels on existing time series.
+answer:
+- a
+explanation:
+  correct: File-based discovery consumes target addresses and metadata from a file, which matches the existing generated
+    inventory and avoids manual edits.
+  wrong:
+    b: Static targets can work for a stable small set, but a manual update after every deployment preserves the
+      stated operational failure.
+    c: Pushing samples does not turn application samples into a scrape target inventory.
+    d: Metric relabeling transforms scraped samples; it does not create endpoints for Prometheus to scrape.
+sources:
+- url: https://prometheus.io/docs/guides/file-sd/
+  title: Use file-based service discovery to discover scrape targets
+  checked: '2026-12-13'
+  expect:
+  - list scrape targets in a JSON file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

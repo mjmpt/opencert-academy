@@ -1,0 +1,17 @@
+id: pmp-q-0016
+exam: pmp
+lang: pl
+scenario: "Nowy członek zespołu pyta, jak w tym projekcie należy postępować w przypadku konfliktów."
+question: "Do którego dokumentu kierownik projektu powinien najpierw go odesłać?"
+options:
+  - { id: a, text: "Karta projektu" }
+  - { id: b, text: "Uzgodnione zasady współpracy i przekazane zespołowi zasady zarządzania konfliktami" }
+  - { id: c, text: "Rejestr ryzyk" }
+  - { id: d, text: "Wyłącznie notatki z retrospektywy z poprzedniego miesiąca" }
+explanation:
+  correct: "Uzgodnione zasady współpracy i przekazane zasady zarządzania konfliktami stanowią praktyczny punkt odniesienia przy rozstrzyganiu sporów."
+  wrong:
+    a: "Karta projektu formalnie zatwierdza projekt. Zazwyczaj nie określa zasad rozstrzygania sporów podczas spotkań."
+    c: "Rejestr ryzyk zawiera zagrożenia, ale nie ustala norm zachowania."
+    d: "Retrospektywy są pomocne, ale pierwszeństwo mają uzgodnione zasady."
+---

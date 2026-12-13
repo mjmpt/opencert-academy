@@ -1,0 +1,22 @@
+id: pmp-q-0115
+exam: pmp
+lang: pl
+scenario: 'Projekt realizuje plan zaopatrzenia: opublikowano zaproszenia do składania ofert, zakończono
+  ocenę, podpisano umowy i złożono zamówienia zgodnie z harmonogramem.'
+question: Który czynnik wspierający został zademonstrowany?
+options:
+- id: a
+  text: Zarządzanie dostawcami i umowami
+- id: b
+  text: Realizacja planu zarządzania zaopatrzeniem
+- id: c
+  text: Planowanie zaopatrzenia
+- id: d
+  text: Wybór typów umów
+explanation:
+  correct: Realizacja zgodna z planem to wskazany czynnik wspierający. Planowanie i wybór poprzedziły
+    ten etap.
+  wrong:
+    a: Bieżące zarządzanie dostawcami trwa po zawarciu umowy.
+    c: Planowanie doprowadziło do powstania planu. W przykładzie pokazano jego realizację.
+    d: W tym przypadku wybór odbył się w ramach działań realizacyjnych.

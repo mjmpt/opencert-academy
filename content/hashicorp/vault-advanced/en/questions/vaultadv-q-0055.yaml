@@ -1,0 +1,44 @@
+id: vaultadv-q-0055
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-6a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A media company launches thousands of independent short render jobs. Each job reads limited configuration
+  and can authenticate when it starts.
+question: Which token type is the best initial candidate to evaluate for reducing token persistence overhead?
+options:
+- id: a
+  text: A batch token issued through the workload auth flow.
+- id: b
+  text: A recovery token issued to each render worker.
+- id: c
+  text: A root token shared by every render worker.
+- id: d
+  text: A service token with unrestricted policies.
+answer:
+- a
+explanation:
+  correct: Batch tokens are lightweight and are not persisted like service tokens, making them a candidate for high-volume
+    workflows.
+  wrong:
+    b: Recovery tokens serve a different administrative purpose.
+    c: Root tokens have excessive authority and should not be shared with workloads.
+    d: An unrestricted service token violates least privilege and does not address the persistence goal.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/tokens
+  title: Tokens
+  checked: '2026-12-13'
+  expect:
+  - Batch tokens are encrypted blobs that carry enough information for them to be used for Vault actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

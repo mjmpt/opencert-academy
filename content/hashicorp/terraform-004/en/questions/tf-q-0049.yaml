@@ -1,0 +1,42 @@
+id: tf-q-0049
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reusable child module requires callers to choose a deployment region. No universal default is safe.
+question: How should the child variable be declared?
+options:
+- id: a
+  text: Publish the region as an output so the child can receive it
+- id: b
+  text: Set a region default in the child and expect the root to override it
+- id: c
+  text: Read the root variable directly without a child declaration
+- id: d
+  text: Declare a typed variable without a default and pass it in the module block
+answer:
+- d
+explanation:
+  correct: A required typed input makes the caller select and explicitly pass the region.
+  wrong:
+    a: Outputs carry values out of a module rather than into it.
+    b: A default silently supplies a value instead of requiring a choice.
+    c: Modules have separate variable scopes; the parent must pass the value.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/values/variables
+  title: Input Variables
+  checked: '2026-12-12'
+  expect:
+  - Input Variables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

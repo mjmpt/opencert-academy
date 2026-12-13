@@ -1,0 +1,44 @@
+id: cgoa-q-0029
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A CI runner can validate Kubernetes manifests and push approved changes to Git. Security policy prohibits
+  it from holding production cluster credentials.
+question: How should a pull-based workflow divide these responsibilities?
+options:
+- id: a
+  text: CI validates the files, then stores them only as build artifacts for a human to copy
+- id: b
+  text: CI validates and updates the source, while the in-environment controller retrieves and applies it
+- id: c
+  text: The controller writes proposed changes into Git and CI applies them to production
+- id: d
+  text: CI connects to each production node, while the controller only reports metrics
+answer:
+- b
+explanation:
+  correct: CI can produce and publish reviewed desired state, and the controller can pull it and manage the target
+    resources.
+  wrong:
+    a: Manual copying does not provide the described automatic pull and reconciliation path.
+    c: This reverses the intended responsibilities and still assigns production apply to CI.
+    d: Direct node access expands CI privileges, while metrics reporting is not the controller's delivery role.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Argo CD Automated Sync Policy
+  checked: '2026-12-13'
+  expect:
+  - CI/CD pipelines no longer need direct access to the Argo CD API server to perform the deployment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

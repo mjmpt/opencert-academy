@@ -1,0 +1,45 @@
+id: awsdop-q-0034
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A central deployment pipeline must update only a small pilot cohort across two Regions before broad rollout.
+  Failures should be inspected before increasing coverage.
+question: Which approach best controls the StackSet rollout?
+options:
+- id: a
+  text: Use a pilot target set and conservative operation preferences, then expand after review
+- id: b
+  text: Target all accounts and Regions, then inspect aggregate success
+- id: c
+  text: Disable stack instance status tracking
+- id: d
+  text: Attach an SCP and assume it distributes the template
+answer:
+- a
+explanation:
+  correct: StackSet targets and operation preferences let operators stage rollout, set concurrency and failure tolerance,
+    and inspect stack instance outcomes.
+  wrong:
+    b: A full rollout removes the pilot stage and increases the impact of a template or permission error.
+    c: Stack instance status is important for diagnosing success and failure in each account and Region.
+    d: SCPs are permission guardrails; they do not distribute CloudFormation templates.
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: StackSets concepts
+  checked: '2026-12-13'
+  expect:
+  - operation preferences
+  - number of accounts performing stack operations concurrently
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

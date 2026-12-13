@@ -1,0 +1,46 @@
+id: jsec-q-0011
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-idp-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After a maintenance commit, an SRX administrator sees no IDP alerts in the SIEM. The approved test flow
+  is confirmed to have crossed the device, but the team has not checked whether the device created an event locally.
+question: What is the best first diagnostic step?
+options:
+- id: a
+  text: Disable log suppression across all policies to force every packet into the SIEM.
+- id: b
+  text: Check local IDP and system messages for a matching event before changing forwarding.
+- id: c
+  text: Replace the active IDP policy with a broader rule set immediately.
+- id: d
+  text: Increase the SIEM retention period and wait for the missing event to appear.
+answer:
+- b
+explanation:
+  correct: Local device evidence separates event generation from forwarding and collector ingestion. Inspecting
+    the message first narrows the failure location.
+  wrong:
+    a: Suppression affects repeated event volume and is not the first way to locate a missing central record. A
+      broad logging change can create unnecessary load.
+    c: A policy change is premature when the local event path has not been checked and the test flow is already
+      confirmed.
+    d: Retention does not explain whether the device generated or forwarded the event.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/idp-policy/topics/topic-map/security-idp-event-logging.html
+  title: IDP Event Logging (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - IDP generates event logs when an event matches an IDP policy rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

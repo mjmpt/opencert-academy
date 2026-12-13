@@ -1,0 +1,22 @@
+id: ghactions-q-0016
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo prueba tres versiones de lenguaje en dos sistemas operativos. Ambos ejes de la matriz contienen
+  todos los valores compatibles y no se excluye ninguna entrada.
+question: ¿Cuántas ejecuciones de trabajo crea la matriz base?
+options:
+- id: a
+  text: Tres, una por cada versión de lenguaje.
+- id: b
+  text: Cinco, una por cada valor distinto de los ejes, excepto el ejecutor predeterminado.
+- id: c
+  text: Seis, una por cada combinación de lenguaje y sistema operativo.
+- id: d
+  text: Dos, porque solo un eje puede controlar el número de trabajos.
+explanation:
+  correct: Los ejes de la matriz forman un producto cartesiano. Tres versiones de lenguaje multiplicadas por dos sistemas
+    operativos producen seis combinaciones.
+  wrong:
+    a: Esto cuenta los valores de lenguaje, pero omite ejecutar cada uno en ambos sistemas operativos.
+    b: Los valores de la matriz no se combinan contando los valores únicos; se genera cada par.
+    d: Ambos ejes contribuyen al producto, por lo que no se ignora ninguno.

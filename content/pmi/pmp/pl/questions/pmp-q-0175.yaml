@@ -1,0 +1,20 @@
+id: pmp-q-0175
+exam: pmp
+lang: pl
+scenario: "Dowody zgodności są rozproszone: certyfikaty w e-mailach, wyniki testów na dysku współdzielonym, a dokumentacja szkoleń na papierze. Audyt rozpocznie się za dziesięć dni."
+question: Jakiego działania wspomagającego brakuje do zakończenia przygotowań?
+options:
+- id: a
+  text: Przeanalizować skutki niezaliczenia audytu
+- id: b
+  text: "Zastosować metody wspierające zgodność: kontrolowane gromadzenie dowodów według sklasyfikowanych wymagań oraz pomiar stopnia zgodności"
+- id: c
+  text: Gorączkowo zebrać dokumenty w drugim tygodniu
+- id: d
+  text: Ponownie sklasyfikować kategorie
+explanation:
+  correct: Właściwe metody i pomiar stopnia zgodności przekształcają rozproszone materiały w dowody gotowe do audytu. Gorączkowe gromadzenie dokumentów bez klasyfikacji nadal nie spełnia wymogów audytu.
+  wrong:
+    a: Analiza skutków motywuje. Metody pozwalają zapewnić zgodność.
+    c: Zbieranie bez struktury przenosi chaos do jednego folderu.
+    d: Kategorie zostały już sklasyfikowane. Brakuje kontroli nad dowodami.

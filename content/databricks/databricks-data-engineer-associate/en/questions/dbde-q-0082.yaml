@@ -1,0 +1,43 @@
+id: dbde-q-0082
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The analytics team has a managed Delta table whose dashboards filter by customer and event date. The access
+  pattern changes each quarter, and there is no stable coarse partition key.
+question: Which layout fits?
+options:
+- id: a
+  text: Use liquid clustering on frequently filtered columns and revise the keys when workload evidence changes.
+- id: b
+  text: Add Z-order columns while also enabling liquid clustering on this table.
+- id: c
+  text: Partition the table by every customer so each value has its own directory.
+- id: d
+  text: Run VACUUM because it automatically selects clustering keys.
+answer:
+- a
+explanation:
+  correct: Liquid clustering supports evolving keys for changing query access patterns.
+  wrong:
+    b: Liquid clustering cannot be combined with Z-ordering on the same table.
+    c: High-cardinality partitioning can create an unsuitable fixed directory layout.
+    d: VACUUM removes eligible old files; it does not select clustering keys.
+sources:
+- url: https://docs.databricks.com/aws/en/tables/clustering
+  title: Databricks product documentation
+  checked: '2026-12-13'
+  expect:
+  - Liquid clustering is a data layout optimization technique
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

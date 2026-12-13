@@ -1,0 +1,50 @@
+id: awsscs-q-0027
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A new AWS WAF rule group is expected to detect abusive requests, but the
+  operations team cannot risk blocking checkout traffic on its first day. They have
+  staging traffic and can observe production matches.
+question: Which rollout sequence best limits false-positive impact?
+options:
+- id: a
+  text: Enable blocking in production, then check support tickets for impact
+- id: b
+  text: Disable logging, enable blocking in staging, then copy the rule to production
+- id: c
+  text: Test and tune in staging, then use count mode with production traffic before
+    blocking
+- id: d
+  text: Associate the rule group with the origin load balancer and leave CloudFront
+    unprotected
+answer:
+- c
+explanation:
+  correct: AWS recommends staging or testing first, followed by production count-mode
+    evaluation before enabling blocking.
+  wrong:
+    a: Support tickets are late and incomplete evidence for safe rollout; blocking
+      should follow testing and impact measurement.
+    b: Blocking in staging can help validate behavior but does not measure production
+      matches, and disabling logs removes useful evidence.
+    d: The specified edge path is CloudFront, so protecting only a different resource
+      leaves the intended boundary unvalidated.
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html
+  title: Testing and tuning your AWS WAF protections
+  checked: '2026-12-13'
+  expect:
+  - count mode with your production traffic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

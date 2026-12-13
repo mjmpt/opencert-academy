@@ -1,0 +1,20 @@
+id: gdp-q-0072
+exam: google-data-practitioner
+lang: ja
+scenario: スケジュールされたクライアントが、承認済みの分析用抽出データをパブリックインターネット経由でGoogle Cloudサービスにアップロードします。
+question: サービスへの転送中にリクエストを保護する対策はどれですか？
+options:
+- id: a
+  text: 宛先でCMEKを有効にし、ネットワーク経路の暗号化もそれに依存する
+- id: b
+  text: HTTPSエンドポイントを使用して、リクエストをTLSで保護する
+- id: c
+  text: 送信前にソースファイルへBigQueryポリシータグを追加する
+- id: d
+  text: TLSが不要になるよう、アップロード元にBigQuery Data Ownerを付与する
+explanation:
+  correct: Googleは、HTTPS経由でサービスに送信するリクエストをTLSで保護すると説明しています。
+  wrong:
+    a: CMEKは対応する保存リソースを保護しますが、クライアントのネットワーク経路は保護しません。
+    c: ポリシータグはBigQueryの列アクセスを制御するものであり、転送時の暗号化は制御しません。
+    d: 広範なデータロールを付与しても、転送時の暗号化は実現されません。

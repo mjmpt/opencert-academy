@@ -1,0 +1,43 @@
+id: gcd-q-0069
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team configures an alerts-only monthly budget and expects it to stop a runaway test workload at the
+  target amount.
+question: What should the administrator explain?
+options:
+- id: a
+  text: The target is a fixed price guarantee
+- id: b
+  text: The budget pauses every project in the billing account
+- id: c
+  text: Budget alerts prevent additional resource creation by default
+- id: d
+  text: The budget sends notifications but does not automatically cap spending
+answer:
+- d
+explanation:
+  correct: Alerts-only budgets notify owners and do not automatically prevent usage or billing.
+  wrong:
+    a: A budget target is a monitoring threshold, not a guaranteed final price.
+    b: A budget does not pause every project in its billing account by default.
+    c: Budget alerts do not prevent resource creation unless a separate supported control is configured.
+sources:
+- url: https://docs.cloud.google.com/billing/docs/how-to/budgets
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - doesn't automatically cap
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

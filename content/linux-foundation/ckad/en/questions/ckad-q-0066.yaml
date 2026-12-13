@@ -1,0 +1,44 @@
+id: ckad-q-0066
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A policy peer should match pods labeled `role=client` only in namespaces labeled `team=store`.
+question: How should the selectors be written?
+options:
+- id: a
+  text: Use two peer list entries, one with each selector, so both conditions are checked.
+- id: b
+  text: Use namespaceSelector alone and rely on the policy podSelector for client identity.
+- id: c
+  text: Place namespaceSelector and podSelector together in one peer item.
+- id: d
+  text: Use an IPBlock for every current client pod address.
+answer:
+- c
+explanation:
+  correct: 'Selectors in one peer item are conjunctive: the namespace and pod must both match. Separate peer items
+    are alternatives.'
+  wrong:
+    a: Separate peer items are alternatives, so either selector could match alone instead of requiring both conditions.
+    b: The policy podSelector selects pods governed by the policy; it does not identify client peers, and a namespaceSelector
+      alone omits the pod label.
+    d: Pod IPs can change and an IPBlock does not express the requested namespace and pod labels.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - declare network policies that govern how pods communicate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

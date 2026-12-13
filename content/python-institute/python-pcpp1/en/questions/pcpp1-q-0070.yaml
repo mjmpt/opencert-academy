@@ -1,0 +1,44 @@
+id: pcpp1-q-0070
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An import reads a CSV field named amount. A producer may quote a field containing a comma, and amount
+  must be checked as a decimal integer.
+question: Which parsing approach correctly handles both requirements?
+options:
+- id: a
+  text: Use csv.DictReader with newline='' and explicitly convert and validate amount
+- id: b
+  text: Split each source line on commas and keep every value as text
+- id: c
+  text: Read the file with readlines and split each row at its first comma
+- id: d
+  text: Use configparser to infer the CSV columns and numeric types
+answer:
+- a
+explanation:
+  correct: DictReader uses CSV quoting rules and maps header names to string values. The application must still
+    convert and validate the numeric field.
+  wrong:
+    b: Splitting on commas misreads quoted commas, and CSV parsing does not perform type validation.
+    c: Splitting at one comma cannot correctly parse the full CSV record structure.
+    d: configparser reads INI-style sections and options, not CSV records or their types.
+sources:
+- url: https://docs.python.org/3/library/csv.html#csv.DictReader
+  title: csv.DictReader
+  checked: '2026-12-13'
+  expect:
+  - DictReader
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

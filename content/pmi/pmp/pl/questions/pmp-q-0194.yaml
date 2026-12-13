@@ -1,0 +1,20 @@
+id: pmp-q-0194
+exam: pmp
+lang: pl
+scenario: Ryzyka zidentyfikowano podczas warsztatu i sporządzono ich listę. Nikt nie ocenia prawdopodobieństwa ani wpływu, więc reakcje są dobierane na chybił trafił.
+question: Którego elementu brakuje?
+options:
+- id: a
+  text: Monitorowania ryzyk i kontrolowania ich
+- id: b
+  text: Prowadzenia rejestru
+- id: c
+  text: Jakościowej analizy ryzyk pod kątem prawdopodobieństwa i wpływu
+- id: d
+  text: Identyfikowania ryzyk
+explanation:
+  correct: Analiza przekształca listę w uporządkowany według priorytetów obraz narażenia. Reakcje dobrane na chybił trafił marnują rezerwę na drobiazgi i pozbawiają jej kluczowe ryzyka.
+  wrong:
+    a: Monitorowanie ryzyk, których nie przeanalizowano, oznacza śledzenie szumu.
+    b: Samo przechowywanie informacji w rejestrze nie jest analizą.
+    d: Ryzyka zostały zidentyfikowane. Nie przeprowadzono ich analizy.

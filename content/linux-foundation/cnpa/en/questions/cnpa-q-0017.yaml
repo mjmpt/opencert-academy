@@ -1,0 +1,44 @@
+id: cnpa-q-0017
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A finance software company receives repeated tickets for the same development namespace setup. Product
+  teams say that each request asks for details they do not understand.
+question: What should the platform team do first to define a useful platform goal?
+options:
+- id: a
+  text: Buy a developer portal and move all infrastructure requests into it.
+- id: b
+  text: Study the repeated task with developers and define the outcome they need.
+- id: c
+  text: Require every team to use the largest cluster configuration available.
+- id: d
+  text: Count the number of infrastructure services the platform team operates.
+answer:
+- b
+explanation:
+  correct: The repeated tickets are evidence of user friction. Understanding the task and desired outcome should
+    guide the solution and its measure.
+  wrong:
+    a: A portal is one possible interface, but selecting it before validating the need assumes the solution.
+    c: A broad mandatory configuration can add cost and may not resolve the confusing request process.
+    d: Service count measures inventory, not whether product teams can complete their work more effectively.
+sources:
+- url: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+  title: CNCF Platforms White Paper
+  checked: '2026-12-13'
+  expect:
+  - An essential goal of a platform is to reduce the cognitive load on product teams
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

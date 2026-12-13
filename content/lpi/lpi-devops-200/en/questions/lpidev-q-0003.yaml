@@ -1,0 +1,44 @@
+id: lpidev-q-0003
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A scheduling application keeps login sessions in each process memory. During scale out, requests reach
+  different instances and users are logged out intermittently.
+question: Where should the application keep session state?
+options:
+- id: a
+  text: In an unencrypted source file loaded by all instances.
+- id: b
+  text: In a global variable replicated by restarting each process.
+- id: c
+  text: In the container writable layer for each running instance.
+- id: d
+  text: In a shared session store with suitable expiry and access controls.
+answer:
+- d
+explanation:
+  correct: A shared backing store lets replaceable instances retrieve session state while the team defines expiry
+    and security controls.
+  wrong:
+    a: Source files are not a protected, appropriately managed session store.
+    b: A global variable remains local to one process and disappears on restart.
+    c: Each container layer is instance specific and may be discarded on replacement.
+sources:
+- url: https://12factor.net/processes
+  title: The Twelve-Factor App, Processes
+  checked: '2026-12-13'
+  expect:
+  - stateless processes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

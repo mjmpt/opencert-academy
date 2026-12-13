@@ -1,0 +1,22 @@
+id: az700-q-0046
+exam: az-700
+lang: es
+scenario: Un ingeniero del consumidor crea un punto de conexión privado mediante el alias de un servicio asociado.
+  El punto de conexión permanece pendiente y la conexión de la aplicación agota el tiempo de espera.
+question: ¿Qué acción debe realizarse antes de que la conexión pueda transportar tráfico?
+options:
+- id: a
+  text: El consumidor debe cambiar la NIC del punto de conexión a una IP pública estática
+- id: b
+  text: El proveedor debe aprobar la solicitud de conexión del punto de conexión privado
+- id: c
+  text: El consumidor debe crear una conexión de emparejamiento de red virtual con el proveedor
+- id: d
+  text: El proveedor debe agregar la subred del consumidor a un registro DNS público
+explanation:
+  correct: El proveedor debe aprobar la solicitud de conexión del punto de conexión privado. Una conexión pendiente
+    aún no puede transportar tráfico.
+  wrong:
+    a: Un punto de conexión privado usa una dirección privada de la red virtual del consumidor, no una IP pública.
+    c: Private Link evita que se requiera emparejamiento directo de redes virtuales entre el proveedor y el consumidor.
+    d: Un registro DNS público no aprueba la conexión del lado del proveedor ni crea la ruta de datos privada.

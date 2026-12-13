@@ -1,0 +1,20 @@
+id: cks-q-0019
+exam: cks
+lang: zh-hans
+scenario: 某团队在一个命名空间中部署了无状态图像处理器。该进程处理挂载卷中的文件，且没有 Kubernetes API 客户端，但 Pod 模板未指定 ServiceAccount。
+question: 哪项更改最能直接减少此工作负载不必要的 API 凭据暴露？
+options:
+- id: a
+  text: 在 Pod 规范中将 automountServiceAccountToken 设置为 false。
+- id: b
+  text: 将默认 ServiceAccount 绑定到 view ClusterRole。
+- id: c
+  text: 为默认 ServiceAccount 创建一个长期有效的令牌 Secret。
+- id: d
+  text: 将 Pod 移至默认账户名称不同的命名空间。
+explanation:
+  correct: Pod 级别的 automount 设置可以阻止该 Pod 自动挂载 ServiceAccount API 凭据。
+  wrong:
+    b: RoleBinding 会增加授权，但不会移除已挂载的凭据。
+    c: 手动创建的令牌 Secret 会增加持久凭据途径，不适用于不需要访问 API 的工作负载。
+    d: 如果 Pod 未指定身份，Kubernetes 会为其分配该命名空间的默认 ServiceAccount，与账户名称无关。

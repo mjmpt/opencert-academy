@@ -1,0 +1,23 @@
+id: pmp-q-0119
+exam: pmp
+lang: pl
+scenario: Rezerwa na nieprzewidziane wydatki znajduje się w jednej puli opisanej jako „różne” i jest przeznaczana
+  na dodatki do zakresu zatwierdzane nieformalnie. Na rzeczywiste ryzyka nie zostają środki.
+question: Który czynnik wspierający w obszarze finansów jest naruszany?
+options:
+- id: a
+  text: Przewidywanie przyszłych wyzwań finansowych
+- id: b
+  text: Określenie ilościowe ryzyka i rezerw na nieprzewidziane wydatki oraz zarządzanie rezerwami zgodnie
+    z przeznaczeniem
+- id: c
+  text: Planowanie sprawozdawczości finansowej
+- id: d
+  text: Analiza potrzeb finansowych
+explanation:
+  correct: Rezerwa na nieprzewidziane wydatki określona dla poszczególnych ryzyk i zarządzana jako rezerwa
+    chroni środki na ich pokrycie. Nieformalne wydatki na zakres uszczuplają tę rezerwę.
+  wrong:
+    a: Samo przewidywanie ryzyka bez kontroli rezerw nadal prowadzi do utraty środków.
+    c: Sprawozdawczość ujawnia uszczuplenie, a dyscyplina zarządzania rezerwą mu zapobiega.
+    d: Analiza potrzeb określiła wielkość puli. Problemem jest zarządzanie jej podziałem.

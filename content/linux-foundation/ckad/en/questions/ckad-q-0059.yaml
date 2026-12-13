@@ -1,0 +1,44 @@
+id: ckad-q-0059
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A batch image never calls the Kubernetes API. Which Pod field prevents automatic ServiceAccount token
+  mounting?
+question: Which Pod field disables automatic ServiceAccount token mounting for this API-independent batch workload?
+options:
+- id: a
+  text: 'serviceAccountName: default'
+- id: b
+  text: 'automountServiceAccountToken: false'
+- id: c
+  text: 'runAsNonRoot: true'
+- id: d
+  text: 'restartPolicy: Never'
+answer:
+- b
+explanation:
+  correct: The automount setting controls projected credentials. Choosing default still uses an identity; process
+    UID and restart behavior do not affect token projection.
+  wrong:
+    a: Selecting the default ServiceAccount chooses an identity but does not disable automatic token mounting.
+    c: runAsNonRoot controls the container process UID; it does not control ServiceAccount token projection.
+    d: restartPolicy controls what happens after a container exits; it does not affect token mounting.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - automountServiceAccountToken
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: az700-q-0050
+exam: az-700
+lang: zh-hant
+scenario: 團隊在子網路上啟用 Storage 服務端點。由於帳戶防火牆未列出該子網路，對核准帳戶的要求仍然失敗。
+question: 管理員應變更什麼？
+options:
+- id: a
+  text: 將虛擬網路或子網路加入 Storage 帳戶的網路存取規則。
+- id: b
+  text: 建立允許通往 Storage 公用 IP 的 NSG 輸出規則。
+- id: c
+  text: 將服務端點轉換為應用程式安全性群組。
+- id: d
+  text: 授予工作負載 Storage Blob Data Contributor 角色，並維持防火牆設定不變。
+explanation:
+  correct: 目的地 Storage 防火牆必須允許該子網路，才能使用預期的服務端點存取。身分識別權限不會移除該網路限制。
+  wrong:
+    b: 單靠 NSG 規則不會將子網路加入 Storage 帳戶的網路存取組態。
+    c: ASG 會將 VM 介面分組，以供 NSG 規則使用，與服務端點組態無關。
+    d: 資料平面授權不會覆寫帳戶網路防火牆。

@@ -1,0 +1,16 @@
+id: pmp-q-0183
+exam: pmp
+lang: pl
+scenario: "Zatwierdzona zmiana została wdrożona, ale zespół, który o nią wnioskował, nie otrzymał informacji, kiedy ani w jaki sposób ją wprowadzono. Zespół ponownie tworzy to samo rozwiązanie zastępcze."
+question: "Który element wspomagający zawiódł?"
+options:
+- { id: a, text: "Wdrażać zatwierdzone zmiany" }
+- { id: b, text: "Informować o statusie proponowanych i zatwierdzonych zmian aż do ich wdrożenia" }
+- { id: c, text: "Realizować kontrolę zmian" }
+- { id: d, text: "Aktualizować dokumentację" }
+explanation:
+  correct: "Informowanie o statusie aż do wdrożenia zamyka pętlę komunikacji. Brak informacji o wdrożeniu prowadzi do powielania rozwiązań zastępczych."
+  wrong:
+    a: "Zmiana została wdrożona. Zabrakło informacji o tym."
+    c: "Kontrola prawidłowo zatwierdziła zmianę. Zawiodło informowanie o jej skutkach."
+    d: "Sama aktualizacja dokumentacji wewnętrznej nie przekazuje informacji wnioskodawcom."

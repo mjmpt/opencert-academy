@@ -1,0 +1,21 @@
+id: dbde-q-0085
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um cluster de job nunca chega ao estado em execução, e sua primeira tarefa da aplicação ainda não começou.
+question: Qual evidência o operador deve inspecionar primeiro?
+options:
+- id: a
+  text: O plano de consulta da agregação de reconciliação.
+- id: b
+  text: O log de eventos do compute e os detalhes do erro de inicialização para identificar falhas de provisionamento ou conectividade.
+- id: c
+  text: As métricas de leitura de shuffle no nível da tarefa para o primeiro estágio.
+- id: d
+  text: Os perfis de memória do executor das tentativas de tarefas que falharam.
+explanation:
+  correct: As evidências de inicialização identificam se o provisionamento, a rede ou a configuração do ambiente falhou antes
+    da execução.
+  wrong:
+    a: O plano de consulta não é o primeiro sinal quando o compute ainda não iniciou.
+    c: Não há métricas de shuffle das tarefas antes da execução das tarefas da aplicação.
+    d: Não há perfil de memória de tarefa com falha antes que as tarefas existam.

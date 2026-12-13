@@ -1,0 +1,21 @@
+id: ghactions-q-0080
+exam: github-actions
+lang: es
+scenario: Un repositorio público acepta solicitudes de incorporación de cambios de bifurcaciones. Su ejecutor autohospedado
+  accede a una base de datos de producción y conserva archivos entre trabajos.
+question: ¿Cuál es el cambio de diseño inmediato más seguro?
+options:
+- id: a
+  text: Añadir una etiqueta de producción y seguir ejecutando allí las solicitudes de incorporación de cambios
+- id: b
+  text: Dejar de dirigir código que no sea de confianza a ese ejecutor y aislar la capacidad de implementación
+- id: c
+  text: Aumentar la concurrencia del ejecutor
+- id: d
+  text: Almacenar la contraseña de la base de datos en el entorno del servicio del ejecutor
+explanation:
+  correct: Correcto. Separe la validación de código que no es de confianza de las máquinas y credenciales privilegiadas.
+  wrong:
+    a: Las etiquetas enrutan los trabajos, pero no hacen que el código de las bifurcaciones sea de confianza.
+    c: La concurrencia cambia la programación, no el acceso a la base de datos.
+    d: Una variable de entorno persistente aumenta la exposición de las credenciales.

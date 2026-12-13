@@ -1,0 +1,24 @@
+id: awsscs-q-0078
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um relatório de auditoria mostra uma porcentagem maior de conformidade do Config neste mês. Duas contas
+  foram encerradas, e os parâmetros da regra de criptografia foram alterados durante o mês.
+question: O que o analista deve fazer antes de apresentar a porcentagem como uma melhoria?
+options:
+- id: a
+  text: Comparar diretamente as porcentagens porque o Config calcula ambos os valores.
+- id: b
+  text: Documentar a população e as definições das regras para ambos os períodos e, em seguida, comparar escopos
+    equivalentes.
+- id: c
+  text: Excluir todos os recursos não conformes de ambos os meses para normalizar os totais.
+- id: d
+  text: Substituir os dados de conformidade por uma contagem de descobertas do Security Hub.
+explanation:
+  correct: A população de contas e os parâmetros das regras afetam o que a porcentagem representa. O analista deve
+    descrever essas dimensões e comparar escopos equivalentes antes de concluir que houve uma tendência.
+  wrong:
+    a: Uma porcentagem calculada não garante que o denominador ou a definição do controle tenha permanecido constante.
+    c: Remover os recursos com falhas distorce a medida e oculta o resultado do controle.
+    d: A contagem de descobertas de outro serviço mede um conjunto de dados diferente e não pode normalizar os resultados
+      do Config.

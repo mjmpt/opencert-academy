@@ -1,0 +1,50 @@
+id: kcn-q-0036
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Pod violates Restricted policy because it requests host networking. The
+  application owner says it needs privileged mode to fix a file permission error.
+  What is the best first response?
+question: What should the platform team do first?
+options:
+- id: a
+  text: Enable privileged mode and enforce the namespace immediately
+- id: b
+  text: Inspect the Pod fields and image filesystem need, then correct the workload
+    and retest
+- id: c
+  text: Grant the ServiceAccount cluster-admin so admission can proceed
+- id: d
+  text: Disable all admission controls for the cluster
+answer:
+- b
+explanation:
+  correct: Admission policy and filesystem ownership are separate concerns; identify
+    and fix the concrete workload requirement before changing policy.
+  wrong:
+    a: Privileged mode does not automatically correct an image filesystem ownership
+      defect and weakens isolation.
+    c: RBAC permissions do not authorize a Pod security-context violation.
+    d: Cluster-wide admission disablement is disproportionate and removes unrelated
+      safeguards.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards
+  expect:
+  - Privileged
+  - Baseline
+  - Restricted
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

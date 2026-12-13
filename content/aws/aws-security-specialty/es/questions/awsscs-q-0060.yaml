@@ -1,0 +1,29 @@
+id: awsscs-q-0060
+exam: aws-security-specialty
+lang: es
+scenario: Un equipo de aplicaciones solicita eliminar una clave de KMS administrada por el cliente después de retirar
+  su base de datos actual. La clave también cifra instantáneas conservadas para cumplir una obligación de recuperación
+  de siete años.
+question: ¿Cuál es la decisión más segura antes de programar la eliminación de la clave?
+options:
+- id: a
+  text: Mantener la clave disponible hasta que se migren las instantáneas conservadas o finalice su obligación de
+    recuperación, y verificar una ruta de recuperación.
+- id: b
+  text: Cambiar el alias de la clave y luego programar su eliminación porque los alias conservan el texto cifrado
+    anterior.
+- id: c
+  text: Revocar el rol de la aplicación y programar la eliminación porque las instantáneas no usan KMS después de
+    crearse.
+- id: d
+  text: Eliminar la clave porque la instancia de la base de datos ya no está presente.
+explanation:
+  correct: Las instantáneas siguen siendo datos cifrados que pueden necesitar la clave para restaurarse. La eliminación
+    puede hacer que esos datos sean irrecuperables, por lo que primero deben resolverse las dependencias y los requisitos
+    de recuperación.
+  wrong:
+    b: Un alias es un nombre que apunta a una clave; cambiarlo no reemplaza el material de la clave que protege
+      el texto cifrado existente.
+    c: Revocar el acceso de la aplicación no elimina la dependencia criptográfica de la instantánea, y es posible
+      que esta siga necesitando la clave durante la restauración.
+    d: Retirar la base de datos activa no elimina las dependencias de las instantáneas conservadas.

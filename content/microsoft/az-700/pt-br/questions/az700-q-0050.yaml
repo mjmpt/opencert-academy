@@ -1,0 +1,23 @@
+id: az700-q-0050
+exam: az-700
+lang: pt-br
+scenario: Uma equipe habilita um ponto de extremidade de serviço do Storage em uma sub-rede. As solicitações para
+  uma conta aprovada ainda falham porque o firewall da conta não inclui a sub-rede.
+question: O que o administrador deve alterar?
+options:
+- id: a
+  text: Adicionar a rede virtual ou a sub-rede às regras de acesso à rede da conta de Armazenamento.
+- id: b
+  text: Criar uma regra de saída de permissão no NSG para o IP público do Storage.
+- id: c
+  text: Converter o ponto de extremidade de serviço em um grupo de segurança de aplicativos.
+- id: d
+  text: Conceder à carga de trabalho a função Storage Blob Data Contributor e manter o firewall inalterado.
+explanation:
+  correct: O firewall de destino do Storage deve permitir a sub-rede para o acesso pretendido pelo ponto de extremidade
+    de serviço. As permissões de identidade não removem essa restrição de rede.
+  wrong:
+    b: Uma regra de NSG, por si só, não adiciona a sub-rede à configuração de acesso à rede da conta de Armazenamento.
+    c: Um ASG agrupa interfaces de VM para regras de NSG e não tem relação com a configuração de pontos de extremidade
+      de serviço.
+    d: A autorização do plano de dados não substitui o firewall de rede da conta.

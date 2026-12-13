@@ -1,0 +1,49 @@
+id: cba-q-0035
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Backstage deployment hosts catalog, search, and scaffolder plugins in one backend instance. Scaffolder
+  requests are slow, while catalog and search response times remain normal. The platform team has trace data for
+  each plugin and a separate backend deployment is under consideration.
+question: Which approach best uses the architecture boundary while limiting unnecessary changes?
+options:
+- id: a
+  text: Move the database service first because all plugins in an instance must use one database.
+- id: b
+  text: Split every backend plugin into a separate deployment before measuring the slow requests.
+- id: c
+  text: Rewrite the frontend app because backend plugins share a React component tree.
+- id: d
+  text: Inspect scaffolder workload and dependencies, then test isolating it if measurements support that change.
+answer:
+- d
+explanation:
+  correct: A backend instance may wire multiple plugins, and multiple backends can be used for scaling or isolation.
+    Since the slow behavior is isolated, inspect the scaffolder path first and use measurements to justify a staged
+    separation.
+  wrong:
+    a: The architecture describes shared services but does not require the proposed database move. Normal catalog
+      and search timings also argue for inspecting the scaffolder path first.
+    b: Multiple backend deployments are possible, but splitting all plugins without evidence increases operational
+      work and does not target the observed boundary.
+    c: Backend plugins run on the server side. A React component tree is a frontend concern and does not explain
+      the isolated backend latency.
+sources:
+- url: https://backstage.io/docs/backend-system/architecture/index/
+  title: Backend System Architecture (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - It is up to you to decide how many different backends you want to deploy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

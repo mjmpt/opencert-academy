@@ -1,0 +1,52 @@
+id: tfadv-q-0050
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-4b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team maintains a tested network module in `./modules/network`.
+  The test and production roots need separate network names and CIDR ranges while
+  sharing the same module implementation.
+question: How should each root configuration use the shared implementation?
+options:
+- id: a
+  text: Declare a module block in each root with a unique label, the same local `source`,
+    and environment-specific input arguments.
+- id: b
+  text: Use the same module label twice in one root and change the `source` for each
+    environment.
+- id: c
+  text: Use a data block, because data blocks instantiate reusable child modules.
+- id: d
+  text: Copy the module files into Terraform state separately for each environment.
+answer:
+- a
+explanation:
+  correct: Each root can call the same child module source with its own module label
+    and input values. This shares the implementation while keeping the environment-specific
+    configuration explicit.
+  wrong:
+    b: Module labels identify module instances within a calling configuration and
+      must be unique. The source identifies the implementation, so changing it is
+      not how inputs vary by environment.
+    c: Data blocks read existing information. A module block calls reusable Terraform
+      configuration.
+    d: Terraform state records managed object bindings and values. It does not contain
+      copies of module source code.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/configuration
+  title: Use modules in your configuration
+  checked: '2026-12-13'
+  expect:
+  - source argument
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: lfcs-q-0070
+exam: lfcs
+lang: zh-hans
+scenario: 某服务配置仓库中有一项已批准的单元文件编辑，以及一份无关且已修改的运维说明。管理员必须准备单元变更以供审查，同时不包含该说明。
+question: 哪组操作可以只暂存并验证已批准的单元文件？
+options:
+- id: a
+  text: 运行 git add -A，然后检查 git status。
+- id: b
+  text: 对单元文件路径运行 git add，然后检查 git diff --cached 和 git status。
+- id: c
+  text: 运行 git commit -a，然后检查仓库日志。
+- id: d
+  text: 对两个文件运行 git restore，然后提交结果。
+explanation:
+  correct: 添加指定路径可以限制暂存区中的变更范围；查看缓存差异和状态可以验证下一次提交将包含的内容。
+  wrong:
+    a: 添加所有路径可能会暂存无关说明和其他文件，因此不符合所要求的范围。
+    c: -a 选项会广泛暂存已跟踪文件的修改，并在审查暂存补丁前提交。
+    d: restore 会还原文件内容，而不是准备已批准的编辑，并且可能丢弃工作。

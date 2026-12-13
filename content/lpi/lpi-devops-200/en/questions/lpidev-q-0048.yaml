@@ -1,0 +1,43 @@
+id: lpidev-q-0048
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A CI runner can publish to `registry.example.net/finance/api`, but it must not alter other teams' repositories.
+  The current credential belongs to a developer.
+question: Which access change best follows least privilege for this publishing job?
+options:
+- id: a
+  text: Give the developer account administrator rights on the entire registry.
+- id: b
+  text: Reuse the developer credential in all pipelines for consistent access.
+- id: c
+  text: Create a workload identity limited to push access for the target repository.
+- id: d
+  text: Put the credential in the image label so the runner needs no login.
+answer:
+- c
+explanation:
+  correct: A dedicated identity scoped to the required repository limits the impact of a compromised runner.
+  wrong:
+    a: Registry-wide administration grants substantially more access than this job needs.
+    b: Reusing a human credential expands exposure and makes attribution and revocation harder.
+    d: Image labels are part of published metadata and cannot safely replace registry authentication.
+sources:
+- url: https://docs.docker.com/build/building/secrets/
+  title: Build secrets (Docker Docs)
+  checked: '2026-12-13'
+  expect:
+  - Manage credentials and other secrets securely
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

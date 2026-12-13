@@ -1,0 +1,43 @@
+id: ghadmin-q-0055
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An enterprise owner is reviewing administrative changes from five months ago. The first audit log view
+  shows only recent activity.
+question: What should the owner do?
+options:
+- id: a
+  text: Conclude the event has expired because only recent activity appears
+- id: b
+  text: Export Git events because audit activity cannot be searched by date
+- id: c
+  text: Set an explicit date range within the audit log retention window
+- id: d
+  text: Search the audit log as free text for the target user
+answer:
+- c
+explanation:
+  correct: The interface defaults to a shorter period, so specify the dates.
+  wrong:
+    a: Five months is within the documented 180-day audit activity window.
+    b: Git events use a separate export path, but audit activity can be searched by date.
+    d: Search uses supported filters rather than general free-text matching.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/searching-the-audit-log-for-your-enterprise
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - The audit log lists events triggered by activities that affect your enterprise within the last 180 days
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

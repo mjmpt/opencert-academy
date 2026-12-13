@@ -1,0 +1,28 @@
+id: awsscs-q-0072
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe de segurança delega a administração dos StackSets a uma conta-membro. O diretor de segurança
+  acredita que a equipe delegada só pode implantar na OU Security, enquanto as OUs de aplicações permanecem fora
+  de seu alcance.
+question: Qual afirmação deve orientar a análise de acesso do diretor?
+options:
+- id: a
+  text: Administradores delegados podem implantar em toda a organização, portanto a conta delegada precisa de controles
+    robustos
+- id: b
+  text: Administradores delegados só podem implantar nas OUs nomeadas no registro
+- id: c
+  text: Administradores delegados só podem implantar em contas que já tenham uma instância do StackSet
+- id: d
+  text: Administradores delegados não podem usar permissões gerenciadas pelo serviço sem credenciais da conta de
+    gerenciamento
+explanation:
+  correct: A AWS documenta permissões amplas de implantação na organização para administradores delegados, e a conta
+    de gerenciamento não pode restringir essa autoridade a OUs selecionadas.
+  wrong:
+    b: O modelo de delegação não impõe uma lista de permissões de OUs; as configurações de destino não limitam a
+      autoridade geral do administrador delegado.
+    c: A existência de instâncias de pilha não é um pré-requisito que limite onde um administrador delegado pode
+      implantar.
+    d: Administradores delegados podem explicitamente criar e gerenciar StackSets gerenciados pelo serviço após
+      o registro e a ativação do acesso confiável.

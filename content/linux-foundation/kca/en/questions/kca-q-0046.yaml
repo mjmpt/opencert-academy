@@ -1,0 +1,44 @@
+id: kca-q-0046
+exam: kca
+objective_ids:
+- kca-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is measuring how many existing namespaces violate a new ownership-label rule. It wants
+  report data while allowing teams time to remediate.
+question: Which failure action best supports this discovery phase?
+options:
+- id: a
+  text: Enforce
+- id: b
+  text: Mutate
+- id: c
+  text: Exclude
+- id: d
+  text: Audit
+answer:
+- d
+explanation:
+  correct: Audit allows the violating request and records the violation in a policy report, which supports impact
+    discovery.
+  wrong:
+    a: Enforce rejects a failing admission request and can block teams before remediation is complete.
+    b: Mutate changes resource data and is a different rule body, not the validation failure action.
+    c: Exclude changes which resources are selected; it is not the validation failure response.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/validate/
+  title: Validate rules (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - failureAction field
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

@@ -1,0 +1,46 @@
+id: prom-q-0060
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-instrumentation-apps
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service exports request duration in milliseconds under one metric name and sometimes reports seconds
+  after a library migration. Operators now see incompatible values in the same time series.
+question: Which correction best follows Prometheus metric naming practices?
+options:
+- id: a
+  text: Convert observations to seconds and use a metric name with a seconds unit suffix.
+- id: b
+  text: Keep both units and add a library-version label to distinguish the samples.
+- id: c
+  text: Rename the metric to request_time and remove all unit information.
+- id: d
+  text: Export duration as a counter because request time only increases over time.
+answer:
+- a
+explanation:
+  correct: A metric should represent one quantity in one unit, and Prometheus naming guidance recommends base units
+    with a unit suffix.
+  wrong:
+    b: A version label does not make mixed units safe to aggregate as one metric meaning.
+    c: Removing the unit makes interpretation less reliable and does not resolve inconsistent samples.
+    d: Duration observations are not an accumulating count; a counter would misrepresent the measurement.
+sources:
+- url: https://prometheus.io/docs/practices/naming/
+  title: Metric and label naming (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - MUST refer to a single unit
+  - SHOULD use base units
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

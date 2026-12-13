@@ -1,0 +1,43 @@
+id: vaultadv-q-0082
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-8a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Linux service needs Agent to authenticate with AppRole and write its token to a local file. The AppRole
+  configuration currently requests a token with a limited number of uses.
+question: What change addresses the auto-auth compatibility issue?
+options:
+- id: a
+  text: Set the token TTL to zero and keep the use limit unchanged.
+- id: b
+  text: Add a second file sink so each use has a separate token copy.
+- id: c
+  text: Wrap the token in the sink so Agent tracks its remaining uses.
+- id: d
+  text: Set `token_num_uses` to zero so Agent can manage the token lifecycle.
+answer:
+- d
+explanation:
+  correct: Auto-auth does not track remaining uses, so AppRole use count must be unlimited, represented by zero.
+  wrong:
+    a: TTL and use count are separate controls; changing TTL does not resolve the unsupported use limit.
+    b: Extra sinks create additional copies and do not provide use-count tracking.
+    c: Sink wrapping changes delivery behavior and does not add limited-use tracking.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/agent-and-proxy/autoauth
+  title: What is Auto-authentication?
+  checked: '2026-12-13'
+  expect:
+  - Auto-auth does not support using tokens with a limited number of uses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

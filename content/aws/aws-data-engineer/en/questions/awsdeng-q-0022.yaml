@@ -1,0 +1,46 @@
+id: awsdeng-q-0022
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application team receives unpredictable reads for small account records. The request path fetches one
+  account by its key and must scale without managing database servers.
+question: Which store is the best initial candidate?
+options:
+- id: a
+  text: Amazon Redshift, because a warehouse is designed for keyed application transactions.
+- id: b
+  text: Amazon S3, because object keys provide relational joins across account records.
+- id: c
+  text: Amazon DynamoDB, with a table and indexes designed around the account access patterns.
+- id: d
+  text: AWS Glue Data Catalog, because catalog tables contain the application records.
+answer:
+- c
+explanation:
+  correct: DynamoDB is a managed NoSQL database suited to operational access with consistent performance. Its key
+    and index design should follow the application queries.
+  wrong:
+    a: Redshift is an analytical warehouse, not the first choice for a keyed application transaction path.
+    b: S3 object keys do not provide relational joins or database record semantics.
+    d: The Data Catalog stores metadata definitions, not the underlying account records.
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+  title: What is Amazon DynamoDB?
+  checked: '2026-12-13'
+  expect:
+  - operational workloads
+  - key-value and document data models
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

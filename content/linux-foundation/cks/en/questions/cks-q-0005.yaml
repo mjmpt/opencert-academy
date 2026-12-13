@@ -1,0 +1,45 @@
+id: cks-q-0005
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An assessment tool reports that a kubelet setting failed, but its output says it could not read the node
+  configuration file. The cluster administrator has not yet checked the node.
+question: What should the administrator record for this result?
+options:
+- id: a
+  text: Keep it inconclusive until the correct configuration source and observed value are verified.
+- id: b
+  text: Suppress it permanently because kubelet configuration is outside the Kubernetes API.
+- id: c
+  text: Change the setting immediately using a cluster-wide API object.
+- id: d
+  text: Mark it passed because the tool did not find a vulnerable value.
+answer:
+- a
+explanation:
+  correct: A check that cannot read its evidence is not a pass. The administrator should identify the correct source
+    for this distribution and inspect the setting before assigning a disposition.
+  wrong:
+    b: A result may need node-level inspection even when the setting is not represented as an API object.
+    c: The administrator has not confirmed the actual source or value, so an immediate change could target the wrong
+      layer.
+    d: Missing evidence cannot establish the expected configuration state.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/
+  title: Securing a Cluster (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Production clusters should enable Kubelet authentication and authorization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

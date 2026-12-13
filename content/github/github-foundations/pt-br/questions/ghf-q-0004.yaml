@@ -1,0 +1,25 @@
+id: ghf-q-0004
+exam: github-foundations
+lang: pt-br
+scenario: Um engenheiro registra um commit local, mas um revisor não consegue encontrar a alteração proposta no
+  projeto hospedado pela equipe.
+question: Qual afirmação explica melhor os papéis envolvidos?
+options:
+- id: a
+  text: O GitHub registra automaticamente cada commit local, enquanto o Git apenas exibe arquivos hospedados.
+- id: b
+  text: O GitHub é o sistema de controle de versão, enquanto o Git é sua interface de pull request.
+- id: c
+  text: O Git cria um histórico local, e um push compartilha commits com um repositório remoto hospedado no GitHub.
+- id: d
+  text: Um commit cria um pull request, e o GitHub o mescla sem uma ramificação remota.
+explanation:
+  correct: O Git registra o commit localmente. Um push transfere commits para um repositório remoto, que pode ser
+    hospedado no GitHub.
+  wrong:
+    a: Um commit local não é enviado automaticamente ao GitHub. O Git gerencia o histórico local e as operações
+      de troca.
+    b: O Git é o sistema de controle de versão. O GitHub é uma plataforma que hospeda repositórios Git e adiciona
+      ferramentas de colaboração.
+    d: Um commit não cria um pull request. Um pull request é uma proposta no GitHub para revisar e mesclar alterações
+      de ramificação.

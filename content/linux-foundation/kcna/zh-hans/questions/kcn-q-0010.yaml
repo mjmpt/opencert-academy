@@ -1,0 +1,20 @@
+id: kcn-q-0010
+exam: kcna
+lang: zh-hans
+scenario: 工程师准备检查生产环境中的 Service，但当前 kubectl context 陌生。最安全的第一条命令是什么？
+question: 哪条只读命令可以在检查前确认当前活动的 kubectl context？
+options:
+- id: a
+  text: kubectl config current-context
+- id: b
+  text: kubectl delete namespace production
+- id: c
+  text: kubectl apply -f service.yaml
+- id: d
+  text: kubectl rollout restart deployment/api -n production
+explanation:
+  correct: current-context 命令是只读的，可在执行集群操作前显示当前选定的 context。
+  wrong:
+    b: 删除命名空间具有破坏性，不适合作为目标环境检查。
+    c: 在确认目标之前应用清单会修改集群状态。
+    d: 重启 Deployment 会更改工作负载状态，不应用来测试 context。

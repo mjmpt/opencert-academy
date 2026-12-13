@@ -1,0 +1,22 @@
+id: kcn-q-0001
+exam: kcna
+lang: ja
+scenario: Deployment の rollout では、希望するレプリカ数が 3 ですが、Ready の Pod は 2 つと報告されています。API
+  のモデルに最も合う解釈はどれですか？
+question: 希望するレプリカ数と Ready のレプリカ数の差は何を示していますか？
+options:
+- id: a
+  text: Deployment の spec に希望数が記録され、status に観測された進行状況が報告される。
+- id: b
+  text: Deployment は存在するものの、API server が 3 つ目の Pod を拒否した。
+- id: c
+  text: scheduler は、3 つすべてのコンテナがすでにトラフィックを処理していることを確認した。
+- id: d
+  text: Service の selector が Deployment のレプリカ数を自動的に増やす。
+explanation:
+  correct: spec は目標を記述し、status は controller がそれまでに観測した内容を報告します。3 つ目のレプリカが Ready でない理由を調べるには、Pod
+    の events を確認してください。
+  wrong:
+    b: Deployment オブジェクトが存在していても、その controller は調整を続けている場合があります。オブジェクトの存在だけでは、拒否されたことにはなりません。
+    c: 報告された Ready 数は 2 なので、scheduler は 3 つのコンテナが稼働していることを確認していません。また、スケジューリングとアプリケーションのトラフィック処理は別のものです。
+    d: Service は endpoint を選択します。Deployment をスケールすることはありません。

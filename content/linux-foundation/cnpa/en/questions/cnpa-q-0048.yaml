@@ -1,0 +1,43 @@
+id: cnpa-q-0048
+exam: cnpa
+objective_ids:
+- cnpa-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A scheduled pipeline and a push pipeline run the same full test suite on every commit, doubling runner
+  queue time.
+question: What is the best first design step?
+options:
+- id: a
+  text: Align triggers with their purpose and remove duplicate execution that adds no distinct validation.
+- id: b
+  text: Add retries to every job so queues clear faster.
+- id: c
+  text: Make all tests optional.
+- id: d
+  text: Move deployment into the test stage.
+answer:
+- a
+explanation:
+  correct: Triggers should correspond to useful validation events and avoid redundant work.
+  wrong:
+    b: Retries do not reduce duplicate workload and can add more jobs.
+    c: Removing required tests reduces confidence instead of addressing duplicate execution.
+    d: Moving deployment changes job ordering. It leaves the duplicate triggers in place.
+sources:
+- url: https://docs.gitlab.com/ci/pipelines/
+  title: CI/CD pipelines (GitLab Docs)
+  checked: '2026-12-13'
+  expect:
+  - stages run in sequence
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

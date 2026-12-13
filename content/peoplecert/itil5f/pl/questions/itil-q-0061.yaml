@@ -1,0 +1,16 @@
+id: itil-q-0061
+exam: itil5f
+lang: pl
+scenario: "Stan docelowy ustalono wyłącznie na podstawie wzorców dostawców. Bieżące wyniki nie osiągają celu, ale zespół upiera się, że wzorzec dowodzi, iż wkrótce nastąpi poprawa."
+question: "Jak należy zastosować model?"
+options:
+  - { id: a, text: "Declare the target met on effort grounds" }
+  - { id: b, text: "Continue unchanged. Benchmarks override live evidence" }
+  - { id: c, text: "Abandon measurement because benchmarks are unreliable" }
+  - { id: d, text: "Revise the plan (and possibly the target) using checked live measures against the recorded baseline" }
+explanation:
+  correct: "Na etapie sprawdzania porównuje się bieżące wyniki z wartością bazową i dostosowuje działania lub cele. Wzorce pomagają określić ambicje, ale nie zastępują dowodów."
+  wrong:
+    a: "Wysiłek nie jest miarą wyniku. Model służy do sprawdzania rezultatów."
+    b: "W modelu dostosowania opierają się na dowodach z bieżącej eksploatacji."
+    c: "Wzorce nadal są przydatnym punktem odniesienia. Nie mogą jednak zastąpić dowodów dotyczących obecnego stanu."

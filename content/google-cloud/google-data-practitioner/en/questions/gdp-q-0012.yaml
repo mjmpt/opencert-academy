@@ -1,0 +1,45 @@
+id: gdp-q-0012
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations team needs near-current updates from a supported relational source. The BigQuery table must
+  show the latest row per record, and the source has stable primary keys.
+question: Which destination behavior should the team evaluate?
+options:
+- id: a
+  text: A nightly CSV load because batch ingestion guarantees minute-level freshness.
+- id: b
+  text: Append-only mode because it removes prior versions and keeps only the latest row.
+- id: c
+  text: Datastream merge mode for the keyed tables, after validating source setup and freshness settings.
+- id: d
+  text: An external table because it continuously applies database updates to BigQuery storage.
+answer:
+- c
+explanation:
+  correct: For keyed tables, merge mode consolidates changes into current-state rows; validate source setup and
+    freshness.
+  wrong:
+    a: A nightly job cannot provide near-current updates.
+    b: Append-only retains change events rather than removing prior versions into current-state rows.
+    d: An external table queries source data in place; it is not a CDC destination applying updates into managed
+      storage.
+sources:
+- url: https://docs.cloud.google.com/datastream/docs/configure-bigquery-destination
+  title: Configure a BigQuery destination (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - MERGE
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

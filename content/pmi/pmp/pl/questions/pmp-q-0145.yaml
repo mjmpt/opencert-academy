@@ -1,0 +1,20 @@
+id: pmp-q-0145
+exam: pmp
+lang: pl
+scenario: Harmonogram projektu koliduje z planowanym przez dział operacyjny przestojem fabryki. Żaden z planów nie uwzględnia drugiego.
+question: Który czynnik wspomagający ma zastosowanie?
+options:
+- id: a
+  text: Najpierw ustalić bazowy harmonogram
+- id: b
+  text: Oszacować zadania
+- id: c
+  text: Utworzyć kamienie milowe
+- id: d
+  text: Koordynować harmonogram z innymi projektami i działaniami operacyjnymi podczas jego przygotowywania
+explanation:
+  correct: Koordynacja z innymi projektami i działaniami operacyjnymi jest wyraźnie wskazana. Kolizje z przestojami wynikają z braku koordynacji, a nie z błędów szacowania.
+  wrong:
+    a: Ustalenie bazowego harmonogramu, który już zawiera kolizję, utrwala konflikt.
+    b: Szacunki były prawidłowe. Zabrakło koordynacji z sąsiednimi działaniami.
+    c: Kamienie milowe wskazały punkt kolizji. Koordynacja pozwala jej zapobiec.

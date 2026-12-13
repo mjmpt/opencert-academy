@@ -1,0 +1,39 @@
+id: lfcs-q-0023
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service fails to read a newly labeled directory while SELinux is enforcing. The administrator has an
+  AVC record from the failure time and wants to find the cause before changing policy.
+question: Which evidence should be correlated first?
+options:
+- id: a
+  text: The total number of files on the filesystem and the host's uptime.
+- id: b
+  text: The AVC source context, target context, requested permission, and timestamp against the service failure.
+- id: c
+  text: The service's package version alone, without checking its process context.
+- id: d
+  text: The current umask of an unrelated interactive user's shell.
+answer:
+- b
+explanation:
+  correct: These AVC fields connect the denied operation to the process, object, access request, and time of the
+    observed failure.
+  wrong:
+    a: File count and uptime do not identify which SELinux decision blocked the service operation.
+    c: Package version may matter later, but it does not establish whether the recorded denial belongs to this process
+      and target.
+    d: An unrelated shell umask affects newly created files by that shell and does not explain this service's recorded
+      SELinux denial.
+sources:
+- url: https://www.kernel.org/doc/html/latest/admin-guide/LSM/index.html
+  title: Linux Security Module Usage, Linux kernel documentation
+  checked: '2026-12-13'
+  expect:
+  - Examples include SELinux, Smack, Tomoyo, and AppArmor
+exam_version: No version identifier published on the current official pages checked
+status: draft

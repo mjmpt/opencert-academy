@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"fmt"
 	"html/template"
-	"os"
 	"strings"
 
 	"github.com/yuin/goldmark"
@@ -31,11 +30,7 @@ type Intro struct {
 	HTML template.HTML `yaml:"-"` // "what to expect" body
 }
 
-func loadIntro(path string, md goldmark.Markdown) (*Intro, error) {
-	raw, err := os.ReadFile(path) // #nosec G304 -- path from a walk inside the project folder
-	if err != nil {
-		return nil, err
-	}
+func loadIntro(raw []byte, md goldmark.Markdown) (*Intro, error) {
 	raw = bytes.ReplaceAll(raw, []byte("\r\n"), []byte("\n"))
 	if !bytes.HasPrefix(raw, []byte("---\n")) {
 		return nil, fmt.Errorf("missing front matter")

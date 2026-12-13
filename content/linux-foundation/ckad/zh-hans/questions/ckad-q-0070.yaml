@@ -1,0 +1,20 @@
+id: ckad-q-0070
+exam: ckad
+lang: zh-hans
+scenario: 团队应用了包含有效主机和路径规则的 Ingress，但没有请求到达其 Service。集群中没有安装 ingress controller。
+question: 团队必须添加什么，才能让 Ingress 规则影响流量？
+options:
+- id: a
+  text: 一个包含所请求 URL 路径的 ConfigMap
+- id: b
+  text: 一个配置为处理该 Ingress class 的 ingress controller
+- id: c
+  text: 为每个被选中的应用 Pod 配置一个 NodePort
+- id: d
+  text: 另一个具有相同主机名的 Ingress 对象
+explanation:
+  correct: Ingress 对象记录路由意图。运行中的 controller 会监视该对象并实现相应路由。
+  wrong:
+    a: URL 路径应写在 Ingress 规则中，而不是任意的 ConfigMap 中。
+    c: Ingress 后端指向 Service，为每个 Pod 配置 NodePort 并非 controller 的要求。
+    d: 重复声明路由不会提供数据平面。

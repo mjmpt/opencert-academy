@@ -1,0 +1,20 @@
+id: awsdeng-q-0074
+exam: aws-data-engineer
+lang: zh-hans
+scenario: ETL 运行失败并报告架构不匹配，但 CloudTrail 事件仅显示服务 API 调用及其主体。
+question: 操作员应在哪里查找管道应用程序级别的错误上下文？
+options:
+- id: a
+  text: CloudTrail 事件历史记录筛选条件
+- id: b
+  text: 管道在 CloudWatch Logs 中的应用程序日志
+- id: c
+  text: Lake Formation 权限授权
+- id: d
+  text: 数据存储桶的 S3 服务器访问日志
+explanation:
+  correct: 应用程序日志应包含特定于管道的错误和运行标识符，而账户 API 事件可能不包含这些信息。
+  wrong:
+    a: 事件历史记录有助于检查管理活动，但不是应用程序的详细执行日志。
+    c: Lake Formation 授权有助于说明受管数据的授权情况，而非管道验证失败的原因。
+    d: S3 服务器访问日志并非查找 ETL 架构验证消息的合适来源。

@@ -1,0 +1,20 @@
+id: ica-q-0002
+exam: istio-ica
+lang: ja
+scenario: 変更のレビュー担当者は、マニフェストのワークフローでチームが適用する前に、Istio が生成する正確なリソースを確認したいと考えています。
+question: 確認用の Istio マニフェストをオフラインで生成する操作はどれですか？
+options:
+- id: a
+  text: istioctl install を実行し、完了メッセージをマニフェストとして扱う。
+- id: b
+  text: 意図したインストール設定を指定して istioctl manifest generate を実行する。
+- id: c
+  text: kubectl get all を istio-system で実行し、現在のリソースを保存する。
+- id: d
+  text: helm status istiod を実行して、レンダリング済みの Kubernetes オブジェクトを出力する。
+explanation:
+  correct: manifest generate サブコマンドはインストールリソースをレンダリングするため、オペレーターは適用前に出力を確認したり記録したりできます。
+  wrong:
+    a: install コマンドはクラスターに対して操作を行います。完了時の出力は、保存されたレンダリング済みマニフェストではありません。
+    c: 稼働中のリソース一覧はすでに存在するものを示すものであり、提案されたインストール設定をレンダリングするものではありません。
+    d: Helm status はリリースの概要を表示するものであり、Istio の設定をインストールマニフェストとしてレンダリングするものではありません。

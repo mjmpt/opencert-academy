@@ -1,0 +1,20 @@
+id: awsdeng-q-0046
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 下游验证状态必须仅在 Glue ETL 作业完成后运行。
+question: 哪种集成行为最符合要求？
+options:
+- id: a
+  text: 使用 S3 通知将 Step Functions 任务标记为完成
+- id: b
+  text: 使用即发即忘任务并立即验证输出
+- id: c
+  text: 使用 Glue 爬网程序替代作业状态
+- id: d
+  text: 使用 Glue .sync 任务，使状态机等待作业完成
+explanation:
+  correct: 优化的 Glue .sync 集成会等待作业完成，然后才继续执行下一个状态。
+  wrong:
+    a: S3 通知不能替代文档说明的集成响应。
+    b: 立即验证可能会与作业执行发生竞争。
+    c: 爬网程序不能代表作业的完成状态。

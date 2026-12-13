@@ -1,0 +1,44 @@
+id: pcet-q-0057
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A test verifies that a retry path emits a warning from the updater logger without changing application-wide
+  logging configuration.
+question: Which unittest approach most directly captures records from that logger at WARNING level during the operation?
+options:
+- id: a
+  text: Use assertRaises around the function and inspect the root logger afterward.
+- id: b
+  text: Replace the logger with print and compare standard output after the suite.
+- id: c
+  text: Set the root logger to DEBUG permanently in the test module.
+- id: d
+  text: Use assertLogs with the updater logger name and WARNING as the threshold.
+answer:
+- d
+explanation:
+  correct: TestCase.assertLogs captures records from the named logger and descendants at the chosen minimum level
+    within a scoped test context.
+  wrong:
+    a: assertRaises checks exceptions and does not capture logging records.
+    b: Replacing logging changes the behavior being tested and makes capture less controlled.
+    c: Permanent root configuration can leak into other tests and captures more than the target behavior.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - assertLogs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

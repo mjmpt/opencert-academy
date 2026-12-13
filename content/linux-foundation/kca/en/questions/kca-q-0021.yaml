@@ -1,0 +1,47 @@
+id: kca-q-0021
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An image verification test fails because the registry certificate is untrusted. A developer proposes enabling
+  Kyverno's allowInsecureRegistry flag on the production admission controller to restore deployments.
+question: What is the safest administration decision?
+options:
+- id: a
+  text: Enable the flag permanently because image verification treats TLS as optional metadata.
+- id: b
+  text: Set the flag on all controllers and rely on network isolation to replace certificate checks.
+- id: c
+  text: Disable the admission controller while leaving the insecure registry flag unchanged.
+- id: d
+  text: Keep verification enabled and repair registry trust or connectivity, using insecure behavior only in isolated
+    testing.
+answer:
+- d
+explanation:
+  correct: The documented setting bypasses certificate checks and is intended only for testing. Production should
+    retain verification and resolve the trust failure.
+  wrong:
+    a: Image verification depends on trustworthy signature and registry interactions. The setting is not documented
+      as safe for production.
+    b: Network isolation does not restore certificate validation or authenticate the registry endpoint.
+    c: Disabling admission removes enforcement and does not repair the registry certificate problem.
+sources:
+- url: https://kyverno.io/docs/installation/customization/
+  title: Configuring Kyverno (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Allows Kyverno to work with insecure registries
+  - Not to be used in production situations.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

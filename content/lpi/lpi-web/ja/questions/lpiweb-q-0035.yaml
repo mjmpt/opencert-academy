@@ -1,0 +1,20 @@
+id: lpiweb-q-0035
+exam: lpi-web
+lang: ja
+scenario: 予約フォームでは、ユーザーがブラウザーの基本フォントサイズを変更したときに大きさが変わるテキストが必要です。インラインラベルはルートのテキストサイズに合わせ、段落の行間は各行のフォントサイズに比例させたいと考えています。
+question: これらの要件に最も合う宣言の組み合わせはどれですか？
+options:
+- id: a
+  text: '`font-size: 16px; line-height: 24px`'
+- id: b
+  text: '`font-size: 2vw; line-height: 24px`'
+- id: c
+  text: '`font-size: 1rem; line-height: 1.5`'
+- id: d
+  text: '`font-size: 1px; line-height: 150px`'
+explanation:
+  correct: rem の値はルート要素のフォントサイズを基準とします。単位なしの line-height は要素のフォントサイズを基準とする倍率として働き、行間を比例した大きさに保ちます。
+  wrong:
+    a: 固定のピクセル値では、ルートのテキストサイズや現在のフォントサイズとの指定された関係を表せません。
+    b: ビューポート幅は求められているテキストの拡大縮小の基準ではなく、固定の行の高さも比例しません。
+    d: 1ピクセルのテキストサイズは求められているラベルには使えず、固定の行の高さは過剰な空白を生みます。

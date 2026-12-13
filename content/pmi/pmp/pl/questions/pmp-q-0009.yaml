@@ -1,0 +1,17 @@
+id: pmp-q-0009
+exam: pmp
+lang: pl
+scenario: "Dwaj inżynierowie spierają się o podejście projektowe podczas każdego codziennego spotkania. Kierownik nie interweniuje, aby zespół mógł samoorganizować pracę, ale terminy są przekraczane, a kłótnia powtarza się każdego dnia."
+question: "Co powinien zrobić kierownik projektu?"
+options:
+  - { id: a, text: "Ustalić źródło konfliktu, przeanalizować jego kontekst i wdrożyć uzgodnioną strategię rozwiązania" }
+  - { id: b, text: "Usunąć jednego z inżynierów z zespołu" }
+  - { id: c, text: "Natychmiast przekazać sprawę sponsorowi" }
+  - { id: d, text: "Dłużej poczekać. Samoorganizacja rozwiązuje każdy konflikt" }
+explanation:
+  correct: "Zarządzanie konfliktami zaczyna się od ustalenia ich źródeł i analizy kontekstu, a następnie wdrożenia uzgodnionego rozwiązania. Unikanie problemu pozwala mu zakłócać realizację projektu."
+  wrong:
+    b: "Usunięcie osoby przed diagnozą oznacza ukaranie za objaw i może wyeliminować właściwe rozwiązanie."
+    c: "Natychmiastowa eskalacja pomija rozwiązanie na poziomie projektu, którego wymaga to zadanie."
+    d: "Samoorganizacja nadal wymaga aktywnego zarządzania konfliktem, gdy terminy są przekraczane."
+---

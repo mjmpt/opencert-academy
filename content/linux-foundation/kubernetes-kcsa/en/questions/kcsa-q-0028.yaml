@@ -1,0 +1,47 @@
+id: kcsa-q-0028
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A security review finds that worker-node kubelet HTTPS endpoints can be
+  reached from a user workstation subnet. The cluster API uses RBAC, but the kubelet
+  endpoints have not been separately reviewed.
+question: Which action most directly reduces the endpoint's reachable attack surface?
+options:
+- id: a
+  text: Restrict the kubelet port to trusted control-plane and monitoring sources.
+- id: b
+  text: Expose the endpoint through a public load balancer for consistent access.
+- id: c
+  text: Increase the kubelet's image garbage collection threshold.
+- id: d
+  text: Add a PodDisruptionBudget for every workload on the affected nodes.
+answer:
+- a
+explanation:
+  correct: Network restrictions limit which clients can reach the kubelet endpoint
+    and are a direct exposure control.
+  wrong:
+    d: A disruption budget governs voluntary workload disruption, not access to a
+      node API.
+    c: Image garbage collection manages node storage pressure and does not restrict
+      network reachability.
+    b: Public exposure expands the reachable surface rather than reducing it.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/security-checklist/
+  title: Security Checklist
+  checked: '2026-12-13'
+  expect:
+  - The kubelet API access should be restricted and not exposed publicly
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: ghf-q-0022
+exam: github-foundations
+lang: es
+scenario: Un visitante de un repositorio necesita comprender el propósito del proyecto y encontrar los pasos iniciales de
+  configuración.
+question: ¿Qué archivo debería ofrecer esta orientación inicial?
+options:
+- id: a
+  text: CODEOWNERS
+- id: b
+  text: SECURITY.md
+- id: c
+  text: README.md
+- id: d
+  text: LICENSE
+explanation:
+  correct: El README presenta el proyecto y suele incluir información para empezar. CODEOWNERS identifica a los responsables
+    de la revisión, SECURITY.md explica cómo informar sobre vulnerabilidades y LICENSE comunica las condiciones de reutilización.
+  wrong:
+    a: CODEOWNERS identifica a los responsables de revisar determinadas rutas; no es la presentación del proyecto dirigida
+      a los visitantes.
+    b: SECURITY.md describe cómo informar sobre vulnerabilidades, no el propósito general ni la configuración.
+    d: LICENSE establece las condiciones de reutilización, no ofrece una descripción general del proyecto ni los pasos iniciales
+      de configuración.

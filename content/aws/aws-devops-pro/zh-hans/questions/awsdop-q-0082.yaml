@@ -1,0 +1,20 @@
+id: awsdop-q-0082
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 响应人员发现应用程序错误增加，并想确定某个部署角色是否在不久前更改了网络规则。
+question: 哪种来源最适合用于识别受支持的 API 活动和调用方上下文？
+options:
+- id: a
+  text: Route 53 运行状况检查，因为它可以识别 IAM 主体。
+- id: b
+  text: CloudTrail 事件历史记录，或针对相关 API 活动配置的跟踪。
+- id: c
+  text: SNS 投递状态日志，因为它包含所有服务更改。
+- id: d
+  text: 仅使用 AWS Health，因为它会记录每个账户 API 请求。
+explanation:
+  correct: CloudTrail 会记录受支持的 AWS API 活动，并包含调用方和事件上下文，有助于审计调查。
+  wrong:
+    a: Route 53 运行状况检查用于测试端点运行状况，不会识别 API 调用方。
+    c: SNS 投递状态涉及消息投递，而不是一般的账户更改。
+    d: AWS Health 会报告服务事件和账户通知，而不是完整的 API 活动记录。

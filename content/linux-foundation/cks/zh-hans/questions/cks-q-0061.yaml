@@ -1,0 +1,20 @@
+id: cks-q-0061
+exam: cks
+lang: zh-hans
+scenario: 一个发布流水线使用 Trivy 扫描 Kubernetes YAML，但审核人员发现，该任务运行 `trivy fs` 时没有选择错误配置检查。
+question: 要为 filesystem 目标启用该扫描器类别，应进行哪项更改？
+options:
+- id: a
+  text: 将目标替换为 Kubernetes 审计策略。
+- id: b
+  text: 将 `--scanners misconfig` 添加到 `trivy fs` 命令中。
+- id: c
+  text: 为扫描器的容器添加 Pod Security 标签。
+- id: d
+  text: 仅在将文件应用到生产环境后运行扫描。
+explanation:
+  correct: Trivy 文档说明，filesystem 扫描需要通过扫描器选择启用错误配置检测。
+  wrong:
+    a: 审计策略会记录选定的 API 活动，但不会启用静态文件分析。
+    c: 命名空间标签会影响 Pod Security Admission，而不会影响 Trivy 运行哪些扫描器。
+    d: filesystem 扫描无需应用文件，而这样做会增加变更风险。

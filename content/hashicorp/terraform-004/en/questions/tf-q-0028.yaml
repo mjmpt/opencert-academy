@@ -1,0 +1,49 @@
+id: tf-q-0028
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A contributor runs `terraform validate` before asking for a plan review.
+question: What does `terraform validate` primarily check?
+options:
+- id: a
+  text: Remote resource drift and replacement risk.
+- id: b
+  text: Configuration syntax and internal consistency in the initialized directory.
+- id: c
+  text: Application health after deployment.
+- id: d
+  text: Whether the caller has cloud permissions to create every object.
+answer:
+- b
+explanation:
+  correct: terraform validate checks syntax and internal consistency after initialization, not remote drift or runtime
+    health.
+  wrong:
+    a: A plan, not validation, refreshes remote objects and calculates proposed changes.
+    c: Terraform validation does not deploy the application or run its health checks.
+    d: Validation does not authenticate to cloud APIs or prove that the caller can create resources.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/validate
+  title: terraform validate command reference
+  checked: '2026-12-12'
+  expect:
+  - syntactically valid and internally consistent
+  - terraform validate command
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Overview of the core Terraform workflow
+  checked: '2026-12-12'
+  expect:
+  - core Terraform workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

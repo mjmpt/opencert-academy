@@ -1,0 +1,43 @@
+id: tf-q-0082
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-6b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment reports that another operation holds the state lock. The CI job shown in the lock metadata
+  is still running.
+question: What should the engineer do?
+options:
+- id: a
+  text: Retry apply with `-lock=false`.
+- id: b
+  text: Remove the state lock so the engineer can finish first.
+- id: c
+  text: Wait for the owning operation to finish, then inspect its result before planning again.
+- id: d
+  text: Delete the lock record while the job continues.
+answer:
+- c
+explanation:
+  correct: The lock is protecting a potentially active writer; wait and review its completion.
+  wrong:
+    a: Disabling locking removes the safeguard during contention.
+    b: Removing an active lock can allow concurrent state writes.
+    d: Deleting lock data by hand risks the same race.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state/locking
+  title: State Locking
+  checked: '2026-12-12'
+  expect:
+  - State locking happens automatically on all operations that could write state.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

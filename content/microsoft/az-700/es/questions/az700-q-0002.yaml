@@ -1,0 +1,23 @@
+id: az700-q-0002
+exam: az-700
+lang: es
+scenario: Un equipo dimensiona una subred IPv4 para un conjunto fijo de recursos de Azure. El prefijo de la subred
+  es /27 y no se aplica ningún tamaño mínimo específico del servicio.
+question: ¿Cuántas direcciones se pueden asignar después de las reservas de subred de Azure?
+options:
+- id: a
+  text: 32 direcciones
+- id: b
+  text: 27 direcciones
+- id: c
+  text: 29 direcciones
+- id: d
+  text: 27 direcciones más la primera y la última dirección
+explanation:
+  correct: Una subred /27 contiene 32 direcciones IPv4. Azure reserva cinco direcciones en cada subred, por lo que
+    quedan 27 direcciones asignables.
+  wrong:
+    a: Este es el tamaño total de una /27 antes de excluir las cinco direcciones reservadas por Azure.
+    c: Restar solo tres direcciones reservadas da una capacidad utilizable incorrecta.
+    d: La primera y la última dirección forman parte de las cinco direcciones reservadas por Azure y no se pueden
+      asignar a recursos.

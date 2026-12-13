@@ -1,0 +1,48 @@
+id: ghactions-q-0103
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A pull request title is checked by a Bash step. The workflow currently inserts `github.event.pull_request.title`
+  directly into the `run` script, and maintainers want the value treated as input data.
+question: Which change best removes the title from generated shell source?
+options:
+- id: a
+  text: Set an environment variable from the expression, then read the quoted variable in fixed script text.
+- id: b
+  text: Put the expression in the script inside single quotes and leave the rest of the command unchanged.
+- id: c
+  text: Base64-encode the expression inside the same run command and decode it before validation.
+- id: d
+  text: Add a comment warning contributors not to include shell punctuation in titles.
+answer:
+- a
+explanation:
+  correct: Passing the value through `env` keeps it out of the script text constructed before shell parsing. The
+    script can then validate it as data.
+  wrong:
+    b: Expression expansion occurs before the shell sees the script, so quoting the expression in that script does
+      not reliably prevent source injection.
+    c: Encoding within the already interpolated script does not remove the unsafe expansion point. A separate data
+      channel is needed.
+    d: Contributors control pull request titles, and a comment does not enforce safe handling or constrain crafted
+      input.
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use an intermediate environment variable
+  - doesn't interact with the script generation process
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

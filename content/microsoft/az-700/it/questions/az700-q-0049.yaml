@@ -1,0 +1,24 @@
+id: az700-q-0049
+exam: az-700
+lang: it
+scenario: Una subnet usa un endpoint di servizio Microsoft.Storage. L’applicazione deve raggiungere due account
+  di archiviazione approvati e bloccare tutti gli altri.
+question: Quale controllo deve limitare la subnet a quegli account specifici?
+options:
+- id: a
+  text: Aggiungere un endpoint privato per ogni account e mantenere tutto il traffico diretto al nome host pubblico.
+- id: b
+  text: Disabilitare il firewall di Archiviazione affinché l’endpoint di servizio possa instradare il traffico.
+- id: c
+  text: Aggiungere una regola NSG che consente il tag di servizio Archiviazione regionale.
+- id: d
+  text: Associare una policy degli endpoint di servizio che elenca gli ID risorsa di Archiviazione approvati.
+explanation:
+  correct: Una policy degli endpoint di servizio può limitare il traffico in uscita della subnet a risorse di Archiviazione
+    di Azure specificate. Un endpoint di servizio da solo non definisce un elenco di account consentiti.
+  wrong:
+    a: Gli endpoint privati forniscono indirizzamento privato, ma questa scelta non crea l’elenco consentito richiesto
+      dalla policy degli endpoint di servizio.
+    b: Disabilitare il firewall rimuove un controllo sulla destinazione invece di restringere l’accesso.
+    c: Un tag di servizio regionale identifica un intervallo di indirizzi del servizio ampio, non i due account
+      specificati.

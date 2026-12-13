@@ -1,0 +1,28 @@
+id: awsscs-q-0010
+exam: aws-security-specialty
+lang: es
+scenario: Un equipo de operaciones de seguridad necesita búsquedas interactivas en los registros recientes de los servicios
+  y un archivo duradero para investigaciones posteriores. Los equipos quieren evitar conceder acceso amplio a los registros
+  sin procesar.
+question: ¿Qué diseño separa mejor estas necesidades?
+options:
+- id: a
+  text: Conserve todos los registros únicamente en valores de métricas de CloudWatch y elimine los eventos de registro de
+    origen después de generar alertas.
+- id: b
+  text: Use CloudWatch Logs para las búsquedas operativas configuradas y conserve los registros sin procesar seleccionados
+    en un archivo controlado de S3.
+- id: c
+  text: Almacene todos los registros únicamente en un archivo de una instancia de EC2 y comparta su clave SSH con los investigadores.
+- id: d
+  text: Envíe todos los registros a un tema de SNS y use el historial de notificaciones como archivo consultable a largo plazo.
+explanation:
+  correct: CloudWatch Logs permite la búsqueda y el análisis centralizados, mientras que S3 puede almacenar un archivo duradero
+    con acceso gobernado por separado.
+  wrong:
+    a: Las métricas resumen patrones seleccionados y no pueden conservar el contexto original de los eventos necesario para
+      investigaciones posteriores.
+    c: Una sola instancia crea una dependencia evitable de disponibilidad y control de acceso, y no ofrece la búsqueda de
+      registros administrada descrita.
+    d: SNS distribuye notificaciones. No es un archivo de registros ni un motor de consultas para registros de eventos sin
+      procesar.

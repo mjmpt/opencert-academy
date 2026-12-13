@@ -1,0 +1,43 @@
+id: jsec-q-0049
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Two SRX firewalls at separate sites receive matching threat events. The organization wants each site to
+  use the consolidated indicator set.
+question: Which role does ATP Cloud provide in adaptive threat profiling?
+options:
+- id: a
+  text: It replaces the SRX security policy with a cloud-only firewall
+- id: b
+  text: It removes the need to enroll firewalls or configure SecIntel
+- id: c
+  text: It aggregates feed entries and shares deduplicated results with enrolled SRX devices
+- id: d
+  text: It assigns fixed IP addresses to endpoints based on device type
+answer:
+- c
+explanation:
+  correct: ATP Cloud aggregates profiling feeds from SRX devices and redistributes deduplicated results at intervals.
+  wrong:
+    a: Enforcement remains a function of SRX security policy using the feed.
+    b: Juniper's deployment procedure assumes the firewall is enrolled and validates SecIntel feed configuration.
+    d: Adaptive profiling feeds carry selected indicators; they do not assign endpoint addresses.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/topics/concept/adaptive-threat-profiling-overview-and-deployment.html
+  title: Adaptive Threat Profiling Overview and Configuration
+  checked: '2026-12-13'
+  expect:
+  - feed-aggregator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

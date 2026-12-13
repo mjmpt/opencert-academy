@@ -1,0 +1,44 @@
+id: cnpa-q-0028
+exam: cnpa
+objective_ids:
+- cnpa-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A payment service metric shows increased errors, and a sampled trace points to one failing span. The operator
+  needs the component's specific failure reason.
+question: Which evidence should the operator correlate with that span to find the reported error detail?
+options:
+- id: a
+  text: A service-wide request counter without labels
+- id: b
+  text: A structured log record carrying the trace identifier
+- id: c
+  text: A deployment timestamp from a different region
+- id: d
+  text: A new metric series for every individual user
+answer:
+- b
+explanation:
+  correct: A log with the trace identifier can provide the component's detailed message and correlate it to the
+    failing operation.
+  wrong:
+    a: An aggregate counter can show error volume but not the detailed reason for this span.
+    c: A deployment timestamp may help establish context only when it matches the affected service and region.
+    d: Per-user metric dimensions create excessive cardinality and still do not provide the detailed error record.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/logs/
+  title: OpenTelemetry logs
+  checked: '2026-12-13'
+  expect:
+  - correlate logs with other signals
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

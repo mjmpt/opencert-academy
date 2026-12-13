@@ -1,0 +1,44 @@
+id: vaultadv-q-0056
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-6a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A batch-token client reaches its configured expiry during a long maintenance job. The client currently
+  expects to renew its existing token.
+question: What change best fits the batch-token lifecycle?
+options:
+- id: a
+  text: Copy a root token into the job to permit renewal.
+- id: b
+  text: Parse the token string and extend its embedded expiry field.
+- id: c
+  text: Reauthenticate through the approved auth method and obtain a new credential.
+- id: d
+  text: Change the audit device so the existing token becomes renewable.
+answer:
+- c
+explanation:
+  correct: Batch tokens do not offer the same renewal lifecycle as service tokens, so the client should authenticate
+    again when it needs a new credential.
+  wrong:
+    a: Root tokens are inappropriate workload credentials and do not solve the lifecycle design safely.
+    b: Token values are opaque, and clients must not manipulate their internal structure.
+    d: Audit-device configuration does not change token type capabilities.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/tokens
+  title: Tokens
+  checked: '2026-12-13'
+  expect:
+  - Batch tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

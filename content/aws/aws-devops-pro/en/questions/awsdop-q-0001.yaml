@@ -1,0 +1,44 @@
+id: awsdop-q-0001
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The mobile team merges a reviewed change, but its release record identifies only the moving branch name.
+  The release manager needs evidence that ties the resulting build to the exact source used.
+question: Which value should the release record capture?
+options:
+- id: a
+  text: The repository display name shown in the console
+- id: b
+  text: The pipeline stage label used for approval
+- id: c
+  text: The name of the production deployment group
+- id: d
+  text: The commit identifier captured by the source action
+answer:
+- d
+explanation:
+  correct: A commit identifier makes the release traceable to a specific source revision. A branch name can point
+    to different commits over time.
+  wrong:
+    a: The repository name identifies a location, not the content revision.
+    b: A stage label describes pipeline structure and does not identify a source revision.
+    c: The deployment group names a target, not the source input.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - Using version control to integrate pipelines with application environments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

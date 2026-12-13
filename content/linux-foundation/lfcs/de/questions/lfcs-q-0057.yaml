@@ -1,0 +1,24 @@
+id: lfcs-q-0057
+exam: lfcs
+lang: de
+scenario: Ein ext4-Volume ist im Lese-Schreib-Modus eingehängt, und die Anwendung meldet sporadische E/A-Fehler.
+  Die Einsatzleitung hat ein Wartungsfenster im Offline-Modus für eine Konsistenzprüfung genehmigt.
+question: Was sollte der Administrator tun, bevor er eine herkömmliche Reparatur mit e2fsck auf dem Volume ausführt?
+options:
+- id: a
+  text: Hängen Sie es im Lese-Schreib-Modus erneut ein, damit e2fsck aktuelle Anwendungsschreibvorgänge prüfen kann.
+- id: b
+  text: Führen Sie e2fsck im eingehängten Zustand aus und hängen Sie es nur bei auftretenden Fehlern erneut ein.
+- id: c
+  text: Ersetzen Sie e2fsck durch fsck.nfs, da die Fehler sporadisch auftreten.
+- id: d
+  text: Hängen Sie es aus und überprüfen Sie vor der Prüfung das Zielgerät.
+explanation:
+  correct: Die ext4-Prüfung sollte auf dem überprüften, ausgehängten Dateisystem ausgeführt werden, da die Prüfung
+    eines eingehängten Dateisystems im Allgemeinen unsicher ist und ungültige Ergebnisse liefert.
+  wrong:
+    a: Lese-Schreib-Aktivitäten ändern Metadaten während der Prüfung und erhöhen das Risiko, statt sichere Prüfbedingungen
+      zu schaffen.
+    b: Die Dokumentation von e2fsck warnt davor, dass Ergebnisse bei eingehängten Dateisystemen ungültig sind, und
+      empfiehlt im Allgemeinen, das Programm nicht auf eingehängten Dateisystemen auszuführen.
+    c: Die NFS-Prüfung betrifft ein Netzwerkdateisystem und ist auf ein lokales ext4-Blockgerät nicht anwendbar.

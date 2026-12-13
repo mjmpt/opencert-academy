@@ -1,0 +1,44 @@
+id: gdp-q-0042
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A finance team transforms BigQuery tables through four dependent SQL models. The lead wants the dependency
+  order, tests, and production workflow maintained with the SQL transformations.
+question: Which design choice best addresses that requirement?
+options:
+- id: a
+  text: Store the SQL files in Cloud Storage and rely on object names to enforce execution order.
+- id: b
+  text: Manage the SQL actions as a Dataform workflow and keep the transformation dependencies explicit.
+- id: c
+  text: Publish each intermediate table manually and remove dependency information from the workflow.
+- id: d
+  text: Use Pub/Sub as a SQL compiler and table dependency manager.
+answer:
+- b
+explanation:
+  correct: Dataform manages SQL transformation workflows in BigQuery and can represent dependencies between data
+    assets.
+  wrong:
+    a: Object names do not enforce SQL execution dependencies or provide a transformation workflow.
+    c: Manual sequencing loses repeatability and the explicit dependency management requested.
+    d: Pub/Sub is a messaging service, not a SQL compiler or dependency manager.
+sources:
+- url: https://cloud.google.com/dataform/docs/quickstart-create-workflow
+  title: Create and run a Dataform workflow (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - create and run a Dataform workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

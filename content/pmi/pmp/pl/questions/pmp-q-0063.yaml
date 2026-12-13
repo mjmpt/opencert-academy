@@ -1,0 +1,16 @@
+id: pmp-q-0063
+exam: pmp
+lang: pl
+scenario: "Projekt przekazuje te same cotygodniowe wiadomości e-mail o statusie czterdziestu interesariuszom. Kierownicy skarżą się, że nie mogą znaleźć decyzji, a członkowie zespołu, że toną w nadmiarze informacji."
+question: "Jakie działanie najlepiej zaplanowałoby komunikację i nią zarządzało?"
+options:
+  - { id: a, text: "Pozwolić każdemu zespołowi samodzielnie wybierać kanały bez koordynacji" }
+  - { id: b, text: "Wysyłać wszystkim częstsze wiadomości e-mail" }
+  - { id: c, text: "Określić strategię komunikacji według potrzeb odbiorców, wspierać przejrzystość i współpracę oraz ustanowić mechanizmy zbierania informacji zwrotnych" }
+  - { id: d, text: "Zrezygnować z komunikacji pisemnej i polegać na spotkaniach" }
+explanation:
+  correct: "Planowanie komunikacji i zarządzanie nią zaczyna się od strategii dostosowanej do odbiorców, która zapewnia przejrzystość, współpracę i mechanizmy zbierania informacji zwrotnych, zamiast jednolitego przekazu do wszystkich."
+  wrong:
+    a: "Nieskoordynowane kanały rozbijają wspólny obraz projektu."
+    b: "Większa liczba wiadomości do wszystkich nasila problem nadmiaru informacji."
+    d: "Same spotkania nie zapewniają dokumentacji ani odpowiedniego zasięgu."

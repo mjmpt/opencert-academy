@@ -1,0 +1,48 @@
+id: cks-q-0016
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retail platform's support group must inspect Pods and their logs in the `checkout` namespace. The security
+  review says members must not change workloads or read credentials.
+question: Which RBAC design best grants the required diagnostic access while keeping the grant within `checkout`?
+options:
+- id: a
+  text: Bind the built-in `cluster-admin` ClusterRole to the support group with a ClusterRoleBinding.
+- id: b
+  text: Create a ClusterRole with `get`, `list`, and `watch` on Pods and `get` on `pods/log`, then reference it
+    from a RoleBinding in `checkout`.
+- id: c
+  text: Create a Role with wildcard resources and verbs, then bind it to the support group in `checkout`.
+- id: d
+  text: Create a ClusterRole with read access to Pods and Secrets, then use a ClusterRoleBinding for the support
+    group.
+answer:
+- b
+explanation:
+  correct: A RoleBinding confines a referenced ClusterRole's namespaced permissions to its namespace. Explicit read
+    verbs cover Pod inspection, while the separate `pods/log` resource covers log access.
+  wrong:
+    a: '`cluster-admin` through a ClusterRoleBinding grants broad cluster authority, far beyond support diagnostics.'
+    c: Wildcards include unnecessary permissions and can cover resources beyond the stated workflow. A namespace
+      binding limits reach but does not make the rule least privilege.
+    d: The ClusterRoleBinding makes the namespaced permissions apply across namespaces, and Secret read access is
+      outside the approved task.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: RoleBinding scope
+  checked: '2026-12-13'
+  expect:
+  - A RoleBinding grants permissions within a specific namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

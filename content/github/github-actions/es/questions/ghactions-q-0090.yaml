@@ -1,0 +1,26 @@
+id: ghactions-q-0090
+exam: github-actions
+lang: es
+scenario: Cuarenta trabajos necesitan repetidamente las mismas bibliotecas y certificados de sistema aprobados. La configuración
+  es lenta y el equipo de la plataforma puede mantener una imagen de máquina con parches.
+question: ¿Qué opción satisface la necesidad de una imagen de máquina virtual hospedada y preconfigurada?
+options:
+- id: a
+  text: Use un artefacto del trabajo como imagen de disco base para cada ejecutor hospedado.
+- id: b
+  text: Incluya el paquete de certificados en la política de acceso a repositorios del grupo de ejecutores.
+- id: c
+  text: Agregue todas las bibliotecas de sistema como etiquetas `runs-on` y confíe en que la coincidencia de etiquetas las
+    instale.
+- id: d
+  text: Evalúe una imagen personalizada hospedada en GitHub en un ejecutor más grande y gestione su ciclo de vida de versiones.
+explanation:
+  correct: Las imágenes personalizadas proporcionan entornos de máquina virtual preconfigurados, son compatibles con ejecutores
+    más grandes y requieren una gestión de versiones y mantenimiento de imágenes.
+  wrong:
+    a: Los artefactos del flujo de trabajo almacenan y transfieren archivos. No se convierten en la imagen de máquina virtual
+      usada para aprovisionar un ejecutor hospedado.
+    b: Las políticas de acceso a repositorios determinan qué repositorios pueden usar un grupo de ejecutores. No instalan
+      certificados de sistema.
+    c: Las etiquetas describen características del ejecutor para la programación. No aprovisionan paquetes ni modifican el
+      sistema de archivos del ejecutor.

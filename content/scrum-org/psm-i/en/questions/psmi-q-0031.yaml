@@ -1,0 +1,42 @@
+id: psmi-q-0031
+exam: psm-i
+objective_ids:
+- psmi-framework-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: New information shows the Sprint Goal is no longer valuable.
+question: Who has authority to cancel the Sprint?
+options:
+- id: a
+  text: The Scrum Master
+- id: b
+  text: Any stakeholder attending the Review
+- id: c
+  text: The Developers by majority vote
+- id: d
+  text: The Product Owner
+answer:
+- d
+explanation:
+  correct: Only the Product Owner has authority to cancel a Sprint, if the Sprint Goal becomes obsolete.
+  wrong:
+    a: The Scrum Master cannot cancel a Sprint.
+    b: Stakeholders may provide input but have no authority to cancel the Sprint.
+    c: Developers cannot cancel a Sprint by vote.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Only the Product Owner has the authority to cancel the Sprint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

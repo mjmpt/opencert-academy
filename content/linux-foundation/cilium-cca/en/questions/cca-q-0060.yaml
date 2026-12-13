@@ -1,0 +1,45 @@
+id: cca-q-0060
+exam: cilium-cca
+objective_ids:
+- cilium-cca-ebpf-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team enables HTTP-aware policy visibility for a service and wants to explain how its telemetry is produced.
+  They must avoid claiming that a policy object alone represents packets observed in the cluster.
+question: Which statement best describes the relationship between Cilium, eBPF, and Hubble?
+options:
+- id: a
+  text: Hubble is a packet policy language that installs application rules in containers
+- id: b
+  text: eBPF stores all application logs, while Cilium only displays them
+- id: c
+  text: Hubble is built on Cilium and eBPF to provide networking and security observability
+- id: d
+  text: Cilium runs only in user space, and Hubble forwards packets to it for every decision
+answer:
+- c
+explanation:
+  correct: Hubble is an observability platform built on Cilium and eBPF, providing visibility into service communication
+    and network behavior.
+  wrong:
+    a: Hubble provides observability; it is not the policy language or an application container rule installer.
+    b: eBPF does not collect all application logs; Hubble focuses on networking and security flow visibility.
+    d: Cilium uses kernel datapath programs, and Hubble does not proxy every packet through a user-space decision
+      loop.
+sources:
+- url: https://docs.cilium.io/en/stable/overview/intro/
+  title: Introduction to Cilium & Hubble (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - Hubble is a fully distributed networking and security observability platform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

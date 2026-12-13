@@ -1,0 +1,25 @@
+id: az700-q-0015
+exam: az-700
+lang: de
+scenario: Ein internetzugänglicher Dienst wird auf öffentlichen IP-Ressourcen in einem VNet gehostet. Das Sicherheitsteam
+  verlangt Schutz auf Netzwerkebene vor verteilten Denial-of-Service-Angriffen.
+question: Welche Maßnahme erfüllt die genannte Verfügbarkeitsanforderung?
+options:
+- id: a
+  text: Eine WAF-Richtlinie aktivieren und deren HTTP-Regelsatz als DDoS-Abwehr auf Netzwerkebene behandeln.
+- id: b
+  text: DDoS Network Protection für das VNet konfigurieren und sicherstellen, dass die öffentlichen Ressourcen zum
+    Schutzumfang gehören.
+- id: c
+  text: Eine NSG-Verweigerungsregel für sämtlichen eingehenden Datenverkehr von unbekannten Quelladressen hinzufügen.
+- id: d
+  text: Eine private DNS-Zone erstellen und mit dem VNet verknüpfen, das den öffentlichen Dienst enthält.
+explanation:
+  correct: DDoS Network Protection ist die Azure-Steuerung für DDoS-Schutz auf Netzwerkebene für berechtigte öffentliche
+    Ressourcen im zugeordneten VNet-Umfang.
+  wrong:
+    a: Eine WAF schützt HTTP-Datenverkehr auf Anwendungsebene und ist vom DDoS-Schutz auf Netzwerkebene zu unterscheiden.
+    c: Eine pauschale Verweigerungsregel für Quelladressen entspricht keinem verwalteten DDoS-Schutz und kann legitime
+      Benutzer blockieren.
+    d: Private DNS unterstützt die private Namensauflösung und wehrt keine volumetrischen Angriffe auf öffentliche
+      Endpunkte ab.

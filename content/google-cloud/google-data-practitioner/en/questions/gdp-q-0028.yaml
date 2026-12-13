@@ -1,0 +1,45 @@
+id: gdp-q-0028
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A developer renames a revenue measure in LookML to Paid Revenue. LookML validation passes, but the finance
+  team suspects the report still counts unpaid invoices.
+question: What additional check best establishes that the new report represents paid revenue correctly?
+options:
+- id: a
+  text: Rename the Explore to Paid Revenue
+- id: b
+  text: Give the developer broader production permissions
+- id: c
+  text: Run a representative query and reconcile its result against an authoritative source calculation
+- id: d
+  text: Assume the label filters unpaid rows automatically
+answer:
+- c
+explanation:
+  correct: Validation helps detect LookML errors but does not prove business semantics. Query representative data
+    and reconcile totals after verifying the source definition. A label does not change filtering, Explore naming
+    is cosmetic, and extra permissions add no evidence.
+  wrong:
+    a: Renaming an Explore changes a query entry point label, not which invoice rows count as paid revenue.
+    b: Broader production permissions do not provide evidence that the metric is correct.
+    d: A label changes display text only. It does not add a filter or alter the underlying calculation.
+sources:
+- url: https://docs.cloud.google.com/looker/docs/lookml-terms-and-concepts?hl=en
+  title: LookML terms and concepts
+  checked: '2026-12-13'
+  expect:
+  - measure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

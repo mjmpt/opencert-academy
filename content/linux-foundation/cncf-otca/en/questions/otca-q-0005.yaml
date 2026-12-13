@@ -1,0 +1,43 @@
+id: otca-q-0005
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team sees each service use a different key for the logical service identity and wants a shared
+  dashboard grouping.
+question: Which resource attribute should the team standardize on for the logical service name?
+options:
+- id: a
+  text: instrumentation.scope.name
+- id: b
+  text: telemetry.sdk.name
+- id: c
+  text: http.route
+- id: d
+  text: service.name
+answer:
+- d
+explanation:
+  correct: service.name represents the service identity on the resource, which describes the telemetry producer.
+  wrong:
+    a: Instrumentation scope identifies the emitting library or component, not the service resource.
+    b: telemetry.sdk.name identifies the telemetry SDK, not the application service.
+    c: http.route describes an HTTP operation route, not the producing service.
+sources:
+- url: https://opentelemetry.io/docs/specs/semconv/resource/
+  title: Resource semantic conventions (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - service.name
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

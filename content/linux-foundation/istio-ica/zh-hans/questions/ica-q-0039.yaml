@@ -1,0 +1,20 @@
+id: ica-q-0039
+exam: istio-ica
+lang: zh-hans
+scenario: 合规审查要求发往 tax.example.org 的出站请求通过专用 Istio 出口网关离开。ServiceEntry 已登记该主机，但网关指标没有请求，而应用调用成功。
+question: 管理员接下来应检查什么？
+options:
+- id: a
+  text: 路由配置是否为 tax 主机选择出口网关并将流量继续转发。
+- id: b
+  text: ServiceEntry 是否与每个目标 Pod 都位于同一命名空间。
+- id: c
+  text: tax 主机名背后的每个公共 IP 是否都有对应的 WorkloadEntry 对象。
+- id: d
+  text: ServiceEntry 是否将网关部署更改为 Kubernetes Ingress 资源。
+explanation:
+  correct: 登记主机并不意味着请求会经由网关路由。路由必须选择网关，并提供通往外部目标的后续路径。
+  wrong:
+    b: 命名空间可见性可能影响配置范围，但调用正常且主机已登记，因此当网关指标仍为空时，应首先检查是否缺少网关路由。
+    c: 由 DNS 托管的公共服务通常不需要将每个不断变化的公共地址都表示为 WorkloadEntry。
+    d: ServiceEntry 和 Kubernetes Ingress 是不同的资源。登记操作不会转换或安装 Ingress 资源。

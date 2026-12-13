@@ -1,0 +1,45 @@
+id: vault-q-0107
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8c
+type: single
+difficulty_target: medium
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/seal
+  title: Seal/Unseal | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - Shamir's Secret Sharing to split the key into shares
+  - Vault requires a certain threshold of shares to reconstruct the unseal key
+  - operators add shares one at a time in any order
+  - initializing operations with auto unseal yields recovery keys
+origin: ai-draft
+lang: en
+scenario: A platform team uses an external key service for Vault auto-unseal. During an incident, an operator finds recovery keys in the sealed-envelope inventory and proposes entering one as a Shamir share.
+question: What should the incident lead clarify first?
+options:
+- id: a
+  text: Recovery keys replace the external key service during routine auto-unseal.
+- id: b
+  text: Recovery keys should be converted into tokens before Vault starts.
+- id: c
+  text: Auto-unseal still depends on the configured external mechanism, while recovery keys serve recovery operations.
+- id: d
+  text: The team must reinitialize Vault to change from auto-unseal to Shamir.
+answer:
+- c
+explanation:
+  correct: Auto-unseal uses the configured external mechanism for routine unsealing; recovery keys have a different role.
+  wrong:
+    a: The documented roles are different. A recovery key does not replace the configured auto-unseal mechanism.
+    b: Vault recovery keys are not Vault tokens.
+    d: Reinitialization is not an incident workaround and risks existing state.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,25 @@
+id: lfcs-q-0002
+exam: lfcs
+lang: de
+scenario: Für einen kontrollierten Test ist während eines Wartungsfensters eine vorübergehende Anpassung eines Kernelparameters
+  erforderlich. Der Administrator muss den Wert jetzt bestätigen, ohne die dauerhafte Konfiguration zu bearbeiten.
+question: Welcher Befehl schreibt den Hostnamen zur Laufzeit und eignet sich anschließend zum Auslesen des Werts?
+options:
+- id: a
+  text: sysctl -w kernel.hostname=maintenance-node, dann sysctl kernel.hostname ausführen.
+- id: b
+  text: systemctl reload sysctl.service, dann die Unit-Beschreibung prüfen.
+- id: c
+  text: grubby --update-kernel=ALL --args=kernel.example_limit=32, dann /etc/default/grub lesen.
+- id: d
+  text: touch /etc/sysctl.d/90-test.conf, dann davon ausgehen, dass der Kernel die Einstellung akzeptiert hat.
+explanation:
+  correct: sysctl -w schreibt den Hostnamen-Steuerwert zur Laufzeit. Ein anschließendes Auslesen mit sysctl gibt
+    den aktiven Wert aus, ohne die dauerhafte Konfiguration zu bearbeiten.
+  wrong:
+    b: Das Prüfen einer Dienstbeschreibung belegt nicht, dass ein bestimmter Laufzeitschlüssel auf den angeforderten
+      Wert geändert wurde.
+    c: Das Bearbeiten des Bootloaders ändert eine künftige Startkonfiguration und ist für einen reinen Laufzeittest
+      nicht relevant.
+    d: Das Erstellen einer leeren Datei ändert keinen Kernelwert, und das Vorhandensein der Datei belegt nicht,
+      dass ein Schlüssel akzeptiert wurde.

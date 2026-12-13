@@ -1,0 +1,23 @@
+id: az700-q-0046
+exam: az-700
+lang: de
+scenario: Ein Ingenieur auf Verbraucherseite erstellt mithilfe eines Partnerdienstalias einen privaten Endpunkt.
+  Der Endpunkt bleibt ausstehend und bei der Anwendung kommt es zu einer Zeitüberschreitung der Verbindung.
+question: Welche Aktion muss erfolgen, bevor die Verbindung Datenverkehr übertragen kann?
+options:
+- id: a
+  text: Der Verbraucher muss die NIC des Endpunkts in eine statische öffentliche IP-Adresse ändern
+- id: b
+  text: Der Anbieter muss die Verbindungsanforderung des privaten Endpunkts genehmigen
+- id: c
+  text: Der Verbraucher muss ein VNet-Peering mit dem Anbieter einrichten
+- id: d
+  text: Der Anbieter muss das Subnetz des Verbrauchers einem öffentlichen DNS-Eintrag hinzufügen
+explanation:
+  correct: Der Anbieter muss die Verbindungsanforderung des privaten Endpunkts genehmigen. Eine ausstehende Verbindung
+    kann noch keinen Datenverkehr übertragen.
+  wrong:
+    a: Ein privater Endpunkt verwendet eine private Adresse im VNet des Verbrauchers und keine öffentliche IP-Adresse.
+    c: Private Link-Dienste machen direktes VNet-Peering zwischen Anbieter und Verbraucher überflüssig.
+    d: Ein öffentlicher DNS-Eintrag genehmigt weder die Verbindung auf Anbieterseite noch erstellt er den privaten
+      Datenpfad.

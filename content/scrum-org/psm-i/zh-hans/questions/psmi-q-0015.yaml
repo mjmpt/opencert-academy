@@ -1,0 +1,20 @@
+id: psmi-q-0015
+exam: psm-i
+lang: zh-hans
+scenario: 在一次回顾会上，一位团队成员指责一位同事反复造成部署错误。
+question: 哪种回应最能体现 Scrum 价值观？
+options:
+- id: a
+  text: 为了维护团队和谐，停止讨论。
+- id: b
+  text: 在利益相关者报告中公布此人的姓名。
+- id: c
+  text: 检查导致问题的工作条件和互动方式，然后选定一项具体改进。
+- id: d
+  text: 将这个话题移至 Sprint 评审，让客户投票。
+explanation:
+  correct: 尊重与开放有助于团队了解相关条件，并规划改进质量或效率的措施。
+  wrong:
+    a: 回避问题会阻碍学习。
+    b: 公开指责会打击开放与尊重。
+    d: 评审会与利益相关者一起检查产品成果，而不是团队效能。

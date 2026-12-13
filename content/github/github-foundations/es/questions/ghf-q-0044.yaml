@@ -1,0 +1,27 @@
+id: ghf-q-0044
+exam: github-foundations
+lang: es
+scenario: Una persona encargada de responder quiere clasificar las actualizaciones de GitHub desde un teléfono y
+  mantener el mismo estado de las notificaciones en la bandeja de entrada web. La cuenta tiene activada la entrega
+  por correo electrónico, pero las notificaciones en GitHub están desactivadas.
+question: ¿Qué cambio de configuración hace falta para el flujo de trabajo de las bandejas de entrada de GitHub
+  y del móvil que se describe en la documentación?
+options:
+- id: a
+  text: Desactive la entrega por correo electrónico y desactive todas las suscripciones a repositorios.
+- id: b
+  text: Cree un tablero de proyecto y asigne cada notificación a un equipo.
+- id: c
+  text: Active las notificaciones por correo electrónico y en GitHub en la configuración de notificaciones.
+- id: d
+  text: Marque todos los mensajes como Hechos antes de abrir la aplicación móvil.
+explanation:
+  correct: Las instrucciones de configuración de GitHub indican que deben estar activadas tanto las notificaciones
+    por correo electrónico como las notificaciones en GitHub para usar las bandejas de entrada de GitHub y GitHub
+    Mobile.
+  wrong:
+    a: Desactivar el correo electrónico y las suscripciones no activa el flujo de trabajo de bandeja de entrada
+      sincronizada entre la web y el móvil.
+    b: Un tablero de proyecto gestiona elementos de trabajo y no configura la entrega de notificaciones.
+    d: Hecho es una acción para clasificar elementos de la bandeja de entrada, no una configuración que active la
+      entrega o la sincronización.

@@ -1,0 +1,46 @@
+id: vault-q-0030
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An administrator removes `delete` from one policy. An effective capability check for the service token
+  still reports `delete` on the path.
+question: What should the administrator inspect next?
+options:
+- id: a
+  text: The secret’s value, because delete is encoded in the record.
+- id: b
+  text: The token’s display name, because names override grants.
+- id: c
+  text: The UI, because CLI and UI policies never combine.
+- id: d
+  text: Another applicable policy or identity grant that still provides delete.
+answer:
+- d
+explanation:
+  correct: Effective capabilities can come from other applicable token policies or identity grants. Inspect the
+    complete grant set for this token and path.
+  wrong:
+    a: Secret contents do not grant capabilities. Look for another applicable authorization grant.
+    b: A display name does not override the policies and identity grants associated with the token.
+    c: The interface used to create a policy does not change policy evaluation or composition.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/policies
+  title: Policies (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - Policies are deny by default
+  - Policies are written in HCL or JSON
+  - describe which paths in Vault a user or machine is allowed to access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

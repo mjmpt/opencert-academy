@@ -1,0 +1,23 @@
+id: ghactions-q-0048
+exam: github-actions
+lang: es
+scenario: Un responsable de versiones no encuentra el paquete de ayer en la sección Artifacts de una ejecución. El flujo de
+  trabajo cargó artefactos, pero este repositorio usa un período de retención más corto que el valor predeterminado documentado.
+question: ¿Qué comprobación permite distinguir mejor entre el vencimiento y un fallo de carga?
+options:
+- id: a
+  text: Compruebe únicamente si el resultado de la ejecución fue correcto.
+- id: b
+  text: Compare la antigüedad de la ejecución con el período de retención y luego compruebe si la carga se completó.
+- id: c
+  text: Busque en la rama de origen un archivo con el mismo nombre que el paquete.
+- id: d
+  text: Vuelva a ejecutar el flujo de trabajo y suponga que se restaura el artefacto anterior.
+explanation:
+  correct: La retención controla cuánto tiempo permanece disponible un artefacto cargado, mientras que el registro del trabajo
+    y del paso muestra si la carga se ejecutó realmente.
+  wrong:
+    a: Un flujo de trabajo correcto puede no incluir un artefacto o puede omitir su paso de carga, y el éxito por sí solo
+      no permite determinar el estado de retención.
+    c: Un archivo de origen en la rama no es el artefacto cargado asociado con esta ejecución del flujo de trabajo.
+    d: Una nueva ejecución puede producir un nuevo artefacto, pero no demuestra si el artefacto anterior venció o no se cargó.

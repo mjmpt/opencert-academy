@@ -1,0 +1,44 @@
+id: lpiweb-q-0060
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-035.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A maintenance route is intended to change the return date for one loan record. The SQL statement updates
+  every row during a staging test.
+question: What should the developer inspect first in the statement?
+options:
+- id: a
+  text: Whether the table has a second text column for the return date.
+- id: b
+  text: Whether the update has a WHERE condition bound to the target record identifier.
+- id: c
+  text: Whether the route serves the SQLite file through static middleware.
+- id: d
+  text: Whether the statement uses SELECT before the UPDATE keyword.
+answer:
+- b
+explanation:
+  correct: An update without a restrictive WHERE predicate changes all rows, so the statement should target the
+    intended identifier.
+  wrong:
+    a: Adding another text column does not constrain which rows the update affects.
+    c: Static middleware is unrelated to SQL row selection and would expose the database file if used that way.
+    d: A preceding SELECT does not limit an UPDATE; its own predicate must identify the target rows.
+sources:
+- url: https://www.sqlite.org/lang_update.html
+  title: UPDATE (SQLite)
+  checked: '2026-12-13'
+  expect:
+  - WHERE clause
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: prom-q-0024
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-config-scraping
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A discovery integration returns 40 services, but only production checkout instances should be scraped.
+  Each discovered record includes service and environment metadata.
+question: What is the best configuration approach to limit collection to the intended targets?
+options:
+- id: a
+  text: Scrape every record and filter unwanted samples with a dashboard query.
+- id: b
+  text: Add all discovered metadata as labels to every metric.
+- id: c
+  text: Use target relabeling to keep records matching checkout and production before scraping.
+- id: d
+  text: Create an alert rule that discards nonproduction series after collection.
+answer:
+- c
+explanation:
+  correct: Target relabeling can filter discovered targets before scraping, limiting collection to the intended
+    service and environment.
+  wrong:
+    a: Dashboard filtering hides results but does not prevent unnecessary scraping.
+    b: Copying all metadata can create needless label dimensions and does not filter targets.
+    d: Alert rules run after collection and are not target-selection controls.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+  title: Prometheus configuration
+  checked: '2026-12-13'
+  expect:
+  - relabel_configs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

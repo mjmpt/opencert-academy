@@ -1,0 +1,20 @@
+id: awsdop-q-0032
+exam: aws-devops-pro
+lang: ko
+scenario: 보안 엔지니어가 CloudFormation 작업을 허용하는 SCP를 연결했지만, 배포 역할에는 해당 작업을 허용하는 IAM 정책이 없습니다.
+question: 엔지니어는 어떤 결과를 예상해야 합니까?
+options:
+- id: a
+  text: SCP가 역할에 CloudFormation 액세스 권한을 부여합니다
+- id: b
+  text: SCP는 액세스 권한을 부여하지 않으므로 역할에는 여전히 권한이 없습니다
+- id: c
+  text: SCP는 관리 계정에만 적용됩니다
+- id: d
+  text: 역할이 계정에서 관리자 권한을 받습니다
+explanation:
+  correct: SCP는 최대 권한을 제한하지만 권한을 부여하지는 않습니다. 역할에는 여전히 적용 가능한 IAM 권한 정책이 필요합니다.
+  wrong:
+    a: SCP의 허용은 자격 증명에 대한 권한 부여가 아닙니다.
+    c: SCP는 멤버 계정에 영향을 주며 관리 계정의 보안 주체에는 영향을 주지 않습니다.
+    d: SCP는 관리자 권한을 부여하지 않습니다. 역할에는 명시적인 권한 부여가 필요합니다.

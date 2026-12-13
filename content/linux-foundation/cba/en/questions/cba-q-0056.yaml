@@ -1,0 +1,39 @@
+id: cba-q-0056
+exam: cba
+objective_ids:
+- cba-3.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service descriptor is valid YAML, but its catalog entity never appears after a repository move. The
+  configured URL still names the former path.
+question: Which next step best tests the suspected ingestion problem?
+options:
+- id: a
+  text: Rename the entity kind and wait for the next browser refresh.
+- id: b
+  text: Delete the catalog database before checking the configured source.
+- id: c
+  text: Add a frontend annotation that hides the source location.
+- id: d
+  text: Compare the configured location with the current descriptor path and verify backend access to it.
+answer:
+- d
+explanation:
+  correct: A stale or inaccessible source URL prevents the backend from fetching the descriptor, so verify the exact
+    target and its access first.
+  wrong:
+    a: Changing kind does not repair a URL that points to a removed path.
+    b: Deleting catalog storage is disruptive and does not establish whether the source is reachable.
+    c: A frontend annotation cannot correct backend source discovery or access.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/life-of-an-entity/
+  title: The Life of an Entity (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Errors during the ingestion and processing of entities
+  - Entity providers
+  - metadata.name
+status: draft
+exam_version: Current public CBA curriculum, unversioned

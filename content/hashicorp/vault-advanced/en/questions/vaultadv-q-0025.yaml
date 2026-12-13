@@ -1,0 +1,45 @@
+id: vaultadv-q-0025
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-2a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A monitoring engineer sees scrape requests reaching Vault successfully, but Prometheus reports no Vault
+  series. The scrape job still uses its default path, and the Vault API documentation specifies a dedicated metrics
+  endpoint.
+question: Which scrape path should the engineer configure for Vault telemetry?
+options:
+- id: a
+  text: /metrics
+- id: b
+  text: /v1/sys/metrics
+- id: c
+  text: /v1/sys/health
+- id: d
+  text: /v1/audit/hash
+answer:
+- b
+explanation:
+  correct: Vault's system metrics API is at `/sys/metrics` under the API prefix, so the Prometheus path is `/v1/sys/metrics`.
+  wrong:
+    a: '`/metrics` is the usual default path in many Prometheus integrations, but Vault documents its own endpoint
+      path.'
+    c: The health endpoint reports node health state, not the telemetry metric set.
+    d: The audit hash API concerns audit-device data and is not the metrics endpoint.
+sources:
+- url: https://developer.hashicorp.com/vault/api-docs/system/metrics
+  title: System metrics API (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - The /sys/metrics endpoint is used to get telemetry metrics for Vault
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

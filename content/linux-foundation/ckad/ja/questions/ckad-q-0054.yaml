@@ -1,0 +1,20 @@
+id: ckad-q-0054
+exam: ckad
+lang: ja
+scenario: チームは ConfigMap の 1 つのキーを subPath でマウントし、その後 ConfigMap を変更しました。アプリケーションは引き続き古いファイル内容を読み取ります。
+question: 適切な運用上の対応は何ですか？
+options:
+- id: a
+  text: ConfigMap の更新後に Pod を再起動する。subPath には自動更新が反映されないため
+- id: b
+  text: ファイルの更新を有効にするため、ConfigMap の種類を Secret に変更する
+- id: c
+  text: kubelet がファイルを更新できるようにボリューム サイズを増やす
+- id: d
+  text: 同じキーの環境変数を追加し、ファイルが変わることを期待する
+explanation:
+  correct: subPath でマウントした ConfigMap ファイルには、自動的な投影更新が反映されません。変更後の内容を使うには Pod を再作成します。
+  wrong:
+    b: オブジェクトの種類を変更しても、subPath の更新動作は変わりません。
+    c: ConfigMap ボリュームのサイズを変更して更新を促すことはできません。
+    d: 環境変数によってマウント済みファイルが書き換わることはありません。

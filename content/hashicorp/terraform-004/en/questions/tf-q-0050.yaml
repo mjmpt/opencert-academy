@@ -1,0 +1,42 @@
+id: tf-q-0050
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A child module returns a service URL that the root configuration needs after apply.
+question: How does the root refer to the declared child output named `url`?
+options:
+- id: a
+  text: '`module.service.url`'
+- id: b
+  text: '`var.service.url`'
+- id: c
+  text: '`output.service.url`'
+- id: d
+  text: '`service.module.url`'
+answer:
+- a
+explanation:
+  correct: Variables are inputs and this address is not a module output reference.
+  wrong:
+    b: A caller references a child output through its module call label and output name.
+    c: Output blocks declare outputs; this is not the caller expression syntax.
+    d: The module label precedes the output name.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/values/outputs
+  title: Output Values
+  checked: '2026-12-12'
+  expect:
+  - Output Values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

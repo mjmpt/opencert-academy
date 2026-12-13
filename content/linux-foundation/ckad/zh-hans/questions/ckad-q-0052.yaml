@@ -1,0 +1,20 @@
+id: ckad-q-0052
+exam: ckad
+lang: zh-hans
+scenario: 一个新闻 API 从进程环境变量读取 EDITION。ConfigMap 已更改，但现有 Pod 仍报告 global。
+question: 需要做什么更改，才能让正在运行的应用收到更新后的值？
+options:
+- id: a
+  text: 重新创建或滚动更新 Pod，让新容器接收环境变量值
+- id: b
+  text: 将键添加到 binaryData，并让 Pod 继续运行
+- id: c
+  text: 更改 ConfigMap 的命名空间标签
+- id: d
+  text: 在 ConfigMap 对象上设置 defaultMode
+explanation:
+  correct: 容器启动时会设置环境变量。新容器会收到更新后的值。
+  wrong:
+    b: binaryData 用于二进制值，不会刷新现有进程的环境变量。
+    c: 标签不会迁移对象，也不会刷新进程。
+    d: defaultMode 适用于投射的文件，不适用于环境变量。

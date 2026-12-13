@@ -1,0 +1,26 @@
+id: az700-q-0023
+exam: az-700
+lang: es
+scenario: Un administrador prepara una prueba piloto de VPN P2S. IPAM muestra que el grupo de clientes propuesto,
+  10.40.8.0/24, ya está asignado a una oficina remota conectada al mismo entorno enrutado. La red virtual de Azure
+  usa 10.40.0.0/16.
+question: ¿Qué debe hacer el administrador antes de habilitar la prueba piloto?
+options:
+- id: a
+  text: Conservar el grupo porque las direcciones de los clientes P2S se traducen antes del enrutamiento
+- id: b
+  text: Seleccionar un grupo de direcciones de cliente sin usar que no se superponga con las redes conectadas
+- id: c
+  text: Agregar una ruta definida por el usuario para 10.40.8.0/24 a fin de resolver la superposición
+- id: d
+  text: Cambiar la preferencia de ruta de la oficina remota para que Azure anuncie el rango duplicado
+explanation:
+  correct: El grupo de clientes debe ser único en la red virtual y en las redes conectadas y enrutadas. Elegir un
+    rango sin usar evita rutas ambiguas y conflictos de direcciones antes de que se conecten los clientes.
+  wrong:
+    a: Los clientes P2S reciben direcciones del grupo configurado; el diseño no vuelve segura una superposición
+      mediante traducción automática.
+    c: Una ruta definida por el usuario no puede hacer que dos redes que usan el mismo rango de direcciones sean
+      accesibles de forma inequívoca.
+    d: La preferencia de ruta no puede distinguir dos hosts que usan direcciones superpuestas, y anunciar el rango
+      duplicado aumenta la ambigüedad.

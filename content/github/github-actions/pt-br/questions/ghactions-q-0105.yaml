@@ -1,0 +1,30 @@
+id: ghactions-q-0105
+exam: github-actions
+lang: pt-br
+scenario: Uma solicitação de pull de um fork aciona um validador de títulos e um fluxo de trabalho de implantação.
+  O validador apenas verifica um prefixo obrigatório, enquanto a implantação exige uma credencial de nuvem e acesso
+  de escrita.
+question: Qual projeto limita melhor o risco de dados de solicitações de pull controlados por contribuidores?
+options:
+- id: a
+  text: Permitir que o validador escreva no conteúdo do repositório para que possa corrigir títulos automaticamente.
+- id: b
+  text: Colocar a credencial de nuvem no trabalho de validação, mas ocultá-la depois que a verificação do título
+    for concluída.
+- id: c
+  text: Executar ambas as tarefas em `pull_request_target` e fazer checkout da ramificação principal do fork em
+    cada trabalho.
+- id: d
+  text: Manter a validação em um trabalho com poucas permissões e executar a implantação privilegiada somente em
+    um contexto confiável separado.
+explanation:
+  correct: O validador de títulos processa dados não confiáveis dos contribuidores e não precisa de credenciais
+    de implantação. Separá-lo da implantação privilegiada reduz a autoridade disponível para esse trabalho de processamento
+    de entradas.
+  wrong:
+    a: Uma verificação de título não precisa de permissão de escrita no conteúdo do repositório. Concedê-la amplia
+      o impacto de uma injeção sem resolver a fronteira de implantação.
+    b: Ocultar a saída dos registros não impede que uma etapa comprometida ou injetada use uma credencial disponível
+      para o trabalho.
+    c: Um gatilho privilegiado combinado com o checkout de código não confiável de uma solicitação de pull cria
+      uma fronteira de confiança perigosa, mesmo que o fluxo de trabalho inclua uma verificação de título.

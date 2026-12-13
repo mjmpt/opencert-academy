@@ -1,0 +1,21 @@
+id: kcn-q-0040
+exam: kcna
+lang: ja
+scenario: 'Service に Ready なバックエンドがありません。セレクターは `app: billing` と `track: stable` を要求していますが、対象の Ready な
+  Pod には `app: billing` と `track: current` というラベルが付いています。最も直接的な説明は何ですか？'
+question: どの設定を比較または修正すべきですか？
+options:
+- id: a
+  text: クラスタ DNS システムが Service に ClusterIP を割り当てられない
+- id: b
+  text: ラベルを評価する前に Pod の CPU 制限を増やす必要がある
+- id: c
+  text: バックエンドを検出するには Service を NodePort に変更する必要がある
+- id: d
+  text: Service セレクターが対象の Pod ラベルと一致していない
+explanation:
+  correct: Service セレクターは Pod ラベルと照合されます。track の値が異なるため、これらの Pod はこのセレクターの対象になりません。
+  wrong:
+    a: コントローラーがセレクターを照合してエンドポイントデータを公開するために、DNS 解決は必要ありません。
+    b: リソース制限によって Pod ラベルの照合結果が変わることはありません。
+    c: NodePort は公開方式を変更するもので、セレクターの不一致は修正しません。

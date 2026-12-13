@@ -1,0 +1,45 @@
+id: cks-q-0023
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support group needs to inspect Pods in one namespace. The administrator has a reusable ClusterRole
+  containing only read verbs for Pods.
+question: Which binding keeps this grant limited to the requested namespace?
+options:
+- id: a
+  text: A ClusterRoleBinding that names the support group as its subject.
+- id: b
+  text: A RoleBinding in the target namespace that refers to the ClusterRole.
+- id: c
+  text: A second ClusterRole with a namespace label on its metadata.
+- id: d
+  text: A RoleBinding in the kube-system namespace that refers to the ClusterRole.
+answer:
+- b
+explanation:
+  correct: A RoleBinding grants the referenced permissions within the namespace where that binding is
+    created, including when it refers to a ClusterRole.
+  wrong:
+    a: A ClusterRoleBinding grants its ClusterRole permissions across the cluster.
+    c: A ClusterRole definition does not become namespace-scoped through a metadata label.
+    d: The binding's namespace determines scope, so a binding in kube-system does not grant access in
+      the target namespace.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: RoleBinding scope
+  checked: '2026-12-13'
+  expect:
+  - A RoleBinding grants permissions within a specific namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

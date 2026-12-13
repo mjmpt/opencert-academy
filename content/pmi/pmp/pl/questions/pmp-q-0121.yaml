@@ -1,0 +1,23 @@
+id: pmp-q-0121
+exam: pmp
+lang: pl
+scenario: Przegląd finansów ma z dwu kwartałów wyprzedzeniem przewidzieć problemy w projekcie, w którym
+  dominują umowy o stałej cenie.
+question: Które dwie praktyki najlepiej pozwalają przewidywać wyzwania finansowe? (Wybierz dwie odpowiedzi.)
+options:
+- id: a
+  text: Śledzenie tempa wykorzystania rezerw w odniesieniu do materializacji ryzyk
+- id: b
+  text: Oczekiwanie, aż faktury ujawnią przekroczenia kosztów
+- id: c
+  text: Założenie, że zatwierdzony budżet pokryje wszystkie odchylenia
+- id: d
+  text: Prognozowanie kosztów zobowiązanych i ekspozycji w podziale na umowy, a nie tylko poniesionych
+    wydatków
+explanation:
+  correct: Ekspozycja wynikająca z zobowiązań i tempo wykorzystania rezerw są wskaźnikami wyprzedzającymi.
+    Oczekiwanie na faktury oznacza reakcję opóźnioną, a założenie o pokryciu odchyleń z budżetu ukrywa
+    przekroczenie prognozy.
+  wrong:
+    b: Faktury pokazują skutki dopiero po zaciągnięciu zobowiązań.
+    c: Założenie o pokryciu kosztów uniemożliwia prognozowanie.

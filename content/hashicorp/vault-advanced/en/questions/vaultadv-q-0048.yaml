@@ -1,0 +1,44 @@
+id: vaultadv-q-0048
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-4c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator promotes a DR secondary, then the former primary unexpectedly returns. Some application hosts
+  still have cached routes to its address.
+question: What is the safest immediate control while the recovery team follows the documented rejoin process?
+options:
+- id: a
+  text: Allow both clusters to accept writes while DNS caches expire
+- id: b
+  text: Disable audit devices on the former primary to avoid duplicate records
+- id: c
+  text: Fence the former primary from clients until its role and replication are repaired
+- id: d
+  text: Promote the former primary again to restore the previous topology
+answer:
+- c
+explanation:
+  correct: The former primary must not serve clients as a competing writer. Keep it isolated until the documented
+    recovery sequence establishes the authoritative cluster and role.
+  wrong:
+    a: Concurrent writable primaries can produce divergent data and data loss.
+    b: Audit devices do not determine cluster authority, and disabling them removes useful evidence.
+    d: Repeating a promotion is not a safe rejoin procedure and does not resolve which cluster is authoritative.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/replication/disaster-recovery/failover
+  title: DR failover
+  checked: '2026-12-13'
+  expect:
+  - Vault does not promote a DR secondary on its own
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

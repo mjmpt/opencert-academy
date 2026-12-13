@@ -1,0 +1,46 @@
+id: ghactions-q-0075
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A regulated team requires each workflow update to identify an exact action commit. The action publisher
+  still wants to publish readable releases for other consumers.
+question: How should a caller meet the team's fixed-reference requirement?
+options:
+- id: a
+  text: Reference the action's default branch because branch names are stable identifiers.
+- id: b
+  text: Use the moving major tag and copy its current name into a policy exception.
+- id: c
+  text: Pin the action use reference to the verified full commit SHA for the approved release.
+- id: d
+  text: Keep a release-specific version tag and assume its name proves the tag cannot move.
+answer:
+- c
+explanation:
+  correct: A full commit SHA identifies the exact commit used by the caller. The team should verify that SHA against
+    the approved release before pinning it.
+  wrong:
+    a: A branch name follows the branch head and can resolve to different commits over time.
+    b: A major alias can intentionally move as compatible releases advance, so it does not meet the stated fixed-commit
+      rule.
+    d: A version-like tag is readable, but the tag name alone does not establish immutability. The repository's
+      release controls matter.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/release-and-maintain-actions
+  title: Releasing and maintaining actions
+  checked: '2026-12-13'
+  expect:
+  - recommend creating releases using semantically versioned tags
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

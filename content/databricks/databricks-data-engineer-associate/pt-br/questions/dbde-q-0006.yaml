@@ -1,0 +1,23 @@
+id: dbde-q-0006
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um dashboard fica lento durante o pico da manhã. O histórico de consultas mostra um tempo substancial
+  na fila, pouco tempo de execução e alta utilização do warehouse.
+question: Qual resposta aborda melhor as evidências?
+options:
+- id: a
+  text: Reescrever todas as tabelas Delta porque o tempo na fila comprova um layout de arquivos ruim.
+- id: b
+  text: Aumentar o tamanho do cluster de jobs usado por uma tarefa ETL noturna separada.
+- id: c
+  text: Desativar os controles de acesso para que as consultas ignorem as verificações de autorização.
+- id: d
+  text: Avaliar a simultaneidade e a capacidade do warehouse em relação à carga de pico e, em seguida, comparar
+    o tempo na fila após uma alteração controlada.
+explanation:
+  correct: O tempo na fila e o tempo de execução são sinais diferentes; a alta utilização justifica avaliar a capacidade
+    e a simultaneidade do warehouse.
+  wrong:
+    a: A presença de fila, por si só, não comprova que o layout da tabela causou o atraso.
+    b: Um cluster de jobs noturnos separado não resolve a fila do SQL warehouse.
+    c: Desativar a governança não é seguro e não resolveria a fila de recursos.

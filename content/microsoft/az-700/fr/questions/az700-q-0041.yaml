@@ -1,0 +1,25 @@
+id: az700-q-0041
+exam: az-700
+lang: fr
+scenario: Un détaillant doit acheminer les requêtes `/catalog/*` vers une origine de stockage, tandis que `/api/*`
+  continue d’être acheminé vers l’origine de l’application. Le nom d’hôte public doit rester le même.
+question: Quelle configuration Front Door l’ingénieur doit-il utiliser ?
+options:
+- id: a
+  text: Créer un deuxième point de terminaison Front Door et demander aux utilisateurs de l’utiliser pour les fichiers
+    catalog
+- id: b
+  text: Modifier l’enregistrement DNS afin que les requêtes catalog soient résolues vers le compte de stockage
+- id: c
+  text: Créer une route pour le modèle de chemin catalog et l’associer au groupe d’origines de stockage
+- id: d
+  text: Définir l’en-tête d’hôte de l’origine de l’application sur le nom d’hôte du compte de stockage
+explanation:
+  correct: La configuration des routes Front Door accepte des modèles de chemin d’URL et associe des domaines à
+    des groupes d’origines.
+  wrong:
+    a: Un deuxième point de terminaison nécessiterait un autre point d’entrée et ne permettrait pas de sélectionner
+      un chemin sur le nom d’hôte existant.
+    b: Le DNS résout des noms d’hôte, pas des chemins d’URL. Il ne peut donc pas acheminer ces deux chemins séparément.
+    d: L’en-tête d’hôte identifie l’hôte de la requête envoyée au serveur principal et ne met pas en œuvre la sélection
+      de route.

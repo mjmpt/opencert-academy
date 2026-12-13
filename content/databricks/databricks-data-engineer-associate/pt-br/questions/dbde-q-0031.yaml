@@ -1,0 +1,23 @@
+id: dbde-q-0031
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Dois fluxos de dados de clínicas contêm os mesmos campos nomeados em ordens de colunas diferentes. A equipe
+  quer anexar os registros correspondendo os campos pelos nomes.
+question: Qual operação é adequada?
+options:
+- id: a
+  text: Uma junção interna em todas as colunas compartilhadas.
+- id: b
+  text: Uma união por nome após alinhar e verificar os tipos.
+- id: c
+  text: Uma junção cruzada seguida de uma projeção.
+- id: d
+  text: Uma união posicional após ler os dois esquemas.
+explanation:
+  correct: Uma união por nome anexa linhas usando os nomes das colunas, depois que o esquema de destino e os tipos
+    são revisados. A união posicional corre o risco de causar desalinhamento. As junções correspondem registros,
+    e uma junção cruzada multiplica as combinações.
+  wrong:
+    a: Esta opção não atende ao requisito de transformação informado. Uma junção interna em todas as colunas compartilhadas.
+    c: Esta opção não atende ao requisito de transformação informado. Uma junção cruzada seguida de uma projeção.
+    d: Esta opção não atende ao requisito de transformação informado. Uma união posicional após ler os dois esquemas.

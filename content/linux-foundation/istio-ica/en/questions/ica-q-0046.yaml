@@ -1,0 +1,48 @@
+id: ica-q-0046
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-7
+type: single
+origin: ai-draft
+lang: en
+difficulty_target: medium
+scenario: A staging client receives HTTP 503 during an experiment. The application team asks whether the appointment
+  API itself generated the status. The route has a configured abort fault for the marked requests.
+question: What is the best first conclusion?
+options:
+- id: a
+  text: The backend definitely returned 503 because the route forwards every request first.
+- id: b
+  text: The service registry returned 503 because a VirtualService cannot generate responses.
+- id: c
+  text: The client certificate expired because abort faults are part of mutual TLS.
+- id: d
+  text: The proxy may have injected the configured response, so correlate the match and proxy evidence before attributing
+    it to the backend.
+answer:
+- d
+explanation:
+  correct: An abort fault configures an HTTP status for matching requests. The observed status alone does not establish
+    that the backend generated it, so route and proxy observations are needed.
+  wrong:
+    a: An injected abort can produce the response without the backend generating it. Confirm whether the route fault
+      matched.
+    b: VirtualService HTTP fault injection includes abort behavior; service registry data is not the source of this
+      configured response.
+    c: Certificate expiration is an authentication or TLS issue and does not explain an explicitly configured HTTP
+      abort.
+sources:
+- url: https://istio.io/v1.26/docs/tasks/traffic-management/fault-injection/
+  title: Fault Injection (Istio v1.26)
+  checked: '2026-12-13'
+  expect:
+  - abort
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

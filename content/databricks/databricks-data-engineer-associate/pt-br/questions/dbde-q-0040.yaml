@@ -1,0 +1,22 @@
+id: dbde-q-0040
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma junção noturna usa os padrões do Spark. O engenheiro quer evidências de que a execução adaptativa
+  de consultas coalesceu as partições de shuffle após ler a entrada real.
+question: Que sinal no plano final o engenheiro deve procurar?
+options:
+- id: a
+  text: Uma tabela em cache no catálogo
+- id: b
+  text: Um plano lógico inicial maior
+- id: c
+  text: Uma alteração no esquema da tabela de origem
+- id: d
+  text: Um CustomShuffleReader marcado como Coalesced
+explanation:
+  correct: O Databricks identifica um CustomShuffleReader com a propriedade Coalesced como um sinal de coalescência
+    de partições.
+  wrong:
+    a: O cache do catálogo não é o indicador documentado no plano físico.
+    b: O plano lógico inicial não comprova que o AQE coalesceu partições durante a execução.
+    c: Alterações no esquema não estão relacionadas a essa otimização do AQE.

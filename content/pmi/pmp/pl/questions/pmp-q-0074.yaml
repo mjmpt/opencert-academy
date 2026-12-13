@@ -1,0 +1,16 @@
+id: pmp-q-0074
+exam: pmp
+lang: pl
+scenario: "Oceniono, że złożoność i skala są wysokie: czterdziestu dostawców, trzech regulatorów i zmienny popyt. Kierownik proponuje jeden szczegółowy plan predykcyjny dla całości."
+question: "Co jest błędnego w reakcji na tę ocenę?"
+options:
+  - { id: a, text: "Przy dużej złożoności nie da się stworzyć żadnego planu" }
+  - { id: b, text: "Każdy dostawca powinien przygotować niezależny plan" }
+  - { id: c, text: "Nie ma problemu. Plany predykcyjne można dowolnie skalować" }
+  - { id: d, text: "Duża złożoność przemawia za zintegrowanym planem, który dobiera podejścia do poszczególnych komponentów, ustala kolejność zależności i konsoliduje plany cząstkowe" }
+explanation:
+  correct: "Należy ocenić potrzeby, złożoność i skalę, a następnie zaproponować podejście. Duża złożoność wymaga zintegrowanego planu z podejściami dobranymi do potrzeb oraz skonsolidowanym zarządzaniem zależnościami."
+  wrong:
+    a: "Brak planu oznacza rezygnację z integracji."
+    b: "Niezależne plany dostawców ponownie doprowadzą do problemów z integracją."
+    c: "Jeden sztywny plan załamie się przy zmiennych elementach."

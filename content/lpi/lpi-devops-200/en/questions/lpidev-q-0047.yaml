@@ -1,0 +1,44 @@
+id: lpidev-q-0047
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An image scanner reports a library vulnerability in a tag used by two production workers. The registry
+  tag was updated last week, but the report references an older scan.
+question: What should the operator verify first before choosing a remediation?
+options:
+- id: a
+  text: Whether the tag name contains a semantic version number.
+- id: b
+  text: Whether the affected digest matches the image digest running in production.
+- id: c
+  text: Whether the Dockerfile uses EXPOSE for the worker port.
+- id: d
+  text: Whether the scanner can be disabled for the repository.
+answer:
+- b
+explanation:
+  correct: The report must be associated with the exact deployed content; a mutable tag may now resolve to another
+    digest.
+  wrong:
+    a: A version-like tag can still be moved and does not prove which content is deployed.
+    c: EXPOSE metadata does not identify image content or determine vulnerability applicability.
+    d: Disabling scanning removes visibility and does not establish whether the deployed artifact is affected.
+sources:
+- url: https://docs.docker.com/build/building/best-practices/
+  title: Building best practices (Docker Docs)
+  checked: '2026-12-13'
+  expect:
+  - Choose the right base image
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

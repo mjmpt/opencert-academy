@@ -1,0 +1,46 @@
+id: gcpnet-q-0060
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During an incident, an operator needs to find which VM address ranges communicated with a database over
+  the last hour. VPC Flow Logs are enabled, and the operator wants to avoid writing SQL.
+question: Which tool best fits this traffic-analysis task?
+options:
+- id: a
+  text: Flow Analyzer
+- id: b
+  text: Connectivity Tests
+- id: c
+  text: Performance Dashboard
+- id: d
+  text: Network Topology
+answer:
+- a
+explanation:
+  correct: Flow Analyzer is designed to analyze VPC traffic flows from VPC Flow Logs through a guided interface.
+  wrong:
+    b: Connectivity Tests evaluates the expected forwarding path for a defined flow, not traffic history across
+      a range.
+    c: Performance Dashboard presents network performance metrics such as latency and packet loss, not source and
+      destination flow records.
+    d: Network Topology visualizes network relationships and selected metrics rather than querying observed flow
+      records.
+sources:
+- url: https://cloud.google.com/network-intelligence-center/docs/flow-analyzer/overview
+  title: Flow Analyzer overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - without the need to write complex SQL queries for analyzing VPC Flow Logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

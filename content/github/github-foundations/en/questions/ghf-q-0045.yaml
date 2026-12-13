@@ -1,0 +1,45 @@
+id: ghf-q-0045
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A reviewer finishes reading a notification about an issue but the issue remains open because implementation
+  work is still underway. The reviewer wants to clear the handled update from the active inbox without changing
+  the issue's workflow state.
+question: Which inbox action should the reviewer take?
+options:
+- id: a
+  text: Mark the notification Done.
+- id: b
+  text: Close the issue from the notification menu.
+- id: c
+  text: Unwatch the repository for every collaborator.
+- id: d
+  text: Convert the notification into a pull request review.
+answer:
+- a
+explanation:
+  correct: Marking a notification Done removes that completed update from the active inbox while leaving the issue's
+    state unchanged.
+  wrong:
+    b: Closing an issue changes the source work record, which the reviewer specifically must leave open.
+    c: Unwatching changes a subscription for the user and does not clear just the handled notification.
+    d: A notification cannot be converted into a review, and the issue has no proposed code change to review.
+sources:
+- url: https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications
+  title: Configuring notifications (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Mark completed notifications as Done and remove them from your inbox
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: az700-q-0052
+exam: az-700
+lang: fr
+scenario: Un développeur signale que le trafic TCP sur le port 8443 entre une machine virtuelle web et une machine
+  virtuelle API est refusé.
+question: Quelle fonctionnalité de Network Watcher identifie la règle NSG correspondante à ce flux précis ?
+options:
+- id: a
+  text: Packet capture
+- id: b
+  text: Connection Monitor
+- id: c
+  text: IP flow verify
+- id: d
+  text: Topology
+explanation:
+  correct: IP flow verify évalue un flux spécifié et indique s’il est autorisé ou refusé, ainsi que la règle de
+    sécurité correspondante.
+  wrong:
+    a: Packet capture enregistre les paquets et n’identifie pas directement la règle NSG correspondante comme résultat
+      principal.
+    b: Connection Monitor évalue la connectivité au fil du temps, mais le résultat demandé est la règle de sécurité
+      correspondante pour un flux fourni.
+    d: Topology visualise les ressources réseau et leurs relations au lieu d’évaluer ce tuple de flux.

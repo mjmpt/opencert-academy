@@ -1,0 +1,23 @@
+id: pmp-q-0133
+exam: pmp
+lang: pl
+scenario: Regularnie odbywają się przeglądy jakości, ale ich wyniki pozostają komentarzami
+  na czacie bez śledzenia, osób odpowiedzialnych ani weryfikacji poprawek.
+question: Który element umożliwiający działanie trzeba uzupełnić?
+options:
+- id: a
+  text: Ponownie zaplanować procesy jakości
+- id: b
+  text: Zebrać więcej wymagań
+- id: c
+  text: Przekazywać informacje o jakości wyłącznie sponsorowi
+- id: d
+  text: 'Realizować plan zarządzania jakością: śledzić ustalenia z przeglądów, przypisywać
+    osoby odpowiedzialne i weryfikować zamknięcie'
+explanation:
+  correct: Realizacja planu oznacza, że przeglądy prowadzą do śledzonych i zweryfikowanych
+    działań zamykających. Komentarze na czacie nie stanowią zarządzania jakością.
+  wrong:
+    a: Planowanie zostało wykonane. Brakuje dyscypliny w realizacji.
+    b: Wymagania już istniały. Zawiodło doprowadzenie spraw do końca.
+    c: Raportowanie sponsorowi bez zamykania ustaleń jest działaniem pozornym.

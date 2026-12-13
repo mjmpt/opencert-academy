@@ -1,0 +1,94 @@
+# Kubernetes and Cloud Native Security Associate. Verified 2026-12-13 from Linux Foundation pages and CNCF curriculum.
+exams:
+  - id: kubernetes-kcsa
+    vendor: Linux Foundation
+    name: "Kubernetes and Cloud Native Security Associate"
+    code: KCSA
+    version: "Current public CNCF KCSA Curriculum (unversioned)"
+    target_for_content: true
+    version_notes: "The Linux Foundation certification page and linked CNCF curriculum present the active outline without an exam version number."
+    exam_languages: [en]
+    language_notes: "The Linux Foundation exam language table lists KCSA in English only. German, Japanese, Simplified Chinese, and Polish are not listed for KCSA. Checked 2026-12-13."
+    question_count: "to confirm (not stated on official pages checked)"
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: "to confirm (not stated on official pages checked)"
+    aliases: [KCSA, "Kubernetes and Cloud Native Security Associate"]
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "The vendor does not publish an item count or raw percentage threshold on the pages checked. 60 questions and 70% are OCA practice estimates. The 90-minute duration matches the vendor's stated exam duration." }
+    price_usd: 250
+    retirement: "not stated on the official pages checked"
+    level: associate
+    checked: 2026-12-13
+    notes: "Active online, proctored, multiple-choice exam. The certification is valid for two years. No prerequisites are stated."
+    sources:
+      - https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/
+      - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
+      - https://github.com/cncf/curriculum/blob/main/KCSA_Curriculum.pdf
+    domains:
+      - id: kubernetes-kcsa-domain-1
+        name: "Overview of Cloud Native Security"
+        weight: "14%"
+        objectives:
+          - { id: kubernetes-kcsa-1.1, name: "Explain the four Cs of cloud native security" }
+          - { id: kubernetes-kcsa-1.2, name: "Describe cloud provider and infrastructure security" }
+          - { id: kubernetes-kcsa-1.3, name: "Recognize security controls and frameworks" }
+          - { id: kubernetes-kcsa-1.4, name: "Explain isolation techniques" }
+          - { id: kubernetes-kcsa-1.5, name: "Describe artifact repository and image security" }
+          - { id: kubernetes-kcsa-1.6, name: "Describe workload and application code security" }
+      - id: kubernetes-kcsa-domain-2
+        name: "Kubernetes Cluster Component Security"
+        weight: "22%"
+        objectives:
+          - { id: kubernetes-kcsa-2.1, name: "Describe API server security" }
+          - { id: kubernetes-kcsa-2.2, name: "Describe controller manager security" }
+          - { id: kubernetes-kcsa-2.3, name: "Describe scheduler security" }
+          - { id: kubernetes-kcsa-2.4, name: "Describe kubelet security" }
+          - { id: kubernetes-kcsa-2.5, name: "Describe container runtime security" }
+          - { id: kubernetes-kcsa-2.6, name: "Describe kube-proxy security" }
+          - { id: kubernetes-kcsa-2.7, name: "Describe Pod security" }
+          - { id: kubernetes-kcsa-2.8, name: "Describe etcd security" }
+          - { id: kubernetes-kcsa-2.9, name: "Describe container networking security" }
+          - { id: kubernetes-kcsa-2.10, name: "Describe client security" }
+          - { id: kubernetes-kcsa-2.11, name: "Describe storage security" }
+      - id: kubernetes-kcsa-domain-3
+        name: "Kubernetes Security Fundamentals"
+        weight: "22%"
+        objectives:
+          - { id: kubernetes-kcsa-3.1, name: "Apply Pod Security Standards concepts" }
+          - { id: kubernetes-kcsa-3.2, name: "Explain Pod Security Admission" }
+          - { id: kubernetes-kcsa-3.3, name: "Explain authentication" }
+          - { id: kubernetes-kcsa-3.4, name: "Explain authorization" }
+          - { id: kubernetes-kcsa-3.5, name: "Explain Kubernetes Secrets" }
+          - { id: kubernetes-kcsa-3.6, name: "Explain isolation and segmentation" }
+          - { id: kubernetes-kcsa-3.7, name: "Explain audit logging" }
+          - { id: kubernetes-kcsa-3.8, name: "Explain NetworkPolicy" }
+      - id: kubernetes-kcsa-domain-4
+        name: "Kubernetes Threat Model"
+        weight: "16%"
+        objectives:
+          - { id: kubernetes-kcsa-4.1, name: "Analyze Kubernetes trust boundaries and data flow" }
+          - { id: kubernetes-kcsa-4.2, name: "Recognize persistence threats" }
+          - { id: kubernetes-kcsa-4.3, name: "Recognize denial-of-service threats" }
+          - { id: kubernetes-kcsa-4.4, name: "Recognize malicious code execution and compromised container applications" }
+          - { id: kubernetes-kcsa-4.5, name: "Analyze an attacker on the network" }
+          - { id: kubernetes-kcsa-4.6, name: "Recognize access to sensitive data threats" }
+          - { id: kubernetes-kcsa-4.7, name: "Recognize privilege escalation threats" }
+      - id: kubernetes-kcsa-domain-5
+        name: "Platform Security"
+        weight: "16%"
+        objectives:
+          - { id: kubernetes-kcsa-5.1, name: "Explain supply chain security" }
+          - { id: kubernetes-kcsa-5.2, name: "Explain image repository security" }
+          - { id: kubernetes-kcsa-5.3, name: "Explain observability for platform security" }
+          - { id: kubernetes-kcsa-5.4, name: "Explain service mesh security" }
+          - { id: kubernetes-kcsa-5.5, name: "Explain public key infrastructure" }
+          - { id: kubernetes-kcsa-5.6, name: "Explain secure connectivity" }
+          - { id: kubernetes-kcsa-5.7, name: "Explain admission control" }
+      - id: kubernetes-kcsa-domain-6
+        name: "Compliance and Security Frameworks"
+        weight: "10%"
+        objectives:
+          - { id: kubernetes-kcsa-6.1, name: "Recognize compliance frameworks" }
+          - { id: kubernetes-kcsa-6.2, name: "Explain threat modeling frameworks" }
+          - { id: kubernetes-kcsa-6.3, name: "Explain supply chain compliance" }
+          - { id: kubernetes-kcsa-6.4, name: "Describe security automation and tooling" }

@@ -1,0 +1,43 @@
+id: lpidev-q-0073
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform operator adds three fixed checkout endpoints to a Prometheus deployment and wants one label
+  value that identifies their common service role.
+question: Which configuration field groups the endpoints into the checkout scrape job?
+options:
+- id: a
+  text: The global external_labels value for the server.
+- id: b
+  text: The metrics_path value on each static target.
+- id: c
+  text: The job_name value in the scrape configuration.
+- id: d
+  text: The storage path command-line flag.
+answer:
+- c
+explanation:
+  correct: The job_name identifies the scrape job and is applied as the default job label to its scraped series.
+  wrong:
+    a: External labels identify data when communicating with external systems; they do not define a scrape job.
+    b: metrics_path selects the HTTP path used to fetch metrics, not the job identity.
+    d: The storage path controls local data storage and has no role in target grouping.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/getting_started/
+  title: Getting started (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - The job name is added as a label
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

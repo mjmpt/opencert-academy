@@ -1,0 +1,44 @@
+id: pcdb-q-0057
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team sends an export request to Cloud SQL and then starts a warehouse load immediately. The warehouse
+  sometimes finds no new object.
+question: Which automation control most directly prevents the warehouse from consuming an incomplete export?
+options:
+- id: a
+  text: Start another export request on a fixed short interval
+- id: b
+  text: Wait for the export operation to finish and validate its expected object
+- id: c
+  text: Check the instance CPU chart before every warehouse load
+- id: d
+  text: Use a longer object name that includes the project ID
+answer:
+- b
+explanation:
+  correct: A request can be accepted before its long-running operation completes. The workflow should check terminal
+    status and verify the resulting object before starting downstream work.
+  wrong:
+    a: Repeated requests can create duplicate work and still do not identify successful completion.
+    c: CPU is not evidence that the export operation completed or produced the intended artifact.
+    d: A descriptive object name helps organization but cannot establish operation success.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/import-export/import-export-sql
+  title: Export data from Cloud SQL (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Export data from Cloud SQL for PostgreSQL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

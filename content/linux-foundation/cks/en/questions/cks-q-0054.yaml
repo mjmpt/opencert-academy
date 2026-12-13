@@ -1,0 +1,47 @@
+id: cks-q-0054
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team adopts a shell-less runtime image to reduce shipped utilities. During an incident, engineers
+  need a safe way to inspect behavior without adding a shell to every production release.
+question: Which approach best preserves the minimal production artifact?
+options:
+- id: a
+  text: Deploy a documented debug variant only for controlled diagnosis and retain the production image
+    separately.
+- id: b
+  text: Add an unrestricted package manager to the production image after every build.
+- id: c
+  text: Copy the entire build stage into production so tools are always available.
+- id: d
+  text: Disable image scanning because the runtime has no interactive shell.
+answer:
+- a
+explanation:
+  correct: Distroless documents debug image variants. A separately identified debug artifact supports
+    investigation while the production image stays minimal.
+  wrong:
+    b: A package manager adds tools and mutable contents to every production image, undermining the footprint
+      goal.
+    c: Copying the builder wholesale includes build dependencies and defeats the stage separation.
+    d: Lack of an interactive shell does not remove vulnerabilities in application code or runtime libraries.
+sources:
+- url: https://docs.cloud.google.com/service-mesh/docs/enable-optional-features-in-cluster
+  title: Distroless and debug image options (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - you may override the imageType by using the following pod annotation
+  - the image type of a deployment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

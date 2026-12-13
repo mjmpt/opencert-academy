@@ -1,0 +1,44 @@
+id: cgoa-q-0007
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform engineer writes a YAML file containing five ordered shell commands to create a namespace, deploy
+  an image, and expose a port. A reviewer calls the file declarative because its extension is YAML.
+question: Which property determines whether this file expresses declarative desired state?
+options:
+- id: a
+  text: Whether it states the target properties for a management tool to interpret.
+- id: b
+  text: Whether the commands are stored in a Git repository.
+- id: c
+  text: Whether it uses indentation and key-value pairs.
+- id: d
+  text: Whether every command can be run without human approval.
+answer:
+- a
+explanation:
+  correct: The management model depends on whether the description expresses a target state, not merely the serialization
+    format.
+  wrong:
+    b: Version control preserves history but does not convert an imperative procedure into a declarative model.
+    c: YAML syntax alone does not determine whether content describes outcomes or steps.
+    d: Approval policy is separate from the form of the description.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps Principles
+  checked: '2026-12-13'
+  expect:
+  - desired state expressed declaratively
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

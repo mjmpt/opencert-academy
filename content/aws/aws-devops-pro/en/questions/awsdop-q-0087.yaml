@@ -1,0 +1,42 @@
+id: awsdop-q-0087
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service event should page an operator but must not change infrastructure automatically.
+question: Which target matches the requirement?
+options:
+- id: a
+  text: A direct alarm action that reboots every instance.
+- id: b
+  text: An Automation runbook with a broad execution role.
+- id: c
+  text: A notification destination that routes the event to the on-call team.
+- id: d
+  text: A Lambda function that deletes the affected resource.
+answer:
+- c
+explanation:
+  correct: A notification routes the event to a person for triage and does not itself mutate infrastructure.
+  wrong:
+    a: A reboot changes infrastructure and does not meet the notification-only requirement.
+    b: Automation performs operational steps and is unnecessary for notification-only handling.
+    d: Deletion is unrelated to paging and adds a destructive side effect.
+sources:
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html
+  title: target
+  checked: '2026-12-13'
+  expect:
+  - target
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

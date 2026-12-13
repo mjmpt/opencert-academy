@@ -1,0 +1,45 @@
+id: ghadmin-q-0025
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.9
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A repository team proposes requiring a protected branch workflow but wants to learn which existing actions
+  would be blocked before enforcing the rule.
+question: Which ruleset status should the administrator choose?
+options:
+- id: a
+  text: Active, because it both records and enforces every rule.
+- id: b
+  text: Disabled, because it records violations without blocking changes.
+- id: c
+  text: Evaluate, because it reports would-be violations without enforcing the rule.
+- id: d
+  text: Admin, because rulesets use repository roles as enforcement states.
+answer:
+- c
+explanation:
+  correct: Evaluate mode does not enforce the rules but lets administrators inspect would-be violations in Rule
+    Insights. Disabled is not evaluated.
+  wrong:
+    a: Active enforces the rule immediately, which does not provide a non-enforcing observation period.
+    b: Disabled rulesets are neither enforced nor evaluated, so they do not produce would-be violation insights.
+    d: Admin is a repository role, not an enforcement status.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
+  title: Creating rulesets for a repository
+  checked: '2026-12-13'
+  expect:
+  - 'Evaluate: your ruleset will not be enforced, but you will be able to monitor which actions would or would not
+    violate rules'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

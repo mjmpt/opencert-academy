@@ -1,0 +1,26 @@
+id: az700-q-0034
+exam: az-700
+lang: pt-br
+scenario: Uma empresa quer migrar gradualmente o endpoint Web de seu datacenter para um endpoint saudável no Azure.
+  Ela observará as respostas DNS em cada etapa da implantação.
+question: Qual método de roteamento do Traffic Manager oferece melhor suporte à atribuição de uma participação relativa
+  a cada endpoint disponível?
+options:
+- id: a
+  text: Prioridade, atribuindo o menor valor de prioridade ao endpoint do Azure
+- id: b
+  text: Desempenho, com o endpoint do Azure na região mais próxima
+- id: c
+  text: Ponderado, ajustando os pesos dos endpoints entre as etapas da implantação
+- id: d
+  text: Geográfico, atribuindo os endpoints a países diferentes
+explanation:
+  correct: O roteamento ponderado escolhe endpoints disponíveis de acordo com os pesos configurados, o que permite
+    mudanças graduais no tráfego nas respostas DNS.
+  wrong:
+    a: O roteamento por prioridade retorna o endpoint saudável preferencial e usa os seguintes para failover, em
+      vez de dividir a participação entre ambos.
+    b: O roteamento por desempenho seleciona com base no local da consulta e na região do endpoint, não em uma porcentagem
+      de migração.
+    d: O roteamento geográfico mapeia locais de consulta DNS para endpoints conforme uma política baseada na localização,
+      não em uma implantação ponderada.

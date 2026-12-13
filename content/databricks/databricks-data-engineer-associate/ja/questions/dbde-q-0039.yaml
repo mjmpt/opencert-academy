@@ -1,0 +1,20 @@
+id: dbde-q-0039
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: ストリーミングの決済データフィードでは、event timestampがわずかに異なる同一のpayment_idの再試行がときどき発生します。ストリームではpayment_idを基準に重複排除し、遅延ポリシーによって状態を制限する必要があります。
+question: 文書化されたウォーターマーク内の動作に合致する方法はどれですか？
+options:
+- id: a
+  text: ウォーターマークを追加し、payment_idでdropDuplicatesWithinWatermarkを使用する
+- id: b
+  text: ウォーターマークを使わずにpayment_idでdropDuplicatesを使用する
+- id: c
+  text: payment_idとamountでdropDuplicatesを使用し、その後チェックポイントを削除する
+- id: d
+  text: 各マイクロバッチ内でのみpayment_idでグループ化する
+explanation:
+  correct: ウォーターマークは遅延の許容期間を制限します。dropDuplicatesWithinWatermarkは、その期間内でevent timestampが異なっていても、payment_idを基準に重複を排除します。
+  wrong:
+    b: ウォーターマークがない場合、ストリーミングの重複排除では、指定された遅延上限がないまま状態が保持される可能性があります。
+    c: amountを加えると重複排除キーが変わります。また、チェックポイントを削除しても、必要なウォーターマークポリシーは設定されません。
+    d: マイクロバッチごとのグループ化では、後続のトリガーで到着する再試行を検出できません。

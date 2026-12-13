@@ -1,0 +1,44 @@
+id: cca-q-0061
+exam: cilium-cca
+objective_ids:
+- cilium-cca-ebpf-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A cluster operator reviews an older design that maintains firewall entries for each Pod address. Replica
+  churn repeatedly changes the entries, although the intended access relationship between workloads stays the same.
+question: Which eBPF-based Cilium feature most directly addresses this source of rule churn?
+options:
+- id: a
+  text: Convert every Pod address into a permanent node address
+- id: b
+  text: Increase the number of iptables chains for each replica
+- id: c
+  text: Disable service endpoint updates when Pods change
+- id: d
+  text: Use endpoint identities associated with workload policy context
+answer:
+- d
+explanation:
+  correct: Identity-based policy can express access for a workload group without encoding each transient Pod IP
+    as the selector.
+  wrong:
+    a: Pod and node addresses serve different purposes, and making addresses permanent is not the identity model.
+    b: More iptables chains do not remove the need to track changing addresses.
+    c: Endpoint updates are needed to reflect current service backends and workload state.
+sources:
+- url: https://docs.cilium.io/en/stable/overview/intro/
+  title: Introduction to Cilium & Hubble (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - IP addresses frequently churn in dynamic microservices environments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

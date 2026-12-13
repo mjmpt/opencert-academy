@@ -1,0 +1,20 @@
+id: ckad-q-0057
+exam: ckad
+lang: zh-hans
+scenario: 某凭据通过未使用 subPath 的 Secret 卷挂载为文件。应用会为新连接重新打开该文件。
+question: 关于凭据轮换，哪项说法最恰当？
+options:
+- id: a
+  text: 必须使用 envFrom 才能启用投射
+- id: b
+  text: 投射的数据最终可能会更新；应检查文件及应用的重新加载行为
+- id: c
+  text: 必须将 Secret 重命名为 Opaque，更新才会生效
+- id: d
+  text: Secret 卷中的文件可写，应用应覆盖这些文件
+explanation:
+  correct: Secret 卷会投射数据，并可能最终更新。仍需验证应用的行为。
+  wrong:
+    a: 挂载文件不需要导入环境变量。
+    c: Opaque 已是常见的通用类型，类型不会控制投射刷新。
+    d: Secret 卷挂载对容器是只读的。

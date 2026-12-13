@@ -1,0 +1,42 @@
+id: az700-q-0021
+exam: az-700
+objective_ids:
+- az700-connectivity-1
+type: single
+lang: fr
+scenario: Un nouveau hub régional a besoin d’une passerelle VPN redondante interzone.
+  La planification de capacité vise un débit VPN agrégé d’environ 4 Gbit/s sur ses
+  connexions. L’équipe compare les références SKU actuelles d’Azure VPN Gateway pour
+  un nouveau déploiement.
+question: Quelle référence SKU convient le mieux pour une première évaluation au regard
+  de la charge de travail et de la disponibilité régionale ?
+options:
+- id: a
+  text: VpnGw1AZ, car la redondance interzone supprime la limite de débit
+- id: b
+  text: VpnGw2AZ, car sa valeur de référence de 1.25 Gbps est suffisamment proche
+    d’un objectif de 4 Gbps
+- id: c
+  text: Basic, car son débit augmente automatiquement à mesure que des tunnels sont
+    ajoutés
+- id: d
+  text: VpnGw4AZ, car sa valeur de référence publiée pour le débit agrégé est de 5
+    Gbps
+explanation:
+  correct: VpnGw4AZ est l’option interzone répertoriée avec une valeur de référence
+    de 5 Gbit/s pour le débit agrégé. C’est donc le candidat approprié à valider pour
+    un besoin de 4 Gbit/s. Ces valeurs de référence ne sont pas des garanties. L’équipe
+    doit tester son profil de trafic réel.
+  wrong:
+    a: VpnGw1AZ a une valeur de référence de 650 Mbit/s pour le débit agrégé. La redondance
+      interzone ne supprime pas les limites de capacité de la référence SKU.
+    b: VpnGw2AZ a une valeur de référence de 1.25 Gbps pour le débit agrégé, inférieure
+      à l’objectif indiqué.
+    c: Basic n’est pas une référence SKU à mise à l’échelle automatique et ne répond
+      pas au besoin de capacité indiqué.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus
+  title: À propos des références SKU de passerelle (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - based on the types of workloads, throughput, features, and SLAs

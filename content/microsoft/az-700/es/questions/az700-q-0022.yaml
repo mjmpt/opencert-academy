@@ -1,0 +1,28 @@
+id: az700-q-0022
+exam: az-700
+lang: es
+scenario: Una migración de centro de datos incluye un pequeño grupo de máquinas virtuales cuyas licencias de aplicación
+  están vinculadas a sus direcciones IP privadas actuales. El equipo de redes puede enrutar la subred de destino
+  a través de una conexión S2S, pero el propietario de la aplicación no puede aprobar cambios de dirección durante
+  esta migración.
+question: ¿Qué diseño debería evaluar el equipo para este caso de migración con restricciones?
+options:
+- id: a
+  text: Reemplazar la conexión S2S por una puerta de enlace punto a sitio para la subred de servidores
+- id: b
+  text: Evaluar Azure Extended Network para la subred, incluidos sus límites y requisitos previos documentados
+- id: c
+  text: Anunciar la misma subred desde Azure y desde el entorno local mediante BGP sin cambiar la topología
+- id: d
+  text: Crear una segunda puerta de enlace de red local con los mismos prefijos para conservar las direcciones
+explanation:
+  correct: Azure Extended Network está pensado para los casos en que las máquinas no pueden cambiar sus direcciones
+    IP durante la migración. El equipo debe confirmar los requisitos de subred, dispositivo, enrutamiento y capacidad
+    antes de elegirlo.
+  wrong:
+    a: La VPN punto a sitio conecta equipos cliente individuales y no extiende la subred de servidores para las
+      cargas de trabajo migradas.
+    c: Anunciar el mismo prefijo desde ambas ubicaciones crea un enrutamiento ambiguo y, por sí solo, no conserva
+      la conectividad de las máquinas.
+    d: Las definiciones duplicadas de puertas de enlace de red local no extienden una subred ni hacen seguras las
+      rutas superpuestas.

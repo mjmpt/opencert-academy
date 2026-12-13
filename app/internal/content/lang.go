@@ -35,7 +35,7 @@ func NormalizeLang(code string) string {
 	}
 	if base, _, ok := strings.Cut(s, "-"); ok {
 		switch base {
-		case "en", "es", "fr", "de", "it", "ja", "ko", "ar", "id", "ru", "hi", "bn", "ur":
+		case "en", "es", "fr", "de", "it", "pl", "ja", "ko", "ar", "id", "ru", "hi", "bn", "ur":
 			return base
 		}
 	}

@@ -1,0 +1,21 @@
+id: ghf-q-0013
+exam: github-foundations
+lang: es
+scenario: Un ingeniero tiene un pequeño cambio en un script de implementación que aún no está listo para afectar la rama predeterminada
+  del repositorio.
+question: ¿Qué primera acción del flujo de trabajo crea un espacio aislado para el cambio propuesto?
+options:
+- id: a
+  text: Crear una rama descriptiva
+- id: b
+  text: Fusionar directamente en la rama predeterminada
+- id: c
+  text: Eliminar la rama predeterminada
+- id: d
+  text: Abrir un debate sin una rama
+explanation:
+  correct: GitHub Flow comienza con la creación de una rama, que proporciona un espacio separado para el trabajo propuesto.
+  wrong:
+    b: Eso cambia inmediatamente la rama predeterminada y omite el aislamiento previsto.
+    c: La rama predeterminada no se elimina para comenzar un elemento de trabajo.
+    d: Un debate permite intercambiar ideas, pero no crea un cambio de código aislado.

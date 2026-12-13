@@ -1,0 +1,20 @@
+id: cks-q-0041
+exam: cks
+lang: zh-hans
+scenario: 一个 payments Deployment 通过了 API 验证，但命名空间开始强制执行 Restricted 后，其控制器无法创建 Pod。事件指出有一个启用了特权提升的 init 容器。
+question: 哪项更改能直接解决报告的 Restricted 策略违规？
+options:
+- id: a
+  text: 在 init 容器的 securityContext 中将 allowPrivilegeEscalation 设为 false。
+- id: b
+  text: 为该 Deployment 的当前副本数添加 PodDisruptionBudget。
+- id: c
+  text: 禁用命名空间的审计模式，并继续启用 Restricted 强制执行。
+- id: d
+  text: 将 Deployment 对象的服务账户设为命名空间管理员。
+explanation:
+  correct: Restricted 要求 Linux init 容器以及常规容器和临时容器都必须禁止特权提升。
+  wrong:
+    b: 中断预算用于管理自愿中断，不会更改准入验证。
+    c: 审计模式独立于强制执行。禁用审计模式无法修复违规容器。
+    d: 更改 RBAC 无法修正 Pod securityContext 字段，还会授予无关权限。

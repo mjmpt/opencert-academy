@@ -1,0 +1,42 @@
+id: awsdeng-q-0083
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A developer runs the same query through JDBC and the console but the executions use different workgroups.
+question: Which setting can specify the JDBC workgroup?
+options:
+- id: a
+  text: The Redshift database search path
+- id: b
+  text: The SQL catalog table property
+- id: c
+  text: A Glue workflow run property
+- id: d
+  text: The Workgroup connection parameter
+answer:
+- d
+explanation:
+  correct: Athena JDBC or ODBC connections can specify the workgroup through the Workgroup configuration parameter.
+  wrong:
+    a: Redshift search path is unrelated.
+    b: A table property does not select the execution workgroup.
+    c: Glue workflow properties do not configure JDBC.
+sources:
+- url: https://docs.aws.amazon.com/athena/latest/ug/specify-wkgroup-to-athena-in-which-to-run-queries.html
+  title: Specify a workgroup for queries
+  checked: '2026-12-13'
+  expect:
+  - set the workgroup name in the connection string
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: itil-q-0064
+exam: itil5f
+lang: es
+scenario: Una plantilla de mapeo necesita el término para un flujo que respalda los flujos principales al proporcionar datos, acceso o capacidad.
+question: 'Escriba el tipo de flujo: ____'
+options:
+- id: a
+  text: Core value stream
+- id: b
+  text: Enabling value stream
+- id: c
+  text: Service offering
+- id: d
+  text: Operating model
+explanation:
+  correct: Un flujo de valor habilitador respalda los flujos de valor principales, por ejemplo, al proporcionar datos, infraestructura o competencias.
+  wrong:
+    a: Un flujo principal genera directamente el resultado para el consumidor.
+    c: Una oferta de servicio es lo que reciben los consumidores. El flujo de apoyo es habilitador.
+    d: Un modelo operativo describe cómo se estructura y trabaja una organización.

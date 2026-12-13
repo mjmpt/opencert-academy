@@ -1,0 +1,42 @@
+id: cgoa-q-0064
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-tooling-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service team needs a reviewed record of why a production replica count changed and who approved it.
+question: Which state source most directly supports that workflow?
+options:
+- id: a
+  text: A local file on an operator workstation with no shared history.
+- id: b
+  text: A mutable object named production/latest.yaml in a bucket.
+- id: c
+  text: A controller cache containing the most recently fetched files.
+- id: d
+  text: A Git repository with version history and a protected review and merge process.
+answer:
+- d
+explanation:
+  correct: Git history and review workflows can associate a desired-state change with a revision and approval.
+  wrong:
+    a: A workstation file is not a shared or durable team history.
+    b: A mutable object name alone does not provide a reliable change proposal, review record, or immutable identity.
+    c: A controller cache is an implementation artifact and does not replace the authoritative authoring record.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - complete version history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

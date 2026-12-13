@@ -1,0 +1,20 @@
+id: az700-q-0011
+exam: az-700
+lang: ja
+scenario: 組織では、ブランチ ネットワークの追加に伴って経路広告が変化する、サポート対象の NVA を運用しています。現在、エンジニアは各アプライアンスの静的ルート一覧を手動で更新しています。
+question: アプライアンスと動的に経路を交換するために設計された Azure サービスはどれですか。
+options:
+- id: a
+  text: スケジュールに従って実行する Network Watcher の Connection troubleshoot。
+- id: b
+  text: パブリック IP プレフィックスを関連付けた Azure NAT Gateway。
+- id: c
+  text: サポート対象の NVA と BGP 経路交換を行う Azure Route Server。
+- id: d
+  text: 各ブランチのプレフィックスを登録したパブリック DNS ゾーン。
+explanation:
+  correct: Azure Route Server は BGP を使用して Azure とサポート対象の NVA の間で経路を交換し、変化するプレフィックスに対する手動の経路管理を減らします。
+  wrong:
+    a: Connection troubleshoot は接続を診断する機能であり、動的ルーティング サービスではありません。
+    b: NAT Gateway は送信元アドレス変換を行います。ネットワーク経路は交換しません。
+    d: DNS レコードは名前をアドレスに対応付けますが、ネットワーク経路は設定しません。

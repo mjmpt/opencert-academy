@@ -1,0 +1,44 @@
+id: az700-q-0032
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Sicherheitsingenieur muss nur ausgewählten Virtual-WAN-Datenverkehr durch eine integrierte Firewall-NVA
+  untersuchen lassen.
+question: Welcher Ansatz begrenzt unbeabsichtigte Routenänderungen am besten?
+options:
+- id: a
+  text: Alle Routen in einer einzigen Standardtabelle weitergeben und sämtlichen Datenverkehr untersuchen
+- id: b
+  text: Eine Routenrichtlinie für die ausgewählten Präfixe definieren und Hin- und Rückwege überprüfen
+- id: c
+  text: VNet-Verbindungen entfernen, damit Zweigstellen keine Spoke-Netzwerke erreichen
+- id: d
+  text: Eine beliebige Marketplace-VM im Hub bereitstellen und als nächsten Hop festlegen
+answer:
+- b
+explanation:
+  correct: Eine gezielte Routenrichtlinie leitet den vorgesehenen Datenverkehr durch die Untersuchung. Beide Richtungen
+    müssen geprüft werden, damit die zustandsbehaftete Untersuchung symmetrische Datenströme sieht.
+  wrong:
+    a: Die breite Weitergabe aller Routen kann auch nicht zugehörigen Datenverkehr verändern und ist nicht gezielt.
+    c: Das Entfernen von Verbindungen setzt keine gezielte Untersuchung um und unterbricht die erforderliche Erreichbarkeit.
+    d: Als integrierte NVA im Hub können nur dafür qualifizierte Integrationen bereitgestellt werden.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-nva-hub
+  title: Microsoft Learn documentation
+  checked: '2026-12-12'
+  expect:
+  - Not all Network Virtual Appliances in Azure Marketplace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

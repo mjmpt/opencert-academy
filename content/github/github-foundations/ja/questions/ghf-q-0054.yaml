@@ -1,0 +1,20 @@
+id: ghf-q-0054
+exam: github-foundations
+lang: ja
+scenario: ある開発者は、範囲が明確な複数ファイルにまたがるタスクを確認し、IDEでCopilotにファイルを編集させ、関連するコマンドを実行させたいと考えています。
+question: このタスクをツールを使って実行するためのCopilot機能はどれですか？
+options:
+- id: a
+  text: インライン補完のみ
+- id: b
+  text: Agentモード
+- id: c
+  text: Planモードのみ
+- id: d
+  text: チャットモデルの変更
+explanation:
+  correct: Agentモードでは、タスクを自律的に進め、ツールを使い、ファイルを編集し、コマンドを実行できます。
+  wrong:
+    a: インライン補完はコードを提案しますが、複数ステップのタスクは実行しません。
+    c: Planモードは実装計画を作成しますが、実装は行いません。
+    d: モデルを変更しても、それだけでタスクが実行されるわけではありません。

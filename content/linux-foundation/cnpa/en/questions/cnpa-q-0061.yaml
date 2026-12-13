@@ -1,0 +1,44 @@
+id: cnpa-q-0061
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-3.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer has one configuration base and separate directories for development, staging, and production.
+  The team wants production reconciliation to build only its own overlay.
+question: What should the production Kustomization target?
+options:
+- id: a
+  text: The repository root so every environment is applied together.
+- id: b
+  text: The development overlay because it changes most often.
+- id: c
+  text: The production overlay path in the source artifact.
+- id: d
+  text: The image registry URL without a manifest directory.
+answer:
+- c
+explanation:
+  correct: A Kustomization path should identify the configuration intended for that target, which in this case is
+    the production overlay.
+  wrong:
+    a: Reconciling the repository root may include unrelated environment configuration and blur the target boundary.
+    b: A production target should not build the development overlay.
+    d: The registry contains artifacts, not the directory of Kubernetes configuration to build.
+sources:
+- url: https://fluxcd.io/flux/guides/repository-structure/
+  title: Ways of structuring your repositories
+  checked: '2026-12-13'
+  expect:
+  - repository structure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

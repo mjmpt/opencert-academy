@@ -1,0 +1,20 @@
+id: pmp-q-0149
+exam: pmp
+lang: pl
+scenario: Podczas przeglądu okazuje się, że bazowy harmonogram znajduje się na laptopie byłego kontraktora. Obecny zespół nie może analizować odchyleń.
+question: Który czynnik wspomagający zarządzanie artefaktami zawiódł?
+options:
+- id: a
+  text: Dostosowywać artefakty
+- id: b
+  text: Tworzyć artefakty podczas zamykania projektu
+- id: c
+  text: Oceniać wyłącznie skuteczność zarządzania artefaktami
+- id: d
+  text: Zapewnić dostęp do artefaktów zespołowi projektowemu i zainteresowanym stronom, które ich potrzebują
+explanation:
+  correct: Dostępność artefaktów jest wyraźnie wskazana. Bazowy harmonogram, do którego nikt nie ma dostępu, nie może wspierać oceny statusu.
+  wrong:
+    a: Dostosowanie określa, jakie artefakty istnieją. Dostępność decyduje, czy można z nich korzystać.
+    b: Utworzenie artefaktów zamykających projekt następuje zbyt późno, by służyły do kontroli.
+    c: Ocena skuteczności zakłada, że artefakty są dostępne.

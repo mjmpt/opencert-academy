@@ -1,0 +1,23 @@
+id: ghf-q-0067
+exam: github-foundations
+lang: es
+scenario: Un equipo quiere que una incidencia se incorpore al proyecto con Status establecido en Todo cuando se
+  añade.
+question: ¿Qué configuración debe usar el administrador del proyecto?
+options:
+- id: a
+  text: Un hito del repositorio con una fecha límite
+- id: b
+  text: Una etiqueta llamada Todo sin flujo de trabajo
+- id: c
+  text: Una respuesta guardada que pide a quien reporta que establezca el estado
+- id: d
+  text: Un flujo de trabajo integrado que establece el estado cuando se añade un elemento
+explanation:
+  correct: Un flujo de trabajo integrado del proyecto puede establecer Status en Todo cuando se añade un elemento.
+  wrong:
+    a: Un hito agrupa incidencias y solicitudes de extracción del repositorio, pero no establece Status del proyecto
+      al añadir elementos.
+    b: Una etiqueta clasifica el trabajo del repositorio y no configura por sí misma una transición del estado del
+      proyecto.
+    c: Una respuesta guardada es texto de comentario reutilizable y no modifica los campos del proyecto.

@@ -1,0 +1,21 @@
+id: ghactions-q-0081
+exam: github-actions
+lang: es
+scenario: Un trabajo solicita las etiquetas self-hosted, linux, arm64 y release. Un ejecutor inactivo tiene las etiquetas
+  self-hosted, linux, x64 y release.
+question: ¿Qué debería investigar primero el administrador?
+options:
+- id: a
+  text: La discrepancia entre las etiquetas de arquitectura
+- id: b
+  text: Si el grupo de ejecutores tiene habilitados más trabajos simultáneos
+- id: c
+  text: Si el token del flujo de trabajo tiene permiso de escritura en el repositorio
+- id: d
+  text: Si se configuró un rango de IP estática
+explanation:
+  correct: Correcto. El ejecutor x64 no puede satisfacer la etiqueta arm64 solicitada.
+  wrong:
+    b: La simultaneidad puede ser relevante cuando se agota la capacidad, pero este ejecutor no es apto.
+    c: Los permisos del token afectan el acceso a la API después de la programación.
+    d: La configuración de IP estática afecta el tráfico saliente, no la programación.

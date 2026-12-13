@@ -1,0 +1,20 @@
+id: kcn-q-0053
+exam: kcna
+lang: zh-hans
+scenario: 一个结账 Pod 处于 Pending 状态，尚未分配节点。事件报告称，没有节点符合该 Pod 的放置规则。
+question: 操作员首先应检查什么？
+options:
+- id: a
+  text: Deployment 的滚动更新历史
+- id: b
+  text: 调度约束和节点可用性
+- id: c
+  text: Service 的 DNS 记录
+- id: d
+  text: 应用容器日志
+explanation:
+  correct: 将节点选择器、亲和性、污点、容忍度和请求的资源与调度事件进行比较。此时进程尚未启动，因此应用日志无法帮助识别这次放置失败。
+  wrong:
+    a: 滚动更新历史会显示模板修订，但事件指出的是调度决策。
+    c: Service DNS 不会将 Pod 分配到节点。
+    d: 容器尚未启动，因此其应用日志不是首要证据。

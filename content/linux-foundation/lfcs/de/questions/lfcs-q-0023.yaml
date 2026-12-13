@@ -1,0 +1,26 @@
+id: lfcs-q-0023
+exam: lfcs
+lang: de
+scenario: Ein Dienst kann ein neu gelabeltes Verzeichnis nicht lesen, während SELinux im Erzwingungsmodus läuft.
+  Der Administrator hat einen AVC-Eintrag vom Zeitpunkt des Fehlers und möchte die Ursache ermitteln, bevor er die
+  Richtlinie ändert.
+question: Welche Belege sollten zuerst miteinander abgeglichen werden?
+options:
+- id: a
+  text: Die Gesamtzahl der Dateien im Dateisystem und die Betriebszeit des Hosts.
+- id: b
+  text: Der Quellkontext und der Zielkontext des AVC-Eintrags, die angeforderte Berechtigung und der Zeitstempel
+    im Abgleich mit dem Dienstausfall.
+- id: c
+  text: Nur die Paketversion des Dienstes, ohne den Prozesskontext zu prüfen.
+- id: d
+  text: Die aktuelle umask der Shell eines nicht betroffenen interaktiven Benutzers.
+explanation:
+  correct: Diese AVC-Felder stellen den Zusammenhang zwischen dem verweigerten Vorgang, dem Prozess, dem Objekt,
+    der Zugriffsanforderung und dem Zeitpunkt des beobachteten Fehlers her.
+  wrong:
+    a: Dateianzahl und Betriebszeit zeigen nicht, welche SELinux-Entscheidung den Dienstvorgang blockiert hat.
+    c: Die Paketversion kann später relevant sein, belegt aber nicht, ob die protokollierte Verweigerung zu diesem
+      Prozess und Ziel gehört.
+    d: Die umask einer nicht betroffenen Shell wirkt sich auf neu erstellte Dateien dieser Shell aus und erklärt
+      nicht die protokollierte SELinux-Verweigerung dieses Dienstes.

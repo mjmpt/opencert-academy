@@ -1,0 +1,45 @@
+id: lfcs-q-0041
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-networking-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator adds a route for `203.0.113.0/24` through `192.0.2.1` on `ens192`. The route appears
+  in the live table and works until a reboot, after which it disappears.
+question: What is the appropriate next step to make the route survive reboot?
+options:
+- id: a
+  text: Repeat `ip route add` from an interactive shell and leave the terminal open during reboot.
+- id: b
+  text: Add the route to the persistent configuration managed by the service that owns `ens192`, then verify after
+    reload.
+- id: c
+  text: Change `net.ipv4.ip_forward` to 1 because all persistent routes depend on packet forwarding.
+- id: d
+  text: Add a second default route so the kernel copies the specific route into permanent storage.
+answer:
+- b
+explanation:
+  correct: '`ip route add` changes the running kernel table; persistence belongs in the active network manager''s
+    configuration.'
+  wrong:
+    a: An interactive command changes current state only and the shell does not restore routes during startup.
+    c: The forwarding sysctl controls routing packets between interfaces, not the persistence of this host route.
+    d: A second default route broadens traffic selection and does not store the specific prefix persistently.
+sources:
+- url: https://manpages.debian.org/bookworm/iproute2/ip-route.8.en.html
+  title: ip-route(8) (Debian Manpages)
+  checked: '2026-12-13'
+  expect:
+  - ip route { add | del | change | append | replace } ROUTE
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

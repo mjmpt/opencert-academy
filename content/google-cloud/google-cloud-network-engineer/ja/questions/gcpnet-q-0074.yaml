@@ -1,0 +1,20 @@
+id: gcpnet-q-0074
+exam: google-cloud-network-engineer
+lang: ja
+scenario: Partner Interconnectのアタッチメントが作成されました。
+question: Google管理者はプロバイダにどのプロビジョニング情報を提供しますか？
+options:
+- id: a
+  text: VPCサービスアカウントの秘密鍵
+- id: b
+  text: アタッチメントのペアリングキー
+- id: c
+  text: DNSゾーンのエクスポート
+- id: d
+  text: Cloud Routerの暗号化キー
+explanation:
+  correct: アタッチメントは、プロバイダ接続をリクエストするために使用する一意のペアリングキーを生成します。
+  wrong:
+    a: サービスアカウントの秘密鍵は、アタッチメントのペアリングに使用するものではありません。
+    c: DNSのエクスポートではInterconnectをプロビジョニングできません。
+    d: Cloud Routerは、そのような暗号化キーを提供しません。

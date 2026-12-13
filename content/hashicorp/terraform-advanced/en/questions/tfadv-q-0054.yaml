@@ -1,0 +1,46 @@
+id: tfadv-q-0054
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-4c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A network module upgrade changes an omitted input's default. Terraform initializes successfully, but the
+  reviewed plan now proposes replacing a production gateway.
+question: What should the change reviewer do before approving the run?
+options:
+- id: a
+  text: Apply immediately because module initialization completed without errors
+- id: b
+  text: Compare the release notes and plan, then confirm whether the replacement is intended
+- id: c
+  text: Remove the module version constraint so Terraform can select another release
+- id: d
+  text: Delete the gateway from state so the module can recreate it cleanly
+answer:
+- b
+explanation:
+  correct: Initialization only installs dependencies. The release behavior and planned replacement need review before
+    any production apply.
+  wrong:
+    a: Successful initialization does not validate the infrastructure actions or prove that changed defaults are
+      safe.
+    c: Removing the constraint broadens selection and does not explain or resolve the proposed replacement.
+    d: Removing a live object from state abandons Terraform's tracking and can create additional risk instead of
+      diagnosing the change.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/configuration
+  title: Use modules in your configuration
+  checked: '2026-12-13'
+  expect:
+  - Apply the configuration to provision the module's resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

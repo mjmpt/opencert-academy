@@ -1,0 +1,24 @@
+id: itil-q-0062
+exam: itil5f
+lang: es
+scenario: Un registro de mejora muestra que se han completado acciones, pero los resultados
+  para los consumidores permanecen estancados. El comité de revisión debe determinar
+  qué falló según el modelo.
+question: ¿Qué diagnóstico es adecuado?
+options:
+- id: a
+  text: Se ejecutaron acciones sin medir los resultados frente a la línea base, por
+    lo que la etapa de comprobación nunca evaluó la mejora
+- id: b
+  text: Los resultados para los consumidores quedan fuera del modelo de mejora
+- id: c
+  text: La ejecución por sí sola demuestra que hubo una mejora
+- id: d
+  text: Los objetivos siempre deben elevarse después de completar las acciones
+explanation:
+  correct: Completar acciones es ejecución. La mejora solo queda demostrada cuando
+    las mediciones se acercan al objetivo en condiciones reales.
+  wrong:
+    b: Los resultados para los consumidores son el propósito del modelo.
+    c: Completar actividades no significa que hayan mejorado los resultados.
+    d: Elevar los objetivos sin datos oculta el fracaso.

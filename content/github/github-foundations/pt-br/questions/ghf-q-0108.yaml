@@ -1,0 +1,24 @@
+id: ghf-q-0108
+exam: github-foundations
+lang: pt-br
+scenario: Um engenheiro precisa de uma estrutura inicial padrão para novos projetos e espera que os repositórios
+  gerados recebam merges automáticos do histórico da estrutura inicial mais tarde.
+question: O que o revisor deve esclarecer?
+options:
+- id: a
+  text: Uma branch cria um repositório independente com configurações separadas.
+- id: b
+  text: Forks não podem conter branches nem pull requests.
+- id: c
+  text: Modelos geram repositórios independentes com históricos não relacionados, por isso não oferecem essa relação
+    contínua de merge.
+- id: d
+  text: A pesquisa de repositórios sincroniza automaticamente os arquivos dos projetos gerados.
+explanation:
+  correct: Os repositórios gerados a partir de modelos são independentes e não recebem merges contínuos do histórico
+    do modelo.
+  wrong:
+    a: Uma branch faz parte de um repositório existente e não cria um repositório independente com configurações
+      separadas.
+    b: Forks são compatíveis com branches e pull requests, portanto esses recursos não estão ausentes.
+    d: A pesquisa ajuda a localizar repositórios, mas não sincroniza os arquivos deles.

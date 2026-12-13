@@ -1,0 +1,20 @@
+id: az700-q-0025
+exam: az-700
+lang: zh-hant
+scenario: 醫院要求 Azure 存取連線跨越地緣政治邊界，並透過 Microsoft 網路連接兩個內部部署資料中心。
+question: 架構師應評估哪一種電路層級與功能？
+options:
+- id: a
+  text: Standard 層級搭配 FastPath
+- id: b
+  text: Local 層級搭配私人對等互連
+- id: c
+  text: Premium 層級搭配 Global Reach
+- id: d
+  text: ExpressRoute Direct 搭配 Microsoft 對等互連
+explanation:
+  correct: Premium 可將電路的連線範圍延伸至跨地緣政治邊界。Global Reach 是透過 ExpressRoute 電路在內部部署網站之間交換流量的功能。
+  wrong:
+    a: Standard 不會將連線範圍延伸至跨地緣政治邊界，而 FastPath 不會連接兩個客戶網站。
+    b: Local 是為鄰近區域的連線而設計，不提供跨地理區域的連線範圍。
+    d: ExpressRoute Direct 是實體交接模式，而 Microsoft 對等互連用於支援的公用服務，不適用於此設計。

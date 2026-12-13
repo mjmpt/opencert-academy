@@ -1,0 +1,37 @@
+id: vaultadv-q-0013
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment broker generates an AppRole SecretID for a new reconciliation worker. The security design
+  says the worker must receive the credential without the broker or deployment log exposing its plaintext value.
+question: Which delivery method best meets this requirement?
+options:
+- id: a
+  text: Place the SecretID in a deployment environment variable and mask the variable name in logs.
+- id: b
+  text: Disable SecretID binding so the worker can log in with the RoleID alone.
+- id: c
+  text: Generate the SecretID with a short-lived response-wrapping token and deliver that token to the worker.
+- id: d
+  text: Store the SecretID in the worker image and delete the source file after building it.
+answer:
+- c
+explanation:
+  correct: Response wrapping places the SecretID behind a short-lived, single-use token for the intended worker
+    to unwrap.
+  wrong:
+    a: Masking a variable name does not protect the value from process configuration or logging paths.
+    b: Removing the SecretID requirement weakens the role and does not provide confidential delivery.
+    d: Deleting a build source does not remove a credential from image layers or registries.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth/approle/approle-pattern
+  title: Best practices for AppRole authentication (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - AppRole response wrapping
+status: draft

@@ -1,0 +1,26 @@
+id: az700-q-0008
+exam: az-700
+lang: pt-br
+scenario: Uma zona DNS Privada contém o registro correto do banco de dados e está vinculada à VNet do aplicativo.
+  Uma VM do aplicativo usa um servidor DNS personalizado configurado diretamente na VNet e não consegue resolver
+  o nome.
+question: Qual é a melhor próxima verificação de design?
+options:
+- id: a
+  text: Configurar o resolver personalizado para encaminhar o sufixo privado por meio de um endpoint de entrada
+    do Azure DNS Private Resolver
+- id: b
+  text: Substituir a zona privada por uma zona DNS pública
+- id: c
+  text: Confirmar que a VM tem um endereço IP público voltado para a Internet
+- id: d
+  text: Fazer peering da VNet com ela mesma para aplicar o vínculo da zona privada
+explanation:
+  correct: A VM envia consultas ao resolver personalizado. Esse resolver precisa de um caminho de encaminhamento
+    para o DNS do Azure, como um encaminhador condicional direcionado ao endpoint de entrada do resolver.
+  wrong:
+    b: Alterar a zona para pública exporia um namespace e ainda não corrigiria o caminho de consulta do DNS personalizado.
+    c: Um endereço voltado para a Internet não tem relação com a resolução da zona privada e não corrigiria o caminho
+      do resolver DNS personalizado.
+    d: Um vínculo de zona DNS Privada e o peering de VNet têm finalidades diferentes; fazer peering de uma VNet
+      com ela mesma não é uma solução de DNS.

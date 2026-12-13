@@ -1,0 +1,47 @@
+id: az700-q-0022
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A datacenter migration includes a small group of virtual machines whose application licenses are bound
+  to their existing private IP addresses. The network team can route the destination subnet through an S2S connection,
+  but the application owner cannot approve address changes during this migration.
+question: Which design should the team assess for this constrained migration case?
+options:
+- id: a
+  text: Replace the S2S connection with a point-to-site gateway for the server subnet
+- id: b
+  text: Evaluate Azure Extended Network for the subnet, including its documented limits and prerequisites
+- id: c
+  text: Advertise the same subnet from Azure and on-premises through BGP without changing the topology
+- id: d
+  text: Create a second local network gateway with the same prefixes to preserve the addresses
+answer:
+- b
+explanation:
+  correct: Azure Extended Network is intended for cases where machines cannot change their IP addresses during migration.
+    The team must confirm the subnet, appliance, routing, and capacity requirements before choosing it.
+  wrong:
+    a: Point-to-site VPN connects individual client computers and does not extend the server subnet for migrated
+      workloads.
+    c: Advertising the same prefix from both locations creates ambiguous routing and does not itself preserve machine
+      connectivity.
+    d: Duplicate local network gateway definitions do not stretch a subnet or make overlapping routes safe.
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/azure-extended-network
+  title: Extend your on-premises subnets into Azure using extended network for Azure (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - only be used for machines that can't have their IP address changed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

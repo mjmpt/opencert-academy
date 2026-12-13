@@ -1,0 +1,47 @@
+id: vault-q-0034
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A scheduled inventory job runs for eight minutes, exits, and authenticates again at its next run. It has
+  no renewal loop.
+question: Which token type fits this lifecycle?
+options:
+- id: a
+  text: A batch token with a TTL that covers the job.
+- id: b
+  text: A token with no expiration because the job is scheduled.
+- id: c
+  text: A renewable service token that is stored indefinitely.
+- id: d
+  text: A root token shared by every job instance.
+answer:
+- a
+explanation:
+  correct: A batch token is a reasonable fit for a short stateless job that can authenticate again; set a TTL that
+    covers the run because batch tokens cannot renew.
+  wrong:
+    b: A scheduled job still needs a bounded token lifetime; scheduling does not make a token non-expiring.
+    c: This workload has no renewal requirement, so indefinite service-token state adds lifecycle burden without
+      meeting a need.
+    d: Root credentials are excessive for an inventory job and should not be shared among job instances.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/create
+  title: token create command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault token create
+  - orphan
+  - periodic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

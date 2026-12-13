@@ -1,0 +1,44 @@
+id: cnpa-q-0066
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform API accepts a Deployment update that raises replicas from two to five. Immediately after the
+  API call, only two Pods are ready.
+question: What should the service team infer from the successful API response?
+options:
+- id: a
+  text: All five Pods have started, but readiness information has not been persisted.
+- id: b
+  text: The Deployment controller rejected the update because ready replicas did not increase synchronously.
+- id: c
+  text: The API server has finished scheduling all Pods and the remaining delay is only in the user interface.
+- id: d
+  text: The requested object was accepted, while controllers still need to reconcile and the workload may have constraints.
+answer:
+- d
+explanation:
+  correct: Acceptance of the object records the requested state. Reconciliation and workload readiness are asynchronous
+    and can be blocked by other conditions.
+  wrong:
+    a: The response does not imply that five Pods started; inspect status and child objects.
+    b: A successful API response indicates the update was accepted. Lack of immediate readiness does not mean rejection.
+    c: The API server stores and serves objects. Scheduling and startup are separate work.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Kubernetes Objects
+  checked: '2026-12-13'
+  expect:
+  - actual state to match the desired state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

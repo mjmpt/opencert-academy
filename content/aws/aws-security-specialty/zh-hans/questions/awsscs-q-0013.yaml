@@ -1,0 +1,20 @@
+id: awsscs-q-0013
+exam: aws-security-specialty
+lang: zh-hans
+scenario: CloudTrail 跟踪在 `LatestCloudWatchLogsDeliveryError` 中报告了一个值，而 S3 传送正常。
+question: 响应人员应调查哪项修复措施？
+options:
+- id: a
+  text: 纠正跟踪使用的 CloudWatch Logs 角色策略。
+- id: b
+  text: 向 S3 存储桶策略添加 CloudWatch Logs 权限。
+- id: c
+  text: 在每个成员账户中启用选择加入区域，而不检查跟踪区域。
+- id: d
+  text: 仅更改 S3 存储桶加密密钥策略。
+explanation:
+  correct: AWS 指出了 CloudWatch Logs 传送错误字段，并指导操作人员检查 CloudWatch Logs 角色策略。
+  wrong:
+    b: S3 存储桶策略管理 S3 访问权限，不会授权向 CloudWatch Logs 传送。
+    c: 区域注册与缺少成员活动有关，但报告的错误指向 Logs 目标路径。
+    d: S3 加密密钥策略无法解决单独的 CloudWatch Logs 角色授权错误。

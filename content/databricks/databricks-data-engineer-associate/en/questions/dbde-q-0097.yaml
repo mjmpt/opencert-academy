@@ -1,0 +1,44 @@
+id: dbde-q-0097
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-gov-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A governance team wants a reusable mask to apply to sensitive columns across existing and newly tagged
+  tables in one schema.
+question: What should the team configure?
+options:
+- id: a
+  text: A separate manually attached mask on only the current table and no tagging process.
+- id: b
+  text: A schema-scoped ABAC column-mask policy that matches governed tags.
+- id: c
+  text: A catalog BROWSE grant for the privacy group.
+- id: d
+  text: A metastore SELECT grant that makes the mask unnecessary.
+answer:
+- b
+explanation:
+  correct: ABAC policies can be attached at schema scope and match governed tags, supporting centralized rules across
+    qualifying tables and columns.
+  wrong:
+    a: A manual mask on one table does not automatically cover other matching or newly tagged tables.
+    c: BROWSE enables metadata discovery but does not apply masking.
+    d: SELECT grants access; it does not mask sensitive column values.
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts
+  title: Databricks Unity Catalog documentation
+  checked: '2026-12-13'
+  expect:
+  - these attributes are represented through governed tags
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsscs-q-0015
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 新调用的 Lambda 函数在预期的可见时间间隔后仍没有日志组。其执行角色允许 `logs:CreateLogGroup` 和 `logs:CreateLogStream`，但不允许 `logs:PutLogEvents`。
+question: 最小范围的可能修正是什么？
+options:
+- id: a
+  text: 向函数执行角色授予 `cloudtrail:PutEventSelectors`。
+- id: b
+  text: 更改 CloudWatch 警报的缺失数据设置，将其视为违例。
+- id: c
+  text: 添加 `sns:Publish`，以便 Lambda 创建日志流。
+- id: d
+  text: 允许函数已配置的日志资源使用 `logs:PutLogEvents`。
+explanation:
+  correct: Lambda 需要 `logs:PutLogEvents` 才能上传日志事件。其他创建操作权限已经存在，因此应在合适的范围内添加缺少的写入操作权限。
+  wrong:
+    a: CloudTrail 事件选择器不会授权 Lambda 传送日志。
+    b: 警报处理方式的更改会影响评估行为，无法创建缺少的生产者日志事件。
+    c: 发布 SNS 消息不是 Lambda 写入 CloudWatch Logs 所使用的权限。

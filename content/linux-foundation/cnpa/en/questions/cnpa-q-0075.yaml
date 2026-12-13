@@ -1,0 +1,43 @@
+id: cnpa-q-0075
+exam: cnpa
+objective_ids:
+- cnpa-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An audit permits Crossplane to report on an existing storage resource but forbids it from changing or
+  deleting that resource. The installed provider supports the documented management policies.
+question: Which policy should the platform team configure for this observe-only requirement?
+options:
+- id: a
+  text: Create and Update, so the provider can correct all discovered settings
+- id: b
+  text: Delete, so removal of the Kubernetes object preserves cloud state
+- id: c
+  text: Update and Delete, so the provider can enforce and clean up state
+- id: d
+  text: Observe, so the provider reads the external resource without changing it
+answer:
+- d
+explanation:
+  correct: The Observe policy permits observation without making changes to the external resource.
+  wrong:
+    a: Create and Update permit actions beyond observation.
+    b: Delete is a destructive action and does not describe observe-only behavior.
+    c: Update and Delete explicitly allow changes and deletion.
+sources:
+- url: https://docs.crossplane.io/latest/managed-resources/managed-resources/
+  title: Managed Resources
+  checked: '2026-12-13'
+  expect:
+  - Observe
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

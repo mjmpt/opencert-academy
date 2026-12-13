@@ -1,0 +1,42 @@
+id: ghadmin-q-0061
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A repository has a Dependabot alert and Dependabot security updates are enabled.
+question: What should the maintainer expect when a compatible fix is available?
+options:
+- id: a
+  text: Dependabot may open a pull request for the minimum version that includes the patch
+- id: b
+  text: The dependency graph is disabled after the alert is generated
+- id: c
+  text: The alert is dismissed without changing the dependency
+- id: d
+  text: GitHub automatically deploys the fixed dependency to production
+answer:
+- a
+explanation:
+  correct: Dependabot can raise a pull request for the minimum version containing the patch and link it to the alert.
+  wrong:
+    b: Security updates rely on the dependency graph rather than disabling it.
+    c: Dismissing an alert does not update a dependency.
+    d: Dependabot proposes a change; it does not automatically deploy it.
+sources:
+- url: https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - minimum version that includes the patch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

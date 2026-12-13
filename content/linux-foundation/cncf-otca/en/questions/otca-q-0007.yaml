@@ -1,0 +1,44 @@
+id: otca-q-0007
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A framework emits an unfamiliar HTTP method. The team wants its spans to preserve a documented representation
+  and avoid silently labeling it as GET.
+question: What should the administrator consult before changing method handling?
+options:
+- id: a
+  text: The resource convention for service.name defaults
+- id: b
+  text: The log record data model for severity mapping
+- id: c
+  text: The metric naming rules for histogram units
+- id: d
+  text: The HTTP semantic convention notes for known and unknown methods
+answer:
+- d
+explanation:
+  correct: The HTTP span convention specifies how method values are represented, including an unknown method and
+    supported configuration.
+  wrong:
+    a: Resource identity does not define HTTP request method representation.
+    b: Log severity mapping is unrelated to HTTP span method values.
+    c: Metric histogram units do not determine span method semantics.
+sources:
+- url: https://opentelemetry.io/docs/specs/semconv/http/http-spans/
+  title: Semantic conventions for HTTP spans (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - _OTHER
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

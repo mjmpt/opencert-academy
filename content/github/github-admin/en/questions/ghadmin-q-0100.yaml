@@ -1,0 +1,47 @@
+id: ghadmin-q-0100
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The release team needs a production cloud credential for one protected deployment workflow. The cloud
+  provider supports federation with GitHub Actions.
+question: Which design avoids a static credential stored in repository settings?
+options:
+- id: a
+  text: Add a long-lived administrator token as an organization secret shared with every repository.
+- id: b
+  text: Give every self-hosted runner a shared production credential in its shell profile.
+- id: c
+  text: Write the credential into the workflow file and rely on log masking.
+- id: d
+  text: Use OIDC with a vault trust policy restricted to the repository and protected environment.
+answer:
+- d
+explanation:
+  correct: OIDC lets the workflow request a short-lived access token, while provider-side claims restrict which
+    workflow can exchange it.
+  wrong:
+    a: An organization secret with access to every repository is long-lived and wider in scope than this single
+      protected deployment needs.
+    b: A shared credential on every runner is static, difficult to rotate safely, and available to unrelated jobs
+      that use those hosts.
+    c: A credential in the workflow file is exposed in source history; log masking only redacts output and does
+      not protect the stored value.
+sources:
+- url: https://docs.github.com/en/actions/concepts/security/openid-connect
+  title: OpenID Connect
+  checked: '2026-12-13'
+  expect:
+  - request a short-lived access token from the cloud provider through OIDC
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

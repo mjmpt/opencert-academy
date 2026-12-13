@@ -1,0 +1,26 @@
+id: az700-q-0006
+exam: az-700
+lang: es
+scenario: Las máquinas virtuales de Azure de una VNet de concentrador deben resolver registros de `corp.example`
+  alojados en las instalaciones. La organización implementó Azure DNS Private Resolver y tiene servidores DNS locales
+  accesibles.
+question: ¿Qué debe configurar el ingeniero de redes para la ruta de consultas de Azure a las instalaciones?
+options:
+- id: a
+  text: Un vínculo a una zona DNS privada sin regla de reenvío ni punto de conexión del solucionador
+- id: b
+  text: Un punto de conexión de entrada y un registro DNS público para cada host corporativo
+- id: c
+  text: Un punto de conexión de salida, una regla de reenvío para corp.example y una asociación del conjunto de
+    reglas con la VNet de concentrador
+- id: d
+  text: Una dirección IP pública en cada máquina virtual y una entrada de host estática
+explanation:
+  correct: Los clientes de Azure usan un punto de conexión de salida y una regla de reenvío que apunta a los servidores
+    DNS corporativos. El conjunto de reglas debe asociarse con la VNet de concentrador.
+  wrong:
+    a: Un vínculo a una zona privada no reenvía las consultas corporativas al DNS local.
+    b: Un punto de conexión de entrada recibe consultas de clientes externos dirigidas a Azure; no es la ruta de
+      reenvío de Azure a las instalaciones.
+    d: Las direcciones públicas de máquinas virtuales y las entradas por host no proporcionan reenvío DNS administrado
+      basado en sufijos.

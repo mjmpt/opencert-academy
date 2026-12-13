@@ -1,0 +1,20 @@
+id: az700-q-0007
+exam: az-700
+lang: zh-hant
+scenario: Azure VM 必須解析由內部部署環境代管的公司命名空間記錄。VNet 設定為使用組織自訂的 DNS 伺服器，且可透過 ExpressRoute 連線至這些伺服器。
+question: DNS 團隊必須確保什麼，才能讓這些用戶端解析公司名稱？
+options:
+- id: a
+  text: 建立具有公司尾碼的公用 Azure DNS 區域
+- id: b
+  text: 設定自訂 DNS 伺服器代管或轉送公司命名空間
+- id: c
+  text: 將 Private DNS 區域連結至 VNet，並依賴此連結覆寫自訂 DNS
+- id: d
+  text: 為每筆個別 DNS 記錄新增路由表項目
+explanation:
+  correct: 使用自訂 DNS 的 VM 會將查詢傳送至已設定的伺服器。這些伺服器必須具有通往公司命名空間的權威或轉送路徑。
+  wrong:
+    a: 公用區域會在公用 DNS 中顯示，且不會自動將組織內部記錄提供給使用自訂 DNS 的用戶端。
+    c: Private DNS 區域的 VNet 連結不會自動重新導向使用任意自訂 DNS 伺服器的用戶端。
+    d: 路由提供 IP 可連線性，不會執行 DNS 名稱解析。

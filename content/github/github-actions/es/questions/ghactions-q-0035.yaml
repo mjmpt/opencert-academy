@@ -1,0 +1,26 @@
+id: ghactions-q-0035
+exam: github-actions
+lang: es
+scenario: El archivo README de un repositorio público debe mostrar si el flujo de trabajo de publicación está pasando
+  en la rama protegida `main`, incluso cuando las ramas de funcionalidades ejecutan el mismo flujo de trabajo.
+question: ¿Cómo debe configurar el equipo la URL de la insignia de estado?
+options:
+- id: a
+  text: Use una URL de entorno de implementación porque las insignias indican el estado de aprobación del entorno.
+- id: b
+  text: Use la URL de la insignia del flujo de trabajo sin filtros porque las insignias siempre muestran main.
+- id: c
+  text: Use la URL de la última ejecución con un parámetro de consulta `status=success` para forzar una insignia
+    verde.
+- id: d
+  text: Use la URL de la insignia del flujo de trabajo con el parámetro de consulta branch establecido en main.
+explanation:
+  correct: El parámetro branch selecciona main para la insignia. Sin un filtro, la insignia usa la rama predeterminada,
+    que quizá no sea main.
+  wrong:
+    a: Una insignia de estado indica el estado del flujo de trabajo. No indica la aprobación del entorno ni es una
+      URL de implementación.
+    b: La rama predeterminada controla la insignia sin filtros. El equipo debe comprobar que sea main en vez de
+      darlo por sentado.
+    c: Un parámetro de consulta de estado no puede forzar el éxito. La insignia indica el estado del flujo de trabajo
+      según sus ejecuciones.

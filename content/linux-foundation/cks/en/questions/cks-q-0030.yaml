@@ -1,0 +1,51 @@
+id: cks-q-0030
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A media company patches a worker image and removes a package thought to be unused. After replacement,
+  the node registers but a class of stateful Pods cannot attach volumes. The node still reports Ready, and the image
+  team has not compared required storage integrations with its baseline.
+question: What should the platform team do first to make the hardening process reliable?
+options:
+- id: a
+  text: Disable readiness checks so the scheduler continues using the affected node.
+- id: b
+  text: Remove the storage integration from the baseline because the node object is Ready.
+- id: c
+  text: Reinstall every package from the previous image and stop recording package changes.
+- id: d
+  text: Compare the image change with the role-specific baseline, restore or add the required storage component,
+    then retest before rollout.
+answer:
+- d
+explanation:
+  correct: Readiness alone does not prove that every node integration or workload path works. The team should identify
+    the removed dependency, restore the component required by that node role, and validate storage behavior in staging
+    before broader deployment.
+  wrong:
+    a: Disabling health checks hides evidence and can leave workloads scheduled onto a node that cannot satisfy
+      their storage needs.
+    b: A Ready node can still fail a specific workload function. Removing a required storage integration from the
+      baseline would conceal the defect.
+    c: Blindly reinstalling all prior packages abandons the footprint objective and does not identify which dependency
+      is necessary.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/nodes/
+  title: Nodes
+  checked: '2026-12-13'
+  expect:
+  - if the node is healthy
+  - eligible to run a Pod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+lang: en
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ckad-q-0070
+objective_ids:
+- ckad-5.3
+type: single
+difficulty_target: easy
+scenario: A team applies an Ingress with valid host and path rules, but no requests reach its Services. The cluster
+  has no ingress controller installed.
+question: What must the team add for the Ingress rules to affect traffic?
+options:
+- id: a
+  text: A ConfigMap containing the requested URL paths
+- id: b
+  text: An ingress controller configured to handle the Ingress class
+- id: c
+  text: A NodePort on every selected application Pod
+- id: d
+  text: A second Ingress object with the same host
+answer:
+- b
+explanation:
+  correct: An Ingress object records routing intent. A running controller watches it and implements the routes.
+  wrong:
+    a: URL paths belong in Ingress rules, not an arbitrary ConfigMap.
+    c: Ingress backends target Services, and per-Pod NodePorts are not the controller requirement.
+    d: Duplicate route declarations do not provide a data plane.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/
+  title: Ingress Controllers (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - You need to select at least one ingress controller
+  - there must be an ingress controller running

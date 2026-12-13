@@ -1,0 +1,43 @@
+id: vault-q-0081
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5g
+lang: en
+difficulty_target: hard
+type: single
+scenario: A database engine is mounted and visible in Vault's mount list. A service token is denied when it requests
+  a role from that mount.
+question: Which check best distinguishes authorization from mount configuration?
+options:
+- id: a
+  text: Check whether the UI administrator left the page open.
+- id: b
+  text: Disable and re-enable the database mount.
+- id: c
+  text: Inspect the service token's capabilities on the exact mount and role path.
+- id: d
+  text: Check whether KV v2 version history is enabled.
+answer:
+- c
+explanation:
+  correct: A visible mount can still deny a token. Review policy capabilities for the requested database role path.
+  wrong:
+    a: An administrator's UI session does not determine the service token's policy capabilities.
+    b: Remounting is not a targeted response to an authorization denial and may disrupt clients.
+    d: KV version history does not authorize requests to a database secrets engine.
+sources:
+- url: https://developer.hashicorp.com/vault/api-docs/system/mounts
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - /sys/mounts
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

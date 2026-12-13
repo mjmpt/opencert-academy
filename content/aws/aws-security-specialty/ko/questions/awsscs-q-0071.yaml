@@ -1,0 +1,21 @@
+id: awsscs-q-0071
+exam: aws-security-specialty
+lang: ko
+scenario: 한 회사가 AWS Organizations를 사용하며, 중앙 플랫폼 팀이 선택된 멤버 계정 OU에 승인된 IAM 기준 구성을 배포하려고 합니다. 팀은 교차 계정 실행 역할을 수동으로
+  만들고 싶지 않습니다.
+question: 이 요구 사항을 가장 잘 충족하는 배포 모델은 무엇입니까?
+options:
+- id: a
+  text: IAM 역할 리소스 정의를 포함하는 조직 전체 SCP
+- id: b
+  text: 모든 대상 계정에 역할을 수동으로 생성한 자체 관리형 StackSet
+- id: c
+  text: 각 계정에서 수동으로 시작하는 별도의 CloudFormation 스택
+- id: d
+  text: 신뢰할 수 있는 액세스가 활성화된 서비스 관리형 CloudFormation StackSet
+explanation:
+  correct: 서비스 관리형 StackSet은 Organizations와 통합되며, 신뢰할 수 있는 액세스가 활성화된 후 멤버 계정에 배포하는 데 필요한 역할을 생성합니다.
+  wrong:
+    a: SCP는 보안 주체에 대한 권한 가드레일을 설정합니다. IAM 역할을 정의하거나 프로비저닝하지는 않습니다.
+    b: 자체 관리 권한을 사용하려면 팀이 관리 및 실행 역할을 설정해야 하며, 이는 시나리오에서 피하고자 하는 유지 관리 작업입니다.
+    c: 개별 스택으로 리소스를 생성할 수는 있지만, 요청된 중앙 관리 방식의 조직 인식형 배포를 제공하지는 않습니다.

@@ -1,0 +1,20 @@
+id: awsscs-q-0014
+exam: aws-security-specialty
+lang: ko
+scenario: 제어된 테스트 중 CloudWatch 로그 경보가 ALARM 상태가 되지만, 승인된 SNS 엔드포인트에는 아무것도 수신되지 않습니다.
+question: 다음으로 수행할 최선의 진단은 무엇입니까?
+options:
+- id: a
+  text: 경보 작업 대상을 확인하고 SNS 주제와 구독 전달 경로를 검증합니다.
+- id: b
+  text: Logs Insights 쿼리를 변경하여 더 큰 개수를 반환하도록 합니다.
+- id: c
+  text: 알림을 강제로 보내도록 경보를 복합 경보로 바꿉니다.
+- id: d
+  text: 경보 상태를 구독자가 메시지를 수락했다는 증거로 간주합니다.
+explanation:
+  correct: 경보가 ALARM 상태에 도달했으므로 이 테스트에서는 입력 및 평가 단계가 작동했습니다. 구성된 작업 대상과 후속 전달을 검증합니다.
+  wrong:
+    b: ALARM 전환 이후 쿼리를 변경해도 알림 대상의 문제를 진단할 수 없습니다.
+    c: 복합 경보로는 유효하지 않거나 연결할 수 없는 SNS 대상을 복구할 수 없습니다.
+    d: CloudWatch는 구성된 작업을 검증하지 않습니다. ALARM 상태만으로는 구독자가 메시지를 수신했다고 볼 수 없습니다.

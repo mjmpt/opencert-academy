@@ -1,0 +1,26 @@
+id: awsscs-q-0035
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa implanta um assistente de IA generativa que pode recuperar registros de suporte e invocar
+  uma ferramenta de reembolso. Uma injeção de prompt em um documento recuperado convence o modelo a solicitar reembolsos
+  para contas sem relação com o caso.
+question: Qual alteração limita com mais eficácia o impacto desse ataque?
+options:
+- id: a
+  text: Aplicar autorização do usuário e restrições de reembolso no código da ferramenta no servidor.
+- id: b
+  text: Conceder ao modelo uma função mais ampla para que ele possa verificar mais dados de clientes.
+- id: c
+  text: Adicionar um prompt de sistema mais rigoroso dizendo que as solicitações de reembolso devem ser seguras.
+- id: d
+  text: Armazenar todos os registros recuperados no prompt para dar mais contexto ao modelo.
+explanation:
+  correct: O aplicativo deve aplicar identidade, escopo da conta e regras de negócio antes que uma ferramenta que
+    altera o estado seja executada. O texto do modelo não é confiável e não pode servir como limite de autorização.
+  wrong:
+    b: Permissões mais amplas aumentam o dano possível de uma solicitação comprometida ou manipulada e ainda não
+      estabelecem quais clientes o usuário pode afetar.
+    c: Uma instrução no prompt pode orientar o comportamento, mas não impede de forma confiável que conteúdo malicioso
+      influencie um modelo nem estabelece controle de acesso aplicável.
+    d: Adicionar mais registros pode expor informações confidenciais e não restringe a autoridade da operação de
+      reembolso.

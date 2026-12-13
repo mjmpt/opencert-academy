@@ -1,0 +1,22 @@
+id: dbde-q-0008
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um parceiro entrega diariamente uma pasta de arquivos JSON. A tarefa SQL agendada deve carregar os arquivos
+  recém-chegados em uma tabela Delta e usar o rastreamento de carregamento associado à tabela.
+question: Qual mecanismo corresponde a esse padrão de carregamento?
+options:
+- id: a
+  text: Iniciar uma consulta de streaming permanente sem checkpoint.
+- id: b
+  text: Ler a pasta manualmente e anexar seu conteúdo em cada execução agendada.
+- id: c
+  text: Usar COPY INTO com o caminho estável da origem e a tabela Delta de destino.
+- id: d
+  text: Mover os arquivos para um diretório do workspace do notebook antes do carregamento.
+explanation:
+  correct: COPY INTO é um carregamento incremental de arquivos, orientado a SQL, em tabelas Delta.
+  wrong:
+    a: Uma consulta de streaming sem estado durável de progresso não é um pipeline confiável que possa ser reiniciado.
+    b: Anexar um diretório completo em cada execução agendada pode duplicar arquivos anteriores.
+    d: Arquivos do workspace não são necessários como etapa intermediária para ingerir dados do armazenamento de
+      objetos na nuvem.

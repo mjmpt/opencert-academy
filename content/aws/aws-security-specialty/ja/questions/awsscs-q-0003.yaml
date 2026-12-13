@@ -1,0 +1,20 @@
+id: awsscs-q-0003
+exam: aws-security-specialty
+lang: ja
+scenario: GuardDuty の検出結果がチケットを起票するのは、チームが承認した重大度しきい値に一致する場合に限る必要があります。検出器は検出結果を生成していますが、チケットは作成されません。
+question: 一致するイベントがチケット管理のターゲットにルーティングされているかを判断するために、エンジニアが最初に確認すべきコンポーネントはどれですか？
+options:
+- id: a
+  text: EventBridge ルールのパターンと設定済みターゲットのアクセス許可。
+- id: b
+  text: すべての検出結果に対する GuardDuty の集約間隔。
+- id: c
+  text: メンバーアカウントにおける CloudTrail Event history の保持期間。
+- id: d
+  text: メンバーアカウントの CloudWatch 複合アラームの状態。
+explanation:
+  correct: EventBridge は受信した各イベントをルールと照合し、一致したイベントを設定済みのターゲットに送信します。このルートは、パターンとターゲットの認可によって決まります。
+  wrong:
+    b: GuardDuty は後続の発生を集約しますが、ルーティングの段階では依然として EventBridge のルールとターゲットが必要です。
+    c: CloudTrail Event history は API アクティビティの調査に役立つ場合がありますが、GuardDuty イベントが EventBridge ルールに一致するかどうかは決定しません。
+    d: 複合アラームは CloudWatch アラームの状態を組み合わせるもので、GuardDuty の EventBridge チケットルートとは独立しています。

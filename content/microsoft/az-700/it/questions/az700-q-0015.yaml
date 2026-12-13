@@ -1,0 +1,25 @@
+id: az700-q-0015
+exam: az-700
+lang: it
+scenario: Un servizio esposto a Internet è ospitato su risorse con IP pubblico in una VNet. Il team di sicurezza
+  richiede protezione a livello di rete contro gli attacchi DDoS distribuiti.
+question: Quale azione soddisfa il requisito di disponibilità indicato?
+options:
+- id: a
+  text: Abilitare una policy WAF e considerare il relativo set di regole HTTP una mitigazione DDoS a livello di
+    rete.
+- id: b
+  text: Configurare DDoS Network Protection per la VNet e verificare che le risorse pubbliche rientrino nell’ambito.
+- id: c
+  text: Aggiungere una regola NSG di blocco per tutto il traffico in ingresso da indirizzi sorgente sconosciuti.
+- id: d
+  text: Creare una zona DNS privata e collegarla alla VNet che contiene il servizio pubblico.
+explanation:
+  correct: DDoS Network Protection è il controllo di Azure per proteggere a livello di rete le risorse pubbliche
+    idonee incluse nell’ambito della VNet associata.
+  wrong:
+    a: Un WAF protegge il traffico HTTP a livello applicativo ed è distinto dalla protezione DDoS a livello di rete.
+    c: Una regola di blocco generica per le origini non equivale alla mitigazione DDoS gestita e può bloccare utenti
+      legittimi.
+    d: Il DNS privato supporta la risoluzione dei nomi privati e non mitiga gli attacchi volumetrici contro endpoint
+      pubblici.

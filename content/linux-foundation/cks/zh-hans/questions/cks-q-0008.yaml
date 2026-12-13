@@ -1,0 +1,20 @@
+id: cks-q-0008
+exam: cks
+lang: zh-hans
+scenario: 政府团队在 `spec.tls.hosts` 中配置 `payments.example.gov`，并将其指向 Secret `payments-edge`。但其路由规则使用了 `pay.example.gov`。用户访问该路由主机名时报告出现证书主机名警告。
+question: 管理员首先应进行哪项配置修正？
+options:
+- id: a
+  text: 将 Ingress 路径类型设为 Exact，并保持两个主机名不变。
+- id: b
+  text: 将 Service 目标端口改为 443，以便控制器选择 TLS 主机名。
+- id: c
+  text: 将 TLS 主机名、路由主机名和证书名称统一为预期的公网主机名。
+- id: d
+  text: 将证书 Secret 替换为集群根 CA Secret。
+explanation:
+  correct: TLS 名称应与规则中的主机名明确对应，而且所提供的证书必须涵盖客户端使用的主机名。
+  wrong:
+    a: 路径匹配无法解决主机名和证书身份不匹配的问题。
+    b: 后端 Service 端口不会控制选择哪个面向客户端的主机名或证书。
+    d: 集群根 CA 不是应用服务证书，也无法解决主机名不匹配的问题。

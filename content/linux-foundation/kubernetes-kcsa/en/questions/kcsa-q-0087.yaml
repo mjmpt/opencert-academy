@@ -1,0 +1,45 @@
+id: kcsa-q-0087
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A vendor container runs as UID 10020 and needs no additional kernel capabilities. A review finds no allowPrivilegeEscalation
+  field, and the node team asks what assumption is safest.
+question: Which assessment best reflects the documented Kubernetes security-context behavior?
+options:
+- id: a
+  text: The field is inherited from the namespace Pod Security label at runtime.
+- id: b
+  text: The field is false automatically whenever runAsNonRoot is enabled.
+- id: c
+  text: The field applies only to network traffic, so UID selection is sufficient.
+- id: d
+  text: The field defaults to true when omitted, so set it false if compatible.
+answer:
+- d
+explanation:
+  correct: Kubernetes documents allowPrivilegeEscalation as true by default when it is not defined. Set it explicitly
+    to false when the container is not privileged and does not use CAP_SYS_ADMIN.
+  wrong:
+    a: Pod Security Admission evaluates Pod specifications at admission; the field is not dynamically inherited
+      at runtime.
+    b: A non-root identity does not itself change the field’s documented default.
+    c: The setting concerns process privilege escalation, not network traffic.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Configure a Security Context for a Pod or Container (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Set the security context for a Pod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

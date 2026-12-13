@@ -1,0 +1,20 @@
+id: ckad-q-0021
+exam: ckad
+lang: zh-hans
+scenario: Helm 报告升级成功，但用户仍然遇到错误。
+question: 下一步怎样最能检查软件包变更是否已在 Kubernetes 中收敛？
+options:
+- id: a
+  text: 反复运行 helm repo update，直到 Service 发生变化
+- id: b
+  text: 删除命名空间，让 Helm 重新创建所有软件包资源
+- id: c
+  text: 检查发布状态，然后检查相关工作负载的滚动更新和应用程序端点
+- id: d
+  text: 使用第二个发布名称运行 helm install，以强制替换
+explanation:
+  correct: Helm 发布状态与 Kubernetes 滚动更新或应用程序检查回答的是不同问题：前者说明软件包操作状态，后者说明运行时健康状况。
+  wrong:
+    a: 仓库元数据无法证明工作负载已就绪。
+    b: 删除命名空间具有破坏性，与验证收敛无关。
+    d: 第二个发布可能创建重复资源，也无法诊断现有发布。

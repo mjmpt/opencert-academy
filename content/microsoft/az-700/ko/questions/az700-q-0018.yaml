@@ -1,0 +1,23 @@
+id: az700-q-0018
+exam: az-700
+lang: ko
+scenario: 파트너가 고정된 로컬 및 원격 트래픽 선택기가 필요한 레거시 VPN 어플라이언스를 사용합니다. 제안된 BGP 설계에 필요한 경로
+  기반 구성을 사용할 수 없습니다. Azure 팀은 상호 운용 가능한 VPN 유형을 선택해야 합니다.
+question: 팀은 무엇을 먼저 평가해야 합니까?
+options:
+- id: a
+  text: Use a P2S gateway because it accepts any traffic selector
+- id: b
+  text: Use ExpressRoute private peering to carry the IPsec selectors
+- id: c
+  text: Keep route-based mode because all Azure VPN gateways require it
+- id: d
+  text: Check whether a supported policy-based gateway configuration meets the partner
+    requirement and its feature limits
+explanation:
+  correct: 정책 기반 VPN은 트래픽 선택기를 사용하며 상호 운용성이 제한된 경우에 대응할 수 있습니다. 다만 지원되는 SKU와 기능이 더
+    제한적이므로 확인해야 합니다.
+  wrong:
+    a: P2S는 개별 클라이언트를 연결하며 임의의 S2S 선택기를 유효하게 만들지 않습니다.
+    b: ExpressRoute는 별도의 연결 서비스이며 설명된 대로 파트너 IPsec 협상을 전달하지 않습니다.
+    c: Azure는 제한된 시나리오에서 정책 기반 구성을 지원합니다. 경로 기반이 일반적인 설계이지만 유일한 방식은 아닙니다.

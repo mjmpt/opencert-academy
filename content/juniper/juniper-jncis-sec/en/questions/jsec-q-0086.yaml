@@ -1,0 +1,45 @@
+id: jsec-q-0086
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ssl-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An external customer connects to a scheduling service hosted in the provider's server zone. The SRX terminates
+  the public TLS connection before forwarding to the application.
+question: Which certificate should the SRX present to the external customer?
+options:
+- id: a
+  text: A generated certificate signed by the employee outbound proxy root CA.
+- id: b
+  text: A certificate for the internal server's management interface name.
+- id: c
+  text: The scheduling service certificate and matching private key configured for server protection.
+- id: d
+  text: The public CA root certificate that signed the customer's browser trust store.
+answer:
+- c
+explanation:
+  correct: Reverse proxy presents the protected service identity to the outside client, so the SRX needs that service
+    certificate and associated key.
+  wrong:
+    a: The outbound inspection root CA is used for generated destination certificates in client protection, not
+      the public identity of this service.
+    b: The management interface name does not identify the scheduling service that the customer requested.
+    d: A CA root establishes issuer trust; it is not the leaf certificate that identifies the hosted service.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/application-identification/topics/topic-map/security-ssl-proxy.html
+  title: SSL Proxy
+  checked: '2026-12-13'
+  expect:
+  - server protection (reverse proxy)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

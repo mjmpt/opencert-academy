@@ -1,0 +1,16 @@
+id: itil-q-0006
+exam: itil5f
+lang: pl
+scenario: "Producent ogłasza w tym samym tygodniu strategię cyfrową, misję i program transformacji. Podczas spotkań pracownicy używają tych trzech określeń zamiennie."
+question: "Które zestawienie jest poprawne?"
+options:
+  - { id: a, text: "Pojęcia przywódcze należą wyłącznie do materiałów na posiedzenie zarządu" }
+  - { id: b, text: "Strategia to slogan, misja to budżet, a transformacja to rutynowe działania operacyjne" }
+  - { id: c, text: "Business as usual oznacza nieustanną transformację" }
+  - { id: d, text: "Misja określa trwały cel, wizja opisuje pożądany stan przyszły, a transformacja to zarządzana zmiana sposobu działania business as usual" }
+explanation:
+  correct: "Misja i wizja wyznaczają cel i kierunek. Transformacja to istotna, zarządzana zmiana odchodząca od business as usual."
+  wrong:
+    a: "Język strategii i przywództwa pomaga podejmować decyzje na każdym poziomie, a nie tylko w dokumentach zarządu."
+    b: "Budżet należy do planowania finansowego. Rutynowe działania to business as usual, czyli przeciwieństwo programu transformacji."
+    c: "Business as usual to stabilne działanie, które zmienia transformacja."

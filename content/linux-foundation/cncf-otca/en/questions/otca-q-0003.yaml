@@ -1,0 +1,45 @@
+id: otca-q-0003
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A SaaS operator sees a payment request fail and needs the recorded validation reason for that specific
+  event.
+question: Which data is the most direct starting point?
+options:
+- id: a
+  text: A counter of all payment requests since process start.
+- id: b
+  text: A structured log record with the event name and safe reason field.
+- id: c
+  text: A span duration histogram grouped by route.
+- id: d
+  text: A profile of CPU samples from the payment service.
+answer:
+- b
+explanation:
+  correct: A structured log can record an event name and safe validation reason for a particular occurrence. A metric
+    can count validation failures but does not usually preserve each reason as a separate event. A trace can show
+    the request path, but the event detail may be recorded only in a log. A profile is about runtime resource use.
+  wrong:
+    a: The counter summarizes volume and cannot identify the reason for one rejected request.
+    c: A histogram summarizes durations and does not provide the validation event detail.
+    d: A profile helps diagnose runtime resource consumption rather than a business validation event.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/
+  title: Signals | OpenTelemetry
+  checked: '2026-12-13'
+  expect:
+  - A recording of an event
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

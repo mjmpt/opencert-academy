@@ -1,0 +1,46 @@
+id: lfcs-q-0006
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A web service is active according to systemd, but clients still receive connection failures. The unit
+  main process remains present and its journal has no new startup errors.
+question: What is the most useful next step to establish whether the application is serving requests?
+options:
+- id: a
+  text: Enable the unit again because boot enablement guarantees a working listener.
+- id: b
+  text: Run systemctl reset-failed so the manager retries the health check automatically.
+- id: c
+  text: Send SIGKILL to the main PID because an active unit cannot be inspected further.
+- id: d
+  text: Verify the expected listener or documented health endpoint and correlate it with application logs.
+answer:
+- d
+explanation:
+  correct: Unit activity reflects the manager's lifecycle model, so an application-level listener or health check
+    is needed to validate client service.
+  wrong:
+    a: Enablement determines whether a unit is pulled in at boot; it does not prove that the process is listening
+      or healthy.
+    b: reset-failed clears failure bookkeeping and does not create or run an application health check.
+    c: Forced termination interrupts the service without testing why clients cannot connect and may discard useful
+      evidence.
+sources:
+- url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+  title: systemctl(1), Linux manual pages
+  checked: '2026-12-13'
+  expect:
+  - Control the systemd system and service manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

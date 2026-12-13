@@ -1,0 +1,24 @@
+id: ghactions-q-0069
+exam: github-actions
+lang: es
+scenario: Una herramienta devuelve un valor que contiene texto multilínea arbitrario. Quien crea una acción planea
+  escribirlo en un archivo de entorno del ejecutor usando un delimitador fijo.
+question: ¿Qué aspecto de seguridad documentado debe abordarse antes de usar ese formato?
+options:
+- id: a
+  text: Suponer que el enmascaramiento eliminará las colisiones con el delimitador
+- id: b
+  text: Convertir primero el valor en una advertencia del flujo de trabajo
+- id: c
+  text: Escribir el delimitador en GITHUB_PATH en su lugar
+- id: d
+  text: Asegurarse de que el delimitador no aparezca solo en ninguna línea del valor
+explanation:
+  correct: El formato multilínea de los archivos de entorno depende de un delimitador, por lo que este no debe aparecer
+    solo en los datos. Para contenido arbitrario, use un archivo o una codificación.
+  wrong:
+    a: El enmascaramiento afecta la ocultación de datos en los registros y no cambia el análisis del archivo de
+      entorno.
+    b: Una advertencia es una anotación de diagnóstico y no hace seguro el enmarcado del archivo de entorno.
+    c: GITHUB_PATH agrega rutas de búsqueda de ejecutables y no tiene relación con el almacenamiento de valores
+      multilínea arbitrarios.

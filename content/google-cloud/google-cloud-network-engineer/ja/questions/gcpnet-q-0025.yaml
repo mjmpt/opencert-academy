@@ -1,0 +1,20 @@
+id: gcpnet-q-0025
+exam: google-cloud-network-engineer
+lang: ja
+scenario: ネットワーク チームは、重複しない 3 つの VPC を 1 つの NCC ハブに接続します。チームは、それぞれのサブネット ルートを一元的に交換したいと考えています。
+question: 接続された各 VPC ネットワークを表すリソースはどれですか？
+options:
+- id: a
+  text: Cloud DNS ピアリング ゾーン
+- id: b
+  text: Cloud Router
+- id: c
+  text: ファイアウォール ポリシー
+- id: d
+  text: VPC スポーク
+explanation:
+  correct: NCC VPC スポークは VPC ネットワークをハブに接続し、サブネット ルートを交換します。
+  wrong:
+    a: DNS ピアリング ゾーンは名前解決に影響しますが、VPC のルート交換には影響しません。
+    b: Cloud Router はハイブリッド接続のための BGP 交換を提供しますが、NCC で VPC を表す接続リソースではありません。
+    c: ファイアウォール ポリシーはトラフィックの許可を制御するもので、VPC を NCC ハブに接続するものではありません。

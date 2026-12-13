@@ -1,0 +1,20 @@
+id: az700-q-0034
+exam: az-700
+lang: ko
+scenario: 회사는 데이터 센터 웹 엔드포인트에서 정상 상태인 Azure 엔드포인트로 점진적으로 마이그레이션하려고 합니다. 각 배포 단계에서 DNS 응답을 확인할 예정입니다.
+question: 사용 가능한 각 엔드포인트에 상대적인 트래픽 비율을 지정하는 데 가장 적합한 Traffic Manager 라우팅 방법은 무엇입니까?
+options:
+- id: a
+  text: Azure 엔드포인트에 가장 낮은 우선순위 값을 지정하는 Priority
+- id: b
+  text: Azure 엔드포인트를 가장 가까운 지역에 배치하는 Performance
+- id: c
+  text: 배포 단계마다 엔드포인트 가중치를 조정하는 Weighted
+- id: d
+  text: 각 엔드포인트를 서로 다른 국가에 할당하는 Geographic
+explanation:
+  correct: Weighted 라우팅은 설정된 가중치에 따라 사용 가능한 엔드포인트를 선택하므로 DNS 응답에서 단계적으로 트래픽을 이동할 수 있습니다.
+  wrong:
+    a: Priority 라우팅은 선호하는 정상 엔드포인트를 반환하고 장애 조치에 후순위 엔드포인트를 사용합니다. 두 엔드포인트에 트래픽을 나누지 않습니다.
+    b: Performance 라우팅은 쿼리 위치와 엔드포인트 지역에 따라 선택하며 마이그레이션 비율을 지정하지 않습니다.
+    d: Geographic 라우팅은 위치 기반 정책에 따라 DNS 쿼리 위치를 엔드포인트에 연결하며 가중치 기반 배포에는 적합하지 않습니다.

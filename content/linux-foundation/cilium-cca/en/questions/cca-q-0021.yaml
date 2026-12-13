@@ -1,0 +1,48 @@
+id: cca-q-0021
+exam: cilium-cca
+objective_ids:
+- cilium-cca-service-mesh-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform administrator wants Cilium to handle a simple hostname and URL-prefix map for an existing web
+  application. The team already maintains Kubernetes Ingress resources.
+question: Which resource is the most direct fit for this routing requirement?
+options:
+- id: a
+  text: A GatewayClass without any Gateway or route resources.
+- id: b
+  text: A Kubernetes Ingress with ingressClassName set to cilium.
+- id: c
+  text: A CiliumNetworkPolicy containing HTTP path rules.
+- id: d
+  text: A Service of type ClusterIP with a DNS record.
+answer:
+- b
+explanation:
+  correct: Cilium supports the standard Kubernetes Ingress resource for host and path routing when the Cilium class
+    selects its controller.
+  wrong:
+    a: GatewayClass selects a controller implementation, but it does not by itself define a listener and application
+      route.
+    c: CiliumNetworkPolicy controls allowed network communication. It is not the Ingress routing resource for host
+      and URL paths.
+    d: A ClusterIP service provides an internal service endpoint. It does not create the requested HTTP ingress
+      rules.
+sources:
+- url: https://docs.cilium.io/en/stable/network/servicemesh/ingress/
+  title: Kubernetes Ingress Support (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - standard Kubernetes Ingress resource definition
+  - path-based routing and for TLS termination
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

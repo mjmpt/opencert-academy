@@ -1,0 +1,24 @@
+id: ghf-q-0037
+exam: github-foundations
+lang: es
+scenario: Un equipo de soporte confirma que una herramienta de línea de comandos ignora una marca después de una actualización.
+  Todavía no se ha propuesto ningún cambio de código, y el equipo necesita un lugar permanente para registrar los pasos para
+  reproducir el problema y hacer seguimiento de la investigación.
+question: ¿Qué funcionalidad de GitHub debe usar primero el equipo?
+options:
+- id: a
+  text: Un issue con la versión y los detalles para reproducir el problema.
+- id: b
+  text: Un pull request con una diferencia de rama vacía.
+- id: c
+  text: Una encuesta en Discussions sobre preferencias de lanzamiento que no guardan relación con el problema.
+- id: d
+  text: Una estrella en el repositorio por parte del ingeniero de soporte.
+explanation:
+  correct: Un issue permite hacer seguimiento de un informe de error o una tarea antes de que exista un cambio de código,
+    y puede conservar los detalles para reproducir el problema y su estado.
+  wrong:
+    b: Un pull request propone un cambio para revisión. Todavía no hay ninguna diferencia propuesta que revisar.
+    c: Una encuesta puede recabar opiniones, pero no sirve como el registro específico del defecto que se necesita en este
+      caso.
+    d: Una estrella guarda un repositorio en favoritos o indica interés en él, pero no crea un elemento de trabajo.

@@ -1,0 +1,47 @@
+id: cnpe-q-0053
+exam: cnpe
+objective_ids:
+- cnpe-5.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A CI job runs a third-party source analyzer and creates a SARIF file for a pull request. The security
+  team wants the findings visible in the repository and the upload job to have minimal permissions.
+question: What should the platform engineer configure?
+options:
+- id: a
+  text: Upload the SARIF report with the required security-events write permission and a distinct analysis category.
+- id: b
+  text: Store the SARIF file in the application image and grant the job repository administration access.
+- id: c
+  text: Convert each finding to a test case and remove the report after the test job passes.
+- id: d
+  text: Upload the report with contents write permission and reuse one category for every analysis.
+answer:
+- a
+explanation:
+  correct: GitHub's SARIF upload workflow uses security-events write permission. A category distinguishes analyses
+    when more than one result set is uploaded for a commit.
+  wrong:
+    b: The image is not the repository code scanning interface, and broad administration access exceeds the upload
+      permission described by GitHub.
+    c: Tests do not preserve analyzer findings as code scanning alerts, and deleting the report removes useful review
+      evidence.
+    d: Contents write does not replace the security-events permission, while reusing a category can cause one result
+      set to replace another.
+sources:
+- url: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file
+  title: Uploading a SARIF file to GitHub (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'security-events: write'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

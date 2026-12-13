@@ -1,0 +1,20 @@
+id: kcn-q-0038
+exam: kcna
+lang: ja
+scenario: API コンテナが数分ごとに再起動します。Pod の再起動回数は増え続け、CrashLoopBackOff が表示されていますが、最新のログには起動時の出力しかありません。次に実行するコマンドとして最も有用なものはどれですか？
+question: オペレーターが取得すべき証拠はどれですか？
+options:
+- id: a
+  text: kubectl get nodes -o wide
+- id: b
+  text: kubectl logs api-pod -n orders --previous
+- id: c
+  text: kubectl get services -n orders -o yaml
+- id: d
+  text: kubectl rollout restart deployment/api -n orders
+explanation:
+  correct: 終了前に、前のコンテナインスタンスが障害の詳細を出力していた可能性があります。別の再起動でその証拠が置き換わる前に取得してください。
+  wrong:
+    a: ノードの一覧だけでは、以前のプロセスが終了した理由はわかりません。
+    c: Service の設定はルーティングに関係しますが、ここでの症状はコンテナが繰り返し終了することです。
+    d: 再起動すると混乱が増し、利用可能な前回のコンテナの情報が失われる可能性があります。

@@ -1,0 +1,20 @@
+id: awsdop-q-0036
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某公司拥有一个 AWS 账户，该账户早于其 Control Tower 着陆区。团队认为，只要 Organizations 中列出了该账户，它就已受治理。
+question: 下一步最合适的做法是什么？
+options:
+- id: a
+  text: 使用相同的电子邮件地址创建第二个账户
+- id: b
+  text: 附加 FullAWSAccess 并将入驻标记为完成
+- id: c
+  text: 注册现有账户，并修复该账户，使其符合着陆区所需的基准配置
+- id: d
+  text: 不检查账户配置就创建 StackSet
+explanation:
+  correct: 现有账户可能需要先注册并修复，才能符合 Control Tower 治理和基准配置要求。
+  wrong:
+    a: 复制账户并不能对现有账户实施治理，还可能造成混乱。
+    b: 宽泛的 SCP 策略无法证明账户已注册、已启用日志记录、控制状态正常或工作负载已准备就绪。
+    d: StackSet 可以分发资源，但本身不会将账户注册到 Control Tower 治理中。

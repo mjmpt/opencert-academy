@@ -1,0 +1,21 @@
+id: awsscs-q-0026
+exam: aws-security-specialty
+lang: ko
+scenario: 한 소매업체는 CloudFront 배포를 통해 HTTPS 트래픽을 제공하며, 요청이 애플리케이션에 도달하기 전에 요청 경로와 쿼리 내용을 검사하려고 합니다. 팀은 해당 엣지 리소스에
+  연결할 관리형 AWS 제어 기능이 필요합니다.
+question: 요청 일치 조건을 평가하려면 보안 엔지니어가 어떤 제어 기능을 구성해야 합니까?
+options:
+- id: a
+  text: 객체 만료를 정의하는 CloudFront 캐시 정책
+- id: b
+  text: CloudFront 배포와 연결된 AWS WAF 웹 ACL
+- id: c
+  text: 애플리케이션 로그 버킷에 연결된 Amazon S3 버킷 정책
+- id: d
+  text: 웹 ACL 연결이 없는 AWS Shield 대응 계획
+explanation:
+  correct: AWS WAF 웹 ACL은 HTTP(S) 요청 속성을 검사하며 CloudFront 리소스와 연결할 수 있습니다.
+  wrong:
+    a: 캐시 정책은 캐싱 동작을 제어하며 WAF 규칙 일치 기능을 제공하지 않습니다.
+    c: 버킷 정책은 S3 액세스를 제어하며 CloudFront에서 뷰어 요청을 평가하지 않습니다.
+    d: Shield는 DDoS 보호를 제공하며 요청 조건 규칙에 웹 ACL을 대신할 수 없습니다.

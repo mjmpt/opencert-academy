@@ -1,0 +1,47 @@
+id: prom-q-0074
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-alerting-alertmanager
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A storage maintenance window is approved for Tuesday from 01:00 to 02:00 UTC. Matching alerts should stop
+  notifying during that window, and the Prometheus rules must remain active.
+question: What should the operator configure in Alertmanager?
+options:
+- id: a
+  text: An inhibition rule that matches the maintenance ticket label.
+- id: b
+  text: A silence with matching labels and a defined end time.
+- id: c
+  text: A route that sends the alerts to the normal receiver.
+- id: d
+  text: A rule change that removes the alert expression.
+answer:
+- b
+explanation:
+  correct: A silence matches selected alerts and mutes their notifications for a defined time without changing the
+    Prometheus rule.
+  wrong:
+    a: Inhibition depends on another firing alert and is intended for alert dependencies, not a scheduled mute by
+      itself.
+    c: Routing to the normal receiver preserves notification delivery and does not mute the maintenance alerts.
+    d: Removing the expression changes detection and can leave the condition unobserved after maintenance.
+sources:
+- url: https://prometheus.io/docs/alerting/latest/alertmanager/
+  title: Alertmanager (Prometheus)
+  checked: 2026-12-13
+  expect:
+  - A silence is configured based on matchers
+  - Silences are configured in the web interface
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

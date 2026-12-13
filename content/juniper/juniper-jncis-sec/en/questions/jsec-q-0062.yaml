@@ -1,0 +1,38 @@
+id: jsec-q-0062
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A firewall pair has equal configured priorities for a redundancy group. Both nodes start within the documented
+  selection window, and the engineer checks the tie behavior for this two-node cluster.
+question: Which node takes precedence when the priorities are equal?
+options:
+- id: a
+  text: The node with the lower node ID takes precedence.
+- id: b
+  text: Node 1 always takes precedence because it is the backup member.
+- id: c
+  text: The node with the more recently installed license takes precedence.
+- id: d
+  text: The group stays unassigned until an administrator sets preemption.
+answer:
+- a
+explanation:
+  correct: Juniper identifies node ID as a selection factor when priorities are equal. In a two-node cluster, node
+    0 takes precedence.
+  wrong:
+    b: Node 1 is not preferred merely because it is often configured as the peer.
+    c: License installation timing does not determine the redundancy-group tie outcome.
+    d: Equal priorities do not leave the group unassigned; node ID and startup order are among the documented selection
+      factors.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/topic-map/security-chassis-cluster-redundancy-groups.html
+  title: Chassis Cluster Redundancy Groups (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - If both nodes are configured with the same priority, the node with the lower node ID takes precedence
+status: draft

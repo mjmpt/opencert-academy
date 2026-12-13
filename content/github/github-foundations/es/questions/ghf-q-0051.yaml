@@ -1,0 +1,22 @@
+id: ghf-q-0051
+exam: github-foundations
+lang: es
+scenario: Un flujo de trabajo de pull request tiene un trabajo que primero obtiene el código fuente y luego ejecuta
+  un comando de prueba, en ese orden.
+question: ¿Qué descripción identifica correctamente estas partes del flujo de trabajo?
+options:
+- id: a
+  text: El trabajo se ejecuta en un ejecutor y contiene pasos ordenados.
+- id: b
+  text: El comando de prueba es el flujo de trabajo y la obtención del código es el evento.
+- id: c
+  text: El ejecutor es el desencadenante y el trabajo es la acción.
+- id: d
+  text: Cada paso se ejecuta automáticamente como un flujo de trabajo independiente.
+explanation:
+  correct: Un trabajo se ejecuta en un ejecutor y contiene una secuencia de pasos.
+  wrong:
+    b: El flujo de trabajo es la automatización general, y checkout suele ser una acción reutilizable que se usa
+      en un paso.
+    c: El ejecutor proporciona capacidad de cómputo; un evento desencadena un flujo de trabajo.
+    d: Los pasos pertenecen a un trabajo y no crean cada uno un flujo de trabajo independiente.

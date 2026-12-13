@@ -1,0 +1,25 @@
+id: ghactions-q-0090
+exam: github-actions
+lang: pt-br
+scenario: Quarenta jobs precisam repetidamente das mesmas bibliotecas de sistema e certificados aprovados. A configuração
+  é lenta, e a equipe de plataforma pode manter uma imagem de máquina com patches aplicados.
+question: Qual opção atende à necessidade de uma imagem de VM hospedada pré-configurada?
+options:
+- id: a
+  text: Use um artefato do job como imagem de disco base para cada executor hospedado.
+- id: b
+  text: Coloque o pacote de certificados na política de acesso a repositórios do grupo de executores.
+- id: c
+  text: Adicione todas as bibliotecas de sistema como rótulos `runs-on` e confie na correspondência de rótulos para instalá-las.
+- id: d
+  text: Avalie uma imagem personalizada hospedada pelo GitHub em um executor maior e gerencie seu ciclo de vida e de versões.
+explanation:
+  correct: Imagens personalizadas oferecem ambientes de VM pré-configurados, são compatíveis com executores maiores e exigem
+    governança de versões e manutenção da imagem.
+  wrong:
+    a: Artefatos do workflow armazenam e transferem arquivos. Eles não se tornam a imagem de VM usada para provisionar um
+      executor hospedado.
+    b: As políticas de acesso a repositórios determinam quais repositórios podem usar um grupo de executores. Elas não instalam
+      certificados do sistema.
+    c: Os rótulos descrevem características do executor para o agendamento. Eles não provisionam pacotes nem alteram o sistema
+      de arquivos do executor.

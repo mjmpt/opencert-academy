@@ -1,0 +1,21 @@
+id: ghf-q-0013
+exam: github-foundations
+lang: pt-br
+scenario: Um engenheiro tem uma pequena alteração em um script de implantação que ainda não está pronta para afetar o branch
+  padrão do repositório.
+question: Qual primeira ação do fluxo de trabalho cria um espaço isolado para a alteração proposta?
+options:
+- id: a
+  text: Criar um branch descritivo
+- id: b
+  text: Mesclar diretamente no branch padrão
+- id: c
+  text: Excluir o branch padrão
+- id: d
+  text: Abrir uma discussão sem um branch
+explanation:
+  correct: O GitHub Flow começa com a criação de um branch, que fornece um espaço separado para o trabalho proposto.
+  wrong:
+    b: Isso altera imediatamente o branch padrão e ignora o isolamento pretendido.
+    c: O branch padrão não é removido para iniciar um item de trabalho.
+    d: Uma discussão pode servir para trocar ideias, mas não cria uma alteração de código isolada.

@@ -1,0 +1,44 @@
+id: cca-q-0069
+exam: cilium-cca
+objective_ids:
+- cilium-cca-bgp-external-networking-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A datacenter router must learn selected cluster service routes dynamically. The cluster's internal pod
+  connectivity already works.
+question: What does enabling Cilium BGP Control Plane provide for this request?
+options:
+- id: a
+  text: It configures firewall policy on every external router.
+- id: b
+  text: It replaces all Cilium datapath forwarding inside the cluster.
+- id: c
+  text: It assigns a public IP address to every pod automatically.
+- id: d
+  text: It advertises configured routes to connected external routers.
+answer:
+- d
+explanation:
+  correct: Cilium BGP Control Plane advertises configured routes, such as selected service routes, to connected
+    external routers.
+  wrong:
+    a: Cilium advertises routes but does not configure external routers' firewall policies.
+    b: BGP Control Plane distributes routes; it does not replace the in-cluster datapath.
+    c: Route advertisement does not automatically assign public addresses to pods.
+sources:
+- url: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane/
+  title: Cilium BGP Control Plane (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - advertise routes to connected routers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

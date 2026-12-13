@@ -1,0 +1,22 @@
+id: ghf-q-0011
+exam: github-foundations
+lang: es
+scenario: Seis unidades de negocio ya tienen organizaciones de GitHub, y la dirección quiere una vista administrativa
+  única de todas ellas.
+question: ¿Qué tipo de cuenta proporciona el alcance administrativo entre organizaciones solicitado?
+options:
+- id: a
+  text: Una cuenta personal Pro
+- id: b
+  text: Un equipo de una organización
+- id: c
+  text: Una cuenta de usuario administrada
+- id: d
+  text: Una cuenta empresarial
+explanation:
+  correct: Las cuentas empresariales proporcionan un punto central para administrar varias organizaciones, incluidas
+    las políticas y la facturación.
+  wrong:
+    a: Un plan personal corresponde al nivel de cuenta individual, no a la capa de control de varias organizaciones.
+    b: Los equipos agrupan miembros dentro de una organización y no rigen de forma centralizada varias organizaciones.
+    c: Un usuario administrado es un tipo de identidad de usuario, no una capa administrativa central.

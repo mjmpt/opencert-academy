@@ -1,0 +1,24 @@
+id: ghactions-q-0107
+exam: github-actions
+lang: pt-br
+scenario: 'Uma equipe vê uma chamada de ação sem a entrada `token` e presume que a ação não pode usar o token do fluxo de
+  trabalho. A ação é executada em um trabalho que tem a permissão `packages: write`.'
+question: Qual conclusão o revisor de segurança deve tirar?
+options:
+- id: a
+  text: A ação não pode acessar nenhum token porque não há uma entrada de token.
+- id: b
+  text: A ação pode acessar `GITHUB_TOKEN` por meio do contexto `github.token`, portanto as permissões do trabalho ainda são
+    importantes.
+- id: c
+  text: O token é um PAT porque todas as entradas de ação são respaldadas por credenciais de usuário.
+- id: d
+  text: O token fica indisponível até que um administrador o copie para uma variável do repositório.
+explanation:
+  correct: O GitHub observa que uma ação pode acessar o token por meio de `github.token` mesmo quando ele não é passado explicitamente.
+    Revise a ação e restrinja as permissões concedidas ao trabalho.
+  wrong:
+    a: A ausência de uma entrada explícita de token não comprova que a ação não possa acessar o token do contexto.
+    c: '`GITHUB_TOKEN` é diferente de um token de acesso pessoal e não se transforma em um PAT quando uma ação o invoca.'
+    d: O GitHub fornece o token do fluxo de trabalho para autenticação do fluxo. Uma variável do repositório não é o mecanismo
+      que o cria.

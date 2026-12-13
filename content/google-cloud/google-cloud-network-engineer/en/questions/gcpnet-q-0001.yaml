@@ -1,0 +1,45 @@
+id: gcpnet-q-0001
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer places workloads in two regions and wants one centrally governed VPC. The network team needs
+  to keep subnet placement aligned with each workload region.
+question: Which design statement correctly describes the VPC and subnet scopes?
+options:
+- id: a
+  text: The VPC is regional and its subnets are global resources.
+- id: b
+  text: The VPC is global and each subnet belongs to one region.
+- id: c
+  text: Both VPCs and subnets are zonal resources.
+- id: d
+  text: A subnet can span regions when its VPC is global.
+answer:
+- b
+explanation:
+  correct: VPC networks are global resources, while subnets are regional resources.
+  wrong:
+    a: This reverses the scope of the network and subnet.
+    c: Neither resource is zonal in this model.
+    d: A global VPC can contain regional subnets, but one subnet does not span regions.
+sources:
+- url: https://cloud.google.com/vpc/docs/overview
+  title: VPC overview
+  checked: '2026-12-13'
+  expect:
+  - VPC networks
+  - subnets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

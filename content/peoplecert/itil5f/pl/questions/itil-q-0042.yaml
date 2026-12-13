@@ -1,0 +1,26 @@
+id: itil-q-0042
+exam: itil5f
+lang: pl
+scenario: Zespół od podstaw przeprojektowuje formularz mimo sprawnego, dotychczasowego
+  procesu, ponieważ nowy menedżer woli nowe narzędzia. Użytkownicy tracą skróty wypracowywane
+  przez wiele miesięcy.
+question: Która zasada przewodnia jest naruszana?
+options:
+- id: a
+  text: Myśl i działaj holistycznie
+- id: b
+  text: Zachowaj prostotę i praktyczność
+- id: c
+  text: Zacznij od tego, co już jest
+- id: d
+  text: Skup się na wartości
+explanation:
+  correct: Zasada „Zacznij od tego, co już jest” oznacza ocenę i wykorzystanie obecnej
+    sytuacji oraz zdolności zamiast odrzucania ich na rzecz nowości.
+  wrong:
+    a: Holistyczne myślenie ma znaczenie, ale bezpośrednim naruszeniem jest zignorowanie
+      zasobów obecnego stanu.
+    b: Prostota jest istotna, jednak wskazanym błędem jest niepotrzebne zastąpienie
+      sprawnej podstawy.
+    d: Skupienie na wartości oznacza pytanie, czyj rezultat ma znaczenie. Sytuacja
+      dotyczy odrzucenia sprawnego punktu wyjścia.

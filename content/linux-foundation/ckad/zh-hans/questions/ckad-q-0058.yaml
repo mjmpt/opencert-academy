@@ -1,0 +1,21 @@
+id: ckad-q-0058
+exam: ckad
+lang: zh-hans
+scenario: inventory 服务通过 API 读取 inventory 命名空间中的一个 ConfigMap。哪种设计能将其访问限制在该命名空间内？
+question: 应采用哪种 RBAC 绑定范围，将对 inventory ConfigMap 的访问限制在 inventory 命名空间？
+options:
+- id: a
+  text: 为人类用户创建 RoleBinding，同时让 Pod 使用默认身份
+- id: b
+  text: 使用 ClusterRoleBinding 绑定到 cluster-admin，并告知应用只在 inventory 中操作
+- id: c
+  text: 专用 ServiceAccount，并在 inventory 中通过 RoleBinding 将其绑定到 Role
+- id: d
+  text: 将默认账户绑定到可跨命名空间读取对象的 ClusterRole
+explanation:
+  correct: 为 Pod 使用专用 ServiceAccount，并在 `inventory` 中通过 RoleBinding 授予命名空间范围的 Role。ClusterRoleBinding 可以绑定 ServiceAccount，但会将所引用的权限授予整个集群；绑定
+    `cluster-admin` 权限过宽。应用自身只在 `inventory` 中运行并不是授权边界。
+  wrong:
+    a: 此 RoleBinding 授权的是人类用户，而不是 Pod。Pod 仍使用其配置的 ServiceAccount 进行身份验证，不会继承授予人类用户的权限。
+    b: ClusterRoleBinding 可以绑定工作负载的 ServiceAccount，但绑定 `cluster-admin` 会授予整个集群的管理员权限。告知应用只在 `inventory` 中运行并不能限制这些权限。
+    d: ServiceAccount 可以绑定到 ClusterRole，但通过 ClusterRoleBinding 授予跨命名空间读取权限会超出 `inventory` 范围。此要求应使用命名空间内的 RoleBinding。

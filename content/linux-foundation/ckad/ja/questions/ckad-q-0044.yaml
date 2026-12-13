@@ -1,0 +1,20 @@
+id: ckad-q-0044
+exam: ckad
+lang: ja
+scenario: 有効な ID には Pod を作成する RBAC 権限がありますが、イメージレジストリが許可されていないため API に拒否されます。
+question: 原因として最も考えられる仕組みはどれですか？
+options:
+- id: a
+  text: 認証情報の検証。
+- id: b
+  text: 動詞を許可する RoleBinding。
+- id: c
+  text: Admission Controller または Admission Policy。
+- id: d
+  text: ノードを割り当てるスケジューラー。
+explanation:
+  correct: Admission は、権限がある要求であっても、永続化される前に検証または拒否できます。認証は ID を確立し、RBAC は要求された操作を許可します。スケジューリングはオブジェクトが受け付けられた後に行われます。
+  wrong:
+    a: "認証は呼び出し元の ID を確立します。シナリオでは ID が有効なので、拒否は API 処理の後段で発生しています。"
+    b: "RoleBinding は create 権限をすでに付与しています。認可後にイメージレジストリを制限するものではありません。"
+    d: "スケジューラーがノードを割り当てるのは API が Pod を受け入れた後です。イメージレジストリを理由に要求を拒否しません。"

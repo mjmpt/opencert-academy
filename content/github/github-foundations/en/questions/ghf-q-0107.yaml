@@ -1,0 +1,43 @@
+id: ghf-q-0107
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A contributor cannot write to an upstream repository and needs to propose a fix from a separate workspace.
+question: Which collaboration path fits?
+options:
+- id: a
+  text: Create a topic and attach a patch to its description.
+- id: b
+  text: Create a fork and propose the change to the upstream repository.
+- id: c
+  text: Create a branch in the upstream repository without access.
+- id: d
+  text: Create a template and ask the maintainer to copy the changes.
+answer:
+- b
+explanation:
+  correct: A fork gives the contributor a separate workspace where they can commit changes and propose them upstream
+    with a pull request.
+  wrong:
+    a: Topics categorize repositories and cannot carry or propose code changes.
+    c: Creating a branch in the upstream repository requires write permission, which the contributor lacks.
+    d: A template is for generating repositories from starter content, not submitting a change to an upstream project.
+sources:
+- url: https://docs.github.com/en/pull-requests/reference/forks
+  title: Forks
+  checked: '2026-12-13'
+  expect:
+  - A fork is a separate repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

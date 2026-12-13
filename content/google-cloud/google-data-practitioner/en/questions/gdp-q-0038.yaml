@@ -1,0 +1,45 @@
+id: gdp-q-0038
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A firm loads permitted records to a restricted BigQuery dataset. Analysts need several SQL models that
+  join and aggregate those records after loading.
+question: Which transformation approach aligns with this design?
+options:
+- id: a
+  text: Streaming ingestion, because SQL models must run before data is loaded.
+- id: b
+  text: ETL, because every query against a warehouse is a pre-load transformation.
+- id: c
+  text: ELT, because records are loaded before transformations run in BigQuery.
+- id: d
+  text: Object lifecycle management, because it executes joins after loading.
+answer:
+- c
+explanation:
+  correct: ELT loads data into the target before transforming it there, matching the stated sequence.
+  wrong:
+    a: The scenario does not require continuous streaming, and the SQL models run after loading.
+    b: ETL transforms before loading. A query run after records land is not pre-load ETL.
+    d: Lifecycle management controls stored object handling and does not execute relational joins.
+sources:
+- url: https://cloud.google.com/dataform/docs/overview
+  title: Dataform overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Extraction
+  - Loading
+  - and Transformation (ELT)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

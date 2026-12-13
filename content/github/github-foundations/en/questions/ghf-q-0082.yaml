@@ -1,0 +1,46 @@
+id: ghf-q-0082
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A multinational firm provisions developer identities from its identity provider and requires them to work
+  only in enterprise-owned repositories. Its developers do not need to publish public repositories or contribute
+  to projects outside the enterprise.
+question: Which account model best matches this identity and collaboration boundary?
+options:
+- id: a
+  text: Organization members using personal accounts with repository invitations
+- id: b
+  text: Repository teams synchronized from public user profiles
+- id: c
+  text: Outside collaborators with organization-wide repository access
+- id: d
+  text: Enterprise Managed Users linked to the identity provider
+answer:
+- d
+explanation:
+  correct: Enterprise Managed Users lets the enterprise manage member identities through an identity provider and
+    limits their collaboration to the enterprise context.
+  wrong:
+    a: Personal accounts can join an organization, but the stated requirement is enterprise-managed identity lifecycle.
+    b: Teams organize access but do not make user accounts identity-provider-managed.
+    c: Outside collaborators are for people who need selected repository access without organization membership;
+      they do not supply the requested managed identity model.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/choose-an-enterprise-type
+  title: Choosing an enterprise type for GitHub Enterprise Cloud
+  checked: '2026-12-13'
+  expect:
+  - Enterprise Managed Users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: ghadmin-q-0091
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release job is reported as slow. Its run summary shows that the job spent most of its elapsed time waiting
+  before its first step, while the build step duration matches prior runs.
+question: Which evidence should the administrator check first?
+options:
+- id: a
+  text: The compiler version in the repository's dependency manifest.
+- id: b
+  text: The eligible runner status, labels, and job queue interval.
+- id: c
+  text: The artifact retention period for completed workflow runs.
+- id: d
+  text: The shell quoting used by the final build command.
+answer:
+- b
+explanation:
+  correct: The delay is before step execution, so runner eligibility and queue timing are the relevant evidence.
+  wrong:
+    a: A compiler change could affect execution time, but the observed build step duration is unchanged.
+    c: Retention controls stored artifacts, not how long a job waits to start.
+    d: Shell behavior can affect a running step, but the job has not reached that step yet.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs
+  title: Using workflow run logs (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can see the time it took for each step to run
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,27 @@
+id: itil-q-0023
+exam: itil5f
+lang: es
+scenario: El envejecimiento de la población activa reduce la disponibilidad de personal
+  con experiencia para la mesa de servicio, mientras que los proveedores de automatización
+  prometen cubrir la carencia. La planificación de la plantilla debe responder.
+question: ¿Qué análisis es correcto?
+options:
+- id: a
+  text: Los factores externos nunca afectan a la dotación interna de personal
+- id: b
+  text: La automatización elimina la dimensión de las personas de la planificación
+- id: c
+  text: La demografía es un factor tecnológico, por lo que hay que adquirir más automatización
+- id: d
+  text: Los cambios sociales y demográficos son factores externos que afectan a las
+    organizaciones y las personas; la respuesta puede combinar contratación, formación,
+    automatización y decisiones sobre proveedores
+explanation:
+  correct: La demografía es un factor social externo. Presiona la dimensión de las
+    personas y puede requerir varias medidas en distintas dimensiones.
+  wrong:
+    a: Los cambios externos suelen modificar la planificación de las capacidades internas.
+    b: La automatización cambia el trabajo de las personas. No elimina la necesidad
+      de planificarlo.
+    c: Adquirir herramientas sin cambiar las competencias, las funciones y los procesos
+      repite el error clásico de centrarse únicamente en la tecnología.

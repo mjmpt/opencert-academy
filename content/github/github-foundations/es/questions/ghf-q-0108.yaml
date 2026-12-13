@@ -1,0 +1,25 @@
+id: ghf-q-0108
+exam: github-foundations
+lang: es
+scenario: Un ingeniero necesita un esqueleto estándar para proyectos nuevos y espera que los repositorios generados
+  reciban fusiones automáticas del historial desde el esqueleto más adelante.
+question: ¿Qué debería aclarar el revisor?
+options:
+- id: a
+  text: Una rama crea un repositorio independiente con configuraciones separadas.
+- id: b
+  text: Las bifurcaciones no pueden contener ramas ni solicitudes de incorporación de cambios.
+- id: c
+  text: Las plantillas generan repositorios independientes con historiales no relacionados, por lo que no ofrecen
+    esa relación de fusión continua.
+- id: d
+  text: La búsqueda de repositorios sincroniza automáticamente los archivos de los proyectos generados.
+explanation:
+  correct: Los repositorios generados a partir de plantillas son independientes y no reciben fusiones continuas
+    del historial desde la plantilla.
+  wrong:
+    a: Una rama forma parte de un repositorio existente y no crea un repositorio independiente con configuraciones
+      separadas.
+    b: Las bifurcaciones admiten ramas y solicitudes de incorporación de cambios, por lo que esas capacidades no
+      están ausentes.
+    d: La búsqueda ayuda a localizar repositorios, pero no sincroniza sus archivos.

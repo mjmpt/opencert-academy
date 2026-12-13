@@ -1,0 +1,20 @@
+id: ghf-q-0077
+exam: github-foundations
+lang: pt-br
+scenario: Um administrador está substituindo o telefone usado para TOTP e ainda tem acesso ao telefone antigo.
+question: Qual é a sequência mais segura?
+options:
+- id: a
+  text: Excluir o aplicativo antigo e, se o novo telefone falhar, iniciar a recuperação
+- id: b
+  text: Copiar os códigos de recuperação para um repositório público para que a equipe possa acessá-los
+- id: c
+  text: Desabilitar a 2FA até que o novo telefone esteja configurado
+- id: d
+  text: Cadastrar e testar o novo método, verificar o acesso de recuperação e, em seguida, desativar o método antigo
+explanation:
+  correct: Teste a substituição e confirme o acesso de recuperação enquanto o fator antigo ainda funciona.
+  wrong:
+    a: Excluir primeiro o método que funciona cria risco de bloqueio de acesso.
+    b: Os códigos de recuperação são credenciais confidenciais e não devem ser públicos.
+    c: Desabilitar a proteção é desnecessário e pode afetar o acesso à organização.

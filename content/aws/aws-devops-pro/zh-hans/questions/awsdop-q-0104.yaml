@@ -1,0 +1,20 @@
+id: awsdop-q-0104
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 一家公司新增了多个 AWS 账户，希望将管理账户和成员账户中的管理事件跨已启用的区域传送到一个 S3 存档。
+question: 哪种设计最能满足审计要求？
+options:
+- id: a
+  text: 在每个工作负载账户中创建单独的单区域跟踪
+- id: b
+  text: 创建多区域组织跟踪，并使用集中控制的 S3 目标位置
+- id: c
+  text: 使用 AWS Config 聚合器作为 API 事件存档
+- id: d
+  text: 在管理账户中启用 GuardDuty 并导出其调查结果
+explanation:
+  correct: 组织跟踪可以跨已启用的区域纳入管理账户和成员账户的事件，并以中央 S3 存储桶作为存档目标位置。
+  wrong:
+    a: 单独的单区域跟踪无法提供集中管理的组织范围统一存档设计。
+    c: Config 聚合器收集配置和合规性数据，而不是 CloudTrail API 管理事件。
+    d: GuardDuty 调查结果是安全检测结果，而不是账户管理事件存档。

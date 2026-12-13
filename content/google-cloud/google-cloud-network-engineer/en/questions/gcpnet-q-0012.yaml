@@ -1,0 +1,45 @@
+id: gcpnet-q-0012
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator enables NCC site-to-site data transfer for hybrid spokes in two VPC networks. The route design
+  passes basic hub validation, but the team wants the documented network constraint checked before rollout.
+question: Which condition must the design satisfy for participating spokes that use site-to-site data transfer?
+options:
+- id: a
+  text: The hub must be regional and match the region of every attached spoke.
+- id: b
+  text: Every VPC spoke must be in the hub project and the same region.
+- id: c
+  text: All participating hybrid spokes must use the same routing VPC network.
+- id: d
+  text: Every hybrid spoke must combine at least one VPN tunnel and one VLAN attachment.
+answer:
+- c
+explanation:
+  correct: NCC site-to-site data transfer requires participating hybrid spokes to use the same routing VPC network.
+    The hub itself is global and can contain spokes in multiple regions.
+  wrong:
+    a: The hub is global, so a regional hub is not the stated requirement.
+    b: VPC spokes can reference networks in other projects, and the hub is not limited to one region.
+    d: A hybrid spoke cannot mix connectivity resource types.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+  title: NCC overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - When a hub uses both VPC spokes and hybrid spokes
+  - same routing VPC network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

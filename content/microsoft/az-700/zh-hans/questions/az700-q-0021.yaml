@@ -1,0 +1,21 @@
+id: az700-q-0021
+exam: az-700
+lang: zh-hans
+scenario: 一个新的区域枢纽需要部署区域冗余 VPN 网关。容量规划要求其所有连接的 VPN 总吞吐量约为 4 Gbps。团队正在比较当前 Azure VPN
+  Gateway SKU，以便进行新的部署。
+question: 针对该工作负载和区域可用性，最适合优先评估哪个 SKU？
+options:
+- id: a
+  text: VpnGw1AZ，因为区域冗余可以消除吞吐量上限
+- id: b
+  text: VpnGw2AZ，因为其 1.25 Gbps 基准值与 4 Gbps 目标足够接近
+- id: c
+  text: Basic，因为添加隧道后它会自动扩展吞吐量
+- id: d
+  text: VpnGw4AZ，因为其公布的总吞吐量基准值为 5 Gbps
+explanation:
+  correct: VpnGw4AZ 是所列选项中具有区域冗余且总吞吐量基准值为 5 Gbps 的 SKU，因此适合作为满足 4 Gbps 要求的候选项进行验证。基准值并非保证值，团队应使用实际流量模式进行测试。
+  wrong:
+    a: VpnGw1AZ 的总吞吐量基准值为 650 Mbps；区域冗余不会消除 SKU 的容量限制。
+    b: VpnGw2AZ 的总吞吐量基准值为 1.25 Gbps，低于题目所述目标。
+    c: Basic 并非可自动扩展的 SKU，也无法满足题目所述容量要求。

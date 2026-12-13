@@ -1,0 +1,22 @@
+id: pmp-q-0124
+exam: pmp
+lang: pl
+scenario: Śledzenie wydatków zaplanowano tylko na koniec etapów. Przez cztery miesiące narastają nieuzasadnione
+  koszty, zanim pierwszy punkt kontrolny je wykryje.
+question: Który czynnik wspierający zawiódł?
+options:
+- id: a
+  text: Planowanie śledzenia wydatków przez cały cykl życia projektu
+- id: b
+  text: Analiza potrzeb finansowych
+- id: c
+  text: Planowanie sprawozdawczości finansowej na zakończenie projektu
+- id: d
+  text: Zarządzanie rezerwami
+explanation:
+  correct: Wyraźnie wskazano śledzenie przez cały cykl życia. Kontrole wyłącznie na koniec etapów gwarantują
+    późne wykrycie problemu.
+  wrong:
+    b: Analiza potrzeb określiła finansowanie. Zawiódł rytm śledzenia.
+    c: Sprawozdanie końcowe to archeologia.
+    d: Rezerwy pozostały nienaruszone. Wyciek kosztów był niewidoczny.

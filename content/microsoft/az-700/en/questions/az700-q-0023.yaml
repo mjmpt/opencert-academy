@@ -1,0 +1,46 @@
+id: az700-q-0023
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator is preparing a P2S VPN pilot. IPAM shows that the proposed client pool, 10.40.8.0/24,
+  is already allocated to a remote office connected to the same routed environment. The Azure VNet uses 10.40.0.0/16.
+question: What should the administrator do before enabling the pilot?
+options:
+- id: a
+  text: Keep the pool because P2S client addresses are translated before routing
+- id: b
+  text: Select an unused client address pool that does not overlap connected networks
+- id: c
+  text: Add a user-defined route for 10.40.8.0/24 to resolve the overlap
+- id: d
+  text: Change the remote office route preference so Azure advertises the duplicate range
+answer:
+- b
+explanation:
+  correct: The client pool must be unique across the VNet and connected routed networks. Selecting an unused range
+    prevents ambiguous routes and address conflicts before clients connect.
+  wrong:
+    a: P2S clients receive addresses from the configured pool; the design does not make an overlapping range safe
+      through automatic translation.
+    c: A user-defined route cannot make two networks using the same address range uniquely reachable.
+    d: Route preference cannot distinguish two hosts that use overlapping addresses, and advertising the duplicate
+      range worsens ambiguity.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About Point-to-Site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - A Point-to-Site (P2S) VPN gateway connection lets you create a secure connection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

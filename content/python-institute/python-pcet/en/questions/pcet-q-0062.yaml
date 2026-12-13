@@ -1,0 +1,44 @@
+id: pcet-q-0062
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An order form accepts quantities from 1 through 50, inclusive. A tester wants one representative from
+  each equivalence class defined by the contract, including invalid values.
+question: Which set best represents the valid and invalid classes and their edges?
+options:
+- id: a
+  text: 10, 20, and 30 only.
+- id: b
+  text: 0, 25, and 51 only.
+- id: c
+  text: 1, 25, 50, and 51.
+- id: d
+  text: 1, 10, 25, 40, and 50.
+answer:
+- c
+explanation:
+  correct: The set covers the lower valid boundary, a typical valid value, the upper valid boundary, and a value
+    just outside the valid range.
+  wrong:
+    a: All three are ordinary valid values, so the set misses both range edges and invalid classes.
+    b: It checks values outside and inside the range but omits both valid endpoints and the upper just-outside value.
+    d: This covers several valid inputs but no invalid value, so it cannot check rejection at the range edge.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - checks for a specific response to a particular set of inputs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

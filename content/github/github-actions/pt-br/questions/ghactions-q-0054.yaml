@@ -1,0 +1,24 @@
+id: ghactions-q-0054
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe repete as mesmas etapas de instalação e configuração de ferramentas em vários jobs. Cada job
+  deve manter o controle do próprio runner e das dependências do job, enquanto a configuração compartilhada permanece
+  agrupada.
+question: Qual componente corresponde melhor a esse projeto?
+options:
+- id: a
+  text: Um modelo de workflow da organização copiado para o repositório de cada job
+- id: b
+  text: Uma ação composta invocada como etapa em cada job
+- id: c
+  text: Um workflow reutilizável que controla todas as definições de job do chamador
+- id: d
+  text: Um evento workflow_dispatch que repete a configuração em tempo de execução
+explanation:
+  correct: Uma ação composta agrupa etapas de workflow e é invocada como uma única etapa, enquanto cada job chamador
+    mantém seu runner e a estrutura ao redor.
+  wrong:
+    a: Um modelo de workflow ajuda a criar um arquivo de workflow e não agrupa etapas para invocação por jobs existentes.
+    c: Um workflow reutilizável é adequado para jobs compartilhados, mas não preserva a estrutura de jobs controlada
+      pelo chamador descrita aqui.
+    d: workflow_dispatch controla como um workflow é iniciado; ele não agrupa etapas de configuração reutilizáveis.

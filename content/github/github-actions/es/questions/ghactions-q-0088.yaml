@@ -1,0 +1,26 @@
+id: ghactions-q-0088
+exam: github-actions
+lang: es
+scenario: Una prueba empezó a fallar después de varios días sin cambios en el código fuente. El flujo de trabajo
+  usa `ubuntu-latest` y depende de un compilador preinstalado.
+question: ¿Dónde puede encontrar el equipo el inventario de software del ejecutor exacto usado por el trabajo que
+  falla?
+options:
+- id: a
+  text: El enlace `Included Software` en las secciones de registro `Set up job` y `Runner Image` de la ejecución.
+- id: b
+  text: El archivo de bloqueo de dependencias del repositorio en el directorio raíz.
+- id: c
+  text: La clave de caché de Actions de la compilación correcta más reciente.
+- id: d
+  text: La asignación `permissions` del archivo del flujo de trabajo.
+explanation:
+  correct: El registro de la configuración de la ejecución del flujo de trabajo contiene un enlace a la lista de
+    software preinstalado para la imagen exacta del ejecutor.
+  wrong:
+    b: Un archivo de bloqueo de dependencias registra las dependencias del proyecto. No inventaría las herramientas
+      del sistema operativo de la máquina virtual hospedada.
+    c: Una clave de caché identifica los datos almacenados en caché para reutilizarlos. No describe el software
+      instalado en el ejecutor.
+    d: Los permisos del flujo de trabajo rigen el acceso del token. No identifican las versiones de los compiladores
+      instalados.

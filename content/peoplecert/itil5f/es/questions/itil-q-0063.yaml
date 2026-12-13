@@ -1,0 +1,27 @@
+id: itil-q-0063
+exam: itil5f
+lang: es
+scenario: Un flujo abarca desde el primer contacto hasta la decisión sobre un préstamo.
+  Un segundo flujo proporciona al primero datos de identidad y puntuaciones de agencias
+  de crédito. Un tercero forma al personal que gestiona ambos.
+question: ¿Qué clasificación es correcta?
+options:
+- id: a
+  text: La formación queda fuera de cualquier flujo de valor
+- id: b
+  text: Los flujos habilitadores nunca afectan a los resultados principales
+- id: c
+  text: La gestión de préstamos es el flujo principal. El suministro de datos de identidad
+    es un flujo habilitador. La formación del personal también es habilitadora
+- id: d
+  text: Los tres son flujos principales
+explanation:
+  correct: Los flujos principales generan el resultado para el consumidor. Los flujos
+    habilitadores aportan capacidades de las que dependen los flujos principales,
+    incluidos los datos y el desarrollo de las personas.
+  wrong:
+    a: El desarrollo de las capacidades del personal respalda los flujos principales
+      y forma parte del análisis de flujos.
+    b: Los flujos habilitadores suelen determinar el límite de capacidad y calidad
+      de los flujos principales.
+    d: Solo el flujo de préstamos produce directamente el resultado para el consumidor.

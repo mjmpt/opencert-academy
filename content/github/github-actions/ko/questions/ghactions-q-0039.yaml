@@ -1,0 +1,20 @@
+id: ghactions-q-0039
+exam: github-actions
+lang: ko
+scenario: 운영자가 Run workflow 컨트롤을 사용해 브랜치 hotfix/2.1을 선택합니다. 워크플로 파일은 이미 기본 브랜치에 있으며, 결과 실행에는 선택한 ref가 표시됩니다.
+question: 운영자는 디스패치 실행이 어떤 리비전을 평가할 것으로 예상해야 하나요?
+options:
+- id: a
+  text: 모든 경우에 저장소 기본 브랜치의 최신 커밋입니다.
+- id: b
+  text: 가장 최근에 열린 pull request의 병합 커밋입니다.
+- id: c
+  text: ref와 관계없이 워크플로 파일을 마지막으로 변경한 커밋입니다.
+- id: d
+  text: 선택한 hotfix/2.1 브랜치의 마지막 커밋입니다.
+explanation:
+  correct: workflow_dispatch의 경우 GitHub는 실행을 선택한 GITHUB_REF 브랜치 또는 태그의 마지막 커밋과 연결합니다. 여기서 선택한 ref는 hotfix/2.1입니다.
+  wrong:
+    a: 수동 트리거를 사용할 수 있으려면 기본 브랜치에 워크플로 파일이 있어야 하지만, 디스패치 대상으로 선택한 브랜치나 태그를 지정할 수 있습니다.
+    b: pull request 병합 커밋은 다른 컨텍스트에 해당하며 브랜치를 수동으로 선택했다고 해서 암시되지 않습니다.
+    c: 워크플로 정의는 기본 브랜치 요구 사항에 따라 기본 브랜치에서 가져올 수 있지만, 이 경우 디스패치 리비전은 실행에서 선택한 ref로 결정됩니다.

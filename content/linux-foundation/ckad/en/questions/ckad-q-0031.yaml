@@ -1,0 +1,46 @@
+id: ckad-q-0031
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During a capacity review, an engineer needs one recent CPU and memory view of the Pods running
+  in `storefront`.
+question: 'Complete `kubectl ____ pods -n storefront` with the command that displays current CPU and
+  memory metrics for Pods.'
+options:
+- id: a
+  text: top
+- id: b
+  text: describe
+- id: c
+  text: get
+- id: d
+  text: logs
+answer:
+- a
+explanation:
+  correct: '`top pods` reports current Pod CPU and memory metrics when the metrics API is available.'
+  wrong:
+    b: Describe reports object details and events, not current usage metrics.
+    c: Get lists object data, not current usage metrics.
+    d: Logs contain container output, not CPU and memory readings.
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/
+  title: kubectl top pod (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Display resource (CPU/memory) usage of pods
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- top

@@ -1,0 +1,20 @@
+id: awsdeng-q-0043
+exam: aws-data-engineer
+lang: ja
+scenario: EventBridgeルールのパターンが正しく見えるにもかかわらず、S3 PutObjectイベントでGlueワークフローが開始されません。
+question: 管理者がS3データイベントについて確認すべき前提条件はどれですか？
+options:
+- id: a
+  text: バケットがS3ウェブサイトエンドポイントを使用していること
+- id: b
+  text: すべてのGlueジョブにcronスケジュールがあること
+- id: c
+  text: バケットのCloudTrailデータイベントが記録され、EventBridgeに配信されていること
+- id: d
+  text: クローラーがすでにテーブルを作成していること
+explanation:
+  correct: 文書化されたセットアップでは、S3データイベントをCloudTrailに記録し、EventBridgeに配信する必要があります。
+  wrong:
+    a: ウェブサイトホスティングはイベント配信とは無関係です。
+    b: イベントトリガーにジョブスケジュールは必要ありません。
+    d: イベントがワークフローに到達するために、カタログの作成は前提条件ではありません。

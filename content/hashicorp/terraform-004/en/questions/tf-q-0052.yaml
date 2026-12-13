@@ -1,0 +1,43 @@
+id: tf-q-0052
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Three subnet definitions have stable names, and each requires both a CIDR and tags.
+question: Which input shape most directly keeps each record together and keyed by its name?
+options:
+- id: a
+  text: A list of strings containing alternating names and CIDRs
+- id: b
+  text: A tuple with three positions for every possible attribute
+- id: c
+  text: A map of objects with `cidr_block` and `tags` attributes
+- id: d
+  text: A set of CIDR strings plus a separate list of names
+answer:
+- c
+explanation:
+  correct: A map of objects groups each subnet’s CIDR and tags under a stable name key while retaining a typed object
+    shape.
+  wrong:
+    a: Alternating strings do not keep each name, CIDR, and tag set together as one typed record.
+    b: Tuple positions are fixed and poorly represent a variable number of named records.
+    d: Separate collections can become misaligned and lose the relationship.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/expressions/type-constraints
+  title: Type Constraints
+  checked: '2026-12-12'
+  expect:
+  - Type Constraints
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

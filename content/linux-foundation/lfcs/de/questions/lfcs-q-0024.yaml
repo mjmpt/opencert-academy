@@ -1,0 +1,25 @@
+id: lfcs-q-0024
+exam: lfcs
+lang: de
+scenario: Eine lokale Dateikontextregel für `/srv/records-site` wurde genehmigt. Das Verzeichnis enthält bereits Dateien mit
+  alten Labels, und der Administrator muss die Zuordnung anwenden, ohne nicht betroffene Pfade zu ändern.
+question: Was sollte der Administrator nach dem Hinzufügen der Regel tun?
+options:
+- id: a
+  text: Sofort neu starten und davon ausgehen, dass der Dienst das Verzeichnis beim Start neu labelt.
+- id: b
+  text: restorecon auf dem gesamten Dateisystem ausführen, damit die neue Regel wirksam wird.
+- id: c
+  text: restorecon rekursiv auf `/srv/records-site` ausführen und die resultierenden Labels überprüfen.
+- id: d
+  text: Jede Datei mit chcon auf den generischen Standardtyp ändern.
+explanation:
+  correct: Durch die Anwendung von restorecon auf den vorgesehenen Verzeichnisbaum wird die Pfadzuordnung der Richtlinie auf
+    vorhandene Dateien angewendet. Die Überprüfung bestätigt das Ergebnis.
+  wrong:
+    a: Ein Neustart ist nicht der dokumentierte Schritt, um eine neue lokale Dateikontextregel auf den vorhandenen Verzeichnisbaum
+      anzuwenden.
+    b: Das Neulabeln des gesamten Dateisystems ist für eine auf ein einzelnes Anwendungsverzeichnis beschränkte Regel unnötig
+      weitreichend.
+    d: Ein generisches Label wendet die genehmigte Zuordnung nicht an, und direkte Änderungen mit chcon sind kein Ersatz für
+      die dauerhafte Regel.

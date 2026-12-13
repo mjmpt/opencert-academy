@@ -1,0 +1,43 @@
+id: jsec-q-0085
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ssl-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An enterprise wants to inspect HTTPS sessions initiated by employee laptops to public websites.
+question: Which SSL proxy mode matches this traffic direction?
+options:
+- id: a
+  text: Client protection, because an internal client initiates an outbound session.
+- id: b
+  text: Reverse proxy, because the flow enters from the Internet zone.
+- id: c
+  text: Server protection, because the SRX is the public service endpoint.
+- id: d
+  text: Server protection, because the remote website presents a certificate.
+answer:
+- a
+explanation:
+  correct: Client protection is forward proxy for outbound sessions initiated by internal clients toward external
+    servers.
+  wrong:
+    b: The stated initiator is an employee endpoint, and the traffic is outbound rather than inbound from the Internet.
+    c: The SRX is proxying a client session to a third-party website, not presenting an organization's local service.
+    d: A server certificate is present in either mode; certificate presence does not determine the proxy direction.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/application-identification/topics/topic-map/security-ssl-proxy.html
+  title: SSL Proxy
+  checked: '2026-12-13'
+  expect:
+  - Proxying outbound session, that is, locally initiated SSL session to the Internet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

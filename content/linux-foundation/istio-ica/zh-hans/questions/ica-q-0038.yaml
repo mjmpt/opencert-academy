@@ -1,0 +1,20 @@
+id: ica-q-0038
+exam: istio-ica
+lang: zh-hans
+scenario: 物流调度器会调用一个部署在 Kubernetes 外两台虚拟机上的调度服务。网格管理员已创建带有地址和标签的 WorkloadEntry 对象，但调度器代理没有调度主机名对应的端点。
+question: 管理员应首先检查哪项配置关系？
+options:
+- id: a
+  text: ServiceEntry 的工作负载选择器与两个 WorkloadEntry 对象上的标签匹配。
+- id: b
+  text: 每个 WorkloadEntry 都有一个指向 Kubernetes API 的 VirtualService 路由。
+- id: c
+  text: 尽管预期使用显式静态端点，目标仍使用 DNS 解析。
+- id: d
+  text: Kubernetes Service 的选择器与虚拟机节点名称匹配。
+explanation:
+  correct: ServiceEntry 可以通过标签选择非 Kubernetes 端点。选择器不匹配会导致逻辑服务缺少预期的工作负载端点。
+  wrong:
+    b: VirtualService 控制请求路由。它不会将 WorkloadEntry 端点关联到某个服务，而且 Kubernetes API 与调度端点选择无关。
+    c: 显式工作负载地址通常使用静态解析建模。虽然应检查解析方式，但根据所述的端点缺失症状和现有标签，应首先检查选择器是否匹配。
+    d: Kubernetes Service 选择器通过标签选择 Kubernetes Pod。它不会发现独立虚拟机并将其用作端点。

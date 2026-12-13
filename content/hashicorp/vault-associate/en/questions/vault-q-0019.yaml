@@ -1,0 +1,48 @@
+id: vault-q-0019
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service login succeeds and returns a token. A subsequent read from a mounted secret engine
+  is denied.
+question: Why can both results occur in the same workflow?
+options:
+- id: a
+  text: Successful authentication grants read access to every mounted secrets engine.
+- id: b
+  text: Vault policies are consulted only when the token is created.
+- id: c
+  text: The service must use a root token because ordinary tokens cannot read secrets.
+- id: d
+  text: Authentication issued a token, while authorization still requires a matching policy grant.
+answer:
+- d
+explanation:
+  correct: Authentication establishes identity and returns a token; policy authorization determines whether
+    a request is permitted. A valid login does not grant blanket access. Vault evaluates authorization
+    on requests, and root is not the appropriate fix.
+  wrong:
+    a: Authentication issues a token; the token still needs a matching policy for the requested path and
+      operation.
+    b: Authorization is evaluated for requests, so a valid token can still receive a denial on a path.
+    c: Ordinary tokens can read when policies grant it. Root is unnecessary and excessive for this workload.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/policies
+  title: Policies (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - Policies are deny by default
+  - Policies are written in HCL or JSON
+  - describe which paths in Vault a user or machine is allowed to access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

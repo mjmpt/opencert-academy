@@ -1,0 +1,20 @@
+id: ghf-q-0031
+exam: github-foundations
+lang: ko
+scenario: 유지 관리자가 저장소 방문, 복제, 기여자, 커밋 및 포크를 살펴보려고 합니다.
+question: 이러한 종류의 신호에 대한 저장소 그래프는 어느 영역에서 제공하나요?
+options:
+- id: a
+  text: 워크플로 실행을 저장소 트래픽으로 통합하는 Actions 탭
+- id: b
+  text: 저장소 활동의 그래프 보기를 포함하는 저장소 Insights 영역
+- id: c
+  text: 모든 기여자 및 복제 데이터를 보고하는 Releases 페이지
+- id: d
+  text: 브랜치를 인기도 지표로 변환하는 브랜치 선택기
+explanation:
+  correct: Insights의 저장소 그래프에는 트래픽, 기여자, 커밋, 포크 및 네트워크 정보가 포함됩니다.
+  wrong:
+    a: Actions는 저장소 그래프 모음이 아니라 워크플로 실행에 중점을 둡니다.
+    c: Releases에는 전체 그래프 모음이 아니라 릴리스 정보가 표시됩니다.
+    d: 브랜치 선택기는 표시되는 브랜치를 변경하며 저장소 지표를 제공하지 않습니다.

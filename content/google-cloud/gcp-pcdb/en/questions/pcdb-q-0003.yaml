@@ -1,0 +1,44 @@
+id: pcdb-q-0003
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application team reports slow requests. Monitoring shows low database CPU, but traces show a large
+  scan and high storage read latency.
+question: What should the capacity engineer investigate first?
+options:
+- id: a
+  text: Whether all application traffic should be moved to a different region immediately.
+- id: b
+  text: Whether the project needs more source control branches.
+- id: c
+  text: Whether database CPU can be forced to remain at full utilization.
+- id: d
+  text: Whether query access paths and storage behavior explain the measured delay.
+answer:
+- d
+explanation:
+  correct: The traces point to scan and storage behavior, so investigate the access path and observed storage constraint
+    before changing compute.
+  wrong:
+    a: A location change is a major design decision and is unsupported without measuring network latency.
+    b: Source control organization has no direct connection to the recorded database wait.
+    c: Increasing CPU use is not a performance objective and would not address the evidence.
+sources:
+- url: https://docs.cloud.google.com/spanner/docs/compute-capacity
+  title: Compute capacity, nodes and processing units (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - amount of server and storage resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,37 @@
+id: az700-q-0025
+exam: az-700
+objective_ids:
+- az700-connectivity-3
+type: single
+lang: fr
+scenario: Un hôpital doit accéder à Azure au-delà des frontières géopolitiques et
+  relier deux centres de données locaux via le réseau Microsoft.
+question: Quel niveau de circuit et quelle fonctionnalité l’architecte doit-il évaluer
+  ?
+options:
+- id: a
+  text: Niveau Standard avec FastPath
+- id: b
+  text: Niveau Local avec peering privé
+- id: c
+  text: Niveau Premium avec Global Reach
+- id: d
+  text: ExpressRoute Direct avec peering Microsoft
+explanation:
+  correct: Le niveau Premium étend la portée du circuit au-delà des frontières géopolitiques.
+    Global Reach permet d’échanger du trafic entre des sites locaux via des circuits
+    ExpressRoute.
+  wrong:
+    a: Le niveau Standard n’étend pas la portée au-delà des frontières géopolitiques,
+      et FastPath ne relie pas les deux sites du client.
+    b: Le niveau Local est conçu pour la connectivité dans des régions proches et
+      ne fournit pas de portée intergéographique.
+    d: ExpressRoute Direct est un modèle de raccordement physique et le peering Microsoft
+      sert aux services publics pris en charge, pas à cette conception.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Documentation Microsoft Learn
+  checked: '2026-12-12'
+  expect:
+  - You can enable ExpressRoute Premium to extend connectivity across geopolitical
+    boundaries

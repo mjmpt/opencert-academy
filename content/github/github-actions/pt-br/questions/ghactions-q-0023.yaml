@@ -1,0 +1,24 @@
+id: ghactions-q-0023
+exam: github-actions
+lang: pt-br
+scenario: O título de um pull request é usado como rótulo em um relatório de testes. Os contribuidores podem escolher
+  o título, e o fluxo de trabalho atual o insere diretamente em um comando de execução.
+question: Qual alteração reduz melhor o risco de o título ser interpretado como sintaxe do shell?
+options:
+- id: a
+  text: Codifique em Base64 todo o contexto github e imprima-o para revisão posterior
+- id: b
+  text: Coloque o título em um nome de job para que o executor possa sanitizá-lo
+- id: c
+  text: Mova o título para uma variável de ambiente da etapa, use aspas ao inseri-lo no shell e valide o formato
+    permitido
+- id: d
+  text: Adicione aspas em torno da expressão no script de execução e mantenha a interpolação direta
+explanation:
+  correct: Passar o título como dado de ambiente o separa do código-fonte do script gerado; o uso de aspas e a validação
+    restringem como o consumidor o trata.
+  wrong:
+    a: Codificar e imprimir todo o contexto não usa o título com segurança e pode expor dados sensíveis do contexto.
+    b: Um nome de job não sanitiza uma interpolação separada no shell do mesmo título não confiável.
+    d: A interpolação direta da expressão ocorre antes de o shell analisar o script gerado, então essas aspas não
+      fornecem o limite pretendido.

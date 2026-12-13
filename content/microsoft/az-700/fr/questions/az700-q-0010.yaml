@@ -1,0 +1,33 @@
+id: az700-q-0010
+exam: az-700
+lang: fr
+scenario: Un sous-réseau de charge de travail doit envoyer le trafic IPv4 destiné
+  à 0.0.0.0/0 vers une appliance virtuelle réseau (NVA) d’inspection. La table de
+  routage contient la route, mais la machine virtuelle emprunte toujours un autre
+  chemin.
+question: Quelle vérification constitue la meilleure première étape ?
+options:
+- id: a
+  text: Add a public IP address to the VM so the route table can apply to internet
+    traffic.
+- id: b
+  text: Enable route propagation on every subnet and remove the NVA route from the
+    table.
+- id: c
+  text: Change the route next-hop type to Internet while keeping the NVA private address
+    as the next hop.
+- id: d
+  text: Confirm that the route table is associated with the VM subnet, then inspect
+    the NIC effective routes and NVA forwarding path.
+explanation:
+  correct: Une route définie par l’utilisateur (UDR) ne s’applique au trafic d’un
+    sous-réseau que si la table lui est associée. Les routes effectives affichent
+    les routes appliquées à l’interface réseau de la machine virtuelle. Le transfert
+    par la NVA doit être vérifié séparément.
+  wrong:
+    a: Une adresse IP publique n’est pas nécessaire pour qu’une UDR sélectionne une
+      NVA comme tronçon suivant et ne corrige pas une association manquante à un sous-réseau.
+    b: La propagation des routes est un paramètre distinct. L’activer partout ne corrige
+      pas une table de routage qui n’est associée à aucun sous-réseau.
+    c: Le type de tronçon suivant Virtual appliance est la forme UDR appropriée lorsqu’on
+      cible l’adresse IP privée d’une NVA.

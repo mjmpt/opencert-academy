@@ -1,0 +1,43 @@
+id: dbde-q-0059
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-jobs-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support dashboard should refresh soon after a single status table changes. Its task can safely update
+  the affected partitions more than once.
+question: Which table update condition best fits this independent input behavior?
+options:
+- id: a
+  text: Wait for all monitored tables to update
+- id: b
+  text: Use a continuous trigger regardless of changes
+- id: c
+  text: Schedule one run at the end of each quarter
+- id: d
+  text: Start when any monitored table updates
+answer:
+- d
+explanation:
+  correct: Any-table behavior allows a change to the independently updated status table to start the refresh.
+  wrong:
+    a: All may wait for unrelated tables that do not change with each status update.
+    b: Continuous mode runs repeatedly without using the table change as its readiness signal.
+    c: A quarterly schedule does not meet the stated near-term response to a change.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/trigger-table-update
+  title: Trigger jobs when source tables are updated (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - Any table is updated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

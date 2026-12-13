@@ -1,0 +1,24 @@
+id: dbde-q-0021
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma equipe usa uma conexão JDBC do Unity Catalog a partir do Spark. Um notebook precisa passar uma opção
+  de consulta para uma extração controlada. O proprietário da conexão quer que os usuários forneçam apenas opções
+  revisadas.
+question: Onde o proprietário deve definir as opções permitidas durante a consulta?
+options:
+- id: a
+  text: Na lista de permissões de opções externas da conexão.
+- id: b
+  text: No esquema padrão do usuário do banco de dados.
+- id: c
+  text: Em um comentário do notebook que descreva os valores aprovados.
+- id: d
+  text: Em uma política de cluster para todo o workspace que permita todas as opções JDBC.
+explanation:
+  correct: A conexão JDBC governada oferece suporte a uma lista de permissões de opções externas. Os usuários que
+    fazem consultas podem fornecer apenas as opções permitidas pelo proprietário da conexão.
+  wrong:
+    b: O esquema do banco de dados de origem não define as permissões de opções de conexão do Databricks.
+    c: Um comentário não impõe o que a API do Spark aceita.
+    d: Uma política ampla de cluster não é a lista de permissões no nível da conexão e concederia mais liberdade
+      de configuração do que a solicitada.

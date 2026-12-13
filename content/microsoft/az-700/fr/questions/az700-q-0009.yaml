@@ -1,0 +1,28 @@
+id: az700-q-0009
+exam: az-700
+lang: fr
+scenario: Une entreprise appaire un réseau virtuel de charge de travail avec un réseau virtuel hub, puis appaire
+  un second réseau virtuel de charge de travail avec ce même hub. Une machine virtuelle du premier réseau ne peut
+  pas accéder à une machine virtuelle du second.
+question: Que doit modifier l’ingénieur réseau pour mettre en place un chemin de transit explicite ?
+options:
+- id: a
+  text: Deploy or select a supported hub routing design, then configure the required routes and forwarding through
+    its router or NVA.
+- id: b
+  text: Enable gateway transit on both workload peerings, which makes the hub forward every spoke flow automatically.
+- id: c
+  text: Create a third peering resource between the two workload VNets without checking their address ranges.
+- id: d
+  text: Add an NSG allow rule to each VM subnet because peering routes are transitive but security rules block them.
+explanation:
+  correct: L’appairage de réseaux virtuels ne fournit pas automatiquement un routage transitif entre les spokes.
+    Un routeur hub ou une appliance virtuelle réseau (NVA) peut fournir le chemin voulu avec une configuration explicite
+    des routes et du transfert.
+  wrong:
+    b: Le transit de passerelle partage une connexion de passerelle dans les scénarios compatibles. Il ne transforme
+      pas le hub en routeur de transit général.
+    c: Un appairage direct peut être envisageable si les préfixes ne se chevauchent pas et si les règles de l’organisation
+      l’autorisent. Il ne configure toutefois pas le chemin de transit hub demandé.
+    d: Une règle NSG peut autoriser un flux, mais elle ne peut pas créer une route manquante ni rendre l’appairage
+      transitif.

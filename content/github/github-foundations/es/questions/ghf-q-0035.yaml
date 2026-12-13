@@ -1,0 +1,23 @@
+id: ghf-q-0035
+exam: github-foundations
+lang: es
+scenario: Un equipo central publica un repositorio inicial para nuevos servicios internos. Los equipos que crearon
+  copias el trimestre pasado deben recibir las futuras mejoras de la plantilla.
+question: ¿Qué debe prever la persona responsable del mantenimiento?
+options:
+- id: a
+  text: Convierta cada copia en una bifurcación de la plantilla sin revisar sus cambios.
+- id: b
+  text: Archive la plantilla para que GitHub propague las actualizaciones a todas las copias.
+- id: c
+  text: Comunicar y distribuir las actualizaciones por separado, porque las copias existentes no se sincronizan
+    automáticamente con la plantilla.
+- id: d
+  text: Cambie el nombre de la plantilla, porque eso envía los cambios a los repositorios creados a partir de ella.
+explanation:
+  correct: Una plantilla proporciona un punto de partida. Los repositorios existentes creados a partir de ella son
+    independientes y no reciben automáticamente los cambios posteriores.
+  wrong:
+    a: Cambiar las relaciones sin revisar el trabajo independiente puede sobrescribirlo o confundir la propiedad.
+    b: Archivar no propaga las actualizaciones.
+    d: Cambiar el nombre de una plantilla no actualiza las copias.

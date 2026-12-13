@@ -1,0 +1,44 @@
+id: otca-q-0044
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team moves a service into a container with its own network namespace. The agent listens on 127.0.0.1
+  inside the host namespace, and the service cannot connect.
+question: What should the administrator verify before changing the listener exposure?
+options:
+- id: a
+  text: Whether the backend accepts metrics from the same Collector
+- id: b
+  text: Whether the agent's exporter uses a batch processor
+- id: c
+  text: Whether the service has a gateway deployment label
+- id: d
+  text: Which network address and route are reachable from the service namespace
+answer:
+- d
+explanation:
+  correct: Loopback is scoped to a network namespace, so the operator must establish which address the container
+    can reach.
+  wrong:
+    a: Backend signal acceptance is downstream and does not explain failure to connect to the local receiver.
+    b: A batch processor does not determine whether the service can reach the agent listener.
+    c: A deployment label does not provide network reachability.
+sources:
+- url: https://opentelemetry.io/docs/collector/deploy/agent/
+  title: Agent deployment pattern
+  checked: '2026-12-13'
+  expect:
+  - Each client-side SDK or downstream Collector is configured with the address of a Collector instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

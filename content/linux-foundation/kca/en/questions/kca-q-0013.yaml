@@ -1,0 +1,44 @@
+id: kca-q-0013
+exam: kca
+objective_ids:
+- kca-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A production change plan proposes installing Kyverno into kube-system because that namespace already contains
+  cluster services. The reviewer wants to follow Kyverno's documented namespace requirement.
+question: Where should the Helm release place Kyverno?
+options:
+- id: a
+  text: In kube-system beside other cluster services
+- id: b
+  text: In a dedicated namespace reserved for Kyverno
+- id: c
+  text: In any application namespace with spare capacity
+- id: d
+  text: In the default namespace to simplify kubectl commands
+answer:
+- b
+explanation:
+  correct: Kyverno must use a dedicated namespace and should not be co-located with unrelated applications or system
+    services.
+  wrong:
+    a: The installation guidance specifically says not to co-locate Kyverno in kube-system.
+    c: An application namespace is not reserved for Kyverno and mixes unrelated ownership.
+    d: A default namespace is shared and does not meet the dedicated namespace requirement.
+sources:
+- url: https://kyverno.io/docs/installation/installation/
+  title: Installation (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Kyverno must always be installed in a dedicated Namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

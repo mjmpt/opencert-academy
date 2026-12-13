@@ -1,0 +1,22 @@
+id: ghf-q-0049
+exam: github-foundations
+lang: pt-br
+scenario: Um desenvolvedor quer trocar o modelo de IA usado na interação atual do Copilot Chat sem alterar o modo
+  da tarefa.
+question: Qual controle serve para selecionar entre os modelos de chat disponíveis?
+options:
+- id: a
+  text: O seletor de ramificação do repositório
+- id: b
+  text: O menu de gatilhos do fluxo de trabalho
+- id: c
+  text: O seletor de modelo de chat
+- id: d
+  text: A configuração de revisão da solicitação de pull
+explanation:
+  correct: O Copilot Chat oferece um controle de seleção de modelo para escolher entre os modelos disponíveis no
+    cliente compatível e no contexto da conta.
+  wrong:
+    a: Um seletor de ramificação altera o contexto do repositório, não o modelo usado no chat.
+    b: Um gatilho de fluxo de trabalho controla a automação do GitHub Actions.
+    d: Uma configuração de revisão afeta a política de solicitações de pull, não a escolha de modelo do Copilot.

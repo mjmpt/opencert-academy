@@ -1,0 +1,42 @@
+id: ghf-q-0095
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maintainer asks users to discuss a proposed direction before any task is defined.
+question: Where should a contributor start if the repository has discussions enabled?
+options:
+- id: a
+  text: Open a pull request with an unreviewed implementation.
+- id: b
+  text: Open a discussion in the relevant category.
+- id: c
+  text: Create an issue labeled as a completed release.
+- id: d
+  text: Star the repository and wait for a maintainer reply.
+answer:
+- b
+explanation:
+  correct: Discussions are suited to open-ended proposals and community feedback before work becomes a defined task.
+  wrong:
+    a: A pull request proposes code changes, which is premature before the direction is agreed upon.
+    c: An issue tracks actionable work and a release label would misrepresent an open proposal.
+    d: A star records interest but does not start a conversation with maintainers.
+sources:
+- url: https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/collaborating-with-maintainers-using-discussions
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - open forum for conversation among maintainers and the community
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

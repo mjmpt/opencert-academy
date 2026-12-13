@@ -1,0 +1,23 @@
+id: dbde-q-0075
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um painel mostra durações de tarefa de 6, 6 e 6 minutos para três ramificações paralelas. A duração total
+  do job é de 7 minutos. Foi solicitado a um analista que calculasse o tempo de relógio do job com base nas durações
+  das ramificações.
+question: Qual interpretação está correta?
+options:
+- id: a
+  text: Some as três durações das tarefas porque cada tarefa realizou trabalho
+- id: b
+  text: Calcule a média das durações das tarefas porque todas as ramificações foram executadas juntas
+- id: c
+  text: Use a duração da tarefa mais longa como duração exata do job
+- id: d
+  text: Use a duração no nível do job porque as durações das tarefas simultâneas se sobrepõem
+explanation:
+  correct: As durações das ramificações paralelas se sobrepõem; a duração decorrida no nível do job mede o tempo
+    de relógio.
+  wrong:
+    a: Somar trabalhos sobrepostos superestima o tempo decorrido.
+    b: A média não corresponde ao tempo total de relógio.
+    c: A tarefa mais longa pode não incluir a configuração, o enfileiramento ou outras fases decorridas.

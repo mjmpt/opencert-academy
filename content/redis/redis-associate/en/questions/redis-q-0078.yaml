@@ -1,0 +1,50 @@
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-5.2
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: redis-q-0078
+difficulty_target: hard
+scenario: A transaction queues SET followed by a command that has valid syntax but targets the wrong Redis data
+  type.
+question: Which outcome is consistent with Redis transaction behavior?
+options:
+- id: a
+  text: The type error guarantees Redis rolls back the earlier SET.
+- id: b
+  text: EXEC refuses to run any commands because all runtime errors are detected while queueing.
+- id: c
+  text: The type error can appear in the EXEC result while other queued commands still execute.
+- id: d
+  text: Redis holds the transaction open until the client fixes the key type.
+answer:
+- c
+explanation:
+  correct: A runtime command error can be returned as one element of EXEC results, while other queued operations
+    still execute. Redis transactions do not roll back.
+  wrong:
+    a: Redis does not support rollback for transactions.
+    b: Queue-time syntax errors and execution-time runtime errors are distinct cases.
+    d: The transaction completes when EXEC runs; Redis does not pause it for repair.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/transpipe/
+  title: Pipelines and transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Transactions guarantee that all the included commands will execute to completion without being interrupted by
+    commands from other clients.
+- url: https://redis.io/docs/latest/develop/using-commands/transactions/
+  title: Transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - All the commands in a transaction are serialized

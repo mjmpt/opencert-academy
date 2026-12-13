@@ -1,0 +1,44 @@
+id: ghactions-q-0056
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator disables a workflow after discovering it has sent duplicate inventory updates. A run
+  started two minutes before the administrator changed the workflow state.
+question: What should the administrator do about that run?
+options:
+- id: a
+  text: Assume disabling the workflow terminates the run immediately
+- id: b
+  text: Delete the workflow file to cancel its running job
+- id: c
+  text: Inspect the run and separately cancel it if its remaining work is unsafe
+- id: d
+  text: Re-enable the workflow so GitHub can stop the existing run
+answer:
+- c
+explanation:
+  correct: Disabling blocks new triggers but does not cancel runs already in progress, so inspect and manage the
+    run separately.
+  wrong:
+    a: The documented disable behavior leaves existing runs running unless an operator takes a separate action.
+    b: Removing source is not the run cancellation control and may impair recovery of the workflow definition.
+    d: Re-enabling permits triggering again; it is not how an operator stops an active execution.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows
+  title: Disabling and enabling a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - doesn't cancel its existing runs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

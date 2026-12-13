@@ -1,0 +1,44 @@
+id: cnpa-q-0057
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team wants a deployment process where approved desired state is stored in version control and
+  a cluster agent regularly checks for changes.
+question: Which practice most directly satisfies the automatic pull principle?
+options:
+- id: a
+  text: A controller agent retrieves declared state from its configured source.
+- id: b
+  text: A release engineer runs kubectl apply from a workstation after each merge.
+- id: c
+  text: A CI job sends each rendered manifest directly to the cluster API.
+- id: d
+  text: A monitoring service pages an operator when a deployment changes.
+answer:
+- a
+explanation:
+  correct: Automatic pull means a software agent obtains the declared desired state from its source.
+  wrong:
+    b: A person initiates a push from a workstation, so the cluster agent is not pulling the declaration.
+    c: CI pushes rendered manifests to the cluster. CI can still support GitOps, but this alone is not the pull
+      behavior.
+    d: Monitoring reports observations and does not retrieve desired configuration for reconciliation.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - Software agents automatically pull the desired state declarations from the source.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

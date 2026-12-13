@@ -1,0 +1,20 @@
+id: psmi-q-0014
+exam: psm-i
+lang: zh-hans
+scenario: Sprint 目标仍然有用，但新发现的合规要求使一个已选条目过大，无法完成。
+question: 哪种回应最合适？
+options:
+- id: a
+  text: 坚持所有条目都不变，因为承诺不允许更改范围。
+- id: b
+  text: 取消 Sprint，因为任何范围变更都会使目标失效。
+- id: c
+  text: 开发人员与产品负责人协作，在不危及 Sprint 目标的前提下重新协商范围。
+- id: d
+  text: 让 Scrum Master 单方面移除该条目。
+explanation:
+  correct: Scrum 指南允许团队在了解更多情况后与产品负责人协商 Sprint 待办列表的范围，同时保护 Sprint 目标。
+  wrong:
+    a: 承诺针对的是目标，而不是不可更改的条目范围。
+    b: 范围变更本身并不会使目标过时。
+    d: Scrum Master 并不单方面拥有 Sprint 待办列表。

@@ -1,0 +1,45 @@
+id: psmi-q-0092
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A regulator and a customer group disagree about a reporting change. The Product Owner asks the Scrum Master
+  to facilitate a conversation.
+question: Which stance fits the Scrum Master accountability?
+options:
+- id: a
+  text: Take over backlog ordering until stakeholders reach consensus.
+- id: b
+  text: Facilitate stakeholder collaboration and help the Product Owner make the trade-off visible.
+- id: c
+  text: Choose the customer group’s request because users always have final authority.
+- id: d
+  text: Ask Developers to decide which stakeholder is more important.
+answer:
+- b
+explanation:
+  correct: The Scrum Master helps stakeholders collaborate and supports the Product Owner in making trade-offs and
+    decisions clear.
+  wrong:
+    a: The Scrum Master does not take over Product Backlog ordering, which is the Product Owner’s accountability.
+    c: The Scrum Master should not choose a stakeholder’s request based on a blanket rule about user authority.
+    d: Developers decide how to do the work, not which stakeholder is more important.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Facilitating stakeholder collaboration as requested or needed
+  - The Product Owner is one person, not a committee
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

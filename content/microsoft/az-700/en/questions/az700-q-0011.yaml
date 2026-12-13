@@ -1,0 +1,44 @@
+id: az700-q-0011
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization operates supported NVAs whose route advertisements change as branch networks are added.
+  Engineers currently update static route lists on each appliance.
+question: Which Azure service is designed to exchange routes dynamically with the appliances?
+options:
+- id: a
+  text: Network Watcher Connection troubleshoot running on a schedule.
+- id: b
+  text: Azure NAT Gateway with an attached public IP prefix.
+- id: c
+  text: Azure Route Server using BGP route exchange with the supported NVA.
+- id: d
+  text: A public DNS zone with records for each branch prefix.
+answer:
+- c
+explanation:
+  correct: Azure Route Server exchanges routes between Azure and supported NVAs using BGP, reducing manual route
+    maintenance for changing prefixes.
+  wrong:
+    a: Connection troubleshoot diagnoses connectivity; it is not a dynamic routing service.
+    b: NAT Gateway provides outbound source translation. It does not exchange network routes.
+    d: DNS records map names to addresses and do not install network routes.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/route-server/overview
+  title: Azure Route Server overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Route Server is a fully managed Azure service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

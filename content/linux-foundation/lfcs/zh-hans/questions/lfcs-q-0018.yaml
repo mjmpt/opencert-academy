@@ -1,0 +1,20 @@
+id: lfcs-q-0018
+exam: lfcs
+lang: zh-hans
+scenario: 一个存储来宾机正在运行写入密集型数据库。主机操作员需要在计划维护期间停止它，而且来宾操作系统有响应。
+question: 操作员应首先请求哪种生命周期操作？
+options:
+- id: a
+  text: 使用相同的 XML 运行 virsh create，以停止现有域。
+- id: b
+  text: 使用 virsh destroy，因为它会保留所有正在进行的来宾机写入操作。
+- id: c
+  text: 使用 virsh undefine，请求来宾操作系统干净地停止。
+- id: d
+  text: 使用 virsh shutdown，并确认来宾机已进入停止状态。
+explanation:
+  correct: shutdown 会通过来宾机支持的机制请求正常停止。当来宾机有响应时，这是适当的第一步。
+  wrong:
+    a: create 会从 XML 启动域，不会停止正在运行的来宾机。
+    b: destroy 是立即停止操作，类似于断电，可能会中断来宾机写入操作。
+    c: undefine 会移除持久化定义；它不是来宾机的关机请求。

@@ -1,0 +1,44 @@
+id: redis-q-0035
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reporting endpoint returns an empty list for a search with no matching records. The API caches the serialized
+  list as the string `[]` with a TTL.
+question: How should the Python handler distinguish this cached result from a cache miss?
+options:
+- id: a
+  text: Decode the value first and treat every empty list as an expired key.
+- id: b
+  text: Use a zero-length Redis string so Redis interprets it as a valid empty result.
+- id: c
+  text: Skip caching empty query results and rerun the primary query each time.
+- id: d
+  text: Check whether GET returned None before decoding the cached value.
+answer:
+- d
+explanation:
+  correct: A missing Redis key returns None, while the encoded JSON string `[]` is present and can be decoded as
+    a valid empty result.
+  wrong:
+    a: An empty decoded list is a valid result, not evidence that the Redis key is absent.
+    b: A zero-length string is not the encoded JSON list and has ambiguous application semantics.
+    c: Repeating a known empty query can cause unnecessary primary reads.
+sources:
+- url: https://redis.io/docs/latest/develop/use-cases/cache-aside/redis-py/
+  title: Redis cache-aside with redis-py (Redis)
+  checked: '2026-12-13'
+  expect:
+  - application checks Redis first and only falls back to the primary on a miss
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

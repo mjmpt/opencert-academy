@@ -1,0 +1,45 @@
+id: ghadmin-q-0011
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'Online retailer: A company requires the IdP to create workforce GitHub accounts, control their profiles
+  and membership, and prevent those accounts from collaborating outside the enterprise.'
+question: Which model should the administrator evaluate?
+options:
+- id: a
+  text: Personal accounts with organization-level SAML only, because SAML creates and owns account profiles.
+- id: b
+  text: A GitHub App installation, because apps create managed human accounts.
+- id: c
+  text: Enterprise Managed Users with a compatible IdP authentication and provisioning design.
+- id: d
+  text: Repository teams alone, because team membership provisions GitHub identities.
+answer:
+- c
+explanation:
+  correct: EMU allows the IdP to provision managed accounts and control lifecycle, profile information, organization
+    membership, and repository access. Managed accounts cannot collaborate outside the enterprise.
+  wrong:
+    a: Ordinary SAML for personal accounts links an external identity but does not make the enterprise own the personal
+      account lifecycle.
+    b: GitHub Apps are integrations and do not provision managed human identities.
+    d: Teams organize access for accounts; they do not replace IdP account provisioning.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users
+  title: About Enterprise Managed Users (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Your IdP provisions new user accounts on GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

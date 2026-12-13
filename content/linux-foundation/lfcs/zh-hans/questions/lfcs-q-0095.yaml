@@ -1,0 +1,20 @@
+id: lfcs-q-0095
+exam: lfcs
+lang: zh-hans
+scenario: 一组构建用户需要在新的 PAM 登录会话中使用 4096 的打开文件软限制，并将管理上限设为 8192。相关登录服务已加载 pam_limits。
+question: limits.conf 中哪组规则可以表达该策略？
+options:
+- id: a
+  text: '@build hard nproc 4096 和 @build soft nproc 8192'
+- id: b
+  text: '@build soft nofile 4096 和 @build hard nofile 8192'
+- id: c
+  text: build soft MemoryMax 4096 和 build hard MemoryHigh 8192
+- id: d
+  text: '* soft nofile 8192 和 @build hard nofile 4096'
+explanation:
+  correct: 组选择器使用 @build，nofile 指定文件描述符限制，分别设置软限制和硬限制的行则给出所需值。
+  wrong:
+    a: nproc 是进程数量资源，而不是打开文件数量；软限制值不应超过硬上限。
+    c: MemoryHigh 和 MemoryMax 是 systemd 单元资源控制设置，不是 pam_limits 资源项名称。
+    d: 这会为所有用户应用较宽泛的软限制，并将该组的硬上限设为低于所需软限制的值。

@@ -1,0 +1,46 @@
+id: cgoa-q-0049
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-patterns-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payment service team wants to expose a new build to a small share of production traffic, inspect error
+  and latency signals, then increase exposure if the evidence is acceptable. Both versions can run concurrently.
+question: Which deployment pattern best matches this staged exposure plan?
+options:
+- id: a
+  text: Switch the active service to a fully validated preview environment in one cutover.
+- id: b
+  text: Enable a feature flag for every user before deploying the new application version.
+- id: c
+  text: Replace all running instances at once and rely on a post-deployment health check.
+- id: d
+  text: Increase canary traffic in defined steps with pauses or analysis between stages.
+answer:
+- d
+explanation:
+  correct: A canary progressively changes exposure while a stable version remains available. Steps and pauses allow
+    observations before further promotion.
+  wrong:
+    a: This describes blue-green promotion, which switches service selection after validating a preview environment.
+    b: Enabling a flag before the new version is deployed does not implement a staged rollout and may expose unavailable
+      code.
+    c: Replacing all instances at once does not provide staged traffic exposure.
+sources:
+- url: https://fluxcd.io/flagger/usage/deployment-strategies/
+  title: Deployment Strategies (Flagger, Flux)
+  checked: '2026-12-13'
+  expect:
+  - stepWeight
+  - stepWeight
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

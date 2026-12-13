@@ -1,0 +1,44 @@
+id: ghf-q-0012
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A regulated company has a requirement to operate its GitHub deployment on infrastructure under its own
+  administration.
+question: Which deployment model should the administrators assess for this hosting constraint?
+options:
+- id: a
+  text: GitHub Free for organizations
+- id: b
+  text: GitHub Enterprise Cloud
+- id: c
+  text: GitHub Enterprise Server
+- id: d
+  text: Enterprise Managed Users
+answer:
+- c
+explanation:
+  correct: Enterprise Server is the self-hosted deployment option; Enterprise Cloud is hosted by GitHub.
+  wrong:
+    a: This plan does not mean the customer operates GitHub infrastructure.
+    b: This is hosted by GitHub, so it does not meet the stated hosting requirement.
+    d: This describes account provisioning, not a deployment platform.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/get-started/onboarding/getting-started-with-github-enterprise-cloud
+  title: Types of GitHub accounts
+  checked: '2026-12-13'
+  expect:
+  - The main difference between the products is that GitHub Enterprise Cloud is hosted by GitHub, while GitHub Enterprise
+    Server is self-hosted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

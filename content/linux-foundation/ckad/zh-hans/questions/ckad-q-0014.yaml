@@ -1,0 +1,20 @@
+id: ckad-q-0014
+exam: ckad
+lang: zh-hans
+scenario: 团队要求恰好让 10% 的请求到达 canary 版本。他们提议在一个标准 Service 后面配置一个 canary Pod 和九个稳定版 Pod。
+question: 最佳回应是什么？
+options:
+- id: a
+  text: 接受这个比例，因为 Service 流量总是按 Pod 数量平均分配。
+- id: b
+  text: 调慢 canary Pod 的就绪探针，以减少其流量份额。
+- id: c
+  text: 使用具有显式权重的路由层；仅凭副本数量无法保证请求比例。
+- id: d
+  text: 创建第二个 Deployment，并依靠 Deployment 控制器拆分请求。
+explanation:
+  correct: 标准 Service 会选择端点，但不支持表达加权请求路由。应使用支持显式权重的组件。
+  wrong:
+    a: 对于不同客户端和连接，端点选择无法保证达到业务要求的流量比例。
+    b: 就绪状态决定端点是否符合条件，并不能提供可预测的流量权重。
+    d: Deployment 负责协调副本，不负责路由请求。

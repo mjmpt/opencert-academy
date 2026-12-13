@@ -1,0 +1,44 @@
+id: vaultadv-q-0034
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-3a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment pipeline stores a Vault token in its container image. Every replica uses that token, and
+  the registry is readable by several engineering teams.
+question: Which change best addresses secure introduction for the workload?
+options:
+- id: a
+  text: Bake a shorter-lived Vault token into each image build.
+- id: b
+  text: Use the platform workload identity with a narrowly bound Vault auth role.
+- id: c
+  text: Encrypt the token with a key stored in the same image.
+- id: d
+  text: Move the shared token from the image into a deployment environment variable.
+answer:
+- b
+explanation:
+  correct: A trusted workload identity lets Vault verify the running client without distributing a Vault token in
+    the artifact.
+  wrong:
+    a: Shortening lifetime reduces exposure duration but still distributes the credential through the image registry.
+    c: A decryption key packaged beside the ciphertext does not provide a separate trust boundary.
+    d: The variable remains a shared bootstrap secret and may be exposed through deployment access or diagnostics.
+sources:
+- url: https://developer.hashicorp.com/validated-designs/vault/administration-guide/authentication-for-applications
+  title: Authentication for applications (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - secret zero or secure introduction
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

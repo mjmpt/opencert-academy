@@ -1,0 +1,43 @@
+id: awsdeng-q-0068
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data owner wants analysts to see only order identifiers and fulfillment status, while the source table
+  also contains customer phone numbers. Queries use a Lake Formation integrated engine.
+question: Which control most directly limits the columns returned to these analysts?
+options:
+- id: a
+  text: A column-level data filter associated with the table grant.
+- id: b
+  text: A bucket lifecycle policy that expires phone number objects.
+- id: c
+  text: An IAM policy that allows all Glue actions.
+- id: d
+  text: A CloudTrail trail that records query submissions.
+answer:
+- a
+explanation:
+  correct: Column-level filtering can limit which table columns are visible through supported integrated query access.
+  wrong:
+    b: S3 lifecycle rules manage object retention, not individual table columns returned to a query.
+    c: Broad Glue API access does not implement least privilege for sensitive result columns.
+    d: Audit logging records activity but does not restrict returned columns.
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html
+  title: Data filtering and cell-level security in Lake Formation
+  checked: '2026-12-13'
+  expect:
+  - allows users to view only specific columns and nested columns
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

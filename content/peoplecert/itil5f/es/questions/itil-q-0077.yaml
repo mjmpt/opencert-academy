@@ -1,0 +1,28 @@
+id: itil-q-0077
+exam: itil5f
+lang: es
+scenario: Desarrollo cumple los objetivos de despliegue mientras operaciones se ve
+  desbordada por incidentes, sin que se hayan entregado herramientas de monitorización
+  ni manuales de operación. Cada área comunica su éxito según su propio indicador.
+question: ¿Qué corrección complementaria se necesita?
+options:
+- id: a
+  text: Medir únicamente el desarrollo, con más rigor
+- id: b
+  text: Definir objetivos compartidos del servicio e incluir la operabilidad en la
+    definición de terminado, incorporando al backlog la retroalimentación de incidentes
+    y problemas
+- id: c
+  text: Dejar de medir los incidentes para reducir los conflictos
+- id: d
+  text: Transferir todo el personal de operaciones al equipo de desarrollo
+explanation:
+  correct: La complementariedad exige objetivos conjuntos, operabilidad integrada
+    en la entrega y ciclos de retroalimentación de fallos hacia el trabajo de producto.
+  wrong:
+    a: Los indicadores locales causaron la separación. Reforzar los de una sola área
+      la agravaría.
+    c: Ocultar los datos de incidentes destruye la retroalimentación que ambos marcos
+      necesitan.
+    d: Cambiar los límites entre áreas sin objetivos compartidos apenas cambia la
+      situación.

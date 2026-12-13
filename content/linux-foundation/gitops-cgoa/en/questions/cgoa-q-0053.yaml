@@ -1,0 +1,45 @@
+id: cgoa-q-0053
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-patterns-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A source-control provider cannot deliver webhook events to a cluster for twenty minutes. The team wants
+  a configuration change to converge eventually without an operator replaying the notification.
+question: Which design choice provides a straightforward recovery path?
+options:
+- id: a
+  text: Disable source polling after configuring a webhook receiver.
+- id: b
+  text: Keep periodic source reconciliation as a backstop for missed events.
+- id: c
+  text: Store the last event payload as the cluster's permanent desired state.
+- id: d
+  text: Grant the source-control provider cluster-admin access for direct retry.
+answer:
+- b
+explanation:
+  correct: Scheduled checks can discover source changes even when an event is lost or delayed.
+  wrong:
+    a: Removing polling makes event delivery a single point of failure.
+    c: A notification is not a durable authority for current desired state; the agent should fetch the configured
+      source.
+    d: Direct broad cluster access changes the architecture to push and expands the provider's authority unnecessarily.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/operator-manual/webhook/
+  title: Webhook configuration (Argo CD)
+  checked: '2026-12-13'
+  expect:
+  - webhook
+  - polling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

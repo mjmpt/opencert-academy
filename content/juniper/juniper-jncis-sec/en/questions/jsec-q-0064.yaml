@@ -1,0 +1,45 @@
+id: jsec-q-0064
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A firewall pair has identical committed policies, but an operator wants to establish that supported live
+  objects are being exchanged between peers before a failover test.
+question: Which evidence most directly addresses synchronization of runtime objects?
+options:
+- id: a
+  text: The configuration synchronization status alone
+- id: b
+  text: The saved configuration comparison between the nodes
+- id: c
+  text: Chassis cluster statistics for synchronized objects and the data plane
+- id: d
+  text: The redundancy-group priority values
+answer:
+- c
+explanation:
+  correct: Juniper documents cluster statistics and data plane statistics for objects being synchronized, including
+    RTOs sent and received for services.
+  wrong:
+    a: Configuration synchronization reports configuration propagation and does not by itself establish runtime-object
+      exchange.
+    b: A configuration comparison can show static differences, but it contains no live synchronization counters.
+    d: Priority values influence group ownership decisions, not whether runtime objects reached the peer.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/topic-map/security-chassis-cluster-verification.html
+  title: Configure Chassis Cluster and Verification (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - Verify information about the statistics of the different objects being synchronized
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,23 @@
+id: pmp-q-0125
+exam: pmp
+lang: pl
+scenario: Prognoza pokazuje, że środki wyczerpią się miesiąc przed płatnością za kamień milowy określoną
+  w umowie, choć roczny budżet całkowity jest wystarczający.
+question: Która praktyka finansowa pozwoli to wykryć?
+options:
+- id: a
+  text: Raportowanie wyłącznie sum rocznych
+- id: b
+  text: Nieformalne pożyczanie środków z rezerwy na nieprzewidziane wydatki
+- id: c
+  text: Opóźnienie kamienia milowego
+- id: d
+  text: Przewidywanie przyszłych wyzwań finansowych, takich jak terminy przepływów pieniężnych, a nie
+    tylko sumy
+explanation:
+  correct: Przewidywanie wyzwań finansowych obejmuje terminy i kształt przepływów pieniężnych. Wystarczający
+    budżet roczny może mimo to skrywać miesięczny niedobór.
+  wrong:
+    a: Sumy roczne maskują niedobory w ciągu roku.
+    b: Nieformalne wykorzystanie rezerwy narusza zasady ładu zarządczego.
+    c: Opóźnienie kamieni milowych ma konsekwencje umowne, którym prognoza ma zapobiec.

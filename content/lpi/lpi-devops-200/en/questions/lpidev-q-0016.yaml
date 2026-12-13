@@ -1,0 +1,43 @@
+id: lpidev-q-0016
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A shared main branch contains a faulty deployment change that teammates have already fetched. The team
+  needs the behavior reversed while preserving shared commit history.
+question: Which corrective action best fits this situation?
+options:
+- id: a
+  text: Hard-reset main to the commit immediately before the faulty change.
+- id: b
+  text: Revert the faulty commit and review the resulting corrective commit.
+- id: c
+  text: Delete the local repository and ask each teammate to reclone.
+- id: d
+  text: Amend the faulty commit and force-push its replacement.
+answer:
+- b
+explanation:
+  correct: Revert adds a new commit that applies the inverse change while leaving the published commit in history.
+  wrong:
+    a: Resetting shared history can make the branch disagree with commits teammates already fetched.
+    c: Recloning does not correct the shared branch content or provide a reviewed inverse change.
+    d: Amending changes the commit identity and force-pushing can disrupt collaborators relying on it.
+sources:
+- url: https://git-scm.com/docs/git-revert
+  title: git-revert reference
+  checked: '2026-12-13'
+  expect:
+  - Revert some existing commits
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

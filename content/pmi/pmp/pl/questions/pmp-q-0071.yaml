@@ -1,0 +1,16 @@
+id: pmp-q-0071
+exam: pmp
+lang: pl
+scenario: "Komunikacja dwustronna działa, ale informacje zwrotne znikają w skrzynce pocztowej, której nikt nie czyta. Interesariusze całkowicie przestają odpowiadać."
+question: "Która zasada przestała działać?"
+options:
+  - { id: a, text: "Poznawanie wymagań dotyczących raportowania" }
+  - { id: b, text: "Wspieranie przejrzystości i współpracy" }
+  - { id: c, text: "Ustanowienie pętli informacji zwrotnej i tworzenie raportów zgodnych z oczekiwaniami, z widocznym zamknięciem pętli" }
+  - { id: d, text: "Określenie strategii komunikacji" }
+explanation:
+  correct: "Pętla informacji zwrotnej musi widocznie wpływać na rezultaty. Nieczytana skrzynka przerywa tę pętlę, nawet jeśli kanały komunikacji istnieją."
+  wrong:
+    a: "Znajomość wymagań nie zamyka pętli."
+    b: "Przejrzyste wysyłanie informacji nie oznacza współpracy przy ich odbieraniu."
+    d: "Strategia zapisana na papierze nie tworzy działającej pętli."

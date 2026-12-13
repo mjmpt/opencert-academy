@@ -1,0 +1,20 @@
+id: ghactions-q-0011
+exam: github-actions
+lang: ko
+scenario: 패키지 작업은 종속된 게시 작업에 문자열로 필요한 짧은 이미지 태그를 계산합니다.
+question: 작업 경계를 넘어 값을 전달하려면 어떤 메커니즘을 사용해야 하나요?
+options:
+- id: a
+  text: 단계 출력을 작업 출력에 매핑하고 `needs.package.outputs`에서 읽습니다.
+- id: b
+  text: 값을 `GITHUB_ENV`에 기록하고 게시 실행기가 이를 상속한다고 가정합니다.
+- id: c
+  text: 패키지 단계의 셸 변수.
+- id: d
+  text: 값을 이미지 아티팩트로 업로드하고 바이너리에서 검색합니다.
+explanation:
+  correct: 단계 출력을 작업 출력에 매핑하는 것이 종속 작업 간에 작은 값을 전달하도록 설계된 방법입니다.
+  wrong:
+    b: '`GITHUB_ENV`는 같은 작업의 이후 단계에만 적용됩니다.'
+    c: 셸 변수는 단계 또는 작업 프로세스 간에 전달되지 않습니다.
+    d: 스칼라 값에는 아티팩트가 필요하지 않으며 적절한 인터페이스도 아닙니다.

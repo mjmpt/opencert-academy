@@ -1,0 +1,20 @@
+id: ghf-q-0059
+exam: github-foundations
+lang: ja
+scenario: メンテナーが `.devcontainer/devcontainer.json` を編集して必須ツールを追加しました。すでに実行中の Codespace には、まだそのツールがありません。
+question: 更新した構成をその Codespace に適用するには、どの操作を行いますか？
+options:
+- id: a
+  text: 個人向け Copilot プランに切り替える
+- id: b
+  text: リポジトリの公開範囲を変更する
+- id: c
+  text: GitHub Pages のデプロイを作成する
+- id: d
+  text: コンテナーを再ビルドする
+explanation:
+  correct: 開発コンテナーのドキュメントによると、コンテナーを再ビルドすることで構成の変更を適用できます。
+  wrong:
+    a: Copilot のプランを選択しても、Codespace にツールはインストールされません。
+    b: リポジトリの公開範囲を変更しても、コンテナーの構成は適用されません。
+    c: Pages のデプロイは開発環境のセットアップとは関係ありません。

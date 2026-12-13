@@ -1,0 +1,44 @@
+id: ghadmin-q-0083
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A full commit SHA is required for Actions, and the workflow dependency lockfile is enabled. A vetted action
+  is rejected even though its tag appears in the allowlist.
+question: What should the administrator check first?
+options:
+- id: a
+  text: Whether policy matching uses the locked dependency SHA rather than the tag.
+- id: b
+  text: Whether the workflow uses pull_request_target instead of pull_request.
+- id: c
+  text: Whether the repository has branch protection enabled for its default branch.
+- id: d
+  text: Whether the action publisher has an organization owner role.
+answer:
+- a
+explanation:
+  correct: For workflows covered by a dependency lockfile, policy checks locked dependencies by commit SHA. A tag-only
+    entry might not match.
+  wrong:
+    b: Trigger rules are separate from action source matching.
+    c: Branch protection does not determine how an action allowlist matches a locked dependency.
+    d: Publisher role does not replace the required source and reference policy.
+sources:
+- url: https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization
+  title: Disabling or limiting GitHub Actions for your organization
+  checked: '2026-12-13'
+  expect:
+  - policy checks each locked dependency by its commit SHA
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

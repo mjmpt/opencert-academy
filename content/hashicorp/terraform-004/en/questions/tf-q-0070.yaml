@@ -1,0 +1,48 @@
+---
+id: tf-q-0070
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-5a
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The module source changes from one Git tag to another in a reviewed change.
+question: Which command (`____`) installs the changed module source before planning?
+options:
+- id: a
+  text: Run terraform apply to download it
+- id: b
+  text: Run terraform init to install the new source
+- id: c
+  text: Run terraform output to refresh the module
+- id: d
+  text: Edit the provider lock file by hand
+answer:
+- b
+explanation:
+  correct: Terraform init downloads module code after a source change; planning follows initialization.
+  wrong:
+    a: Apply is not the dependency installation step and should follow plan review.
+    c: Output reads root outputs and does not install changed source code.
+    d: The provider lock file is not the module source selection mechanism.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/configuration
+  title: Use modules in your configuration
+  checked: '2026-12-12'
+  expect:
+  - public or a private terraform registry
+  - git repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- terraform init
+fold_case: true
+---

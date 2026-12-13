@@ -1,0 +1,20 @@
+id: cks-q-0044
+exam: cks
+lang: ja
+scenario: デプロイチームがメンテナンス時間中に Secret の書き込みに対する暗号化を有効にしました。既存の Secret オブジェクトは、この変更前に作成されたものです。
+question: 既存のオブジェクトに、設定済みのストレージ暗号化経路を通過させるには、どの操作が必要ですか？
+options:
+- id: a
+  text: Secret を読み取るすべてのアプリケーション Pod を再起動する。
+- id: b
+  text: 各 Secret マニフェストに owner reference を追加する。
+- id: c
+  text: 各 Secret の値を data から stringData に変更する。
+- id: d
+  text: 既存の Secret をそれぞれ Kubernetes API 経由で書き換える。
+explanation:
+  correct: 暗号化を有効にしても既存のオブジェクトは自動的に書き換えられません。API 経由で更新すると、設定済みの書き込み経路が適用されます。
+  wrong:
+    a: Pod を再起動しても、保存済みの API オブジェクトは書き換えられません。
+    b: Owner reference を追加しても、API サーバーがオブジェクトを再暗号化することはありません。
+    c: stringData はマニフェスト入力を簡便にする機能であり、それ自体で保存済みのオブジェクトを移行することはありません。

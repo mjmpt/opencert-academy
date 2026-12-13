@@ -1,0 +1,20 @@
+id: awsdeng-q-0047
+exam: aws-data-engineer
+lang: ja
+scenario: ステートマシン定義では最適化された Glue 統合を使用していますが、実行時にジョブ名フィールドの引数の大文字小文字が無効だと報告されます。
+question: 作成者はどの形式のフィールドを使用すべきですか？
+options:
+- id: a
+  text: glue:JobName
+- id: b
+  text: JobName
+- id: c
+  text: JOB_NAME
+- id: d
+  text: jobName
+explanation:
+  correct: 最適化された Glue 統合では、ステートマシンのリクエスト内のフィールドに小文字始まりのキャメルケース形式 jobName を使用します。
+  wrong:
+    a: glue:JobName はリクエストフィールドではなく、サービスのプレフィックスが付いたアクション表記に似ています。
+    b: JobName はサービス API の大文字小文字の形式であり、最適化された統合が想定するフィールド形式ではありません。
+    c: JOB_NAME は、想定される Step Functions 統合パラメータ名ではありません。

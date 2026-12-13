@@ -1,0 +1,47 @@
+id: kcsa-q-0024
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Controller manager logs show a forbidden response for a request to update a namespaced resource. An operator
+  proposes adding wildcard permissions to the controller's ClusterRole during the incident.
+question: What is the safest first diagnostic action before changing the controller's permissions?
+options:
+- id: a
+  text: Identify the exact caller, verb, API resource, namespace, and denial, then compare it with the version-specific
+    expected permissions.
+- id: b
+  text: Disable admission control because a forbidden response always indicates an admission rejection.
+- id: c
+  text: Grant wildcard access to all API groups and resources so reconciliation can resume immediately.
+- id: d
+  text: Delete the leader election Lease so another manager will inherit broader permissions.
+answer:
+- a
+explanation:
+  correct: The exact denied request identifies the acting controller and missing operation. Compare it with the
+    supported permission baseline before making a scoped correction.
+  wrong:
+    b: A forbidden response can come from authorization. Admission is a separate stage and should not be disabled
+      as a diagnostic shortcut.
+    c: Wildcard privileges expand the controller's blast radius and may hide a separate configuration or identity
+      fault.
+    d: The Lease coordinates leadership. Deleting it does not repair authorization and can disrupt availability.
+sources:
+- url: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/
+  title: kube-controller-manager command reference
+  checked: '2026-12-13'
+  expect:
+  - If true, use individual service account credentials for each controller
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

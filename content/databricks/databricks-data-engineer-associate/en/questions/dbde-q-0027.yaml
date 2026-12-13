@@ -1,0 +1,46 @@
+id: dbde-q-0027
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A document pipeline receives scanned delivery receipts as PDFs. It must preserve each original file, restrict
+  access to the documents, and publish extracted delivery fields for analysts.
+question: Which design best fits?
+options:
+- id: a
+  text: Parse each PDF as JSON and store it in VARIANT.
+- id: b
+  text: Store the source file through a governed file or binary landing path, track metadata in a table, and write
+    extracted fields to a separate governed table.
+- id: c
+  text: Keep only the extracted text in a public notebook output.
+- id: d
+  text: Create one extremely wide STRUCT with a column for every possible PDF byte.
+answer:
+- b
+explanation:
+  correct: PDFs are opaque unstructured files rather than nested JSON values. Keep the original in governed file
+    storage or binary form, retain metadata, and publish extracted results separately with suitable permissions.
+  wrong:
+    a: VARIANT represents semi-structured values and is not a general binary container for PDF bytes.
+    c: Notebook output is not an appropriate governed retention location and loses a clean link to the original
+      source.
+    d: A document is not a fixed record with a column per byte; this representation is not operationally useful.
+sources:
+- url: https://docs.databricks.com/aws/en/query/formats/binary
+  title: Read binary files (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - raw content and metadata
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

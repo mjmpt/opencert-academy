@@ -1,0 +1,24 @@
+id: az700-q-0043
+exam: az-700
+lang: pt-br
+scenario: Um portal do cliente usa o mesmo perfil do Front Door para arquivos JavaScript versionados e respostas
+  da API de contas autenticadas. O revisor de segurança teme que a resposta de um usuário possa ser entregue a outro.
+question: Qual é o design de rota mais seguro?
+options:
+- id: a
+  text: Habilitar o cache para ambas as rotas e adicionar o ID do usuário à cadeia de consulta
+- id: b
+  text: Desabilitar o cache para ambas as rotas e depender dos cabeçalhos de cache do navegador
+- id: c
+  text: Armazenar respostas da API em cache somente quando o grupo de origens tiver um único back-end íntegro
+- id: d
+  text: Usar uma rota com cache habilitado para ativos estáticos versionados e desabilitar o cache para o tráfego
+    autenticado da API
+explanation:
+  correct: A Microsoft recomenda rotas separadas para ativos estáticos e dinâmicos e alerta contra o armazenamento
+    em cache de pontos de extremidade de API autenticados.
+  wrong:
+    a: A cadeia de consulta, por si só, não substitui uma política analisada de chave de cache e de respostas personalizadas.
+    b: Desabilitar todo o cache evita o risco, mas deixa de aproveitar o caso seguro de uso de ativos estáticos
+      exigido.
+    c: O número de origens íntegras não torna seguro armazenar em cache respostas específicas de cada usuário.

@@ -1,0 +1,46 @@
+id: awsdop-q-0021
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Lambda team configures a five percent weighted alias for a new published version, but sees a different
+  share during a low-volume test.
+question: What is the best interpretation?
+options:
+- id: a
+  text: Lambda uses probabilistic routing, so low invocation volume can show variance; evaluate version-aware telemetry
+    over an adequate observation period.
+- id: b
+  text: The alias is invalid because Lambda always routes an exact count matching the configured percentage.
+- id: c
+  text: The alias sends all requests to `$LATEST` until the next deployment.
+- id: d
+  text: The only supported rollback is to delete the function and recreate it.
+answer:
+- a
+explanation:
+  correct: Low invocation counts can produce noticeable sampling variance; compare version-specific telemetry over
+    a sufficiently large observation period.
+  wrong:
+    b: Weighted alias routing is probabilistic, so a small sample is not guaranteed to match the configured percentage
+      exactly.
+    c: An alias routes to published versions, not automatically to $LATEST while a deployment is underway.
+    d: Lambda deployments support traffic shifting and rollback without deleting and recreating the function.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - simple probabilistic model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

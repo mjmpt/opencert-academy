@@ -1,0 +1,44 @@
+id: gcd-q-0048
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During a production incident, the team confirms that an earlier release is compatible with the current
+  additive database schema.
+question: Which Cloud Deploy action returns the target to that release through the delivery workflow?
+options:
+- id: a
+  text: Run rollback for the target, specifying the earlier successful release.
+- id: b
+  text: Change the target name to the earlier release identifier.
+- id: c
+  text: Scale the deployment to zero and wait for the pipeline to select a version.
+- id: d
+  text: Delete the latest release resource and restart the target.
+answer:
+- a
+explanation:
+  correct: Cloud Deploy rollback can return a target to a specified earlier successful release through the delivery
+    workflow.
+  wrong:
+    b: A target name identifies the deployment destination; changing it does not select or deploy an earlier release.
+    c: Scaling to zero stops serving workloads and does not cause the pipeline to choose a previous version.
+    d: Deleting a release does not perform a workflow rollback and may remove useful release history.
+sources:
+- url: https://docs.cloud.google.com/deploy/docs/roll-back
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - Roll back a target
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

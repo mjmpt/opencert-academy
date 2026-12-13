@@ -1,0 +1,44 @@
+id: pcpp1-q-0069
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A reporting job reads potentially thousands of SQLite rows to create a summary file. Each row is processed
+  independently and only the current row is needed at a time.
+question: Which approach avoids materializing the full result set as a list?
+options:
+- id: a
+  text: Call fetchall and delete each row after processing it
+- id: b
+  text: Iterate over the cursor returned by the SELECT statement
+- id: c
+  text: Call fetchone once and reuse that same row for the report
+- id: d
+  text: Call fetchmany with a size equal to the total row count
+answer:
+- b
+explanation:
+  correct: A cursor can be iterated row by row, so application code does not need to hold a second complete list
+    of results.
+  wrong:
+    a: fetchall creates a list containing the result rows before the loop can delete individual references.
+    c: fetchone retrieves only one row and does not process the remaining result set.
+    d: Requesting a batch as large as the result set still materializes that entire batch in memory.
+sources:
+- url: https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager
+  title: sqlite3 cursor objects and row iteration
+  checked: '2026-12-13'
+  expect:
+  - Cursor objects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

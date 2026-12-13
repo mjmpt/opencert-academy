@@ -1,0 +1,44 @@
+id: az700-q-0013
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A VM cannot connect to a destination. The operator needs to determine both whether an NSG blocks
+  the specified flow and which next hop Azure selects for its destination.
+question: Which two Network Watcher checks directly answer those questions? Select two.
+options:
+- id: a
+  text: Connection Monitor, which reports sustained endpoint connectivity over time.
+- id: b
+  text: IP flow verify for the specified interface and flow tuple.
+- id: c
+  text: Packet capture, which identifies the route selected by Azure without traffic analysis.
+- id: d
+  text: Next hop for the VM interface and destination address.
+answer:
+- b
+- d
+explanation:
+  correct: IP flow verify evaluates the NSG decision for the specified flow. Next hop reports the selected
+    route next hop for a VM interface and destination.
+  wrong:
+    a: Connection Monitor is for ongoing connectivity observation, not the direct NSG decision and selected-next-hop
+      pair.
+    c: Packet capture provides packet-level evidence but does not directly report Azure route selection.
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+    title: "Azure Network Watcher overview (Microsoft Learn)"
+    checked: 2026-12-12
+    expect: ["provides a suite of tools to monitor, diagnose, view metrics"]
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

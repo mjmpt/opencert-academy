@@ -1,0 +1,26 @@
+id: ghactions-q-0104
+exam: github-actions
+lang: es
+scenario: Un equipo de ingeniería de publicaciones acepta nombres de rama mediante una entrada de despacho y usa uno para
+  seleccionar un archivo de informe. La variable shell está entre comillas, pero el selector de archivos también acepta sintaxis
+  de rutas.
+question: ¿Qué debería hacer quien redacta el flujo de trabajo antes de usar el valor como selector de informes?
+options:
+- id: a
+  text: Convertir el nombre de rama a mayúsculas, ya que las cadenas en mayúsculas no pueden contener recorridos de ruta.
+- id: b
+  text: Confiar en las comillas del shell porque impiden cualquier tipo de interpretación por parte de herramientas posteriores.
+- id: c
+  text: Conceder permiso de escritura de contenidos al trabajo para que GitHub valide la ruta seleccionada.
+- id: d
+  text: Validar el formato de rama e informe permitido y luego usar la interfaz segura de argumentos del selector.
+explanation:
+  correct: El transporte mediante variables de entorno y las comillas del shell abordan el análisis sintáctico del shell y
+    la división de palabras, pero el selector de archivos receptor tiene su propia semántica de rutas. Valide el formato permitido
+    y páselo mediante la interfaz prevista de esa herramienta.
+  wrong:
+    a: Convertir a mayúsculas es una transformación, no una política de rutas. No determina que el valor corresponda a un
+      informe permitido.
+    b: Una variable shell entre comillas no es automáticamente segura para un programa que interpreta su argumento como una
+      ruta o un patrón.
+    c: El permiso de escritura del repositorio no valida las entradas y aumenta el impacto de un paso comprometido.

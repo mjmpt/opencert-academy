@@ -1,0 +1,24 @@
+id: az700-q-0006
+exam: az-700
+lang: de
+scenario: Azure-VMs in einem Spoke-VNet müssen `corp.example`-Einträge auflösen, die lokal vor Ort gespeichert sind.
+  Die Organisation hat Azure DNS Private Resolver bereitgestellt und erreichbare lokale DNS-Server eingerichtet.
+question: Was sollte der Netzwerkingenieur für den Abfragepfad von Azure zum lokalen Netzwerk konfigurieren?
+options:
+- id: a
+  text: Eine Verknüpfung mit einer Private DNS-Zone ohne Weiterleitungsregel oder Resolver-Endpunkt
+- id: b
+  text: Einen Inbound Endpoint und einen öffentlichen DNS-Eintrag für jeden Unternehmenshost
+- id: c
+  text: Einen Outbound Endpoint, eine Weiterleitungsregel für corp.example und eine Zuordnung des Regelsatzes zum
+    Spoke-VNet
+- id: d
+  text: Eine öffentliche IP-Adresse für jede VM und einen statischen Hosteintrag
+explanation:
+  correct: Azure-Clients verwenden einen Outbound Endpoint und eine Weiterleitungsregel, die auf die Unternehmens-DNS-Server
+    verweist. Der Regelsatz muss dem Spoke-VNet zugeordnet sein.
+  wrong:
+    a: Eine Verknüpfung mit einer Private DNS-Zone leitet Unternehmensabfragen nicht an lokale DNS-Server weiter.
+    b: Ein Inbound Endpoint nimmt Abfragen externer Clients entgegen, die an Azure gerichtet sind. Er dient nicht
+      der Weiterleitung von Azure zum lokalen Netzwerk.
+    d: Öffentliche VM-Adressen und Einträge pro Host ermöglichen keine verwaltete DNS-Weiterleitung anhand von Suffixen.

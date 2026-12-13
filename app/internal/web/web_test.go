@@ -56,6 +56,15 @@ type env struct {
 	lib  *content.Library
 }
 
+// Only the read-only catalog is shared. Each server gets its own store and config.
+var testLibrary = sync.OnceValues(func() (*content.Library, error) {
+	root, err := filepath.Abs(filepath.Join("..", "..", ".."))
+	if err != nil {
+		return nil, err
+	}
+	return content.Load(root)
+})
+
 func newEnv(t *testing.T, private bool) *env {
 	t.Helper()
 	return newEnvWith(t, private, nil)
@@ -64,10 +73,9 @@ func newEnv(t *testing.T, private bool) *env {
 // newEnvWith is newEnv with a hook that may change the config first.
 func newEnvWith(t *testing.T, private bool, tweak func(*Config)) *env {
 	t.Helper()
-	root, _ := filepath.Abs(filepath.Join("..", "..", ".."))
-	lib, err := content.Load(root)
+	lib, err := testLibrary()
 	if err != nil {
-		t.Skip("project content not available:", err)
+		t.Fatal(err)
 	}
 	st, err := store.Open(filepath.Join(t.TempDir(), "w.db"))
 	if err != nil {

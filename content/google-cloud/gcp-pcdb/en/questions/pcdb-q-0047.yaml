@@ -1,0 +1,47 @@
+id: pcdb-q-0047
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A finance platform uses Cloud SQL automated backups and PITR. A storage-cost review proposes deleting
+  older automated backups manually, but the retention and log dependencies have not been checked.
+question: What is the safest next action for the database owner?
+options:
+- id: a
+  text: Disable automated backups and rely on the high-availability standby for historical recovery.
+- id: b
+  text: Delete every backup older than one day because the newest backup contains all earlier recovery points.
+- id: c
+  text: Review the configured retention and PITR dependencies, then change backup policy through the supported controls.
+- id: d
+  text: Move the backups into a Cloud Storage bucket and assume Cloud SQL retains the original PITR behavior.
+answer:
+- c
+explanation:
+  correct: Automated backups can support PITR, so the owner must understand the recovery dependencies and policy
+    before deleting recovery data.
+  wrong:
+    a: High availability supports service continuity but can replicate unwanted writes; it does not provide historical
+      rollback.
+    b: The newest backup is not a substitute for every older recovery point, and deleting automated backups can
+      affect PITR.
+    d: A bucket copy is a separate export or storage workflow and does not automatically preserve Cloud SQL's managed
+      PITR chain.
+sources:
+- url: https://cloud.google.com/sql/docs/mysql/backup-recovery/backups
+  title: Cloud SQL backups overview
+  checked: '2026-12-13'
+  expect:
+  - don't manually delete any automated backups because they're needed to support point-in-time recovery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,23 @@
+id: az700-q-0002
+exam: az-700
+lang: fr
+scenario: Une équipe dimensionne un sous-réseau IPv4 pour un ensemble défini de ressources Azure. Le préfixe du
+  sous-réseau est /27 et aucune taille minimale propre à un service ne s’applique.
+question: Combien d’adresses peuvent être attribuées après les réservations d’Azure pour le sous-réseau ?
+options:
+- id: a
+  text: 32 addresses
+- id: b
+  text: 27 addresses
+- id: c
+  text: 29 addresses
+- id: d
+  text: 27 addresses plus the first and last addresses
+explanation:
+  correct: Un préfixe /27 contient 32 adresses IPv4. Azure en réserve cinq dans chaque sous-réseau, ce qui laisse
+    27 adresses attribuables.
+  wrong:
+    a: Il s’agit de la taille totale du préfixe /27, avant de soustraire les cinq adresses réservées par Azure.
+    c: La capacité utilisable est incorrecte, car ce calcul ne soustrait que trois adresses réservées.
+    d: Les première et dernière adresses font partie des cinq adresses réservées par Azure. Elles ne peuvent pas
+      être attribuées à des ressources.

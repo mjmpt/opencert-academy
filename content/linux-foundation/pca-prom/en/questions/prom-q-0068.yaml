@@ -1,0 +1,40 @@
+id: prom-q-0068
+exam: pca-prom
+objective_ids:
+- pca-prom-alerting-dashboard-basics
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service owner wants a persistent multi-panel view of request rate and latency from Prometheus, while
+  engineers still need quick ad hoc query debugging.
+question: Which tool pairing best fits the two requirements?
+options:
+- id: a
+  text: Use the Prometheus expression browser for persistent dashboards and Alertmanager for ad hoc queries
+- id: b
+  text: Use Prometheus recording rules for interactive panels and the Targets page for query debugging
+- id: c
+  text: Use Grafana with Prometheus for the persistent dashboard and the Prometheus expression browser for ad hoc
+    queries
+- id: d
+  text: Use Alertmanager for dashboard panels and Grafana only to reload rule files
+answer:
+- c
+explanation:
+  correct: Prometheus documents Grafana for graphing and its expression browser for ad hoc queries and debugging.
+  wrong:
+    a: The expression browser is useful for ad hoc work, not the best fit for a persistent multi-panel dashboard,
+      and Alertmanager handles notifications.
+    b: Recording rules precompute expressions; the Targets page does not provide general PromQL debugging.
+    d: Alertmanager manages notification behavior, while Grafana visualizes Prometheus queries rather than reloading
+      Prometheus rule files.
+sources:
+- url: https://prometheus.io/docs/visualization/browser/
+  title: Expression browser (Prometheus)
+  checked: 2026-12-13
+  expect:
+  - ad-hoc queries and debugging
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+status: draft

@@ -1,0 +1,47 @@
+id: lpiweb-q-0011
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A clinic page contains individualized appointment data. A team wants a browser to retain a private copy
+  but check with the server before reusing a stored response.
+question: Which Cache-Control directive combination most directly matches that policy?
+options:
+- id: a
+  text: private, no-cache
+- id: b
+  text: no-store
+- id: c
+  text: public, max-age=86400
+- id: d
+  text: immutable
+answer:
+- a
+explanation:
+  correct: private limits storage to a private cache, while no-cache requires revalidation before a stored response
+    is reused.
+  wrong:
+    b: no-store directs caches not to store the response, which is stricter than the stated requirement to retain
+      a private copy.
+    c: public permits shared caches and a freshness lifetime would allow reuse without the requested revalidation.
+    d: immutable signals that a fresh response does not change during its freshness lifetime; it does not express
+      private storage with revalidation.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+  title: HTTP caching (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - private caches
+  - no-cache
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

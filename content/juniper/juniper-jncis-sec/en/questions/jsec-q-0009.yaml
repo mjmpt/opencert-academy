@@ -1,0 +1,43 @@
+id: jsec-q-0009
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-idp-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator commits a modified IDP policy template. The commit completes, but the change record requires
+  confirmation that the intended policy compiled and is running on the firewall.
+question: Which verification command should the administrator use to check the running IDP policy?
+options:
+- id: a
+  text: show security policies
+- id: b
+  text: show security idp status
+- id: c
+  text: show security idp attack group-list
+- id: d
+  text: show chassis hardware
+answer:
+- b
+explanation:
+  correct: Juniper identifies `show security idp status` as the command to verify the running policy and IDP status.
+  wrong:
+    a: This shows security-policy configuration, not the runtime IDP policy compilation state.
+    c: This lists attack-group membership and does not establish which policy is running.
+    d: Hardware inventory does not report IDP runtime status.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/idp-policy/topics/topic-map/security-idp-policy-templates.html
+  title: Predefined IDP Policy Templates (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - policy templates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

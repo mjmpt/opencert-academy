@@ -1,0 +1,46 @@
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+type: single
+origin: ai-draft
+lang: en
+id: awsscs-q-0017
+difficulty_target: easy
+scenario: A CloudWatch alarm reports unusual API activity and creates an OpsCenter work item. The event has not
+  yet been assessed by an analyst.
+question: What next step best preserves a sound incident decision process?
+options:
+- id: a
+  text: Immediately run instance termination automation because an OpsItem was created.
+- id: b
+  text: Treat the OpsItem as confirmed evidence of compromise and notify customers.
+- id: c
+  text: Disable EventBridge so duplicate OpsItems cannot occur.
+- id: d
+  text: Triage the OpsItem source and related evidence, then decide whether the event meets incident criteria before
+    remediation.
+answer:
+- d
+explanation:
+  correct: OpsCenter can receive alarm-created OpsItems and provide investigation context. Triage distinguishes
+    operational routing from confirmation of a security incident.
+  wrong:
+    a: A work item does not establish that termination is justified or safe.
+    b: An OpsItem is an operational work item, not by itself a validated security finding or basis for customer
+      notification.
+    c: Disabling event delivery removes useful routing and does not address deduplication or signal quality.
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/OpsCenter.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - automatically create an OpsItem in OpsCenter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

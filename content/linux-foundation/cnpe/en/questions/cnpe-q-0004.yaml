@@ -1,0 +1,43 @@
+id: cnpe-q-0004
+exam: cnpe
+objective_ids:
+- cnpe-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team prepares a monthly cost report. Its namespaces have team labels, but shared node and gateway
+  charges are not directly attributed by the provider export.
+question: What should the team do to make the allocation reviewable?
+options:
+- id: a
+  text: Document an allocation rule and show shared overhead separately.
+- id: b
+  text: Assign all shared charges to the largest namespace.
+- id: c
+  text: Treat requested CPU as the exact amount consumed.
+- id: d
+  text: Remove shared charges from the report.
+answer:
+- a
+explanation:
+  correct: A stated rule and visible overhead make assumptions reviewable by service owners.
+  wrong:
+    b: Namespace size does not establish ownership of shared infrastructure.
+    c: Requests affect scheduling and allocation but are not exact runtime consumption.
+    d: Omitting charges makes the report incomplete.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  title: Resource Management for Pods and Containers (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The kube-scheduler uses this information to decide which node to place the Pod on
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

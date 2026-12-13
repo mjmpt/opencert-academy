@@ -1,0 +1,45 @@
+id: prom-q-0064
+exam: pca-prom
+objective_ids:
+- pca-prom-instrumentation-naming
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A parcel service records the duration of each API request as seconds in its instrumentation library. The
+  team wants a name that communicates both the quantity and unit.
+question: Which metric name best fits this measurement?
+options:
+- id: a
+  text: parcel_api_request_duration_milliseconds
+- id: b
+  text: parcel_api_request_duration_seconds
+- id: c
+  text: parcel_api_request_duration
+- id: d
+  text: parcel_api_request_duration_total
+answer:
+- b
+explanation:
+  correct: The recorded values are seconds, so the unit suffix should identify seconds. The metric describes request
+    duration.
+  wrong:
+    a: The name says milliseconds, but the stated samples are measured in seconds.
+    c: The name omits the unit, so readers cannot tell the sample scale from the name.
+    d: The `_total` suffix indicates an accumulating count, not a duration measurement.
+sources:
+- url: https://prometheus.io/docs/practices/naming/
+  title: Metric and label naming (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - MUST refer to a single unit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

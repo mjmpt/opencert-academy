@@ -1,0 +1,48 @@
+id: ica-q-0006
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment service requires HTTP header based authorization. The platform team is enrolling it in ambient
+  mode and wants to keep application pods free of sidecar containers.
+question: Which ambient component should the team add for the required Layer 7 processing?
+options:
+- id: a
+  text: A waypoint proxy deployed outside the application pods
+- id: b
+  text: An additional ztunnel container in every payment pod
+- id: c
+  text: A second Istio base chart release in the application namespace
+- id: d
+  text: A CNI DaemonSet configured to parse HTTP headers
+answer:
+- a
+explanation:
+  correct: Waypoints provide ambient workloads with Layer 7 features and run outside application pods, which matches
+    both requirements.
+  wrong:
+    b: Ztunnel is the per-node ambient proxy for Layer 3 and Layer 4 functions. It is not deployed as one container
+      in each application pod and does not parse HTTP headers.
+    c: The base chart provides Istio CRDs and cluster roles. It does not process application requests or provide
+      Layer 7 policy.
+    d: The CNI node agent configures traffic redirection for ambient workloads. It does not act as an HTTP policy
+      proxy.
+sources:
+- url: https://istio.io/latest/docs/ambient/overview/
+  title: Ambient mode overview
+  checked: '2026-12-13'
+  expect:
+  - Waypoint proxies run outside of application pods
+  - advanced traffic management and L7 networking features
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

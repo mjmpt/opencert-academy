@@ -1,0 +1,20 @@
+id: awsdop-q-0081
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 三个相互独立的分析团队需要以不同速率读取有序的应用程序记录，并从各自的位置继续处理。短暂存在的工作队列无法满足他们重放数据的需求。
+question: 哪种服务模式最合适？
+options:
+- id: a
+  text: 使用 Step Functions 计划，每天请求一次最新记录。
+- id: b
+  text: 使用一个 SQS 队列，让各分析团队轮询相同的消息。
+- id: c
+  text: 使用 Kinesis Data Streams，并为每个团队配置独立的使用者并监控各自的使用者滞后情况。
+- id: d
+  text: 为所有记录使用一个 SNS 电子邮件订阅。
+explanation:
+  correct: 保留的流支持独立使用者，并支持跟踪流处理进度。
+  wrong:
+    a: 每日计划无法提供所需的持续有序消费。
+    b: 共享队列会在使用者之间分配工作，而不是为每个团队提供独立副本和处理位置。
+    d: 电子邮件不是可重放的有序数据流。

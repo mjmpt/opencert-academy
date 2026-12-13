@@ -1,0 +1,45 @@
+id: ghactions-q-0064
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team publishes a JavaScript action whose metadata points to `dist/index.js`. Users report that the action
+  cannot find its entry point after they pin the new release tag.
+question: Which metadata and package check should the team perform?
+options:
+- id: a
+  text: Confirm that `dist/index.js` exists at the selected ref and matches the declared Node runtime.
+- id: b
+  text: Move `action.yml` into `.github/workflows` so it is read as a workflow job.
+- id: c
+  text: Replace the `runs` section with a `workflow_dispatch` event declaration.
+- id: d
+  text: Put the output description in `package.json` and remove the action metadata file.
+answer:
+- a
+explanation:
+  correct: JavaScript metadata identifies both the Node runtime and `runs.main` entry file. The selected action
+    ref must contain that file at the referenced path.
+  wrong:
+    b: A workflow file belongs in `.github/workflows`; action metadata belongs with the action package and describes
+      its implementation.
+    c: '`workflow_dispatch` is a workflow trigger. It cannot replace the action''s required execution metadata.'
+    d: Package metadata does not replace the required action metadata contract, including the run configuration.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - runs.main
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

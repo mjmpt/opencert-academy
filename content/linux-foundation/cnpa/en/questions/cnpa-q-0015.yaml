@@ -1,0 +1,44 @@
+id: cnpa-q-0015
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The platform's catalog reports that deployment requests succeeded, but users cannot tell whether Pods
+  were scheduled, whether the service is reachable, or which team owns response.
+question: Which capability would most directly close the operational feedback gap?
+options:
+- id: a
+  text: A policy that hides failed requests from the developer portal.
+- id: b
+  text: A larger catalog with more optional workload templates.
+- id: c
+  text: A shared cluster-admin account for every product team.
+- id: d
+  text: A correlated status view connecting request state, workload health, and support ownership.
+answer:
+- d
+explanation:
+  correct: Correlation across the request and runtime layers gives developers and operators actionable state and
+    a clear support route.
+  wrong:
+    a: Hiding failures removes information required to diagnose and resolve platform problems.
+    b: More templates do not show whether an existing request produced a healthy, reachable workload.
+    c: Shared privileged credentials increase risk and do not provide useful health feedback.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/components/
+  title: Kubernetes Components
+  checked: '2026-12-13'
+  expect:
+  - A Kubernetes cluster consists of a control plane and one or more worker nodes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

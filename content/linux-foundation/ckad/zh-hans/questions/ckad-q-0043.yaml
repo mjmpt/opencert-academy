@@ -1,0 +1,22 @@
+id: ckad-q-0043
+exam: ckad
+lang: zh-hans
+scenario: 部署流水线已确认 kubeconfig 上下文，但在命名空间 `staging` 中发送的 patch 请求仍返回 `Forbidden`。
+question: 请在 `kubectl auth can-i ____ deployments -n staging` 中填入动词，以检查当前身份的权限。
+options:
+- id: a
+  text: patch
+- id: b
+  text: get
+- id: c
+  text: create
+- id: d
+  text: update
+explanation:
+  correct: '`auth can-i` 会检查当前身份对指定动词、资源和命名空间是否具有权限。'
+  wrong:
+    b: 这会检查读取权限，而不是获准执行的 patch 操作。
+    c: 这会检查对其他资源的 create 权限，而不是对 Deployments 执行 patch 的权限。
+    d: 这会检查 update 权限，该动词与被拒绝的请求不同。
+accept:
+- patch

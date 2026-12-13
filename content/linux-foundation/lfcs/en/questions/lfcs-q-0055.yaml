@@ -1,0 +1,44 @@
+id: lfcs-q-0055
+exam: lfcs
+objective_ids:
+- lfcs-storage-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A technician has confirmed that /dev/vdc is the newly attached blank disk from an approved change. The
+  host standard requires ext4.
+question: Which command creates the required filesystem on that device?
+options:
+- id: a
+  text: sudo mount -t ext4 /dev/vdc /srv/data
+- id: b
+  text: sudo mkfs.ext4 /dev/vdc
+- id: c
+  text: sudo fsck -A /dev/vdc
+- id: d
+  text: sudo blkid /dev/vdc
+answer:
+- b
+explanation:
+  correct: mkfs.ext4 invokes the ext4 filesystem builder on the confirmed target device.
+  wrong:
+    a: mount attaches an existing filesystem to a directory. It does not create filesystem structures.
+    c: fsck checks filesystems and is not the formatting utility. Its -A behavior is not a request to create ext4.
+    d: blkid reports recognized block-device attributes and signatures without formatting the device.
+sources:
+- url: https://man7.org/linux/man-pages/man8/mkfs.8.html
+  title: mkfs(8), Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - build a Linux filesystem
+  - filesystem specific mkfs.<type> utils
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

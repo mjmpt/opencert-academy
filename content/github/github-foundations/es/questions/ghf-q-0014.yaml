@@ -1,0 +1,22 @@
+id: ghf-q-0014
+exam: github-foundations
+lang: es
+scenario: Un revisor ha solicitado un cambio adicional en una prueba de una solicitud de incorporación de cambios
+  abierta.
+question: ¿Qué acción mantiene la revisión dentro de la conversación existente?
+options:
+- id: a
+  text: Confirmar el ajuste en la misma rama y enviarlo
+- id: b
+  text: Abrir una segunda solicitud de incorporación de cambios no relacionada
+- id: c
+  text: Editar directamente la rama predeterminada
+- id: d
+  text: Cerrar la solicitud de incorporación de cambios y eliminar su rama
+explanation:
+  correct: Enviar confirmaciones adicionales a la rama de la solicitud de incorporación de cambios actualiza la
+    propuesta existente.
+  wrong:
+    b: Una segunda solicitud de incorporación de cambios fragmenta el debate sobre un solo cambio.
+    c: Las ediciones directas en la rama predeterminada omiten el flujo de revisión.
+    d: La rama sigue activa y es necesaria para la revisión solicitada.

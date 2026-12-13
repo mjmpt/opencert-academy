@@ -1,0 +1,27 @@
+id: itil-q-0040
+exam: itil5f
+lang: es
+scenario: La dirección propone eliminar la mejora continua del diagrama del sistema
+  de valor para ahorrar espacio. Argumenta que los proyectos ya se ocupan del aprendizaje.
+question: ¿Por qué es incorrecto eliminarla?
+options:
+- id: a
+  text: El sistema de valor es simplemente otro nombre para la cadena de valor
+- id: b
+  text: La mejora continua es un componente permanente que devuelve el aprendizaje
+    a la gobernanza, las actividades de la cadena y las prácticas. Los proyectos por
+    sí solos no pueden mantener ese ciclo
+- id: c
+  text: Los diagramas nunca se pueden cambiar
+- id: d
+  text: La mejora es responsabilidad exclusiva de los proveedores
+explanation:
+  correct: La mejora continua permite que todos los componentes aprendan de las evidencias,
+    incluso después de que terminen los proyectos. Eliminarla interrumpe el aprendizaje
+    de la organización.
+  wrong:
+    a: La cadena de valor es uno de los cinco componentes. El sistema es más amplio.
+    c: La cuestión es la función, no conservar el gráfico. Un ciclo de aprendizaje
+      permanente necesita un lugar permanente.
+    d: La mejora es responsabilidad de todas las personas dentro del sistema del proveedor
+      y está coordinada por quienes son responsables de ella.

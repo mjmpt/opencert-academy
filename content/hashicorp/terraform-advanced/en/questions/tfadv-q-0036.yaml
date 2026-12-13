@@ -1,0 +1,47 @@
+id: tfadv-q-0036
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-3a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team changes a registry module's source version constraint from 2.4.0 to 2.5.0 after approving a release
+  in staging. The working directory already contains the earlier module, and the change is intended to refresh installed
+  dependencies before generating the production plan.
+question: Which initialization action should the team use to obtain the newly allowed module release?
+options:
+- id: a
+  text: Run terraform apply -refresh-only, which replaces the installed module source.
+- id: b
+  text: Run terraform providers lock, which selects and downloads the new module release.
+- id: c
+  text: Run terraform validate, which refreshes downloaded modules from their registry.
+- id: d
+  text: Run terraform init -upgrade, then inspect dependency changes and create a fresh plan.
+answer:
+- d
+explanation:
+  correct: Terraform initialization must be rerun after a registry module version change. With the upgrade flag,
+    init updates already installed modules to the latest version allowed by the constraint; the team should then
+    review and plan.
+  wrong:
+    a: A refresh-only apply concerns managed resource state and does not update the module installation.
+    b: The providers lock command updates provider selection information in the dependency lock file; it does not
+      select or download modules.
+    c: Validation checks configuration consistency and does not refresh module downloads.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/configuration
+  title: Use modules in your configuration
+  checked: '2026-12-13'
+  expect:
+  - include the -upgrade flag to upgrade the module
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

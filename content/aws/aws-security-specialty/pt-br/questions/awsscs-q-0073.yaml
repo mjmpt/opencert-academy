@@ -1,0 +1,26 @@
+id: awsscs-q-0073
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma solicitação de pull adiciona um modelo do CloudFormation com um recurso de armazenamento que não inclui
+  a propriedade de criptografia exigida pela organização. A equipe quer que os autores vejam a falha antes da implantação,
+  e seu pipeline de CI pode executar verificações de políticas.
+question: Qual controle a equipe deve adicionar para fornecer feedback antecipado?
+options:
+- id: a
+  text: Uma regra do AWS Config que avalie o recurso depois de sua criação
+- id: b
+  text: Uma etapa de validação do CloudFormation Guard no processo de compilação automatizado
+- id: c
+  text: Um Hook do CloudFormation configurado somente após a conclusão das operações da pilha
+- id: d
+  text: Uma política de controle de serviço que insira a criptografia no modelo
+explanation:
+  correct: O Guard avalia configurações JSON ou YAML em relação às regras de políticas e pode ser executado em um
+    processo de compilação automatizado antes da implantação.
+  wrong:
+    a: O AWS Config avalia a configuração registrada do recurso após a implantação, portanto não fornece aos autores
+      o feedback solicitado antes da implantação.
+    c: Os Hooks avaliam operações configuradas do CloudFormation antes de permiti-las, mas a necessidade descrita
+      é verificar um modelo no pipeline de compilação da equipe.
+    d: Uma SCP controla se as entidades principais podem chamar APIs. Ela não edita nem insere propriedades em um
+      modelo enviado.

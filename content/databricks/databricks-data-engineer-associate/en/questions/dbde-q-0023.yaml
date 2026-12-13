@@ -1,0 +1,46 @@
+id: dbde-q-0023
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application exports an increasing population of files that is expected to reach millions. New optional
+  JSON fields appear several times a quarter.
+question: Which approach should the data engineer evaluate first?
+options:
+- id: a
+  text: Auto Loader with an explicitly designed schema location and target evolution behavior.
+- id: b
+  text: A manually maintained notebook loop that lists every object before each load.
+- id: c
+  text: A continuous JDBC query against the object storage bucket.
+- id: d
+  text: COPY INTO because it always discovers millions of files more efficiently than Auto Loader.
+answer:
+- a
+explanation:
+  correct: Databricks identifies Auto Loader as the scalable choice for file populations in the millions and notes
+    its schema inference and evolution primitives. The target Delta schema must also be handled.
+  wrong:
+    b: Repeated manual listing increases custom operational responsibility and is not the scalable first choice
+      in the stated situation.
+    c: JDBC is a database connectivity method, not an object-storage file ingestion interface.
+    d: The documentation distinguishes Auto Loader as better suited to millions of files; COPY INTO can still be
+      useful for selected reloads.
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage
+  title: Databricks ingestion documentation
+  checked: '2026-12-13'
+  expect:
+  - SQL users can idempotently and incrementally ingest data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: ghf-q-0084
+exam: github-foundations
+lang: pt-br
+scenario: Um membro da organização tem uma licença do Copilot Business e pode usar o Copilot na maioria dos repositórios.
+  O membro não pode usar o Copilot em um repositório que a organização excluiu intencionalmente do escopo de recursos
+  na nuvem.
+question: Qual análise melhor identifica o controle que causa essa diferença?
+options:
+- id: a
+  text: Elevar a função do membro na organização para proprietário
+- id: b
+  text: Substituir a identidade gerenciada por uma conta de colaborador externo
+- id: c
+  text: Comparar o escopo do recurso no repositório com a permissão do membro no repositório
+- id: d
+  text: Alterar o repositório de privado para público
+explanation:
+  correct: Licenciamento, escopo da política e permissões do repositório são verificações distintas; comparar o
+    repositório excluído com um permitido identifica o escopo relevante.
+  wrong:
+    a: A propriedade da organização é excessiva e não garante que o repositório esteja incluído no escopo do recurso.
+    b: Alterar o tipo de identidade não tem relação com uma exclusão do escopo do Copilot específica para um repositório.
+    d: A visibilidade pública não concede elegibilidade por si só nem substitui os controles de acesso ao repositório
+      do Copilot.

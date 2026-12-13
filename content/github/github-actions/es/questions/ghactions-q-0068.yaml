@@ -1,0 +1,22 @@
+id: ghactions-q-0068
+exam: github-actions
+lang: es
+scenario: Una acción de implementación detecta un destino no válido y debe hacer que falle la ejecución, además
+  de dejar una explicación útil para quien la mantiene.
+question: ¿Qué respuesta comunica ambos resultados requeridos?
+options:
+- id: a
+  text: Escribir una anotación de advertencia y salir con estado cero
+- id: b
+  text: Agregar el mensaje a GITHUB_ENV y continuar con el paso
+- id: c
+  text: Agregar una máscara para el mensaje y dejar que el trabajo finalice
+- id: d
+  text: Emitir una anotación de error y salir con un estado distinto de cero
+explanation:
+  correct: Una anotación de error aporta contexto, mientras que un estado de salida distinto de cero indica que
+    el paso falló.
+  wrong:
+    a: Una advertencia no hace que falle el paso, y el estado cero indica que se completó correctamente.
+    b: GITHUB_ENV configura los pasos posteriores y no controla por sí mismo el resultado del paso.
+    c: El enmascaramiento oculta en los registros el texto que coincide y no indica un fallo.

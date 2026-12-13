@@ -1,0 +1,44 @@
+id: pcdb-q-0034
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Spanner analyst runs SQL SELECT statements against a database. The administrator has granted a role
+  containing spanner.databases.read, which is used by the Spanner read API, but the SQL queries are denied.
+question: Which permission distinction should the administrator investigate?
+options:
+- id: a
+  text: Whether Cloud SQL Client is bound to the analyst's group
+- id: b
+  text: Whether spanner.databases.select is required for SQL SELECT operations
+- id: c
+  text: Whether the database has a public IP address assigned
+- id: d
+  text: Whether the analyst has permission to create Spanner instance configurations
+answer:
+- b
+explanation:
+  correct: Spanner distinguishes read API access from SQL SELECT access. The `spanner.databases.select` permission
+    is specifically associated with SQL SELECT operations.
+  wrong:
+    a: Cloud SQL Client applies to Cloud SQL connection authorization and has no role in granting Spanner SQL permissions.
+    c: A public IP requirement does not explain an authorization denial from an already reached Spanner database.
+    d: Instance configuration creation is an administrative action unrelated to a database SELECT query.
+sources:
+- url: https://docs.cloud.google.com/spanner/docs/iam
+  title: Spanner IAM overview
+  checked: '2026-12-13'
+  expect:
+  - spanner.databases.select
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: jsec-q-0057
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a maintenance review, an engineer proposes moving RG0 to test whether a monitored uplink will fail
+  over correctly. The data-plane service uses an RG1 redundant Ethernet interface.
+question: Which response best reflects the impact of the proposed test?
+options:
+- id: a
+  text: Move all redundancy groups together because RG0 controls their shared state
+- id: b
+  text: Move RG0 first because RG0 preemption is the normal way to test an uplink
+- id: c
+  text: Disable the fabric link so RG1 must become primary on the peer
+- id: d
+  text: Test RG1 monitoring directly. An RG0 failover changes which Routing Engine is active.
+answer:
+- d
+explanation:
+  correct: RG0 manages Routing Engine primacy, and a manual RG0 failover can terminate processes on the former primary.
+    A data-plane test should target the relevant RG1 behavior.
+  wrong:
+    a: RG1 through RG128 are independent failover units rather than objects that must move with RG0.
+    b: RG0 does not support preemption, and moving it is not the normal test for RG1 interface monitoring.
+    c: Disabling the fabric link can cause broader cluster effects and is not a controlled way to test one monitored
+      uplink.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/topic-map/security-chassis-cluster-redundancy-groups.html
+  title: Chassis Cluster Redundancy Groups
+  checked: 2026-12-13
+  expect:
+  - To change the primary node for RG0, you must perform a manual failover
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

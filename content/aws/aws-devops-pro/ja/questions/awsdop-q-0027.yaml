@@ -1,0 +1,20 @@
+id: awsdop-q-0027
+exam: aws-devops-pro
+lang: ja
+scenario: あるチームは、1つの中央管理されたテンプレートを使って、4つのリージョンと12のメンバーアカウントに同一のベースラインスタックを配置したいと考えています。
+question: この配布を直接実行するサービス機能はどれですか？
+options:
+- id: a
+  text: AWS Config 適合パック
+- id: b
+  text: AWS AppConfig ホスト型構成
+- id: c
+  text: CloudFormation StackSets
+- id: d
+  text: CloudFormation モジュールのみ
+explanation:
+  correct: StackSets は、共有テンプレートを使用して、指定したアカウントとリージョンにスタックを作成、更新、削除します。
+  wrong:
+    a: AWS Config はリソース構成を評価しますが、CloudFormation スタックは配布しません。
+    b: AppConfig はアプリケーション構成のデプロイを管理するもので、リージョン別のインフラストラクチャスタックは管理しません。
+    d: モジュールを使うと、テンプレートのコンポーネントを再利用できますが、アカウントとリージョンの組み合わせを指定することはできません。

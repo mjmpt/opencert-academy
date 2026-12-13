@@ -1,0 +1,20 @@
+id: kcn-q-0022
+exam: kcna
+lang: zh-hans
+scenario: 一名开发人员把 provider token 放进 Dockerfile，以便每个副本都能使用。
+question: 部署应如何提供这个敏感值？
+options:
+- id: a
+  text: 将 token 写入镜像层，再在后续层中删除
+- id: b
+  text: 运行时通过 Secret 引用提供，并设置适当的访问控制
+- id: c
+  text: 将它放进公开的 ConfigMap
+- id: d
+  text: 将它存入容器名称
+explanation:
+  correct: 运行时注入 Secret 可避免将凭据嵌入分发的镜像中，同时仍需设置访问控制。
+  wrong:
+    a: 在后续镜像层删除 Secret，并不会将它从较早的层中移除。
+    c: ConfigMap 用于非机密配置。
+    d: 容器名称不是安全的配置渠道。

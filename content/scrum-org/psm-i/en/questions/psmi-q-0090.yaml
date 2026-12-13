@@ -1,0 +1,45 @@
+id: psmi-q-0090
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: At a Sprint Review, a logistics team shows a completed dispatch filter. Drivers explain that it hides
+  urgent stops during bad weather.
+question: What should happen next?
+options:
+- id: a
+  text: Inspect the outcome and changed context with stakeholders, then adapt the Product Backlog as useful.
+- id: b
+  text: Ask the Scrum Master to decide whether the filter is acceptable.
+- id: c
+  text: Require stakeholders to vote on the next Sprint’s selected items.
+- id: d
+  text: Treat the review as a sign-off and defer all discussion until a new project begins.
+answer:
+- a
+explanation:
+  correct: The Sprint Review inspects the Increment and changing conditions with stakeholders, and the Product Backlog
+    may be adjusted based on what is learned.
+  wrong:
+    b: The Scrum Master supports the event but does not decide whether the product outcome is acceptable.
+    c: Stakeholders provide input, while the Product Owner remains accountable for ordering the Product Backlog.
+    d: The Sprint Review is a collaborative working session, not a sign-off or project closure.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - inspect the outcome of the Sprint and determine future adaptations
+  - collaborate on what to do next
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

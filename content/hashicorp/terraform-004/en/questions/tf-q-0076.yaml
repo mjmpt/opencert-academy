@@ -1,0 +1,43 @@
+id: tf-q-0076
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-5d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team uses a registry module in a production root module. It permits patch releases within 2.4
+  but wants to defer the 3.0 interface change.
+question: Which constraint best expresses that policy?
+options:
+- id: a
+  text: version = ">= 2.4.0"
+- id: b
+  text: version = "~> 2.0"
+- id: c
+  text: version = "= 3.0.0"
+- id: d
+  text: version = "~> 2.4.0"
+answer:
+- d
+explanation:
+  correct: A bounded compatible range admits patch releases in the 2.4 line and excludes 3.0.
+  wrong:
+    a: An unbounded lower limit does not defer a future major release.
+    b: This constraint permits a broader 2.x range and does not express a 2.4 patch-only policy.
+    c: An exact 3.0 selection immediately chooses the release the team intends to defer.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/syntax
+  title: Module Block Reference
+  checked: '2026-12-12'
+  expect:
+  - version expression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

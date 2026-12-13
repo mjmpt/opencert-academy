@@ -1,0 +1,44 @@
+id: gcd-q-0017
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team wants developers to receive the same editor, container image, VM shape, and storage baseline.
+  It also needs to keep configuration ownership with platform administrators.
+question: Which Cloud Workstations resource should the team define as the reusable environment template?
+options:
+- id: a
+  text: A persistent home directory
+- id: b
+  text: A workstation cluster
+- id: c
+  text: An individual workstation
+- id: d
+  text: A workstation configuration
+answer:
+- d
+explanation:
+  correct: A workstation configuration defines environment details and serves as the template developers use to
+    create workstations.
+  wrong:
+    a: Persistent home storage retains selected user files, but it does not define the complete environment.
+    b: A cluster groups workstations in a region and connects them to a VPC; it is not the environment template.
+    c: An individual workstation is a developer environment created from a configuration.
+sources:
+- url: https://docs.cloud.google.com/workstations/docs/overview
+  title: Cloud Workstations overview
+  checked: '2026-12-13'
+  expect:
+  - Workstation configurations act as templates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: cca-q-0072
+exam: cilium-cca
+objective_ids:
+- cilium-cca-bgp-external-networking-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A dual-stack cluster uses an IPv6-only Cilium agent configuration. The network team expects the Cilium
+  speaker to advertise an IPv4 service route.
+question: Which design correction addresses the documented family constraint?
+options:
+- id: a
+  text: Enable a compatible IPv4 agent address family before expecting IPv4 route advertisements.
+- id: b
+  text: Increase the BGP hold timer until the IPv4 prefix appears.
+- id: c
+  text: Add a Hubble L7 visibility policy for the service.
+- id: d
+  text: Change the peer's display name to include the IPv4 prefix.
+answer:
+- a
+explanation:
+  correct: IPv4 route advertisement requires a compatible IPv4 address family in the Cilium agent configuration;
+    IPv6-only configuration cannot provide that family.
+  wrong:
+    b: A hold timer controls peer failure detection and cannot enable IPv4 route support.
+    c: Hubble L7 visibility affects traffic observation, not BGP address family support.
+    d: A peer's display name does not change the address families available to the agent.
+sources:
+- url: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane/
+  title: Cilium BGP Control Plane (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - can only advertise the route of the address family
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

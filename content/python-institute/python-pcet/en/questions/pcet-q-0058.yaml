@@ -1,0 +1,44 @@
+id: pcet-q-0058
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team runs its Python unittest suite under Coverage.py and wants the report to distinguish executed source
+  statements from statements that were missed.
+question: What does Coverage.py measure by default?
+options:
+- id: a
+  text: The number of assertions that passed in each test method.
+- id: b
+  text: The count of test cases discovered by unittest.
+- id: c
+  text: The fraction of requirements linked to automated tests.
+- id: d
+  text: Line or statement coverage for the measured Python code.
+answer:
+- d
+explanation:
+  correct: Coverage.py measures line or statement coverage by default, showing which measured code ran and which
+    did not.
+  wrong:
+    a: Coverage records code execution, not the number of passing assertions.
+    b: Test discovery finds tests and is separate from coverage measurement.
+    c: Requirement traceability is a planning practice and is not inferred automatically by line measurement.
+sources:
+- url: https://docs.python.org/3/library/trace.html
+  title: trace, Trace or track Python statement execution
+  checked: '2026-12-13'
+  expect:
+  - The trace module allows you to trace program execution, generate annotated statement coverage listings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

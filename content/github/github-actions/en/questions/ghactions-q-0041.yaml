@@ -1,0 +1,44 @@
+id: ghactions-q-0041
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workflow anchors the scalar value 15 as &job_timeout. A second job sets timeout-minutes to *job_timeout
+  and does not specify another timeout value.
+question: What timeout value should the reviewer record for the second job?
+options:
+- id: a
+  text: 30, because an alias raises the timeout to the next supported interval.
+- id: b
+  text: Both 15 and the runner default, because aliases add a second timeout.
+- id: c
+  text: 15, because the alias refers to the anchored scalar value.
+- id: d
+  text: No timeout, because aliases cannot be used for scalar values.
+answer:
+- c
+explanation:
+  correct: The alias resolves to the scalar value 15, so that is the value of the second job's timeout-minutes field.
+  wrong:
+    a: YAML aliases reuse their referenced value; they do not adjust numeric values to another interval.
+    b: An alias supplies one scalar value for the field. It does not append another timeout or invoke a runner default.
+    d: YAML aliases can refer to scalar values as well as mappings, and this one supplies 15.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - YAML anchors and aliases
+  - anchor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

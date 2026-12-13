@@ -1,0 +1,45 @@
+id: ckad-q-0065
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An API ingress rule allows web pods, but requests still fail. The web pods are selected by an egress policy
+  with no matching allowance.
+question: What explains the failure?
+options:
+- id: a
+  text: 'Both isolated directions must allow the flow: API ingress and web egress.'
+- id: b
+  text: NetworkPolicies permit all egress automatically after ingress is allowed.
+- id: c
+  text: The API ingress rule must be changed to select the web pods as its destination.
+- id: d
+  text: A Service selector must include the namespace label to enable egress.
+answer:
+- a
+explanation:
+  correct: A pod-to-pod connection must pass both source egress and destination ingress policy when both directions
+    are isolated.
+  wrong:
+    b: Ingress and egress isolation are independent directions; allowing ingress does not automatically allow egress.
+    c: The API ingress allowance does not remove the web pods egress isolation. The source egress policy still needs
+      to allow the flow.
+    d: A Service selector identifies backend pods; it does not enable egress in a NetworkPolicy.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - NetworkPolicies allow you to specify rules for traffic flow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

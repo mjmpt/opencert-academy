@@ -1,0 +1,43 @@
+id: lpiweb-q-0047
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maintenance script must inspect every system object in an array and count enabled systems. It does not
+  need each array index.
+question: Which loop form visits each array value directly?
+options:
+- id: a
+  text: A for...in loop that reads property names.
+- id: b
+  text: A while loop that never changes its condition.
+- id: c
+  text: A switch statement that lists array indexes.
+- id: d
+  text: A for...of loop that binds each element value.
+answer:
+- d
+explanation:
+  correct: For...of iterates values from an iterable such as an array.
+  wrong:
+    a: For...in iterates property names, which are not the requested element values.
+    b: A while loop requires a changing condition and manual iteration logic.
+    c: Switch selects among cases and does not iterate an array's values.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration
+  title: Loops and iteration (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - for...of iterates over property values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

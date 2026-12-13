@@ -1,0 +1,42 @@
+id: ckad-q-0055
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Pod needs only the database-password key from billing-credentials as DB_PASSWORD.
+question: Which reference is most limited to the requested value?
+options:
+- id: a
+  text: A Secret volume mounted into every container
+- id: b
+  text: secretKeyRef naming billing-credentials and database-password under DB_PASSWORD
+- id: c
+  text: envFrom.secretRef with billing-credentials
+- id: d
+  text: Copy the encoded Secret data into the image
+answer:
+- b
+explanation:
+  correct: secretKeyRef selects one Secret key and assigns it to the desired environment variable.
+  wrong:
+    a: Mounting to every container exposes more workload components than needed.
+    c: envFrom imports all eligible Secret keys.
+    d: Baking credentials into an image spreads them beyond the Secret access boundary.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/secret/
+  title: Secrets (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - SecretKeyRef
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,47 @@
+id: cks-q-0033
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an access review, an engineer finds a workload uses the namespace's default service account. Its
+  RoleBinding grants that account read access to ConfigMaps, but a separate ClusterRoleBinding also names the same
+  service account.
+question: What should the engineer inspect before concluding that the workload has only namespaced read access?
+options:
+- id: a
+  text: The Deployment replica count and the node's Linux distribution release.
+- id: b
+  text: The effective permissions of the ClusterRole and every binding that applies to the service account.
+- id: c
+  text: Whether the ConfigMap data is encrypted, because encryption overrides other RBAC bindings.
+- id: d
+  text: Whether the service account name contains the word default, because default accounts cannot receive cluster
+    permissions.
+answer:
+- b
+explanation:
+  correct: RBAC grants are additive. The separate ClusterRoleBinding may provide additional cluster-wide permissions,
+    so inspect its referenced ClusterRole and all applicable bindings.
+  wrong:
+    a: Replica count and node distribution do not determine the service account's API authorization.
+    c: Encryption at rest does not override RBAC authorization or remove permissions granted by bindings.
+    d: A default service account can be named as a subject in RoleBindings or ClusterRoleBindings. Its name does
+      not prevent permissions.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Service Accounts (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - A service account is a type of non-human account
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

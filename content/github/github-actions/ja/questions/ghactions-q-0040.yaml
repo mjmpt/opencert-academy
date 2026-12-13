@@ -1,0 +1,20 @@
+id: ghactions-q-0040
+exam: github-actions
+lang: ja
+scenario: 'あるワークフローでは、env: &sharedにREGION: eastとLOG_LEVEL: infoを定義しています。2つ目のジョブにはenv: *sharedがあり、ローカルでの上書きはありません。'
+question: そのジョブにはどの環境マッピングが設定されると考えるべきですか？
+options:
+- id: a
+  text: エイリアスは最初のキーをコピーするため、REGIONのみが存在します。
+- id: b
+  text: REGIONがeast、LOG_LEVELがinfoのマッピングです。
+- id: c
+  text: 再利用可能なワークフローが呼び出されるまで空のマッピングです。
+- id: d
+  text: '*sharedというテキストがREGIONの値として渡されます。'
+explanation:
+  correct: エイリアスはアンカー付きのマッピングを参照するため、両方のキーと値の組がジョブで再利用されます。
+  wrong:
+    a: エイリアスは最初の項目だけでなく、アンカー付きノード全体を参照します。
+    c: YAMLエイリアスの再利用はワークフロー文書内で解決され、再利用可能なワークフローを呼び出す必要はありません。
+    d: エイリアスはマッピングへのYAML参照であり、REGIONに割り当てられたスカラー文字列ではありません。

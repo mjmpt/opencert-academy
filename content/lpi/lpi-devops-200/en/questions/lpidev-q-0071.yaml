@@ -1,0 +1,45 @@
+id: lpidev-q-0071
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A manifest for a Restricted workload is rejected because its container runs as root and allows privilege
+  escalation. The application can run under a non-root account.
+question: Which manifest change aligns with the Restricted standard requirements described in Kubernetes documentation?
+options:
+- id: a
+  text: Set seccompProfile.type to Unconfined and keep the root user.
+- id: b
+  text: Add the NET_ADMIN capability so the process can change its identity.
+- id: c
+  text: Set runAsNonRoot to true and allowPrivilegeEscalation to false.
+- id: d
+  text: Put the Pod in a namespace labeled privileged and leave its settings unchanged.
+answer:
+- c
+explanation:
+  correct: Restricted requires containers to run as non-root and disallows privilege escalation; the Pod or container
+    security context can express these settings.
+  wrong:
+    a: Unconfined seccomp and running as root conflict with Restricted hardening requirements.
+    b: Adding an unnecessary powerful capability weakens isolation and is not the stated Restricted control.
+    d: Privileged is a permissive policy level and would not address the workload's privilege risk.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Containers must be required to run as non-root users
+  - allowPrivilegeEscalation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

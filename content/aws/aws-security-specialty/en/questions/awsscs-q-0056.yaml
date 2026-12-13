@@ -1,0 +1,49 @@
+id: awsscs-q-0056
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization enables EBS encryption by default in us-east-1 after finding
+  older unencrypted data volumes. New instances must use the default key, while existing
+  volumes need an audit remediation plan.
+question: What should the security engineer expect from this account setting?
+options:
+- id: a
+  text: It encrypts every existing volume and snapshot in the Region immediately.
+- id: b
+  text: It encrypts new volumes and snapshot copies in the Region, while existing
+    resources need separate remediation.
+- id: c
+  text: It enables encryption for new volumes in every Region in the account.
+- id: d
+  text: It encrypts existing volumes only when their instances are restarted.
+answer:
+- b
+explanation:
+  correct: EBS encryption by default is Region-specific and applies to newly created
+    volumes and snapshot copies. Existing volumes and snapshots are not changed.
+  wrong:
+    a: The setting is not a retroactive conversion mechanism, so an inventory and
+      explicit migration are still required.
+    c: EBS default encryption is configured separately for each Region rather than
+      account-wide across all Regions.
+    d: Restarting an instance does not convert an existing volume; a snapshot or replacement
+      workflow is needed.
+sources:
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html
+  title: Enable Amazon EBS encryption by default
+  checked: '2026-12-13'
+  expect:
+  - Encryption by default has no effect on existing EBS volumes or snapshots
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

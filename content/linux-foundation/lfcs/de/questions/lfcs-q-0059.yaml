@@ -1,0 +1,22 @@
+id: lfcs-q-0059
+exam: lfcs
+lang: de
+scenario: Ein Linux-Client benötigt einen entfernten Export, der als Blockgerät erscheint, damit ein einzelner Testhost
+  sein zugewiesenes Dateisystem erstellen und einhängen kann.
+question: Welche Technologie bietet diese Blockgeräteabstraktion?
+options:
+- id: a
+  text: NFS, als gemeinsam genutzte Verzeichnisstruktur eingehängt
+- id: b
+  text: fstab, das Netzwerk-Blockverbindungen erstellt
+- id: c
+  text: NBD, als entferntes Blockgerät verbunden
+- id: d
+  text: df, das entfernte Kapazität einem Gerätedateiknoten zuordnet
+explanation:
+  correct: Mit NBD kann der Linux-Client einen entfernten Server-Export als Blockgerät verwenden. Anschließend kann
+    der Client die Speicherebenen wie vorgesehen verwalten.
+  wrong:
+    a: NFS stellt Dateien und Verzeichnisse über ein eingehängtes Dateisystem bereit, nicht als rohes Blockgerät.
+    b: fstab speichert die Dateisystem-Einhängekonfiguration. Es stellt keine NBD-Clientverbindung her.
+    d: df gibt die Speicherplatznutzung des Dateisystems aus und erstellt oder verbindet keine Speichergeräte.

@@ -1,0 +1,48 @@
+id: cba-q-0033
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Backstage app loads normally, but the catalog entry is missing from navigation after a frontend dependency
+  change. Browser logs show no catalog API request when an administrator opens the app.
+question: Which layer should the administrator inspect first?
+options:
+- id: a
+  text: The catalog database schema and its latest backup.
+- id: b
+  text: The frontend feature installation and route composition in the app.
+- id: c
+  text: The backend database service connection pool settings.
+- id: d
+  text: The catalog entity provider refresh schedule.
+answer:
+- b
+explanation:
+  correct: With no catalog API request and no visible route, start with whether the frontend plugin feature and
+    route are included in the app. A backend or ingestion change should be considered only after the browser reaches
+    that layer.
+  wrong:
+    a: A database problem can affect returned catalog data, but it does not explain why the frontend navigation
+      entry is absent before any request occurs.
+    c: Connection pool settings affect backend database access. The reported failure occurs before a catalog request
+      reaches the backend.
+    d: A provider schedule affects entity ingestion, not whether the app registers a catalog page or navigation
+      entry.
+sources:
+- url: https://backstage.io/docs/overview/architecture-overview/
+  title: Architecture overview (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - The frontend includes the core Backstage UI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

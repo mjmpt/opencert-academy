@@ -1,0 +1,46 @@
+id: psmi-q-0094
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A product group wants its Sprint Review to end with a list of changes stakeholders can inspect.
+question: Which description best matches the event?
+options:
+- id: a
+  text: A presentation where stakeholders accept or reject the Increment before it counts.
+- id: b
+  text: A working session where the Scrum Team and stakeholders inspect the Sprint outcome and collaborate on what
+    to do next.
+- id: c
+  text: A planning meeting where Developers commit to a release date.
+- id: d
+  text: A meeting where the Scrum Master assigns backlog order.
+answer:
+- b
+explanation:
+  correct: The Scrum Team and stakeholders inspect the Sprint outcome and collaborate on changes and what to do
+    next.
+  wrong:
+    a: The Sprint Review is not a formal acceptance gate; the Increment is usable and the event is for inspection
+      and adaptation.
+    c: The event is not Sprint Planning, and Developers do not commit to a release date there.
+    d: The Scrum Master does not order the Product Backlog.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Sprint Review is a working session
+  - The Scrum Team and stakeholders review what was accomplished
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: gcd-q-0036
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company requires production deployments to contain signed evidence that a required test completed for
+  the exact image being deployed. A deploy command must not bypass the check.
+question: Which control should enforce this requirement at deployment time?
+options:
+- id: a
+  text: An Artifact Analysis dashboard that displays vulnerability counts to operators.
+- id: b
+  text: Binary Authorization policy requiring an attestation verified by a trusted attestor.
+- id: c
+  text: A Cloud Build provenance record stored beside the image without a deployment policy.
+- id: d
+  text: A protected source branch that all engineers can deploy from using a mutable tag.
+answer:
+- b
+explanation:
+  correct: Binary Authorization can require an attestation and verify it at deployment for the image digest.
+  wrong:
+    a: A dashboard informs reviewers but does not prevent an unauthorized deployment.
+    c: Provenance supports traceability but does not itself enforce the required test attestation.
+    d: Branch protection does not bind deployment to signed evidence for the selected image.
+sources:
+- url: https://docs.cloud.google.com/binary-authorization/docs/overview
+  title: Attestations overview
+  checked: '2026-12-13'
+  expect:
+  - the attestation is a record that contains the registry path and digest of the image
+  - Binary Authorization checks the policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

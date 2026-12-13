@@ -1,0 +1,56 @@
+id: awsscs-q-0034
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operations group is retiring a bastion that accepts inbound SSH. Its
+  EC2 instances are managed by Systems Manager, and the security team requires centralized
+  interactive sessions with no inbound administration port.
+question: Which approach most directly satisfies the requirement?
+options:
+- id: a
+  text: Keep SSH open and distribute a new shared private key each month.
+- id: b
+  text: Use an EC2 instance profile as an interactive terminal for all administrators.
+- id: c
+  text: Replace the bastion with a public IP on every instance and disable key rotation.
+- id: d
+  text: Use Session Manager with scoped operator permissions and configured session
+    logging.
+answer:
+- d
+explanation:
+  correct: Session Manager supports interactive access to managed nodes without opening
+    inbound ports. IAM targeting and session logging address authorization and evidence
+    needs.
+  wrong:
+    a: Key rotation does not remove the inbound SSH path or shared-key accountability
+      problem, so it misses the stated access requirement.
+    c: Public addresses expose each host directly and disabling rotation worsens credential
+      risk rather than centralizing administration.
+    b: An instance profile provides credentials to software on an instance. It is
+      not an administrator's interactive access mechanism.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Configure secure administrative access to compute resources
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+  title: AWS Systems Manager Session Manager
+  checked: '2026-12-13'
+  expect:
+  - Session Manager provides secure node management without the need to open inbound
+    ports, maintain bastion hosts, or manage SSH keys.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

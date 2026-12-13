@@ -1,0 +1,46 @@
+id: ghf-q-0020
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer on Windows must clone a repository, inspect a local diff, stage selected lines, and push a
+  commit.
+question: Which tool should the team recommend?
+options:
+- id: a
+  text: GitHub Mobile because it supports code search
+- id: b
+  text: GitHub Desktop because it visualizes local Git changes
+- id: c
+  text: GitHub Discussions because it stores commit history
+- id: d
+  text: GitHub Pages because it hosts repository files
+answer:
+- b
+explanation:
+  correct: GitHub Desktop supports downloading a repository, working on a branch, and returning to commit and push
+    changes. Mobile supports remote collaboration and search, not this workstation-centered local workflow. Discussions
+    are for conversations, and Pages publishes a site.
+  wrong:
+    a: Mobile code search can help locate code remotely, but it does not provide the requested local diff and line
+      staging workflow.
+    c: Discussions host project conversations, not local Git commits or history.
+    d: GitHub Pages publishes a website from a repository; it does not provide local commit staging.
+sources:
+- url: https://docs.github.com/en/desktop/overview/about-github-desktop
+  title: About Github Desktop
+  checked: '2026-12-13'
+  expect:
+  - Use GitHub Desktop to download a GitHub repository to your computer and create a new branch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

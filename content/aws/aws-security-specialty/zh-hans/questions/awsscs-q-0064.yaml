@@ -1,0 +1,20 @@
+id: awsscs-q-0064
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 某公司必须允许另一个 AWS 账户中的工作负载检索数据库凭证。该密钥目前使用 Secrets Manager 的 AWS 托管密钥。
+question: 哪项设计更改支持由客户控制跨账户密钥授权？
+options:
+- id: a
+  text: 使用客户管理型 KMS 密钥，并协调配置密钥资源策略和 KMS 密钥策略。
+- id: b
+  text: 将密钥值复制到工作负载账户中的未加密参数。
+- id: c
+  text: 在数据库主机的本地 shell 配置文件中添加外部账户。
+- id: d
+  text: 保留 AWS 托管密钥，并向外部角色授予 kms:ScheduleKeyDeletion。
+explanation:
+  correct: 客户管理型密钥提供可配置密钥策略，可用于预期的跨账户访问，同时还需配置密钥资源策略和接收方身份权限。
+  wrong:
+    b: 未加密参数会暴露凭证，并绕过预期的托管密钥控制措施。
+    c: shell 配置文件无法建立 AWS 服务授权，并且可能导致凭证存放在主机上。
+    d: AWS 托管密钥不允许客户配置密钥策略来实现此共享设计，而安排删除密钥也不是检索权限。

@@ -1,0 +1,43 @@
+id: tf-q-0040
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3g
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A CI job should fail if any nested Terraform module is not formatted and must not edit the checkout.
+question: Which command fits?
+options:
+- id: a
+  text: terraform fmt -recursive -check
+- id: b
+  text: terraform fmt -recursive -write=true
+- id: c
+  text: terraform validate -recursive
+- id: d
+  text: terraform plan -check
+answer:
+- a
+explanation:
+  correct: Recursive check mode inspects nested directories and does not write changes.
+  wrong:
+    b: Write mode changes files.
+    c: Validate has no such recursive formatting option.
+    d: Plan does not provide a formatting check.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/fmt
+  title: terraform fmt command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform fmt command formats Terraform configuration file contents so that it matches the canonical format
+    and style
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

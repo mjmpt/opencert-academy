@@ -1,0 +1,47 @@
+id: kcn-q-0052
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team wants a canary that sends a small share of production requests
+  to a candidate version while the stable version serves the rest. What additional
+  capability must the design provide?
+question: What capability must the canary design include?
+options:
+- id: a
+  text: A traffic-routing layer that can direct the selected share to the candidate
+- id: b
+  text: A second namespace with no Services
+- id: c
+  text: A larger `maxSurge` value on the stable Deployment
+- id: d
+  text: A readiness probe that changes the image tag
+answer:
+- a
+explanation:
+  correct: A canary needs a mechanism that directs a limited cohort or share of traffic
+    to the candidate. A second Deployment alone does not define traffic distribution.
+  wrong:
+    b: A namespace without routing does not divide production traffic.
+    c: Surge controls temporary Pod count, not the traffic share between versions.
+    d: Readiness reports serving eligibility and does not change an image reference.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments
+  expect:
+  - RollingUpdate
+  - replicas
+  - Pod template
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsscs-q-0072
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 安全团队将 StackSets 管理权限委派给一个成员账户。安全总监认为受委派团队只能部署到 Security OU，而应用程序 OU 不在其权限范围内。
+question: 总监在审查访问权限时应遵循哪项说明？
+options:
+- id: a
+  text: 受委派管理员可以在整个组织中部署，因此受委派账户需要严格的控制
+- id: b
+  text: 受委派管理员只能部署到其注册时指定的 OU
+- id: c
+  text: 受委派管理员只能部署到已有 StackSet 实例的账户
+- id: d
+  text: 受委派管理员无法在没有管理账户凭证的情况下使用服务托管权限
+explanation:
+  correct: AWS 文档说明受委派管理员拥有广泛的组织范围部署权限，管理账户无法将此权限限制在选定的 OU。
+  wrong:
+    b: 委派模式不设 OU 允许列表；目标设置不会缩小受委派管理员的整体权限范围。
+    c: 已有堆栈实例并不是限制受委派管理员可部署位置的前提条件。
+    d: 注册并启用可信访问后，受委派管理员明确可以创建和管理服务托管型 StackSets。

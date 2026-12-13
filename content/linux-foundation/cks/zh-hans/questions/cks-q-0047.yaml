@@ -1,0 +1,20 @@
+id: cks-q-0047
+exam: cks
+lang: zh-hans
+scenario: 一个共享构建集群会执行客户提供的插件。节点团队已配置更强的运行时处理程序，并创建了相应的 RuntimeClass 对象。
+question: Pod 必须指定什么才能请求使用已配置的处理程序？
+options:
+- id: a
+  text: 将处理程序名称添加到容器镜像字段。
+- id: b
+  text: 仅将运行时名称添加到命名空间注解中。
+- id: c
+  text: 在 Pod 规范中设置 runtimeClassName。
+- id: d
+  text: 在 Pod 规范中将 hostNetwork 设置为 true。
+explanation:
+  correct: Pod 通过 runtimeClassName 字段选择已配置的 RuntimeClass。
+  wrong:
+    a: 镜像字段用于标识容器内容，不用于选择运行时处理程序。
+    b: 仅靠命名空间注解无法为 Pod 请求运行时。
+    d: 主机网络会改变网络命名空间行为，但不会选择沙箱运行时。

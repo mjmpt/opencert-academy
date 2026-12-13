@@ -1,0 +1,44 @@
+id: dbde-q-0013
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An inferred JSON stream uses addNewColumns. A new field appears and the stream raises UnknownFieldException
+  after updating its schema location.
+question: What is the expected next action?
+options:
+- id: a
+  text: Delete both locations so the stream can infer from scratch.
+- id: b
+  text: Change the field type of every existing column.
+- id: c
+  text: Restart the stream using its existing checkpoint and schema location.
+- id: d
+  text: Switch to failOnNewColumns and ignore the recorded schema.
+answer:
+- c
+explanation:
+  correct: In addNewColumns mode, Auto Loader updates the schema and stops. Restarting the stream resumes with the
+    updated schema.
+  wrong:
+    a: Deleting state can cause reprocessing and loss of schema history.
+    b: A new column does not imply that existing fields need type changes.
+    d: That mode would alter the response to future columns and does not resolve the current updated schema state.
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema
+  title: Configure schema inference and evolution in Auto Loader
+  checked: '2026-12-13'
+  expect:
+  - UnknownFieldException
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

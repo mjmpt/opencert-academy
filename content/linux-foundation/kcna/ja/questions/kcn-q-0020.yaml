@@ -1,0 +1,20 @@
+id: kcn-q-0020
+exam: kcna
+lang: ja
+scenario: Pod が代替 Node に移動した後、`ImagePullBackOff` が報告されるようになりました。
+question: 運用担当者は、まずどの情報を調査すべきですか？
+options:
+- id: a
+  text: レジストリへの到達性、イメージ参照、プル認証情報
+- id: b
+  text: Pod anti-affinity のセレクター
+- id: c
+  text: 起動後のアプリケーション応答コード
+- id: d
+  text: readiness probe のタイミングのみ
+explanation:
+  correct: この状態はイメージ取得の失敗が繰り返されていることを示すため、イメージとレジストリへのアクセスを調べます。
+  wrong:
+    b: anti-affinity は配置先に影響しますが、割り当てられた Node 上でのイメージ取得には影響しません。
+    c: アプリケーションの応答を得るには、まずプロセスが起動している必要があります。
+    d: readiness はイメージ取得後に確認されるため、プルの失敗は解消できません。

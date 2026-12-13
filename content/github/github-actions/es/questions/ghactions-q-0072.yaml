@@ -1,0 +1,23 @@
+id: ghactions-q-0072
+exam: github-actions
+lang: es
+scenario: Un equipo de seguridad encuentra una acción desconocida en Marketplace y debe decidir si la aprueba para
+  un flujo de trabajo de implementación.
+question: ¿Qué enfoque de revisión es adecuado antes de adoptarla?
+options:
+- id: a
+  text: Considerar la inclusión como una certificación de que la acción es segura
+- id: b
+  text: Sustituir la revisión por una anotación de advertencia en el flujo de trabajo
+- id: c
+  text: Aprobarla si su nombre en Marketplace coincide con el paso del flujo de trabajo
+- id: d
+  text: Revisar el código fuente, los permisos, los responsables de mantenimiento, las dependencias y el historial
+    de lanzamientos
+explanation:
+  correct: Marketplace facilita el descubrimiento, pero los consumidores aún deben evaluar la implementación y las
+    señales de confianza operativa.
+  wrong:
+    a: Una inclusión no sustituye la revisión de seguridad de la implementación y los permisos.
+    b: Una anotación informa de una condición del flujo de trabajo y no puede evaluar ni restringir código de terceros.
+    c: Los nombres similares no demuestran propiedad, seguridad ni comportamiento.

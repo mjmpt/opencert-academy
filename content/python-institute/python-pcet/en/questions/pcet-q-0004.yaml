@@ -1,0 +1,57 @@
+id: pcet-q-0004
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'A programmer misunderstands a requirement and writes Python code that selects a booking''s creation date.
+  When the application sends that date instead of the scheduled date, clinic staff report the problem.
+
+  '
+question: 'Which classification correctly describes the three events?
+
+  '
+options:
+- id: a
+  text: The misunderstanding is a failure, the code flaw is an error, and the reported wrong date is a defect.
+- id: b
+  text: The misunderstanding is a human error, the code flaw is a defect, and the wrong date is a failure.
+- id: c
+  text: The misunderstanding is a defect, the code flaw is a failure, and the report is an error.
+- id: d
+  text: The misunderstanding is a defect, the code flaw is an error, and the wrong date is a failure.
+answer:
+- b
+explanation:
+  correct: 'The person''s mistake is a human error, the incorrect source is a defect, and the observed incorrect
+    reminder is a failure.
+
+    '
+  wrong:
+    a: 'This reverses all three concepts: the person made an error, code contains a defect, and users observe failure.
+
+      '
+    c: 'The code is the flawed work product, while the wrong reminder is the observed failure.
+
+      '
+    d: 'The misunderstanding is a human error and the code flaw is a defect, not the reverse.
+
+      '
+sources:
+- url: https://pythoninstitute.org/pcet-exam-syllabus
+  title: PCET-30-01 Exam Syllabus
+  checked: '2026-12-13'
+  expect:
+  - errors (human mistakes), defects (bugs), and failures (incorrect software behavior)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

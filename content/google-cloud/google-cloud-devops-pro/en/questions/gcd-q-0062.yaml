@@ -1,0 +1,44 @@
+id: gcd-q-0062
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A client receives HTTP 504 responses, but the Cloud Run request log has no matching entries for the same
+  timestamps.
+question: Where should the operator investigate first?
+options:
+- id: a
+  text: Inspect the upstream gateway, load balancer, and network path
+- id: b
+  text: Add more application logging inside the handler
+- id: c
+  text: Increase the Cloud Run container concurrency
+- id: d
+  text: Change the service’s database connection pool size
+answer:
+- a
+explanation:
+  correct: The absence of a platform request record directs investigation to components before Cloud Run.
+  wrong:
+    b: The handler cannot log requests that never reached the service.
+    c: No matching request suggests the request may not have reached the service, so concurrency is not the first
+      boundary to change.
+    d: There is no evidence that the request reached application code or queried the database.
+sources:
+- url: https://docs.cloud.google.com/run/docs/troubleshooting/overview
+  title: Overview
+  checked: '2026-12-13'
+  expect:
+  - Check if the latency is affecting all requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

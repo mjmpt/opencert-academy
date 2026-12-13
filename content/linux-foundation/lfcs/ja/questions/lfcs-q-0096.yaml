@@ -1,0 +1,20 @@
+id: lfcs-q-0096
+exam: lfcs
+lang: ja
+scenario: systemd サービスのメモリ使用量がバッチ処理中に急増します。運用担当者は最終境界に達する前にメモリ圧迫と回収を行い、暴走した使用量に対する最後の手段として上限を設けたいと考えています。
+question: この2つの目標に最も合うユニットポリシーはどれですか？
+options:
+- id: a
+  text: MemoryMaxを主なスロットルとして設定し、MemoryHighを無制限のフォールバックとして設定する。
+- id: b
+  text: MemoryHighを主なメモリ圧迫制御として設定し、MemoryMaxを最終的な絶対境界として設定する。
+- id: c
+  text: PAMのソフトnproc制限を設定し、サービスの起動後にBashのulimitで制御する。
+- id: d
+  text: メモリ圧迫に対してTasksMaxを設定し、絶対的なメモリ上限としてCPUQuotaを設定する。
+explanation:
+  correct: systemdの説明では、MemoryHighはメモリ制御の主な機構であり、MemoryMaxは絶対制限および最後の防衛線です。
+  wrong:
+    a: これは意図された役割を逆にしています。MemoryMaxでは、制限内に使用量を収められない場合にOOM killerが起動することがあります。
+    c: PAMのnprocは該当するログインセッション内のプロセス数を数えます。また、運用担当者のシェルから、サービスのcgroupメモリポリシーを後から設定することはできません。
+    d: TasksMaxはタスクを制御し、CPUQuotaはCPUの割り当てを制御します。どちらもメモリ境界ではありません。

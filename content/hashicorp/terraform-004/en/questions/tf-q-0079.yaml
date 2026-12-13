@@ -1,0 +1,43 @@
+id: tf-q-0079
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-6a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A learner deletes `terraform.tfstate` to reset a local lab. The cloud objects remain, and the next plan
+  proposes creating them again.
+question: Why?
+options:
+- id: a
+  text: Terraform lost its recorded mapping to the existing remote objects.
+- id: b
+  text: The local backend automatically imports every object by tag.
+- id: c
+  text: The state file is the command log that deletes objects when removed.
+- id: d
+  text: Terraform configuration was deleted with the state file.
+answer:
+- a
+explanation:
+  correct: State maps configured instances to remote objects. Removing it does not delete those objects.
+  wrong:
+    b: The local backend does not automatically discover all objects.
+    c: Deleting state is not a destruction operation.
+    d: Configuration is separate from state and can remain intact.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state
+  title: Terraform State
+  checked: '2026-12-12'
+  expect:
+  - Terraform expects a one-to-one mapping between configured resource instances and remote objects.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

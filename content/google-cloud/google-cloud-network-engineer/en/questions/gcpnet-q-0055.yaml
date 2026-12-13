@@ -1,0 +1,45 @@
+id: gcpnet-q-0055
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team is replacing one VM in a global backend service. The replacement is healthy, and operators need
+  existing uploads on the old VM to finish before shutdown.
+question: Which backend service setting should the team use to allow existing connections to continue for a bounded
+  interval during removal?
+options:
+- id: a
+  text: Increase the health check's unhealthy threshold so the old VM stays eligible longer.
+- id: b
+  text: Disable the health check before removing the VM.
+- id: c
+  text: Add a static route that sends new requests to the old VM.
+- id: d
+  text: Configure connection draining with a suitable timeout on the backend service.
+answer:
+- d
+explanation:
+  correct: Connection draining allows existing connections to continue during backend removal for the configured
+    interval.
+  wrong:
+    a: Health-check thresholds affect health determination, not graceful completion of existing connections.
+    b: Disabling health checks removes a readiness signal and does not provide a bounded drain period.
+    c: A VPC static route does not control load balancer backend selection or connection draining.
+sources:
+- url: https://cloud.google.com/load-balancing/docs/enabling-connection-draining
+  title: Connection draining (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - draining timeout on the backend service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,26 @@
+id: awsscs-q-0055
+exam: aws-security-specialty
+lang: es
+scenario: Durante una prueba de conectividad controlada, un equipo debe confirmar si el tráfico usó las interfaces
+  de red esperadas y si el cliente negoció TLS. La carga útil de la aplicación contiene registros regulados y no
+  debe recopilarse para la resolución de problemas.
+question: ¿Qué plan de recopilación de pruebas responde mejor a ambas preguntas y evita capturar cargas útiles?
+options:
+- id: a
+  text: Tomar la designación de subred privada como prueba de la ruta y del cifrado.
+- id: b
+  text: Usar solo VPC Flow Logs porque incluyen el contenido descifrado de la aplicación.
+- id: c
+  text: Copiar paquetes de producción a la computadora portátil de un ingeniero e inspeccionar los registros manualmente.
+- id: d
+  text: Usar VPC Flow Logs para la ruta y metadatos del servicio que admitan TLS para la negociación.
+explanation:
+  correct: Los Flow Logs pueden validar la ruta de red, mientras que los metadatos TLS del lado del servicio pueden
+    indicar las propiedades de conexión negociadas sin necesidad de recopilar cargas útiles.
+  wrong:
+    a: La etiqueta de una subred por sí sola no establece la ruta realmente utilizada ni si el protocolo de aplicación
+      negoció TLS.
+    b: Los Flow Logs contienen metadatos de red y no incluyen cargas útiles de aplicación descifradas ni establecen
+      las propiedades TLS negociadas.
+    c: Capturar cargas útiles confidenciales es innecesario cuando los metadatos pueden responder las preguntas,
+      y expone de forma evitable los registros regulados.

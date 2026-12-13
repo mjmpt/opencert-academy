@@ -1,0 +1,45 @@
+id: gdp-q-0023
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Looker dashboard filter is meant to constrain both the depot trend and carrier chart.
+question: The filter works on the trend, but the carrier chart stays unchanged. What is the best next step?
+options:
+- id: a
+  text: Increase the dashboard refresh interval
+- id: b
+  text: Grant every viewer edit access to the dashboard
+- id: c
+  text: Convert both charts to Look-linked tiles
+- id: d
+  text: Check whether the carrier tile uses a compatible Explore and filter mapping
+answer:
+- d
+explanation:
+  correct: Dashboard filter behavior depends on the tile and Explore relationship. Inspect the carrier tile’s query
+    and filter compatibility. Refresh timing does not repair an unmapped filter; tile linkage type is unrelated,
+    and viewer edit access is not needed to filter data.
+  wrong:
+    a: Refresh timing affects when data is queried, not whether this tile accepts the dashboard filter.
+    b: Viewers do not need edit rights to use a dashboard filter, and broadening edit access creates unnecessary
+      risk.
+    c: Look linkage controls dependency on a saved Look. It does not repair an incompatible dashboard filter.
+sources:
+- url: https://docs.cloud.google.com/looker/docs/creating-user-defined-dashboards?hl=en
+  title: filter mapping (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - dashboard filters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,30 @@
+id: az700-q-0018
+exam: az-700
+lang: fr
+scenario: Un partenaire utilise une appliance VPN ancienne qui exige des sélecteurs
+  de trafic locaux et distants fixes. Elle ne peut pas utiliser la configuration basée
+  sur des routes requise par la conception BGP proposée. L’équipe Azure doit choisir
+  un type de VPN interopérable.
+question: Que doit évaluer l’équipe en premier ?
+options:
+- id: a
+  text: Use a P2S gateway because it accepts any traffic selector
+- id: b
+  text: Use ExpressRoute private peering to carry the IPsec selectors
+- id: c
+  text: Keep route-based mode because all Azure VPN gateways require it
+- id: d
+  text: Check whether a supported policy-based gateway configuration meets the partner
+    requirement and its feature limits
+explanation:
+  correct: Le VPN basé sur des stratégies utilise des sélecteurs de trafic et peut
+    répondre à des cas d’interopérabilité contraints. Toutefois, les références SKU
+    et les fonctionnalités prises en charge sont plus limitées et doivent être vérifiées.
+  wrong:
+    a: P2S connecte des clients individuels et ne rend pas valides des sélecteurs
+      S2S arbitraires.
+    b: ExpressRoute est un autre service de connectivité et ne transporte pas la négociation
+      IPsec du partenaire décrite ici.
+    c: Azure prend en charge les configurations basées sur des stratégies dans des
+      scénarios limités. Le mode basé sur des routes est la conception courante, mais
+      pas la seule.

@@ -1,0 +1,44 @@
+id: cca-q-0017
+exam: cilium-cca
+objective_ids:
+- cilium-cca-network-policy-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A database pod in the payments namespace receives connections from a payment API in checkout. The policy
+  author wants to identify the protected pods and the permitted peer.
+question: Which selector identifies the local pods whose inbound traffic this namespaced policy evaluates?
+options:
+- id: a
+  text: toEndpoints under the egress rule
+- id: b
+  text: fromEndpoints under the ingress rule
+- id: c
+  text: endpointSelector in the policy specification
+- id: d
+  text: namespace labels on the source workload
+answer:
+- c
+explanation:
+  correct: endpointSelector selects the policy's local endpoints. For an ingress rule, fromEndpoints describes the
+    remote source peer.
+  wrong:
+    a: toEndpoints identifies destinations in an egress rule, not the selected ingress endpoints.
+    b: fromEndpoints identifies sources allowed by an ingress rule, not the local protected endpoints.
+    d: Namespace labels can help identify a peer, but they do not replace the policy's endpointSelector.
+sources:
+- url: https://docs.cilium.io/en/stable/security/policy/kubernetes/
+  title: Using Kubernetes Constructs In Policy (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - endpointSelector
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

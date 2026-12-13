@@ -1,0 +1,45 @@
+id: awsdop-q-0067
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A responder sees a rise in 5xx responses while EC2 CPU remains normal.
+question: Which next step best uses telemetry to narrow the affected workload?
+options:
+- id: a
+  text: Inspect application logs for the same time range and group failures by route or release
+- id: b
+  text: Replace the metric alarm with a CloudTrail dashboard
+- id: c
+  text: Increase the CPU alarm threshold until it matches the 5xx count
+- id: d
+  text: Close the incident because normal CPU excludes an application failure
+answer:
+- a
+explanation:
+  correct: Application log analysis can reveal which routes or releases produced failures. Normal CPU does not rule
+    out application, dependency, or routing problems. CloudTrail records API calls and changing an unrelated CPU
+    threshold does not explain the error spike.
+  wrong:
+    b: CloudTrail records AWS API calls. It does not group application failures by route or release.
+    c: Changing a CPU threshold does not measure or explain the observed HTTP 5xx responses.
+    d: Normal CPU does not exclude application, dependency, database, or routing failures, so it is not a basis
+      to close the incident.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - Dashboards offer a unified view of your resources and applications
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

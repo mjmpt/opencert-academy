@@ -1,0 +1,42 @@
+id: awsdeng-q-0043
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An S3 PutObject event never starts the Glue workflow, although the EventBridge rule pattern appears correct.
+question: Which prerequisite should the administrator verify for S3 data events?
+options:
+- id: a
+  text: That the bucket uses an S3 website endpoint
+- id: b
+  text: That every Glue job has a cron schedule
+- id: c
+  text: That CloudTrail data events for the bucket are logged and delivered to EventBridge
+- id: d
+  text: That the crawler has already created a table
+answer:
+- c
+explanation:
+  correct: The documented setup requires S3 data events to be logged to CloudTrail and EventBridge.
+  wrong:
+    a: Website hosting is unrelated to event delivery.
+    b: A job schedule is not needed for an event trigger.
+    d: Catalog creation is not a prerequisite for the event to reach the workflow.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/starting-workflow-eventbridge.html
+  title: Starting a workflow with an EventBridge event
+  checked: '2026-12-13'
+  expect:
+  - must ensure that events for the S3 bucket of interest are logged to AWS CloudTrail and EventBridge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

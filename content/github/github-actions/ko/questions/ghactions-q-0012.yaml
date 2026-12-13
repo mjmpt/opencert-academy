@@ -1,0 +1,20 @@
+id: ghactions-q-0012
+exam: github-actions
+lang: ko
+scenario: Windows PowerShell 실행기 단계에서 `env` 아래에 선언된 변수를 `$RELEASE_TAG`로 읽으려 하지만 값이 비어 있습니다.
+question: 직접적인 수정 방법은 무엇인가요?
+options:
+- id: a
+  text: 모든 PowerShell 식에서 `${{ needs.build.outputs.RELEASE_TAG }}`를 사용합니다.
+- id: b
+  text: 모든 환경 변수가 숨겨지므로 값을 리포지토리 시크릿으로 변경합니다.
+- id: c
+  text: 변수를 `GITHUB_PATH`에 추가합니다.
+- id: d
+  text: '`$env:RELEASE_TAG`을 사용하여 프로세스 환경을 읽습니다.'
+explanation:
+  correct: PowerShell은 `$env:NAME`을 통해 프로세스 환경 변수에 접근합니다.
+  wrong:
+    a: 작업 출력은 생성 작업이 명시적으로 내보낸 경우에만 적절하며, 이 로컬 셸 읽기에는 식 구문이 필요하지 않습니다.
+    b: 일반 설정은 `env`에 저장되었다는 이유만으로 시크릿이 되지 않습니다. 시크릿은 민감한 자격 증명에 사용합니다.
+    c: '`GITHUB_PATH`는 실행 파일 검색 경로를 수정하며 환경 변수 값은 수정하지 않습니다.'

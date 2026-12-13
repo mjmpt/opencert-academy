@@ -1,0 +1,45 @@
+id: awsdop-q-0054
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application must process a scheduled burst immediately after a known start time. Its ordinary traffic
+  is unpredictable, and new EC2 instances need warmup.
+question: Which capacity plan handles the known burst while preserving response to unexpected traffic?
+options:
+- id: a
+  text: Use scheduled capacity ahead of the event and retain reactive scaling for unexpected demand
+- id: b
+  text: Use only a scale-in policy until the scheduled time
+- id: c
+  text: Disable health checks during the burst
+- id: d
+  text: Set the minimum capacity to zero and rely only on CPU after traffic arrives
+answer:
+- a
+explanation:
+  correct: Scheduled scaling can add capacity before the known start time to allow for warmup, while reactive scaling
+    can still handle unexpected demand.
+  wrong:
+    b: Scale-in reduces capacity and does not prepare for the scheduled burst.
+    c: Disabling health checks removes useful failure detection and does not provision capacity.
+    d: Starting from zero and waiting for CPU signals leaves the known burst waiting for instances to launch and
+      warm up.
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - predictable load changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

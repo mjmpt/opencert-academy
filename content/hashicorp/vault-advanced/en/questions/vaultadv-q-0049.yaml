@@ -1,0 +1,47 @@
+id: vaultadv-q-0049
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-5a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A security architect proposes a PKCS#11 HSM seal for an Enterprise Vault cluster to avoid manually entering
+  Shamir shares after routine restarts.
+question: What operational behavior does this design provide?
+options:
+- id: a
+  text: Vault uses recovery key shares as a replacement for the HSM during every restart
+- id: b
+  text: Vault stores plaintext application secrets in the HSM and skips its storage backend
+- id: c
+  text: Vault contacts the configured trusted HSM mechanism at startup to decrypt the stored root key
+- id: d
+  text: Vault automatically changes every DR secondary into a client-serving cluster
+answer:
+- c
+explanation:
+  correct: Auto-unseal delegates protection of the root key to the configured trusted device or service, which Vault
+    contacts at startup.
+  wrong:
+    a: Recovery keys authorize selected operations but cannot decrypt the root key or replace an unavailable auto-seal
+      mechanism.
+    b: The seal protects the key path used to decrypt Vault data; it does not replace the storage backend or imply
+      that application secrets are stored as plaintext in the HSM.
+    d: Auto-unseal has no effect on a DR cluster's replication role or promotion decision.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/seal
+  title: Seal and unseal
+  checked: '2026-12-13'
+  expect:
+  - At startup
+  - Vault connects to the trusted device or service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

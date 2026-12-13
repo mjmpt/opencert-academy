@@ -1,0 +1,43 @@
+id: awsdop-q-0046
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company requires recovery from an Availability Zone failure but has no business requirement for a Region
+  outage.
+question: Which initial design choice best matches the stated boundary?
+options:
+- id: a
+  text: Build active-active application and database writes across multiple Regions immediately
+- id: b
+  text: Deploy application capacity across multiple Availability Zones and use an appropriate RDS Multi-AZ deployment
+- id: c
+  text: Keep one application instance and reduce its health-check interval
+- id: d
+  text: Configure Route 53 failover between two hostnames in the same subnet
+answer:
+- b
+explanation:
+  correct: Multi-AZ compute and database resilience directly address the stated zonal failure boundary.
+  wrong:
+    a: Active-active cross-Region writes add complexity beyond the stated requirement.
+    c: A single instance remains a single point of failure regardless of health-check frequency.
+    d: Two hostnames in one subnet do not remove the zonal dependency.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - Configuring applications and related services to support multiple Availability Zones
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

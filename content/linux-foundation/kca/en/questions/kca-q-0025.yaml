@@ -1,0 +1,43 @@
+id: kca-q-0025
+exam: kca
+objective_ids:
+- kca-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A production cluster must continue processing admission requests during maintenance of one Kyverno Pod.
+  The current installation has one admission controller replica.
+question: Which change follows Kyverno's documented minimum for a highly available admission controller deployment?
+options:
+- id: a
+  text: Configure at least three admission controller replicas
+- id: b
+  text: Configure three reports controller replicas and retain one admission replica
+- id: c
+  text: Configure two admission controller replicas and disable leader election
+- id: d
+  text: Configure one admission replica with a larger memory request
+answer:
+- a
+explanation:
+  correct: Kyverno's HA documentation specifies a minimum supported count of three admission controller replicas.
+  wrong:
+    b: Reports replicas do not provide admission webhook capacity or availability.
+    c: The documented minimum is three, and admission's management functions use leader election.
+    d: More resources for one replica do not provide another replica when that Pod is unavailable.
+sources:
+- url: https://kyverno.io/docs/guides/high-availability/
+  title: High Availability
+  checked: '2026-12-13'
+  expect:
+  - minimum supported replica count
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

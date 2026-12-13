@@ -1,0 +1,20 @@
+id: ghf-q-0060
+exam: github-foundations
+lang: ko
+scenario: 다중 언어 저장소는 백엔드와 문서 작업을 위한 별도의 환경을 제공합니다. 기여자는 Codespace를 만들 때 적합한 설정을 선택해야 합니다.
+question: 저장소에서 구성을 어떻게 구성해야 합니까?
+options:
+- id: a
+  text: 저장소 루트에 devcontainer.json 파일을 여러 개 두고 병합되기를 기대합니다
+- id: b
+  text: 개인 dotfiles를 사용하여 각 공유 런타임을 선택합니다
+- id: c
+  text: 구성을 풀 리퀘스트 설명에만 저장합니다
+- id: d
+  text: 대체 구성을 `.devcontainer` 아래의 별도 하위 디렉터리에 둡니다
+explanation:
+  correct: 대체 구성은 `.devcontainer` 아래의 각 하위 디렉터리에 둘 수 있으므로 사용자가 하나를 선택할 수 있습니다.
+  wrong:
+    a: 루트에 여러 구성을 두는 것은 문서에 명시된 선택 구조가 아니며 구성은 병합되지 않습니다.
+    b: dotfiles는 개인 맞춤 설정이며 공유 프로젝트 환경 선택 사항이 아닙니다.
+    c: 풀 리퀘스트 설명은 Codespaces를 구성하지 않습니다.

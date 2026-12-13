@@ -1,0 +1,44 @@
+id: cgoa-q-0047
+exam: gitops-cgoa
+objective_ids:
+- gitops-cgoa-patterns-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team sends a small, defined portion of representative requests to a candidate service and compares error
+  rates before expanding exposure.
+question: Which pattern is the team using?
+options:
+- id: a
+  text: Canary deployment with monitored traffic exposure.
+- id: b
+  text: Blue-green deployment with an immediate full traffic switch.
+- id: c
+  text: Continuous integration with parallel unit tests.
+- id: d
+  text: Feature flag cleanup after a release.
+answer:
+- a
+explanation:
+  correct: A canary exposes a limited population to a candidate and uses observations to guide wider promotion or
+    halt.
+  wrong:
+    b: The scenario describes limited exposure, not an all-at-once switch between environments.
+    c: Unit tests do not describe routing live requests to a candidate.
+    d: Flag cleanup is lifecycle maintenance and does not describe the traffic strategy.
+sources:
+- url: https://fluxcd.io/flux/
+  title: Flux documentation
+  checked: '2026-12-13'
+  expect:
+  - Kustomize Controller
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CGOA outline checked 2026-12-13

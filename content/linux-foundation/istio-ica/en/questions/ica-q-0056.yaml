@@ -1,0 +1,45 @@
+id: ica-q-0056
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-security-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A validly signed token reaches a service, but a policy requiring the `operator` role returns 403. The
+  identity provider recently changed the role claim from a string to an array.
+question: What should the operator inspect first?
+options:
+- id: a
+  text: Disable authorization because a valid signature grants access automatically
+- id: b
+  text: Change PeerAuthentication to PERMISSIVE so the role claim can pass
+- id: c
+  text: Add the service account as a JWT issuer in RequestAuthentication
+- id: d
+  text: Inspect validated JWT claims and adjust the policy key and value match to the actual claim structure
+answer:
+- d
+explanation:
+  correct: The signature proves token validity, but the policy still must match the validated claim representation.
+    Inspect the proxy-visible claims and correct the condition.
+  wrong:
+    a: A valid JWT establishes trusted attributes but does not grant application permissions without authorization
+      rules.
+    b: Peer mTLS mode has no effect on JWT claim matching.
+    c: A workload service account is not an issuer and adding it would not fix the claim shape.
+sources:
+- url: https://istio.io/latest/docs/concepts/security/
+  title: Istio security documentation
+  checked: '2026-12-13'
+  expect:
+  - requestauthentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

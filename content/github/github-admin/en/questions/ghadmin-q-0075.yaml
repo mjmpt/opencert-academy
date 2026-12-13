@@ -1,0 +1,45 @@
+id: ghadmin-q-0075
+objective_ids:
+- gha-3.9
+type: single
+difficulty_target: hard
+scenario: An approved OAuth integration is being retired. The security owner has deleted its access token and assumes
+  the integration has left no organization-level artifacts.
+question: What should the owner verify before closing the retirement ticket?
+options:
+- id: a
+  text: That the OAuth App was converted into a GitHub App automatically.
+- id: b
+  text: That every user has changed their password.
+- id: c
+  text: That GitHub App installation tokens were revoked.
+- id: d
+  text: That any OAuth App webhooks created for repositories or the organization are reviewed and removed as needed.
+answer:
+- d
+explanation:
+  correct: Deleting an OAuth access token does not automatically disable OAuth App webhooks. The owner should review
+    those hooks and remove artifacts that are no longer required.
+  wrong:
+    a: OAuth Apps are not automatically converted to GitHub Apps when a token is deleted.
+    b: Changing all user passwords is not the documented cleanup for OAuth App webhooks.
+    c: Installation tokens belong to GitHub App installations, which is a different app model.
+sources:
+- url: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps
+  title: Differences between GitHub Apps and OAuth apps
+  checked: '2026-12-13'
+  expect:
+  - Webhooks are not automatically disabled if an OAuth app's access token is deleted
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

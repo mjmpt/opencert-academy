@@ -1,0 +1,24 @@
+id: lfcs-q-0089
+exam: lfcs
+lang: de
+scenario: Ein vorhandenes Konto `jpatel` gehört zu `deploy` und `monitoring`. Ein Änderungsauftrag fügt `backup-read`
+  hinzu und verlangt, dass beide bestehenden Mitgliedschaften erhalten bleiben.
+question: Welcher Aufruf von `usermod` hängt die angeforderte Gruppe an, ohne die bestehende Liste ergänzender Gruppen
+  zu ersetzen?
+options:
+- id: a
+  text: '`usermod -G backup-read jpatel`'
+- id: b
+  text: '`usermod -aG backup-read jpatel`'
+- id: c
+  text: '`usermod -g backup-read jpatel`'
+- id: d
+  text: '`useradd -G backup-read jpatel`'
+explanation:
+  correct: '`-aG` fügt den Benutzer der angegebenen ergänzenden Gruppe hinzu und behält die bestehenden ergänzenden
+    Mitgliedschaften bei.'
+  wrong:
+    a: '`-G` setzt ohne die Option zum Anhängen die Liste der ergänzenden Gruppen auf die angegebene Liste und entfernt
+      möglicherweise deploy und monitoring.'
+    c: '`-g` ändert die Primärgruppe. Dies ist nicht die angeforderte Änderung der ergänzenden Gruppenmitgliedschaft.'
+    d: '`useradd` erstellt ein neues Konto und ist nicht der Befehl zum Ändern einer bestehenden Anmeldung.'

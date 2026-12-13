@@ -1,0 +1,30 @@
+id: az700-q-0019
+exam: az-700
+lang: de
+scenario: Ein Unternehmen muss Mitarbeitern die Verbindung von verwalteten Windows-
+  und macOS-Laptops ermöglichen. Der Entwurf erfordert die Microsoft Entra-Anmeldung
+  einzelner Benutzer. Der Netzwerkengineer wählt einen P2S-Tunnel aus und bereitet
+  das Clientpaket vor.
+question: Welche Tunnel- und Clientkombination sollte anhand der Microsoft-Anforderungen
+  validiert werden?
+options:
+- id: a
+  text: OpenVPN mit dem unterstützten Azure VPN Client und einer Entra-Gatewaykonfiguration
+- id: b
+  text: SSTP mit dem integrierten macOS-Client und einem gemeinsamen vorinstallierten
+    Schlüssel
+- id: c
+  text: IKEv2 mit einer NSG-Regel, die Benutzer über Entra ID authentifiziert
+- id: d
+  text: Ein beliebiger Tunneltyp, da die Entra-Authentifizierung unabhängig von der
+    Gatewaykonfiguration ist
+explanation:
+  correct: Der dokumentierte Entra-P2S-Ablauf verwendet eine unterstützte OpenVPN-Konfiguration
+    und kompatible Azure-VPN-Clienteinstellungen. Das Team muss die aktuellen Client-
+    und Gatewayanforderungen prüfen.
+  wrong:
+    b: Die SSTP-Clientunterstützung ist plattformabhängig und ein gemeinsamer Schlüssel
+      ist keine Microsoft-Entra-Benutzerauthentifizierung.
+    c: Eine NSG filtert Netzwerkdatenverkehr. Sie authentifiziert keine P2S-Benutzer.
+    d: Die Kompatibilität der Tunnel-, Gateway-, Mandanten- und Clientkonfiguration
+      muss geprüft werden.

@@ -1,0 +1,44 @@
+id: cnpa-q-0073
+exam: cnpa
+objective_ids:
+- cnpa-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team installs Crossplane and its AWS S3 provider. A developer submits a Bucket custom resource,
+  but the cloud bucket does not yet appear.
+question: Which component is responsible for translating the Kubernetes resource into the external cloud operation?
+options:
+- id: a
+  text: The Kubernetes scheduler, which assigns Pods to nodes
+- id: b
+  text: The provider controller that watches and reconciles the managed resource
+- id: c
+  text: The API server, which directly calls the AWS service API
+- id: d
+  text: The kubelet on the node that runs the developer's terminal
+answer:
+- b
+explanation:
+  correct: Crossplane providers supply Kubernetes APIs and controller logic that connect managed resources to external
+    service APIs.
+  wrong:
+    a: The scheduler places Pods and does not provision this external bucket.
+    c: The API server validates and stores Kubernetes API objects; the provider performs the external integration.
+    d: The kubelet manages Pods on a node and is not the cloud provider controller.
+sources:
+- url: https://docs.crossplane.io/latest/packages/providers/
+  title: Providers
+  checked: '2026-12-13'
+  expect:
+  - Providers enable Crossplane to provision infrastructure on an external service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

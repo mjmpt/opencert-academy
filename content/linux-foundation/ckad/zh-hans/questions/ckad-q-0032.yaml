@@ -1,0 +1,20 @@
+id: ckad-q-0032
+exam: ckad
+lang: zh-hans
+scenario: 在一个多容器 Pod 中，怀疑 `worker` 容器触发了内存告警。操作员需要查看该 Pod 的容器级指标。
+question: 请补全 `kubectl top pod catalog-6d75c7d9d4-q7w5n -n shop ____`，填入用于显示 Pod 中每个容器指标的标志。
+options:
+- id: a
+  text: --containers
+- id: b
+  text: --sum
+- id: c
+  text: --no-headers
+- id: d
+  text: --use-protocol-buffers
+explanation:
+  correct: '`--containers` 标志会显示 Pod 内各容器的指标。'
+  wrong:
+    b: '`--sum` 会汇总报告的指标，而不是分别显示每个容器的数据。'
+    c: '`--no-headers` 会移除标题行，不会改变指标粒度。'
+    d: 此输出编码选项不会选择按容器显示指标。

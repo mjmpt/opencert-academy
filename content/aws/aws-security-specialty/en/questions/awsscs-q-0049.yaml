@@ -1,0 +1,50 @@
+id: awsscs-q-0049
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company has hundreds of project buckets and wants one workload role to
+  read objects only when the role's project tag matches the bucket's project tag.
+  The security team controls tag assignment and monitors tag changes.
+question: Which authorization approach best meets the requirement without creating
+  one role per project?
+options:
+- id: a
+  text: Grant s3:GetObject on every bucket to a shared role
+- id: b
+  text: Create a separate administrator role for each bucket
+- id: c
+  text: Use a policy condition comparing principal and resource project tags
+- id: d
+  text: Put the project name only in the role session name
+answer:
+- c
+explanation:
+  correct: ABAC can use trusted principal and resource attributes in conditions, scaling
+    access while requiring governance of the authorization tags.
+  wrong:
+    a: A blanket resource grant ignores project ownership and gives the shared role
+      broader access than requested.
+    b: Per-bucket administrator roles add excessive privilege and create needless
+      role proliferation.
+    d: A session name is not automatically a trusted authorization attribute matched
+      to a resource tag.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html
+  title: Control access to IAM resources using tags
+  checked: 2026-12-13
+  expect:
+  - control access based on tags
+  - aws:PrincipalTag
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

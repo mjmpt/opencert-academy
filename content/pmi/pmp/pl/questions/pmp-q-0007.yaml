@@ -1,0 +1,17 @@
+id: pmp-q-0007
+exam: pmp
+lang: pl
+scenario: "Wszyscy doskonale zgadzają się z wizją, która jest całkowicie błędna: zapotrzebowanie kliniki przesunęło się w stronę telemedycyny, ale każdy interesariusz nadal powtarza wizję umawiania wizyt stacjonarnych przyjętą na początku projektu."
+question: "Co powinien zrobić kierownik projektu?"
+options:
+  - { id: a, text: "Pozwolić, aby wspólne stanowisko stopniowo osłabło, i nieformalnie podążać za popytem" }
+  - { id: b, text: "Bronić wizji, ponieważ osiągnięto zgodność" }
+  - { id: c, text: "Utrzymać aktualność wizji, ponownie sprawdzając ją w kontekście zmienionego popytu, nawet jeśli chwilowo naruszy to zgodność" }
+  - { id: d, text: "Mierzyć wyniki telemedycyny za pomocą dotychczasowych wskaźników wizji" }
+explanation:
+  correct: "Utrzymywanie aktualności wizji jest wyraźnie wskazanym czynnikiem umożliwiającym. Zgodność wokół nieaktualnej wizji staje się obciążeniem, dlatego kierownik ponownie ocenia ją w kontekście obecnego popytu."
+  wrong:
+    a: "Nieformalny dryf całkowicie pozbawia zespół korzyści ze wspólnego kierunku."
+    b: "Bronienie nieaktualnej zgodności przywiązuje projekt do wczorajszego problemu."
+    d: "Stare wskaźniki błędnie pokazywałyby sukces telemedycyny jako porażkę."
+---

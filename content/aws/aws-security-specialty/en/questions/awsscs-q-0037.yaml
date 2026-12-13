@@ -1,0 +1,45 @@
+id: awsscs-q-0037
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A packet matches an ACL rule numbered 90 that allows its source and destination port. A later rule numbered
+  120 denies the same source range. Both rules apply to the subnet.
+question: How does the network ACL decide this packet?
+options:
+- id: a
+  text: Apply the allow because it is the first matching rule
+- id: b
+  text: Combine both rules and reject if any rule denies
+- id: c
+  text: Apply the deny because deny rules always override allows
+- id: d
+  text: Defer the decision to the security group
+answer:
+- a
+explanation:
+  correct: ACL rules are evaluated in ascending rule-number order, and evaluation stops at the first matching rule,
+    which is the allow at 90.
+  wrong:
+    b: ACL rules are not aggregated as a deny-wins policy; the first matching entry controls the result.
+    c: ACL evaluation is ordered. A later deny does not override an earlier matching allow.
+    d: A security group is another filtering layer, but it does not change the ACL's own ordered decision.
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: Control subnet traffic with network access control lists
+  checked: '2026-12-13'
+  expect:
+  - We evaluate the rules in order
+  - starting with the lowest numbered rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

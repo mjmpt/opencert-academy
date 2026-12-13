@@ -1,0 +1,20 @@
+id: ckad-q-0004
+exam: ckad
+lang: zh-hans
+scenario: 集群管理员需要在每个符合条件的工作节点上运行一个日志代理，包括以后新增的工作节点。
+question: 哪种控制器表达了这种期望状态？
+options:
+- id: a
+  text: 副本数等于当前节点数的 Deployment
+- id: b
+  text: 每小时安排创建一个 Pod 的 CronJob
+- id: c
+  text: 带有所需节点放置规则的 DaemonSet
+- id: d
+  text: 并行度设置为当前工作节点数的 Job
+explanation:
+  correct: DaemonSet 会在符合其放置要求的节点上维护 Pod。
+  wrong:
+    a: Deployment 的副本数不会自动跟踪节点数量。
+    b: CronJob 会创建按计划运行的工作负载。
+    d: Job 用于执行有限的工作。

@@ -1,0 +1,42 @@
+id: gdp-q-0043
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A regional retailer needs one daily GoogleSQL aggregation with no external steps.
+question: What is the simplest managed schedule?
+options:
+- id: a
+  text: Create a Managed Airflow environment for the single statement.
+- id: b
+  text: Create a BigQuery scheduled query for the statement.
+- id: c
+  text: Create an Eventarc trigger with a time filter.
+- id: d
+  text: Publish a Pub/Sub message and require a subscriber to run SQL.
+answer:
+- b
+explanation:
+  correct: A scheduled query directly automates recurring GoogleSQL and is suited to a straightforward query.
+  wrong:
+    a: Managed Airflow adds a DAG service that this single query does not require.
+    c: Eventarc routes events; it is not the direct time scheduler for a standalone query.
+    d: Pub/Sub transports messages and does not itself execute a recurring BigQuery statement.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/orchestrate-workloads
+  title: the simplest form of workload scheduling is scheduling recurring queries directly in BigQuery
+  checked: '2026-12-13'
+  expect:
+  - Schedule workloads | BigQuery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,21 @@
+id: ghactions-q-0017
+exam: github-actions
+lang: ko
+scenario: 'Linux 및 Windows 빌드 매트릭스에는 컴파일러 값 `clang` 및 `msvc`이 있습니다. 새 include 항목에는 `os: macos-latest` 및 `compiler:
+  clang`이 지정되어 있으며, 이는 원래 OS 축 값과 충돌합니다.'
+question: 이 항목에 대해 include가 어떤 동작을 할 것으로 예상해야 하나요?
+options:
+- id: a
+  text: 모든 Linux 구성을 macOS로 대체하고 기존 컴파일러 값은 보존합니다.
+- id: b
+  text: include는 운영 체제를 추가할 수 없으므로 이 항목을 무시합니다.
+- id: c
+  text: 원래 축 값 중 하나를 덮어쓰지 않고는 병합할 수 없으므로 새로운 macOS 및 clang 구성을 추가합니다.
+- id: d
+  text: 이 항목을 Linux 및 Windows에 대한 exclude 규칙으로 변환합니다.
+explanation:
+  correct: 기존 매트릭스 값을 덮어쓰지 않고 원래 조합에 추가할 수 없는 include 객체는 추가 구성으로 생성됩니다.
+  wrong:
+    a: include는 원래 축을 전역적으로 대체하거나 일치하는 모든 작업을 다시 작성하지 않습니다.
+    b: include는 원래 축에 없는 값을 포함하여 매트릭스 구성을 추가할 수 있습니다.
+    d: 제외 항목은 exclude 아래에 선언하여 일치하는 구성을 제거합니다. 충돌이 발생해도 include의 역할은 달라지지 않습니다.

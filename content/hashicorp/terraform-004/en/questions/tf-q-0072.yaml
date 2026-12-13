@@ -1,0 +1,46 @@
+id: tf-q-0072
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-5b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A root module declares var.region. A child module also declares var.region
+  and requires the caller to choose a value.
+question: How does the child receive the root value?
+options:
+- id: a
+  text: Terraform inherits all root variables automatically
+- id: b
+  text: The module block passes region = var.region
+- id: c
+  text: The child reads root.var.region
+- id: d
+  text: The child declares an output named region
+answer:
+- b
+explanation:
+  correct: The caller passes an explicit module argument, which binds to the child
+    input variable of the same name.
+  wrong:
+    a: Child modules have separate scopes and do not automatically inherit caller
+      variables.
+    c: There is no root.var namespace reference for child configuration.
+    d: An output sends a value out of the child, not into it.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/values/variables
+  title: Use input variables to add module arguments
+  checked: '2026-12-12'
+  expect:
+  - input variables
+  - optional validation block
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

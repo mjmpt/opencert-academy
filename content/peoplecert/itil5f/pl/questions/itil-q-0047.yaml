@@ -1,0 +1,25 @@
+id: itil-q-0047
+exam: itil5f
+lang: pl
+scenario: Nowy analityk opisuje nadzór jako dział zatwierdzający zakupy. Właściciel
+  usługi wyjaśnia definicję podczas warsztatu.
+question: Która definicja jest poprawna?
+options:
+- id: a
+  text: Nadzór dotyczy wyłącznie dostawców
+- id: b
+  text: Nadzór jest działem zakupów
+- id: c
+  text: Nadzór oznacza mikrozarządzanie każdym zadaniem
+- id: d
+  text: Nadzór to sposób, w jaki organizacja ukierunkowuje i kontroluje działania,
+    określając polityki, zakresy odpowiedzialności i progi, w ramach których wykonuje
+    się pracę
+explanation:
+  correct: 'Nadzór ukierunkowuje i kontroluje: określa polityki, zakresy odpowiedzialności,
+    uprawnienia decyzyjne i progi eskalacji. Umożliwia pracę w wyznaczonych granicach,
+    zamiast wykonywać każde zadanie.'
+  wrong:
+    a: Nadzór obejmuje całą organizację i jej partnerów.
+    b: Zakupy są jednym z nadzorowanych działań, ale nie stanowią definicji nadzoru.
+    c: Kontrola przez wyjątki jest przeciwieństwem mikrozarządzania.

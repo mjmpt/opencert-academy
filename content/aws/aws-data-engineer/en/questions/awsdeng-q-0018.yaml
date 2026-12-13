@@ -1,0 +1,45 @@
+id: awsdeng-q-0018
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A function can enqueue work and then time out before returning success. A retried invocation may enqueue
+  the same object again.
+question: Which control best prevents duplicate downstream work?
+options:
+- id: a
+  text: Increase memory and assume retries can no longer happen.
+- id: b
+  text: Keep processed keys in a module-level Python set.
+- id: c
+  text: Catch the timeout and return a success response without recording work.
+- id: d
+  text: Store a durable idempotency key and make the enqueue or consumer operation conditional on that key.
+answer:
+- d
+explanation:
+  correct: A durable idempotency key lets the enqueue or consumer reject work already recorded, even when Lambda
+    retries after a timeout.
+  wrong:
+    a: More memory may reduce runtime but cannot prevent timeouts or retries.
+    b: A module-level set is lost on new execution environments and is not shared reliably across concurrent invocations.
+    c: Returning success without recording the work can silently lose it, and does not make an already-enqueued
+      item safe to repeat.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - retry behavior
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

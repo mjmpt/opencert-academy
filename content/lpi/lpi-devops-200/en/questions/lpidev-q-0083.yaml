@@ -1,0 +1,44 @@
+id: lpidev-q-0083
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A request crosses a web API and a catalog service. Both services emit spans, but the backend shows separate
+  traces because the catalog starts a new trace for every request.
+question: Which mechanism should the API and catalog use to preserve the request relationship?
+options:
+- id: a
+  text: A shared log file name containing the deployment timestamp
+- id: b
+  text: A Collector exporter configured to merge unrelated trace identifiers
+- id: c
+  text: A metric label containing each request's full URL
+- id: d
+  text: Context propagation carrying trace and parent span identifiers
+answer:
+- d
+explanation:
+  correct: Context propagation carries trace context across the service boundary so the receiving span can use the
+    remote span as its parent.
+  wrong:
+    a: A shared log destination does not establish parent-child relationships between spans.
+    b: Exporters deliver telemetry. They do not merge unrelated trace identities to repair missing propagation.
+    c: A metric label does not propagate tracing context and a full URL can create high cardinality.
+sources:
+- url: https://opentelemetry.io/docs/concepts/context-propagation/
+  title: Context propagation (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Service B uses these values to create a new span that belongs to the same trace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

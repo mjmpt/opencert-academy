@@ -1,0 +1,44 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0071
+objective_ids:
+- ghf-5.3
+difficulty_target: medium
+scenario: A pull request has two reviewers, but no one is coordinating its remaining implementation work. The project
+  lead wants the person responsible for that work to be visible.
+question: Which action best records that responsibility?
+options:
+- id: a
+  text: Add the coordinator as an assignee on the pull request
+- id: b
+  text: Add the pull request to a milestone without assigning anyone
+- id: c
+  text: Add a label that contains the coordinator’s username
+- id: d
+  text: Create a saved reply naming the coordinator
+answer:
+- a
+explanation:
+  correct: Assignees clarify who is working on an issue or pull request, making the coordinator visible as an owner.
+  wrong:
+    b: A milestone groups work toward a repository goal but does not identify the person coordinating the work.
+    c: A label classifies the item and is not the supported ownership record.
+    d: A saved reply is comment text and does not record assignment.
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users
+  title: Assigning issues and pull requests to other GitHub users
+  checked: '2026-12-13'
+  expect:
+  - Assignees clarify who is working
+  - assign the issue or pull request

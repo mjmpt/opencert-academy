@@ -1,0 +1,47 @@
+id: az700-q-0028
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization wants traffic between its two on-premises sites to use the
+  Microsoft network.
+question: Select TWO items the design team should identify before implementation?
+options:
+- id: a
+  text: Enable Global Reach on eligible ExpressRoute circuits
+- id: b
+  text: Configure Azure private peering for the site-to-site path
+- id: c
+  text: Confirm each circuit and location supports the intended connectivity
+- id: d
+  text: Deploy FastPath on both customer edge routers
+answer:
+- a
+- c
+explanation:
+  correct: Global Reach connects on-premises sites through their ExpressRoute circuits.
+    The design must confirm the relevant circuit and location support the selected
+    connectivity.
+  wrong:
+    b: Private peering connects Azure VNets to on-premises routes through a gateway.
+      It is not the feature that links customer sites.
+    d: FastPath is not deployed on customer edge routers and does not join customer
+      sites.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Microsoft Learn documentation
+  checked: '2026-12-12'
+  expect:
+  - you can exchange data across your on-premises sites
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

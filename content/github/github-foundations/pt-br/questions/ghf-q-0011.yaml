@@ -1,0 +1,22 @@
+id: ghf-q-0011
+exam: github-foundations
+lang: pt-br
+scenario: Seis unidades de negócios já têm organizações no GitHub, e a liderança quer uma única visão administrativa
+  para todas elas.
+question: Que tipo de conta fornece o escopo administrativo entre organizações solicitado?
+options:
+- id: a
+  text: Uma conta pessoal Pro
+- id: b
+  text: Uma equipe de organização
+- id: c
+  text: Uma conta de usuário gerenciado
+- id: d
+  text: Uma conta corporativa
+explanation:
+  correct: As contas corporativas fornecem um ponto central para gerenciar várias organizações, incluindo políticas
+    e faturamento.
+  wrong:
+    a: Um plano pessoal é um nível de conta individual, não a camada de controle para várias organizações.
+    b: As equipes agrupam membros dentro de uma organização e não governam centralmente várias organizações.
+    c: Um usuário gerenciado é um tipo de identidade de usuário, não uma camada administrativa central.

@@ -1,0 +1,44 @@
+id: kca-q-0070
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer is writing a current ValidatingPolicy for Deployments and needs a condition in the
+  language documented for current policy APIs.
+question: Which expression language should be used?
+options:
+- id: a
+  text: JMESPath in double-brace variable substitution
+- id: b
+  text: A regular expression as the entire policy document
+- id: c
+  text: A shell command embedded in the manifest
+- id: d
+  text: Common Expression Language in the validation expression
+answer:
+- d
+explanation:
+  correct: Current ValidatingPolicy uses CEL expressions for validation.
+  wrong:
+    a: Double-brace JMESPath substitution is used by legacy policy syntax, not as the validation language for current
+      ValidatingPolicy.
+    b: A regular expression can validate a value, but cannot serve as the policy document’s expression language.
+    c: Shell commands are not a supported policy expression language.
+sources:
+- url: https://kyverno.io/docs/policy-types/overview/
+  title: Policy Types Overview
+  checked: '2026-12-13'
+  expect:
+  - Common Expression Language (CEL)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

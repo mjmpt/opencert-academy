@@ -1,0 +1,17 @@
+id: pmp-q-0005
+exam: pmp
+lang: pl
+scenario: "Przed zatwierdzeniem spornej zmiany projektu kierownik chce mieć dowód, że wizja jest rzeczywiście wspólna."
+question: "Który dowód jest najmocniejszy?"
+options:
+  - { id: a, text: "Kluczowi interesariusze niezależnie od siebie przedstawiają tę samą wizję i uzasadniają nią tę samą decyzję" }
+  - { id: b, text: "Sponsor zatwierdził budżet" }
+  - { id: c, text: "Wizja jest opublikowana w witrynie projektu" }
+  - { id: d, text: "Wizja została zapisana w karcie projektu" }
+explanation:
+  correct: "Wspólna wizja oznacza, że interesariusze potrafią ją przedstawić i konsekwentnie stosować. Dowodem jest niezależne, spójne wykorzystywanie jej w praktyce."
+  wrong:
+    b: "Zatwierdzenie finansowania rozstrzyga kwestie budżetowe, a nie znaczenie wizji."
+    c: "Publikacja oznacza rozpowszechnienie informacji, a nie wspólne zrozumienie."
+    d: "Karta projektu dokumentuje zamiar, ale nie dowodzi, że wizja jest wspólna."
+---

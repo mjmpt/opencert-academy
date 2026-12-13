@@ -1,0 +1,45 @@
+id: tfadv-q-0068
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-5d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team sees a provider bug report after changing a version constraint. The lock file still contains the
+  previously selected provider, and the team wants to test a newer compatible release.
+question: Which command intentionally reselects the newest provider version allowed by the constraints?
+options:
+- id: a
+  text: terraform validate -upgrade
+- id: b
+  text: terraform init -upgrade
+- id: c
+  text: terraform plan -refresh=false
+- id: d
+  text: terraform providers lock -force
+answer:
+- b
+explanation:
+  correct: The init upgrade option disregards existing provider selections and selects the newest versions that
+    satisfy the configured constraints.
+  wrong:
+    a: Validate checks configuration and has no provider-selection upgrade option.
+    c: Plan refresh behavior does not update dependency selections.
+    d: The providers lock command updates checksum information and does not use this option to reselect versions.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/files/dependency-lock
+  title: Dependency Lock File
+  checked: '2026-12-13'
+  expect:
+  - override that behavior by adding the -upgrade option
+  - newest available version matching the version constraint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: ghf-q-0070
+exam: github-foundations
+lang: es
+scenario: Un mantenedor pide repetidamente a quienes reportan nuevas incidencias de accesibilidad la URL de la página
+  afectada y los pasos para reproducir el problema. Cada respuesta aún requiere una breve revisión antes de publicarse.
+question: ¿Qué función reduce mejor la escritura repetitiva y conserva esa revisión?
+options:
+- id: a
+  text: Una persona asignada automáticamente a cada incidencia nueva
+- id: b
+  text: Una respuesta guardada que el mantenedor selecciona y edita antes de publicarla
+- id: c
+  text: Un hito que contiene todos los informes de accesibilidad
+- id: d
+  text: Una vista del proyecto agrupada por repositorio
+explanation:
+  correct: Una respuesta guardada proporciona texto de comentario reutilizable que puede editarse antes de publicarlo
+    en una incidencia específica.
+  wrong:
+    a: Una persona asignada registra quién es responsable, en lugar de proporcionar texto de comunicación reutilizable.
+    c: Un hito agrupa incidencias y solicitudes de extracción, pero no proporciona una plantilla de respuesta.
+    d: Una vista del proyecto cambia la forma en que se presentan los elementos y no prepara un comentario.

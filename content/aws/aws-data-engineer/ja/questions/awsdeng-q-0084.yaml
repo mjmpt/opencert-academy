@@ -1,0 +1,20 @@
+id: awsdeng-q-0084
+exam: aws-data-engineer
+lang: ja
+scenario: 財務アナリストがQuery Editor v2で100行を確認し、ソーステーブルには100レコードしかないと思い込みました。
+question: アナリストは何を確認すべきですか？
+options:
+- id: a
+  text: クエリがノートブックとして保存されているかどうか
+- id: b
+  text: Glueジョブにクローラーのトリガーがあるかどうか
+- id: c
+  text: エディタの表示制限が有効かどうか、およびSQL自体で行数が制限されているかどうか
+- id: d
+  text: データベースでS3の結果バケットを使用しているかどうか
+explanation:
+  correct: Query Editor v2では結果に対してデフォルトでLimit 100が設定されます。一方、SQLのLIMITは別個のクエリ指定です。
+  wrong:
+    a: 保存済みクエリの形式ではテーブルのレコード数は確定しません。
+    b: Glueのトリガー設定は、表示されるウェアハウスの行数を決定しません。
+    d: Redshiftのクエリ結果はAthenaのS3結果バケットでは設定されません。

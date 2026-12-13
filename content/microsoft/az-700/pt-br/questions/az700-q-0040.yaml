@@ -1,0 +1,23 @@
+id: az700-q-0040
+exam: az-700
+lang: pt-br
+scenario: Um cliente legado solicita `/old/catalog?region=eu`. O back-end espera `/catalog?region=eu`, enquanto
+  o navegador deve continuar exibindo o endereço original.
+question: Qual ação do Application Gateway atende a esse requisito?
+options:
+- id: a
+  text: Redirecionar o cliente para a nova URL e encerrar a solicitação atual
+- id: b
+  text: Aplicar uma regravação de URL que altere o caminho e preserve a cadeia de consulta
+- id: c
+  text: Alterar o certificado do listener para o certificado do back-end
+- id: d
+  text: Adicionar o novo caminho como alias DNS para o back-end
+explanation:
+  correct: Uma regravação de URL altera a solicitação encaminhada pelo gateway enquanto preserva a URL visível para
+    o cliente. A cadeia de consulta pode ser mantida.
+  wrong:
+    a: Um redirecionamento solicita que o cliente faça uma nova requisição e altera o destino de navegação visível
+      para ele.
+    c: A seleção de certificados protege o TLS e não altera o conteúdo da URL da solicitação.
+    d: Aliases DNS resolvem nomes para endpoints e não transformam caminhos de URL HTTP.

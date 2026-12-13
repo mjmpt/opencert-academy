@@ -1,0 +1,20 @@
+id: kcn-q-0064
+exam: kcna
+lang: zh-hans
+scenario: 一名平台工程师看到某项目从孵化阶段晋升为毕业阶段，便认为大学现在拥有了支持合同。正确的理解是什么？
+question: 项目阶段说明了什么？
+options:
+- id: a
+  text: The project stage creates a guaranteed response time for every deployment.
+- id: b
+  text: The project stage proves the university configuration is secure.
+- id: c
+  text: The project stage fixes the version that every downstream distribution must use.
+- id: d
+  text: The project stage is a maturity signal; support terms must be checked separately.
+explanation:
+  correct: CNCF 阶段依据其流程传达项目成熟度，但不会因此产生针对特定组织的商业支持协议。
+  wrong:
+    a: 成熟度阶段不是响应时间承诺。
+    b: 安全性仍取决于配置、部署和维护。
+    c: 下游发行版会依据各自的策略选择并维护版本。

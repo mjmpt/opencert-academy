@@ -1,0 +1,44 @@
+id: ghadmin-q-0111
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An administrator sees no activity for a repository during the selected period. The repository is active
+  but releases monthly.
+question: What should the administrator do before marking the team as a non-adopter?
+options:
+- id: a
+  text: Compare the repository with weekly release projects and escalate the gap.
+- id: b
+  text: Check the repository purpose and release cadence, then choose a comparable period.
+- id: c
+  text: Use the latest daily point because it is more current.
+- id: d
+  text: Count all open pull requests as Actions usage.
+answer:
+- b
+explanation:
+  correct: A monthly release cadence can explain a quiet 30-day slice depending on timing. Interpret the signal
+    with repository context and a comparable window.
+  wrong:
+    a: Weekly projects are not a like-for-like comparison.
+    c: A current point does not resolve the cadence mismatch.
+    d: Pull request counts are not Actions usage minutes.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/administer/view-metrics
+  title: Viewing GitHub Actions metrics
+  checked: '2026-12-13'
+  expect:
+  - Current week (Mon-Sun)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

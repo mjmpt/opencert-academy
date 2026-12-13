@@ -1,0 +1,20 @@
+id: awsdop-q-0103
+exam: aws-devops-pro
+lang: ja
+scenario: Config ルールにより、複数の Secrets Manager シークレットに必要なローテーション設定がないと報告されました。運用責任者は、このルールが自動的にローテーションを行うと思い込んでいます。
+question: 検出とローテーションの両方の要件を満たすには、チームは何を設定すべきですか？
+options:
+- id: a
+  text: Config ルールをローテーションエンジンとして使用し、シークレット所有者をプロセスから外します。
+- id: b
+  text: 対応するシークレットタイプについて Secrets Manager のローテーションを設定し、コンプライアンス検出のために Config による評価を継続します。
+- id: c
+  text: Secrets Manager を、キーを AWS Config がローテーションする IAM ユーザーに置き換えます。
+- id: d
+  text: 次回の予定更新まで、各シークレット値に対して Object Lock の法的保留を設定します。
+explanation:
+  correct: 対応するシークレットタイプのローテーションは Secrets Manager が実行し、ローテーション設定がポリシーを満たしているかどうかは Config が引き続き検出します。
+  wrong:
+    a: Config ルールはコンプライアンスを評価します。シークレットのローテーションは実行しません。
+    c: 管理対象のシークレットを IAM ユーザーキーに置き換えてもローテーション要件を満たせず、Config はそれらのキーをローテーションしません。
+    d: S3 Object Lock の法的保留は、シークレットのローテーションや Secrets Manager の値には適用されません。

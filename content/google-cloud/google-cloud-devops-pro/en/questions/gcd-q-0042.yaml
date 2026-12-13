@@ -1,0 +1,45 @@
+id: gcd-q-0042
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A GKE Deployment has rising request latency and moderate CPU, while a custom application metric shows
+  request concurrency above its tested target. The cluster has schedulable room.
+question: Which scaling signal best matches this evidence?
+options:
+- id: a
+  text: Scale node pools from the application latency metric.
+- id: b
+  text: Configure HPA to use the custom concurrency metric for Deployment replicas.
+- id: c
+  text: Set a fixed replica count and disable workload scaling.
+- id: d
+  text: Use a node autoscaler to change the number of Pods directly.
+answer:
+- b
+explanation:
+  correct: The custom concurrency metric directly shows Pods exceeding their tested request target, so HPA can scale
+    Deployment replicas against that workload signal.
+  wrong:
+    a: Node pool scaling adds or removes nodes based on schedulable capacity, not application latency as a direct
+      replica signal.
+    c: A fixed replica count prevents the workload from responding to the observed concurrency increase.
+    d: Node autoscaling adjusts node capacity; it does not directly create or manage Deployment Pods.
+sources:
+- url: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - Horizontal Pod autoscaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

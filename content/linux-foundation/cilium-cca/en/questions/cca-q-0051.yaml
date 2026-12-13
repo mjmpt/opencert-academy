@@ -1,0 +1,45 @@
+id: cca-q-0051
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-cluster-mesh-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two clusters use native routing, but their pods cannot reach remote pod addresses although node IPs can
+  communicate.
+question: Which prerequisite should the operator verify first?
+options:
+- id: a
+  text: Enable a single shared Kubernetes API server so both clusters use one control plane.
+- id: b
+  text: Native routing requires a CIDR covering pod ranges across clusters and pod-to-pod IP connectivity between
+    clusters.
+- id: c
+  text: Expose every workload through a public load balancer and rely on external DNS only.
+- id: d
+  text: Replace the Cilium datapath with a mandatory application proxy between every pod.
+answer:
+- b
+explanation:
+  correct: Native routing requires compatible pod CIDR coverage across clusters and pod-to-pod IP reachability,
+    beyond node-to-node communication.
+  wrong:
+    a: Cluster Mesh does not require a shared Kubernetes API server for native routing.
+    c: Public load balancers and DNS do not establish native routes to remote pod addresses.
+    d: Native routing uses the Cilium datapath rather than a mandatory proxy between pods.
+sources:
+- url: https://docs.cilium.io/en/stable/network/clustermesh/intro/
+  title: Multi-Cluster (Cluster Mesh), Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - single trust domain
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

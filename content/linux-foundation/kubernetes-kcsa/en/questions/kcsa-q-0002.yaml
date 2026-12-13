@@ -1,0 +1,49 @@
+id: kcsa-q-0002
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer updates a vulnerable request-parsing library and rebuilds the
+  service image. The cluster endpoint remains publicly reachable, and no network or
+  access policy changed.
+question: Which four Cs layer is the dependency update primarily intended to improve?
+options:
+- id: a
+  text: Cloud, because the image is stored by a cloud registry.
+- id: b
+  text: Code, because the vulnerable dependency is part of the application software.
+- id: c
+  text: Cluster, because the service runs in a Kubernetes namespace.
+- id: d
+  text: Container, because the rebuilt image is a container artifact.
+answer:
+- b
+explanation:
+  correct: The dependency is part of the application software, so updating and testing
+    it addresses the Code layer. The rebuilt artifact still needs container and cluster
+    controls.
+  wrong:
+    a: Registry hosting may involve cloud controls, but the remediation changes application
+      dependency code.
+    c: The cluster deployment is unchanged, so this action does not primarily address
+      cluster configuration.
+    d: The new image must be verified as an artifact, but the underlying vulnerability
+      is in the application dependency.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/
+  title: Security (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Concepts for keeping your cloud-native workload secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

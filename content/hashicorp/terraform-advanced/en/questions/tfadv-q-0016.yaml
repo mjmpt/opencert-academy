@@ -1,0 +1,48 @@
+id: tfadv-q-0016
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reusable network module receives an environment string from several application teams. One team submits
+  "prodution", and the module should stop before planning infrastructure changes with an actionable diagnostic.
+question: Where should the module author enforce the allowed environment values?
+options:
+- id: a
+  text: Add a validation block to the environment input variable.
+- id: b
+  text: Add a check block that tests the value after the run.
+- id: c
+  text: Add a postcondition to each network resource.
+- id: d
+  text: Add the value to the provider lock file.
+answer:
+- a
+explanation:
+  correct: A variable validation checks caller-supplied values and can stop the operation before planning proceeds.
+    Its error_message can list accepted names.
+  wrong:
+    b: A check is evaluated at the end of plan or apply and a failed assertion produces a warning while the operation
+      continues.
+    c: A resource postcondition checks a result of a resource. It is later than the module input boundary and duplicates
+      the rule across resources.
+    d: The dependency lock file records selected provider packages and checksums. It does not validate application
+      input values.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/block/variable
+  title: variable block reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - validation
+  - condition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

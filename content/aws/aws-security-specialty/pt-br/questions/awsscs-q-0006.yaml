@@ -1,0 +1,29 @@
+id: awsscs-q-0006
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa adiciona uma conta da AWS à sua organização e exige que a atividade de API chegue ao arquivo
+  central em todas as Regiões habilitadas. A equipe de segurança já opera a partir de uma conta de administrador
+  delegado.
+question: Qual projeto de registro atende melhor ao requisito?
+options:
+- id: a
+  text: Habilite filtros de métricas do CloudWatch na nova conta sem configurar um destino do CloudTrail.
+- id: b
+  text: Confie no Histórico de eventos da conta de gerenciamento, pois ele exibe todos os eventos das contas dos
+    membros.
+- id: c
+  text: Crie uma trilha independente de região única em cada conta de membro e peça a cada responsável para reter
+    seus próprios arquivos.
+- id: d
+  text: Crie uma trilha do CloudTrail multirregional para a organização e verifique as cópias nas contas dos membros
+    e a entrega ao destino.
+explanation:
+  correct: Uma trilha da organização pode abranger as contas de gerenciamento e dos membros, e a configuração multirregional
+    abrange as Regiões habilitadas. Ainda é necessário validar a entrega.
+  wrong:
+    a: Os filtros de métricas analisam dados de log depois que eles chegam ao CloudWatch Logs. Eles não criam o
+      caminho necessário de coleta e arquivamento do CloudTrail.
+    b: O Histórico de eventos da conta de gerenciamento não exibe o histórico das contas dos membros como uma visão
+      consolidada da organização.
+    c: Trilhas independentes multiplicam a configuração e, por si só, não fornecem o arquivo central solicitado.
+      Uma trilha de região única também não captura a atividade em outras regiões.

@@ -1,0 +1,24 @@
+id: az700-q-0045
+exam: az-700
+lang: it
+scenario: Un fornitore di software esegue il proprio servizio dietro un Azure Load Balancer e vuole consentire ai
+  clienti in VNet separate di connettersi privatamente senza peering tra VNet.
+question: Che cosa deve pubblicare il fornitore?
+options:
+- id: a
+  text: Una policy degli endpoint di servizio in ogni subnet dei clienti
+- id: b
+  text: Un prefisso IP pubblico da condividere con gli amministratori dei clienti
+- id: c
+  text: Un servizio Private Link associato allo Standard Load Balancer del fornitore
+- id: d
+  text: Una connessione del gateway VPN dalla VNet del fornitore a ogni VNet dei clienti
+explanation:
+  correct: Un servizio Private Link espone un servizio del provider dietro uno Standard Load Balancer ai consumer
+    tramite endpoint privati.
+  wrong:
+    a: Le policy degli endpoint di servizio controllano l’accesso ai servizi supportati e non pubblicano privatamente
+      l’applicazione del fornitore.
+    b: Un prefisso IP pubblico assegna indirizzi pubblici e non crea connettività privata per i consumer.
+    d: Le VPN per singolo cliente creano connessioni di rete ampie e non costituiscono il modello del servizio Private
+      Link.

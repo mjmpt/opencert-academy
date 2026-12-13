@@ -1,0 +1,45 @@
+id: pcdb-q-0065
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service owner asks whether the team can keep the old PostgreSQL source and immediately point users back
+  to it if the new Cloud SQL primary fails after accepting orders.
+question: Which planning issue must the team resolve before promising this fallback?
+options:
+- id: a
+  text: Whether the original source still has its former hostname.
+- id: b
+  text: Whether orders written only to the destination can be preserved or reconciled.
+- id: c
+  text: Whether the initial snapshot file can be copied into a project bucket.
+- id: d
+  text: Whether both databases can remain writable without a replication design.
+answer:
+- b
+explanation:
+  correct: Once the destination accepts writes, the old source may be stale. The team needs an explicit method to
+    preserve or reconcile those transactions.
+  wrong:
+    a: A hostname does not make the source current or recover transactions acknowledged by the destination.
+    c: A snapshot copy does not capture writes that occurred after that snapshot or after promotion.
+    d: Independent writable primaries can diverge; dual writing is not an automatic migration fallback.
+sources:
+- url: https://docs.cloud.google.com/database-migration/docs/overview
+  title: Database Migration Service overview
+  checked: '2026-12-13'
+  expect:
+  - doesn't support a dual-write scenario
+  - source and destination
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

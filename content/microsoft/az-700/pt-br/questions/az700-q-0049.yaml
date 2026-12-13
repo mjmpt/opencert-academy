@@ -1,0 +1,26 @@
+id: az700-q-0049
+exam: az-700
+lang: pt-br
+scenario: Uma sub-rede usa um ponto de extremidade de serviço Microsoft.Storage. O aplicativo precisa acessar duas
+  contas de armazenamento aprovadas e bloquear as demais.
+question: Qual controle deve restringir a sub-rede a essas contas específicas?
+options:
+- id: a
+  text: Adicionar um ponto de extremidade privado para cada conta e manter todo o tráfego direcionado ao nome de
+    host público.
+- id: b
+  text: Desabilitar o firewall do Armazenamento para que o ponto de extremidade de serviço possa rotear o tráfego.
+- id: c
+  text: Adicionar uma regra de NSG que permita a marca de serviço regional Storage.
+- id: d
+  text: Associar uma política de ponto de extremidade de serviço que liste os IDs de recurso das contas de Armazenamento
+    aprovadas.
+explanation:
+  correct: Uma política de ponto de extremidade de serviço pode restringir a saída da sub-rede a recursos específicos
+    do Azure Storage. Um ponto de extremidade de serviço, por si só, não define uma lista de permissões de contas.
+  wrong:
+    a: Os pontos de extremidade privados fornecem endereçamento privado, mas esta opção não cria a lista de permissões
+      solicitada pela política de ponto de extremidade de serviço.
+    b: Desabilitar o firewall remove um controle de destino em vez de restringir o acesso.
+    c: Uma marca de serviço regional identifica um intervalo amplo de endereços do serviço, em vez das duas contas
+      especificadas.

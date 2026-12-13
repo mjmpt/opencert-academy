@@ -1,0 +1,20 @@
+id: kcn-q-0010
+exam: kcna
+lang: ja
+scenario: エンジニアが production の Service を調べようとしていますが、現在の kubectl context が不明です。最初に実行する最も安全な command はどれですか？
+question: 確認前に有効な kubectl context を特定する読み取り専用 command はどれですか？
+options:
+- id: a
+  text: kubectl config current-context
+- id: b
+  text: kubectl delete namespace production
+- id: c
+  text: kubectl apply -f service.yaml
+- id: d
+  text: kubectl rollout restart deployment/api -n production
+explanation:
+  correct: current-context command は読み取り専用で、クラスターを操作する前に選択中の context を表示します。
+  wrong:
+    b: namespace の削除は破壊的な操作であり、対象の確認には適しません。
+    c: 対象を確認する前に manifest を適用すると、クラスターの状態が変更されます。
+    d: Deployment の再起動は workload の状態を変更するため、context の確認に使うべきではありません。

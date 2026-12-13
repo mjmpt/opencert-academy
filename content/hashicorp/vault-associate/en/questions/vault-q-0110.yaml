@@ -1,0 +1,44 @@
+id: vault-q-0110
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8d
+type: single
+difficulty_target: medium
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/replication/performance
+  title: Performance replication | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - Requests that write to replicated storage need the primary
+  - Changes reach secondaries asynchronously
+  - clients must authenticate again on the new primary
+origin: ai-draft
+lang: en
+scenario: An application writes a replicated secret through the primary cluster. Seconds later, a read routed to a performance secondary returns the previous value. The network link to the primary is healthy.
+question: Which explanation best fits the observed read?
+options:
+- id: a
+  text: Performance secondaries apply changes asynchronously, so a brief stale read can occur.
+- id: b
+  text: The secondary automatically rejects every read until a DR promotion occurs.
+- id: c
+  text: Vault uses synchronous replication but caches all reads for a fixed hour.
+- id: d
+  text: The write was stored only in the secondary because it was closer to the client.
+answer:
+- a
+explanation:
+  correct: Replication updates are asynchronous, so the secondary can briefly lag behind the primary.
+  wrong:
+    b: A performance secondary serves requests and does not require DR promotion for ordinary reads.
+    c: The documentation describes asynchronous replication, not this fixed cache behavior.
+    d: The primary is the system of record for replicated changes.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: kca-q-0069
+exam: kca
+objective_ids:
+- kca-5.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A developer labels one temporary Job with `cleanup.kyverno.io/ttl: 4h`. The operator needs to explain
+  when the relative countdown is measured from.'
+question: Which interpretation matches Kyverno's documented TTL label behavior?
+options:
+- id: a
+  text: The Job is removed only when a scheduled CleanupPolicy also matches it.
+- id: b
+  text: The Job is removed at 04:00 UTC on the next calendar day.
+- id: c
+  text: The Job is removed four hours after its namespace is created.
+- id: d
+  text: The Job is removed four hours after Kyverno observes the label.
+answer:
+- d
+explanation:
+  correct: A relative TTL duration is calculated from when Kyverno observes the label on the resource.
+  wrong:
+    a: TTL labels are a separate cleanup approach and do not require a CleanupPolicy match.
+    b: A duration is not interpreted as a clock time; absolute time uses an ISO 8601 value.
+    c: The documented reference point is Kyverno observing the label, not namespace creation.
+sources:
+- url: https://kyverno.io/docs/policy-types/cleanup-policy/
+  title: Cleanup Policy
+  checked: '2026-12-13'
+  expect:
+  - remaining time calculated from when the label was observed
+  - cleanup.kyverno.io/ttl
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

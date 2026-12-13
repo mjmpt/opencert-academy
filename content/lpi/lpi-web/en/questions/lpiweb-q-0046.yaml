@@ -1,0 +1,44 @@
+id: lpiweb-q-0046
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A deployment dashboard receives an environment label from a request object. It should select a staging
+  action for the exact label staging and a safe fallback for any unknown label.
+question: Which control structure directly compares one expression with several fixed labels?
+options:
+- id: a
+  text: A while loop with no condition update.
+- id: b
+  text: A for loop that increments the environment label.
+- id: c
+  text: A return statement placed outside any function.
+- id: d
+  text: A switch statement with case branches and a default branch.
+answer:
+- d
+explanation:
+  correct: A switch matches an expression against case labels and can use default for unmatched values.
+  wrong:
+    a: This loop risks running indefinitely and does not directly select among fixed labels.
+    b: A for loop repeats work and is not the appropriate label-selection structure.
+    c: Return is used within a function to provide a result, not to compare labels.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling
+  title: Control flow and error handling (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - A switch statement allows a program to evaluate an expression and attempt to match the expression's value to
+    a case label
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

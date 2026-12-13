@@ -1,0 +1,42 @@
+id: psmi-q-0064
+exam: psm-i
+objective_ids:
+- psmi-people-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A new team member does not understand the purpose of the Sprint Review and asks for an explanation.
+question: Which stance fits the immediate need?
+options:
+- id: a
+  text: Mentoring by sharing a personal story about a past review.
+- id: b
+  text: Coaching with only open questions until the member discovers the definition.
+- id: c
+  text: Teaching the event purpose, then inviting questions about its application.
+- id: d
+  text: Directing the member to observe silently for several Sprints.
+answer:
+- c
+explanation:
+  correct: Teaching supplies the requested definition, and questions can connect it to the member's context.
+  wrong:
+    a: A personal anecdote may illustrate experience but does not directly explain the event's purpose.
+    b: Open questions alone make the learner discover information they explicitly asked to have explained.
+    d: Silent observation delays a straightforward explanation and leaves the confusion unresolved.
+sources:
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Coaching, Mentoring and Teaching
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

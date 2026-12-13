@@ -1,0 +1,21 @@
+id: cks-q-0007
+exam: cks
+lang: ja
+scenario: クリニックは、名前空間 `records` の Ingress を通じて `records.example.org` を公開しています。証明書 Secret は名前空間 `default` にあり、ブラウザーにはコントローラーのフォールバック証明書が提示されます。チームは、Ingress
+  にホスト名の証明書を提示させる必要があります。
+question: Secret の参照に関する問題に直接対処する変更はどれですか？
+options:
+- id: a
+  text: Secret を default に残したまま、https という名前の 2 つ目の Service ポートを追加する。
+- id: b
+  text: TLS Secret を records に作成または同期し、Ingress から参照する。
+- id: c
+  text: バックエンド Pod の readiness probe を、ポート 443 の HTTPS を使うように変更する。
+- id: d
+  text: ホスト名を指定しないデフォルトルートを追加し、TLS 接続を受け取るようにする。
+explanation:
+  correct: Ingress が参照する Secret は、その Ingress と同じ名前空間で利用できる必要があります。そうすれば、コントローラーは一致するホスト用に構成された証明書を読み込めます。
+  wrong:
+    a: Service ポートを追加しても Secret は移動せず、Ingress の証明書参照も解決されません。
+    c: readiness probe は Pod の準備状態に影響しますが、クライアントに提示する証明書は選択しません。
+    d: ホスト名のないデフォルトルートでは、すべてのホスト名に有効な証明書を提供できません。

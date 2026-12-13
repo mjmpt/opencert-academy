@@ -1,0 +1,45 @@
+id: awsdop-q-0096
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A member account administrator attaches an IAM policy that allows an action. A security boundary omits
+  that action, and an SCP also omits it from its allowed set. The API request is denied.
+question: Which change would make the request available while preserving both guardrails?
+options:
+- id: a
+  text: Add the action to the SCP only, because an SCP grants it to member account roles.
+- id: b
+  text: Update the identity policy, boundary, and applicable SCP so each permits the required action.
+- id: c
+  text: Remove the permissions boundary, because the identity policy already contains an allow.
+- id: d
+  text: Add the action to a bucket policy, even though the denied request is unrelated to S3.
+answer:
+- b
+explanation:
+  correct: The action must be allowed by the identity policy and not blocked by the permissions boundary or SCP
+    for the request to succeed.
+  wrong:
+    a: An SCP only sets the maximum available permissions; it does not grant an action to a role.
+    c: Removing the boundary does not fix the SCP omission, and dropping a guardrail is unnecessary.
+    d: A bucket policy applies to S3 access and cannot authorize an unrelated API request.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: '2026-12-13'
+  expect:
+  - defines the maximum permissions that the identity-based policies can grant
+  - An explicit deny in any of these policies overrides the allow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

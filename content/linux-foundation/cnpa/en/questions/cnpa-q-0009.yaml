@@ -1,0 +1,45 @@
+id: cnpa-q-0009
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A product team deploys the same service image to test and production. The teams want production to use
+  a distinct database endpoint while preserving evidence that the tested artifact is the one promoted.
+question: Which approach best meets both requirements?
+options:
+- id: a
+  text: Rebuild the image for production and copy the test namespace configuration.
+- id: b
+  text: Copy the running test Pod into production and change its namespace label.
+- id: c
+  text: Promote the same immutable image and provide production-specific configuration.
+- id: d
+  text: Use the production database endpoint as a default in every environment.
+answer:
+- c
+explanation:
+  correct: Promoting the same immutable artifact keeps test evidence tied to the production candidate, while environment-specific
+    configuration selects the correct dependency.
+  wrong:
+    a: Rebuilding creates a different artifact, so the test evidence does not establish what is running in production.
+    b: A running Pod is not a suitable promotion artifact and changing a label does not recreate environment configuration
+      or controls.
+    d: A shared default can direct non-production workloads to production data and weakens separation.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/
+  title: Workloads (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - A workload is an application running on Kubernetes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

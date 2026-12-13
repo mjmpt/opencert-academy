@@ -1,0 +1,20 @@
+id: lfcs-q-0047
+exam: lfcs
+lang: zh-hans
+scenario: 两台应用服务器的处理能力相近，请求耗时各不相同。运维人员希望新请求优先发送到活动连接较少的服务器。
+question: 哪种 nginx HTTP 负载均衡方法最符合这一要求？
+options:
+- id: a
+  text: IP hash，根据客户端地址映射到选定的服务器。
+- id: b
+  text: 最少连接，优先选择活动连接较少的服务器。
+- id: c
+  text: 轮询，依次分配请求而不考虑连接数。
+- id: d
+  text: 静态路由，根据目标前缀选择 IP 下一跳。
+explanation:
+  correct: nginx 的最少连接选择会考虑活动连接数，适用于请求耗时各不相同的情况。
+  wrong:
+    a: IP hash 旨在实现基于地址的会话保持，不会根据活动连接数进行选择。
+    c: 轮询会按顺序分配请求，不会考虑后端当前的连接负载。
+    d: 静态路由控制第 3 层的数据包路径，不是 HTTP upstream 负载均衡方法。

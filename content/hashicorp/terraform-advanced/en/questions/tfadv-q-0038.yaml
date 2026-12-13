@@ -1,0 +1,46 @@
+id: tfadv-q-0038
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-3b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company changes a root module from local state to a new remote backend. The existing local state contains
+  the resource mappings that the team must preserve.
+question: Which initialization action should the operator choose to copy the existing state into the configured
+  backend?
+options:
+- id: a
+  text: Run `terraform init -reconfigure` to copy the state automatically.
+- id: b
+  text: Run `terraform refresh` to transfer the state object.
+- id: c
+  text: Run `terraform init -upgrade` to move state with provider selections.
+- id: d
+  text: Run `terraform init -migrate-state` after confirming the source and destination.
+answer:
+- d
+explanation:
+  correct: '`-migrate-state` is the initialization choice for moving existing state to a newly configured backend.
+    The operator should confirm the destination and preserve a backup first.'
+  wrong:
+    a: '`-reconfigure` connects the working directory to the new backend settings without migrating the prior state.'
+    b: Refresh is not the backend migration operation. It cannot transfer the existing state history to the destination.
+    c: '`-upgrade` concerns module and provider installation. It does not migrate backend state.'
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/init
+  title: terraform init command reference
+  checked: '2026-12-13'
+  expect:
+  - Either -reconfigure or -migrate-state must be supplied
+  - Backend Initialization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,51 @@
+id: awsscs-q-0065
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a key migration, a team changes a secret from an old customer managed KMS key to a new one. The
+  security plan calls for the current secret version to be decryptable only through the new key.
+question: Which action aligns with the documented version behavior?
+options:
+- id: a
+  text: Create a new secret version with the new key, then verify retrieval and plan old-key retention.
+- id: b
+  text: Change the key association and assume every retained version now requires only the new key.
+- id: c
+  text: Delete the old key before changing the secret's associated key.
+- id: d
+  text: Remove all KMS permissions and rely on the secret resource policy to decrypt the value.
+answer:
+- a
+explanation:
+  correct: AWS documents creating a new secret version with the new key when the goal is for the current version
+    to require that key. The old key should remain available until retention and rollback needs are addressed.
+  wrong:
+    b: Reassociation can re-encrypt current and staged versions while existing versions may remain usable with the
+      prior key; it does not establish the stated exclusive behavior by itself.
+    c: Deleting the old key first can prevent Secrets Manager from decrypting existing versions for migration.
+    d: Secrets Manager uses KMS to decrypt the encrypted data key, so removing all KMS authorization prevents plaintext
+      retrieval.
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_update-encryption-key.html
+  title: Change the encryption key for a Secrets Manager secret
+  checked: '2026-12-13'
+  expect:
+  - access the secret from another account
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+  title: Secret encryption and decryption in AWS Secrets Manager
+  checked: '2026-12-13'
+  expect:
+  - Secrets Manager re-encrypts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

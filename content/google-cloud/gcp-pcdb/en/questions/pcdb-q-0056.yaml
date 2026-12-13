@@ -1,0 +1,44 @@
+id: pcdb-q-0056
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Cloud SQL maintenance event was canceled while a nightly export was running. The export workflow needs
+  to avoid recurring conflicts.
+question: What should the database team change in its operations plan?
+options:
+- id: a
+  text: Increase the export frequency so each run finishes faster
+- id: b
+  text: Route the export to a different database user
+- id: c
+  text: Remove the maintenance window so the update has no schedule
+- id: d
+  text: Coordinate export scheduling with the maintenance window and verify event outcomes
+answer:
+- d
+explanation:
+  correct: Google documents that an ongoing instance operation such as an export can cancel scheduled maintenance,
+    so the workflows need coordination and outcome checks.
+  wrong:
+    a: More frequent exports can create more overlapping operations and do not resolve the scheduling conflict.
+    b: The database user does not change whether a Cloud SQL instance operation is in progress.
+    c: Removing the window does not prevent an export from conflicting with an update.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/maintenance
+  title: Maintenance updates on Cloud SQL instances (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - maintenance is canceled if an instance operation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

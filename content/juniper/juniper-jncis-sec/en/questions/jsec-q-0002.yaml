@@ -1,0 +1,45 @@
+id: jsec-q-0002
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-idp-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator reads an IDP rule that specifies a particular application instead of the default application
+  behavior. The administrator expected AppID to classify any matching session dynamically.
+question: What behavior should the administrator account for?
+options:
+- id: a
+  text: The rule automatically expands to every application in the installed signature package.
+- id: b
+  text: The rule changes the security policy to permit the application's traffic.
+- id: c
+  text: The rule uses its configured application type, and AppID is disabled for that rule.
+- id: d
+  text: The rule ignores its attack objects and inspects only packet headers.
+answer:
+- c
+explanation:
+  correct: Juniper documents that specifying an application instead of default disables AppID for that rule and
+    matches traffic with the specified application type.
+  wrong:
+    a: A specific application value does not expand the rule to every application in the signature package.
+    b: IDP application matching does not itself change the security policy's allow or deny action.
+    d: The documented effect concerns application identification and matching. It does not remove all configured
+      attack-object inspection.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/idp-policy/topics/topic-map/security-idp-application-identification.html
+  title: Application Identification (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - application instead of default
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+id: ghadmin-q-0007
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A managed user exists and authenticates successfully but is absent from the platform team.
+question: What should be checked first?
+options:
+- id: a
+  text: Check IdP group membership and the group-to-GitHub-team connection.
+- id: b
+  text: Re-run SAML configuration because team membership is part of authentication.
+- id: c
+  text: Create a second GitHub account using the same email address.
+- id: d
+  text: Disable SCIM and add the user to all repositories directly.
+answer:
+- a
+explanation:
+  correct: An existing account and successful login shift investigation to group membership and mapping.
+  wrong:
+    b: SAML authentication and team authorization are separate.
+    c: A duplicate identity can create confusion and does not fix team synchronization.
+    d: Disabling provisioning and broad direct grants bypass the intended access model.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/provisioning-user-accounts-with-scim/managing-team-memberships-with-identity-provider-groups
+  title: Managing team memberships with identity provider groups (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - a daily reconciliation job to synchronize team membership
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

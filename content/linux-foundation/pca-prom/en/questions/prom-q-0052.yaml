@@ -1,0 +1,45 @@
+id: prom-q-0052
+exam: pca-prom
+objective_ids:
+- pca-prom-promql-timestamps
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During an incident, an operator needs the age in seconds of each currently selected node memory sample.
+question: Which expression answers that question?
+options:
+- id: a
+  text: timestamp(node_memory_MemAvailable_bytes)-time()
+- id: b
+  text: time(node_memory_MemAvailable_bytes)-timestamp()
+- id: c
+  text: timestamp(node_memory_MemAvailable_bytes[5m])
+- id: d
+  text: time()-timestamp(node_memory_MemAvailable_bytes)
+answer:
+- d
+explanation:
+  correct: time() is the evaluation timestamp and timestamp(vector) is the selected sample timestamp. Their difference
+    is sample age in seconds.
+  wrong:
+    a: This reverses the subtraction and yields a negative age.
+    b: time takes no metric argument, and timestamp requires an instant vector rather than an argumentless call.
+    c: A range selector produces a range vector.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: Query functions (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - timestamp(v instant-vector) returns the timestamp of each of the samples
+  - time() returns the number of seconds since January 1, 1970 UTC.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

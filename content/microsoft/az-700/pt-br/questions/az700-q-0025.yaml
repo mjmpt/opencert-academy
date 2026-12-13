@@ -1,0 +1,26 @@
+id: az700-q-0025
+exam: az-700
+lang: pt-br
+scenario: Um hospital precisa de acesso ao Azure através de fronteiras geopolíticas
+  e conecta dois datacenters locais por meio da rede da Microsoft.
+question: Qual camada do circuito e recurso o arquiteto deve avaliar?
+options:
+- id: a
+  text: Camada Standard com FastPath
+- id: b
+  text: Camada Local com emparelhamento privado
+- id: c
+  text: Camada Premium com Global Reach
+- id: d
+  text: ExpressRoute Direct com emparelhamento Microsoft
+explanation:
+  correct: A camada Premium amplia o alcance do circuito para além de fronteiras geopolíticas.
+    Global Reach é o recurso usado para trocar tráfego entre sites locais por meio
+    de circuitos ExpressRoute.
+  wrong:
+    a: Standard não amplia o alcance para além de fronteiras geopolíticas, e FastPath
+      não conecta os dois sites do cliente.
+    b: Local foi projetada para conectividade com regiões próximas e não oferece alcance
+      entre geografias.
+    d: ExpressRoute Direct é um modelo de conexão física, e o emparelhamento Microsoft
+      destina-se a serviços públicos compatíveis, não a este projeto.

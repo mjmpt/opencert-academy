@@ -1,0 +1,20 @@
+id: awsscs-q-0076
+exam: aws-security-specialty
+lang: ko
+scenario: 회사는 기준선으로 여러 계정과 리전 전반에 동일한 AWS Config 규칙 및 파라미터 집합을 배포해야 합니다.
+question: 관련 규칙을 일관되게 배포할 수 있도록 가장 적합하게 묶어 주는 AWS Config 기능은 무엇인가요?
+options:
+- id: a
+  text: 태그가 지정된 모든 리소스에 규정 준수 상태를 할당하는 리소스 그룹
+- id: b
+  text: 모든 소스 계정에 규칙을 생성하는 구성 애그리게이터
+- id: c
+  text: 각 리소스의 API 호출을 기록하는 조직 트레일
+- id: d
+  text: 선택한 규칙과 파라미터가 포함된 적합성 팩
+explanation:
+  correct: 적합성 팩은 Config 규칙을 묶어 의도한 범위 전반에 일관된 집합으로 배포할 수 있습니다.
+  wrong:
+    a: 리소스 그룹은 리소스를 구성하지만 Config 규칙을 정의하거나 평가하지 않습니다.
+    b: 애그리게이터는 Config 데이터를 중앙에서 수집하며 소스 규칙을 생성하지 않습니다.
+    c: 트레일은 API 활동 로깅을 지원하며 Config 평가를 묶지 않습니다.

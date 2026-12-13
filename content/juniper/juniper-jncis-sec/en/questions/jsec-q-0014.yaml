@@ -1,0 +1,46 @@
+id: jsec-q-0014
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A branch sends traffic for a data-center subnet through an SRX firewall. The VPN is route-based, and the
+  administrator is checking the intended egress path.
+question: Which route result sends the packet toward the VPN tunnel?
+options:
+- id: a
+  text: A host route through the public interface toward the peer address.
+- id: b
+  text: A route for the remote subnet through the VPN-bound st0 unit.
+- id: c
+  text: A default route through the branch internet gateway for all destinations.
+- id: d
+  text: A security policy that names the VPN tunnel without a route lookup.
+answer:
+- b
+explanation:
+  correct: In a route-based VPN, the route lookup selects the secure tunnel interface bound to that VPN for the
+    remote destination.
+  wrong:
+    a: The public interface provides underlay reachability to the peer, not the routed VPN path for the protected
+      subnet.
+    c: A default route through the internet does not direct the protected subnet through the intended st0 interface.
+    d: A route-based policy regulates traffic but does not itself select a named tunnel as policy-based designs
+      do.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-route-based-ipsec-vpns.html
+  title: Route-Based IPsec VPNs (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - finds a route through a secure tunnel interface (st0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

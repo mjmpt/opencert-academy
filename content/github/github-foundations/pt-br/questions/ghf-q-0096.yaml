@@ -1,0 +1,27 @@
+id: ghf-q-0096
+exam: github-foundations
+lang: pt-br
+scenario: Um engenheiro tem um defeito reproduzível, e o projeto solicita alterações por meio de pull requests de
+  forks.
+question: Qual sequência segue melhor esse processo?
+options:
+- id: a
+  text: Verifique o trabalho existente e as orientações para contribuições, faça um fork do repositório, implemente
+    e valide uma alteração específica e, em seguida, abra um pull request.
+- id: b
+  text: Marque o repositório com uma estrela, edite um arquivo compactado baixado e presuma que a alteração foi
+    incorporada ao upstream.
+- id: c
+  text: Crie um novo repositório upstream, copie o código e altere a licença do projeto.
+- id: d
+  text: Abra uma discussão com credenciais de produção e peça aos mantenedores que apliquem o patch diretamente.
+explanation:
+  correct: Verificar o trabalho existente e as orientações e, em seguida, implementar e validar uma alteração específica
+    em um fork antes de abrir um pull request segue o processo de contribuição solicitado.
+  wrong:
+    b: Um arquivo compactado baixado e uma estrela não oferecem o processo de contribuição baseado em forks nem
+      enviam alterações para o upstream.
+    c: Criar um repositório upstream separado e alterar sua licença não contribui com a correção para o projeto
+      original.
+    d: Uma discussão não é um canal para enviar patches, e credenciais de produção não devem ser compartilhadas
+      nela.

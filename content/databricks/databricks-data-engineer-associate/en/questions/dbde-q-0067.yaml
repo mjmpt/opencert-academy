@@ -1,0 +1,46 @@
+id: dbde-q-0067
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-cicd-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data platform team has passed its staging acceptance checks and must release the same bundle revision
+  to production.
+question: Which approach best preserves the tested artifact and environment boundary?
+options:
+- id: a
+  text: Check out the tested commit and deploy it using the prod target and production identity
+- id: b
+  text: Copy resource settings manually into the production workspace
+- id: c
+  text: Export staging data and import it as part of bundle deployment
+- id: d
+  text: Rebuild the configuration from the current production workspace
+answer:
+- a
+explanation:
+  correct: Checking out the accepted commit and deploying it with the prod target and production identity carries
+    the reviewed configuration into the production environment.
+  wrong:
+    b: Manual copying creates configuration outside the tested revision and can introduce drift.
+    c: Bundle deployment configures workspace resources; exporting and importing staging data is a separate data
+      operation.
+    d: Rebuilding configuration from the production workspace does not preserve the source revision that passed
+      staging.
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/settings
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - databricks bundle deploy -t prod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

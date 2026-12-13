@@ -1,0 +1,45 @@
+id: ica-q-0060
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-security-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service owner requires the backend to present its own certificate to external clients. The ingress gateway
+  must route only by TLS server name and must not decrypt the client connection.
+question: Which approach fits?
+options:
+- id: a
+  text: Configure SNI passthrough so the encrypted TLS session reaches the backend for termination.
+- id: b
+  text: Use an HTTPRoute path match at the gateway while preserving encrypted TLS to the backend.
+- id: c
+  text: Enable client certificate authentication at the gateway and terminate the session there.
+- id: d
+  text: Configure SIMPLE termination and install the backend certificate in the gateway Secret.
+answer:
+- a
+explanation:
+  correct: SNI passthrough forwards the encrypted session based on server name and leaves TLS termination to the
+    backend.
+  wrong:
+    b: An HTTP path is inside the encrypted HTTP session and cannot be inspected without termination.
+    c: Gateway client-certificate authentication requires the gateway to participate in and terminate the TLS handshake.
+    d: SIMPLE terminates TLS at the gateway, which becomes the certificate presented to external clients.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/
+  title: Secure Gateways
+  checked: '2026-12-13'
+  expect:
+  - The TLS mode should have the value of SIMPLE
+  - An HTTPS Gateway will perform SNI matching against its configured host
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

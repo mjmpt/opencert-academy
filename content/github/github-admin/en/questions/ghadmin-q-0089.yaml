@@ -1,0 +1,44 @@
+id: ghadmin-q-0089
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: GitHub-hosted runners attached to an Azure VNET use Azure default outbound access. Requests
+  from the runners are rejected by the GitHub IP allow list.
+question: What is the key issue to address?
+options:
+- id: a
+  text: Default outbound addresses are not predictable for adding to the GitHub allow list.
+- id: b
+  text: Azure private networking permits inbound access only, not outbound access.
+- id: c
+  text: GitHub-hosted runners cannot use Azure network security groups.
+- id: d
+  text: Runner labels must include the allowlisted IP address.
+answer:
+- a
+explanation:
+  correct: GitHub documents that Azure default outbound access does not provide predictable IPs for the
+    GitHub IP allow list.
+  wrong:
+    b: The runner network can use outbound controls applied by the Azure network.
+    c: Network security group outbound rules apply to the runner network interface.
+    d: Labels route jobs to runners and do not implement IP allow list entries.
+sources:
+- url: https://docs.github.com/en/organizations/managing-organization-settings/about-azure-private-networking-for-github-hosted-runners-in-your-organization
+  title: About Azure private networking for GitHub-hosted runners in your organization
+  checked: '2026-12-13'
+  expect:
+  - the IPs are not predictable and cannot be added to the GitHub IP allow list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

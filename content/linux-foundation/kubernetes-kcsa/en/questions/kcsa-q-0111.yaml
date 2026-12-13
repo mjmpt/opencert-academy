@@ -1,0 +1,45 @@
+id: kcsa-q-0111
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company is replacing the private CA that signs API server certificates. Several administrator workstations
+  currently trust only the old CA, and the change window allows a staged rollout.
+question: Which rollout sequence best preserves verified API access during the CA transition?
+options:
+- id: a
+  text: Copy the new CA private key to each workstation so clients can verify the server locally.
+- id: b
+  text: Distribute and validate the new trust chain on clients, switch the server certificate, then retire old trust
+    after dependency checks.
+- id: c
+  text: Replace the server certificate first, then distribute the new CA after clients report failures.
+- id: d
+  text: Disable certificate verification on all clients until the new server certificate is stable.
+answer:
+- b
+explanation:
+  correct: Clients must trust the new signer before the server presents a certificate chaining to it. Old trust
+    can be removed after dependent clients have moved.
+  wrong:
+    a: Clients need the CA certificate as trust material, never the CA private key used for signing.
+    c: This order creates avoidable verification failures because clients do not yet trust the new issuer.
+    d: Disabling verification removes protection against an intercepted or impersonated endpoint.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Transport security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

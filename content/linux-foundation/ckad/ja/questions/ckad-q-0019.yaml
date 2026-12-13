@@ -1,0 +1,20 @@
+id: ckad-q-0019
+exam: ckad
+lang: ja
+scenario: プラットフォーム チームは chart `platform/reporting` のバージョン `3.6.1` を承認しました。namespace `qa` にはリリースがありません。
+question: 必要に応じて `qa` を作成し、`reporting-qa` というリリースとしてインストールするコマンドはどれですか？
+options:
+- id: a
+  text: helm upgrade reporting-qa platform/reporting --version 3.6.1 -n qa
+- id: b
+  text: helm repo add reporting-qa platform/reporting -n qa
+- id: c
+  text: kubectl apply -f platform/reporting:3.6.1 -n qa
+- id: d
+  text: helm install reporting-qa platform/reporting --version 3.6.1 -n qa --create-namespace
+explanation:
+  correct: 要求されているのは初回インストールです。このコマンドでは、リリース名、chart、固定バージョン、namespace、namespace を作成するオプションを指定しています。
+  wrong:
+    a: upgrade は既存のリリースを前提とします。
+    b: リポジトリの別名は chart の取得元を設定するもので、リリースをインストールしません。
+    c: kubectl apply が受け取るのは Kubernetes マニフェストであり、chart の参照ではありません。

@@ -1,0 +1,45 @@
+id: ckad-q-0061
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A converter writes temporary files under /tmp. The image root must be immutable. Which setup supports
+  both requirements?
+question: Which root filesystem and /tmp arrangement satisfies both converter requirements?
+options:
+- id: a
+  text: Read-only root filesystem with writable emptyDir mounted at /tmp
+- id: b
+  text: Privileged mode with the image root writable
+- id: c
+  text: runAsNonRoot without filesystem or volume changes
+- id: d
+  text: Drop all capabilities and assume /tmp is writable
+answer:
+- a
+explanation:
+  correct: A writable mount at /tmp provides the scratch path while the root remains read-only. Privilege, UID,
+    and capabilities do not configure that mount.
+  wrong:
+    b: Privileged mode and a writable image root directly violate the requirement to keep the root filesystem immutable.
+    c: runAsNonRoot changes the process UID requirement but leaves the root filesystem writable and provides no
+      writable /tmp volume.
+    d: Dropping capabilities does not create a writable /tmp mount; use an emptyDir volume for scratch files.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - readOnlyRootFilesystem
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

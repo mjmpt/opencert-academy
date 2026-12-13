@@ -1,0 +1,20 @@
+id: awsdeng-q-0019
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 一个 Boto3 脚本要列出某个存储桶中的对象，而该存储桶的结果数量超过单个 API 响应可返回的数量。
+question: 它应如何获取完整的结果集？
+options:
+- id: a
+  text: 增加 Lambda 超时时间并重复使用第一个响应。
+- id: b
+  text: 调用一次该操作，并假设返回的 Contents 列表是完整的。
+- id: c
+  text: 对受支持的操作使用分页器，并逐页处理结果。
+- id: d
+  text: 在不使用续传状态的情况下重复发送相同请求，直到响应包含预期的总数。
+explanation:
+  correct: 分页器会跟踪该操作的续传状态并逐页返回结果，让脚本能够逐页处理完整的结果集。
+  wrong:
+    a: 延长超时时间不会获取更多页面，重复使用第一个响应仍会遗漏结果。
+    b: 单个响应可能仅包含一页，因此其中的 Contents 列表可能不完整。
+    d: 不使用续传状态重复发送相同请求，可能会无限期地返回同一页面。

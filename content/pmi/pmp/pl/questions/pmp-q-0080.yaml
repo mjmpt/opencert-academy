@@ -1,0 +1,16 @@
+id: pmp-q-0080
+exam: pmp
+lang: pl
+scenario: "Istnieją szacunki nakładu pracy dla poszczególnych zadań, ale nikt nie przeliczył ich na zapotrzebowanie na zasoby w każdym tygodniu. Zespoły niepostrzeżenie mają przydzielone pracę w tym samym czasie."
+question: "Którego mechanizmu brakuje?"
+options:
+  - { id: a, text: "Szacowanie nakładu pracy i wymagań dotyczących zasobów" }
+  - { id: b, text: "Ocena skonsolidowanych planów pod kątem zależności" }
+  - { id: c, text: "Określenie kluczowych wymagań informacyjnych" }
+  - { id: d, text: "Utrzymywanie zintegrowanego planu" }
+explanation:
+  correct: "Sam szacunek nakładu pracy bez przeliczenia go na zasoby ukrywa nakładające się przydziały. Wskazanym mechanizmem jest szacowanie wymagań dotyczących zasobów."
+  wrong:
+    b: "Skonsolidowana ocena ujawniłaby problem, ale brakuje samego szacunku zasobów."
+    c: "Wymagania informacyjne dotyczą potrzeb związanych z treścią, a nie obciążenia pracą personelu."
+    d: "Utrzymywanie planu zakłada, że wcześniej oszacowano wymagania."

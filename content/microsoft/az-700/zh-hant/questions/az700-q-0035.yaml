@@ -1,0 +1,19 @@
+id: az700-q-0035
+exam: az-700
+lang: zh-hant
+scenario: 公用應用程式必須讓輸入與輸出流量通過具狀態的第三方防火牆擴展集。防火牆團隊指出，每個流量的兩個方向都必須抵達同一個設備執行個體。
+question: 以下哪兩項敘述描述適當的 Gateway Load Balancer 設計？選取兩項。
+options:
+- id: a
+  text: 將支援的消費端前端串接至 Gateway Load Balancer。
+- id: b
+  text: 使用 DNS 優先順序路由，讓應用程式封包通過設備。
+- id: c
+  text: 使用 Gateway Load Balancer 設備路徑，並驗證流量對稱性。
+- id: d
+  text: 將 Gateway Load Balancer 前端設為 UDR 下一個躍點。
+explanation:
+  correct: Gateway Load Balancer 使用串接方式插入 NVA，並維持流量固定性，讓對稱流量由同一設備處理。
+  wrong:
+    b: Traffic Manager 透過 DNS 回應選取端點，並非內嵌封包路徑。
+    d: Gateway Load Balancer 前端 IP 無法直接設為 UDR 下一個躍點；支援的消費端會使用串接。

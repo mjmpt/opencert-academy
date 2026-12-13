@@ -1,0 +1,21 @@
+id: cks-q-0016
+exam: cks
+lang: ja
+scenario: 小売プラットフォームのサポートグループは、`checkout` 名前空間内の Pod とそのログを調査する必要があります。セキュリティレビューでは、メンバーがワークロードを変更したり、認証情報を読み取ったりしてはならないとされています。
+question: 必要な診断アクセスを許可しつつ、その許可範囲を`checkout`内に保つには、どの RBAC 設計が最適ですか？
+options:
+- id: a
+  text: 組み込みの `cluster-admin` ClusterRole を ClusterRoleBinding でサポートグループにバインドします。
+- id: b
+  text: Pod に対する `get`、`list`、`watch` と、`pods/log` に対する `get` を持つ ClusterRole を作成し、`checkout` 内の RoleBinding から参照します。
+- id: c
+  text: リソースと動詞にワイルドカードを指定した Role を作成し、`checkout` 内でサポートグループにバインドします。
+- id: d
+  text: Pod と Secret への読み取りアクセスを持つ ClusterRole を作成し、サポートグループに ClusterRoleBinding を使用します。
+explanation:
+  correct: RoleBinding を使うと、参照先の ClusterRole が持つ名前空間スコープの権限は、その名前空間内に限定されます。明示的な読み取り動詞で Pod を調査でき、別個の `pods/log`
+    リソースでログにアクセスできます。
+  wrong:
+    a: ClusterRoleBinding による `cluster-admin` は、サポートの診断に必要な範囲をはるかに超える、広範なクラスタ権限を付与します。
+    c: ワイルドカードには不要な権限が含まれ、記載されたワークフロー以外のリソースにも及ぶ可能性があります。名前空間へのバインドで到達範囲は制限されますが、そのルールが最小権限になるわけではありません。
+    d: ClusterRoleBinding によって名前空間スコープの権限が全名前空間に適用され、Secret の読み取りアクセスも承認されたタスクの範囲外です。

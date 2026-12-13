@@ -1,0 +1,45 @@
+id: lpidev-q-0075
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A checkout dashboard must show estimated requests per second across several application processes. Each
+  process exports a cumulative request counter and may restart independently.
+question: Which expression shape handles each process counter before producing a fleet total?
+options:
+- id: a
+  text: Sum the raw counter followed by a five minute range selector.
+- id: b
+  text: Sum the rates calculated from each counter series over a five minute range.
+- id: c
+  text: Average the raw counter values grouped only by region.
+- id: d
+  text: Divide the maximum current counter sample by the scrape interval.
+answer:
+- b
+explanation:
+  correct: Applying rate to each counter range handles per-process resets before sum combines the resulting per-second
+    rates.
+  wrong:
+    a: A range selector supplies samples but does not calculate a rate, and the sum of raw counters is not throughput.
+    c: Averaging cumulative totals does not compute change per second and can hide fleet volume.
+    d: Dividing one current total by a scrape interval does not measure counter change and ignores other instances.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: Query functions (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - rate()
+  - counter resets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: ghactions-q-0025
+exam: github-actions
+lang: pt-br
+scenario: O coordenador de versões edita um fluxo de trabalho na interface do repositório GitHub e quer encontrar
+  uma ação adequada.
+question: Qual recurso do editor ajuda a procurar ações e ver a sintaxe de instalação?
+options:
+- id: a
+  text: Inspecione os logs de execução, pois eles listam ações que ainda não foram adicionadas.
+- id: b
+  text: Use a barra lateral do Marketplace no editor de fluxos de trabalho.
+- id: c
+  text: Abra a página de cache do Actions, pois ela recomenda entradas de ações.
+- id: d
+  text: Use o download de artefatos, pois ele valida os metadados da ação.
+explanation:
+  correct: O editor de fluxos de trabalho tem uma barra lateral do Marketplace para procurar ações e consultar a
+    sintaxe de instalação.
+  wrong:
+    a: Os logs de execução descrevem execuções concluídas e não permitem procurar ações candidatas.
+    c: O gerenciamento de cache exibe entradas de cache, não orientações de instalação do Marketplace.
+    d: Os controles de artefatos gerenciam saídas de execução e não validam metadados de ações.

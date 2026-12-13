@@ -1,0 +1,45 @@
+id: kcsa-q-0106
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team enables Istio mutual TLS between two meshed services and
+  asks whether this alone limits which authenticated service can call an endpoint.
+question: What additional control makes that access decision?
+options:
+- id: a
+  text: A metrics retention rule for the proxy's traffic counters
+- id: b
+  text: A request authorization policy scoped to the destination workload
+- id: c
+  text: A longer-lived server certificate issued to the destination workload
+- id: d
+  text: A permissive peer authentication mode for every namespace
+answer:
+- b
+explanation:
+  correct: mTLS establishes peer identity and protects the connection, while authorization
+    policy decides whether a request is allowed.
+  wrong:
+    c: Certificate lifetime does not express which callers may invoke the service.
+    a: Metrics retention observes behavior but does not enforce access.
+    d: Permissive mode accepts plaintext as well as mutual TLS and is not an authorization
+      rule.
+sources:
+- url: https://istio.io/latest/docs/ops/best-practices/security/
+  title: Security Best Practices (Istio)
+  checked: '2026-12-13'
+  expect:
+  - authentication, not authorization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,36 @@
+id: tf-q-0109
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-8d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A monorepo has Terraform roots for billing and inventory.
+question: The inventory workspace plans billing resources after VCS setup. What should the operator inspect first?
+options:
+- id: a
+  text: Whether both workspaces share a project.
+- id: b
+  text: Whether the VCS provider connection uses notifications.
+- id: c
+  text: Whether the operator enabled Terraform CLI workspaces locally.
+- id: d
+  text: Whether the inventory workspace working directory points to its own root module.
+answer:
+- d
+explanation:
+  correct: The workspace working directory must identify the intended root configuration in a monorepo.
+  wrong:
+    a: Project placement does not select the root directory.
+    b: Notifications do not affect which Terraform files are loaded.
+    c: Local CLI workspace selection does not correct a remote workspace path.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/vcs
+  title: Configure workspace VCS connections
+  checked: '2026-12-12'
+  expect:
+  - Specify the directory where Terraform will execute runs
+  - This option instructs Terraform to begin new runs only for changes that affect specified files and directories
+status: draft

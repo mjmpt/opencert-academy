@@ -1,0 +1,46 @@
+id: jsec-q-0005
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-idp-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A remote SRX cannot connect directly to the signature service. Its network team provides an approved outbound
+  HTTP proxy, and the firewall can reach that proxy.
+question: What should the administrator configure for IDP package retrieval?
+options:
+- id: a
+  text: Install a full signature table before establishing any route to the proxy.
+- id: b
+  text: Configure separate IDP proxy profiles and expect the device to rotate between them.
+- id: c
+  text: Replace the signature server URL with the proxy address in every IDP policy rule.
+- id: d
+  text: Attach one configured proxy profile to the security package hierarchy and verify its details.
+answer:
+- d
+explanation:
+  correct: Juniper documents configuring a proxy profile and associating it with the IDP security-package hierarchy.
+    The IDP process uses that profile for retrieval.
+  wrong:
+    a: A full package request does not establish network connectivity. The firewall needs a working route through
+      the approved proxy.
+    b: Juniper states that multiple proxy profiles are not supported for simultaneous IDP use.
+    c: The proxy is configured as a proxy profile and referenced by the package configuration, not inserted into
+      each IDP policy rule.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/idp-policy/topics/topic-map/security-idp-signature-database.html
+  title: IDP Signature Database (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - Multiple proxy profiles are not supported
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

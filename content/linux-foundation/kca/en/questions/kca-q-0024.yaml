@@ -1,0 +1,44 @@
+id: kca-q-0024
+exam: kca
+objective_ids:
+- kca-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Policy reports are being reconciled with insufficient permissions. Logs identify the reports controller
+  and a denied update to PolicyReport objects. The admission controller has separate permissions.
+question: Which identity should the administrator investigate first?
+options:
+- id: a
+  text: The Kubernetes API server identity that registered the Kyverno webhook
+- id: b
+  text: The administrator's personal account that installed the Helm release
+- id: c
+  text: The service account belonging to the workload described by the policy
+- id: d
+  text: The reports controller service account used by the failing controller
+answer:
+- d
+explanation:
+  correct: The reports controller performs report reconciliation and uses its own service account when calling the
+    API.
+  wrong:
+    a: Webhook registration is distinct from the controller identity making this report update.
+    b: The installer account is not the runtime identity used by the reports controller Pod.
+    c: The workload's identity does not authorize Kyverno's controller API request.
+sources:
+- url: https://kyverno.io/docs/guides/high-availability/
+  title: High Availability
+  checked: '2026-12-13'
+  expect:
+  - Reports Controller
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

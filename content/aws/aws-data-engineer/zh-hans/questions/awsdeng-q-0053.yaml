@@ -1,0 +1,20 @@
+id: awsdeng-q-0053
+exam: aws-data-engineer
+lang: zh-hans
+scenario: Firehose 流以通常的速率接收记录，但 S3 目标中的数据越来越滞后。
+question: 哪个监控视图最适合用作首次比较？
+options:
+- id: a
+  text: 仅监控生产者应用程序的 CPU 利用率
+- id: b
+  text: 将传入记录指标与目标数据新鲜度和传输指标放在一起查看
+- id: c
+  text: 账户中的 Glue Data Catalog 数据库数量
+- id: d
+  text: 流的创建时间戳和加密设置
+explanation:
+  correct: 输入指标显示流正在接收数据，而目标数据新鲜度和传输指标则表明这些数据是否及时到达 S3。
+  wrong:
+    a: 此选项关注的是仅监控生产者应用程序的 CPU 利用率，这无法解决场景中的运行证据或需求。
+    c: 此选项关注的是账户中的 Glue Data Catalog 数据库数量，这无法解决场景中的运行证据或需求。
+    d: 此选项关注的是流的创建时间戳和加密设置，这无法解决场景中的运行证据或需求。

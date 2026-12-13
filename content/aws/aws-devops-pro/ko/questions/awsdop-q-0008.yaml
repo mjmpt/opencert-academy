@@ -1,0 +1,20 @@
+id: awsdop-q-0008
+exam: aws-devops-pro
+lang: ko
+scenario: CodeBuild 프로젝트에서 JUnit 테스트를 실행합니다. 팀은 CodeBuild 보고서 보기에서 이름이 표시된 테스트 실패를 확인해야 합니다.
+question: 엔지니어는 무엇을 구성해야 합니까?
+options:
+- id: a
+  text: 보고서 섹션 없이 XML 파일을 일반 빌드 아티팩트로 보관합니다.
+- id: b
+  text: 테스트 로그를 파싱하는 새 CodePipeline 배포 작업을 생성합니다.
+- id: c
+  text: CodeBuild가 자동으로 검색하도록 테스트 출력을 buildspec.yml로 이름을 변경합니다.
+- id: d
+  text: 빌드 사양 reports 섹션에 테스트 결과 파일 패턴과 JUnit XML 형식을 추가합니다.
+explanation:
+  correct: CodeBuild 보고서는 출력 파일과 형식을 지정하는 빌드 사양 보고서 구성을 사용합니다.
+  wrong:
+    a: 일반 아티팩트는 파일을 보존할 수 있지만 구조화된 테스트 보고를 구성하지는 않습니다.
+    b: 배포 작업은 CodeBuild 테스트 보고서 검색을 구성하지 않습니다.
+    c: 빌드 사양은 명령 및 설정 파일이며 테스트 결과가 아닙니다.

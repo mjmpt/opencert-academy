@@ -1,0 +1,25 @@
+id: awsscs-q-0008
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um respondente vê conexões aceitas para um endereço de banco de dados inesperado nos VPC Flow Logs. Ele
+  precisa saber qual caminho HTTP um cliente solicitou à aplicação.
+question: Qual fonte adicional é mais útil para identificar o caminho da solicitação?
+options:
+- id: a
+  text: Registro de consultas do Route 53 Resolver para a VPC.
+- id: b
+  text: Logs de acesso da aplicação ou do balanceador de carga configurados para registrar metadados das solicitações.
+- id: c
+  text: Eventos de gerenciamento do CloudTrail para alterações de configuração do IAM e da rede.
+- id: d
+  text: Uma segunda assinatura dos VPC Flow Logs com um intervalo de entrega menor.
+explanation:
+  correct: Quando configurados, os registros de acesso no nível da solicitação podem incluir o caminho e os metadados
+    da resposta. Eles complementam os metadados do fluxo de rede.
+  wrong:
+    a: Os logs de consultas do Resolver mostram as consultas DNS processadas pelo resolvedor configurado, não o
+      caminho HTTP enviado após a resolução do nome.
+    c: Os eventos de gerenciamento registram a atividade de API do plano de controle. Eles não contêm os caminhos
+      das solicitações comuns da aplicação.
+    d: Um intervalo de entrega diferente altera quando os registros de fluxo chegam, não os campos de dados. Os
+      logs de fluxo não são logs de pacotes nem de HTTP.

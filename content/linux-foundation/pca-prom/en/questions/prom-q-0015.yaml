@@ -1,0 +1,45 @@
+id: prom-q-0015
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-discovery
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After an inventory rollout, the Prometheus target page shows two expected instances, but one target has
+  a failed scrape. The deployment team says discovery completed successfully.
+question: What should the on-call engineer check next to determine why samples are absent?
+options:
+- id: a
+  text: Remove the target's labels so Prometheus can infer a healthy scrape.
+- id: b
+  text: Replace the discovery integration with a remote write receiver for the application.
+- id: c
+  text: Inspect the target's scrape error and endpoint reachability, then verify its metrics path and response.
+- id: d
+  text: Increase the alert evaluation interval because that controls target discovery success.
+answer:
+- c
+explanation:
+  correct: The endpoint is discovered, so inspect scrape execution and the endpoint response to diagnose the failure.
+  wrong:
+    a: Labels do not make an unreachable or invalid metrics endpoint healthy.
+    b: Remote write is a different ingestion path and does not diagnose a failed scrape against an already discovered
+      target.
+    d: Rule evaluation timing does not repair discovery or the failed scrape request.
+sources:
+- url: https://prometheus.io/docs/guides/file-sd/
+  title: Use file-based service discovery to discover scrape targets
+  checked: '2026-12-13'
+  expect:
+  - up{job="node"}
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

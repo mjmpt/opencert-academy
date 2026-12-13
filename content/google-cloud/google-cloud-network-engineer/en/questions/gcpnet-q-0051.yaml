@@ -1,0 +1,43 @@
+id: gcpnet-q-0051
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A network architect must attach an external routing appliance VM to an NCC hub for a branch network. The
+  VM already resides in the intended routing VPC and region.
+question: Which NCC spoke type represents this connectivity resource?
+options:
+- id: a
+  text: A producer VPC spoke
+- id: b
+  text: A VPC spoke
+- id: c
+  text: A hybrid spoke backed by a router appliance VM
+- id: d
+  text: A gateway spoke
+answer:
+- c
+explanation:
+  correct: Router appliance VMs are supported backing resources for NCC hybrid spokes.
+  wrong:
+    a: Producer VPC spokes expose a producer network service to other hub spokes.
+    b: A VPC spoke represents a VPC network and exchanges subnet routes.
+    d: NCC Gateway spokes support Cross-Cloud Network security inspection use cases.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+  title: NCC overview
+  checked: '2026-12-13'
+  expect:
+  - Router appliance VMs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

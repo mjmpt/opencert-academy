@@ -1,0 +1,47 @@
+id: lfcs-q-0081
+exam: lfcs
+objective_ids:
+- lfcs-essential-commands-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A PAM limit for the `batch` account was raised during a change window. The account's long-running worker
+  still shows its old soft `nproc` value, while a newly opened session shows the updated value.
+question: What is the correct explanation for the difference?
+options:
+- id: a
+  text: The new policy changes the global kernel process limit, but only new sessions can display it.
+- id: b
+  text: The worker reads limits.conf continuously and will update after its next scheduled job.
+- id: c
+  text: A process can never receive resource limits from its parent process.
+- id: d
+  text: PAM limits are applied per login session, so the existing worker retains the limits it inherited.
+answer:
+- d
+explanation:
+  correct: The limits configuration applies at session setup. A running process keeps its inherited resource limits
+    until an authorized process-level change or restart changes them.
+  wrong:
+    a: The manual describes per-session settings, not a global kernel process-count setting. The observed difference
+      does not show a system-wide change.
+    b: A running process does not continuously reread PAM policy. Scheduling another job does not update the existing
+      worker's limits.
+    c: Child processes normally inherit applicable process limits from their parent. That inheritance is why the
+      launch context matters.
+sources:
+- url: https://man7.org/linux/man-pages/man5/limits.conf.5.html
+  title: limits.conf(5) Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - all limit settings are set per login
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

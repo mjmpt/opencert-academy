@@ -1,0 +1,46 @@
+id: pcpp1-q-0060
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A scheduled TCP diagnostic sometimes waits indefinitely when the remote service stops responding. The
+  team wants bounded waits and a useful category for operating-system connection failures.
+question: Which handling approach best meets the requirement?
+options:
+- id: a
+  text: Catch every exception and continue as if the response were valid
+- id: b
+  text: Remove blocking calls and infer success from the socket object existing
+- id: c
+  text: Retry immediately forever until the server accepts the connection
+- id: d
+  text: Set a finite socket timeout and handle `TimeoutError` and relevant `OSError` failures
+answer:
+- d
+explanation:
+  correct: A finite timeout bounds blocking operations, while timeout and operating-system exceptions let the client
+    report distinct failure categories.
+  wrong:
+    a: Treating every exception as success hides both network failures and programming defects.
+    b: Creating a socket does not prove a connection exists, and removing blocking behavior alone does not provide
+      a useful transaction result.
+    c: An unbounded retry loop can consume resources and never report that the service exceeded its operational
+      deadline.
+sources:
+- url: https://docs.python.org/3/library/socket.html
+  title: socket documentation
+  checked: '2026-12-13'
+  expect:
+  - OSError
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

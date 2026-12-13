@@ -1,0 +1,45 @@
+id: otca-q-0068
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Collector receives spans, but the backend is temporarily unavailable. The exporter queue grows while
+  retries are active, and the operations team wants to reduce loss during a short interruption.
+question: Which response best addresses this symptom while recognizing its limit?
+options:
+- id: a
+  text: Remove retry behavior because queued batches guarantee delivery.
+- id: b
+  text: Add more receivers because the Collector is not accepting telemetry.
+- id: c
+  text: Increase bounded queue capacity and monitor occupancy and dropped-data signals.
+- id: d
+  text: Increase application request timeouts until the backend recovers.
+answer:
+- c
+explanation:
+  correct: A bounded sending queue and retry policy can absorb a temporary interruption. Operators must still monitor
+    capacity because a full queue can lead to drops.
+  wrong:
+    a: Queuing alone does not guarantee delivery, and retry behavior helps with temporary destination failures.
+    b: The scenario confirms that the Collector receives spans. The failure is downstream at export.
+    d: Application request timeouts do not resolve a Collector exporter queue and can harm user latency.
+sources:
+- url: https://opentelemetry.io/docs/collector/resiliency/
+  title: Collector resiliency
+  checked: '2026-12-13'
+  expect:
+  - queue size and retry behavior
+  - queue is full
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: kca-q-0008
+exam: kca
+objective_ids:
+- kca-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment pipeline is authorized to create Pods. Kyverno denies one request because the container image
+  violates a cluster policy.
+question: Which distinction best explains why authorization succeeded while the request was still rejected?
+options:
+- id: a
+  text: Kyverno schedules Pods, while RBAC chooses worker nodes.
+- id: b
+  text: Admission assigns user identities, while authorization edits workload fields.
+- id: c
+  text: Authorization checks caller permissions, while admission evaluates request policy.
+- id: d
+  text: A successful authorization decision bypasses all admission webhooks.
+answer:
+- c
+explanation:
+  correct: Authorization decides whether the caller may perform the operation; admission evaluates whether the proposed
+    object is acceptable.
+  wrong:
+    a: Kyverno admission evaluates requests; the scheduler assigns accepted Pods to nodes.
+    b: Authentication identifies callers, and admission does not assign their identities.
+    d: Authorized requests still proceed through applicable admission processing.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+  title: Kubernetes admission controllers
+  checked: '2026-12-13'
+  expect:
+  - after the request is authenticated and authorized
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

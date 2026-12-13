@@ -1,0 +1,44 @@
+id: ica-q-0066
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-troubleshooting-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After a routing update, 31 of 32 sidecars show synchronized status. One replica remains stale, and requests
+  routed through that replica use old behavior.
+question: Which diagnostic should the operator use to identify the out-of-sync proxy?
+options:
+- id: a
+  text: kubectl describe the VirtualService and inspect its creation timestamp.
+- id: b
+  text: istioctl proxy-status and compare the affected proxy with its peers.
+- id: c
+  text: istioctl proxy-config endpoints on an unrelated ingress gateway.
+- id: d
+  text: kubectl rollout restart every workload and Istiod deployment.
+answer:
+- b
+explanation:
+  correct: proxy-status summarizes proxy synchronization with Istiod and helps isolate the single stale proxy before
+    any disruptive action.
+  wrong:
+    a: The resource timestamp does not show whether an individual proxy acknowledged the latest configuration.
+    c: Endpoint state on an unrelated gateway does not identify which sidecar has stale control-plane configuration.
+    d: A broad restart destroys useful evidence and affects healthy proxies without identifying the failed connection.
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  title: Debugging Envoy and Istiod (Istio)
+  checked: '2026-12-13'
+  expect:
+  - proxy-status and proxy-config commands
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ckad-q-0054
+exam: ckad
+lang: zh-hans
+scenario: 某团队通过 subPath 挂载一个 ConfigMap 键，之后更改了 ConfigMap。应用仍读取旧文件内容。
+question: 适当的运维处理是什么？
+options:
+- id: a
+  text: 更新 ConfigMap 后重启 Pod，因为 subPath 不会自动接收更新
+- id: b
+  text: 将 ConfigMap 的 kind 更改为 Secret，以启用文件刷新
+- id: c
+  text: 增加卷的大小，让 kubelet 能刷新文件
+- id: d
+  text: 添加同名环境变量，并期望文件随之更改
+explanation:
+  correct: 通过 subPath 挂载的 ConfigMap 文件不会自动接收投射内容更新。重新创建 Pod 以使用更改后的内容。
+  wrong:
+    b: 更改对象类型不会改变 subPath 的更新行为。
+    c: 不会通过调整 ConfigMap 卷大小来触发更新。
+    d: 环境变量不会重写已挂载的文件。

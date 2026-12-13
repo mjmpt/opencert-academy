@@ -1,0 +1,45 @@
+id: pcet-q-0021
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A release team has a small set of stable unit and integration checks. Its end-to-end suite takes most
+  of the build time, and several tests repeat the same calculation edge cases through the web interface.
+question: Which change best improves the suite while preserving useful end-to-end evidence?
+options:
+- id: a
+  text: Move detailed arithmetic cases to unit tests and retain a few representative full workflows.
+- id: b
+  text: Remove every test that touches more than one Python function.
+- id: c
+  text: Replace the production calculations in every test with configured mocks.
+- id: d
+  text: Run the same full workflow tests more often without changing their scope.
+answer:
+- a
+explanation:
+  correct: Detailed deterministic rules belong at a narrow layer. A small representative set of complete paths still
+    checks wiring and delivered behavior.
+  wrong:
+    b: Some defects occur between components, so eliminating every broader check would leave integration contracts
+      without direct evidence.
+    c: Mocking the calculation itself would prevent the tests from verifying the behavior they are supposed to protect.
+    d: Increasing frequency does not reduce duplicated scope or make a slow test easier to diagnose.
+sources:
+- url: https://docs.python.org/3/library/unittest.mock.html
+  title: unittest.mock, mock object library
+  checked: '2026-12-13'
+  expect:
+  - replace parts of your system under test with mock objects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

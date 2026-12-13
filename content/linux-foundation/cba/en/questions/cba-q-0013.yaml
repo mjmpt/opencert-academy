@@ -1,0 +1,44 @@
+id: cba-q-0013
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Backstage workspace has a committed yarn.lock and documents Yarn as its package manager. A contributor
+  added one dependency to the frontend package manifest.
+question: What should the contributor do before opening the pull request?
+options:
+- id: a
+  text: Delete yarn.lock so CI resolves the newest allowed versions independently.
+- id: b
+  text: Run npm install in the frontend package and commit package-lock.json beside yarn.lock.
+- id: c
+  text: Run the documented Yarn install from the workspace root and review the manifest and lockfile changes.
+- id: d
+  text: Copy the installed package directory into the repository and leave manifests unchanged.
+answer:
+- c
+explanation:
+  correct: The project has selected Yarn and tracks its lockfile. A root install respects workspace context and
+    makes the dependency resolution change reviewable.
+  wrong:
+    a: Removing the lockfile discards the recorded resolutions and can create broad unrelated updates.
+    b: A second package manager can introduce a competing lockfile and does not follow the repository workflow.
+    d: Installed package directories are not a substitute for declaring dependencies and recording the project lockfile.
+sources:
+- url: https://backstage.io/docs/getting-started/
+  title: Standalone Installation (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - executing yarn install
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

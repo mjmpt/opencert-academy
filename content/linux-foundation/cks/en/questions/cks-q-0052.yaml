@@ -1,0 +1,43 @@
+id: cks-q-0052
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release image includes a compiler and test utilities that are needed only to build a service.
+question: Which Dockerfile design best keeps those tools out of the runtime image?
+options:
+- id: a
+  text: Install a second compiler package after the application is copied.
+- id: b
+  text: Delete the compiler in a later RUN instruction in the same build stage.
+- id: c
+  text: Add a Kubernetes resource limit to reduce the image filesystem.
+- id: d
+  text: Use separate build and final stages, copying only runtime artifacts.
+answer:
+- d
+explanation:
+  correct: Multi-stage builds let a builder stage contain compilation tools while the final stage receives only
+    explicitly copied runtime outputs.
+  wrong:
+    a: Adding another compiler increases the runtime contents rather than removing build tools.
+    b: A later deletion does not remove bytes already stored in an earlier image layer.
+    c: Resource limits govern container resource use. They do not change the image contents.
+sources:
+- url: https://docs.docker.com/build/building/multi-stage/
+  title: Multi-stage builds (Docker Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can selectively copy artifacts from one stage to another
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

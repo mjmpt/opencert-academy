@@ -1,0 +1,43 @@
+id: ghactions-q-0068
+exam: github-actions
+objective_ids:
+- gha-actions-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment action detects an invalid target and should both fail the run and leave a useful explanation
+  for the maintainer.
+question: Which response communicates both required outcomes?
+options:
+- id: a
+  text: Write a warning annotation and exit with status zero
+- id: b
+  text: Add the message to GITHUB_ENV and continue the step
+- id: c
+  text: Add a mask for the message and let the job finish
+- id: d
+  text: Emit an error annotation and exit with a nonzero status
+answer:
+- d
+explanation:
+  correct: An error annotation supplies context, while a nonzero exit status marks the step as failed.
+  wrong:
+    a: A warning does not fail the step, and status zero reports success.
+    b: GITHUB_ENV configures later steps and does not itself control the step result.
+    c: Masking redacts matching log text and does not signal failure.
+sources:
+- url: https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions
+  title: Workflow commands for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - warning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

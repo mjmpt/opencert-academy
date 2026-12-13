@@ -1,0 +1,20 @@
+id: lfcs-q-0034
+exam: lfcs
+lang: zh-hans
+scenario: 管理员通过一个持有许多密钥的 SSH 代理连接多台主机。某个堡垒主机应使用账户 `ops`、端口 2222，并且只能使用指定的工作站密钥。
+question: 哪种客户端配置最适合将这些连接设置限定到堡垒主机别名？
+options:
+- id: a
+  text: 在服务器的 sshd_config 中全局设置 Port 2222。
+- id: b
+  text: 添加一个包含 HostName、User、Port、IdentityFile 和 IdentitiesOnly yes 的 Host 块。
+- id: c
+  text: 将工作站私钥放入服务器的 authorized_keys 文件。
+- id: d
+  text: 在工作站的 ssh_config 文件中添加 AllowGroups ops。
+explanation:
+  correct: 匹配的客户端 `Host` 块会将目标、账户、端口和身份选择限定到该别名。`IdentitiesOnly yes` 可防止提供不相关的代理密钥。
+  wrong:
+    a: 守护进程配置属于服务器策略，会影响监听程序，而不是定义按目标区分的客户端配置。
+    c: 服务器需要获授权的用户公钥。将私钥复制到服务器会暴露凭据，而且这不属于客户端配置。
+    d: '`AllowGroups` 是服务器端授权指令。SSH 客户端配置无法授予服务器登录权限。'

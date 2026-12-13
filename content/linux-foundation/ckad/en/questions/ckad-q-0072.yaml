@@ -1,0 +1,46 @@
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+lang: en
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ckad-q-0072
+objective_ids:
+- ckad-5.3
+type: single
+difficulty_target: hard
+scenario: A request with the correct Host header matches an Ingress rule, but the controller returns an upstream
+  error. The Ingress points to Service `orders` port 8080.
+question: Which next check best isolates a backend connectivity problem?
+options:
+- id: a
+  text: Create another host rule with the same Service backend.
+- id: b
+  text: Change the Ingress path to ImplementationSpecific without checking the controller.
+- id: c
+  text: Inspect the Service port mapping and whether it has ready endpoints.
+- id: d
+  text: Replace the Service backend with the current Pod IP.
+answer:
+- c
+explanation:
+  correct: Once host and path matching are established, validate that the named Service exposes port 8080 and routes
+    to ready endpoints.
+  wrong:
+    a: A duplicate host rule does not repair Service mapping or endpoint health.
+    b: Changing path interpretation is unrelated to a matched route failing upstream.
+    d: Ingress backends reference Services, which provide stable addressing as Pods change.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: Ingress (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - map traffic to different backends based on rules
+  - pathType
+  - ingressClassName

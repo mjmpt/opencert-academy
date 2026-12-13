@@ -1,0 +1,45 @@
+id: jsec-q-0030
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A device stops submitting files after reaching its licensed daily limit. The operations lead expects submissions
+  to resume at midnight because that is when the reporting dashboard changes date.
+question: Which behavior should the administrator expect according to Juniper's documented limit model?
+options:
+- id: a
+  text: The firewall keeps submitting files but stores all verdicts locally.
+- id: b
+  text: The profile automatically switches to hash lookup mode.
+- id: c
+  text: The limit applies only to HTTP file downloads.
+- id: d
+  text: Submission pauses when the limit is reached, and the limit uses a sliding 24-hour window.
+answer:
+- d
+explanation:
+  correct: Juniper states that submission pauses at the limit and that thresholds use a sliding 24-hour time frame.
+  wrong:
+    a: The documented response is a pause in file submission, not an automatic local verdict queue.
+    b: No automatic profile mode change is described as the limit behavior.
+    c: The limit applies to files across protocols such as HTTP, IMAP, and SMTP.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/topics/concept/atp-cloud-limit-file-scanning.html
+  title: File Scanning Limits (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - sliding scale
+  - file submission process is paused
+  - HTTP, IMAP and SMTP
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

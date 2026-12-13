@@ -1,0 +1,16 @@
+id: pmp-q-0070
+exam: pmp
+lang: pl
+scenario: "Kierownik projektu wyjaśnia nowym interesariuszom, gdzie publikowane są decyzje, które fora są istotne i jak zgłaszać wątpliwości."
+question: "Który mechanizm opisuje ta sytuacja?"
+options:
+  - { id: a, text: "Zarządzanie konfliktami" }
+  - { id: b, text: "Uzgadnianie oczekiwań interesariuszy" }
+  - { id: c, text: "Wspieranie procesów raportowania i ładu projektu" }
+  - { id: d, text: "Wypracowanie wspólnej wizji" }
+explanation:
+  correct: "Wspieranie procesów raportowania i ładu projektu obejmuje przekazanie interesariuszom praktycznej wiedzy o forach, rejestrach i ścieżkach eskalacji."
+  wrong:
+    a: "Radzenie sobie z konfliktami to inne zadanie z obszaru Ludzie."
+    b: "Uzgadnianie oczekiwań dotyczy rezultatów. Tutaj chodzi o mechanizmy ładu projektu."
+    d: "Uzgadnianie wizji dotyczy celu. Tutaj chodzi o znajomość procesów."

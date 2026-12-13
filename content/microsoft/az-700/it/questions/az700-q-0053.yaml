@@ -1,0 +1,23 @@
+id: az700-q-0053
+exam: az-700
+lang: it
+scenario: Il livello API aumenta settimanalmente la propria capacità, facendo cambiare gli indirizzi IP privati.
+  Le regole NSG devono continuare a consentire solo alle interfacce del livello Web di raggiungere quelle del livello
+  API tramite TCP 8443.
+question: Che cosa dovrebbe usare l’amministratore?
+options:
+- id: a
+  text: Fare riferimento ai gruppi di sicurezza delle applicazioni di origine e destinazione nella regola NSG.
+- id: b
+  text: Usare un tag di servizio Internet come origine e limitare solo la porta.
+- id: c
+  text: Inserire le macchine virtuali API in un pool back-end di un bilanciatore del carico pubblico.
+- id: d
+  text: Creare un NSG separato per ogni macchina virtuale API.
+explanation:
+  correct: Gli ASG consentono alle regole NSG di fare riferimento alle interfacce di rete in base al ruolo applicativo,
+    riducendo la dipendenza da indirizzi espliciti che cambiano.
+  wrong:
+    b: Un’origine Internet è più ampia del livello Web e viola la restrizione indicata.
+    c: Un bilanciatore del carico pubblico non è necessario per esprimere un criterio NSG tra livelli.
+    d: Un NSG per macchina virtuale non risolve il continuo cambiamento dei membri e complica la gestione dei criteri.

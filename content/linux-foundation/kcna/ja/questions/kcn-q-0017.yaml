@@ -1,0 +1,20 @@
+id: kcn-q-0017
+exam: kcna
+lang: ja
+scenario: チームは承認済みのワークロード用に Node プールを確保し、通常の Pod がそのプールに入らないようにしたいと考えています。
+question: このポリシーを表す制御の組み合わせはどれですか？
+options:
+- id: a
+  text: Node にラベルを付けるだけにして、すべてのワークロードが自発的に避けることに頼る
+- id: b
+  text: Node に taint を設定し、承認済みワークロードには一致する toleration を付与する
+- id: c
+  text: すべてのワークロードに toleration を追加し、Node ラベルを削除する
+- id: d
+  text: Node プール名を指定して Pod anti-affinity を使う
+explanation:
+  correct: 一致する toleration がない Pod は taint によって排除され、承認済み Pod はその taint を許容できます。
+  wrong:
+    a: ラベルだけではワークロードを排除できません。
+    c: すべてのワークロードに toleration を付与するとプールの確保が無意味になります。また、ラベルだけでは配置先を選択しません。
+    d: Pod anti-affinity は Pod を照合するもので、Node プール名を照合しません。

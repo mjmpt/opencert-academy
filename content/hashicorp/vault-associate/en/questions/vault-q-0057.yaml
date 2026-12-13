@@ -1,0 +1,44 @@
+id: vault-q-0057
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-4b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A completed job no longer needs the dynamic database credential it received.
+question: What should the operator do with its lease?
+options:
+- id: a
+  text: Revoke the lease.
+- id: b
+  text: Create a periodic token.
+- id: c
+  text: Leave it until an arbitrary later renewal.
+- id: d
+  text: Renew it once to preserve audit history.
+answer:
+- a
+explanation:
+  correct: When the consumer is finished, revoke the lease rather than extend unnecessary access.
+  wrong:
+    b: A periodic token is a different authentication object and does not clean up this secret lease.
+    c: Leaving the credential active retains avoidable access until its eventual expiry.
+    d: Renewal keeps the credential valid longer even though its consumer has finished.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/lease
+  title: Lease, renew, and revoke | Vault
+  checked: '2026-12-12'
+  expect:
+  - When a lease is revoked
+  - automatically revokes
+  - sys/leases endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: kcn-q-0054
+exam: kcna
+lang: zh-hans
+scenario: 一个 API 容器每隔几分钟就会重启。当前日志流为空，而 Pod 状态显示先前有一个已终止的实例。
+question: 哪个命令可以获取最相关的应用输出？
+options:
+- id: a
+  text: kubectl get events -n shop
+- id: b
+  text: kubectl logs api-pod -n shop --previous
+- id: c
+  text: kubectl describe service api -n shop
+- id: d
+  text: kubectl rollout history deployment/api -n shop
+explanation:
+  correct: previous 标志会获取上一个已终止容器的日志，其中可能包含导致重启的故障信息。
+  wrong:
+    a: 事件可以提供组件级线索，但这里需要的是已终止进程的输出。
+    c: 检查 Service 不会获取容器输出。
+    d: 滚动更新历史会列出修订版本，不会显示进程日志。

@@ -1,0 +1,44 @@
+id: kca-q-0051
+exam: kca
+objective_ids:
+- kca-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Kubernetes platform team needs to reject a Service when a conditional comparison on request data is
+  true. The condition is not a simple required field pattern, and the denial criteria must be explicit.
+question: Which validation construct is designed for this conditional rejection logic?
+options:
+- id: a
+  text: A deny element with conditions in the validation rule
+- id: b
+  text: A mutation rule that changes the field to an arbitrary value
+- id: c
+  text: A policy report configuration without a validation rule
+- id: d
+  text: A generate rule that creates a second Service
+answer:
+- a
+explanation:
+  correct: Kyverno documents deny with conditions for advanced validation logic that determines when to allow or
+    deny a request.
+  wrong:
+    b: Mutation changes data and does not express a clear conditional rejection requirement.
+    c: Reports record results but do not define the condition to reject a request.
+    d: Generation creates resources and does not validate the submitted Service.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/validate/
+  title: Validate rules (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - For more advanced processing using tripartite expressions (key-operator-value), define a deny element in the validation rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

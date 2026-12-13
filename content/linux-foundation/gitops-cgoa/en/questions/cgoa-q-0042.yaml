@@ -1,0 +1,50 @@
+id: cgoa-q-0042
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-related-practices-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production change passes tests and security scans, is merged to the environment repository, and is successfully
+  reconciled. Minutes later, monitoring shows a sharp rise in failed requests. The prior release used a vulnerable
+  library that has since been disclosed.
+question: Which response best combines operational feedback with a security-aware release decision?
+options:
+- id: a
+  text: Revert the repository immediately to the prior revision because successful reconciliation proves that release
+    is safe.
+- id: b
+  text: Ignore the alert because all configured pipeline checks passed before merge.
+- id: c
+  text: Investigate the failure, assess whether the prior artifact remains safe, and record a reviewed corrective
+    desired-state change.
+- id: d
+  text: Manually edit production objects and leave the repository unchanged to avoid a new review.
+answer:
+- c
+explanation:
+  correct: Runtime signals require investigation after deployment. A rollback must account for the vulnerability,
+    and the correction should be captured through an authorized, reviewable change path.
+  wrong:
+    a: A previous revision may reintroduce a known vulnerability. A rollback should be based on current service
+      and security risk, not reconciliation success alone.
+    b: Configured scans and tests have coverage limits, and they do not prove that the running service is healthy.
+    d: An undocumented edit can be overwritten by reconciliation and removes the durable record of the intended
+      correction.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Argo CD automated sync policy
+  checked: '2026-12-13'
+  expect:
+  - Automated Sync Policy
+  - will only be performed if the application is OutOfSync
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

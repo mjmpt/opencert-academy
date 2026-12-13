@@ -1,0 +1,44 @@
+id: vaultadv-q-0005
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An infrastructure team configures Vault with Integrated Storage. As the Raft dataset grew during load
+  testing, resident memory rose sharply. The host currently has unencrypted swap enabled.
+question: Which production hardening plan addresses both the storage behavior and the exposure from swapped memory?
+options:
+- id: a
+  text: Enable mlock and keep swap so the kernel can reclaim the Raft mappings.
+- id: b
+  text: Remove the explicit mlock setting and rely on the platform default.
+- id: c
+  text: Set disable_mlock explicitly and disable swap or use encrypted swap.
+- id: d
+  text: Move only the audit log to a separate filesystem and retain current memory settings.
+answer:
+- c
+explanation:
+  correct: Integrated Storage requires an explicit disable_mlock value, and HashiCorp recommends disabling mlock
+    for this storage mode. Swap must still be disabled or encrypted to limit exposure of other sensitive memory.
+  wrong:
+    a: Locked memory-mapped Raft data can drive resident memory growth and out-of-memory conditions.
+    b: The Integrated Storage configuration requires an explicit disable_mlock value.
+    d: Separating an audit filesystem does not address mlock behavior or unencrypted swap.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/configuration
+  title: Vault configuration parameters (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - You must set an explicit value for disable_mlock if you use integrated storage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

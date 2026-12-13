@@ -1,0 +1,46 @@
+id: prom-q-0077
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-alerting-basics
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A latency expression briefly crosses its threshold during normal traffic bursts. Service owners decide
+  that a page is warranted only when the condition persists for ten minutes.
+question: Which rule setting implements that persistence requirement?
+options:
+- id: a
+  text: 'Set `keep_firing_for: 10m` on the rule.'
+- id: b
+  text: 'Add a `group_wait: 10m` duration to the Alertmanager route.'
+- id: c
+  text: Add a ten-minute silence to the alert labels.
+- id: d
+  text: 'Add a `for: 10m` duration to the alerting rule.'
+answer:
+- d
+explanation:
+  correct: The `for` clause requires the expression result to remain active across the configured duration before
+    the alert fires.
+  wrong:
+    a: '`keep_firing_for` extends firing after a condition stops matching; it does not delay the initial firing
+      transition.'
+    b: '`group_wait` controls when a grouped notification is initially sent, after alerts are firing.'
+    c: A silence suppresses matching notifications and does not require the expression to persist.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+  title: Alerting rules (Prometheus)
+  checked: 2026-12-13
+  expect:
+  - active during each evaluation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

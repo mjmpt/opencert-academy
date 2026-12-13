@@ -1,0 +1,23 @@
+id: ghf-q-0071
+exam: github-foundations
+lang: es
+scenario: Una solicitud de incorporación de cambios tiene dos revisores, pero nadie coordina el trabajo de implementación
+  pendiente. El líder del proyecto quiere que sea visible quién es responsable de ese trabajo.
+question: ¿Qué acción registra mejor esa responsabilidad?
+options:
+- id: a
+  text: Añadir a la persona coordinadora como responsable de la solicitud de incorporación de cambios
+- id: b
+  text: Añadir la solicitud de incorporación de cambios a un hito sin asignar a nadie
+- id: c
+  text: Añadir una etiqueta que incluya el nombre de usuario de la persona coordinadora
+- id: d
+  text: Crear una respuesta guardada que nombre a la persona coordinadora
+explanation:
+  correct: Los responsables aclaran quién trabaja en una incidencia o solicitud de incorporación de cambios y hacen
+    visible a la persona coordinadora como responsable.
+  wrong:
+    b: Un hito agrupa el trabajo para alcanzar un objetivo del repositorio, pero no identifica a la persona que
+      lo coordina.
+    c: Una etiqueta clasifica el elemento y no es el registro de responsabilidad admitido.
+    d: Una respuesta guardada es texto para comentarios y no registra una asignación.

@@ -1,0 +1,51 @@
+id: lpidev-q-0081
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After a collector restart, an incident search shows fewer application events than the source counter reported.
+  Destination writes now succeed, but the team has not checked collector state or query settings.
+question: Which diagnostic sequence gives the strongest evidence about where records were lost?
+options:
+- id: a
+  text: Compare source output, collector input and retries, destination acceptance, then validate query time and
+    labels.
+- id: b
+  text: Increase log verbosity on the application and assume the store will receive it.
+- id: c
+  text: Rebuild the dashboard before inspecting the collection path.
+- id: d
+  text: Expand retention, then compare dashboard totals from the previous month.
+answer:
+- a
+explanation:
+  correct: Checking each pipeline stage separates source loss, collection or delivery failures, rejected writes,
+    and search mismatches.
+  wrong:
+    b: More source output does not establish that the collector read or delivered those records.
+    c: A dashboard can display a misleading result, but rebuilding it before checking ingestion leaves the pipeline
+      unexamined.
+    d: Retention changes do not identify a current delivery gap, and unrelated totals may hide the failure point.
+sources:
+- url: https://docs.opensearch.org/latest/observing-your-data/ingesting-observability-data/
+  title: Ingesting observability data (OpenSearch)
+  checked: '2026-12-13'
+  expect:
+  - Log collector or OpenTelemetry Collector
+- url: https://docs.fluentbit.io/manual/concepts/data-pipeline
+  title: Data pipeline (Fluent Bit)
+  checked: '2026-12-13'
+  expect:
+  - Data processing flows through the pipeline following these concepts in order
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

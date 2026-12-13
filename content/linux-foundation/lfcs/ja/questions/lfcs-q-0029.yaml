@@ -1,0 +1,20 @@
+id: lfcs-q-0029
+exam: lfcs
+lang: ja
+scenario: 本番データベースホストの時刻が、承認済みの時刻ソースより数分遅れています。チームは時計を一気に変更しても安全かどうか判断する前に調査しています。
+question: 残りの補正を適用するため、時計を直ちに一気に進めるchronyの操作はどれですか？
+options:
+- id: a
+  text: 運用への影響が許容できることを確認した後、chronyc makestepを実行する。
+- id: b
+  text: timedatectl timesync-statusを実行し、同期状態を調べる。
+- id: c
+  text: chronyc trackingを実行し、現在のオフセットを表示する。
+- id: d
+  text: タイムゾーンをソースサーバーのタイムゾーンに変更する。
+explanation:
+  correct: chronyc makestepは残りの緩やかな補正を取り消し、相当する補正を直ちに適用するため、影響の確認が必要です。
+  wrong:
+    b: このコマンドはsystemd-timesyncdの状態を報告するもので、chronyが管理する時計をステップ補正しません。
+    c: trackingはローカル時計の状態を報告しますが、それ自体で補正を適用することはありません。
+    d: タイムゾーンは表示される現地時刻に影響しますが、基準時刻からの実際のオフセットには影響しません。

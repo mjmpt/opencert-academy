@@ -1,0 +1,23 @@
+id: dbde-q-0020
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um trabalho Spark noturno lê um subconjunto grande e limitado por data de um banco de dados externo por
+  meio de uma conexão JDBC do Unity Catalog. O DBA da origem relata que a consulta está afetando os usuários transacionais.
+question: O que o engenheiro deve alterar primeiro?
+options:
+- id: a
+  text: Aumentar o número de partições do Spark sem alterar o predicado da origem.
+- id: b
+  text: Gravar a mesma tabela completa em uma segunda tabela Delta antes de filtrá-la.
+- id: c
+  text: Usar uma consulta ou um predicado de origem limitado que restrinja o intervalo de datas e as linhas extraídas.
+- id: d
+  text: Substituir a leitura JDBC por uma instrução UPDATE no banco de dados externo.
+explanation:
+  correct: Uma extração limitada reduz o trabalho solicitado à origem transacional e as linhas transferidas para
+    o Spark. A equipe deve verificar o comportamento da consulta no lado da origem e o limite incremental necessário.
+  wrong:
+    a: Mais partições do Spark podem aumentar o trabalho simultâneo na origem; elas não limitam a consulta de origem
+      e podem piorar a carga.
+    b: Copiar a tabela completa antes de filtrá-la aumenta o trabalho na origem e a transferência.
+    d: A origem JDBC do Spark não oferece suporte a DML arbitrário no nível de linha como estratégia de ingestão.

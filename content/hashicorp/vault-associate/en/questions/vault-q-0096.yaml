@@ -1,0 +1,47 @@
+id: vault-q-0096
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-7b
+type: single
+difficulty_target: medium
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/seal
+  title: Seal/Unseal | HashiCorp Developer
+  checked: '2026-12-13'
+  expect:
+  - The API deletes the root key from memory and requires another unseal process to restore it.
+  - 'Once you unseal a Vault node, it remains unsealed until one of the following happens:'
+origin: ai-draft
+lang: en
+scenario: During a security incident, an authorized operator seals Vault. Applications then receive sealed errors,
+  while the storage backend remains mounted and reachable.
+question: What did the seal operation do?
+options:
+- id: a
+  text: It removed the applications’ policies but left secret reads available.
+- id: b
+  text: It permanently deleted the root key and requires the backend to be initialized again.
+- id: c
+  text: It removed the root key from memory, so Vault needs another unseal process before normal data access resumes.
+- id: d
+  text: It stopped the storage backend and restarted the Raft cluster.
+answer:
+- c
+explanation:
+  correct: The seal API deletes the root key from memory. Vault stays sealed until it is restarted or the appropriate
+    unseal operation succeeds; sealing does not itself erase the backend.
+  wrong:
+    a: Sealing changes cryptographic availability. It does not remove policies, and normal data reads cannot proceed
+      while sealed.
+    b: Sealing removes the active root key from memory, not the persisted initialized state. Reinitializing is not
+      the recovery action.
+    d: The seal operation does not stop or restart the storage backend.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

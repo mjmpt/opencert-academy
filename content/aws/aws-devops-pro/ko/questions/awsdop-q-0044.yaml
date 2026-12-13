@@ -1,0 +1,20 @@
+id: awsdop-q-0044
+exam: aws-devops-pro
+lang: ko
+scenario: 워크로드에 장애 조치를 위한 대기 데이터베이스가 필요하며, 보고용 읽기 작업은 기본 데이터베이스에서 계속 수행됩니다.
+question: 이 요구 사항에 맞는 RDS 배포 설명은 무엇입니까?
+options:
+- id: a
+  text: 모든 대기 인스턴스를 읽기 작업에 사용해야 하는 Multi-AZ DB 클러스터
+- id: b
+  text: ALB 상태 확인을 사용하는 단일 AZ 데이터베이스
+- id: c
+  text: 읽기 트래픽을 처리하지 않는 대기 인스턴스 하나가 있는 Multi-AZ DB 인스턴스 배포
+- id: d
+  text: 데이터베이스 백업을 저장하는 Route 53 상태 확인
+explanation:
+  correct: Multi-AZ DB 인스턴스 배포에는 장애 조치를 지원하는 대기 인스턴스 하나가 있으며, 이 인스턴스는 읽기 트래픽을 처리하지 않습니다.
+  wrong:
+    a: Multi-AZ DB 클러스터의 대기 인스턴스는 읽기 트래픽도 처리할 수 있으므로 이 설명은 정확하지 않습니다.
+    b: 단일 AZ 데이터베이스는 설명된 Multi-AZ 대기 인스턴스를 제공하지 않습니다.
+    d: Route 53 상태 확인은 데이터베이스 백업을 저장하지 않습니다.

@@ -1,0 +1,42 @@
+id: cnpa-q-0043
+exam: cnpa
+objective_ids:
+- cnpa-2.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team finds a cloud key in a workflow log. The line appears masked in the user interface.
+question: What should the incident owner do first?
+options:
+- id: a
+  text: Delete the workflow file and assume the key is no longer usable.
+- id: b
+  text: Rerun the same job to confirm whether masking works.
+- id: c
+  text: Leave the key active because the interface redacted it.
+- id: d
+  text: Revoke or rotate the key, then investigate its use and restrict the affected log.
+answer:
+- d
+explanation:
+  correct: Masking is not guaranteed for transformed values, and an exposed credential must be treated as compromised.
+  wrong:
+    a: Deleting workflow configuration does not invalidate a copied credential.
+    b: Rerunning can create more exposure and does not establish safety.
+    c: Redaction is not proof that no recipient or transformed output saw the value.
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - minimum required permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

@@ -1,0 +1,24 @@
+id: lfcs-q-0067
+exam: lfcs
+lang: de
+scenario: Ein Datenbankhost weist nach monatelangem Betrieb Milliarden abgeschlossener Lesevorgänge in /sys/block/vda/stat
+  aus. Der Dienst ist derzeit inaktiv, und der Administrator möchte die aktuelle Leseaktivität ermitteln.
+question: Welche Beobachtung liefert die nützlichste Rate für den aktuellen Zeitraum?
+options:
+- id: a
+  text: Die Zahl der Lesevorgänge über die gesamte Laufzeit durch die konfigurierte Festplattenkapazität des Servers
+    teilen.
+- id: b
+  text: Die Zahl der Lesevorgänge mit der Anzahl eingehängter Dateisysteme vergleichen.
+- id: c
+  text: Lesezähler aus zwei mit Zeitstempel versehenen Momentaufnahmen über ein bekanntes Intervall vergleichen.
+- id: d
+  text: Den aktuellen Lesezähler als pro Sekunde abgeschlossene Lesevorgänge behandeln.
+explanation:
+  correct: Die Kernel-Zähler sind kumulativ. Daher ergibt die Differenz über die verstrichene Zeit die Rate der
+    im Zeitraum abgeschlossenen Lesevorgänge, sofern der Zähler nicht zurückgesetzt wurde.
+  wrong:
+    a: Kapazität ist keine verstrichene Zeit und kann eine kumulative Anzahl nicht in eine E/A-Rate umrechnen.
+    b: Die Anzahl der Mounts sagt nichts darüber aus, wie viele Leseanforderungen in diesem Intervall abgeschlossen
+      wurden.
+    d: Ein Laufzeitzähler entspricht ohne Ausgangswert und Zeitstempel keinem Wert pro Sekunde.

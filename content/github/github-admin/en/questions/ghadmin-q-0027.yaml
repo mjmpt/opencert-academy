@@ -1,0 +1,46 @@
+id: ghadmin-q-0027
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A GitHub Enterprise Cloud organization wants only organization owners to invite new outside collaborators.
+  An enterprise owner may already have set a repository management policy.
+question: What should the organization administrator do first?
+options:
+- id: a
+  text: Create a secret team for external users and use it to block all collaborator invitations.
+- id: b
+  text: Change each repository’s ruleset to Evaluate and expect invitations to stop.
+- id: c
+  text: Downgrade every repository administrator to read, which automatically removes existing collaborators.
+- id: d
+  text: Check whether an enterprise-level policy controls the setting, then configure the organization’s collaborator
+    permission if allowed.
+answer:
+- d
+explanation:
+  correct: An organization can restrict invitations to owners on Enterprise Cloud, but an enterprise-level policy
+    may control whether the local setting is configurable.
+  wrong:
+    a: Teams do not block outside collaborator invitations, and outside collaborators cannot be team members.
+    b: Ruleset evaluation governs repository interactions with refs, not who may invite outside collaborators.
+    c: Changing roles does not necessarily remove existing collaborators and is broader than changing invitation
+      authority.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/setting-permissions-for-adding-outside-collaborators
+  title: Setting permissions for adding outside collaborators
+  checked: '2026-12-13'
+  expect:
+  - you can configure who can add outside collaborators to organization repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

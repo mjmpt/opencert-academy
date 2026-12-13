@@ -1,0 +1,45 @@
+id: lfcs-q-0077
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-essential-commands-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a brief slowdown, an administrator runs `vmstat 2 6`. The first line shows large historical paging
+  totals, while later lines show little activity.
+question: How should the administrator interpret the first report?
+options:
+- id: a
+  text: It represents exactly the first two seconds after the command started.
+- id: b
+  text: It is the average since boot, so use later interval rows to assess the slowdown.
+- id: c
+  text: It reports only the process that currently has the most memory.
+- id: d
+  text: It is the projected paging rate for the next six intervals.
+answer:
+- b
+explanation:
+  correct: The initial `vmstat` report summarizes averages since the last reboot. Subsequent reports describe the
+    requested sampling periods.
+  wrong:
+    a: The first row is not a two-second sample; the delay applies to additional reports.
+    c: '`vmstat` reports system-wide process, memory, paging, I/O, and CPU information rather than a single process''s
+      memory use.'
+    d: The command reports observed statistics, not a forecast of future paging.
+sources:
+- url: https://man7.org/linux/man-pages/man8/vmstat.8.html
+  title: vmstat(8), Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - The first report produced gives averages since the last reboot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

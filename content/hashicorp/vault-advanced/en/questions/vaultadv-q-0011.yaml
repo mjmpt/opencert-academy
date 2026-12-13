@@ -1,0 +1,49 @@
+id: vaultadv-q-0011
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team has initialized its first Vault Integrated Storage server and prepared two new servers with matching
+  seal configuration. The team wants an automated enrollment process and must avoid changing membership while a
+  node is still catching up.
+question: What should the operator do after configuring a new server with retry_join?
+options:
+- id: a
+  text: Start all prepared servers at once, then remove any peer that does not respond.
+- id: b
+  text: Wait for the new node to become healthy and a voter when applicable before adding another.
+- id: c
+  text: Copy the initialized server's Raft directory to each new host before startup.
+- id: d
+  text: Treat a running Vault process as proof that the server joined and replicated.
+answer:
+- b
+explanation:
+  correct: HashiCorp recommends joining one node at a time and waiting for it to become healthy and, where applicable,
+    a voter. This makes failures observable before the next topology change.
+  wrong:
+    a: Concurrent joins obscure which membership change failed and do not follow the documented sequential operating
+      guidance.
+    c: A new node should join the cluster and receive replicated data. Copying an existing member's local Raft directory
+      can duplicate state and identity.
+    d: A process can be running without being a healthy Raft peer. Verify membership and health through the peer
+      list or Autopilot state.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/integrated-storage
+  title: Integrated Storage (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Always join nodes to a cluster one at a time
+  - wait for the node to become healthy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

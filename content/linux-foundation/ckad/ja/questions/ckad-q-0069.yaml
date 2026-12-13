@@ -1,0 +1,24 @@
+id: ckad-q-0069
+exam: ckad
+objective_ids:
+- ckad-5.2
+type: single
+difficulty_target: hard
+lang: ja
+scenario: Selector ベースの Service は DNS で名前解決できますが、EndpointSlice に Ready なアドレスがありません。
+question: 最初に行う診断として最適なのはどれですか？
+options:
+- id: a
+  text: Service の Selector と実際の Pod ラベルを比較し、次に Pod の Readiness を確認する。
+- id: b
+  text: Service の DNS 名を、最近確認した Pod IP に置き換える。
+- id: c
+  text: エンドポイントを作成するため、Service タイプを LoadBalancer に変更する。
+- id: d
+  text: コントロールプレーンに一致する Pod を再作成させるため、EndpointSlice を削除する。
+explanation:
+  correct: 使用可能なバックエンドがなくても、DNS では Service の名前解決ができる場合があります。後続のネットワーク経路を調べる前に、Selector の一致と Readiness を確認してください。
+  wrong:
+    b: Pod IP は変わり得る一時的な回避策で Service の名前解決も迂回します。まず Ready な Endpoint がない理由を調べます。
+    c: LoadBalancer に変更しても Selector の不一致や Pod の未準備は直らず、利用可能な Endpoint がないままの場合があります。
+    d: EndpointSlice はコントローラーが管理する Endpoint 情報です。削除しても一致する Pod は作られず、Selector や Readiness の問題も直りません。

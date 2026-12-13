@@ -1,0 +1,50 @@
+id: vaultadv-q-0023
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1h
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Shamir-sealed cluster is unsealed and healthy. A change request calls for seven new unseal shares, with
+  four required to reconstruct the key. Three current custodians are available.
+question: What is the correct conclusion before the operator starts this rekey?
+options:
+- id: a
+  text: The requested threshold is invalid because it must be lower than the share count.
+- id: b
+  text: The operation can start only after all seven existing shares are submitted.
+- id: c
+  text: The operation cannot start because the current quorum threshold is unknown and three custodians may not
+    satisfy it.
+- id: d
+  text: The request is structurally valid, but the current unseal quorum must be met to authorize the rekey.
+answer:
+- d
+explanation:
+  correct: Four is no greater than seven, so the proposed new share configuration is valid. Rekey still requires
+    the existing quorum, and the scenario does not establish that three current shares meet it.
+  wrong:
+    a: The documented requirement is that the threshold be less than or equal to the share count. Four is less than
+      seven.
+    b: The requested new share count does not determine the number of old shares required. The current quorum authorizes
+      the operation.
+    c: It is necessary to confirm whether the available current shares meet the existing threshold, but the request
+      itself is valid and the operator can determine that before starting.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/operator/rekey
+  title: operator rekey command (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - requires the Vault is unsealed
+  - quorum of existing unseal keys
+  - must be less than or equal to -key-shares
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

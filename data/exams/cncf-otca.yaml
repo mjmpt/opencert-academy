@@ -1,0 +1,65 @@
+# OpenTelemetry Certified Associate. Current public outline verified 2026-12-13.
+# Competencies are short paraphrases of the current CNCF curriculum.
+exams:
+  - id: cncf-otca
+    vendor: Linux Foundation
+    name: "OpenTelemetry Certified Associate"
+    code: OTCA
+    version: "Current public CNCF OTCA curriculum, checked 2026-12-13"
+    target_for_content: true
+    version_notes: "The Linux Foundation page and CNCF curriculum repository identify the active OTCA exam and current public outline. No numbered exam version or retirement date is published on the pages checked."
+    exam_languages: [en]
+    language_notes: "The Linux Foundation FAQ's exam-language table lists OTCA in English only. Polish is not listed. German, Japanese, and Simplified Chinese are also not listed for OTCA. PSI secure-browser interface language availability is separate from exam content language. Checked 2026-12-13."
+    question_count: "to confirm (not stated on the official OTCA page, FAQ, or public curriculum)"
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: "75% or above"
+    aliases: [OTCA, "OpenTelemetry Certified Associate"]
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true, estimated: [questions, pass], note: "60 practice questions is an OpenCert Academy estimate, not a confirmed exam question count. The 90-minute duration and 75% passing threshold match the Linux Foundation multiple-choice FAQ." }
+    price_usd: 250
+    retirement: "not stated on the official pages checked"
+    level: associate
+    checked: 2026-12-13
+    notes: "Online, remotely proctored multiple-choice exam. The Linux Foundation certification page lists a 12-month exam eligibility window, two exam attempts, and certification validity of two years. No prerequisites."
+    sources:
+      - https://training.linuxfoundation.org/certification/opentelemetry-certified-associate-otca/
+      - https://docs.linuxfoundation.org/tc-docs/certification/faq-mc
+      - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
+      - https://github.com/cncf/curriculum/blob/main/otca/README.md
+    domains:
+      - id: cncf-otca-domain-1
+        name: "Fundamentals of Observability"
+        weight: "18%"
+        objectives:
+          - { id: cncf-otca-1.1, name: "Explain telemetry data" }
+          - { id: cncf-otca-1.2, name: "Apply semantic conventions" }
+          - { id: cncf-otca-1.3, name: "Understand instrumentation" }
+          - { id: cncf-otca-1.4, name: "Interpret analysis and outcomes" }
+      - id: cncf-otca-domain-2
+        name: "The OpenTelemetry API and SDK"
+        weight: "46%"
+        objectives:
+          - { id: cncf-otca-2.1, name: "Understand the OpenTelemetry data model" }
+          - { id: cncf-otca-2.2, name: "Use composability and extension points" }
+          - { id: cncf-otca-2.3, name: "Configure OpenTelemetry" }
+          - { id: cncf-otca-2.4, name: "Work with tracing, metric, and log signals" }
+          - { id: cncf-otca-2.5, name: "Understand SDK pipelines" }
+          - { id: cncf-otca-2.6, name: "Propagate context" }
+          - { id: cncf-otca-2.7, name: "Understand agents" }
+      - id: cncf-otca-domain-3
+        name: "The OpenTelemetry Collector"
+        weight: "26%"
+        objectives:
+          - { id: cncf-otca-3.1, name: "Configure the Collector" }
+          - { id: cncf-otca-3.2, name: "Deploy the Collector" }
+          - { id: cncf-otca-3.3, name: "Scale the Collector" }
+          - { id: cncf-otca-3.4, name: "Build Collector pipelines" }
+          - { id: cncf-otca-3.5, name: "Transform telemetry data" }
+      - id: cncf-otca-domain-4
+        name: "Maintaining and Debugging Observability Pipelines"
+        weight: "10%"
+        objectives:
+          - { id: cncf-otca-4.1, name: "Maintain context propagation" }
+          - { id: cncf-otca-4.2, name: "Debug observability pipelines" }
+          - { id: cncf-otca-4.3, name: "Handle errors" }
+          - { id: cncf-otca-4.4, name: "Manage schema changes" }

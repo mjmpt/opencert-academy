@@ -1,0 +1,44 @@
+id: vaultadv-q-0075
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An authenticated request has an ACL grant, but an applicable RGP fails at hard-mandatory. An EGP on the
+  endpoint would pass.
+question: What is the request outcome?
+options:
+- id: a
+  text: It is denied because a failed applicable policy denies the request'
+- id: b
+  text: It is allowed because EGPs are evaluated before RGPs'
+- id: c
+  text: It is retried using the root policy automatically'
+- id: d
+  text: It is allowed because any passing policy overrides a failed policy'
+answer:
+- a
+explanation:
+  correct: Vault evaluates applicable checks in sequence, and failure at any stage denies the request. A later passing
+    EGP cannot undo the RGP failure.
+  wrong:
+    b: For authenticated requests ACL checks precede RGPs, followed by EGPs.
+    c: Vault does not retry the request as root, and root-token bypass behavior is not automatic escalation.
+    d: Applicable policy checks are not an any-pass rule; a failure at a stage denies the request.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/sentinel
+  title: Manage Vault policies with Sentinel (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Any failure at any of these steps results in a denied request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

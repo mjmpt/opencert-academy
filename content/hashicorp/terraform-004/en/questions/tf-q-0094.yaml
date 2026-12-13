@@ -1,0 +1,42 @@
+id: tf-q-0094
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-7b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer knows a state contains database resources but needs their Terraform addresses first.
+question: Which command provides the address list without changing state?
+options:
+- id: a
+  text: terraform state show
+- id: b
+  text: terraform state rm
+- id: c
+  text: terraform apply
+- id: d
+  text: terraform state list
+answer:
+- d
+explanation:
+  correct: state list reports addresses for resource instances tracked in the selected state.
+  wrong:
+    a: state show displays attributes for one selected instance.
+    b: state rm changes the state binding.
+    c: apply can change remote infrastructure.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/state/list
+  title: terraform state list command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform state list command reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

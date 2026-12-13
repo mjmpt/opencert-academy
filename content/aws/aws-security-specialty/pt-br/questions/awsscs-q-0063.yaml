@@ -1,0 +1,23 @@
+id: awsscs-q-0063
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe de segurança seleciona uma chave KMS gerenciada pelo cliente para um segredo, a fim de controlar a política
+  da chave. A equipe planeja incluir a senha do banco de dados na descrição do segredo para facilitar a consulta durante incidentes.
+question: Qual ajuste protege melhor as informações confidenciais neste projeto?
+options:
+- id: a
+  text: Manter a descrição, pois a chave KMS selecionada criptografa todos os metadados do segredo.
+- id: b
+  text: Colocar a senha em uma tag, que é criptografada separadamente do valor.
+- id: c
+  text: Remover a senha dos metadados, pois o valor do segredo é criptografado, mas a descrição não.
+- id: d
+  text: Substituir a chave gerenciada pelo cliente por uma chave assimétrica para criptografar a descrição.
+explanation:
+  correct: O Secrets Manager criptografa o valor do segredo, enquanto o nome, a descrição, as tags e as configurações de rotação
+    não são criptografados como o valor.
+  wrong:
+    a: A chave KMS protege o valor do segredo por meio de criptografia envelope; ela não criptografa a descrição.
+    b: As tags também são metadados e não são criptografadas como valores de segredos.
+    d: A criptografia de segredos do Secrets Manager oferece suporte a chaves KMS simétricas, e a alteração do tipo de chave
+      não tornaria os metadados confidenciais.

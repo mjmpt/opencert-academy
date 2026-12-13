@@ -1,0 +1,20 @@
+id: ghactions-q-0018
+exam: github-actions
+lang: ko
+scenario: 릴리스 매트릭스는 지원되는 빌드 12개로 확장됩니다. 러너 풀은 한 번에 빌드 세 개를 안전하게 실행할 수 있습니다. 팀은 빌드 하나가 실패하더라도 모든 플랫폼 결과를 원합니다.
+question: 두 요구 사항을 충족하는 전략 설정은 무엇인가요?
+options:
+- id: a
+  text: '`fail-fast: true` 및 `max-parallel: 3`'
+- id: b
+  text: '`fail-fast: false` 및 `max-parallel: 3`'
+- id: c
+  text: '`fail-fast: false` 및 `max-parallel: 12`, 매트릭스를 총 작업 세 개로 제한하기 때문입니다.'
+- id: d
+  text: '`exclude` 빌드를 아홉 개로 설정하고 기본 실패 동작을 유지합니다.'
+explanation:
+  correct: 'fail-fast를 비활성화하면 실패가 발생한 후에도 다른 매트릭스 실행이 완료될 수 있고, max-parallel: 3은 동시 작업 수를 제한합니다. 조합 12개가 모두 예약됩니다.'
+  wrong:
+    a: fail-fast가 활성화되어 있으면 실패 시 다른 매트릭스 작업이 취소될 수 있으므로 팀이 모든 결과를 받지 못할 수 있습니다.
+    c: max-parallel 값이 12이면 최대 12개 실행이 동시에 허용됩니다. 총 작업을 세 개로 제한한다는 뜻은 아닙니다.
+    d: 조합 아홉 개를 제외하면 테스트 범위가 줄어들며, 실패에 따른 취소 동작이나 러너 동시 실행 한도는 제어되지 않습니다.

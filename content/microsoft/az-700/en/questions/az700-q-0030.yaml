@@ -1,0 +1,46 @@
+id: az700-q-0030
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company plans 85 branches with a remote-user VPN gateway in its hub. The
+  team has estimated average traffic but not the peak during regional failover.
+question: What should it do before choosing gateway scale units?
+options:
+- id: a
+  text: Select the smallest scale and monitor after all branches migrate
+- id: b
+  text: Use branch count alone because scale units represent branch totals
+- id: c
+  text: Size each gateway using service-specific throughput, tunnel and failover demand
+- id: d
+  text: Choose the same scale-unit count for every gateway type
+answer:
+- c
+explanation:
+  correct: Gateway scale should account for throughput, concurrency, tunnel count
+    and failover load. Sizing guidance is specific to the gateway type.
+  wrong:
+    a: Migrating all branches before validating peak capacity creates avoidable production
+      risk.
+    b: Branch count alone does not capture throughput, user concurrency or failure
+      demand.
+    d: Scale units are not a universal measure shared by different gateway types.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about
+  title: Microsoft Learn documentation
+  checked: '2026-12-12'
+  expect:
+  - Connectivity automation from Virtual WAN Partner devices
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

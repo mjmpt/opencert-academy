@@ -1,0 +1,46 @@
+id: ica-q-0057
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-security-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The public API team uses an Istio ingress gateway for `api.example.net`. Clients must establish HTTPS,
+  and the gateway should decrypt traffic before forwarding HTTP requests to the in-mesh service.
+question: Which listener design meets the requirement?
+options:
+- id: a
+  text: Configure mesh-wide STRICT workload mTLS and omit the external HTTPS listener.
+- id: b
+  text: Use TLS passthrough so the gateway can inspect HTTP paths after forwarding the encrypted stream.
+- id: c
+  text: Create only a Kubernetes TLS Secret because the gateway automatically serves every Secret in its namespace.
+- id: d
+  text: Configure an HTTPS Gateway listener with TLS mode SIMPLE, the host api.example.net, and credentialName referencing
+    the server certificate Secret.
+answer:
+- d
+explanation:
+  correct: A terminating HTTPS listener with SIMPLE mode presents the server certificate and makes HTTP available
+    for gateway routing.
+  wrong:
+    a: STRICT workload mTLS governs mesh workload connections and does not create the required external listener.
+    b: Passthrough keeps the client TLS session encrypted through the gateway, so it cannot inspect HTTP paths.
+    c: A Secret stores credentials but does not define a listener, host, or route.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/
+  title: Secure Gateways
+  checked: '2026-12-13'
+  expect:
+  - The TLS mode should have the value of SIMPLE
+  - An HTTPS Gateway will perform SNI matching against its configured host
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

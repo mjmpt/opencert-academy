@@ -1,0 +1,20 @@
+id: ckad-q-0052
+exam: ckad
+lang: ja
+scenario: ニュース API はプロセス環境変数 EDITION を読み取ります。ConfigMap は変更されましたが、既存の Pod は引き続き global と報告しています。
+question: 実行中のアプリケーションに更新後の値を受け取らせるには、どの変更が必要ですか？
+options:
+- id: a
+  text: Pod を再作成するかロールアウトし、新しいコンテナーに環境変数を渡す
+- id: b
+  text: キーを binaryData に追加し、Pod は実行したままにする
+- id: c
+  text: ConfigMap の名前空間ラベルを変更する
+- id: d
+  text: ConfigMap オブジェクトに defaultMode を設定する
+explanation:
+  correct: 環境変数はコンテナーの起動時に設定されます。新しいコンテナーは更新後の値を受け取ります。
+  wrong:
+    b: binaryData はバイナリ値向けであり、既存プロセスの環境変数は更新しません。
+    c: ラベルを変更しても、オブジェクトの配置先は変わらず、プロセスも更新されません。
+    d: defaultMode は投影ファイルに適用され、環境変数には適用されません。

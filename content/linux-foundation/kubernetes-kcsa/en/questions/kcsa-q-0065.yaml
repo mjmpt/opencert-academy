@@ -1,0 +1,43 @@
+id: kcsa-q-0065
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cluster review finds no API data encryption configuration.
+question: Which finding about Secrets in etcd is accurate?
+options:
+- id: a
+  text: RBAC makes encryption at rest unnecessary
+- id: b
+  text: The Secret kind encrypts stored data automatically
+- id: c
+  text: Secret data is not encrypted in etcd by default; configure encryption at rest and protect keys
+- id: d
+  text: TLS to the API server encrypts the stored etcd copy
+answer:
+- c
+explanation:
+  correct: Kubernetes documents that Secret objects are not encrypted in etcd by default. Storage encryption is
+    separate from authorization and transport TLS.
+  wrong:
+    a: RBAC controls API requests, not stored representation.
+    b: The Secret kind does not automatically encrypt persisted data.
+    d: TLS protects traffic, not the etcd copy.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/secret/
+  title: Kubernetes official documentation
+  checked: '2026-12-13'
+  expect:
+  - Secret data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

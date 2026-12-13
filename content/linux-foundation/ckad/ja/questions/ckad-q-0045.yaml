@@ -1,0 +1,22 @@
+id: ckad-q-0045
+exam: ckad
+lang: ja
+scenario: namespace `staging` のデプロイジョブには、`deploy-patcher` という名前の Role が必要です。承認済みの変更依頼では、Deployments に対するリソース動詞として
+  `patch` のみが指定されています。
+question: その動詞を指定するフラグを使って、`kubectl create role deploy-patcher ____ --resource=deployments -n staging`
+  を完成させてください。
+options:
+- id: a
+  text: --verb=patch
+- id: b
+  text: --verb=get
+- id: c
+  text: --verb=*
+- id: d
+  text: --verb=update
+explanation:
+  correct: '`--verb=patch` は、チケットで承認された動詞を `staging` の Deployments に対して許可します。'
+  wrong:
+    b: '`--verb=get` が許可するのは読み取りアクセスであり、チケットに記載された patch 操作ではありません。'
+    c: '`--verb=*` は、承認された 1 つの動詞よりも広い権限を許可します。'
+    d: '`--verb=update` は patch とは異なる権限です。'

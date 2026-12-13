@@ -1,0 +1,20 @@
+id: ica-q-0026
+exam: istio-ica
+lang: zh-hans
+scenario: '物流应用有带有标签 `dispatch` 和 `track: stable` 的 `track: candidate` 个 Pod。VirtualService 将带有标记请求头的请求路由到子集 `candidate`，但该请求没有可用端点。'
+question: 要使命名子集解析到候选 Pod，操作员应首先检查哪项配置？
+options:
+- id: a
+  text: 添加第二个 Gateway 服务器，其主机与 Kubernetes Pod 标签匹配。
+- id: b
+  text: 确认 DestinationRule 定义了子集 `candidate`，且其选择器与候选 Pod 标签匹配。
+- id: c
+  text: 向 VirtualService 添加 URI 重写，以便在路由期间创建候选子集。
+- id: d
+  text: 提高候选路由的权重，因为权重会为子集创建端点。
+explanation:
+  correct: 子集由 DestinationRule 声明，并使用工作负载标签进行选择。路由中的名称必须与该声明对应。
+  wrong:
+    a: Gateway 控制经由网关进入的流量。其服务器主机不会定义工作负载子集，也不会选择 Pod 标签。
+    c: 重写会在转发前更改请求属性。它无法创建子集，也无法使其选择器与 Pod 匹配。
+    d: 路由权重会在已配置的目标之间分配流量。对于未定义或为空的子集，权重无法提供端点成员资格。

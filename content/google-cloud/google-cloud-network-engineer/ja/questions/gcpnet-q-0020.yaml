@@ -1,0 +1,20 @@
+id: gcpnet-q-0020
+exam: google-cloud-network-engineer
+lang: ja
+scenario: あるセキュリティチームは、サポート対象のマネージドサービスへのアクセスを制限し、プロジェクト境界を越えるデータ移動を減らしたいと考えています。IAM も引き続き必要です。
+question: この要件に最も適したセキュリティ制御はどれですか？
+options:
+- id: a
+  text: レビュー済みのイングレスルールとエグレスルールを適用した VPC Service Controls のサービス境界を設定します。
+- id: b
+  text: VPC ネットワークピアリングを設定し、ファイアウォールルールをすべてのプロジェクトにコピーします。
+- id: c
+  text: すべてのサブネットで Private Google Access を有効にします。
+- id: d
+  text: マネージドサービスのエンドポイントごとにカスタム静的ルートを設定します。
+explanation:
+  correct: VPC Service Controls は、サポート対象のサービスにサービス境界を提供し、IAM を補完します。
+  wrong:
+    b: ピアリングとルート交換ではサービス境界は作成されず、ファイアウォールルールもコピーされません。
+    c: Private Google Access は接続機能であり、認可境界ではありません。
+    d: 静的ルートでは、マネージドサービスのデータ境界を実装できません。

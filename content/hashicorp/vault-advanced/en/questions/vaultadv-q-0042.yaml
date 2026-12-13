@@ -1,0 +1,45 @@
+id: vaultadv-q-0042
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-4a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Applications can reach Vault only through a load balancer. A standby receives an API request and redirects
+  the client to the active node, but the advertised API address resolves back to the same load balancer and causes
+  repeated redirects.
+question: Which design correction best addresses the routing failure?
+options:
+- id: a
+  text: Point every node's cluster address to the public application URL.
+- id: b
+  text: Route clients to a reachable active API address without a redirect loop.
+- id: c
+  text: Disable Raft so the load balancer can select an active node.
+- id: d
+  text: Set every node's API address to its private Raft data directory.
+answer:
+- b
+explanation:
+  correct: The advertised API address must support the client redirection topology; returning clients to an unchanged
+    load balancer can loop.
+  wrong:
+    a: The cluster address is for peer communication and should not be replaced with a public application URL.
+    c: Raft supplies storage and cluster coordination; disabling it does not repair client redirect behavior.
+    d: An API address is a URL reachable by clients, not a filesystem path.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/ha
+  title: High availability mode (HA)
+  checked: '2026-12-13'
+  expect:
+  - This can cause a redirect loop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

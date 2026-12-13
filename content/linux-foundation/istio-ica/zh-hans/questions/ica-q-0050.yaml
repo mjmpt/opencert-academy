@@ -1,0 +1,20 @@
+id: ica-q-0050
+exam: istio-ica
+lang: zh-hans
+scenario: 一个新的 ALLOW 策略应用于 inventory 服务。此前成功的监控探测现在收到 403，尽管策略中没有指定该探测。
+question: 最可能的解释是什么？
+options:
+- id: a
+  text: ALLOW 策略只加密指定路径，并拒绝明文探测
+- id: b
+  text: 添加策略后，Istio 会将每个健康请求都转换为 JWT 请求
+- id: c
+  text: 第一个适用的 ALLOW 策略会拒绝发往该工作负载且不匹配的请求
+- id: d
+  text: 该策略会停用其命名空间中的所有服务账号身份
+explanation:
+  correct: 允许策略生效后，请求必须匹配某条允许规则。如果希望探测仍能访问，就需要为其有意添加一条匹配规则。
+  wrong:
+    a: 加密由对等身份验证和传输设置控制，而非 ALLOW 的操作语义。
+    b: JWT 处理需通过 RequestAuthentication 单独配置。
+    d: 工作负载授权规则不会停用命名空间身份。

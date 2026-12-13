@@ -1,0 +1,27 @@
+id: az700-q-0003
+exam: az-700
+lang: fr
+scenario: Un partenaire n’accepte les connexions entrantes qu’à partir d’une liste documentée d’adresses publiques
+  de l’entreprise. Le service Azure utilisera six ressources d’adresses IP publiques Standard statiques dans une
+  même région.
+question: Quelle conception répond le mieux à l’exigence d’une plage contiguë connue ?
+options:
+- id: a
+  text: Create six dynamic Basic public IP addresses in separate regions
+- id: b
+  text: Assign private IPs from a delegated application subnet
+- id: c
+  text: Create one public IP and reuse it across all six endpoints
+- id: d
+  text: Create a Standard Public IP Prefix sized for the required addresses and allocate static IPs from it
+explanation:
+  correct: Un préfixe d’adresses IP publiques réserve une plage contiguë à partir de laquelle des ressources d’adresses
+    IP publiques Standard statiques peuvent être créées, sous réserve de la compatibilité des ressources et de la
+    région.
+  wrong:
+    a: Des adresses Basic dynamiques ne fournissent pas la conception demandée, qui repose sur une allocation actuelle
+      de préfixe Standard statique.
+    b: Les adresses privées d’un sous-réseau ne sont pas des adresses publiques autorisées pour le trafic routable
+      sur Internet.
+    c: Une seule adresse ne peut pas servir de six ressources d’adresses IP publiques indépendantes, sauf si l’architecture
+      du service prend spécifiquement en charge un frontend partagé, ce qui n’est pas indiqué.

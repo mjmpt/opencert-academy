@@ -1,0 +1,43 @@
+id: cks-q-0056
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A build pipeline produces an SBOM, but the incident team cannot tell whether it describes the deployed
+  image or an earlier source snapshot.
+question: Which additional record most directly connects the inventory to the deployed artifact?
+options:
+- id: a
+  text: A copy of the source team's quarterly access review.
+- id: b
+  text: The artifact digest and pipeline run identifier attached to the SBOM.
+- id: c
+  text: The human-readable release tag without a build reference.
+- id: d
+  text: The Kubernetes Service name that selects the application Pods.
+answer:
+- b
+explanation:
+  correct: Linking the SBOM to the exact artifact digest and producing pipeline run makes its scope traceable.
+  wrong:
+    a: Access review evidence does not identify the artifact described by this SBOM.
+    c: A tag can be reassigned and does not establish which pipeline produced the content.
+    d: A Service selects endpoints and does not bind an inventory to image content.
+sources:
+- url: https://kubernetes-sigs.github.io/bom/cli-reference/
+  title: BOM CLI Reference (Kubernetes SIGs)
+  checked: '2026-12-13'
+  expect:
+  - bom document query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

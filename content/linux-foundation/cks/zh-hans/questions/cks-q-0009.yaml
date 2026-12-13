@@ -1,0 +1,20 @@
+id: cks-q-0009
+exam: cks
+lang: zh-hans
+scenario: 某托管集群使用 Ingress-NGINX 服务客户门户。主机名专用 Secret 已存在，但未匹配的主机名会收到自签名证书。团队还以为，没有 TLS 块的 Ingress 会自动重定向所有 HTTP 流量。
+question: 哪项运维结论最符合该配置中记录的控制器行为？
+options:
+- id: a
+  text: 在后端 Service 中添加 HTTPS 端口，以启用控制器范围的 HTTP 重定向。
+- id: b
+  text: 将回退证书视为主机名专用 Secret 无效的证据。
+- id: c
+  text: 配置并验证有意设置的默认证书，并针对每个 Ingress 单独测试重定向策略。
+- id: d
+  text: 删除主机名规则，因为回退证书适用于所有具名主机。
+explanation:
+  correct: Ingress-NGINX 可以使用已配置的默认证书来处理兜底 HTTPS 请求；如果未配置默认证书，则可以使用自签名证书。其文档区分了没有 TLS 部分的 Ingress 和带有 TLS 部分的 Ingress，因此必须单独验证重定向行为。
+  wrong:
+    a: 后端端口不会配置控制器面向客户端的重定向策略。
+    b: 未匹配的主机名可能触发回退行为，但这不能证明主机名专用 Secret 无效。
+    d: 回退行为适用于未匹配的名称，不能取代明确的主机规则或证书。

@@ -1,0 +1,25 @@
+id: awsscs-q-0014
+exam: aws-security-specialty
+lang: es
+scenario: Una alarma de registros de CloudWatch pasa a ALARM durante una prueba controlada, pero el punto de conexión
+  de SNS aprobado no recibe nada.
+question: ¿Cuál es el siguiente mejor diagnóstico?
+options:
+- id: a
+  text: Inspeccionar el destino de la acción de la alarma y verificar el tema de SNS y la ruta de entrega de la
+    suscripción.
+- id: b
+  text: Cambiar la consulta de Logs Insights para que devuelva un recuento mayor.
+- id: c
+  text: Reemplazar la alarma por una alarma compuesta para forzar la notificación.
+- id: d
+  text: Tratar el estado de la alarma como prueba de que el suscriptor aceptó el mensaje.
+explanation:
+  correct: La alarma alcanzó ALARM, por lo que las etapas de entrada y evaluación funcionaron para esta prueba.
+    Valide el destino de acción configurado y la entrega posterior.
+  wrong:
+    b: Cambiar una consulta después de una transición a ALARM no permite diagnosticar un destino de notificación
+      defectuoso.
+    c: Una alarma compuesta no repara un destino de SNS no válido o inaccesible.
+    d: CloudWatch no valida las acciones configuradas; el estado ALARM por sí solo no confirma que el suscriptor
+      haya recibido el mensaje.

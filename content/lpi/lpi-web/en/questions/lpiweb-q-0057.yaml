@@ -1,0 +1,43 @@
+id: lpiweb-q-0057
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-035.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An equipment form is rendered again after validation fails. The submitted summary is shown in an EJS template
+  and may contain markup entered by the user.
+question: Which output approach should the template use for the summary?
+options:
+- id: a
+  text: Use escaped EJS output so markup characters are rendered as text.
+- id: b
+  text: Put it in a script block and concatenate it into the page at load time.
+- id: c
+  text: Insert it with EJS raw output so the browser can display the original characters.
+- id: d
+  text: Convert the summary to a route parameter before rendering it.
+answer:
+- a
+explanation:
+  correct: Escaped EJS output prevents user-supplied markup from being interpreted as page markup.
+  wrong:
+    b: Moving untrusted text into a script block creates a separate injection risk and is unnecessary for display.
+    c: Raw output can interpret untrusted markup as HTML and should not be used for a submitted summary.
+    d: A route parameter is still user-controlled input and does not provide output escaping.
+sources:
+- url: https://expressjs.com/en/guide/using-template-engines/
+  title: Using template engines with Express
+  checked: '2026-12-13'
+  expect:
+  - template files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

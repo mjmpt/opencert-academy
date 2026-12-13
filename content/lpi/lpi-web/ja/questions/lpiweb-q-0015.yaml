@@ -1,0 +1,20 @@
+id: lpiweb-q-0015
+exam: lpi-web
+lang: ja
+scenario: 診療所のページでは見出しが正しく表示されていますが、ブラウザーのタブやブックマークには役立つ名前が表示されません。開発者は、表示される見出しを変更せずに文書メタデータを修正したいと考えています。
+question: ブラウザーのタブに使用される文書タイトルを指定する要素はどれですか？
+options:
+- id: a
+  text: <title>診療所のサービス | Northside Health</title>
+- id: b
+  text: <meta name="description" content="診療所のサービス">
+- id: c
+  text: <h1>診療所のサービス</h1>
+- id: d
+  text: <body title="診療所のサービス">
+explanation:
+  correct: title 要素は文書タイトルを表し、一般にブラウザーのタブやブックマークのラベルに使用されます。
+  wrong:
+    b: description は別のメタデータであり、文書タイトルの代わりにはなりません。
+    c: h1 はページに見出しを付ける表示コンテンツですが、文書タイトルのメタデータは設定しません。
+    d: body の title 属性は文書タイトル要素ではなく、メタデータの指定場所としても適切ではありません。

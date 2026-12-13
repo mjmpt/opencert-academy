@@ -1,0 +1,16 @@
+id: pmp-q-0078
+exam: pmp
+lang: pl
+scenario: "W połowie projektu upada dostawca. Zintegrowany plan traktuje się jak dokument historyczny, dlatego skutki kaskadowe ujawniają się podczas cotygodniowych spotkań pełnych chaosu."
+question: "Który mechanizm powinien zapewnić aktualność planu?"
+options:
+  - { id: a, text: "Zastąpienie planu codziennymi odprawami" }
+  - { id: b, text: "Przekazanie planu sponsorowi do przechowania" }
+  - { id: c, text: "Utrzymywanie zintegrowanego planu zarządzania projektem podczas wprowadzania zmian, z aktualnymi zależnościami, zasobami i wartością" }
+  - { id: d, text: "Zamrożenie planu po zatwierdzeniu jako dokumentu umownego" }
+explanation:
+  correct: "Utrzymywanie zintegrowanego planu jest wyraźnie wskazanym mechanizmem. Aktualny, skonsolidowany plan pozwala zarządzić upadkiem dostawcy przez ponowne planowanie zamiast pogrążać projekt w chaosie."
+  wrong:
+    a: "Odprawy pomagają koordynować zadania, ale nie zależności i wartość w skali całego projektu."
+    b: "Przechowywanie planu nie oznacza jego utrzymywania."
+    d: "Zamrożony plan nie opisuje projektu, który uległ zmianie."

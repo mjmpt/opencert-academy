@@ -1,0 +1,45 @@
+id: dbde-q-0091
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-gov-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A finance analyst receives SELECT on the analytics catalog and USE privileges, then asks why a newly created
+  schema is queryable without a table-specific grant.
+question: Which Unity Catalog behavior best explains this result?
+options:
+- id: a
+  text: Catalog privileges can inherit to current and future descendant schemas and data objects.
+- id: b
+  text: Metastore ownership automatically makes every account user a table owner.
+- id: c
+  text: USE CATALOG alone grants SELECT on every child table.
+- id: d
+  text: BROWSE converts metadata visibility into permission to read table rows.
+answer:
+- a
+explanation:
+  correct: A catalog-level SELECT privilege inherits to child schemas and supported data objects, including future
+    children. Required usage privileges still apply.
+  wrong:
+    b: Metastore ownership does not automatically make every account user an owner of each child object.
+    c: USE CATALOG is a traversal privilege and does not by itself grant SELECT on child tables.
+    d: BROWSE supports metadata discovery, not reading table rows.
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts
+  title: Databricks Unity Catalog documentation
+  checked: '2026-12-13'
+  expect:
+  - When you grant a privilege on a parent object, that privilege automatically applies to all current and future
+    child objects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

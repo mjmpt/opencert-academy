@@ -1,0 +1,27 @@
+id: awsscs-q-0022
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe de resposta altera os grupos de segurança de uma instância EC2 para um grupo restritivo de
+  isolamento. Uma conexão suspeita estabelecida antes da alteração continua trocando dados.
+question: O que a equipe de resposta deve entender sobre esse resultado?
+options:
+- id: a
+  text: Conexões rastreadas podem permanecer ativas, portanto avalie um controle de ACL de rede com escopo restrito
+    para o fluxo suspeito.
+- id: b
+  text: A alteração do grupo de segurança falhou, por isso deve ser repetida em todas as contas.
+- id: c
+  text: A instância está segura porque o grupo de segurança substituto bloqueia conexões futuras.
+- id: d
+  text: Grupos de segurança não podem isolar uma instância a menos que ela seja interrompida primeiro.
+explanation:
+  correct: A alteração dos grupos de segurança bloqueia tráfego futuro, mas não encerra conexões rastreadas existentes.
+    A AWS identifica ACLs de rede como uma forma adicional de bloquear conexões suspeitas existentes, cujo impacto
+    em toda a sub-rede deve ser avaliado.
+  wrong:
+    b: Um fluxo rastreado ativo não demonstra que a associação do grupo falhou. Repetir alterações em todas as contas
+      ampliaria o impacto sem evidências.
+    c: Uma conexão que ainda está ativa significa que a contenção desse fluxo está incompleta; a equipe de resposta
+      deve avaliá-lo e bloqueá-lo, se necessário.
+    d: Grupos de segurança podem ser alterados enquanto uma instância está em execução. Interrompê-la é uma opção
+      de resposta separada e mais disruptiva.

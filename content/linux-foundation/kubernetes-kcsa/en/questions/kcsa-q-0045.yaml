@@ -1,0 +1,44 @@
+id: kcsa-q-0045
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team reviews two NetworkPolicies selecting the same database Pods for ingress. One allows the
+  application Pods on TCP 5432, while another permits a wider set of peers on that port.
+question: How should the team determine the effective ingress access?
+options:
+- id: a
+  text: Compare policy names because alphabetical order determines precedence
+- id: b
+  text: Apply the more restrictive policy last so it overrides the broader rule
+- id: c
+  text: Assume the API server rejects policies with overlapping selectors
+- id: d
+  text: Treat the allowed peers as the union of rules from applicable policies
+answer:
+- d
+explanation:
+  correct: NetworkPolicies are additive. For a selected Pod and direction, applicable allow rules combine as a union,
+    so the broader permission remains effective until narrowed or removed.
+  wrong:
+    a: Policy names and alphabetical ordering do not set evaluation precedence.
+    b: NetworkPolicy has no last-applied restrictive override behavior.
+    c: Overlapping selectors are valid and do not cause the API server to reject the policies.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: cgoa-q-0038
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-related-practices-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Terraform-managed cluster is ready, and Argo CD is configured to reconcile workload manifests from an
+  environment repository. A service team plans to deploy a new version without giving its build job standing write
+  access to the production API.
+question: Which change path best preserves the intended separation of responsibilities?
+options:
+- id: a
+  text: Publish an immutable image, propose its reference in Git, and let the reconciler apply the accepted revision.
+- id: b
+  text: Give the build job the Terraform state and let it apply every workload release.
+- id: c
+  text: Ask operations to update each production object by hand after every build.
+- id: d
+  text: Have the build job edit live objects, then remove the matching declarations from Git.
+answer:
+- a
+explanation:
+  correct: The build stage can create and identify an artifact, while a reviewed repository change records the desired
+    deployment. The controller then pulls and reconciles that accepted state.
+  wrong:
+    b: Terraform state should not be broadly distributed to application build jobs. This also merges infrastructure
+      planning with a workload release without a stated reason.
+    c: Manual edits create repeated drift and make the release path harder to reproduce and audit.
+    d: Direct edits bypass the repository's desired state. The controller may overwrite them, and removing declarations
+      abandons the managed configuration.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Argo CD automated sync policy
+  checked: '2026-12-13'
+  expect:
+  - the pipeline makes a commit and push to the Git repository
+  - desired manifests in Git, and the live state in the cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

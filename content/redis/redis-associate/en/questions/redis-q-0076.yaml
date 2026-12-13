@@ -1,0 +1,49 @@
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-5.2
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: redis-q-0076
+difficulty_target: medium
+scenario: A product import sends 500 independent SET commands in a pipeline with transaction=False. A reader must
+  never see a partially updated catalog generation.
+question: What should the engineer conclude?
+options:
+- id: a
+  text: The pipeline reduces communications but does not provide transaction isolation for the batch.
+- id: b
+  text: The import must use WATCH on every catalog key, which makes the writes rollback-capable.
+- id: c
+  text: The Redis server delays every individual SET until the Python process closes the client.
+- id: d
+  text: The pipeline guarantees all 500 writes become visible as one isolated operation.
+answer:
+- a
+explanation:
+  correct: A non-transactional pipeline batches operations, but does not promise that readers see the group as one
+    isolated update.
+  wrong:
+    b: WATCH provides optimistic conflict detection, not general rollback or snapshot publication.
+    c: Execution occurs when execute() is called, not when the client closes.
+    d: Non-transactional batching explicitly does not provide that transaction guarantee.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/transpipe/
+  title: Pipelines and transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - transaction parameter to False
+- url: https://redis.io/docs/latest/develop/using-commands/transactions/
+  title: Transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - All the commands in a transaction are serialized

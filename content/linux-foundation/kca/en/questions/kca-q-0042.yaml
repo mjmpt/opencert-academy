@@ -1,0 +1,45 @@
+id: kca-q-0042
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A validation policy is configured for enforcement. A developer submits a matching Deployment that fails
+  validation, while older Deployments already exist in the namespace. The team also reviews policy reports.
+question: What should the operator expect from these two evaluation paths?
+options:
+- id: a
+  text: The admission request can be rejected, while report findings describe evaluated existing resources.
+- id: b
+  text: The policy object is rejected because background scans require enforcement to be disabled.
+- id: c
+  text: The admission request is always stored, while reports delete every invalid Deployment.
+- id: d
+  text: The admission request is changed by the report, while validation only runs on existing resources.
+answer:
+- a
+explanation:
+  correct: Enforced validation can reject a matching admission request. Background scans and reports provide findings
+    about resources evaluated outside that admission decision.
+  wrong:
+    b: The described behavior does not imply the policy object itself is invalid; enforcement and reporting are
+      separate behavior paths.
+    c: Enforced validation can reject the request, and policy reports do not automatically delete invalid resources.
+    d: Admission validation evaluates submitted requests, while a report does not mutate the incoming request.
+sources:
+- url: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/
+  title: ClusterPolicy overview
+  checked: '2026-12-13'
+  expect:
+  - periodic scans of Kubernetes resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

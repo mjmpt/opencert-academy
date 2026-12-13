@@ -1,0 +1,44 @@
+id: kcsa-q-0074
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'In namespace `orders`, a policy selects Pods labeled `app: api` and lists only `policyTypes: [Ingress]`.
+  An operator notices that an API Pod can still open outbound connections to arbitrary hosts.'
+question: Which change addresses the missing egress restriction?
+options:
+- id: a
+  text: 'Add the `app: api` label to the namespace metadata.'
+- id: b
+  text: Add `Egress` to the policy types and define the approved outbound destinations.
+- id: c
+  text: Add an ingress peer that selects the API Pods in the same namespace.
+- id: d
+  text: Change the API Service from ClusterIP to headless mode.
+answer:
+- b
+explanation:
+  correct: Ingress and egress isolation are independent. The policy must select the Pod for egress and specify its
+    allowed destinations.
+  wrong:
+    a: The policy's podSelector matches Pod labels. A namespace label does not select those Pods.
+    c: An ingress peer changes which inbound sources are allowed, not outbound access.
+    d: Service type does not impose egress restrictions on selected Pods.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

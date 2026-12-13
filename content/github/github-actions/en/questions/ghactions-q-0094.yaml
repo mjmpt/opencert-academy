@@ -1,0 +1,45 @@
+id: ghactions-q-0094
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A workflow step publishes a package and needs a repository token for one command. The rest of the job
+  only runs tests and formats reports.
+question: How should the workflow make the token available?
+options:
+- id: a
+  text: Pass the token as a step environment value using `${{ secrets.PUBLISH_TOKEN }}` only on the publish step.
+- id: b
+  text: Place the token directly in the publish command string as an expression.
+- id: c
+  text: Add the token to the job-wide `env` mapping so every step inherits it.
+- id: d
+  text: Write the token to a job summary after the publish step so later steps can retrieve it.
+answer:
+- a
+explanation:
+  correct: A step-level environment mapping limits which step receives the secret. The publishing step can read
+    it without making it available to unrelated test and reporting steps.
+  wrong:
+    b: Embedding a credential in command text increases the chance that it appears in logs or is mishandled by shell
+      evaluation.
+    c: Job-level environment values are inherited more broadly than necessary by the test and reporting steps.
+    d: A job summary is an output surface, not a secret store, and writing the token there would disclose it.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - use the secrets context to access secrets you've created in your repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

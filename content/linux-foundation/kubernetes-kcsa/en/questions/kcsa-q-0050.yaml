@@ -1,0 +1,44 @@
+id: kcsa-q-0050
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.11
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An application team requests a shared volume and selects ReadWriteMany in its PVC. The selected storage
+  driver does not advertise support for that access mode.
+question: What should the platform engineer conclude?
+options:
+- id: a
+  text: Kubernetes will translate the request into ReadWriteOnce automatically.
+- id: b
+  text: The claim may remain unbound because the backend cannot satisfy the requested mode.
+- id: c
+  text: The access mode grants every namespace permission to read the data.
+- id: d
+  text: The access mode encrypts writes while allowing shared reads.
+answer:
+- b
+explanation:
+  correct: Access modes are part of the storage request and matching behavior. The backend must support the requested
+    mode.
+  wrong:
+    a: Kubernetes does not silently convert an unsatisfied access mode into another requested mode.
+    c: Access modes do not grant namespace identities permission to read a claim.
+    d: Access modes describe mounting capability, not encryption behavior.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: Persistent Volumes
+  checked: '2026-12-13'
+  expect:
+  - Lifecycle of a volume and claim
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

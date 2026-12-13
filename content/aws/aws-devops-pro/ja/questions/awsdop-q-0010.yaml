@@ -1,0 +1,20 @@
+id: awsdop-q-0010
+exam: aws-devops-pro
+lang: ja
+scenario: CodePipelineのCodeBuildアクションに2つの入力アーティファクトが渡され、buildspecはアプリケーションソースから取得する必要があります。
+question: そのソースを指定するアクション設定はどれですか？
+options:
+- id: a
+  text: アーティファクト名をプレーンテキストの環境変数としてのみ設定する。
+- id: b
+  text: 両方のアーティファクトを出力アーティファクトとして設定し、CodeBuildに選択させる。
+- id: c
+  text: 両方の入力からbuildspecを削除し、プロジェクトロールに任せる。
+- id: d
+  text: 意図したbuildspecを含む入力アーティファクトをPrimarySourceに設定する。
+explanation:
+  correct: 複数の入力アーティファクトを指定した場合、PrimarySourceは必須であり、buildspecを含むディレクトリのアーティファクトを指定します。
+  wrong:
+    a: 環境変数は、アクション設定のPrimarySourceの代わりにはなりません。
+    b: 出力アーティファクトはアクションによって生成されるものであり、そのソースディレクトリを選択するものではありません。
+    c: サービスロールが提供するのは権限であり、ビルドコマンドではありません。

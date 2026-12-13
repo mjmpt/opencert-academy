@@ -1,0 +1,45 @@
+id: awsscs-q-0047
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform policy grants a developer role ec2:RunInstances. The account's permissions boundary permits
+  S3 and CloudWatch actions but does not permit EC2 actions. No explicit deny is present.
+question: What is the effective result when the role attempts to launch an instance?
+options:
+- id: a
+  text: The request is denied because the identity grant exceeds the boundary
+- id: b
+  text: The request is allowed because the identity policy grants it
+- id: c
+  text: The boundary grants the launch because it defines the maximum
+- id: d
+  text: The request is allowed unless an SCP also denies it
+answer:
+- a
+explanation:
+  correct: Identity permissions and a boundary intersect. The boundary does not include the EC2 action, so the role
+    cannot perform it.
+  wrong:
+    b: An identity allow is insufficient when a permissions boundary does not allow the same action.
+    c: A boundary sets a ceiling and does not grant actions by itself.
+    d: The boundary already restricts this request. An SCP is not needed for this denial.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities
+  checked: 2026-12-13
+  expect:
+  - maximum permissions
+  - does not provide permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,23 @@
+id: dbde-q-0001
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um analista de relatórios consegue iniciar um SQL warehouse, mas recebe um erro de permissão ao consultar
+  `main.sales.orders`. O catálogo e o esquema são governados no Unity Catalog.
+question: Qual revisão de acesso melhor diagnostica a falha?
+options:
+- id: a
+  text: Conceda ao analista acesso direto somente ao bucket de armazenamento em nuvem.
+- id: b
+  text: Aumente o tamanho do SQL warehouse e tente a consulta novamente.
+- id: c
+  text: Reinicie o cluster que gravou a tabela pela última vez.
+- id: d
+  text: Confirme se o usuário ou grupo tem privilégios de uso do catálogo e do esquema, além de SELECT na tabela.
+explanation:
+  correct: A autorização do Unity Catalog se aplica a objetos governados e ao uso de namespaces, enquanto a disponibilidade
+    de computação é independente.
+  wrong:
+    a: O acesso direto ao armazenamento não substitui os privilégios previstos para a tabela governada e pode contornar
+      o caminho de acesso aprovado.
+    b: A capacidade do warehouse afeta a execução, não a autorização para ler uma tabela governada.
+    c: Reiniciar um cluster não altera as permissões do Unity Catalog.

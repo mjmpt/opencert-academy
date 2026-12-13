@@ -1,0 +1,26 @@
+id: pcet-q-0014
+exam: python-pcet
+lang: es
+scenario: Un portal de soporte cumple su objetivo de tiempo de respuesta en una prueba pequeña, pero los agentes
+  de soporte informan que el nuevo formulario de tickets dificulta encontrar el campo de prioridad.
+question: ¿Qué evidencia debería recopilar el analista para evaluar el problema de usabilidad informado?
+options:
+- id: a
+  text: Volver a ejecutar la misma prueba unitaria con más valores de entrada
+- id: b
+  text: Ejecutar un comprobador de tipos sobre las anotaciones del controlador del formulario
+- id: c
+  text: Aumentar la cantidad de solicitudes simultáneas al portal
+- id: d
+  text: Pedir a agentes representativos que completen el flujo de trabajo y registrar las observaciones
+explanation:
+  correct: El problema se refiere a la facilidad para encontrar un elemento durante un flujo de trabajo humano,
+    por lo que observar la finalización de tareas por parte de usuarios representativos aporta evidencia pertinente
+    sobre la usabilidad.
+  wrong:
+    a: Más entradas unitarias pueden comprobar la lógica local, pero no permiten determinar si los agentes pueden
+      encontrar el campo.
+    b: Las anotaciones de tipos pueden ser útiles para las herramientas estáticas, pero no evalúan si es fácil encontrar
+      un control.
+    c: La carga simultánea evalúa la capacidad y el comportamiento del tiempo de respuesta, no la usabilidad del
+      formulario.

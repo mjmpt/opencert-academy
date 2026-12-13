@@ -1,0 +1,43 @@
+id: dbde-q-0076
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Lakeflow Jobs run is marked “Succeeded with failures.” One intermediate validation task failed, while
+  its downstream publish task is shown as successful.
+question: What should the responder inspect to determine the job’s actual task outcomes?
+options:
+- id: a
+  text: Only the overall job status label
+- id: b
+  text: The run graph and details for each task
+- id: c
+  text: Only the job schedule configuration
+- id: d
+  text: The cluster policy without opening the run
+answer:
+- b
+explanation:
+  correct: Graph and task details show individual task outcomes and dependencies.
+  wrong:
+    a: The overall label summarizes leaf task outcomes and does not describe every task.
+    c: The schedule does not explain task results.
+    d: Cluster policy may matter later, but it does not reveal this run’s task states.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/monitor
+  title: Monitor
+  checked: '2026-12-13'
+  expect:
+  - browse a history of runs for each job, and inspect the details of individual job runs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

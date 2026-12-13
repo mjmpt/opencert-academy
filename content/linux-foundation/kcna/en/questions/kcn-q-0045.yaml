@@ -1,0 +1,47 @@
+id: kcn-q-0045
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Deployment has three replicas on separate nodes. Each replica writes a different database
+  shard, and the storage team offers a block class that supports ReadWriteOnce.
+question: Which storage design best avoids unintended shared writes?
+options:
+- id: a
+  text: Use one shared ReadWriteOnce claim and assume it means one Pod globally
+- id: b
+  text: Use per-replica claims through a StatefulSet claim template
+- id: c
+  text: Use an emptyDir on each Pod and copy data during container shutdown
+- id: d
+  text: Mount the same hostPath on each node under an identical path
+answer:
+- b
+explanation:
+  correct: StatefulSet claim templates create a separate claim for each replica, matching distinct
+    persistent data ownership.
+  wrong:
+    a: ReadWriteOnce is a node mounting mode and does not necessarily mean a single Pod; it is not
+      a per-replica isolation design.
+    c: emptyDir is removed with the Pod and shutdown copying is not a reliable persistence mechanism.
+    d: hostPath is node-specific and does not establish safe distributed storage or replica ownership.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+  title: StatefulSets
+  expect:
+  - volumeClaimTemplates
+  - stable storage
+  - PersistentVolumeClaim
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

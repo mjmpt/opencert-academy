@@ -1,0 +1,42 @@
+id: psmi-q-0032
+exam: psm-i
+objective_ids:
+- psmi-framework-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Scrum Team schedules Sprint Planning for its next one-month Sprint.
+question: What is the maximum timebox for Sprint Planning?
+options:
+- id: a
+  text: Three hours
+- id: b
+  text: Eight hours
+- id: c
+  text: Fifteen minutes
+- id: d
+  text: Four hours
+answer:
+- b
+explanation:
+  correct: Sprint Planning is timeboxed to a maximum of eight hours for a one-month Sprint.
+  wrong:
+    a: Three hours is below the maximum timebox for a one-month Sprint.
+    c: Fifteen minutes is the Daily Scrum timebox, not Sprint Planning.
+    d: Four hours is below the maximum timebox for a one-month Sprint.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - maximum of eight hours
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

@@ -1,0 +1,49 @@
+id: az700-q-0018
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A partner uses a legacy VPN appliance that requires fixed local and remote
+  traffic selectors. It cannot use the route-based configuration required by the proposed
+  BGP design. The Azure team must choose an interoperable VPN type.
+question: What should the team evaluate first?
+options:
+- id: a
+  text: Use a P2S gateway because it accepts any traffic selector
+- id: b
+  text: Use ExpressRoute private peering to carry the IPsec selectors
+- id: c
+  text: Keep route-based mode because all Azure VPN gateways require it
+- id: d
+  text: Check whether a supported policy-based gateway configuration meets the partner
+    requirement and its feature limits
+answer:
+- d
+explanation:
+  correct: Policy-based VPN uses traffic selectors and can address constrained interoperability
+    cases, but its supported SKUs and features are narrower and must be checked.
+  wrong:
+    a: P2S connects individual clients and does not make arbitrary S2S selectors valid.
+    b: ExpressRoute is a different connectivity service and does not carry the partner
+      IPsec negotiation as described.
+    c: Azure supports policy-based configurations in constrained scenarios; route-based
+      is the common design, not the only one.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: VPN Gateway configuration settings (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Azure supports two different VPN types for VPN gateways
+  - In most cases, you'll create a route-based VPN gateway
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: psmi-q-0050
+exam: psm-i
+lang: zh-hans
+scenario: 在 Daily Scrum 期间，一位经理要求每位 Developer 向 Scrum Master 汇报前一天的工时。
+question: Scrum Master 应鼓励采用什么做法？
+options:
+- id: a
+  text: 保留状态轮流汇报，然后为 Developers 另加一场计划会议。
+- id: b
+  text: 利用该活动让 Developers 检查朝 Sprint 目标取得的进展，并调整计划。
+- id: c
+  text: 让 Scrum Master 总结进展，以便 Developers 能回去编写代码。
+- id: d
+  text: 请 Product Owner 批准每位 Developer 的下一项任务。
+explanation:
+  correct: Daily Scrum 用于让 Developers 检查朝 Sprint 目标取得的进展，并调整计划。
+  wrong:
+    a: 按工时进行状态轮流汇报不符合该活动的目的，增加另一场计划会议也无法纠正这一点。
+    c: Developers 使用该活动来决定如何调整工作，而不是由 Scrum Master 决定。
+    d: Developers 自行管理工作；Product Owner 不会批准每项任务。

@@ -1,0 +1,46 @@
+id: ghactions-q-0110
+exam: github-actions
+objective_ids:
+- gha-secure-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A workflow has `id-token: write` at job scope, but a cloud login attempt is rejected. The cloud policy
+  currently matches any repository in the organization.'
+question: What is the best next security correction before retrying the deployment?
+options:
+- id: a
+  text: Restrict the provider trust condition to the intended repository and deployment context, then verify its
+    claim format
+- id: b
+  text: Save the rejected OIDC token as a repository secret and reuse it
+- id: c
+  text: Remove the cloud policy conditions so the provider accepts all GitHub tokens
+- id: d
+  text: 'Add `contents: write` so the OIDC provider can issue an identity token'
+answer:
+- a
+explanation:
+  correct: The trust policy must constrain which token identities can receive cloud access, and its conditions must
+    match the repository's current claims.
+  wrong:
+    b: OIDC tokens are requested for identity exchange, not stored as reusable long-lived credentials.
+    c: Removing conditions would widen access and allow identities outside the intended deployment boundary.
+    d: '`id-token: write` is the permission for requesting the token; repository write permission is unrelated and
+      would broaden GitHub access.'
+sources:
+- url: https://docs.github.com/en/actions/reference/security/oidc
+  title: OpenID Connect reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Defines the subject claim that is to be validated by the cloud provider
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

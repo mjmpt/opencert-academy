@@ -1,0 +1,20 @@
+id: psmi-q-0007
+exam: psm-i
+lang: zh-hans
+scenario: Scrum Team 及其利益相关者需要检查已完成的 Sprint 成果，并讨论市场变化。
+question: 哪项 Scrum 事件专门用于 Scrum Team 和利益相关者检查 Sprint 成果并确定未来的调整？
+options:
+- id: a
+  text: Sprint Review
+- id: b
+  text: Sprint Retrospective
+- id: c
+  text: Daily Scrum
+- id: d
+  text: Sprint Planning
+explanation:
+  correct: Sprint Review 与利益相关者一起检查成果，并考虑未来的调整。
+  wrong:
+    b: Retrospective 检查 Sprint 的进行情况，并规划提高质量和成效的改进措施。
+    c: Daily Scrum 供 Developers 检查朝 Sprint Goal 推进的进度，并调整计划。
+    d: Sprint Planning 启动 Sprint 并规划工作。

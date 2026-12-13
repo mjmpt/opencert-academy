@@ -1,0 +1,44 @@
+id: lpiweb-q-0009
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clinic dashboard retrieves a read-only list of appointment locations. A developer wants a method whose
+  intended operation is retrieval and can be safely repeated.
+question: Which HTTP method best expresses that request?
+options:
+- id: a
+  text: PATCH
+- id: b
+  text: POST
+- id: c
+  text: GET
+- id: d
+  text: DELETE
+answer:
+- c
+explanation:
+  correct: GET communicates retrieval of a representation. Repeating the request should not create or alter an appointment.
+  wrong:
+    a: PATCH requests a partial modification to the target resource, which this read-only listing does not need.
+    b: POST submits data for processing and is commonly used for actions that change server state.
+    d: DELETE requests removal of the target resource and would express a destructive operation.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods
+  title: HTTP request methods (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - The GET method requests a representation of the specified resource
+  - should only retrieve data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

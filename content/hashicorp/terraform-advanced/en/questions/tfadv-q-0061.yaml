@@ -1,0 +1,51 @@
+id: tfadv-q-0061
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-5b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A root module uses the public AWS provider and must restrict upgrades to the 5.x minor series while keeping
+  its current package selection reproducible in CI.
+question: Which pair of configuration choices addresses identity and reproducibility?
+options:
+- id: a
+  text: Declare only the local name `aws`, then commit the `.terraform` cache directory
+- id: b
+  text: Declare `hashicorp/aws` and a compatible version constraint, then commit `.terraform.lock.hcl`
+- id: c
+  text: Put the source address in a provider block and omit the version constraint
+- id: d
+  text: Pin Terraform Core in the lock file and let each runner select any AWS provider
+answer:
+- b
+explanation:
+  correct: The requirement declares provider source and acceptable versions, while the lock file records the selected
+    package version and checksums.
+  wrong:
+    a: A local name alone does not declare the package source, and the working cache is not the committed dependency
+      selection.
+    c: Provider source and version requirements belong in `required_providers`, not as a substitute in the configuration
+      block.
+    d: The provider lock file records provider selections; it does not make arbitrary provider selection reproducible.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/providers/requirements
+  title: Provider Requirements
+  checked: '2026-12-13'
+  expect:
+  - version constraints
+- url: https://developer.hashicorp.com/terraform/cli/commands/init
+  title: terraform init command
+  checked: '2026-12-13'
+  expect:
+  - dependency lock file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

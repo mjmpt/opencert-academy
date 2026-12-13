@@ -1,0 +1,20 @@
+id: psmi-q-0018
+exam: psm-i
+lang: zh-hans
+scenario: 在一次事件响应 Sprint 期间，一位总监每天早上给每位 Developer 分配一张工单。
+question: Scrum Master 应支持什么？
+options:
+- id: a
+  text: 请总监分配更小的工单
+- id: b
+  text: 帮助 Developers 自我管理 Sprint 计划
+- id: c
+  text: 将所有工单决策交给 Product Owner
+- id: d
+  text: 用经理评审取代 Daily Scrum
+explanation:
+  correct: Scrum Master 支持自我管理，让 Developers 能够自行规划和调整 Sprint 工作。
+  wrong:
+    a: 由总监分配工单仍是在指挥 Developers，而不是让他们管理自己的工作。
+    c: 将工单决策交给 Product Owner，仍会妨碍 Developers 管理自己的 Sprint 计划。
+    d: 用经理评审取代 Daily Scrum 并不支持自我管理。

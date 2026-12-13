@@ -1,0 +1,43 @@
+id: kcsa-q-0036
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security scan reaches a NodePort through a node's management interface. The approved service network
+  uses a separate node subnet, and kube-proxy is configured through a managed configuration object.
+question: Which action most directly narrows the NodePort interface scope?
+options:
+- id: a
+  text: Set nodePortAddresses to the approved service subnet in the supported kube-proxy configuration.
+- id: b
+  text: Add a NetworkPolicy that selects the control-plane Pods only.
+- id: c
+  text: Delete EndpointSlices so kube-proxy cannot select a backend Pod.
+- id: d
+  text: Change the Service from NodePort to ClusterIP and leave the same external listener.
+answer:
+- a
+explanation:
+  correct: nodePortAddresses limits the node IP ranges on which NodePort Services are accessible.
+  wrong:
+    b: A policy selecting unrelated control-plane Pods does not scope NodePort addresses on the node.
+    c: Removing endpoints disrupts service routing but does not correct which node interfaces accept NodePort traffic.
+    d: ClusterIP does not preserve the same NodePort listener, and the stated external listener needs separate investigation.
+sources:
+- url: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/
+  title: kube-proxy command reference (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - NodePort services are only accessible on node IPs covered by the list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

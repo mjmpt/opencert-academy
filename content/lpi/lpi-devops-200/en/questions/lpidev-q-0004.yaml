@@ -1,0 +1,45 @@
+id: lpidev-q-0004
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A transit platform is introducing a replacement column while old and new application versions run during
+  a rolling deployment.
+question: Which sequence minimizes incompatibility?
+options:
+- id: a
+  text: Add the new column, deploy compatible code, backfill and verify, switch readers, then remove the old column
+    later.
+- id: b
+  text: Stop all application instances, delete old data, and deploy the new version.
+- id: c
+  text: Rename the old column first, then deploy updated application instances.
+- id: d
+  text: Deploy code that requires the new column before adding it.
+answer:
+- a
+explanation:
+  correct: An expand and contract sequence preserves compatibility during overlap and delays destructive removal
+    until all consumers have moved.
+  wrong:
+    b: Deleting data and stopping all instances creates avoidable downtime and loss risk.
+    c: Old instances can fail immediately when the column they use is renamed.
+    d: The new code may fail before the schema it requires exists.
+sources:
+- url: https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/
+  title: Migrations overview (Microsoft)
+  checked: '2026-12-13'
+  expect:
+  - incrementally update the database schema
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

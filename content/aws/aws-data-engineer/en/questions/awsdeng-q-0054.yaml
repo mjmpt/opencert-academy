@@ -1,0 +1,47 @@
+id: awsdeng-q-0054
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Firehose alarm is intended to catch sustained destination delay. Brief bursts are common and the CloudWatch
+  graph uses one-minute aggregates.
+question: Which alert design is most defensible?
+options:
+- id: a
+  text: Alarm on any single missing one-minute IncomingRecords sample
+- id: b
+  text: Alarm on destination freshness beyond the agreed limit and investigate with delivery metrics
+- id: c
+  text: Alarm only when the delivery stream resource changes configuration
+- id: d
+  text: Alarm whenever the stream has any incoming bytes
+answer:
+- b
+explanation:
+  correct: Destination freshness directly expresses delivery delay. A threshold beyond the agreed limit is actionable,
+    while one-minute aggregation may not fully show brief bursts.
+  wrong:
+    a: This choice focuses on Alarm on any single missing one-minute IncomingRecords sample, which does not resolve
+      the operational evidence or requirement in the scenario.
+    c: This choice focuses on Alarm only when the delivery stream resource changes configuration, which does not
+      resolve the operational evidence or requirement in the scenario.
+    d: This choice focuses on Alarm whenever the stream has any incoming bytes, which does not resolve the operational
+      evidence or requirement in the scenario.
+sources:
+- url: https://docs.aws.amazon.com/firehose/latest/dev/monitoring-with-cloudwatch-metrics.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - one-minute metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

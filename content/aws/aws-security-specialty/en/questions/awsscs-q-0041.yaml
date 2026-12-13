@@ -1,0 +1,54 @@
+id: awsscs-q-0041
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company manages workforce access to eight AWS accounts through corporate
+  groups. A staff member changes teams, but local IAM users remain in several accounts.
+  The security architect wants one place to assign AWS account access by job function.
+question: Which design best meets this requirement?
+options:
+- id: a
+  text: Create an IAM user for each employee in every account and copy group membership
+    into local IAM groups.
+- id: b
+  text: Use an IAM Identity Center organization instance with permission sets assigned
+    to workforce groups and selected accounts.
+- id: c
+  text: Create one shared IAM user per job function and distribute its password through
+    the corporate directory.
+- id: d
+  text: Store each employee's access key in the corporate identity provider and let
+    users select an account number.
+answer:
+- b
+explanation:
+  correct: An organization instance can centrally assign permission sets to users
+    or groups across AWS accounts. This provides a managed workforce access path and
+    reduces duplicated account-local identities.
+  wrong:
+    a: Replicating IAM users and groups in every account preserves the inconsistent
+      lifecycle the design is meant to remove.
+    c: Shared identities obscure which person performed an action and make revocation
+      affect every user of the shared credential.
+    d: An identity provider should authenticate the workforce, not act as a store
+      for long-lived AWS access keys.
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center?
+  checked: '2026-12-13'
+  expect:
+  - permission sets
+  - manage centrally your workforce access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

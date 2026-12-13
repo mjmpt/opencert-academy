@@ -1,0 +1,47 @@
+id: ghf-q-0021
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An on-call engineer wants to edit a one-line fix on a phone, but the change affects production behavior
+  and requires a local test suite plus a protected-branch review.
+question: What is the soundest workflow?
+options:
+- id: a
+  text: Edit on Mobile and merge immediately because file editing is supported
+- id: b
+  text: Disable branch protection for the incident and restore it later
+- id: c
+  text: Use Desktop on a workstation, run the tests, and submit a pull request for required review
+- id: d
+  text: Post the patch in a notification and ask a teammate to commit it
+answer:
+- c
+explanation:
+  correct: Mobile can edit files in pull requests, but capability does not waive validation or branch policy. The
+    engineer should use the supported workstation workflow for tests and submit the change through required review.
+    Immediate merge and disabling protection bypass controls; a notification is not a versioned, reviewed code change.
+  wrong:
+    a: Mobile file editing does not satisfy the required local test suite or protected branch review, and merging
+      immediately bypasses the stated controls.
+    b: Disabling protection removes the control exactly when the change is risky and is not required to run an incident
+      fix.
+    d: A notification is not a versioned change proposal and does not provide test evidence or required review.
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-mobile
+  title: Github Mobile
+  checked: '2026-12-13'
+  expect:
+  - Edit files in pull requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

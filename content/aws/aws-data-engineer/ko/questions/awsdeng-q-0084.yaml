@@ -1,0 +1,20 @@
+id: awsdeng-q-0084
+exam: aws-data-engineer
+lang: ko
+scenario: 재무 분석가가 Query Editor v2에서 100개의 행을 보고 원본 테이블에 레코드가 100개뿐이라고 생각합니다.
+question: 분석가는 무엇을 확인해야 합니까?
+options:
+- id: a
+  text: 쿼리가 노트북으로 저장되었는지
+- id: b
+  text: Glue 작업에 크롤러 트리거가 있는지
+- id: c
+  text: 편집기의 표시 제한이 활성화되어 있는지, 그리고 SQL 자체에 행 제한이 있는지
+- id: d
+  text: 데이터베이스가 S3 결과 버킷을 사용하는지
+explanation:
+  correct: Query Editor v2의 기본 결과 제한은 Limit 100이며, SQL LIMIT은 별도로 선택하는 쿼리 옵션입니다.
+  wrong:
+    a: 저장된 쿼리 형식은 테이블의 카디널리티를 파악하는 기준이 되지 않습니다.
+    b: Glue 트리거 설정은 표시되는 웨어하우스 행을 결정하지 않습니다.
+    d: Redshift 쿼리 결과는 Athena의 S3 결과 버킷을 통해 구성하지 않습니다.

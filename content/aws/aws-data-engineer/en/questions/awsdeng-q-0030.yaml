@@ -1,0 +1,46 @@
+id: awsdeng-q-0030
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company operates consumers in two AWS Regions and expects each to discover tables through the local
+  Glue Data Catalog.
+question: What should the platform team account for?
+options:
+- id: a
+  text: A single global Glue Data Catalog is automatically shared across every Region.
+- id: b
+  text: The Data Catalog is stored inside each crawler and has no regional scope.
+- id: c
+  text: The Data Catalog is regional, so metadata placement and consumer access in each Region must be designed.
+- id: d
+  text: Only S3 bucket names are regional, while Glue databases are global.
+answer:
+- c
+explanation:
+  correct: AWS Glue provides one Data Catalog per account per Region. A multi-Region architecture therefore needs
+    an explicit metadata strategy.
+  wrong:
+    a: The catalog is regional, not automatically a single global repository.
+    b: Crawlers populate catalog metadata; they do not own an independent catalog.
+    d: The statement incorrectly reverses the Data Catalog regional scope.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/components-overview.html
+  title: AWS Glue components
+  checked: '2026-12-13'
+  expect:
+  - one AWS Glue Data Catalog per AWS Region
+  - organized into databases
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

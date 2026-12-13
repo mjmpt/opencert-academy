@@ -1,0 +1,20 @@
+id: awsdeng-q-0080
+exam: aws-data-engineer
+lang: ko
+scenario: 애플리케이션이 StartQueryExecution을 호출하지만 쿼리 비용이 잘못된 팀 경계에 따라 부과되고 설정됩니다.
+question: 애플리케이션은 의도한 워크그룹을 어떻게 지정해야 합니까?
+options:
+- id: a
+  text: QueryExecutionContext에 Glue 크롤러 이름 설정
+- id: b
+  text: API 요청에서 WorkGroup 설정
+- id: c
+  text: SQL WHERE 절에 워크그룹 추가
+- id: d
+  text: S3 객체 ACL을 워크그룹 이름으로 설정
+explanation:
+  correct: 쿼리 실행을 시작할 때 API 요청에 워크그룹 이름을 지정할 수 있습니다.
+  wrong:
+    a: 크롤러 이름은 워크그룹 선택자가 아닙니다.
+    c: SQL 조건자는 데이터를 필터링하며 쿼리 설정을 선택할 수 없습니다.
+    d: S3 ACL은 Athena 워크그룹을 선택하지 않습니다.

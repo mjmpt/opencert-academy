@@ -1,0 +1,51 @@
+id: kcsa-q-0053
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payroll worker must meet the Restricted profile. The image supports a non-root UID, and the application
+  needs no special kernel privileges.
+question: Which container security context is the best fit?
+options:
+- id: a
+  text: Require non-root execution, disable privilege escalation, and drop all capabilities.
+- id: b
+  text: Set allowPrivilegeEscalation to true and retain default capabilities.
+- id: c
+  text: Run as UID 0 and add SYS_ADMIN for predictable file access.
+- id: d
+  text: Enable hostPID and use a read-only root filesystem.
+answer:
+- a
+explanation:
+  correct: Restricted expects non-root execution and tight capability control. Disabling privilege escalation and
+    dropping capabilities reduces process privilege.
+  wrong:
+    b: Allowing escalation and retaining capabilities increases privilege without a requirement.
+    c: Root execution and SYS_ADMIN conflict with the stated need and the restrictive profile.
+    d: A read-only filesystem is useful, but hostPID exposes the host process namespace and does not satisfy the
+      requested controls.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards
+  checked: '2026-12-13'
+  expect:
+  - runAsNonRoot
+  - capabilities
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Configure a Security Context for a Pod or Container
+  checked: '2026-12-13'
+  expect:
+  - Set the security context for a Pod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

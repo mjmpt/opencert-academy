@@ -1,0 +1,20 @@
+id: awsdop-q-0005
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某个 CodePipeline 操作在第二个区域运行。该管道通过 IaC 定义创建，而该操作无法找到其软件构件存储位置。管道负责人正在检查区域配置。
+question: 应检查哪项配置？
+options:
+- id: a
+  text: 在操作所在区域和管道账户中设置软件构件存储桶及加密密钥
+- id: b
+  text: 在目标区域中设置单独的源操作
+- id: c
+  text: 即使账户未变，也要在每个区域中设置跨账户角色
+- id: d
+  text: 使用不同的 buildspec 创建第二个 CodeBuild 项目
+explanation:
+  correct: 跨区域操作需要区域级软件构件存储配置，包括在每个操作所在区域中设置一个存储桶。
+  wrong:
+    b: 在此模式下，源操作不能创建为跨区域操作。
+    c: 跨账户角色用于处理账户边界问题，而非区域软件构件存储配置。
+    d: 问题涉及软件构件位置，而非 buildspec 选择。

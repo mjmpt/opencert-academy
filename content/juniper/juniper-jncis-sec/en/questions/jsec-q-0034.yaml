@@ -1,0 +1,47 @@
+id: jsec-q-0034
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A branch analyst submits an approved malicious DNS name for distribution to enrolled SRX firewalls. The
+  administrator wants the indicator to remain distinguishable from Juniper-maintained threat intelligence.
+question: Which feed source should the administrator use for this organization-owned indicator?
+options:
+- id: a
+  text: A customer feed containing organization-managed indicators.
+- id: b
+  text: A Juniper C&C feed maintained as built-in intelligence.
+- id: c
+  text: The infected-host feed generated from local host assessments.
+- id: d
+  text: An integrated third-party feed selected from a provider catalog.
+answer:
+- a
+explanation:
+  correct: Customer feeds are created and managed by the customer, so they preserve the distinction between organization-owned
+    indicators and Juniper-maintained or integrated external data.
+  wrong:
+    b: A Juniper C&C feed is maintained by Juniper and represents remote command-and-control intelligence, not this
+      organization-submitted DNS indicator.
+    c: The infected-host feed represents local devices assessed as compromised, not malicious destination names
+      submitted by the organization.
+    d: An integrated feed is additional external intelligence. It does not represent an indicator managed by this
+      organization.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-admin-guide/topics/concept/atp-cloud-cloud-feed-overview.html
+  title: Cloud Feeds for Juniper ATP Cloud (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - Custom feeds that customers create and manage through OpenAPI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

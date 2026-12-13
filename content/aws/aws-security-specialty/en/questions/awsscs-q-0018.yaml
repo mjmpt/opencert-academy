@@ -1,0 +1,51 @@
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+type: single
+origin: ai-draft
+lang: en
+id: awsscs-q-0018
+difficulty_target: hard
+scenario: An incident commander has approved isolating a suspected EC2 workload. The
+  security team wants a repeatable Systems Manager Automation workflow.
+question: Which design most directly limits unintended changes?
+options:
+- id: a
+  text: Accept an instance ID, verify its account and environment tags, capture current
+    controls, require approval, then apply and confirm the quarantine control.
+- id: b
+  text: Allow the initiating analyst to pass any API operation as a parameter so the
+    runbook can handle future cases.
+- id: c
+  text: Grant the runbook service role administrator access so no API authorization
+    error interrupts containment.
+- id: d
+  text: Terminate the instance immediately and rely on a later log review to determine
+    whether isolation was needed.
+answer:
+- a
+explanation:
+  correct: Target validation, bounded behavior, approval, and post-action verification
+    constrain both blast radius and false success reports.
+  wrong:
+    b: Arbitrary operations turn a controlled workflow into a general execution interface
+      with unpredictable effects.
+    c: Administrator access exceeds the runbook action needs and increases the impact
+      of errors or misuse.
+    d: Termination is destructive and can remove investigative context. The plan calls
+      for approved isolation.
+sources:
+- url: https://docs.aws.amazon.com/incident-manager/latest/userguide/runbooks.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - In Incident Manager, a runbook drives incident response and mitigation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

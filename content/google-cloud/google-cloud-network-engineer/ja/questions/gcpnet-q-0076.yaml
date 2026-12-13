@@ -1,0 +1,20 @@
+id: gcpnet-q-0076
+exam: google-cloud-network-engineer
+lang: ja
+scenario: あるチームが、Google Cloudと別のクラウドプロバイダのワークロードネットワーク間に直接接続を必要としています。
+question: これらのエンドポイントに適したサービスはどれですか？
+options:
+- id: a
+  text: Dedicated Interconnect
+- id: b
+  text: Cross-Cloud Interconnect
+- id: c
+  text: Cloud DNS転送
+- id: d
+  text: HA VPNのみ
+explanation:
+  correct: Cross-Cloud Interconnectは、Googleと別のクラウドプロバイダのネットワークを直接接続します。
+  wrong:
+    a: Dedicated Interconnectは、オンプレミスの顧客ネットワークをGoogleに直接接続します。
+    c: DNS転送は名前クエリを処理するもので、ネットワーク接続を提供するものではありません。
+    d: VPNも選択肢になり得ますが、指定されたInterconnectによる直接接続の要件には合致しません。

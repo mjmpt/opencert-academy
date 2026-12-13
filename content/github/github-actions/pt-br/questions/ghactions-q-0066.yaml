@@ -1,0 +1,24 @@
+id: ghactions-q-0066
+exam: github-actions
+lang: pt-br
+scenario: Uma composite action declara a saída `short-label` com um valor mapeado de `steps.normalize.outputs.label`. O chamador
+  lê `steps.make-label.outputs.short-label`, mas recebe uma string vazia após a conclusão da action.
+question: Qual parte da action o responsável pela manutenção deve verificar primeiro?
+options:
+- id: a
+  text: Se o workflow é executado em uma agenda em vez de um evento de push.
+- id: b
+  text: Se o chamador repete a descrição da action ao lado do mapeamento `with`.
+- id: c
+  text: Se a etapa `normalize` realmente define uma saída chamada `label` em tempo de execução.
+- id: d
+  text: Se o ID da saída nos metadados usa letras maiúsculas no nome de exibição.
+explanation:
+  correct: A saída declarada da composite action é mapeada a partir da saída label da etapa normalize. Se esse valor produtor
+    nunca for definido, não haverá valor para a saída da action retornar.
+  wrong:
+    b: A descrição da action é um metadado legível por pessoas e não determina o valor da saída passado ao chamador.
+    d: O identificador da saída deve corresponder à referência do chamador, mas a capitalização de um nome de exibição separado
+      não é a causa descrita aqui.
+    a: O workflow já foi executado e a action foi concluída, então alterar o gatilho não resolve a transferência de uma saída
+      vazia.

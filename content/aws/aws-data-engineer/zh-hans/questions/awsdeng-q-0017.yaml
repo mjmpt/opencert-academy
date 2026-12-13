@@ -1,0 +1,20 @@
+id: awsdeng-q-0017
+exam: aws-data-engineer
+lang: zh-hans
+scenario: S3 通知包含一个经过编码的键，对应名为 weekly sales.csv 的文件。
+question: 读取对象之前，处理程序应执行什么操作？
+options:
+- id: a
+  text: 移除所有加号，并保留百分号转义序列不变。
+- id: b
+  text: 使用 Lambda 请求 ID 作为对象键。
+- id: c
+  text: 将键转换为小写，因为 S3 键不区分大小写。
+- id: d
+  text: 使用 S3 事件编码约定解码事件键，然后将其与事件中的存储桶配合使用。
+explanation:
+  correct: S3 事件键使用 URL 编码；请按照该约定解码键，并将其与事件中的存储桶配对使用。
+  wrong:
+    a: 移除加号会使键中的空格消失，而不解码百分号转义序列可能会导致键错误。
+    b: 请求 ID 标识 Lambda 调用，而不是 S3 对象。
+    c: S3 键区分大小写，因此更改大小写可能会指向另一个对象。

@@ -1,0 +1,45 @@
+id: kcn-q-0063
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A university team finds a logging tool in the CNCF Cloud Native Landscape. The project has no
+  documented integration test with the university identity provider. What should the team conclude?
+question: Which next step best supports a production decision?
+options:
+- id: a
+  text: Treat its landscape placement as confirmation that it is the standard choice.
+- id: b
+  text: Test the required identity and telemetry flows in a representative environment.
+- id: c
+  text: Assume open source licensing guarantees compatible authentication.
+- id: d
+  text: Reject every landscape-listed project because categories are marketing.
+answer:
+- b
+explanation:
+  correct: The landscape helps locate tools by category, but it cannot prove local fit. The team should
+    verify the interfaces and behavior it depends on.
+  wrong:
+    a: A landscape entry is a discovery aid, not an endorsement or integration test.
+    c: A license does not establish protocol compatibility or authentication behavior.
+    d: The landscape is useful for discovery. Its presence does not make a project unsuitable.
+sources:
+- url: https://www.cncf.io/all-cncf/
+  title: CNCF Cloud Native Landscape
+  expect:
+  - The cloud native landscape organizes all cloud native open source projects
+  - categories
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

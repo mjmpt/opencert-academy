@@ -1,0 +1,20 @@
+id: lpiweb-q-0055
+exam: lpi-web
+lang: ja
+scenario: 修理店では、publicディレクトリにスタイルシートを置いており、Expressからブラウザーのリクエストに応じて配信したいと考えています。
+question: そのディレクトリのファイルを静的アセットとして配信するアプリケーションのセットアップはどれですか？
+options:
+- id: a
+  text: ディレクトリのパスをプレーンテキストで送信するPOSTルートを追加する。
+- id: b
+  text: publicディレクトリをルートとしてexpress.urlencodedを登録する。
+- id: c
+  text: res.renderを呼び出し、スタイルシートのファイル名をビュー名として指定する。
+- id: d
+  text: publicディレクトリをルートとしてexpress.staticを登録する。
+explanation:
+  correct: express.staticは、ルートディレクトリからアセットを配信する組み込みミドルウェアです。
+  wrong:
+    a: パス文字列を返すPOSTハンドラーでは、ファイルの内容を静的リソースとして公開できません。
+    b: express.urlencodedは送信されたフォームの本文を解析します。ファイルは配信しません。
+    c: res.renderはテンプレートエンジンを呼び出してビューを生成するもので、CSSファイルを静的アセットとして返すものではありません。

@@ -1,0 +1,43 @@
+id: cnpe-q-0005
+exam: cnpe
+objective_ids:
+- cnpe-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Deployment has low average CPU use but runs a scheduled reconciliation job and uses an HPA based on
+  CPU utilization.
+question: What is the safest next step before lowering its CPU request?
+options:
+- id: a
+  text: Measure the batch peak and assess how the request affects HPA calculations.
+- id: b
+  text: Increase the replica maximum and leave the request unchanged.
+- id: c
+  text: Lower the request to match the quiet-hour average immediately.
+- id: d
+  text: Set the CPU limit equal to the current average.
+answer:
+- a
+explanation:
+  correct: Peak demand and HPA utilization behavior both matter when changing a request.
+  wrong:
+    b: A larger maximum does not establish whether the request is appropriate.
+    c: Quiet-hour averages omit scheduled work and can lead to under-reservation.
+    d: A low CPU limit can throttle the workload and does not solve request sizing.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  title: Resource Management for Pods and Containers (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The kube-scheduler uses this information to decide which node to place the Pod on
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

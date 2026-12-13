@@ -1,0 +1,44 @@
+id: vault-q-0007
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release job uses its manager's personal password. When the manager changes roles, the job loses access
+  and the audit trail attributes activity to that employee.
+question: What design change addresses both lifecycle and attribution?
+options:
+- id: a
+  text: Keep the password but place it in a less visible job variable.
+- id: b
+  text: Give the workload its own machine auth method and lifecycle.
+- id: c
+  text: Create an entity alias that makes the employee password permanent.
+- id: d
+  text: Use the employee’s UI token for every release run.
+answer:
+- b
+explanation:
+  correct: A machine identity can be rotated and revoked independently from a person.
+  wrong:
+    a: Hiding a shared password does not correct ownership or lifecycle.
+    c: An alias cannot make a human credential an appropriate workload identity.
+    d: A personal UI token remains tied to a human and session lifecycle.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth/approle
+  title: AppRole authentication (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+  - The default endpoint is auth/approle/login . If this auth method was enabled at a different path
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

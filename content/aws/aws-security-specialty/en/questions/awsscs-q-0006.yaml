@@ -1,0 +1,48 @@
+id: awsscs-q-0006
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company adds an AWS account to its organization and requires its API activity to reach the central archive
+  in every enabled Region. The security team already operates from a delegated administrator account.
+question: Which logging design best meets the requirement?
+options:
+- id: a
+  text: Enable CloudWatch metric filters in the new account without configuring a CloudTrail destination.
+- id: b
+  text: Rely on Event history in the management account because it displays every member account event.
+- id: c
+  text: Create an independent single-Region trail in each member account and ask each owner to retain its own files.
+- id: d
+  text: Create an organization multi-Region CloudTrail trail and verify its member-account copies and destination
+    delivery.
+answer:
+- d
+explanation:
+  correct: An organization trail can cover management and member accounts, and multi-Region configuration covers
+    enabled Regions. Delivery still needs validation.
+  wrong:
+    a: Metric filters analyze log data after it reaches CloudWatch Logs. They do not create the required CloudTrail
+      collection and archive path.
+    b: Event history in the management account does not display member-account history as a consolidated organization
+      view.
+    c: Independent trails multiply configuration and do not provide the requested central archive by themselves.
+      A single-Region trail also misses activity elsewhere.
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html
+  title: Creating a trail for an organization (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - organization trail
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

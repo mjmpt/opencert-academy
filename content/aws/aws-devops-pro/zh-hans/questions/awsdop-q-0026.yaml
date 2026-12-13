@@ -1,0 +1,20 @@
+id: awsdop-q-0026
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 更改数据库子网组可能会替换生产数据库。部署委员会要求操作人员在批准前检查拟议的更改。
+question: 发布流水线应在执行堆栈更新前创建并审查什么？
+options:
+- id: a
+  text: 仅漂移检测结果
+- id: b
+  text: CloudFormation 更改集
+- id: c
+  text: 新的服务控制策略
+- id: d
+  text: 没有更改预览的 CloudFormation 堆栈策略
+explanation:
+  correct: 更改集会预览拟议的堆栈操作，让审查人员能够在执行前识别替换和删除风险。
+  wrong:
+    a: 漂移检测会将已部署资源与模板进行比较。它不会预览拟议更新的操作。
+    c: SCP 限制成员账户的权限，不会预览资源更改。
+    d: 堆栈策略可以保护选定的资源，但不能取代对更改集的审查。

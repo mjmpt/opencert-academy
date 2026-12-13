@@ -1,0 +1,20 @@
+id: kcn-q-0049
+exam: kcna
+lang: zh-hans
+scenario: 发布工程师在经过评审的配置仓库中更改了 Deployment 清单，并将该文件应用到集群。哪项陈述最能说明这种声明式操作？
+question: apply 操作会做什么？
+options:
+- id: a
+  text: 它会请求 Kubernetes 使实时对象与声明的配置相匹配
+- id: b
+  text: 它会根据清单构建容器镜像并推送到注册表
+- id: c
+  text: 它会将该文件永久记录在应用源代码仓库中
+- id: d
+  text: 它会禁用控制器，使其无法更改该对象
+explanation:
+  correct: 声明式管理会提供预期的对象配置，而 apply 会创建或更新 API 对象，使其趋向于所声明的状态。
+  wrong:
+    b: Kubernetes 清单描述 API 对象，不会构建或发布容器镜像。
+    c: 将文件应用到集群不会把它提交到源代码仓库。
+    d: 执行 apply 操作后，控制器仍会继续协调其管理的资源。

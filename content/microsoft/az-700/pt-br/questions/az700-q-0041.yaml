@@ -1,0 +1,25 @@
+id: az700-q-0041
+exam: az-700
+lang: pt-br
+scenario: Um varejista precisa encaminhar solicitações para `/catalog/*` a uma origem de armazenamento, enquanto
+  `/api/*` continua sendo encaminhado à origem do aplicativo. O nome de host público deve permanecer o mesmo.
+question: Qual configuração do Front Door o engenheiro deve usar?
+options:
+- id: a
+  text: Criar um segundo ponto de extremidade do Front Door e pedir aos usuários que o acessem para obter os arquivos
+    do catálogo
+- id: b
+  text: Alterar o registro DNS para que as solicitações do catálogo sejam resolvidas para a conta de armazenamento
+- id: c
+  text: Criar uma rota para o padrão de caminho do catálogo e associá-la ao grupo de origens de armazenamento
+- id: d
+  text: Definir o cabeçalho de host da origem do aplicativo como o nome de host da conta de armazenamento
+explanation:
+  correct: A configuração de rotas do Front Door aceita padrões de caminho de URL e associa domínios a grupos de
+    origens.
+  wrong:
+    a: Um segundo ponto de extremidade exigiria um ponto de entrada diferente e não oferece seleção por caminho
+      no nome de host existente.
+    b: O DNS resolve nomes de host, não caminhos de URL, portanto não pode direcionar esses dois caminhos de forma
+      independente.
+    d: O cabeçalho de host identifica o host da solicitação ao back-end e não implementa a seleção de rotas.

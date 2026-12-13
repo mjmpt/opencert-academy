@@ -1,0 +1,45 @@
+id: dbde-q-0020
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A nightly Spark job reads a large, date-bounded subset from an external database through a Unity Catalog
+  JDBC connection. The source DBA reports that the query is affecting transactional users.
+question: What should the engineer change first?
+options:
+- id: a
+  text: Increase the number of Spark partitions without changing the source predicate.
+- id: b
+  text: Write the same full table into a second Delta table before filtering it.
+- id: c
+  text: Use a bounded source query or predicate that limits the extracted date range and rows.
+- id: d
+  text: Replace the JDBC read with an external database UPDATE statement.
+answer:
+- c
+explanation:
+  correct: A bounded extraction reduces the work requested from the transactional source and the rows transferred
+    to Spark. The team should verify source-side query behavior and the required incremental boundary.
+  wrong:
+    a: More Spark partitions can increase concurrent source work; it does not limit the source query and may worsen
+      load.
+    b: Copying the full table before filtering increases source and transfer work.
+    d: The Spark JDBC source does not support arbitrary row-level DML as an ingestion strategy.
+sources:
+- url: https://docs.databricks.com/aws/en/connect/spark-data-sources
+  title: JDBC connection (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - The specified SQL statement runs entirely on the external data source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

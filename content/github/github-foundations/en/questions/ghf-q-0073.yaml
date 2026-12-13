@@ -1,0 +1,43 @@
+id: ghf-q-0073
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A project lead wants to see whether completed work and remaining work have changed during the last release
+  cycle.
+question: Which chart should the lead use?
+options:
+- id: a
+  text: A historical burn up chart over time
+- id: b
+  text: A current chart grouped by assignee
+- id: c
+  text: A current chart filtered to one label
+- id: d
+  text: A current chart grouped by repository
+answer:
+- a
+explanation:
+  correct: A historical burn up chart shows completed and remaining work over time.
+  wrong:
+    b: Current charts show present fields, not prior change.
+    c: A label filter narrows current items and does not show a trend.
+    d: Repository grouping does not show progress over time.
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects
+  title: About insights for Projects (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can view and customize charts that are built from your project's data.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

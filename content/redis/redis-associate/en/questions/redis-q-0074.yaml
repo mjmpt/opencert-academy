@@ -1,0 +1,49 @@
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-5.2
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: redis-q-0074
+difficulty_target: easy
+scenario: A Python report loads 120 unrelated product names. The keys are known before the request, and the report
+  does not require the reads to appear as one isolated operation.
+question: Which technique reduces network communications?
+options:
+- id: a
+  text: Use MULTI, then wait for each GET reply before calling EXEC.
+- id: b
+  text: Issue each GET in a separate request.
+- id: c
+  text: Use WATCH on each key before issuing individual GET commands.
+- id: d
+  text: Use a pipeline with transaction=False and execute it once.
+answer:
+- d
+explanation:
+  correct: A non-transactional pipeline batches known commands into fewer communications without adding transaction
+    isolation the task does not require.
+  wrong:
+    a: MULTI queues commands; replies arrive when EXEC executes the queued sequence.
+    b: Separate requests retain the repeated round trips.
+    c: WATCH detects changes for a conditional update; it is unnecessary for independent reads.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/transpipe/
+  title: Pipelines and transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Pipelines avoid network and processing overhead
+- url: https://redis.io/docs/latest/develop/using-commands/transactions/
+  title: Transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - All the commands in a transaction are serialized

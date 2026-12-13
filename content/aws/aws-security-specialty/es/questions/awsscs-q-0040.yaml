@@ -1,0 +1,24 @@
+id: awsscs-q-0040
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa necesita un enlace de red dedicado entre su centro de datos y AWS para un conjunto de rutas de aplicaciones
+  privadas. El diseño de seguridad debe garantizar que el transporte dedicado no se confunda con la autorización del tráfico.
+question: ¿Qué afirmación de diseño aborda correctamente los requisitos de transporte y seguridad?
+options:
+- id: a
+  text: Direct Connect filtra automáticamente el tráfico según la identidad de la aplicación
+- id: b
+  text: Transit Gateway cifra todos los flujos de VPC conectadas
+- id: c
+  text: Usar Direct Connect para el transporte dedicado y aplicar por separado el filtrado y el cifrado necesarios
+- id: d
+  text: MACsec reemplaza los grupos de seguridad para todas las cargas de trabajo conectadas
+explanation:
+  correct: Direct Connect ofrece una opción de conexión dedicada, mientras que los requisitos de filtrado y cifrado de las
+    cargas de trabajo deben diseñarse y verificarse como controles independientes.
+  wrong:
+    a: El transporte dedicado no determina qué identidades de aplicación pueden comunicarse, por lo que el diseño sigue necesitando
+      controles de autorización de rutas y cargas de trabajo.
+    b: Transit Gateway es un concentrador de enrutamiento y no cifra automáticamente todo el tráfico entre las conexiones.
+    d: MACsec protege los enlaces Ethernet compatibles en una capa limitada y no reemplaza los permisos a nivel de carga de
+      trabajo ni los grupos de seguridad.

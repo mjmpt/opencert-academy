@@ -1,0 +1,44 @@
+id: cnpa-q-0094
+exam: cnpa
+objective_ids:
+- cnpa-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team deploys an assistant Pod that can submit preview-environment requests through a platform API. The
+  Pod does not need to call the Kubernetes API directly.
+question: Which ServiceAccount setting prevents automatic mounting of its API credentials?
+options:
+- id: a
+  text: Set automountServiceAccountToken to false on the Pod or ServiceAccount.
+- id: b
+  text: Set serviceAccountName to default on the Pod and leave automount enabled.
+- id: c
+  text: Add a catalog annotation that marks the assistant as read-only.
+- id: d
+  text: Set the Pod restart policy to Never so credentials expire after startup.
+answer:
+- a
+explanation:
+  correct: Kubernetes supports opting out of automatic ServiceAccount credential mounting at either the Pod or ServiceAccount
+    level.
+  wrong:
+    b: Naming the default identity does not disable credential mounting or establish least privilege.
+    c: A catalog annotation does not control Kubernetes credential projection.
+    d: Restart policy does not disable or govern ServiceAccount token mounting.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+  title: Configure Service Accounts for Pods (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - 'automountServiceAccountToken: False'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

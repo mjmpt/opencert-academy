@@ -1,0 +1,20 @@
+id: gcd-q-0054
+exam: google-cloud-devops-pro
+lang: ja
+scenario: アナリストは、数千件のアプリケーションログエントリを正規化されたエラークラスとデプロイリビジョンごとにグループ化する必要があります。
+question: この集計分析に適したインターフェースはどれですか？
+options:
+- id: a
+  text: 個々のエントリを返すフィルタを使用する Logs Explorer
+- id: b
+  text: 分析機能が有効な、サポート対象のログバケットで使用する Observability Analytics
+- id: c
+  text: リクエストから選択した 1 つのスパンを表示する Cloud Trace
+- id: d
+  text: Cloud Monitoring の指標スコープ設定
+explanation:
+  correct: Observability Analytics は、サポート対象のログデータに対する SQL ベースのグループ化および集計分析をサポートしています。
+  wrong:
+    a: Logs Explorer は個々のエントリのトラブルシューティング用であり、集計操作はサポートしていません。
+    c: Cloud Trace はスパンとリクエストのタイミングを表示するものであり、一般的なログ集計には対応していません。
+    d: 指標スコープ設定では、プロジェクトの指標の可視性を選択します。ログの SQL 分析は行いません。

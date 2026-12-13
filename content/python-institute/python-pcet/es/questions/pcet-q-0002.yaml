@@ -1,0 +1,36 @@
+id: pcet-q-0002
+exam: python-pcet
+lang: es
+scenario: 'Una clínica establece que los recordatorios deben mostrar la fecha de la cita programada. Un desarrollador
+  escribe una función y una prueba, pero los datos de prueba asignan el mismo valor a la fecha de creación de la
+  reserva y a la fecha de la cita. La prueba pasa.
+
+  '
+question: '¿Cuál es el cambio más útil para detectar la selección del campo equivocado?
+
+  '
+options:
+- id: a
+  text: Añadir más registros donde ambos campos de fecha contengan el mismo valor.
+- id: b
+  text: Reemplazar la fecha esperada por el valor devuelto por la función.
+- id: c
+  text: Comprobar únicamente que la función de recordatorio devuelva una cadena.
+- id: d
+  text: Usar fechas distintas y comprobar que el recordatorio incluya la fecha programada.
+explanation:
+  correct: 'Los valores distintos permiten observar la selección del campo equivocado, y la expectativa se basa
+    en el requisito establecido.
+
+    '
+  wrong:
+    a: 'Los valores idénticos permiten que la elección incorrecta del campo siga produciendo el resultado esperado.
+
+      '
+    b: 'Copiar el resultado real en la expectativa elimina el criterio independiente.
+
+      '
+    c: 'Una comprobación que solo verifique el tipo aceptaría cualquiera de las fechas y no verificaría el comportamiento
+      requerido.
+
+      '

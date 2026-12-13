@@ -1,0 +1,47 @@
+id: jsec-q-0083
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ssl-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The SRX accepts a public site's certificate, but users see a warning that the replacement certificate
+  is signed by an unknown issuer. The browser does not trust the organization's inspection authority.
+question: Which certificate should the endpoint team distribute to resolve the client-side warning?
+options:
+- id: a
+  text: The proxy root CA certificate used to sign generated destination certificates.
+- id: b
+  text: The server's intermediate certificate added as a local end-entity identity.
+- id: c
+  text: The SRX's generated website certificate exported for every destination.
+- id: d
+  text: The site's leaf certificate copied from the server-facing TLS session.
+answer:
+- a
+explanation:
+  correct: The generated destination certificate chains to the proxy root CA, which is the trust anchor endpoints
+    need for this managed inspection design.
+  wrong:
+    b: A site's intermediate belongs to its public certificate chain and does not establish the proxy CA as a trusted
+      issuer.
+    c: Generated certificates vary by destination; distributing leaf certificates is not a scalable trust-anchor
+      deployment.
+    d: Trusting one site's leaf certificate does not establish trust in the organization's issuer for generated
+      certificates.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/pki/topics/task/digital-certificates.html
+  title: Digital Certificates
+  checked: '2026-12-13'
+  expect:
+  - It includes the public key that SSL proxy uses when generating a new certificate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

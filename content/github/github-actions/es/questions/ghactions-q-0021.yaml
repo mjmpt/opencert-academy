@@ -1,0 +1,22 @@
+id: ghactions-q-0021
+exam: github-actions
+lang: es
+scenario: Se vuelve a ejecutar un flujo de trabajo de pull request tras un fallo. El registro del incidente debe
+  distinguir este intento del inicial y conservar la misma identidad de ejecución del flujo de trabajo.
+question: ¿Qué par de propiedades de contexto expresa esos dos hechos?
+options:
+- id: a
+  text: github.run_id para el intento y github.sha para la identidad estable de la ejecución
+- id: b
+  text: github.run_id para la ejecución estable del flujo de trabajo y github.run_attempt para el intento repetido
+- id: c
+  text: github.sha para el intento y github.run_attempt para la identidad estable de la ejecución
+- id: d
+  text: github.run_number para el intento y github.ref para la identidad estable de la ejecución
+explanation:
+  correct: run_id sigue siendo el identificador de esa ejecución del flujo de trabajo, mientras que run_attempt
+    se incrementa con cada nuevo intento.
+  wrong:
+    a: github.sha identifica un commit y no cuenta los intentos repetidos.
+    c: github.sha no es un contador de intentos, y run_attempt no es el ID estable de la ejecución.
+    d: run_number cuenta las ejecuciones de un flujo de trabajo, mientras que ref identifica una rama o una etiqueta.

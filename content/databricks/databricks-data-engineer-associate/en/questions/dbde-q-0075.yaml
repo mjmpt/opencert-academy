@@ -1,0 +1,43 @@
+id: dbde-q-0075
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A dashboard reports task durations of 6, 6, and 6 minutes for three parallel branches. The end-to-end
+  job duration is 7 minutes. An analyst is asked to calculate job wall-clock time from branch durations.
+question: Which interpretation is correct?
+options:
+- id: a
+  text: Sum the three task durations because each task did work
+- id: b
+  text: Average the task durations because all branches ran together
+- id: c
+  text: Use the longest task duration as the exact job duration
+- id: d
+  text: Use the job-level duration because concurrent task durations overlap
+answer:
+- d
+explanation:
+  correct: Parallel branch durations overlap; the job-level elapsed duration measures wall-clock time.
+  wrong:
+    a: Summing overlapping work overstates elapsed time.
+    b: The average is not the wall-clock total.
+    c: The longest task may not include setup, queueing, or other elapsed phases.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/monitor
+  title: Monitor
+  checked: '2026-12-13'
+  expect:
+  - browse a history of runs for each job, and inspect the details of individual job runs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

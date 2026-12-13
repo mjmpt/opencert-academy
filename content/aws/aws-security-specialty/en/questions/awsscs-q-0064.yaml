@@ -1,0 +1,50 @@
+id: awsscs-q-0064
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company must let a workload in a separate AWS account retrieve a database credential. The secret currently
+  uses the AWS managed key for Secrets Manager.
+question: Which design change supports customer-controlled cross-account key authorization?
+options:
+- id: a
+  text: Use a customer managed KMS key with coordinated secret and key resource policies.
+- id: b
+  text: Copy the secret value into an unencrypted parameter in the workload account.
+- id: c
+  text: Add the external account to a local shell profile on the database host.
+- id: d
+  text: Keep the AWS managed key and grant the external role kms:ScheduleKeyDeletion.
+answer:
+- a
+explanation:
+  correct: A customer managed key provides a key policy that can be configured for the intended cross-account access,
+    alongside the secret resource policy and recipient identity permissions.
+  wrong:
+    b: An unencrypted parameter exposes the credential and bypasses the intended managed-secret controls.
+    c: A shell profile does not establish AWS service authorization and risks placing credentials on the host.
+    d: The AWS managed key does not give the customer a key policy to configure for this sharing design, and scheduling
+      deletion is not a retrieval permission.
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_update-encryption-key.html
+  title: Change the encryption key for a Secrets Manager secret
+  checked: '2026-12-13'
+  expect:
+  - access the secret from another account
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+  title: Secret encryption and decryption in AWS Secrets Manager
+  checked: '2026-12-13'
+  expect:
+  - Secrets Manager re-encrypts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

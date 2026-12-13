@@ -1,0 +1,20 @@
+id: ica-q-0036
+exam: istio-ica
+lang: zh-hans
+scenario: 一次变更将支付 API 从稳定版本切换到候选版本。候选版本接收少量按权重分配的流量，但在审查窗口期间，其错误率急剧上升。
+question: 哪项 Istio 路由操作能最直接地阻止新的匹配请求到达候选版本？
+options:
+- id: a
+  text: 增加候选 Deployment 的副本数，以稀释其错误率。
+- id: b
+  text: 删除 DestinationRule，让路由权重根据 Pod 数量重新计算。
+- id: c
+  text: 保持路由不变，等待 Kubernetes 回滚应用。
+- id: d
+  text: 将候选目标的权重设为零，并将路由指向稳定版本。
+explanation:
+  correct: 目标权重为零时，该路由不会向该目标发送流量。恢复到稳定版本的路由，是调查事件期间直接的流量管理措施。
+  wrong:
+    a: 扩缩容会改变可用实例数，不会改变已配置的流量份额。这样也会让新的请求继续受到故障版本的影响。
+    b: DestinationRule 定义子集和策略，不会根据副本数计算替代权重。删除它还可能导致子集路由失效。
+    c: 所述操作不会改变 Istio 路由，而且 Kubernetes 不会自动判断应用错误并恢复之前的 VirtualService。

@@ -1,0 +1,20 @@
+id: awsdop-q-0040
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 审计员询问 Systems Manager 清单能够以文档记录的最短间隔多久收集一次数据。
+question: 管理员应如何答复？
+options:
+- id: a
+  text: 每 15 分钟
+- id: b
+  text: 每 24 小时
+- id: c
+  text: 每 30 分钟
+- id: d
+  text: 每 5 分钟
+explanation:
+  correct: Systems Manager 清单支持最快每 30 分钟收集一次。数据显示在报告中之前，还需要等待额外时间。
+  wrong:
+    a: 15 分钟的间隔短于清单收集的最短间隔。
+    b: 可以每天收集一次，但也支持更频繁的计划。
+    d: 清单无法按每五分钟一次的计划运行收集。

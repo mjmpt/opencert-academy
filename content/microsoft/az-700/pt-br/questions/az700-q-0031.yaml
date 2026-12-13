@@ -1,0 +1,23 @@
+id: az700-q-0031
+exam: az-700
+lang: pt-br
+scenario: Uma equipe propõe colocar um hub na mesma faixa de endereços de uma rede de filial conectada porque o
+  hub é gerenciado pela Microsoft.
+question: Qual é a resposta correta de design?
+options:
+- id: a
+  text: Reservar um prefixo exclusivo para o hub e verificá-lo em relação às faixas das redes conectadas
+- id: b
+  text: Permitir a sobreposição porque o roteador do hub traduz os endereços da filial
+- id: c
+  text: Usar o SKU Básico porque ele aceita endereços sobrepostos
+- id: d
+  text: Habilitar o ExpressRoute Direct para remover a restrição de endereçamento
+explanation:
+  correct: Reserve um prefixo que não conste nas alocações do IPAM para que as rotas do hub e da filial permaneçam
+    inequívocas.
+  wrong:
+    b: O Virtual WAN não torna automaticamente os espaços de endereço sobrepostos roteáveis de forma exclusiva por
+      meio de tradução.
+    c: O SKU Básico não resolve a sobreposição de endereços.
+    d: O ExpressRoute Direct não tem relação com o planejamento de endereços do hub.

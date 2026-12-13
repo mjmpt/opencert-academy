@@ -1,0 +1,44 @@
+id: kca-q-0057
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A synchronized generated NetworkPolicy is manually edited during an incident. The namespace trigger is
+  later deleted.
+question: Which lifecycle expectation should the operator have?
+options:
+- id: a
+  text: The manual edit is permanent, and the generated object always remains
+- id: b
+  text: The source policy is deleted with the namespace trigger
+- id: c
+  text: Kyverno may revert the edit and remove synchronized output when the trigger no longer matches
+- id: d
+  text: Synchronization affects only the first create event
+answer:
+- c
+explanation:
+  correct: Synchronization keeps generated output tied to its source and trigger. Manual changes may be reverted,
+    and loss of a matching trigger can remove output.
+  wrong:
+    a: Synchronization can undo manual edits.
+    b: The policy and trigger have separate lifecycles.
+    d: Synchronization can reconcile generated output after later trigger changes, not only on its initial create.
+sources:
+- url: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/generate/
+  title: Generate Rules (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - modifications to the generated resource may be reverted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

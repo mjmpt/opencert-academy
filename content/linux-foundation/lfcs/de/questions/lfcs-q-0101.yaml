@@ -1,0 +1,25 @@
+id: lfcs-q-0101
+exam: lfcs
+lang: de
+scenario: Nachdem SSSD konfiguriert wurde, gibt `getent passwd builduser` die erwartete UID und das erwartete Home-Verzeichnis
+  zurück.
+question: Welche Schlussfolgerung wird durch dieses Ergebnis gestützt?
+options:
+- id: a
+  text: Das Passwort ist gültig und der Benutzer kann sich bei jedem Dienst anmelden
+- id: b
+  text: Der Benutzer hat keine zusätzlichen Gruppen
+- id: c
+  text: Der LDAP-Server hat keine TLS-Konfiguration
+- id: d
+  text: Der Identitätseintrag wird über NSS aufgelöst, die Anmeldeberechtigung muss jedoch weiterhin separat überprüft
+    werden
+explanation:
+  correct: Eine erfolgreiche NSS-Abfrage bestätigt die Auflösung von Kontoinformationen. Sie prüft weder die Authentifizierung
+    noch die Zugriffsrichtlinie.
+  wrong:
+    a: Die Namensauflösung überprüft kein Passwort und beweist nicht, dass die Anmeldung bei jedem Dienst zulässig
+      ist.
+    b: Eine passwd-Abfrage weist die Mitgliedschaft in zusätzlichen Gruppen nicht nach. Prüfen Sie `id` oder `getent
+      group`.
+    c: Ein Abfrageergebnis liefert keine Hinweise auf die Konfiguration der Transportsicherheit.

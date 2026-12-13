@@ -1,0 +1,44 @@
+id: redis-q-0018
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Python service uses a JSONPath wildcard to read a field from every object in a checks array. A recent
+  schema change means some records have no checks and others have several.
+question: What should the service team verify before relying on the result?
+options:
+- id: a
+  text: That each wildcard read always returns one scalar, regardless of match count.
+- id: b
+  text: That the zero, single, and multiple match result shapes are verified and normalized.
+- id: c
+  text: That missing arrays are automatically created by every JSON read.
+- id: d
+  text: That wildcard paths convert array members into separate Redis keys.
+answer:
+- b
+explanation:
+  correct: JSONPath expressions can return collections of matches, so tests should cover absent, single, and multiple
+    results.
+  wrong:
+    a: A wildcard can match multiple elements, so one scalar cannot be assumed for every document.
+    c: A read retrieves data and should not be treated as an operation that creates a missing array.
+    d: A path selects values inside a document and does not create separate Redis keys.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/json/
+  title: JSON (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Get JSON value at path
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

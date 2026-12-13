@@ -1,0 +1,20 @@
+id: lfcs-q-0002
+exam: lfcs
+lang: ja
+scenario: 変更作業の時間枠内で、管理者は管理されたテストのためにカーネルパラメーターを一時的に調整する必要があります。永続的な設定を編集せずに、現在の値を確認しなければなりません。
+question: 実行時のホスト名の値を書き込み、その後の読み取りにも適したコマンドはどれですか？
+options:
+- id: a
+  text: sysctl -w kernel.hostname=maintenance-nodeを実行し、その後sysctl kernel.hostnameを実行します。
+- id: b
+  text: systemctl reload sysctl.serviceを実行し、その後ユニットの説明を確認します。
+- id: c
+  text: grubby --update-kernel=ALL --args=kernel.example_limit=32を実行し、その後/etc/default/grubを読み取ります。
+- id: d
+  text: touch /etc/sysctl.d/90-test.confを実行し、カーネルが設定を受け入れたと見なします。
+explanation:
+  correct: sysctl -wは実行時のホスト名制御を書き込み、その後にsysctlで読み取ると、永続的な設定を編集せずに現在の値を確認できます。
+  wrong:
+    b: サービスの説明を確認しても、特定の実行時キーが要求された値に変更されたことは確認できません。
+    c: ブートローダーの編集は次回起動時の設定を変更するため、実行時のみのテストには該当しません。
+    d: 空のファイルを作成してもカーネル値は変わりません。また、ファイルが存在するだけではキーが受け入れられた証拠になりません。

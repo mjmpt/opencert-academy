@@ -1,0 +1,44 @@
+id: redis-q-0009
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A clinic profile contains region_code, contact_phone, and contact_changes. The portal should update the
+  phone and increase the counter while leaving the imported region unchanged.
+question: Which pair of operations best preserves the independently owned fields?
+options:
+- id: a
+  text: Set contact_phone with HSET and increment contact_changes with HINCRBY.
+- id: b
+  text: Delete the hash and recreate it with only the phone and counter fields.
+- id: c
+  text: Read the full hash, change both values in Python, and write the stale mapping back.
+- id: d
+  text: Replace the complete hash with one serialized JSON string.
+answer:
+- a
+explanation:
+  correct: A narrow HSET changes the phone field and HINCRBY performs a server-side integer increment. The unrelated
+    region field remains present.
+  wrong:
+    b: Deleting the record removes the region and any other fields owned by other processes.
+    c: A stale full-record write can overwrite concurrent changes and requires unnecessary client-side arithmetic.
+    d: A single string prevents direct hash-field updates and changes the established data representation.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/hashes/
+  title: Redis hashes
+  checked: '2026-12-13'
+  expect:
+  - Increment hash field values for counters using HINCRBY
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: ghf-q-0043
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer receives an update about a pull request after being directly asked to review it. The engineer
+  is unsure why GitHub added it to the notifications inbox.
+question: What best explains the notification?
+options:
+- id: a
+  text: Every repository event is sent to every GitHub user.
+- id: b
+  text: Notifications are generated only after an administrator assigns a role.
+- id: c
+  text: Notifications are copies of all open issues in the organization.
+- id: d
+  text: The engineer is subscribed or directly involved in relevant activity.
+answer:
+- d
+explanation:
+  correct: Notifications provide updates about GitHub activity to which the person is subscribed or otherwise directly
+    relevant, such as a review request.
+  wrong:
+    a: GitHub notifications are not a broadcast of every event to every account.
+    b: A repository role assignment is not required for every notification; participation and subscriptions can
+      trigger them.
+    c: The inbox contains updates about relevant activity, not a copy of every open issue.
+sources:
+- url: https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/about-notifications
+  title: About notifications (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Notifications provide updates about the activity on GitHub that you've subscribed to
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

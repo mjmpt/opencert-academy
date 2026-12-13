@@ -1,0 +1,43 @@
+id: cba-q-0040
+exam: cba
+objective_ids:
+- cba-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operations plugin needs a repository slug from a catalog entity to display build status. A developer
+  proposes adding a new annotation key based on the team's naming style.
+question: What should the catalog maintainer do before adding that annotation?
+options:
+- id: a
+  text: Add the value as a lifecycle because plugins read lifecycle fields first.
+- id: b
+  text: Place the repository slug in the owner field so the plugin can discover it.
+- id: c
+  text: Confirm the exact annotation key and value format expected by the plugin.
+- id: d
+  text: Use any key because Backstage converts unknown annotations automatically.
+answer:
+- c
+explanation:
+  correct: Plugin integrations consume documented annotation keys and expected value formats.
+  wrong:
+    a: Lifecycle describes an entity's stage and should not be repurposed as an integration hint.
+    b: The owner field describes the owning entity, not a repository locator.
+    d: Unknown annotations are not automatically translated into plugin-specific metadata.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/descriptor-format/
+  title: Descriptor Format of Catalog Entities
+  checked: '2026-12-13'
+  expect:
+  - annotations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

@@ -1,0 +1,45 @@
+id: az700-q-0051
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A design review compares service endpoints and Private Link for an application accessing Azure Storage.
+question: Which statement is accurate?
+options:
+- id: a
+  text: A service endpoint assigns a private IP from the subnet to the Storage account.
+- id: b
+  text: A service endpoint is unusable unless a service endpoint policy is attached.
+- id: c
+  text: A Storage service endpoint replaces identity-based data authorization.
+- id: d
+  text: A service endpoint keeps the service public endpoint hostname in use.
+answer:
+- d
+explanation:
+  correct: A service endpoint provides subnet identity while the application continues using the service endpoint
+    hostname. Endpoint policies add a Storage resource filter.
+  wrong:
+    a: A service endpoint does not create a private IP for the service in the subnet.
+    b: Endpoint policies can specify Storage resources, but this statement does not describe the selected service
+      endpoint behavior.
+    c: Network reachability and data authorization remain separate controls.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview
+  title: Azure virtual network service endpoints overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - secure and direct connectivity to Azure services over an optimized route
+  - secure critical Azure service resources exclusively to your virtual networks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

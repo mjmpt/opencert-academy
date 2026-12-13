@@ -1,0 +1,45 @@
+id: dbde-q-0039
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A streaming payment feed has occasional retries with the same payment_id but slightly different event
+  timestamps. The stream must deduplicate on payment_id, and state must be bounded by a lateness policy.
+question: Which approach matches the documented within-watermark behavior?
+options:
+- id: a
+  text: Add a watermark and use dropDuplicatesWithinWatermark on payment_id
+- id: b
+  text: Use dropDuplicates on payment_id without a watermark
+- id: c
+  text: Use dropDuplicates on payment_id and amount, then remove the checkpoint
+- id: d
+  text: Group by payment_id in each micro-batch only
+answer:
+- a
+explanation:
+  correct: A watermark bounds the lateness horizon, and dropDuplicatesWithinWatermark deduplicates by payment_id
+    even when event timestamps differ within that horizon.
+  wrong:
+    b: Without a watermark, streaming deduplication can retain state without the stated lateness bound.
+    c: Adding amount changes the deduplication key, and deleting the checkpoint does not supply the required watermark
+      policy.
+    d: Per-micro-batch grouping cannot detect a retry that arrives in a later trigger.
+sources:
+- url: https://docs.databricks.com/aws/en/structured-streaming/deduplication
+  title: Deduplicate streaming records
+  checked: '2026-12-13'
+  expect:
+  - When you want to deduplicate on a subset of columns that excludes the event time, use dropDuplicatesWithinWatermark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

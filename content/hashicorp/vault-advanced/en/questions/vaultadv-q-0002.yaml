@@ -1,0 +1,46 @@
+id: vaultadv-q-0002
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production administrator runs `vault secrets enable -path=kv kv-v2` during a deployment. Vault reports
+  that an engine already exists at `kv`, and the service team expects versioned storage.
+question: What should the administrator do next?
+options:
+- id: a
+  text: Inspect the mount table and reconcile the existing engine type, owner, and data before planning any migration.
+- id: b
+  text: Disable the existing mount immediately, then repeat the command during production traffic.
+- id: c
+  text: Enable the same engine at `kv-new` and update clients without checking existing data.
+- id: d
+  text: Retry with `-max-lease-ttl` because that option converts an existing KV v1 mount to KV v2.
+answer:
+- a
+explanation:
+  correct: The enable command returns an error when the requested path is occupied. Inspecting the mount avoids
+    duplicate stores or an unsafe disable and allows a deliberate migration if the type is wrong.
+  wrong:
+    b: Disabling a populated mount can disrupt clients and risks data loss. It is not a safe diagnostic step.
+    c: A second path may split consumers and data. The existing mount must be understood before choosing a migration
+      or client change.
+    d: The documented TTL option does not convert an existing KV mount between versions. Check the engine-specific
+      migration procedure.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/secrets/enable
+  title: secrets enable command reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - If a secrets engine already exists at the given path, an error is returned
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

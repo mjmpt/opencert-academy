@@ -1,0 +1,20 @@
+id: ica-q-0069
+exam: istio-ica
+lang: ja
+scenario: サービスへのクライアントリクエストが失敗しています。チームは、クライアントプロキシに宛先ホストへのアウトバウンドルートがあるかどうかを確認する必要があります。
+question: そのクライアントプロキシ上の生成済みルーティング設定を調べるコマンドはどれですか？
+options:
+- id: a
+  text: istioctl analyze --all-namespaces
+- id: b
+  text: istioctl proxy-config routes CLIENT_POD -n CLIENT_NAMESPACE
+- id: c
+  text: kubectl get nodes -o wide
+- id: d
+  text: istioctl proxy-status --refresh
+explanation:
+  correct: proxy-config routesは、選択したEnvoyプロキシに設定されたルートを調べます。これにより、そのクライアントに一致するルートがあるかどうかを確認できます。
+  wrong:
+    a: analyzeは既知の設定上の問題を検出しますが、選択したプロキシの生成済みルートは表示しません。
+    c: ノード一覧からは、Envoyのホスト設定やルート設定は確認できません。
+    d: proxy-statusは同期状態を要約するもので、ルーティング設定を表示するrefreshオプションはありません。

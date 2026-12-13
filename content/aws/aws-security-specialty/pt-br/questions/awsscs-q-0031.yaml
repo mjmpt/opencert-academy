@@ -1,0 +1,28 @@
+id: awsscs-q-0031
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe financeira executa dois serviços do ECS. O agente da tarefa precisa obter imagens e publicar logs, enquanto
+  o código de processamento de faturas precisa ler um prefixo do S3 e atualizar uma fila. Os auditores descobriram que, atualmente,
+  ambas as funções compartilham uma função ampla.
+question: Como a equipe deve separar essas permissões?
+options:
+- id: a
+  text: Conceder todas as permissões à função de execução e remover a função da tarefa.
+- id: b
+  text: Colocar as permissões de imagem e log na função da tarefa e o acesso de negócios na função de execução.
+- id: c
+  text: Conceder permissões de inicialização à função de execução e deixar na função da tarefa somente as permissões necessárias
+    ao código de faturas.
+- id: d
+  text: Armazenar chaves de acesso separadas para o agente e o aplicativo na imagem.
+explanation:
+  correct: A função de execução dá suporte a operações de inicialização do serviço, como obtenção de imagens e registro em
+    log configurado. A função da tarefa fornece permissões ao código do aplicativo, permitindo restringi-las aos recursos
+    das faturas.
+  wrong:
+    a: Remover a função da tarefa força o código do aplicativo a usar permissões destinadas ao agente de serviço e impede
+      uma separação clara de identidades.
+    b: Isso inverte as funções pretendidas. A obtenção de imagens e o registro em log do serviço pertencem às operações de
+      execução, enquanto as chamadas do aplicativo ao S3 e à fila usam sua função da tarefa.
+    d: Chaves estáticas em uma imagem persistem nas cópias e exigem rotação manual. As funções do ECS fornecem as credenciais
+      temporárias apropriadas para cargas de trabalho.

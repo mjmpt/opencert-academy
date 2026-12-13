@@ -1,0 +1,23 @@
+id: az700-q-0060
+exam: az-700
+lang: pt-br
+scenario: Uma regra gerenciada bloqueia uma solicitação de pesquisa legítima porque um parâmetro de consulta usa
+  um formato legado documentado.
+question: Qual é a abordagem de ajuste mais segura?
+options:
+- id: a
+  text: Usar os logs para identificar a regra e o campo exatos e, em seguida, criar a exclusão mais restrita que
+    seja justificável
+- id: b
+  text: Desabilitar o conjunto de regras gerenciadas e depender somente dos NSGs
+- id: c
+  text: Excluir toda a cadeia de consulta de todas as regras gerenciadas
+- id: d
+  text: Manter o modo Detection para sempre, para que as solicitações nunca sejam bloqueadas
+explanation:
+  correct: Use os logs do WAF para confirmar o falso positivo e exclua de forma restrita somente o campo necessário
+    para a regra relevante.
+  wrong:
+    b: Os NSGs filtram fluxos de rede e não substituem a inspeção do WAF na camada de aplicativo.
+    c: Uma exclusão ampla remove a inspeção de dados de consulta não relacionados.
+    d: O modo Detection observa o tráfego, mas não oferece proteção por bloqueio.

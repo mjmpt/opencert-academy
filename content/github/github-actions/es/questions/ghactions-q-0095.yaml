@@ -1,0 +1,26 @@
+id: ghactions-q-0095
+exam: github-actions
+lang: es
+scenario: Un administrador actualiza un secreto de organización mediante la API REST y luego enumera los secretos
+  de la organización para confirmar la actualización. La respuesta de la lista contiene el nombre del secreto y
+  marcas de tiempo, pero no su valor.
+question: ¿Qué debe hacer el administrador para verificar el acceso en tiempo de ejecución sin exponer la credencial?
+options:
+- id: a
+  text: Solicite el secreto de nuevo con un token administrativo que tenga permisos de lectura más amplios.
+- id: b
+  text: Decodifique el valor cifrado que devuelve la API usando la clave pública de la organización.
+- id: c
+  text: Ejecute un flujo de trabajo controlado en un repositorio permitido que compruebe si el secreto no está vacío
+    sin imprimirlo.
+- id: d
+  text: Agregue un paso temporal que imprima todo el contexto `secrets` en el registro del flujo de trabajo.
+explanation:
+  correct: La lista de secretos devuelve metadatos, no texto sin cifrar. Un flujo de trabajo controlado puede comprobar
+    la disponibilidad sin imprimir el valor del secreto.
+  wrong:
+    a: Aumentar los permisos de lectura no cambia el comportamiento de la API, que solo devuelve metadatos de los
+      valores de secretos almacenados.
+    b: La API no devuelve el valor cifrado del secreto almacenado para recuperarlo, y la clave pública sirve para
+      cifrar, no para descifrar.
+    d: Imprimir el contexto expondría credenciales en los registros y no es un método de verificación seguro.

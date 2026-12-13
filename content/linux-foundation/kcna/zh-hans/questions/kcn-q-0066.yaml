@@ -1,0 +1,20 @@
+id: kcn-q-0066
+exam: kcna
+lang: zh-hans
+scenario: 运维团队正在比较两个候选控制器。一个已进入毕业阶段，但会增加一个特权节点组件。另一个处于孵化阶段，权限更少，并通过了团队的集成测试。最佳决策方法是什么？
+question: 团队应如何比较这两个控制器？
+options:
+- id: a
+  text: Select the Graduated project automatically because stage overrides operational requirements.
+- id: b
+  text: Select the Incubating project automatically because fewer permissions always wins.
+- id: c
+  text: Weigh maturity with security, support, failure behavior, and tested workload fit.
+- id: d
+  text: Ignore both project stages and compare only install commands.
+explanation:
+  correct: 项目成熟度只是一个信号。团队还必须评估所需权限、支持模式、故障行为和测试证据。
+  wrong:
+    a: 成熟度信号不能凌驾于组织的要求和风险之上。
+    b: 减少权限很重要，但仍需审查完整生命周期、支持情况和故障行为。
+    d: 安装是否简单只是运维评估中的一小部分。

@@ -1,0 +1,20 @@
+id: ica-q-0010
+exam: istio-ica
+lang: zh-hans
+scenario: 某团队希望为一组服务提供加密的工作负载通信和第 4 层授权。团队没有 HTTP 路由或第 7 层授权方面的要求。
+question: 哪种 ambient 数据平面配置符合此要求？
+options:
+- id: a
+  text: 仅使用 sidecar，因为 ambient 模式无法实施第 4 层授权
+- id: b
+  text: 对于这些第 4 层需求，使用不含 waypoint 的 ztunnel 安全覆盖层
+- id: c
+  text: 仅使用 sidecar，因为 ambient 模式无法提供第 7 层 HTTP 路由
+- id: d
+  text: 在每个应用程序 Pod 中部署一个 ingress gateway
+explanation:
+  correct: Ambient 的基础配置使用 ztunnel 提供工作负载双向 TLS、第 4 层授权和遥测。对于这里指定的第 4 层范围，不需要 waypoint。
+  wrong:
+    a: Ztunnel 在 ambient 模式下提供第 4 层授权，因此这种限制并不意味着必须使用 sidecar。
+    c: 部署 waypoint 后，ambient 模式支持第 7 层路由。此场景不需要此功能。
+    d: Ingress gateway 处理入口流量，不会作为应用程序 Pod 的 sidecar 部署，也不用于提供此内部第 4 层基础配置。

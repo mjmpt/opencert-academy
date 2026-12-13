@@ -1,0 +1,26 @@
+id: ghactions-q-0126
+exam: github-actions
+lang: pt-br
+scenario: Desenvolvedores enviam vários commits para a mesma branch de pull request em poucos minutos. Cada novo
+  commit torna obsoleta a execução de testes anterior, mas implantações em produção não devem ser canceladas dessa
+  forma.
+question: Qual otimização reduz melhor o trabalho de validação desperdiçado, respeitando o limite indicado?
+options:
+- id: a
+  text: Faça cada validação mais recente aguardar a conclusão de todas as validações anteriores.
+- id: b
+  text: Desative todos os testes no fluxo de trabalho após o primeiro commit do pull request.
+- id: c
+  text: Coloque todos os relatórios gerados em um cache e exclua os trabalhos de teste.
+- id: d
+  text: Use um grupo de concorrência para a validação de pull requests que cancele execuções substituídas e mantenha
+    os fluxos de trabalho de implantação fora desse escopo.
+explanation:
+  correct: Um grupo de concorrência com escopo definido pode cancelar a validação desatualizada da mesma branch,
+    mantendo os fluxos de trabalho de implantação fora dessa política de cancelamento.
+  wrong:
+    a: Concluir execuções obsoletas em série consome o tempo dos executores que a equipe está tentando economizar.
+    b: Remover a validação elimina o retorno, em vez de evitar execuções redundantes, e deixaria as alterações posteriores
+      sem verificação.
+    c: Um cache não pode substituir a execução de testes nem servir como arquivo de relatórios específico de cada
+      execução.

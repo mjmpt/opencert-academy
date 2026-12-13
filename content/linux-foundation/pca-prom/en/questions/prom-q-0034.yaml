@@ -1,0 +1,44 @@
+id: prom-q-0034
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-selecting-data
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A dashboard should display request series only from the production checkout job in one region.
+question: Which selector applies all three required exact constraints?
+options:
+- id: a
+  text: '`checkout_requests_total{job=~"checkout",environment!="production",region="eu-west-1"}`'
+- id: b
+  text: '`checkout_requests_total{job="checkout" or environment="production" or region="eu-west-1"}`'
+- id: c
+  text: '`checkout_requests_total{job="checkout",environment="production"}`'
+- id: d
+  text: '`checkout_requests_total{job="checkout",environment="production",region="eu-west-1"}`'
+answer:
+- d
+explanation:
+  correct: Comma-separated matchers are conjunctive, and exact matchers express the specified job, environment,
+    and region.
+  wrong:
+    a: The environment matcher excludes production, and the regex is unnecessary for an exact job value.
+    b: PromQL selector matchers do not use `or` between label comparisons inside braces.
+    c: This omits the region constraint and can return production checkout series from other regions.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/basics/
+  title: Querying basics (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - Multiple matchers can be used for the same label name; they all must pass
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

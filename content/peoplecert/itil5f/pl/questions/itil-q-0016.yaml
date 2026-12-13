@@ -1,0 +1,16 @@
+id: itil-q-0016
+exam: itil5f
+lang: pl
+scenario: "Usługa biura obsługi przechodzi od transakcyjnej obsługi zgłoszeń do wspólnych warsztatów planistycznych i uzgodnionych z klientem celów dotyczących rezultatów. Podczas przeglądu trzeba określić, jak zmieniła się relacja."
+question: "Który opis pasuje do tej sytuacji?"
+options:
+  - { id: a, text: "Typ relacji nigdy nie wpływa na wartość" }
+  - { id: b, text: "Relacja stała się bardziej partnerska, obejmuje wspólne planowanie i współodpowiedzialność za rezultaty wykraczające poza samo świadczenie usługi" }
+  - { id: c, text: "To nadal podstawowa relacja, ponieważ zgłoszenia wciąż są obsługiwane" }
+  - { id: d, text: "Współpraca oznacza, że klient samodzielnie obsługuje teraz usługę" }
+explanation:
+  correct: "Relacje obejmują poziomy od podstawowego, przez kooperacyjny, po partnerski. Wspólne planowanie i uzgodnione cele dotyczące rezultatów oznaczają relację partnerską."
+  wrong:
+    a: "Głębokość relacji bezpośrednio wpływa na zaufanie, doskonalenie i współtworzenie wartości."
+    c: "Obsługa zgłoszeń może występować w każdym typie relacji. O klasyfikacji decydują sposób planowania i podział odpowiedzialności."
+    d: "Współpraca oznacza współdzielenie odpowiedzialności. Domyślnie nie przenosi obsługi usługi na klienta."

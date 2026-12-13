@@ -1,0 +1,43 @@
+id: ghadmin-q-0114
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A report contains 500 minutes and 30 GB-hours for the same month.
+question: What should the analyst do before producing one combined quantity total?
+options:
+- id: a
+  text: Keep the rows grouped by SKU and unit_type, then reconcile monetary fields separately.
+- id: b
+  text: Add them because both represent product consumption.
+- id: c
+  text: Convert both to currency using an undocumented average rate.
+- id: d
+  text: Discard the GB-hours because only minutes are billable.
+answer:
+- a
+explanation:
+  correct: Quantity uses product-specific units. The report fields preserve unit_type, so quantities with different
+    units should not be added.
+  wrong:
+    b: Minutes and GB-hours are different dimensions.
+    c: An undocumented rate cannot provide a reliable reconciliation.
+    d: The report does not imply that storage usage is non-billable.
+sources:
+- url: https://docs.github.com/en/billing/reference/billing-reports
+  title: Billing reports reference
+  checked: '2026-12-13'
+  expect:
+  - unit_type
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

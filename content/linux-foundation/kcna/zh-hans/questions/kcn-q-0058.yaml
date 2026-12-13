@@ -1,0 +1,20 @@
+id: kcn-q-0058
+exam: kcna
+lang: zh-hans
+scenario: 平台团队可以使用 `kubectl top` 查看 Pod 的 CPU 和内存，但没有请求历史记录或延迟测量数据。这说明什么？
+question: 如果只能获取当前 CPU 和内存数据，缺少哪种监控能力？
+options:
+- id: a
+  text: 资源指标链路正常，但应用监控和数据保留需要单独的遥测组件。
+- id: b
+  text: Kubernetes API 服务器已将每条应用日志转换成资源指标。
+- id: c
+  text: 集群具有完整的历史监控，但仪表板只筛选了跟踪数据。
+- id: d
+  text: 必须先配置 Metrics Server 保留应用跟踪数据，Prometheus 才能抓取数据。
+explanation:
+  correct: 资源指标管道支持查看 CPU 和内存，而应用的历史遥测数据则需要额外的检测和系统。
+  wrong:
+    b: Kubernetes API 不会自动将应用日志转换成资源指标。
+    c: 能够查看当前 CPU 和内存，并不能证明存在历史数据保留或跟踪数据收集。
+    d: Metrics Server 提供资源指标。它不是跟踪数据保留服务，也不是 Prometheus 的前置条件。

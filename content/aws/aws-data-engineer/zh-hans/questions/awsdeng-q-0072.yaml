@@ -1,0 +1,20 @@
+id: awsdeng-q-0072
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 数据平台团队必须在安全账户中保留选定的账户活动，并对多个成员账户运行类似 SQL 的调查查询。
+question: 哪种设计最能满足团队的集中保留和查询要求？
+options:
+- id: a
+  text: 为所需账户和事件配置 CloudTrail Lake 事件数据存储
+- id: b
+  text: 发生事件时，搜索每个账户的事件历史记录
+- id: c
+  text: 将应用程序日志发送到单个 CloudWatch Logs 日志组
+- id: d
+  text: 在每个成员账户中安排 AWS Config 快照
+explanation:
+  correct: CloudTrail Lake 事件数据存储可以跨账户收集选定活动，并支持集中式查询。
+  wrong:
+    b: 事件历史记录是按区域提供的近期视图，无法满足所需的集中保留设计。
+    c: 应用程序日志不能替代 CloudTrail 账户活动，而单个日志组本身也不会捕获这些事件。
+    d: Config 快照描述资源配置，而非用于查询账户 API 事件的集中式存储。

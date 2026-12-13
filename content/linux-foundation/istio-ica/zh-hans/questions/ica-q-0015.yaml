@@ -1,0 +1,20 @@
+id: ica-q-0015
+exam: istio-ica
+lang: zh-hans
+scenario: 一项生产变更要为使用 istioctl 管理的 Istio 控制平面安装添加两个相关设置。团队希望审查者能看到完整的拟议配置，并在下一个维护窗口继续使用该配置。
+question: 哪种做法最适合这项生产变更？
+options:
+- id: a
+  text: 将这些设置放入应用程序 Pod 注解中，并依赖 Istio 将它们视为控制平面值。
+- id: b
+  text: 将独立的 `--set` 标志添加到操作员的 shell 历史记录中，并在安装后丢弃。
+- id: c
+  text: 更改当前 Kubernetes 上下文名称，使其包含所请求的两个设置。
+- id: d
+  text: 创建一个包含这些设置的 `IstioOperator` YAML 文件，并将其传递给 `istioctl install -f`。
+explanation:
+  correct: '`IstioOperator` 文件会将安装配置记录为便于审查的工件，而 `istioctl install -f` 会应用该文件。'
+  wrong:
+    a: Pod 注解可以影响特定工作负载的行为，但不能替代控制平面安装配置。
+    b: '`--set` 适用于简洁的命令，但依赖未跟踪的 shell 历史记录会使生产配置难以复现和审查。'
+    c: Kubernetes 上下文用于选择集群。其名称不会配置 Istio 设置。

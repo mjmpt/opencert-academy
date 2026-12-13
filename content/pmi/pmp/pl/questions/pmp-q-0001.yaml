@@ -1,0 +1,17 @@
+id: pmp-q-0001
+exam: pmp
+lang: pl
+scenario: "W obiegu są trzy prezentacje dotyczące projektu harmonogramowania pracy szpitala. Sponsor definiuje sukces jako mniej niewykorzystanych terminów, kierownicy klinik jako krótsze kolejki telefoniczne, a chirurdzy jako zagwarantowany czas na sali operacyjnej. Proponowana funkcja samodzielnego umawiania wizyt dzieli komitet sterujący."
+question: "Co kierownik projektu powinien zrobić najpierw, aby wypracować wspólną wizję?"
+options:
+  - { id: a, text: "Opracować wspólnie z kluczowymi interesariuszami jedno wspólne sformułowanie wizji, sprawdzić je w kontekście oczekujących decyzji i aktualizować wraz ze zmianą priorytetów" }
+  - { id: b, text: "Przyjąć prezentację sponsora jako wizję, ponieważ sponsor finansuje projekt" }
+  - { id: c, text: "Zapytać zespoły o zdanie i uśrednić trzy definicje, tworząc jedno kompromisowe zdanie" }
+  - { id: d, text: "Uruchomić funkcję umawiania wizyt i pozwolić, by jej użycie potwierdziło wizję" }
+explanation:
+  correct: "Wspólną wizję wypracowuje się z kluczowymi interesariuszami, promuje, aktualizuje i sprawdza w odniesieniu do bieżących decyzji. Współodpowiedzialność jest lepsza niż prezentacja jednej strony lub uśredniony kompromis."
+  wrong:
+    b: "Autorytet sponsora ma znaczenie, ale wizja narzucona na podstawie jednej prezentacji nie jest wspólna i nie pomoże w podejmowaniu spornych decyzji."
+    c: "Uśrednienie definicji ukrywa konflikt zamiast rozstrzygnąć, co oznacza sukces."
+    d: "Uruchomienie funkcji przed uzgodnieniem kierunku oznacza wydanie pieniędzy na sporny pomysł."
+---

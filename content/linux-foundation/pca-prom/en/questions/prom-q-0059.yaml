@@ -1,0 +1,45 @@
+id: prom-q-0059
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-instrumentation-apps
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A settlement job runs once each night and exits within two minutes. The team needs an alert when no successful
+  run has completed within its expected window.
+question: Which instrumentation approach is most appropriate for the job's completion signal?
+options:
+- id: a
+  text: Add the current schedule time as a label on every processed record.
+- id: b
+  text: Keep the process alive solely so Prometheus can scrape a local gauge after completion.
+- id: c
+  text: Increment a counter only when the job fails and infer success from its absence.
+- id: d
+  text: Push a gauge for the last successful run time to Pushgateway.
+answer:
+- d
+explanation:
+  correct: A short-lived batch job is difficult to scrape, and Prometheus guidance recommends pushing gauges such
+    as last-success time.
+  wrong:
+    a: Schedule values on every record create irrelevant and potentially high-cardinality series.
+    b: Keeping a completed job running only to expose its state adds unnecessary lifecycle behavior.
+    c: Absence of a failure counter does not reliably establish that a run succeeded.
+sources:
+- url: https://prometheus.io/docs/practices/instrumentation/
+  title: Instrumentation practices (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - The key metric of a batch job is the last time it succeeded
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: ghf-q-0080
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A product manager must update repository descriptions and labels and manage routine project work, but
+  must not change security settings or delete the repository.
+question: Which repository role best fits?
+options:
+- id: a
+  text: Read
+- id: b
+  text: Maintain
+- id: c
+  text: Write
+- id: d
+  text: Admin
+answer:
+- b
+explanation:
+  correct: Maintain is intended for project managers who manage a repository without access to sensitive or destructive
+    actions.
+  wrong:
+    a: Read does not provide repository management capabilities.
+    c: Write supports pushing changes but does not fit the requested management duties as directly.
+    d: Admin includes sensitive and destructive controls the manager should not receive.
+sources:
+- url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization
+  title: Repository roles for an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'Maintain: Recommended for project managers who need to manage the repository without access to sensitive or
+    destructive actions'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

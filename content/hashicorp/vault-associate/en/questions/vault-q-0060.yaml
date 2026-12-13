@@ -1,0 +1,46 @@
+id: vault-q-0060
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-4c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A database credential was deleted manually, so the engine cannot complete normal revocation for its lease.
+question: What does force revoke do, and what is its key risk?
+options:
+- id: a
+  text: Force removes the lease record despite engine failure and can desynchronize Vault from the engine.
+- id: b
+  text: Force renews the lease without calling the engine.
+- id: c
+  text: Use force for every revoke because it is faster.
+- id: d
+  text: Force revokes only the parent token.
+answer:
+- a
+explanation:
+  correct: Force is a recovery path to remove a lease from Vault after engine revocation failure or external removal.
+    It can leave systems out of sync and requires prefix mode.
+  wrong:
+    b: Force does not renew a lease. It removes the Vault lease record after engine revocation failure.
+    c: Force is reserved for recovery when engine revocation fails or the external secret was removed, and it requires
+      prefix mode.
+    d: A lease revoke targets a secret lease, not a parent authentication token.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/lease
+  title: Lease, renew, and revoke | Vault
+  checked: '2026-12-12'
+  expect:
+  - When a lease is revoked
+  - automatically revokes
+  - sys/leases endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

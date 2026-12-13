@@ -1,0 +1,20 @@
+id: dbde-q-0084
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 엔지니어가 기존 대규모 테이블의 클러스터링 키를 변경하고 모든 기존 파일이 즉시 재구성될 것으로 기대합니다.
+question: 엔지니어는 어떻게 해야 합니까?
+options:
+- id: a
+  text: VACUUM을 실행해 파일을 새 클러스터링 순서로 다시 씁니다.
+- id: b
+  text: 동일한 열에 파티셔닝을 추가하고 predictive optimization이 레이아웃을 선택하도록 합니다.
+- id: c
+  text: 새 키를 설정하고 OPTIMIZE를 트리거한 다음 어떤 파일과 쿼리가 이점을 얻는지 측정합니다.
+- id: d
+  text: 키 메타데이터를 변경하면 모든 파일이 동기식으로 재클러스터링된다고 가정합니다.
+explanation:
+  correct: 키를 설정하면 레이아웃 정의가 변경됩니다. OPTIMIZE는 작업이 필요한 파일에 대해 클러스터링을 수행합니다.
+  wrong:
+    a: VACUUM은 참조되지 않는 삭제 가능 파일을 제거하며 데이터를 재클러스터링하지 않습니다.
+    b: Liquid clustering은 파티셔닝과 호환되지 않습니다.
+    d: 키 선언을 변경해도 기존 데이터 전체가 동기식으로 다시 작성되지는 않습니다.

@@ -1,0 +1,25 @@
+id: ghf-q-0069
+exam: github-foundations
+lang: pt-br
+scenario: Um projeto usa o Status apenas para o planejamento interno. A equipe não quer que mover um item entre
+  as colunas do projeto atualize o status da issue vinculada.
+question: O que o administrador deve fazer?
+options:
+- id: a
+  text: Ativar a sincronização do status da issue e desativar todos os fluxos de trabalho integrados
+- id: b
+  text: Criar um marco para cada status do projeto
+- id: c
+  text: Manter desativada a sincronização do status da issue
+- id: d
+  text: Substituir Status por um rótulo do repositório e ativar a sincronização
+explanation:
+  correct: Manter a sincronização desativada preserva o Status do projeto como um campo de planejamento sem sincronizá-lo
+    com o status da issue.
+  wrong:
+    a: Ativar a sincronização cria o vínculo que a equipe quer evitar, e os fluxos de trabalho integrados são uma
+      configuração separada.
+    b: Os marcos agrupam o trabalho em torno das metas do repositório e não controlam a sincronização do status
+      entre projeto e issue.
+    d: Um rótulo não oferece o comportamento independente do Status do projeto solicitado, e ativar a sincronização
+      entraria em conflito com isso.

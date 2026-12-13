@@ -1,0 +1,24 @@
+id: ghactions-q-0117
+exam: github-actions
+lang: pt-br
+scenario: Uma empresa permite ações selecionadas e exige referências a SHA completo de commit. Um repositório propõe
+  uma ação não verificada fixada em um SHA completo, mas ninguém inspecionou a implementação nem as permissões necessárias.
+question: O que o revisor de segurança pode concluir apenas com base na fixação do SHA?
+options:
+- id: a
+  text: Ela confirma que o GitHub revisou a implementação da ação.
+- id: b
+  text: Ela identifica uma revisão estável do código, mas não estabelece que essa revisão é segura.
+- id: c
+  text: Ela prova que a ação não pode ler os segredos do fluxo de trabalho.
+- id: d
+  text: Ela torna automaticamente a ação compatível com a política de ações selecionadas.
+explanation:
+  correct: Um SHA completo de commit impede que a referência acompanhe silenciosamente uma tag alterada. Ainda é
+    necessário que os revisores avaliem o código, a origem, as permissões e a elegibilidade segundo a política.
+  wrong:
+    a: A fixação é um controle da referência e não indica que o GitHub ou a organização auditou a implementação.
+    c: A possibilidade de o código da ação acessar segredos depende do contexto do fluxo de trabalho e de como os
+      valores são expostos, não do formato da referência.
+    d: A origem e a referência da ação ainda precisam corresponder aos padrões e às configurações permitidos pela
+      organização.

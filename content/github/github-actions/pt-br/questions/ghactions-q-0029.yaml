@@ -1,0 +1,23 @@
+id: ghactions-q-0029
+exam: github-actions
+lang: pt-br
+scenario: Um job de compilação produz um pacote de testes que um job de integração separado precisa consumir na
+  mesma execução do workflow.
+question: O que o autor deve configurar?
+options:
+- id: a
+  text: Armazene o pacote em cache apenas como dependência e suponha que o segundo job terá a mesma entrada no cache.
+- id: b
+  text: Coloque o pacote em uma variável de ambiente para que atravesse o limite entre jobs.
+- id: c
+  text: Envie o pacote como um artefato no job de compilação e baixe-o no job de integração.
+- id: d
+  text: Grave o pacote no espaço de trabalho do runner e omita uma etapa de envio.
+explanation:
+  correct: Os artefatos preservam a saída de um job e a compartilham com outro job no workflow.
+  wrong:
+    a: Pode não haver correspondência no cache ou ele pode restaurar uma compilação diferente. O job de integração
+      precisa do pacote exato desta execução.
+    b: Variáveis de ambiente não são uma forma prática de transferir um diretório binário.
+    d: Os jobs podem ser executados em runners limpos separados, então um espaço de trabalho não é compartilhado
+      automaticamente.

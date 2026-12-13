@@ -1,0 +1,20 @@
+id: awsdeng-q-0077
+exam: aws-data-engineer
+lang: ja
+scenario: ある企業は、バックアップリソースが規制対象データを許可されていないリージョンにコピーするよう設定されたときに検出する必要があります。コンプライアンスチームは、設定変更の記録も必要としています。
+question: この要件に対して、リソース設定の評価に最も直接適しているサービスはどれですか？
+options:
+- id: a
+  text: Amazon Macie
+- id: b
+  text: AWS CloudTrail Lake
+- id: c
+  text: Amazon Athena
+- id: d
+  text: AWS Config
+explanation:
+  correct: AWS Config はリソース設定履歴を記録し、ルールを使ってリソースのコンプライアンスを評価できます。
+  wrong:
+    a: Macie は、バックアップリソースの一般的な設定評価ではなく、S3 のセキュリティ態勢と機密データの検出に重点を置いています。
+    b: CloudTrail Lake は記録されたアカウントアクティビティをクエリしますが、それ自体でコンプライアンスルールに照らしてリソース設定を評価することはありません。
+    c: Athena はサポートされているデータソースのデータをクエリしますが、AWS リソースの設定評価機能は提供しません。

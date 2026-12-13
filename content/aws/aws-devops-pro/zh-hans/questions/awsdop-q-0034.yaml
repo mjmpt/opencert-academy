@@ -1,0 +1,20 @@
+id: awsdop-q-0034
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 中央部署管道必须先在两个区域中仅更新一小组试点账户，然后再全面推出。应先检查故障，再扩大覆盖范围。
+question: 哪种方法最适合控制 StackSet 的推出？
+options:
+- id: a
+  text: 使用试点目标集和保守的操作首选项，审核后再扩大范围
+- id: b
+  text: 面向所有账户和区域部署，然后检查总体成功情况
+- id: c
+  text: 禁用堆栈实例状态跟踪
+- id: d
+  text: 附加 SCP，并假定它会分发模板
+explanation:
+  correct: StackSet 目标和操作首选项使操作人员能够分阶段推出、设置并发和故障容忍度，并检查堆栈实例的结果。
+  wrong:
+    b: 全面推出会取消试点阶段，并扩大模板或权限错误的影响。
+    c: 堆栈实例状态对于诊断每个账户和区域中的成功与失败至关重要。
+    d: SCP 是权限护栏；它们不会分发 CloudFormation 模板。

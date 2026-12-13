@@ -1,0 +1,44 @@
+id: ghadmin-q-0043
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An employee belongs to four organizations owned by the same GitHub Enterprise Cloud enterprise. Finance
+  asks whether that person consumes four Enterprise licenses.
+question: What is the correct explanation?
+options:
+- id: a
+  text: Each organization membership consumes a separate license
+- id: b
+  text: The person consumes one license for each repository they can access
+- id: c
+  text: The person consumes one license under unique-user licensing
+- id: d
+  text: The person consumes no license when using more than one organization
+answer:
+- c
+explanation:
+  correct: Enterprise license use is based on unique users, so multiple organization memberships do not multiply
+    that person into several users.
+  wrong:
+    a: The unique-user model does not charge a separate license for each organization membership.
+    b: Repository count is not the basis described for Enterprise license consumption.
+    d: Using multiple organizations does not eliminate the person’s license use.
+sources:
+- url: https://docs.github.com/en/billing/concepts/enterprise-billing/billing-for-enterprises
+  title: Billing for GitHub Enterprise
+  checked: '2026-12-13'
+  expect:
+  - The number of GitHub Enterprise licenses you use, determined by the number of unique users in your enterprise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

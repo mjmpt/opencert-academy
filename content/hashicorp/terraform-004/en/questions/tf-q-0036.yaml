@@ -1,0 +1,47 @@
+id: tf-q-0036
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3e
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer wants an interactive apply that presents a current plan for approval.
+question: Which command should be used?
+options:
+- id: a
+  text: terraform fmt -check
+- id: b
+  text: terraform plan -destroy
+- id: c
+  text: terraform apply
+- id: d
+  text: terraform state list
+answer:
+- c
+explanation:
+  correct: Plain apply creates a plan and asks for approval before execution.
+  wrong:
+    a: This checks formatting.
+    b: This previews destruction only.
+    d: This lists state addresses.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/apply
+  title: Terraform apply command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform apply command executes the operations proposed in a Terraform plan
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: Terraform plan command reference
+  checked: '2026-12-12'
+  expect:
+  - You can use the optional -out=FILE option to save the generated plan to a file on disk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

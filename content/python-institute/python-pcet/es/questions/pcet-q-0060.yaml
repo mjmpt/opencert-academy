@@ -1,0 +1,26 @@
+id: pcet-q-0060
+exam: python-pcet
+lang: es
+scenario: Una suite de pruebas de facturación informa un 96 por ciento de cobertura de sentencias, pero ninguna
+  prueba comprueba cómo se gestionan las cuentas inactivas. El equipo debe decidir cómo usar el resultado antes
+  del lanzamiento.
+question: ¿Cuál es la mejor acción siguiente de prueba?
+options:
+- id: a
+  text: Inspeccionar la decisión no cubierta y agregar un caso respaldado por aserciones para el comportamiento
+    requerido con cuentas inactivas.
+- id: b
+  text: Tratar el porcentaje como prueba de que las reglas de facturación son correctas.
+- id: c
+  text: Agregar pruebas que ejecuten líneas ya cubiertas hasta que el informe llegue al 100 por ciento.
+- id: d
+  text: Deshabilitar la cobertura porque un porcentaje alto no puede revelar defectos.
+explanation:
+  correct: La cobertura señala opciones de implementación que no se han visitado. Revise el comportamiento esperado
+    y el riesgo, y luego agregue una prueba específica con aserciones significativas.
+  wrong:
+    b: Los porcentajes de ejecución no prueban que las aserciones coincidan con los requisitos ni que estén cubiertos
+      todos los casos importantes.
+    c: Repetir la ejecución de líneas cubiertas no ejercita la decisión faltante ni verifica su resultado.
+    d: La cobertura tiene limitaciones, pero sigue siendo evidencia útil cuando se interpreta junto con el comportamiento
+      y el riesgo.

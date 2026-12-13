@@ -1,0 +1,44 @@
+id: cgoa-q-0065
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-tooling-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform pipeline publishes the exact validated configuration bundle that staging tested, then asks
+  production to consume the same bytes.
+question: Which reference best identifies that artifact?
+options:
+- id: a
+  text: A mutable tag such as stable that publishers may retarget.
+- id: b
+  text: The OCI artifact digest recorded with the release approval.
+- id: c
+  text: The name of the pipeline that produced the bundle.
+- id: d
+  text: The current branch name from the authoring repository only.
+answer:
+- b
+explanation:
+  correct: A digest identifies the artifact content that was published and tested, allowing production to reference
+    the same bytes.
+  wrong:
+    a: A mutable tag can point to different content later unless publication policy prevents it.
+    c: A pipeline name does not identify a particular output artifact.
+    d: A branch can move and identifies source state, not necessarily the packaged artifact bytes.
+sources:
+- url: https://fluxcd.io/flux/components/source/ocirepositories/
+  title: OCI Repositories (Flux)
+  checked: '2026-12-13'
+  expect:
+  - SHA256 digest is used as the Artifact revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

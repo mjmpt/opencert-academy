@@ -1,0 +1,46 @@
+id: kca-q-0079
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-6.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An in-cluster Prometheus server must scrape Kyverno metrics after a Helm deployment. The team has not
+  customized the metrics Service type.
+question: What default network scope should the administrator expect?
+options:
+- id: a
+  text: A ClusterIP reachable from inside the cluster.
+- id: b
+  text: A NodePort opened on every cluster node.
+- id: c
+  text: A public LoadBalancer reachable from the internet.
+- id: d
+  text: No Service, because Kyverno only writes metrics to PolicyReports.
+answer:
+- a
+explanation:
+  correct: Kyverno monitoring documentation states the default metrics Service type is ClusterIP, so an in-cluster
+    Prometheus server can scrape it through cluster networking.
+  wrong:
+    b: NodePort exposure requires configuration and is not the default.
+    c: The documented default is not a public LoadBalancer.
+    d: Kyverno documents metrics services separately from PolicyReports.
+sources:
+- url: https://kyverno.io/docs/guides/monitoring/
+  title: Monitoring
+  checked: '2026-12-13'
+  expect:
+  - By default
+  - the service type is going to be ClusterIP
+  - metrics on port 8000
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

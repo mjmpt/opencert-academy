@@ -1,0 +1,20 @@
+id: awsdop-q-0100
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某组织有一条 Config 规则，用于识别不合规的安全组。安全团队希望采用标准化且可审计的操作，来纠正一项已知安全的配置偏差。
+question: 团队应将哪种 AWS Config 修复机制与该规则关联？
+options:
+- id: a
+  text: 具有严格限定修复角色的 Systems Manager Automation 文档。
+- id: b
+  text: 授予 Config 服务重写所有安全组权限的 SCP。
+- id: c
+  text: 自动更改所有不合规资源的 Security Hub 标准。
+- id: d
+  text: 将工程师分配到账户的 IAM Identity Center 权限集。
+explanation:
+  correct: AWS Config 可以使用 Systems Manager Automation 执行修复，并使用范围限定为特定安全纠正操作的角色。
+  wrong:
+    b: SCP 设定权限边界，不会授予 Config 服务重写资源的权限。
+    c: Security Hub 标准可以检测安全态势问题，但不会自动更改所有不合规资源。
+    d: 权限集通过 IAM Identity Center 授予人工访问权限；它不会修复 Config 发现的问题。

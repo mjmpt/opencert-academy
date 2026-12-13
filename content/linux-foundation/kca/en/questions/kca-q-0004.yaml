@@ -1,0 +1,43 @@
+id: kca-q-0004
+exam: kca
+objective_ids:
+- kca-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer reviews a ClusterPolicy and needs to locate the collection of policy rules before
+  checking a validation pattern.
+question: Which path in the manifest contains the rule list?
+options:
+- id: a
+  text: spec.rules
+- id: b
+  text: metadata.labels.rules
+- id: c
+  text: status.conditions
+- id: d
+  text: apiVersion.rules
+answer:
+- a
+explanation:
+  correct: Kyverno ClusterPolicy rules are defined under spec.rules.
+  wrong:
+    b: Labels are metadata values and do not contain the policy rule list.
+    c: Status conditions report observed state and are not policy configuration.
+    d: apiVersion identifies the API group and version, not a nested rules collection.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/
+  title: Kyverno ClusterPolicy overview
+  checked: '2026-12-13'
+  expect:
+  - A Kyverno ClusterPolicy contains a list of rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

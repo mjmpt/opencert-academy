@@ -1,0 +1,21 @@
+id: awsdeng-q-0062
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某公司向区域分析师授予经过筛选的 Lake Formation 表访问权限。安全审查发现，其中一个分析师角色还可以调用 S3 GetObject 来访问原始存储桶。公司希望分析访问通过 Athena 和 Lake Formation
+  进行。
+question: 哪项更改最符合预期的访问路径？
+options:
+- id: a
+  text: 添加第二个 Lake Formation 筛选器，并保持原始 S3 访问权限不变。
+- id: b
+  text: 授予分析师广泛的 KMS 密钥管理权限，以审计对象读取操作。
+- id: c
+  text: 用数据湖管理员会话替代 Athena 访问。
+- id: d
+  text: 移除不必要的直接 S3 对象访问权限，并保留已批准的受管查询授权。
+explanation:
+  correct: 直接 S3 访问是另一条访问路径，可能绕过查询时的 Lake Formation 控制。移除不必要的访问路径，同时保留已批准的集成访问路径。
+  wrong:
+    a: 添加另一个查询时筛选器并不会移除直接 S3 API 访问路径。
+    b: 广泛的 KMS 密钥管理权限会扩大权限范围，也不会移除直接对象访问权限。
+    c: 数据湖管理员会话会扩大权限，而不是保留预期的分析师访问路径。

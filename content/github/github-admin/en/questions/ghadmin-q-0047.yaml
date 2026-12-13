@@ -1,0 +1,44 @@
+id: ghadmin-q-0047
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An enterprise uses GitHub Enterprise Cloud and Server. The combined license count looks too high, and
+  the Cloud Licensing page says Server usage never synced.
+question: What should the administrator do first to produce a reliable combined usage view?
+options:
+- id: a
+  text: Remove Server users who also have Cloud accounts.
+- id: b
+  text: Treat the Server deployment as having no license use.
+- id: c
+  text: Confirm the synchronization method and update Server usage.
+- id: d
+  text: Compare the Cloud count with the Server license limit.
+answer:
+- c
+explanation:
+  correct: Combined license details require synchronization, so the administrator should establish a current sync
+    using GitHub Connect or the documented manual process.
+  wrong:
+    a: Duplicate identity records should be investigated, not removed based on a count alone.
+    b: A never-synced status does not mean Server has no users.
+    d: Comparing unlike values does not create a combined consumption report.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/billing/how-tos/manage-server-licenses/sync-license-usage
+  title: Syncing license usage from GitHub Enterprise Server to Cloud
+  checked: '2026-12-13'
+  expect:
+  - To view combined license details
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

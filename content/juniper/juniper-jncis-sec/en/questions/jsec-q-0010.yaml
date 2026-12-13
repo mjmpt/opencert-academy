@@ -1,0 +1,44 @@
+id: jsec-q-0010
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-idp-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A firewall administrator commits an approved IDP policy change. The change ticket requires evidence of
+  the policy currently active on the device.
+question: Which operational command should the administrator run?
+options:
+- id: a
+  text: show security policies
+- id: b
+  text: show system commit
+- id: c
+  text: show security idp status
+- id: d
+  text: show security flow session summary
+answer:
+- c
+explanation:
+  correct: '`show security idp status` displays the status of the current IDP policy and can report policy identity
+    and detector information.'
+  wrong:
+    a: Security policy output does not replace the IDP status view needed to confirm current IDP policy state.
+    b: Commit history shows configuration activity, not the current runtime IDP policy status.
+    d: Session summaries describe flow sessions, not the current IDP policy status.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-security-idp-status.html
+  title: show security idp status (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - Display the status of the current IDP policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

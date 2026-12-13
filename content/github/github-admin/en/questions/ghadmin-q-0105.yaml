@@ -1,0 +1,47 @@
+id: ghadmin-q-0105
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A scheduled audit API report shows no repository push events during an incident window, but investigators
+  know a push occurred.
+question: Which step should they take before concluding that no push was recorded?
+options:
+- id: a
+  text: Change all actor permissions and rerun the report without recording the query.
+- id: b
+  text: Verify the time window, pagination, event coverage, and whether the query requested Git events.
+- id: c
+  text: Assume audit events and Git activity always appear in the same default response.
+- id: d
+  text: Treat the missing event as evidence that the repository history is forged.
+answer:
+- b
+explanation:
+  correct: Git event collection may require the documented include parameter, and query scope or pagination can
+    also explain missing results.
+  wrong:
+    a: Changing permissions without evidence that authorization caused the gap can disrupt access and leaves the
+      time range, pagination, and Git-event query behavior unchecked.
+    c: The audit API does not include Git events in the same default response; the collector must request the documented
+      Git-event coverage.
+    d: A missing result can come from an incomplete query or pagination, so it is not evidence that repository history
+      was forged.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/using-the-audit-log-api-for-your-enterprise
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - You can search for Git events in an enterprise, such as cloning, fetching, and pushing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

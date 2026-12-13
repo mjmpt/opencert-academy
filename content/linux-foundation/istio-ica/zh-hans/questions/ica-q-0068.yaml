@@ -1,0 +1,20 @@
+id: ica-q-0068
+exam: istio-ica
+lang: zh-hans
+scenario: Istiod Pod 均为 Ready，所有代理也都报告已同步。VirtualService 仍将流量发送到意外的网关，因为其选择器与任何网关工作负载都不匹配。
+question: 下一步最合适的做法是什么？
+options:
+- id: a
+  text: 提高 Istiod 的 CPU 限制，使其能更快分发资源。
+- id: b
+  text: 重启所有客户端 Pod，强制它们使用预期的网关。
+- id: c
+  text: 修正网关选择器，分析该资源，并验证生成的代理配置。
+- id: d
+  text: 禁用 sidecar 注入器并重新创建命名空间。
+explanation:
+  correct: 同步只确认配置已送达。选择器必须与预期的网关工作负载匹配，之后可通过分析和检查代理来验证修复结果。
+  wrong:
+    a: 配置分发已经同步，因此增加 CPU 无法修复与任何工作负载都不匹配的选择器。
+    b: 重启客户端无法让不匹配的网关选择器选中正确的工作负载。
+    d: 注入与网关选择器无关，还会引入额外的工作负载变更。

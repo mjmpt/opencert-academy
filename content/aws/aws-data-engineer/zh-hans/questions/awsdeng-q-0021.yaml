@@ -1,0 +1,20 @@
+id: awsdeng-q-0021
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 一家零售商将每日交易文件保存多年，并在业务规则发生变化时重新处理这些文件。文件偶尔会被读取，但其中一些必须能够以毫秒级速度检索。
+question: 哪种存储方案最符合这些要求？
+options:
+- id: a
+  text: 将 DynamoDB 项目用于每个原始文件的重放，并为此执行表扫描。
+- id: b
+  text: 确认检索和保留期限的经济性后，将对象存储在 S3 Standard-IA 中。
+- id: c
+  text: 使用需要先恢复才能访问的 S3 归档层。
+- id: d
+  text: 仅将 Amazon Redshift 表用作原始文件存储。
+explanation:
+  correct: S3 Standard-IA 适用于需要长期保存且不常访问、但仍需毫秒级访问的对象。它保留了基于对象的重放源。
+  wrong:
+    a: DynamoDB 是一款运营型 NoSQL 数据库，并非存储大型原始文件和执行广泛重放扫描的理想选择。
+    c: 需要恢复且会造成延迟的归档层与检索要求相冲突。
+    d: 数据仓库可以支持分析，但不能取代持久的原始对象存储区和重放源。

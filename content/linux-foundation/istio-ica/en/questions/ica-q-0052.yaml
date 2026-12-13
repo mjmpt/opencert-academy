@@ -1,0 +1,44 @@
+id: ica-q-0052
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-security-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A policy author adds two separate `from` entries, one for the trusted gateway principal and one for the
+  admin namespace, believing both must match. The resulting rule grants either source access.
+question: How should the author express the intended combined restriction?
+options:
+- id: a
+  text: Use AUDIT action so the proxy combines source matches without granting access
+- id: b
+  text: Create two rules, one for each source, because rules are combined with AND
+- id: c
+  text: Move one source constraint into DestinationRule and keep the other in AuthorizationPolicy
+- id: d
+  text: Put both required source constraints in the same source match and verify the resulting semantics
+answer:
+- d
+explanation:
+  correct: Constraints within one source match can be combined to require the intended principal and namespace conditions.
+    Verify the policy semantics and test both identities.
+  wrong:
+    a: AUDIT records matching behavior where configured but is not a mechanism for combining authorization conditions.
+    b: Separate rules are alternatives, so either rule may authorize a request.
+    c: DestinationRule does not provide request source authorization.
+sources:
+- url: https://istio.io/latest/docs/tasks/security/authorization/authz-http/
+  title: Istio security documentation
+  checked: '2026-12-13'
+  expect:
+  - authorizationpolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

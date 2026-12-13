@@ -1,0 +1,25 @@
+id: ghactions-q-0003
+exam: github-actions
+lang: pt-br
+scenario: Um relatório de conformidade deve ser executado semanalmente às 02:00 UTC. A equipe aceita que o GitHub possa atrasar
+  o trabalho agendado em períodos de carga elevada.
+question: Qual gatilho foi projetado para esse início recorrente?
+options:
+- id: a
+  text: repository_dispatch com um payload que contenha o horário da próxima execução.
+- id: b
+  text: workflow_dispatch com uma confirmação obrigatória do operador.
+- id: c
+  text: schedule com uma expressão cron que represente 02:00 UTC semanalmente.
+- id: d
+  text: push com um filtro de branch que corresponda ao branch do relatório.
+explanation:
+  correct: O evento schedule foi criado para iniciar fluxos de trabalho com base em horários recorrentes, e sua programação
+    cron é interpretada em UTC.
+  wrong:
+    a: repository_dispatch é iniciado por um chamador de API externo, então seria necessário outro agendador para fornecer
+      a recorrência.
+    b: workflow_dispatch é um mecanismo iniciado por um operador e aguarda uma pessoa ou um chamador de API, em vez de se
+      repetir por conta própria.
+    d: Um gatilho push acompanha alterações no repositório, então semanas sem alterações não produziriam a execução solicitada
+      do relatório.

@@ -1,0 +1,48 @@
+id: ica-q-0024
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+difficulty_target: hard
+objective_ids:
+- istio-ica-traffic-1
+type: single
+origin: ai-draft
+lang: en
+scenario: A company routes one approved HTTPS partner hostname through an Istio egress gateway. Gateway logs show
+  the request arriving, but auditors require proof that workloads cannot bypass the gateway and leave directly from
+  worker nodes.
+question: What additional control best meets that requirement?
+options:
+- id: a
+  text: Add a DestinationRule retry policy for the partner hostname.
+- id: b
+  text: Enforce network policy or firewall rules that deny direct egress outside the gateway path.
+- id: c
+  text: Add a wildcard ServiceEntry for every public domain.
+- id: d
+  text: Change the VirtualService weight to 100 for the egress gateway destination.
+answer:
+- b
+explanation:
+  correct: Istio routing through sidecar proxies does not alone prevent bypass. A network-layer control must block
+    other outbound paths and permit the gateway's approved exit.
+  wrong:
+    a: Retries influence repeated connection attempts, not the network path available to a workload that bypasses
+      its proxy.
+    c: A wildcard registry entry broadens mesh awareness and does not block packets. It weakens destination scoping
+      without enforcing a boundary.
+    d: A 100 percent route weight selects the gateway for traffic that follows the configured route. It cannot stop
+      traffic from bypassing the proxy.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/egress/egress-gateway/
+  title: Egress Gateways
+  checked: '2026-12-13'
+  expect:
+  - Istio cannot securely enforce that all egress traffic actually flows through the egress gateways
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

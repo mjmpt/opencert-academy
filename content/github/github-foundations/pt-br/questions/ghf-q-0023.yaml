@@ -1,0 +1,22 @@
+id: ghf-q-0023
+exam: github-foundations
+lang: pt-br
+scenario: Um mantenedor quer que pull requests que alterem `/deploy/` solicitem uma revisão da equipe de plataforma.
+question: Qual arquivo do repositório permite esse direcionamento?
+options:
+- id: a
+  text: CODEOWNERS
+- id: b
+  text: CONTRIBUTING.md
+- id: c
+  text: LICENSE
+- id: d
+  text: README.md
+explanation:
+  correct: CODEOWNERS associa caminhos a responsáveis para que o GitHub possa solicitar a revisão deles nos pull
+    requests correspondentes. CONTRIBUTING explica como contribuir, LICENSE informa os termos de reutilização, e
+    README apresenta o projeto.
+  wrong:
+    b: CONTRIBUTING explica o processo de contribuição; não associa caminhos de arquivos a responsáveis pelas revisões.
+    c: LICENSE informa os termos de reutilização e não pode solicitar uma revisão da equipe de plataforma.
+    d: README apresenta o projeto, mas não direciona solicitações de revisão específicas para cada caminho.

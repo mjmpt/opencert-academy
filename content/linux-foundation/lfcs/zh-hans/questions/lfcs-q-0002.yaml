@@ -1,0 +1,20 @@
+id: lfcs-q-0002
+exam: lfcs
+lang: zh-hans
+scenario: 变更窗口要求为受控测试临时调整某个内核参数。管理员必须在不编辑持久配置的情况下确认当前值。
+question: 哪条命令既能写入运行时主机名值，又适合随后读取该值？
+options:
+- id: a
+  text: sysctl -w kernel.hostname=maintenance-node，然后运行 sysctl kernel.hostname。
+- id: b
+  text: systemctl reload sysctl.service，然后检查单元描述。
+- id: c
+  text: grubby --update-kernel=ALL --args=kernel.example_limit=32，然后读取 /etc/default/grub。
+- id: d
+  text: touch /etc/sysctl.d/90-test.conf，然后假定内核已接受该设置。
+explanation:
+  correct: sysctl -w 会写入运行时主机名控制项，随后使用 sysctl 读取可报告当前生效值，且无需编辑持久配置。
+  wrong:
+    b: 检查服务描述无法证明某个特定运行时键已更改为所需值。
+    c: 编辑引导加载程序会更改未来启动时使用的配置，不属于仅限运行时的测试。
+    d: 创建空文件不会更改任何内核值，而且文件存在不能证明某个键已被接受。

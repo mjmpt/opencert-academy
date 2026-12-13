@@ -1,0 +1,44 @@
+id: lfcs-q-0088
+exam: lfcs
+objective_ids:
+- lfcs-users-and-groups-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A technician needs an interactive local account named `mrivera` with a home directory and membership in
+  the existing `ops-read` group. The account should retain the host's normal primary-group default.
+question: Which command explicitly creates the home and adds the requested supplementary group?
+options:
+- id: a
+  text: '`useradd -m -G ops-read mrivera`'
+- id: b
+  text: '`groupadd -m -G ops-read mrivera`'
+- id: c
+  text: '`usermod -aG ops-read mrivera`'
+- id: d
+  text: '`useradd -g ops-read mrivera`'
+answer:
+- a
+explanation:
+  correct: '`useradd -m` requests home creation and `-G` sets supplementary group membership during creation.'
+  wrong:
+    b: '`groupadd` creates a group account, not the requested user login.'
+    c: '`usermod` modifies an account that already exists, so it does not create this new user.'
+    d: '`-g` selects the primary group and this command does not explicitly request home creation.'
+sources:
+- url: https://www.man7.org/linux/man-pages/man8/useradd.8.html
+  title: useradd(8), Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - When invoked without the -D option, the useradd command creates a new user account
+  - The group name must exist
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

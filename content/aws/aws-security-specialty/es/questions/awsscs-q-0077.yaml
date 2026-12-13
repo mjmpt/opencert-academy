@@ -1,0 +1,23 @@
+id: awsscs-q-0077
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa regulada tiene reglas de AWS Config en sus cuentas de cargas de trabajo. La cuenta de seguridad
+  tiene un agregador, pero una cuenta de producción creada recientemente no aparece en la vista central.
+question: ¿Qué debe verificar primero el ingeniero de seguridad para determinar si la cuenta está dentro del ámbito?
+options:
+- id: a
+  text: Si todos los recursos de la cuenta tienen una etiqueta con el ID de la cuenta de seguridad.
+- id: b
+  text: Si la nueva cuenta tiene un bucket de S3 cuyo nombre coincide con el del agregador.
+- id: c
+  text: Si un administrador actualizó manualmente el panel del agregador.
+- id: d
+  text: Si la configuración de origen del agregador incluye la cuenta y las regiones necesarias.
+explanation:
+  correct: El agregador solo muestra datos de los orígenes configurados. Confirmar la inclusión de la cuenta y la
+    región permite comprobar directamente el ámbito de la recopilación central.
+  wrong:
+    a: Las etiquetas de los recursos no determinan la pertenencia a los orígenes del agregador.
+    b: El nombre del bucket no inscribe una cuenta de AWS como origen del agregador.
+    c: La ausencia de la cuenta debe investigarse en la configuración de origen y la autorización, sin suponer que
+      requiere una actualización manual del panel.

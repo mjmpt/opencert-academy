@@ -1,0 +1,44 @@
+id: ghadmin-q-0050
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Before enforcing a new enterprise security policy, an owner wants to identify organizations whose current
+  settings will be affected.
+question: What should the owner do before changing the policy?
+options:
+- id: a
+  text: Review the current configurations for the enterprise's organizations.
+- id: b
+  text: Disable the setting in every organization to create a baseline.
+- id: c
+  text: Ask GitHub Support to export all repository contents.
+- id: d
+  text: Enforce the policy first and review any reported failures later.
+answer:
+- a
+explanation:
+  correct: Enterprise policy guidance recommends reviewing current organization configurations to understand the
+    impact before enforcement.
+  wrong:
+    b: Disabling the control changes the baseline and may increase exposure.
+    c: Repository contents are unrelated to reviewing policy configuration.
+    d: Applying first risks an avoidable disruption and ignores the available impact review.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/enterprise-policies
+  title: Enterprise policies
+  checked: '2026-12-13'
+  expect:
+  - view the current configurations for the organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

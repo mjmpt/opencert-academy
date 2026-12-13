@@ -1,0 +1,22 @@
+id: az700-q-0005
+exam: az-700
+lang: pt-br
+scenario: Uma VM de aplicativo usa o DNS fornecido pelo Azure. O nome privado do banco de dados existe em uma zona
+  DNS Privada do Azure, mas a consulta não retorna um endereço privado.
+question: Qual configuração o engenheiro deve verificar primeiro?
+options:
+- id: a
+  text: Se a sub-rede do banco de dados tem um prefixo de IP público
+- id: b
+  text: Se a zona DNS Privada tem o registro correto e está vinculada à VNet da VM
+- id: c
+  text: Se a zona privada está delegada no registrador de domínio público
+- id: d
+  text: Se a VM tem uma rota padrão para a Internet
+explanation:
+  correct: O DNS fornecido pelo Azure resolve registros de zonas privadas para uma VNet quando a zona está vinculada
+    a essa VNet e o registro existe.
+  wrong:
+    a: Um prefixo de IP público não tem relação com a visibilidade de uma zona DNS privada.
+    c: Zonas DNS privadas não são delegadas por meio do registrador de domínio público.
+    d: A consulta do registro privado não depende de uma rota padrão para a Internet.

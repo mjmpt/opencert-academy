@@ -1,0 +1,44 @@
+id: ckad-q-0010
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A claims-backed upload directory must remain available after its API Pod is recreated. The cluster has
+  a default StorageClass.
+question: Which design meets the lifecycle requirement?
+options:
+- id: a
+  text: Store files in the container writable layer and reuse the image tag.
+- id: b
+  text: Create a PVC and reference it from the replacement Pod volume.
+- id: c
+  text: Create an emptyDir and keep the Deployment replica count at one.
+- id: d
+  text: Mount a ConfigMap volume at the upload path and write files there.
+answer:
+- b
+explanation:
+  correct: A PVC represents a storage request that can outlive an individual Pod, and the Pod can mount it by claim
+    name.
+  wrong:
+    c: A single replica does not make emptyDir survive Pod replacement.
+    d: ConfigMaps provide configuration data and are not writable upload storage.
+    a: Container writable layers belong to a container instance.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: Persistent Volumes (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A PersistentVolumeClaim (PVC) is a request for storage by a user
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

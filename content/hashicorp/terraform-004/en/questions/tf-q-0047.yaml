@@ -1,0 +1,44 @@
+---
+id: tf-q-0047
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A resource uses `for_each = { blue = ..., green = ... }`. A downstream rule must select the green instance ID.
+question: Which address matches that instance model?
+options:
+- id: a
+  text: aws_subnet.tier[1].id
+- id: b
+  text: aws_subnet.tier["green"].id
+- id: c
+  text: aws_subnet.tier.id["green"]
+- id: d
+  text: aws_subnet.tier.green[0].id
+answer:
+- b
+explanation:
+  correct: For a `for_each` resource, Terraform uses the map key inside brackets to select the instance, then `.id` reads that instance attribute.
+  wrong:
+    a: A numeric index selects a count-style instance, not the `green` key from this for_each map.
+    c: The key belongs on the resource instance address, not after its attribute.
+    d: This is not the documented instance address shape.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/expressions/references
+  title: References to Values
+  checked: '2026-12-12'
+  expect:
+  - resource reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

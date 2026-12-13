@@ -1,0 +1,44 @@
+id: pcdb-q-0002
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A commerce database has an acceptable daily average, but checkout latency breaches its target for 20 minutes
+  during a daily promotion.
+question: Which evidence should the engineer prioritize when revising the capacity estimate?
+options:
+- id: a
+  text: The database's quiet-hour storage snapshot.
+- id: b
+  text: The annual average number of customer accounts.
+- id: c
+  text: The peak request mix, concurrency, and latency percentiles during the promotion.
+- id: d
+  text: The count of database schemas in the project.
+answer:
+- c
+explanation:
+  correct: The failing interval and its request mix expose the demand and performance conditions the design must
+    handle.
+  wrong:
+    a: Storage may matter, but a quiet-hour snapshot does not explain the short latency breach.
+    b: Account count alone does not capture concurrent work or the observed peak.
+    d: Schema count is not evidence of request volume or response time.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/introduction
+  title: Cloud SQL overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - As your database's usage grows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

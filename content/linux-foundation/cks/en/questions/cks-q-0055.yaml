@@ -1,0 +1,43 @@
+id: cks-q-0055
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A responder finds a vulnerable package in an appointment image, but the deployment record contains only
+  the tag `stable`.
+question: Which identifier should the responder use to locate the exact image content in the artifact repository?
+options:
+- id: a
+  text: The image digest recorded for the running workload.
+- id: b
+  text: The mutable release tag in the deployment template.
+- id: c
+  text: The Kubernetes namespace assigned to the workload.
+- id: d
+  text: The source branch name used by the developers.
+answer:
+- a
+explanation:
+  correct: The digest identifies exact image content and can be correlated with repository and build records.
+  wrong:
+    b: A tag can move to different image content over time.
+    c: A namespace organizes Kubernetes resources but does not identify image bytes.
+    d: A branch name does not identify the resulting image or its build inputs.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - imagePullSecrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: ghactions-q-0025
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-9
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The release coordinator edits a workflow in the GitHub repository interface and wants to find a suitable
+  action.
+question: Which editor feature helps browse actions and view installation syntax?
+options:
+- id: a
+  text: Inspect run logs because logs list actions not yet added.
+- id: b
+  text: Use the Marketplace sidebar in the workflow editor.
+- id: c
+  text: Open the Actions cache page because it recommends action inputs.
+- id: d
+  text: Use artifact download because it validates action metadata.
+answer:
+- b
+explanation:
+  correct: The workflow editor has a Marketplace sidebar for browsing actions and reviewing installation syntax.
+  wrong:
+    a: Run logs describe completed execution and do not browse candidate actions.
+    c: Cache management exposes cache entries, not Marketplace installation guidance.
+    d: Artifact controls manage run outputs and do not validate action metadata.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions
+  title: Using pre-written building blocks in your workflow
+  expect:
+  - workflow editor
+  - GitHub Marketplace sidebar
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

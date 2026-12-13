@@ -1,0 +1,46 @@
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+type: single
+origin: ai-draft
+lang: en
+status: draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+id: awsdeng-q-0038
+objective_ids:
+- awsdeng-store-4
+difficulty_target: hard
+scenario: A platform team changes a required `account_id` field to `account_number` while old producers and new
+  consumers will run together for two weeks. Existing records will also be replayed during that period.
+question: Which migration plan best manages this contract change?
+options:
+- id: a
+  text: Rename the field in place and rely on the registry to rewrite existing stream records.
+- id: b
+  text: Disable compatibility checks, deploy all changes at once, and discard records rejected by consumers.
+- id: c
+  text: Add the new field in a staged version, support both fields during overlap, test replay and consumers, then
+    remove the old field in a later reviewed version.
+- id: d
+  text: Keep the old field name but silently change its meaning to account number.
+answer:
+- c
+explanation:
+  correct: A staged additive migration lets producers, consumers, and replays transition while preserving the original
+    field until use has ended.
+  wrong:
+    a: A registry does not rewrite existing records, and a rename can break consumers expecting the old field.
+    b: Disabling checks removes a useful guard and a simultaneous change does not address the two-week mixed-version
+      period.
+    d: Changing meaning without changing the contract creates silent data interpretation errors.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html
+  title: AWS Glue Schema Registry
+  checked: '2026-12-13'
+  expect:
+  - schema defines the structure and format of a data record

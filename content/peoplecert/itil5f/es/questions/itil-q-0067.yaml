@@ -1,0 +1,27 @@
+id: itil-q-0067
+exam: itil5f
+lang: es
+scenario: Un equipo representa correctamente el flujo de pacientes en enero. En junio,
+  la restricción se ha desplazado a farmacia, pero los fondos de mejora siguen destinándose
+  al antiguo cuello de botella.
+question: ¿Qué disciplina ausente explica esta situación?
+options:
+- id: a
+  text: Las restricciones nunca se desplazan
+- id: b
+  text: Los mapas solo deben redibujarse cada cinco años
+- id: c
+  text: 'Gestión del flujo de valor: revisión continua de las métricas de flujo y
+    ajuste a medida que se desplazan las restricciones'
+- id: d
+  text: El mapeo era innecesario
+explanation:
+  correct: La gestión mantiene el flujo bajo revisión y lo reequilibra. El mapeo por
+    sí solo queda obsoleto cuando cambian la demanda y la capacidad.
+  wrong:
+    a: Es normal que se desplacen las restricciones. La gestión existe precisamente
+      para abordar esa situación.
+    b: La frecuencia de revisión debe corresponder a la velocidad con que cambia el
+      flujo, normalmente mucho más a menudo que cada varios años.
+    d: El mapa de enero era valioso. El fallo fue no gestionar el flujo a partir de
+      él.

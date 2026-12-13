@@ -1,0 +1,28 @@
+id: itil-q-0071
+exam: itil5f
+lang: es
+scenario: Un copiloto de operaciones predice fallos y aplica reinicios automáticamente.
+  Sus predicciones suelen ser erróneas y, en ocasiones, los reinicios entran en bucle.
+  Los ingenieros proponen mantener la automatización completa porque es más rápida.
+question: ¿Qué conjunto de salvaguardas del ciclo de vida es correcto?
+options:
+- id: a
+  text: Medir únicamente la velocidad de los reinicios
+- id: b
+  text: Establecer umbrales según la confianza y el impacto, colas de revisión para
+    los casos inciertos, registros de auditoría, muestreos de precisión y un interruptor
+    de parada bajo la responsabilidad de una persona designada
+- id: c
+  text: Dejar que el copiloto evalúe sus propias predicciones
+- id: d
+  text: Eliminar por completo la intervención humana en las decisiones de reinicio
+explanation:
+  correct: 'Las ayudas de IA integradas en la operación y el soporte necesitan salvaguardas
+    proporcionales al impacto: umbrales, revisión, auditoría, controles de calidad
+    mediante muestreo y una persona responsable de la anulación.'
+  wrong:
+    a: La velocidad sin medidas de precisión e impacto recompensa las acciones perjudiciales.
+    c: La autoevaluación no puede detectar errores sistemáticos del modelo. Es necesario
+      realizar muestreos independientes.
+    d: Automatizar por completo acciones propensas a errores y bucles traslada los
+      errores del modelo al servicio en producción a velocidad de máquina.

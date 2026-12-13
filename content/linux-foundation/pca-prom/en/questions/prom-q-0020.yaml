@@ -1,0 +1,44 @@
+id: prom-q-0020
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-architecture
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A nightly inventory task runs for four seconds and exits before the monitoring server’s next scheduled
+  pull. The team needs its final run metrics retained.
+question: Which Prometheus component is intended to help this short-lived job expose metrics?
+options:
+- id: a
+  text: A recording rule evaluated by the server.
+- id: b
+  text: An intermediary Pushgateway.
+- id: c
+  text: A dashboard data source.
+- id: d
+  text: Alertmanager configured as a scrape target.
+answer:
+- b
+explanation:
+  correct: The Pushgateway supports short-lived jobs that may finish before a normal scrape can observe them.
+  wrong:
+    a: Recording rules derive series from data already collected.
+    c: A dashboard reads and displays queries; it does not receive job metrics.
+    d: Alertmanager routes alerts and is not a metrics staging endpoint.
+sources:
+- url: https://prometheus.io/docs/introduction/overview/
+  title: Prometheus overview
+  checked: '2026-12-13'
+  expect:
+  - a push gateway for supporting short-lived jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

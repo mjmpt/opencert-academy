@@ -1,0 +1,35 @@
+id: az700-q-0026
+exam: az-700
+objective_ids:
+- az700-connectivity-3
+type: single
+lang: fr
+scenario: Une plateforme de paiement doit continuer à fonctionner si son emplacement de peering ExpressRoute principal
+  tombe en panne. Le fournisseur peut fournir un deuxième circuit dans un autre emplacement, via un trajet physique
+  indépendant.
+question: Quelle conception répond le mieux à cette exigence ?
+options:
+- id: a
+  text: Utiliser deux sessions BGP sur un seul circuit et les conserver dans l’emplacement principal
+- id: b
+  text: Activer FastPath sur la passerelle existante et augmenter la bande passante du circuit
+- id: c
+  text: Déployer un deuxième circuit dans un emplacement de peering distinct et tester le basculement
+- id: d
+  text: Ajouter un deuxième peering privé sur le même circuit dans l’emplacement principal
+explanation:
+  correct: Des circuits distincts dans des emplacements de peering différents permettent de faire face à la panne
+    d’un emplacement. Le trajet physique indépendant améliore la diversité des domaines de défaillance, et un test
+    de basculement contrôlé vérifie le chemin de récupération.
+  wrong:
+    a: Le circuit dispose déjà de connexions périphériques redondantes, mais une deuxième session dans le même emplacement
+      ne protège pas contre la panne de cet emplacement.
+    b: FastPath concerne les chemins de données admissibles de la passerelle. Une bande passante accrue n’assure
+      pas la résilience face à la panne d’un emplacement.
+    d: Un deuxième peering dans le même emplacement ne protège pas contre la panne de cet emplacement.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Documentation Microsoft Learn
+  checked: '2026-12-12'
+  expect:
+  - Microsoft recommends that you establish connection to two ExpressRoute circuits

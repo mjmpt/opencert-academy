@@ -1,0 +1,44 @@
+id: ghadmin-q-0051
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An enterprise owner disallows repository administrators from enabling a security product in additional
+  repositories. An organization security manager says they still need to enable it for a repository.
+question: What is the most accurate next step?
+options:
+- id: a
+  text: Tell the manager the enterprise policy blocks every organization role.
+- id: b
+  text: Remove the enterprise policy without checking its intended scope.
+- id: c
+  text: Check the documented role boundary and manager's organization authority.
+- id: d
+  text: Assume the policy already enabled the product in all repositories.
+answer:
+- c
+explanation:
+  correct: GitHub documents that some security policies target repository administrators while organization owners
+    and security managers retain authority to enable features.
+  wrong:
+    a: This overstates the policy boundary for the documented security-feature controls.
+    b: Removing policy may weaken the baseline and is not required before checking role scope.
+    d: A policy that controls availability is distinct from feature activation.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-code-security-and-analysis-for-your-enterprise
+  title: Enforcing policies for code security and analysis for your enterprise
+  checked: '2026-12-13'
+  expect:
+  - Organization owners and security managers can always enable security features
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

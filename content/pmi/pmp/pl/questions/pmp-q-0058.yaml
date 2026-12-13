@@ -1,0 +1,16 @@
+id: pmp-q-0058
+exam: pmp
+lang: pl
+scenario: "Po reorganizacji dwa zespoły powielają pracę, ponieważ żaden nie wie, że drugi zbudował komponent wielokrotnego użytku."
+question: "Którego czynnika wspierającego przekazywanie wiedzy zabrakło?"
+options:
+  - { id: a, text: "Zbierania wiedzy wyłącznie przy zamknięciu projektu" }
+  - { id: b, text: "Zaplanowania kanałów komunikacji" }
+  - { id: c, text: "Stworzenia środowiska sprzyjającego przekazywaniu wiedzy między zespołami" }
+  - { id: d, text: "Ustalenia, jaka wiedza jest krytyczna" }
+explanation:
+  correct: "Środowisko sprzyjające przekazywaniu wiedzy, na przykład wspólne prezentacje, artefakty możliwe do wyszukania i regularne pokazy, zapobiega niezauważonemu powielaniu pracy. Samo ustalenie, co jest ważne, nie łączy zespołów."
+  wrong:
+    a: "Dzielenie się wiedzą dopiero przy zamknięciu projektu następuje zbyt późno, by uniknąć strat z powodu powielania pracy."
+    b: "Kanały przekazują wiadomości. Środowisko kształtuje nawyki dzielenia się wiedzą."
+    d: "Sama wiedza o tym, co jest ważne, nie przenosi jej między zespołami."

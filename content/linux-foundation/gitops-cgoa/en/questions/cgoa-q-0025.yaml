@@ -1,0 +1,43 @@
+id: cgoa-q-0025
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment service release must be linked to the exact reviewed manifest revision after an audit asks who
+  approved its replica-count change.
+question: Which record best identifies the precise desired configuration used for that release?
+options:
+- id: a
+  text: The commit identifier recorded by the deployment controller
+- id: b
+  text: The current branch name without its resolved revision
+- id: c
+  text: A screenshot of the workload after it became ready
+- id: d
+  text: The latest CI job number without its source revision
+answer:
+- a
+explanation:
+  correct: A commit identifier selects a specific versioned source revision that can be compared with review history.
+  wrong:
+    b: A branch name can move to a later revision, so it does not identify fixed content by itself.
+    c: A screenshot records an observation, not the source revision or approval history.
+    d: A job number identifies a run in one CI system but does not necessarily state which source revision was deployed.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps Principles
+  checked: '2026-12-13'
+  expect:
+  - Desired state is stored in a way that enforces immutability, versioning and retains a complete version history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ckad-q-0004
+exam: ckad
+lang: ja
+scenario: クラスター管理者は、後から追加されるワーカーノードも含め、条件を満たすすべてのワーカーノードにログエージェントを 1 つずつ配置する必要があります。
+question: この望ましい状態を表すコントローラーはどれですか？
+options:
+- id: a
+  text: 現在のノード数と同じレプリカ数を指定した Deployment
+- id: b
+  text: 毎時 1 つの Pod を作成するようスケジュールした CronJob
+- id: c
+  text: 必要なノード配置ルールを指定した DaemonSet
+- id: d
+  text: 現在のワーカー数を parallelism に設定した Job
+explanation:
+  correct: DaemonSet は配置要件に一致するノード上で Pod を維持します。
+  wrong:
+    a: Deployment のレプリカ数は、ノード数を自動的に追跡しません。
+    b: CronJob はスケジュールに従って処理を作成します。
+    d: Job は有限の処理を実行します。

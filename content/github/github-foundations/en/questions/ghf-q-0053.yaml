@@ -1,0 +1,42 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0053
+objective_ids:
+- ghf-4.2
+type: single
+difficulty_target: easy
+scenario: A developer wants Copilot to explain a function and suggest test cases while the developer controls edits.
+question: Which chat mode is the most direct fit for asking questions and receiving suggestions?
+answer:
+- d
+options:
+- id: a
+  text: Model selector
+- id: b
+  text: Agent mode
+- id: c
+  text: Plan mode
+- id: d
+  text: Ask mode
+explanation:
+  correct: Ask mode is optimized for coding questions and suggestions.
+  wrong:
+    a: The model selector changes an available model; it is not a chat mode.
+    b: Agent mode can autonomously work through a task using tools.
+    c: Plan mode focuses on outlining implementation steps.
+sources:
+- url: https://docs.github.com/en/copilot/using-github-copilot/copilot-chat/asking-github-copilot-questions-in-your-ide
+  title: Asking GitHub Copilot questions in your IDE
+  checked: '2026-12-13'
+  expect:
+  - Ask mode is optimized for answering questions

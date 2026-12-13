@@ -1,0 +1,48 @@
+id: kcsa-q-0037
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment service is denied when deployed to a namespace whose policy requires
+  restricted Pods. Its container currently runs as UID 0 and omits the seccomp profile.
+question: Which change best aligns the workload with the namespace policy?
+options:
+- id: a
+  text: Set privileged to true so the application can control its own process identity.
+- id: b
+  text: Set allowPrivilegeEscalation to true and omit all other security context fields.
+- id: c
+  text: Set runAsNonRoot to true and configure a RuntimeDefault seccomp profile.
+- id: d
+  text: Move the Pod into kube-system and leave the container configuration unchanged.
+answer:
+- c
+explanation:
+  correct: Restricted policy requires non-root execution and an allowed seccomp profile
+    such as RuntimeDefault. The image must also be compatible with the selected identity.
+  wrong:
+    a: Privileged mode weakens isolation and does not satisfy the restricted profile
+      requirements.
+    b: Privilege escalation should be prevented where compatible, and omitting seccomp
+      does not meet the stated policy.
+    d: System namespaces are not a policy bypass and should not host an ordinary payment
+      workload.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Containers must be required to run as non-root users
+  - Seccomp profile must be explicitly set to one of the allowed values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

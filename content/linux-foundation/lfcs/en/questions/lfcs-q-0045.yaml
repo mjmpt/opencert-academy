@@ -1,0 +1,46 @@
+id: lfcs-q-0045
+exam: lfcs
+objective_ids:
+- lfcs-networking-7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After a server is configured with bond0 beneath br0, remote management stops working. The host address
+  remains on enp2s0, which is now a bridge member, while the default route still names that physical device.
+question: Which correction best restores the intended host Layer 3 configuration?
+options:
+- id: a
+  text: Add a second default route through enp3s0 and leave the address on enp2s0.
+- id: b
+  text: Assign the host address and route to bond0 while it remains a bridge port.
+- id: c
+  text: Move the host address and route to br0 using the active network manager.
+- id: d
+  text: Put the host address on lo and add a bridge forwarding database entry.
+answer:
+- c
+explanation:
+  correct: When the host participates on the bridged segment, its Layer 3 configuration belongs on the bridge interface.
+    Persistent changes should use the system's active network manager.
+  wrong:
+    a: A second route does not fix the address being attached to a bridge member and may create ambiguous egress
+      selection.
+    b: The bond is itself a bridge port in this design, so placing the host address there conflicts with the intended
+      bridge endpoint.
+    d: Loopback is local to the host; a forwarding database entry only associates MAC addresses with bridge ports.
+sources:
+- url: https://docs.kernel.org/networking/bridge.html
+  title: Ethernet Bridging (Linux Kernel)
+  checked: '2026-12-13'
+  expect:
+  - operates at the data link layer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

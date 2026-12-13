@@ -1,0 +1,45 @@
+id: cgoa-q-0015
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application team declares a database custom resource in its GitOps repository. A database operator
+  watches that resource and provisions a managed database service. An auditor asks which component directly observes
+  and reconciles the custom resource from the repository.
+question: Which component has that direct GitOps responsibility?
+options:
+- id: a
+  text: The application pod that connects to the database endpoint.
+- id: b
+  text: The database service created after provisioning completes.
+- id: c
+  text: The cloud billing report that lists database usage.
+- id: d
+  text: The GitOps reconciler assigned to the repository path and cluster.
+answer:
+- d
+explanation:
+  correct: The GitOps reconciler reads the selected desired configuration and applies the custom resource to its
+    target. The database operator then manages downstream provisioning.
+  wrong:
+    a: The application consumes the service and does not reconcile the repository declaration.
+    b: The provisioned database is a downstream result, not the component reading the GitOps source.
+    c: Billing reports record usage and do not reconcile Kubernetes resources.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+  title: Argo CD Architectural Overview
+  checked: '2026-12-13'
+  expect:
+  - Application Controller
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

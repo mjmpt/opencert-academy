@@ -1,0 +1,49 @@
+id: vault-q-0115
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8e
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A startup wants Vault but has no staff to operate storage nodes or schedule server upgrades. It can use
+  the hosted service’s supported configuration options.
+question: Which statement best describes the operational trade-off of HCP Vault Dedicated?
+options:
+- id: a
+  text: The hosted service eliminates the need for network controls because Vault policies provide network reachability.
+- id: b
+  text: The customer must manage every Vault server and storage node, but HashiCorp writes application policies.
+- id: c
+  text: HashiCorp operates the hosted Vault Enterprise service, while the customer still configures identities,
+    policies, and application access.
+- id: d
+  text: The hosted service changes all Vault API operations into a provider-specific interface.
+answer:
+- c
+explanation:
+  correct: HCP Vault Dedicated is a hosted Vault Enterprise service operated by HashiCorp. Customers still configure
+    Vault access and their application integrations.
+  wrong:
+    a: Policies control Vault capabilities, not network connectivity. The hosted cluster still needs an approved
+      network path.
+    b: Self-managed deployment transfers server and infrastructure operations to the customer; the hosted model
+      has provider-operated service components.
+    d: The service supports familiar Vault CLI, API, and UI interfaces.
+sources:
+- url: https://developer.hashicorp.com/vault/cloud
+  title: HCP Vault Dedicated overview | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - hosted version of Vault Enterprise operated by HashiCorp
+  - same CLI, API, and UI to communicate with HCP Vault Dedicated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

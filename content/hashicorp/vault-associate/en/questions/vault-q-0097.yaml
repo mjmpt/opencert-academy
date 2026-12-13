@@ -1,0 +1,42 @@
+id: vault-q-0097
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-7c
+type: single
+difficulty_target: easy
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands
+  title: Vault CLI | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - export VAULT_ADDR='http://localhost:8200' sets the address of your Vault server globally
+origin: ai-draft
+lang: en
+scenario: An operator needs the Vault CLI to use a staging endpoint by default for commands in the current shell.
+question: Which variable sets that client address?
+options:
+- id: a
+  text: VAULT_TOKEN
+- id: b
+  text: VAULT_CACERT
+- id: c
+  text: VAULT_SKIP_VERIFY
+- id: d
+  text: VAULT_ADDR
+answer:
+- d
+explanation:
+  correct: VAULT_ADDR sets the Vault server address used by the CLI by default.
+  wrong:
+    a: VAULT_TOKEN supplies authentication material, not the server address.
+    b: VAULT_CACERT configures certificate trust, not endpoint selection.
+    c: VAULT_SKIP_VERIFY changes certificate verification and does not choose the Vault address.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

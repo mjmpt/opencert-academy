@@ -1,0 +1,47 @@
+id: az700-q-0009
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company peers a workload VNet with a hub VNet and peers a second workload VNet with the same hub. A
+  VM in the first workload cannot reach a VM in the second.
+question: What should the network engineer change to provide an intentional transit path?
+options:
+- id: a
+  text: Deploy or select a supported hub routing design, then configure the required routes and forwarding through
+    its router or NVA.
+- id: b
+  text: Enable gateway transit on both workload peerings, which makes the hub forward every spoke flow automatically.
+- id: c
+  text: Create a third peering resource between the two workload VNets without checking their address ranges.
+- id: d
+  text: Add an NSG allow rule to each VM subnet because peering routes are transitive but security rules block them.
+answer:
+- a
+explanation:
+  correct: VNet peering does not automatically provide transitive spoke-to-spoke routing. A hub router or NVA with
+    explicit route and forwarding configuration can provide the intended path.
+  wrong:
+    b: Gateway transit shares a gateway connection for supported gateway scenarios. It does not make the hub a general
+      transit router.
+    c: A direct peering may be an option if prefixes do not overlap and policy permits it, but it does not configure
+      the requested hub transit path.
+    d: An NSG rule can allow a flow, but it cannot create a missing route or make peering transitive.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+  title: Virtual network peering (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - keeping all traffic on Microsoft's private backbone infrastructure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

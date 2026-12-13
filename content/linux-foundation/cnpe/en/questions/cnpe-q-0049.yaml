@@ -1,0 +1,46 @@
+id: cnpe-q-0049
+exam: cnpe
+objective_ids:
+- cnpe-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team has created a ValidatingAdmissionPolicy that limits Deployment replicas, but test Deployments
+  are still admitted. The policy manifest exists and reports no syntax error.
+question: What additional resource is required to activate the policy for selected namespaces?
+options:
+- id: a
+  text: A ValidatingAdmissionPolicyBinding that names the policy and sets its scope and actions.
+- id: b
+  text: A ConfigMap that repeats the CEL expression under the policy name.
+- id: c
+  text: A RoleBinding that grants the policy object permission to read Deployments.
+- id: d
+  text: A ServiceAccount token mounted into every Deployment subject to the rule.
+answer:
+- a
+explanation:
+  correct: The binding connects the policy definition to matching requests and supplies scope and validation actions.
+    The Kubernetes documentation states that both the policy and a corresponding binding are needed for an effect.
+  wrong:
+    b: A parameter resource can supply data when a policy declares a parameter kind, but it does not replace the
+      required binding.
+    c: RBAC can control who manages resources, but a RoleBinding does not attach a validating policy to admission
+      requests.
+    d: A policy evaluates the API request in the control plane. Workload credentials do not activate the policy.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
+  title: Validating Admission Policy (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - At least a ValidatingAdmissionPolicy and a corresponding ValidatingAdmissionPolicyBinding must be defined
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

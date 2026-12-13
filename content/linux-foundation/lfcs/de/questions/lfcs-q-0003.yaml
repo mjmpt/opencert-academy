@@ -1,0 +1,24 @@
+id: lfcs-q-0003
+exam: lfcs
+lang: de
+scenario: Eine dauerhafte sysctl-Datei enthält den gewünschten Wert, aber nach einem Neustart weicht der aktive Wert davon
+  ab. Zwei Dateien weisen demselben Schlüssel einen Wert zu, und einer der Dateinamen steht in der Sortierreihenfolge später
+  als der andere.
+question: Was sollte der Administrator zuerst prüfen, um festzustellen, welche Einstellung wirksam wird?
+options:
+- id: a
+  text: Den Shell-Verlauf des Administrators, der sich zuletzt angemeldet hat.
+- id: b
+  text: Die Reihenfolge der mit ip link angezeigten Netzwerkschnittstellen.
+- id: c
+  text: Die Konfigurationsverzeichnisse, doppelten Zuweisungen und die lexikografische Dateireihenfolge.
+- id: d
+  text: Die Anzahl der Dienstneustarts der Anwendung, die die Einstellung verwendet.
+explanation:
+  correct: sysctl.d verarbeitet Konfigurationen aus mehreren Verzeichnissen und wendet die Dateinamenreihenfolge an. Eine
+    spätere Zuweisung kann daher den gewünschten Wert überschreiben.
+  wrong:
+    a: Der Shell-Verlauf kann interaktive Befehle aufzeigen, aber nicht belegen, welche Zuweisung in der Startkonfiguration
+      Vorrang hat.
+    b: Die Auflistung der Schnittstellen erklärt nicht die Vorrangregeln für sysctl-Konfigurationsdateien.
+    d: Die Anzahl der Anwendungsneustarts ist für die Ladereihenfolge der Kernelkonfiguration nicht relevant.

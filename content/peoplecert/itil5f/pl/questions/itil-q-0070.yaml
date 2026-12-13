@@ -1,0 +1,16 @@
+id: itil-q-0070
+exam: itil5f
+lang: pl
+scenario: "Dostawca kupuje wydajniejszy model i ogłasza, że osiągnął wysoki poziom dojrzałości w zakresie AI. Pracownikom nadal brakuje zasad dotyczących danych, nawyków weryfikacji i miar jakości wyników AI."
+question: "Dlaczego to twierdzenie o dojrzałości jest błędne?"
+options:
+  - { id: a, text: "Rutynowe użycie obniża dojrzałość" }
+  - { id: b, text: "Dojrzałość mierzy się ceną modelu" }
+  - { id: c, text: "Dojrzałość w zakresie AI oznacza zarządzane, mierzone i rutynowe wykorzystanie AI w organizacji. Same narzędzia nie potwierdzają jej osiągnięcia" }
+  - { id: d, text: "Dojrzałość dotyczy wyłącznie dostawców" }
+explanation:
+  correct: "Dojrzałość opisuje zdolności organizacji: standardy, umiejętności, miary i odpowiedzialność związane z użyciem AI. Sam zakup modelu niczego w tych obszarach nie zmienia."
+  wrong:
+    a: "Rutynowe użycie podlegające właściwemu zarządzaniu jest istotą wyższej dojrzałości."
+    b: "Wydatki mierzą zakupy, a nie dojrzałość zdolności organizacji."
+    d: "Zarówno dostawcy, jak i odbiorcy wykazują określony poziom dojrzałości w sposobie korzystania z AI."

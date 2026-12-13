@@ -1,0 +1,44 @@
+id: ghactions-q-0072
+exam: github-actions
+objective_ids:
+- gha-actions-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team finds an unfamiliar action through Marketplace and must decide whether to approve it for
+  a deployment workflow.
+question: Which review approach is appropriate before adoption?
+options:
+- id: a
+  text: Treat the listing as certification that the action is safe
+- id: b
+  text: Replace review with a warning annotation in the workflow
+- id: c
+  text: Approve it if its Marketplace name matches the workflow step
+- id: d
+  text: Review source, permissions, maintainers, dependencies, and release history
+answer:
+- d
+explanation:
+  correct: Marketplace supports discovery, but consumers still need to assess the implementation and its operational
+    trust signals.
+  wrong:
+    a: A listing is not a substitute for security review of implementation and permissions.
+    b: An annotation reports a workflow condition and cannot assess or constrain third-party code.
+    c: Similar names do not establish ownership, safety, or behavior.
+sources:
+- url: https://docs.github.com/en/actions/creating-actions/publishing-actions-in-github-marketplace
+  title: Publishing actions in GitHub Marketplace
+  checked: '2026-12-13'
+  expect:
+  - GitHub Marketplace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

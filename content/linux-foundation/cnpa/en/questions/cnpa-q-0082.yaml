@@ -1,0 +1,44 @@
+id: cnpa-q-0082
+exam: cnpa
+objective_ids:
+- cnpa-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A newly generated service appears in the developer portal, but its on-call owner is missing. The platform
+  team wants the owning product group to keep this record current.
+question: Which operating model best keeps the service ownership metadata accurate?
+options:
+- id: a
+  text: Have the portal administrator edit every service record after each team change
+- id: b
+  text: Assign metadata maintenance to the owning team through its normal repository workflow
+- id: c
+  text: Infer ownership from the most recent user who visited the service page
+- id: d
+  text: Copy ownership into an unlinked spreadsheet maintained by incident responders
+answer:
+- b
+explanation:
+  correct: Backstage documents that component teams maintain their metadata through their normal Git workflow, keeping
+    ownership close to the software owner.
+  wrong:
+    a: A central editor becomes a bottleneck and separates metadata changes from the team that knows the service.
+    c: Page activity does not establish operational ownership and can point to an unrelated viewer.
+    d: An unlinked spreadsheet creates a competing record and is unlikely to stay synchronized with the catalog.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/
+  title: Backstage Software Catalog
+  checked: '2026-12-13'
+  expect:
+  - Teams owning the components are responsible for maintaining the metadata
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

@@ -1,0 +1,45 @@
+id: vaultadv-q-0071
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform operator uploads a revised ACL policy. The service token still receives a 403 on the intended
+  path, although the policy text now includes the required read capability.
+question: What should the operator verify next?
+options:
+- id: a
+  text: The auth mapping assigns the named policy to the service identity and the token has that policy'
+- id: b
+  text: The policy is renamed to `root` so Vault reloads its permissions'
+- id: c
+  text: The mount has a wildcard policy attached at its parent'
+- id: d
+  text: The service performs another login because new login invalidates all older tokens'
+answer:
+- a
+explanation:
+  correct: Storing policy content and assigning it through auth or identity mapping are separate steps. Inspect
+    the effective token policies and exact request path.
+  wrong:
+    b: Renaming a policy to root would grant excessive access and is not a valid reload procedure.
+    c: A broad wildcard is unnecessary until the actual path and assignment have been checked.
+    d: A new login does not itself prove the intended policy is mapped, and authenticating again does not invalidate
+      the earlier token.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/policies
+  title: Policies (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - The policy's contents are uploaded and stored in Vault and referenced by name
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

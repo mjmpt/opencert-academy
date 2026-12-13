@@ -1,0 +1,46 @@
+id: awsdop-q-0024
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A blue/green release is rolled back after the new code has written records in a changed database format.
+question: What should the architecture team recognize?
+options:
+- id: a
+  text: Traffic reversal automatically restores all database records to their earlier format.
+- id: b
+  text: Keeping the old compute fleet guarantees its code can read every future schema.
+- id: c
+  text: The team should remove all health alarms because they cannot detect data changes.
+- id: d
+  text: Compute rollback does not reverse data writes; use backward-compatible schema sequencing and a separate
+    data recovery plan.
+answer:
+- d
+explanation:
+  correct: Compute rollback cannot reverse persisted data changes, so schema changes should remain backward compatible
+    during rollout and data recovery must be planned separately.
+  wrong:
+    a: Reversing traffic changes which compute fleet serves requests; it does not undo database writes or transform
+      records.
+    b: Retaining old compute does not guarantee its code can read schemas or records introduced by newer code.
+    c: Health alarms can detect application symptoms of data incompatibility and should not be removed for that
+      reason.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - Application storage patterns
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

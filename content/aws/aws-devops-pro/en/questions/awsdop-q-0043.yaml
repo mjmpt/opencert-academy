@@ -1,0 +1,42 @@
+id: awsdop-q-0043
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An API runs on EC2 targets in two enabled Availability Zones behind an Application Load Balancer.
+question: What does the load balancer do with targets that pass their target group health checks?
+options:
+- id: a
+  text: Replicates the application database to another Region
+- id: b
+  text: Promotes an RDS standby to a reader automatically
+- id: c
+  text: Guarantees that every zone has enough capacity for peak demand
+- id: d
+  text: Routes requests to healthy registered targets
+answer:
+- d
+explanation:
+  correct: The ALB routes requests to healthy registered targets in enabled Availability Zones.
+  wrong:
+    a: An ALB does not replicate database data.
+    b: RDS deployment behavior is separate from target group routing.
+    c: Capacity planning remains the operator’s responsibility.
+sources:
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - routes traffic only to the healthy targets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

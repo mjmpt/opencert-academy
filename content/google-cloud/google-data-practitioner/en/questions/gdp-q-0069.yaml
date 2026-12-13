@@ -1,0 +1,44 @@
+id: gdp-q-0069
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A records team rotates a CMEK key and proposes destroying every older key version immediately. Objects
+  encrypted under earlier versions remain in the retention period.
+question: What is the correct review concern?
+options:
+- id: a
+  text: Older versions are unnecessary because rotation rewrites every existing object automatically
+- id: b
+  text: Retain versions required to decrypt existing objects and test recovery before destruction
+- id: c
+  text: Grant every analyst key administrator access so they can recover data
+- id: d
+  text: Disable the new version until all existing objects are deleted
+answer:
+- b
+explanation:
+  correct: Rotation does not itself make old ciphertext independent of its prior key version, so retention and restore
+    requirements must guide destruction.
+  wrong:
+    a: Rotation is not an automatic rewrite of every object.
+    c: Analysts do not need broad key administration to read authorized data.
+    d: Disabling the new version does not address old objects and may interrupt writes.
+sources:
+- url: https://docs.cloud.google.com/kms/docs/envelope-encryption
+  title: Key recovery
+  checked: '2026-12-13'
+  expect:
+  - Generate a new key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

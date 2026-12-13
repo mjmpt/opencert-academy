@@ -1,0 +1,44 @@
+id: ghf-q-0100
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release engineering team wants an extension from the catalog to comment on pull requests.
+question: The organization requires review of requested access before rollout. What should the administrator inspect
+  during setup?
+options:
+- id: a
+  text: The workflow file syntax in each consuming repository.
+- id: b
+  text: The app permissions and the repositories selected for its installation.
+- id: c
+  text: The repository topic list and the default branch name.
+- id: d
+  text: The number of stars and the publisher’s follower count.
+answer:
+- b
+explanation:
+  correct: Reviewing requested permissions and selected repositories shows what the app can access and where it
+    will be installed.
+  wrong:
+    a: Workflow syntax is relevant to consuming a workflow, not to reviewing an app’s requested access during installation.
+    c: Topics and the default branch do not establish the app’s access scope.
+    d: Popularity indicators do not show the permissions requested or repositories in scope.
+sources:
+- url: https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-github-marketplace-for-your-organizations
+  title: Installing a GitHub App from GitHub Marketplace for your organizations
+  checked: '2026-12-13'
+  expect:
+  - During the installation process, GitHub will tell you which permissions the GitHub App requested
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

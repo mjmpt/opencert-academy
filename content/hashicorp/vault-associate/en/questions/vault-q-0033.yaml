@@ -1,0 +1,46 @@
+id: vault-q-0033
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2e
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team edits the shared deploy-read policy used by three deployment identities. The change removes
+  one path capability.
+question: Which effect should the reviewer assess?
+options:
+- id: a
+  text: All consumers of that policy name may receive changed effective access.
+- id: b
+  text: The UI stores a separate policy that the CLI cannot retrieve.
+- id: c
+  text: The policy change automatically revokes all current tokens.
+- id: d
+  text: Only the operator who saved it will receive the new policy.
+answer:
+- a
+explanation:
+  correct: A named policy update changes effective access for identities and tokens carrying that policy; review
+    every consumer of the shared name.
+  wrong:
+    b: Vault policies are not stored in a UI-only repository; the named policy is available through Vault interfaces.
+    c: Updating policy text does not itself revoke every token carrying that policy.
+    d: The change applies to consumers of the shared policy name, not only to the operator who saved it.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/policy/write
+  title: policy write command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault policy write
+  - PATH
+  - policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

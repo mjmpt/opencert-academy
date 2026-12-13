@@ -1,0 +1,44 @@
+id: lpiweb-q-0051
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A monitoring page uses one listener on a form to handle actions from several buttons. A refactor adds
+  the listener each time the panel is rendered, and one click now triggers duplicate updates.
+question: What change addresses the duplicate callback behavior?
+options:
+- id: a
+  text: Register the listener once or remove the previous listener during teardown
+- id: b
+  text: Register the same callback again after each render
+- id: c
+  text: Replace the event name with a different event that bubbles
+- id: d
+  text: Change each button's textContent before registering another listener
+answer:
+- a
+explanation:
+  correct: Repeated registration causes callbacks to accumulate, so setup should happen once or teardown should
+    remove the old listener.
+  wrong:
+    b: Re-registering the callback increases the duplicate behavior.
+    c: Choosing another event does not remove existing registrations.
+    d: Changing button text does not affect registered listeners.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+  title: EventTarget addEventListener method (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - It allows adding more than one handler for an event
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

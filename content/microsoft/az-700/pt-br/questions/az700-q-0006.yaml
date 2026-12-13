@@ -1,0 +1,24 @@
+id: az700-q-0006
+exam: az-700
+lang: pt-br
+scenario: VMs do Azure em uma VNet spoke precisam resolver registros `corp.example` mantidos no local. A organização
+  implantou o Azure DNS Private Resolver e servidores DNS locais acessíveis.
+question: O que o engenheiro de rede deve configurar para o caminho de consulta do Azure para o ambiente local?
+options:
+- id: a
+  text: Um vínculo de zona DNS Privada sem regra de encaminhamento nem endpoint do resolver
+- id: b
+  text: Um endpoint de entrada e um registro DNS público para cada host corporativo
+- id: c
+  text: Um endpoint de saída, uma regra de encaminhamento para corp.example e uma associação do conjunto de regras
+    à VNet spoke
+- id: d
+  text: Um endereço IP público em cada VM e uma entrada estática de host
+explanation:
+  correct: Os clientes do Azure usam um endpoint de saída e uma regra de encaminhamento direcionada aos servidores
+    DNS corporativos. O conjunto de regras deve estar associado à VNet spoke.
+  wrong:
+    a: Um vínculo de zona privada não encaminha consultas corporativas para o DNS local.
+    b: Um endpoint de entrada recebe consultas de clientes externos direcionadas ao Azure; ele não é o caminho de
+      encaminhamento do Azure para o ambiente local.
+    d: Endereços públicos nas VMs e entradas por host não oferecem encaminhamento DNS gerenciado com base em sufixo.

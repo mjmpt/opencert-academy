@@ -1,0 +1,20 @@
+id: az700-q-0036
+exam: az-700
+lang: zh-hans
+scenario: 两个 Web 区域使用 Traffic Manager 优先级路由。监控发现主终结点已发生故障，但几分钟内仍有一些用户访问该终结点。
+question: 哪种解释最符合这种情况？
+options:
+- id: a
+  text: Traffic Manager 继续将已建立的会话代理到故障区域。
+- id: b
+  text: 优先级配置文件要求在故障转移前手动编辑 DNS 区域。
+- id: c
+  text: 健康的备用终结点在其优先级调整为与主终结点相同之前不会纳入选择。
+- id: d
+  text: 缓存的 DNS 应答可能会继续将客户端指向之前的终结点。
+explanation:
+  correct: Traffic Manager 返回 DNS 应答，递归解析器或客户端可能会保留缓存结果，直到刷新这些结果。
+  wrong:
+    a: Traffic Manager 不是会话代理，也不会承载已建立的应用程序连接。
+    b: 监控和优先级路由会选择可用终结点，无需手动编辑区域。
+    c: 优先级终结点按顺序排列；较高优先级的终结点降级时，可以返回备用终结点。

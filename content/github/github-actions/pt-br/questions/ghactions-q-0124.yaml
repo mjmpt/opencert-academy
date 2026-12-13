@@ -1,0 +1,25 @@
+id: ghactions-q-0124
+exam: github-actions
+lang: pt-br
+scenario: Uma matriz de compatibilidade tem doze trabalhos independentes. Um grupo de runners auto-hospedados pode executar
+  quatro trabalhos simultaneamente com segurança antes que os tempos de fila aumentem acentuadamente.
+question: Qual configuração da estratégia limita diretamente os trabalhos simultâneos da matriz à capacidade disponível?
+options:
+- id: a
+  text: Defina fail-fast como false para que o GitHub não agende mais de quatro trabalhos.
+- id: b
+  text: Defina max-parallel como 4 na estratégia da matriz.
+- id: c
+  text: Defina o tempo limite do trabalho como quatro minutos para restringir o uso do runner.
+- id: d
+  text: Adicione needs entre cada trabalho da matriz para que sejam executados em série.
+explanation:
+  correct: A configuração max-parallel da matriz limita quantos trabalhos da matriz são executados ao mesmo tempo, permitindo
+    que a equipe ajuste a simultaneidade à capacidade dos runners.
+  wrong:
+    a: fail-fast controla se o trabalho restante da matriz é cancelado após uma falha. Essa configuração não define o número
+      máximo de trabalhos simultâneos.
+    c: Um tempo limite controla por quanto tempo um trabalho pode ser executado antes do cancelamento. Ele não limita quantos
+      trabalhos começam juntos.
+    d: needs expressa dependências entre trabalhos. Dependências artificiais serializam o trabalho em vez de definir um limite
+      claro de simultaneidade.

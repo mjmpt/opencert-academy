@@ -1,0 +1,20 @@
+id: awsdop-q-0100
+exam: aws-devops-pro
+lang: ko
+scenario: 한 조직에 비준수 보안 그룹을 식별하는 Config 규칙이 있습니다. 보안 팀은 안전하다고 확인된 구성 드리프트를 수정하기 위해 표준화되고 감사 가능한 조치를 원합니다.
+question: 팀은 규칙에 어떤 AWS Config 자동 해결 메커니즘을 연결해야 합니까?
+options:
+- id: a
+  text: 범위가 좁게 제한된 자동 해결 역할을 사용하는 Systems Manager Automation 문서.
+- id: b
+  text: Config 서비스가 모든 보안 그룹을 다시 작성하도록 허용하는 SCP.
+- id: c
+  text: 비준수 리소스를 모두 자동으로 변경하는 Security Hub 표준.
+- id: d
+  text: 엔지니어를 계정에 할당하는 IAM Identity Center 권한 집합.
+explanation:
+  correct: AWS Config는 자동 해결을 위해 Systems Manager Automation을 사용할 수 있으며, 역할의 범위를 특정한 안전한 수정 작업으로 제한할 수 있습니다.
+  wrong:
+    b: SCP는 권한 경계를 설정하며 Config 서비스에 리소스를 다시 작성할 권한을 부여하지 않습니다.
+    c: Security Hub 표준은 보안 태세 문제를 탐지하지만 비준수 리소스를 모두 자동으로 변경하지는 않습니다.
+    d: 권한 집합은 IAM Identity Center를 통해 사람에게 액세스 권한을 부여하며 Config 탐지 결과를 자동 해결하지 않습니다.

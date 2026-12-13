@@ -1,0 +1,44 @@
+id: awsdop-q-0031
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A central team needs standardized creation and enrollment of new AWS accounts into a governed landing
+  zone.
+question: Which Control Tower capability should it use?
+options:
+- id: a
+  text: CloudFormation drift detection
+- id: b
+  text: An SCP statement
+- id: c
+  text: Account Factory
+- id: d
+  text: A cross-account resource policy
+answer:
+- c
+explanation:
+  correct: Account Factory provides a configurable, standardized account provisioning workflow within Control Tower.
+  wrong:
+    a: Drift detection compares deployed resources with templates; it does not provision and enroll accounts.
+    b: An SCP sets a permission boundary and cannot create an AWS account.
+    d: A resource policy controls access to a resource, not account provisioning.
+sources:
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html
+  title: What Is AWS Control Tower?
+  checked: '2026-12-13'
+  expect:
+  - Account Factory
+  - automate the account provisioning workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

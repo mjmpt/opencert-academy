@@ -1,0 +1,49 @@
+id: psmi-q-0058
+exam: psm-i
+objective_ids:
+- psmi-people-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A remote stakeholder cannot access the board used in a workshop.
+question: Which response best supports participation?
+options:
+- id: a
+  text: Provide an accessible way to view and contribute to the material, then check whether it works.
+- id: b
+  text: Continue because the participant can listen to the screen share.
+- id: c
+  text: Ask another stakeholder to speak for them without consulting them.
+- id: d
+  text: Move the decision to a private chat among the in-person participants.
+answer:
+- a
+explanation:
+  correct: An accessible contribution path lets the stakeholder participate directly, and checking it works catches
+    access barriers during the workshop.
+  wrong:
+    b: Listening to a screen share does not let the stakeholder inspect or contribute to the board’s material.
+    c: Speaking for someone without consulting them risks misrepresenting their input and excludes their direct
+      participation.
+    d: A private chat excludes the remote stakeholder from the shared discussion and decision process.
+sources:
+- url: https://www.scrum.org/pathway/scrum-master/developing-people-and-teams/facilitating
+  title: 'Scrum Master Learning Path: Facilitation'
+  checked: '2026-12-13'
+  expect:
+  - facilitation principles
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Sprint Review is a working session
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

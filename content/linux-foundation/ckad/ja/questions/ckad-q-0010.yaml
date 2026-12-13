@@ -1,0 +1,20 @@
+id: ckad-q-0010
+exam: ckad
+lang: ja
+scenario: claim によって提供されるアップロードディレクトリは、API Pod が再作成された後も利用可能でなければなりません。クラスターにはデフォルトの StorageClass があります。
+question: このライフサイクル要件を満たす設計はどれですか？
+options:
+- id: a
+  text: コンテナの書き込み可能レイヤーにファイルを保存し、イメージタグを再利用する。
+- id: b
+  text: PVC を作成し、置き換え後の Pod のボリュームから参照する。
+- id: c
+  text: emptyDir を作成し、Deployment のレプリカ数を 1 にする。
+- id: d
+  text: アップロード先のパスに ConfigMap ボリュームをマウントし、そこにファイルを書き込む。
+explanation:
+  correct: PVC は個々の Pod より長く存続できるストレージ要求を表し、Pod は claim 名を使ってマウントできます。
+  wrong:
+    c: レプリカが 1 つでも、Pod の置き換え後に emptyDir が存続するわけではありません。
+    d: ConfigMap は構成データを提供するもので、書き込み可能なアップロード用ストレージではありません。
+    a: コンテナの書き込み可能レイヤーは、個々のコンテナインスタンスに属します。

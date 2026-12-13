@@ -1,0 +1,21 @@
+id: pmp-q-0118
+exam: pmp
+lang: pl
+scenario: Przyjmij te same wartości (BAC 400 000, EV 170 000, AC 190 000, CPI 0,895).
+question: Jaki jest EAC przy obecnej efektywności kosztowej?
+options:
+- id: a
+  text: Około 420 000
+- id: b
+  text: Dokładnie 400 000
+- id: c
+  text: Około 380 000
+- id: d
+  text: Około 447 000
+explanation:
+  correct: 'EAC równa się BAC podzielonemu przez CPI: 400 000 / 0,895 to około 447 000. Przy obecnej efektywności
+    prognozowane przekroczenie wynosi około 47 000.'
+  wrong:
+    a: Dodanie CV do BAC nie uwzględnia narastającego wpływu efektywności.
+    b: Dokładna wartość BAC zakłada, że CPI wróci do 1,0, choć nie podano żadnych działań.
+    c: Ta wartość zakłada bezpodstawne zniknięcie przekroczenia kosztów.

@@ -1,0 +1,47 @@
+id: vault-q-0079
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5g
+lang: en
+difficulty_target: easy
+type: fill
+scenario: An operator is creating a new KV v2 engine for application settings. The required mount path
+  is `payroll-kv/`.
+question: 'Complete the command that enables KV v2 at that path: ____'
+options:
+- id: a
+  text: vault kv put payroll-kv version=2
+- id: b
+  text: vault write sys/mounts/secret options=payroll-kv
+- id: c
+  text: vault secrets tune -path=payroll-kv kv
+- id: d
+  text: vault secrets enable -path=payroll-kv kv-v2
+answer:
+- d
+explanation:
+  correct: '`secrets enable` creates the mount, `-path` selects its path, and `kv-v2` selects the engine
+    version.'
+  wrong:
+    a: '`kv put` writes a value to an existing mount; it does not enable an engine.'
+    b: This does not use the CLI enable command or set the engine type and requested mount path correctly.
+    c: '`secrets tune` changes configuration for a mount that already exists.'
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/secrets/enable
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - vault secrets enable
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- vault secrets enable -path=payroll-kv kv-v2
+fold_case: true

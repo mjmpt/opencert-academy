@@ -1,0 +1,44 @@
+id: ghadmin-q-0009
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An employee was added to an organization only because an IdP group mapped to a team.
+question: During offboarding, how should access be removed?
+options:
+- id: a
+  text: Remove the user from all mapped IdP groups associated with that organization.
+- id: b
+  text: Delete the GitHub team before changing the IdP group.
+- id: c
+  text: Suspend the account only and assume organization membership is always removed.
+- id: d
+  text: Revoke SAML and leave the group membership unchanged.
+answer:
+- a
+explanation:
+  correct: GitHub directs administrators to remove group-derived organization members from all relevant mapped IdP
+    groups.
+  wrong:
+    b: Deleting a team is unnecessarily disruptive and may not be the approved offboarding action.
+    c: Account suspension and organization membership are distinct; group-derived membership should be removed through
+      its source.
+    d: SAML controls authentication, not the underlying group membership source.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/provisioning-user-accounts-with-scim/managing-team-memberships-with-identity-provider-groups
+  title: Managing team memberships with identity provider groups (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - a daily reconciliation job to synchronize team membership
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

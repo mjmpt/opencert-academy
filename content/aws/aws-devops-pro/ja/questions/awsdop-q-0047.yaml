@@ -1,0 +1,20 @@
+id: awsdop-q-0047
+exam: aws-devops-pro
+lang: ja
+scenario: サービスオーナーは、異常な Web リソースから正常な同等リソースへ Route 53 でトラフィックを振り向けたいと考えています。
+question: 何を設定する必要がありますか？
+options:
+- id: a
+  text: Web サーバーを30分ごとにスキャンする Inventory 関連付け
+- id: b
+  text: リーダーインスタンスを備えた RDS Multi-AZ DB クラスター
+- id: c
+  text: リソースの Route 53 ヘルスチェックと DNS フェイルオーバーレコード
+- id: d
+  text: ターゲットグループのない ALB リスナールール
+explanation:
+  correct: Route 53 ヘルスチェックは、同じ機能を実行するリソース間の DNS フェイルオーバーをサポートできます。
+  wrong:
+    a: Inventory はメタデータを収集します。DNS フェイルオーバーは設定しません。
+    b: RDS クラスターのトポロジーは、リソース間で Web トラフィックをルーティングすることとは関係ありません。
+    d: ALB リスナールールにはルーティング先が必要であり、Route 53 の DNS フェイルオーバーではありません。

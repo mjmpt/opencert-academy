@@ -1,0 +1,24 @@
+id: pcet-q-0055
+exam: python-pcet
+lang: es
+scenario: Un servicio de Python registra eventos mediante un registrador de nivel de módulo creado con logging.getLogger(__name__).
+  Sus eventos INFO no aparecen en una ejecución predeterminada.
+question: ¿Qué explicación justifica mejor la ausencia de los eventos?
+options:
+- id: a
+  text: El registrador raíz tiene WARNING como nivel predeterminado, por lo que los registros INFO quedan por debajo de su
+    umbral.
+- id: b
+  text: Un registrador con nombre no puede emitir registros hasta que se le adjunte directamente un controlador de archivo.
+- id: c
+  text: Python descarta los registros creados por registradores cuyos nombres contienen puntos.
+- id: d
+  text: El módulo logging acepta solo WARNING y niveles más graves.
+explanation:
+  correct: El registrador raíz comienza en WARNING, por lo que INFO se filtra a menos que la configuración reduzca el umbral
+    efectivo.
+  wrong:
+    b: Un registrador puede propagar registros a los controladores de sus antecesores y no necesita su propio controlador
+      de archivo.
+    c: Se admiten nombres de registrador separados por puntos como jerarquía, y no se descartan sus registros.
+    d: Logging define DEBUG e INFO, además de niveles más graves.

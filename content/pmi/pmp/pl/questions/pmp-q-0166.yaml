@@ -1,0 +1,20 @@
+id: pmp-q-0166
+exam: pmp
+lang: pl
+scenario: Firma ma politykę etyczną, ale w projekcie nie ustalono zasad przyjmowania prezentów od oferenta. Osoba kierująca oceną ofert przyjmuje zaproszenie na przyjęcie podczas ich punktowania.
+question: Jaką lukę w zasadach zarządzania pokazuje ta sytuacja?
+options:
+- id: a
+  text: Planowanie komunikacji obejmuje przyjmowanie zaproszeń
+- id: b
+  text: Problemem jest punktowanie ofert w postępowaniu zakupowym
+- id: c
+  text: Zasady zarządzania projektem muszą opisywać i ustanawiać reguły etyczne oraz postępowania przy podejmowaniu decyzji projektowych
+- id: d
+  text: Zarządzanie ryzykiem powinno było temu zapobiec
+explanation:
+  correct: Ustanowienie zasad zarządzania obejmuje etykę i polityki dostosowane do kontekstu projektu. Polityka firmowa bez projektowych reguł postępowania naraża proces oceny ofert na nieprawidłowości.
+  wrong:
+    a: Komunikacja nie określa zasad postępowania osób oceniających.
+    b: Mechanizm punktowania był prawidłowy. Brakowało zasad postępowania.
+    d: Rejestr ryzyk odnotowuje narażenie. Zasady zarządzania zapobiegają naruszeniu.

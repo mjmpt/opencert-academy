@@ -1,0 +1,20 @@
+id: psmi-q-0024
+exam: psm-i
+lang: ja
+scenario: マネージャーが、選択したすべての機能をリリースできると Scrum Master に保証するよう求めています。
+question: Scrum Master の責任を反映する回答はどれですか？
+options:
+- id: a
+  text: Developer を指揮して納品を保証する
+- id: b
+  text: 自ら Product Backlog を並べ替える
+- id: c
+  text: Definition of Done を満たす価値ある Increment にチームが集中できるよう支援する
+- id: d
+  text: 各 Developer の見積もりを承認する
+explanation:
+  correct: Scrum Master は Scrum の確立とチームの有効性の向上を支援し、価値ある Done な Increment に集中できるよう支えます。
+  wrong:
+    a: Scrum Master は Developer を指揮したり、納品を保証したりしません。Developer が自分たちの作業を管理します。
+    b: Product Backlog を効果的に管理する責任は Product Owner にあり、Scrum Master にはありません。
+    d: Developer は自分たちの作業の見積もり方法を決定します。Scrum Master は各見積もりを承認しません。

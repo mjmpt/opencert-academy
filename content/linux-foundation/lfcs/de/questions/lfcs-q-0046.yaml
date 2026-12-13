@@ -1,0 +1,26 @@
+id: lfcs-q-0046
+exam: lfcs
+lang: de
+scenario: Ein Webdienst lauscht auf zwei privaten Anwendungsservern. Das Team möchte, dass Clients sich mit einem
+  Hostnamen verbinden, während das Linux-Gateway jede Anfrage an einen Upstream-Server weiterleitet.
+question: Welches Konfigurationselement bewirkt, dass nginx Anfragen von einem location-Block an die benannte Upstream-Gruppe
+  weiterleitet?
+options:
+- id: a
+  text: Eine Standardroute, die die Upstream-Gruppe als Gateway angibt.
+- id: b
+  text: Eine proxy_pass-Direktive, deren URL die Upstream-Gruppe benennt.
+- id: c
+  text: Ein DNS-Eintrag, der die Adressen der privaten Server im Wechsel auflistet.
+- id: d
+  text: Eine Bridge-Port-Zuweisung für die öffentliche Schnittstelle und beide Server.
+explanation:
+  correct: Das nginx-Proxy-Modul verwendet proxy_pass, um Anfragen an einen anderen Server weiterzuleiten, einschließlich
+    einer konfigurierten Upstream-Gruppe.
+  wrong:
+    a: Eine Route wählt den nächsten Netzwerkknoten aus und konfiguriert weder die Weiterleitung von HTTP-Anfragen
+      noch die Auswahl eines Upstreams.
+    c: DNS-Rotation gibt Adressen an Clients zurück, bewirkt aber nicht, dass das Gateway Anfragen proxyt oder Backend-Verbindungen
+      verbirgt.
+    d: Eine Bridge leitet Layer-2-Frames weiter und setzt das angeforderte Verhalten eines HTTP-Reverse-Proxys nicht
+      um.

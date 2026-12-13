@@ -1,0 +1,44 @@
+id: pcdb-q-0052
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Bigtable service has brief, predictable traffic surges every weekday at noon. New nodes added after
+  a surge starts have not improved latency before the surge ends.
+question: What capacity action best addresses the timing of this known peak?
+options:
+- id: a
+  text: Reduce the maximum node count to make rebalancing finish sooner
+- id: b
+  text: Set a very high CPU target so scale-up begins only after the surge
+- id: c
+  text: Add a cluster in another region and assume it doubles write throughput
+- id: d
+  text: Raise the cluster minimum before the scheduled surge, then restore it afterward
+answer:
+- d
+explanation:
+  correct: Preparing a higher minimum before a predictable burst provides ready capacity instead of waiting for
+    scale-up and rebalancing.
+  wrong:
+    a: A lower ceiling restricts available capacity and does not make the rebalancing delay disappear.
+    b: A high target delays the scale response, which worsens the timing problem identified in the scenario.
+    c: Replication adds work and does not double write throughput; it is not a substitute for prepared burst capacity.
+sources:
+- url: https://docs.cloud.google.com/bigtable/docs/autoscaling
+  title: Autoscaling (Google Cloud Bigtable)
+  checked: '2026-12-13'
+  expect:
+  - it can take time to balance the additional nodes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

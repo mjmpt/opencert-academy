@@ -1,0 +1,44 @@
+id: prom-q-0022
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-config-scraping
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A small lab has one stable metrics endpoint on the same host as Prometheus. The operator wants the simplest
+  target declaration.
+question: Which configuration mechanism fits this fixed target set?
+options:
+- id: a
+  text: A recording rule with a target label.
+- id: b
+  text: An Alertmanager receiver.
+- id: c
+  text: A `static_configs` target entry.
+- id: d
+  text: A remote write endpoint.
+answer:
+- c
+explanation:
+  correct: Static configuration directly lists stable target addresses in a scrape job.
+  wrong:
+    a: Recording rules calculate and store query results, not discover endpoints.
+    b: Receivers are notification destinations for Alertmanager.
+    d: Remote write sends samples to a remote storage endpoint; it does not define scrape targets.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+  title: Prometheus configuration
+  checked: '2026-12-13'
+  expect:
+  - scrape_configs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

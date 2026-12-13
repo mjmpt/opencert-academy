@@ -1,0 +1,30 @@
+id: az700-q-0023
+exam: az-700
+objective_ids:
+- az700-connectivity-2
+type: single
+difficulty_target: medium
+lang: de
+scenario: Ein Administrator bereitet einen P2S-VPN-Pilotbetrieb vor. IPAM zeigt, dass der vorgeschlagene Clientpool
+  10.40.8.0/24 bereits einem Remotestandort zugewiesen ist, der mit derselben gerouteten Umgebung verbunden ist.
+  Das Azure-VNet verwendet 10.40.0.0/16.
+question: Was sollte der Administrator vor dem Aktivieren des Pilotbetriebs tun?
+options:
+- id: a
+  text: Den Pool beibehalten, weil P2S-Clientadressen vor dem Routing übersetzt werden
+- id: b
+  text: Einen ungenutzten Clientadresspool auswählen, der sich nicht mit verbundenen Netzwerken überschneidet
+- id: c
+  text: Eine benutzerdefinierte Route für 10.40.8.0/24 hinzufügen, um die Überschneidung aufzulösen
+- id: d
+  text: Die Routenpräferenz des Remotestandorts ändern, damit Azure den doppelten Bereich bekannt gibt
+explanation:
+  correct: Der Clientpool muss im gesamten VNet und in den verbundenen gerouteten Netzwerken eindeutig sein. Ein
+    ungenutzter Bereich verhindert mehrdeutige Routen und Adresskonflikte, bevor Clients eine Verbindung herstellen.
+  wrong:
+    a: P2S-Clients erhalten Adressen aus dem konfigurierten Pool. Durch automatisches Übersetzen wird ein überlappender
+      Bereich nicht sicher.
+    c: Eine benutzerdefinierte Route kann nicht bewirken, dass zwei Netzwerke mit demselben Adressbereich eindeutig
+      erreichbar sind.
+    d: Die Routenpräferenz kann Hosts mit überlappenden Adressen nicht unterscheiden. Die Bekanntgabe des doppelten
+      Bereichs verschärft die Mehrdeutigkeit.

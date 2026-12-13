@@ -1,0 +1,42 @@
+id: ckad-q-0004
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A cluster administrator needs one log agent on each eligible worker node, including workers added later.
+question: Which controller expresses this desired state?
+options:
+- id: a
+  text: A Deployment with replicas equal to the current node count
+- id: b
+  text: A CronJob scheduled to create one Pod each hour
+- id: c
+  text: A DaemonSet with the required node placement rules
+- id: d
+  text: A Job with parallelism set to the current worker count
+answer:
+- c
+explanation:
+  correct: A DaemonSet maintains Pods on nodes that match its placement requirements.
+  wrong:
+    a: A Deployment count does not inherently track nodes
+    b: A CronJob creates scheduled work
+    d: A Job is finite work.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A Deployment manages a set of Pods
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

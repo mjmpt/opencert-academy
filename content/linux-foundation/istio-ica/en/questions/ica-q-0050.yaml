@@ -1,0 +1,44 @@
+id: ica-q-0050
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-security-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A new ALLOW policy is applied to the inventory service. A monitoring probe that previously succeeded now
+  receives 403, although the probe was not named in the policy.
+question: What is the most likely explanation?
+options:
+- id: a
+  text: An ALLOW policy encrypts only the named paths and rejects plaintext probes
+- id: b
+  text: Istio converts every health request into a JWT request after a policy is added
+- id: c
+  text: The first applicable ALLOW policy makes unmatched requests to that workload denied
+- id: d
+  text: The policy disables all service account identities in its namespace
+answer:
+- c
+explanation:
+  correct: Once allow policies apply, a request must match an allow rule. The probe needs a deliberate matching
+    rule if it should retain access.
+  wrong:
+    a: Encryption is governed by peer authentication and transport settings, not the action semantics of ALLOW.
+    b: JWT processing is configured separately with RequestAuthentication.
+    d: A workload authorization rule does not disable namespace identities.
+sources:
+- url: https://istio.io/latest/docs/reference/config/security/authorization-policy/
+  title: Istio security documentation
+  checked: '2026-12-13'
+  expect:
+  - allow a request only if it matches the rules.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

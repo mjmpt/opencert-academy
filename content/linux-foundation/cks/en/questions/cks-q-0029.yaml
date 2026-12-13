@@ -1,0 +1,50 @@
+id: cks-q-0029
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An online retailer's worker pool includes an old file-transfer daemon that listens on an internal interface.
+  The pool has no approved file-transfer requirement, and a staging image without the daemon has passed workload
+  checks.
+question: What is the most appropriate production hardening action?
+options:
+- id: a
+  text: Leave the daemon enabled and document the interface as internal without checking its callers.
+- id: b
+  text: Move the daemon into every application Pod so host inventory no longer reports it.
+- id: c
+  text: Block the kubelet from registering so the daemon can no longer be discovered by the cluster.
+- id: d
+  text: Remove the daemon through the maintained image process, roll out gradually, and verify node and workload
+    health.
+answer:
+- d
+explanation:
+  correct: The service has no required role and the staged image has been tested. A controlled image update with
+    gradual rollout and health checks removes the unnecessary host service while limiting operational risk.
+  wrong:
+    a: An internal interface can still be reachable by unintended callers. Documentation alone does not justify
+      retaining an unneeded daemon.
+    b: Moving the same capability into workloads does not make it necessary or reduce its exposure, and it changes
+      the workload design without a requirement.
+    c: Preventing kubelet registration makes the node unusable for normal cluster management and does not remove
+      the service.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/security-checklist/
+  title: Security Checklist
+  checked: '2026-12-13'
+  expect:
+  - Baseline checklist for ensuring security in Kubernetes clusters
+  - node isolation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

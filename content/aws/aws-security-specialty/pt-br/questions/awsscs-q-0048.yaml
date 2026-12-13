@@ -1,0 +1,23 @@
+id: awsscs-q-0048
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma conta-membro da organização associa AdministratorAccess a uma função de operador. A função ainda recebe AccessDenied
+  para uma ação de serviço, e a organização tem uma lista de permissões em uma SCP que exclui esse serviço.
+question: Qual alteração resolveria a restrição no nível da organização, mantendo a necessidade de conceder uma permissão
+  de identidade?
+options:
+- id: a
+  text: Associar uma segunda política de administrador à função de operador
+- id: b
+  text: Adicionar a ação necessária à lista de permissões da SCP aplicável após analisar o impacto
+- id: c
+  text: Adicionar a ação à política de confiança da função
+- id: d
+  text: Criar uma política de recursos em um recurso não relacionado na conta
+explanation:
+  correct: Uma SCP define as permissões máximas disponíveis nas contas-membro. A ação deve ser permitida por ela e ainda ser
+    concedida pela política do IAM da função.
+  wrong:
+    a: Permissões de identidade adicionais não podem exceder o máximo definido pela SCP da organização.
+    c: Uma política de confiança controla quem assume a função, não quais ações de serviço a sessão pode chamar.
+    d: Uma política em um recurso não relacionado não pode alterar a política da organização aplicada a esta ação.

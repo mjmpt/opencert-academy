@@ -1,0 +1,20 @@
+id: az700-q-0025
+exam: az-700
+lang: zh-hans
+scenario: 一家医院要求跨越地缘政治边界访问 Azure，并通过 Microsoft 网络连接两个本地数据中心。
+question: 架构师应评估哪种线路层级和功能？
+options:
+- id: a
+  text: 标准层级和 FastPath
+- id: b
+  text: 本地层级和专用对等互连
+- id: c
+  text: 高级层级和 Global Reach
+- id: d
+  text: ExpressRoute Direct 和 Microsoft 对等互连
+explanation:
+  correct: 高级层级可将线路的覆盖范围扩展到地缘政治边界之外。Global Reach 功能用于通过 ExpressRoute 线路交换不同本地站点之间的流量。
+  wrong:
+    a: 标准层级不会将覆盖范围扩展到地缘政治边界之外，而 FastPath 也不会连接这两个客户站点。
+    b: 本地层级面向邻近区域的连接，不提供跨地理区域的覆盖范围。
+    d: ExpressRoute Direct 是物理交接模式，Microsoft 对等互连面向受支持的公共服务，不适用于此设计。

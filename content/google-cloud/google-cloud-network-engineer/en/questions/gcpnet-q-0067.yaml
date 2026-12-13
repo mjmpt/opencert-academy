@@ -1,0 +1,48 @@
+id: gcpnet-q-0067
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-6.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team has private Compute Engine VMs that need to download operating system updates from public repositories.
+  The VMs must not receive external IPv4 addresses, and no new inbound sessions are required.
+question: Which service provides the required connectivity?
+options:
+- id: a
+  text: Public Cloud NAT configured for the VM subnet in its region
+- id: b
+  text: Secure Web Proxy alone, without configuring clients to use it
+- id: c
+  text: Cloud Armor edge policy
+- id: d
+  text: Private Cloud NAT configured for an unrelated NCC hub
+answer:
+- a
+explanation:
+  correct: Public NAT provides outbound IPv4 connectivity for supported resources without external IPv4 addresses
+    when its regional gateway serves their subnet. It supports return traffic for established flows, not unsolicited
+    inbound sessions.
+  wrong:
+    b: Secure Web Proxy is an explicit proxy and requires workloads to direct supported web traffic through it;
+      it does not automatically supply general source NAT.
+    c: Cloud Armor filters protected inbound requests and does not translate private VM egress addresses.
+    d: Private NAT is for private-to-private translation scenarios and the described unrelated hub is not the internet
+      egress requirement.
+sources:
+- url: https://cloud.google.com/nat/docs/overview
+  title: Cloud NAT overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - doesn't allow unsolicited inbound connections
+  - Public NAT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

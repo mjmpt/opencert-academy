@@ -1,0 +1,20 @@
+id: psmi-q-0019
+exam: psm-i
+lang: zh-hans
+scenario: 一款产品包含软件、合规审查和客户运营工作。
+question: 谁可以成为 Developers？
+options:
+- id: a
+  text: 只有编写应用程序代码的人
+- id: b
+  text: 只有职位名称中包含 Developer 的人
+- id: c
+  text: 任何参加 Sprint Review 的人
+- id: d
+  text: 参与创建可用 Increment 任一方面的人
+explanation:
+  correct: Developers 是 Scrum Team 中承诺每个 Sprint 创建可用 Increment 任一方面成果的人员。
+  wrong:
+    a: Developers 可以创建可用 Increment 的任一方面成果，而不仅仅是应用程序代码。
+    b: Developer 是 Scrum 中的一项职责，不是必需的职位名称。
+    c: 仅仅参加 Sprint Review 并不会使某人成为 Developer。

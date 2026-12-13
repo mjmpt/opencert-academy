@@ -1,0 +1,47 @@
+id: cks-q-0012
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A GKE workload needs to call one Google Cloud API. The team wants to avoid distributing a long-lived service-account
+  key and prevent the application from using unrelated node identity data.
+question: Which approach best aligns the workload's cloud access with its Kubernetes identity?
+options:
+- id: a
+  text: Use Workload Identity Federation and grant the mapped workload identity only the required API role.
+- id: b
+  text: Place a JSON key in a mounted Secret and rotate it manually after each release.
+- id: c
+  text: Give the Kubernetes node service account project-wide permissions and rely on namespace separation.
+- id: d
+  text: Allow unrestricted metadata access and use a NetworkPolicy to filter the Google API response.
+answer:
+- a
+explanation:
+  correct: Workload Identity Federation maps Kubernetes workload identity to cloud IAM access without distributing
+    a service-account key. The granted role should be narrowly scoped.
+  wrong:
+    b: A mounted key remains a long-lived credential that can be copied or exposed. Workload identity avoids distributing
+      that key.
+    c: A node identity is shared at the machine boundary and may grant more access than this application requires.
+    d: NetworkPolicy controls network flows, not which cloud identity a metadata response represents or what the
+      API authorizes.
+sources:
+- url: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity
+  title: Workload Identity Federation for GKE
+  checked: '2026-12-13'
+  expect:
+  - without needing manual configuration or less secure methods like service account key files
+  - GKE metadata server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

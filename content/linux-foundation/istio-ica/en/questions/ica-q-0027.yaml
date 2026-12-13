@@ -1,0 +1,47 @@
+id: ica-q-0027
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A billing team intends to direct HTTP requests with both URI prefix `/api/v3` and header `x-ring: test`
+  to a test subset. Requests matching only one condition must remain on stable.'
+question: How should the route express the required joint condition?
+options:
+- id: a
+  text: Add the conditions to a DestinationRule subset selector because selectors inspect HTTP requests.
+- id: b
+  text: Put the URI and header into separate match blocks on the same route so both must match.
+- id: c
+  text: Add two VirtualServices for the same host, one matching the URI and one matching the header.
+- id: d
+  text: Put both the URI prefix and header match in the same HTTP match block before the stable default route.
+answer:
+- d
+explanation:
+  correct: Conditions grouped in one match block describe the request that must satisfy the combined criteria. A
+    subsequent stable route provides the fallback.
+  wrong:
+    a: DestinationRule subset selectors choose workloads by labels. They do not evaluate request paths or headers.
+    b: Separate match blocks are alternatives for the route. A request matching either block can qualify, which
+      is broader than the required conjunction.
+    c: Splitting one routing decision across resources obscures order and can produce conflicting rules. A single
+      ordered route states the intended conjunction directly.
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/virtual-service/
+  title: Virtual Service reference (Istio)
+  checked: '2026-12-13'
+  expect:
+  - All conditions inside a single match block have AND semantics
+  - list of match blocks have OR semantics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

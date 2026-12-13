@@ -1,0 +1,44 @@
+id: otca-q-0017
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is comparing telemetry from several replicas of the same API. Each replica emits spans
+  through the same instrumentation library, and the team wants to group observations by the workload instance.
+question: Which data-model element should identify the API instance that is the source of the telemetry?
+options:
+- id: a
+  text: The span status, because it summarizes the outcome of an operation.
+- id: b
+  text: The instrumentation scope, because it identifies the emitting software unit.
+- id: c
+  text: The resource, because it describes the entity producing telemetry.
+- id: d
+  text: The span event, because it records a timestamped occurrence.
+answer:
+- c
+explanation:
+  correct: A resource describes the observed source, such as a service or instance, and can apply across many telemetry
+    records.
+  wrong:
+    a: Status describes the outcome of an individual span, not the identity of the source.
+    b: Scope identifies instrumentation such as a library or module, which may be shared across instances.
+    d: An event records something that happened during a span and does not identify the emitting instance.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/resource/data-model/
+  title: Resource Data Model (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - identify the source of the telemetry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

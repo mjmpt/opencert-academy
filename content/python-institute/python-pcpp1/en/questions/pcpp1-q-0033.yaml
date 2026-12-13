@@ -1,0 +1,44 @@
+id: pcpp1-q-0033
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.11
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A calibration program reads a profile from a shelf, appends a date to a nested list, and exits. On the
+  next run, the appended date is missing. The shelf was opened with default arguments.
+question: What code change reliably persists the list update under the default behavior?
+options:
+- id: a
+  text: Call `pickle.dumps` on the list after appending, without assigning anything to the shelf.
+- id: b
+  text: Set the shelf key to the list length before modifying the list.
+- id: c
+  text: Reopen the shelf in read-only mode before appending the date.
+- id: d
+  text: Assign the modified list or containing profile back to its shelf key.
+answer:
+- d
+explanation:
+  correct: By default a shelf writes a modified value when it is assigned to the shelf. Mutating a retrieved list
+    alone is not tracked, so assign the changed value back.
+  wrong:
+    a: Producing a separate bytes object does not update the persistent shelf entry.
+    b: Replacing the entry with an integer discards the profile structure and does not persist the later list mutation.
+    c: Read-only access cannot persist an update, and it does not make in-place mutation observable to the shelf.
+sources:
+- url: https://docs.python.org/3/library/shelve.html
+  title: shelve, Python object persistence
+  checked: '2026-12-13'
+  expect:
+  - modified objects are written only when assigned to the shelf
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsdeng-q-0083
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 开发人员通过 JDBC 和控制台运行相同的查询，但两次执行使用了不同的工作组。
+question: 哪个设置可以指定 JDBC 工作组？
+options:
+- id: a
+  text: Redshift 数据库搜索路径
+- id: b
+  text: SQL 目录表属性
+- id: c
+  text: Glue 工作流运行属性
+- id: d
+  text: Workgroup 连接参数
+explanation:
+  correct: Athena JDBC 或 ODBC 连接可以通过 Workgroup 配置参数指定工作组。
+  wrong:
+    a: Redshift 搜索路径与此无关。
+    b: 表属性不会选择执行工作组。
+    c: Glue 工作流属性不会配置 JDBC。

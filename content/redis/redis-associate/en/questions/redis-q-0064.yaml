@@ -1,0 +1,44 @@
+id: redis-q-0064
+exam: redis-associate
+objective_ids:
+- redis-associate-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python inventory service receives its Redis endpoint and credential from the deployment environment.
+  The team wants a redis-py command that confirms the endpoint answers.
+question: Which check should the startup readiness routine perform?
+options:
+- id: a
+  text: Construct the client object and treat construction as a successful connection
+- id: b
+  text: Call `ping()` and handle a Redis connection error without logging secrets
+- id: c
+  text: Print the complete connection URL to confirm its password is present
+- id: d
+  text: Import redis and assume the network path is available
+answer:
+- b
+explanation:
+  correct: '`ping()` checks that the endpoint responds; handle connection errors and avoid exposing credentials
+    in logs.'
+  wrong:
+    a: Creating a client usually configures a connection pool without establishing a server connection.
+    c: Printing the full URL can disclose the deployment credential and does not verify connectivity.
+    d: Importing the library confirms neither the endpoint nor the network path is available.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/
+  title: Connection Examples, redis-py
+  checked: '2026-12-13'
+  expect:
+  - Connect and test
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13

@@ -1,0 +1,43 @@
+id: gcd-q-0070
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A nightly document classification job has no interactive latency requirement.
+question: Which cost optimization should the team evaluate first for model requests?
+options:
+- id: a
+  text: Move it to the largest model and reserve peak throughput
+- id: b
+  text: Send repeated full context with every request
+- id: c
+  text: Evaluate asynchronous or batch processing and reduce unnecessary prompt and output tokens
+- id: d
+  text: Set output limits as high as possible
+answer:
+- c
+explanation:
+  correct: Noninteractive processing can use suitable asynchronous or batch options, while prompt and output reduction
+    lowers token consumption.
+  wrong:
+    a: A larger model and peak reservation may increase cost without need.
+    b: Repeated full context increases input token use when some content can be reduced or reused.
+    d: High output limits allow unnecessary generation and token consumption.
+sources:
+- url: https://docs.cloud.google.com/gemini/platform/models/consumption-options
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - Reduce prompt size
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

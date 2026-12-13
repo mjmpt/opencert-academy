@@ -1,0 +1,43 @@
+id: gdp-q-0052
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A scheduled ingestion job should write to one dataset and must not change bucket policies.
+question: How should it authenticate?
+options:
+- id: a
+  text: An employee’s personal account with project Editor.
+- id: b
+  text: A dedicated service account with scoped source and destination permissions.
+- id: c
+  text: A shared administrator password embedded in the query.
+- id: d
+  text: The public anonymous principal.
+answer:
+- b
+explanation:
+  correct: A dedicated workload identity with only the required data permissions limits exposure and separates automation
+    from a person.
+  wrong:
+    a: A personal Editor account is broad and tied to employee lifecycle rather than the workload.
+    c: A shared password is insecure and provides no accountable IAM boundary.
+    d: Anonymous access is not a controlled identity for private ingestion.
+sources:
+- url: https://docs.cloud.google.com/iam/docs/choose-predefined-roles
+  title: permissions based on known job functions
+  checked: '2026-12-13'
+  expect:
+  - fewest permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ghactions-q-0003
+exam: github-actions
+lang: ja
+scenario: コンプライアンスレポートを毎週 02:00 UTC に実行する必要があります。チームは、負荷が高い時間帯に GitHub がスケジュールされた処理を遅らせる可能性があることを受け入れています。
+question: この定期実行に適したトリガーはどれですか？
+options:
+- id: a
+  text: 次回の実行時刻を含むペイロードを指定した repository_dispatch。
+- id: b
+  text: 担当者の確認を必須にした workflow_dispatch。
+- id: c
+  text: 毎週 02:00 UTC を表す cron 式を指定した schedule。
+- id: d
+  text: レポート用ブランチに一致するブランチフィルターを指定した push。
+explanation:
+  correct: schedule イベントは時刻に基づく定期的なワークフロー開始を目的としており、cron スケジュールは UTC として解釈されます。
+  wrong:
+    a: repository_dispatch は外部 API 呼び出しによって開始されるため、定期的な実行時刻を設定するには別のスケジューラーが必要です。
+    b: workflow_dispatch は担当者が開始する仕組みであり、人または API 呼び出し元が実行する必要があります。単独で定期実行されるものではありません。
+    d: push トリガーはリポジトリへの変更に応じて実行されるため、変更のない週には要求されたレポートが実行されません。

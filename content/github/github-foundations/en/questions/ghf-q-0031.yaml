@@ -1,0 +1,43 @@
+id: ghf-q-0031
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A maintainer wants to examine repository visits, clones, contributors, commits, and forks.
+question: Which area provides repository graphs for these kinds of signals?
+options:
+- id: a
+  text: The Actions tab, which combines workflow runs into repository traffic.
+- id: b
+  text: The repository Insights area, which includes graph views for repository activity.
+- id: c
+  text: The Releases page, which reports all contributor and clone data.
+- id: d
+  text: The branch selector, which converts branches into popularity metrics.
+answer:
+- b
+explanation:
+  correct: Repository graphs under Insights cover traffic, contributors, commits, forks, and network information.
+  wrong:
+    a: Actions focuses on workflow runs rather than the set of repository graphs.
+    c: Releases lists release information, not the full graph set.
+    d: A branch selector changes the displayed branch and does not provide repository metrics.
+sources:
+- url: https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/about-repository-graphs
+  title: About repository graphs (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A repository's graphs give you information on traffic, projects that depend on the repository, contributors
+    and commits
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

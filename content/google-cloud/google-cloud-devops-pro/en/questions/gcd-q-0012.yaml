@@ -1,0 +1,44 @@
+id: gcd-q-0012
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization wants one delivery pipeline containing a GKE staging target and a Cloud Run production
+  target.
+question: Which design constraint applies?
+options:
+- id: a
+  text: Use separate pipeline progressions because targets in one pipeline must use the same runtime type.
+- id: b
+  text: Keep both targets in the same project, since project identity overrides runtime type.
+- id: c
+  text: Convert the GKE target into an Artifact Registry repository.
+- id: d
+  text: Set requireApproval to false so the pipeline accepts mixed runtimes.
+answer:
+- a
+explanation:
+  correct: Cloud Deploy target documentation specifies that all targets in a delivery pipeline must reference the
+    same runtime type. Separate progressions preserve that constraint.
+  wrong:
+    b: Project placement does not override the runtime-type requirement.
+    c: Artifact Registry stores artifacts and is not a deployment target.
+    d: Approval controls authorization workflow, not target runtime compatibility.
+sources:
+- url: https://docs.cloud.google.com/deploy/docs/create-pipeline-targets
+  title: Create your delivery pipeline and targets
+  checked: '2026-12-13'
+  expect:
+  - all targets must reference the same runtime type
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

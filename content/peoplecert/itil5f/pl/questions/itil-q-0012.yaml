@@ -1,0 +1,16 @@
+id: itil-q-0012
+exam: itil5f
+lang: pl
+scenario: "Dwaj dostawcy oferują tę samą usługę help desk. Jeden jest tańszy, ale wymaga od nabywcy dodatkowych trzech pracowników. Drugi kosztuje więcej i nie wymaga dodatkowego personelu. Dział finansowy porównuje wyłącznie ceny katalogowe."
+question: "Czego brakuje w porównaniu finansowym?"
+options:
+  - { id: a, text: "Ryzyko dotyczy wyłącznie dostawcy" }
+  - { id: b, text: "Nic. O wartości decyduje sama cena" }
+  - { id: c, text: "Współtworzenie wartości oznacza, że nabywca nie powinien uwzględniać własnych kosztów" }
+  - { id: d, text: "Koszt musi obejmować zasoby, które konsument zużywa na korzystanie z usługi, i być oceniany w odniesieniu do rezultatów, ryzyka, utility, warranty, doświadczenia i zrównoważonego rozwoju" }
+explanation:
+  correct: "Wartość równoważy rezultaty z całkowitymi kosztami i ryzykiem obu stron. Wysiłek konsumenta i jego ekspozycja na ryzyko również wpływają na wartość."
+  wrong:
+    a: "Konsument ponosi ryzyko, takie jak zakłócenia i utrata danych, nawet gdy usługą zarządza dostawca."
+    b: "Cena katalogowa pomija koszt ponoszony przez konsumenta, ryzyko i jakość rezultatów, więc może prowadzić do wyboru oferty o niższej wartości."
+    c: "Współtworzenie oznacza, że obie strony wnoszą zasoby i oceniają wartość. Koszty nabywcy też się liczą."

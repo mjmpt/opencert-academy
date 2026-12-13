@@ -1,0 +1,44 @@
+id: vaultadv-q-0064
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-6d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company deploys a new Vault Enterprise performance secondary for a jurisdiction that may receive only
+  `payments/` and `transit/`. The secondary is active and its status reports `secondary_id` as `region-91`. The
+  primary operator needs an explicit filter.
+question: Which filter configuration meets the requirement?
+options:
+- id: a
+  text: Use allow mode for `region-91` and list `payments/` and `transit/`.
+- id: b
+  text: Use deny mode for `region-91` and list `payments/` and `transit/`.
+- id: c
+  text: Create an ACL policy named `region-91` that lists the two mounts.
+- id: d
+  text: Mark both primary mounts local so every secondary receives them.
+answer:
+- a
+explanation:
+  correct: Allow mode replicates only the listed paths, and the filter target is the secondary ID.
+  wrong:
+    b: Deny mode excludes the listed paths, which is the reverse of the stated requirement.
+    c: An ACL policy controls capabilities, not which data is replicated to a secondary.
+    d: Local mounts do not replicate to performance secondaries, so this prevents the intended delivery.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/replication/performance
+  title: Performance replication (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Allow mode replicates only the listed mount and namespace paths
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

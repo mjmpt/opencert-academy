@@ -1,0 +1,80 @@
+# Kyverno Certified Associate (KCA). Current vendor facts and outline verified 2026-12-13.
+# Objectives are short paraphrases of the active Linux Foundation public outline.
+exams:
+  - id: kca
+    vendor: Linux Foundation
+    name: "Kyverno Certified Associate"
+    code: KCA
+    version: "Current public KCA domains and competencies; no outline revision date stated"
+    target_for_content: true
+    version_notes: "The active Linux Foundation certification page publishes the current domains and competencies but does not identify a version or revision date."
+    exam_languages: [en]
+    language_notes: "The Linux Foundation available-languages table lists KCA under English only. Polish is not listed for KCA, and no Polish exam language is claimed. Checked 2026-12-13. The PSI interface language list is separate from exam content languages."
+    question_count: 60
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: "75%"
+    aliases: [KCA, "Kyverno Certified Associate"]
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true, estimated: [questions, pass], note: "The practice count, duration, and percent threshold mirror Linux Foundation multiple choice exam guidance. They are practice settings, not a promise about a particular KCA exam form." }
+    price_usd: 250
+    retirement: "not stated on the active certification page or candidate guidance checked 2026-12-13"
+    level: associate
+    checked: 2026-12-13
+    notes: "Active exam page offers enrollment. Online, remotely proctored, multiple choice. The page lists 12 months to schedule and take the exam, two exam attempts, and certification validity of two years. No prerequisites."
+    sources:
+      - https://training.linuxfoundation.org/certification/kyverno-certified-associate-kca/
+      - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
+      - https://docs.linuxfoundation.org/tc-docs/certification/faq-mc
+      - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
+    domains:
+      - id: kca-1
+        name: "Fundamentals of Kyverno"
+        weight: "18%"
+        objectives:
+          - { id: kca-1.1, name: "Explain Kyverno policies and rules" }
+          - { id: kca-1.2, name: "Interpret YAML manifests used with Kyverno" }
+          - { id: kca-1.3, name: "Describe Kyverno's role with Kubernetes admission controllers" }
+          - { id: kca-1.4, name: "Recognize OCI images in Kyverno workflows" }
+      - id: kca-2
+        name: "Installation, Configuration, and Upgrades"
+        weight: "18%"
+        objectives:
+          - { id: kca-2.1, name: "Install and configure Kyverno with Helm" }
+          - { id: kca-2.2, name: "Describe Kyverno custom resource definitions" }
+          - { id: kca-2.3, name: "Configure controller flags" }
+          - { id: kca-2.4, name: "Configure Kyverno RBAC roles and permissions" }
+          - { id: kca-2.5, name: "Describe highly available Kyverno installations" }
+          - { id: kca-2.6, name: "Plan Kyverno upgrades" }
+      - id: kca-3
+        name: "Kyverno CLI"
+        weight: "12%"
+        objectives:
+          - { id: kca-3.1, name: "Apply policies with the Kyverno CLI" }
+          - { id: kca-3.2, name: "Test policies with the Kyverno CLI" }
+          - { id: kca-3.3, name: "Install the Kyverno CLI" }
+      - id: kca-4
+        name: "Applying Policies"
+        weight: "10%"
+        objectives:
+          - { id: kca-4.1, name: "Apply a policy in a Kubernetes cluster" }
+          - { id: kca-4.2, name: "Select resources for policy evaluation" }
+          - { id: kca-4.3, name: "Configure common settings for Kyverno rules" }
+      - id: kca-5
+        name: "Writing Policies"
+        weight: "32%"
+        objectives:
+          - { id: kca-5.1, name: "Write validation rules and preconditions" }
+          - { id: kca-5.2, name: "Use background scans with policies" }
+          - { id: kca-5.3, name: "Write mutation and generation rules" }
+          - { id: kca-5.4, name: "Write image verification rules" }
+          - { id: kca-5.5, name: "Use variables and API calls in policies" }
+          - { id: kca-5.6, name: "Apply JSON patches and automatic rule generation" }
+          - { id: kca-5.7, name: "Configure cleanup policies" }
+          - { id: kca-5.8, name: "Use Common Expression Language in Kyverno policies" }
+      - id: kca-6
+        name: "Policy Management"
+        weight: "10%"
+        objectives:
+          - { id: kca-6.1, name: "Read and use policy reports" }
+          - { id: kca-6.2, name: "Use PolicyExceptions to handle policy exceptions" }
+          - { id: kca-6.3, name: "Interpret Kyverno metrics" }

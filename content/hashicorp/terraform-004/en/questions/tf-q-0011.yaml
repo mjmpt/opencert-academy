@@ -1,0 +1,49 @@
+---
+id: tf-q-0011
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-2a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer restores a repository with its committed lock file and runs terraform init.
+question: What is the expected purpose?
+options:
+- id: a
+  text: Create every resource described in the configuration.
+- id: b
+  text: Apply the newest provider release even when the lock file selects another.
+- id: c
+  text: Install required providers and prepare the working directory using locked selections where compatible.
+- id: d
+  text: Replace the configuration’s version constraints with exact versions.
+answer:
+- c
+explanation:
+  correct: Initialization installs dependencies and prepares the directory. It does not create infrastructure. Normal initialization honors compatible locked selections; upgrade behavior is requested separately.
+  wrong:
+    a: '`terraform init` prepares dependencies and the working directory. Resource creation happens in an apply.'
+    b: Without `-upgrade`, initialization uses compatible selections recorded in the lock file rather than choosing the newest release.
+    d: The lock file records concrete provider selections while version constraints remain in configuration.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/providers/requirements
+  title: Provider Requirements (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - required_providers
+- url: https://developer.hashicorp.com/terraform/cli/commands/init
+  title: terraform init command (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - the terraform init command initializes a working directory containing terraform configuration files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

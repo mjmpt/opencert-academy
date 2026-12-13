@@ -1,0 +1,43 @@
+id: ckad-q-0011
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A worker needs temporary files shared with a helper container. Losing them when the Pod is removed is
+  acceptable.
+question: Which volume source fits?
+options:
+- id: a
+  text: Use a standalone PVC and retain it after every rollout.
+- id: b
+  text: Use hostPath so the helper sees the node filesystem.
+- id: c
+  text: Use an emptyDir mounted by both containers.
+- id: d
+  text: Use a Secret volume for mutable work files.
+answer:
+- c
+explanation:
+  correct: A Pod-scoped emptyDir can be mounted in both containers and has the intended temporary lifetime.
+  wrong:
+    a: A PVC adds independent storage lifecycle that is not required for disposable scratch.
+    d: Secret volumes expose sensitive configuration and are not a general mutable workspace.
+    b: hostPath couples the workload to node-local paths and is not needed for Pod sharing.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/volumes/
+  title: Volumes (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Kubernetes volumes provide a way for containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

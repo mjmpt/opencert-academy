@@ -1,0 +1,49 @@
+id: vault-q-0017
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1f
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operator creates a policy in the Vault UI and closes the change without testing the intended
+  workload identity.
+question: What should be verified before the change is considered complete?
+options:
+- id: a
+  text: That every token in Vault immediately inherits the new policy by name.
+- id: b
+  text: That the policy is stored as intended and the representative client has the expected effective
+    access.
+- id: c
+  text: That the UI editor also enabled a secrets engine at the policy path.
+- id: d
+  text: That the administrative token can read a secret, regardless of the client token.
+answer:
+- b
+explanation:
+  correct: The UI is an interface for policy management, so inspect the saved text and validate effective
+    access as the intended identity. Policies are not automatically attached to all tokens, and a policy
+    does not enable a secrets engine. An administrator success does not prove a workload grant.
+  wrong:
+    a: Creating a named policy does not attach it to every token. The intended identity still needs that
+      policy assigned.
+    c: A policy controls authorization. It does not mount or enable a secrets engine.
+    d: An administrator token has different grants and cannot prove the representative client is authorized.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/policy
+  title: policy command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - Users can write, read, and list policies in Vault
+  - vault policy write
+  - vault policy list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

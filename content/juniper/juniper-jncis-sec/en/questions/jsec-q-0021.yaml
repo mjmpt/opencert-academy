@@ -1,0 +1,45 @@
+id: jsec-q-0021
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A warehouse SRX shows an established IKE SA, but no IPsec SA covers the warehouse and headquarters prefixes.
+  The teams confirm peer reachability and matching IKE authentication.
+question: Which next check most directly targets the negotiation stage that has not completed?
+options:
+- id: a
+  text: Compare the Phase 2 proposals, PFS settings, and protected traffic selectors at both peers.
+- id: b
+  text: Change the local WAN interface address to the warehouse gateway address.
+- id: c
+  text: Add an application permit policy before reviewing any SA details.
+- id: d
+  text: Replace the route to the headquarters LAN with a route to the public peer.
+answer:
+- a
+explanation:
+  correct: IKE is established, while the data-protection SA is absent. Phase 2 proposal, PFS, or traffic-selector
+    disagreement is a direct next area to compare.
+  wrong:
+    b: The scenario confirms reachability and IKE establishment; changing the interface address could disrupt the
+      working underlay.
+    c: A policy can affect forwarded traffic, but it does not resolve a missing negotiated IPsec SA.
+    d: The public peer route is underlay forwarding and does not replace the protected-prefix route.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-ipsec-vpn-configuration-overview.html
+  title: IPsec VPN Configuration Overview
+  checked: '2026-12-13'
+  expect:
+  - Configure Phase 2 of the IPsec VPN tunnel
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

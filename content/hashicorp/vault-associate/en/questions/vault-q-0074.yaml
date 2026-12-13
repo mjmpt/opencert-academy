@@ -1,0 +1,44 @@
+id: vault-q-0074
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A worker receives a response-wrapping token after the configured TTL has elapsed. The wrapped response
+  is no longer available through that token.
+question: What should the workflow do next?
+options:
+- id: a
+  text: Extend the expired wrapping token indefinitely.
+- id: b
+  text: Treat the expired wrapper as a KV version and read it again.
+- id: c
+  text: Use an approved recovery path to obtain a fresh response and wrapper.
+- id: d
+  text: Give the worker a root token to bypass the expiry.
+answer:
+- c
+explanation:
+  correct: The broker should safely repeat the authorized operation and issue a new wrapped response.
+  wrong:
+    a: An expired wrapping token cannot be made valid merely by extending it after the fact.
+    b: A wrapping token is not a KV version and cannot retrieve a value from a KV path.
+    d: Root access does not repair the expired handoff and creates unnecessary privilege.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/response-wrapping
+  title: Response Wrapping | Vault
+  checked: '2026-12-12'
+  expect:
+  - response wrapping
+  - wrapping token
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

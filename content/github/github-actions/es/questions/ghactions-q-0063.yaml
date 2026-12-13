@@ -1,0 +1,27 @@
+id: ghactions-q-0063
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo llega a una acción compuesta. Su entrada se declara como `artifact-name`, pero el
+  paso de shell lee `INPUT_ARTIFACT_NAME` y recibe un valor vacío. La acción no ha asignado la entrada al entorno
+  del paso.
+question: ¿Qué cambio sigue el mecanismo documentado para las entradas de acciones compuestas?
+options:
+- id: a
+  text: Cambie el nombre del archivo de metadatos a workflow.yml para que GitHub exporte automáticamente cada entrada.
+- id: b
+  text: Haga referencia a `inputs.artifact-name` en la acción compuesta y asígnela al entorno del paso.
+- id: c
+  text: Declare `artifact-name` como una salida del trabajo y léala desde el contexto needs.
+- id: d
+  text: Agregue un valor predeterminado al activador del flujo de trabajo para que el shell pueda leer la variable
+    de entrada original.
+explanation:
+  correct: Las acciones compuestas no reciben automáticamente variables INPUT. Sus pasos pueden usar el contexto
+    inputs, y asignar ese valor a env lo hace disponible bajo una variable de shell elegida.
+  wrong:
+    a: Los metadatos de una acción usan action.yml o action.yaml. Cambiarles el nombre a un archivo de flujo de
+      trabajo modifica su propósito y no crea variables de entrada automáticas para acciones compuestas.
+    c: Las salidas de un trabajo pertenecen a la interfaz del trabajo del flujo de trabajo. No sustituyen la lectura
+      de una entrada que se pasa a este paso de la acción compuesta.
+    d: Un valor predeterminado del activador no está relacionado con la asignación de entradas de la acción compuesta
+      y no haría aparecer la variable de shell.

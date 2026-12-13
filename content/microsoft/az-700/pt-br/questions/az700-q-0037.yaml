@@ -1,0 +1,28 @@
+id: az700-q-0037
+exam: az-700
+lang: pt-br
+scenario: Um site de varejo usa um nome de host para a loja e um pool de back-end
+  separado para solicitações em `/orders/`. Ambos os serviços usam o mesmo frontend
+  do Application Gateway.
+question: Qual configuração de roteamento atende ao requisito?
+options:
+- id: a
+  text: Uma regra baseada em caminho com um mapa de caminhos correspondente e pools
+    de back-end
+- id: b
+  text: Uma regra básica que seleciona um pool pela cadeia de consulta
+- id: c
+  text: Um perfil ponderado do Traffic Manager para os dois caminhos de URL
+- id: d
+  text: Uma regra NAT de entrada para o back-end de pedidos
+explanation:
+  correct: Uma regra do Application Gateway baseada em caminho pode direcionar caminhos
+    de URL para diferentes pools de back-end por meio do listener.
+  wrong:
+    b: Uma regra básica encaminha as solicitações do listener segundo um único comportamento
+      de back-end, e os mapas de caminhos do Application Gateway correspondem a caminhos,
+      não a cadeias de consulta.
+    c: O Traffic Manager retorna respostas de endpoint DNS e não pode escolher um
+      back-end com base em um caminho de URL HTTP.
+    d: O NAT de entrada mapeia uma porta do frontend para uma instância específica.
+      Ele não roteia caminhos HTTP entre pools.

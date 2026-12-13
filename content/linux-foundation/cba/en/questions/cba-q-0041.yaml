@@ -1,0 +1,44 @@
+id: cba-q-0041
+exam: cba
+objective_ids:
+- cba-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform administrator is onboarding one existing component whose descriptor is stored in a public GitHub
+  repository. The catalog integration can read that repository.
+question: Which input should the administrator use in the register-existing-component workflow?
+options:
+- id: a
+  text: The GitHub organization home page, so Backstage can guess the descriptor.
+- id: b
+  text: The full URL to the entity YAML descriptor in source control.
+- id: c
+  text: The repository's issue tracker URL with the component name in a comment.
+- id: d
+  text: A local filesystem path from the administrator's workstation.
+answer:
+- b
+explanation:
+  correct: Manual registration expects the full URL to the YAML descriptor, and a configured integration must be
+    able to read it.
+  wrong:
+    a: The organization page does not identify a specific descriptor file.
+    c: An issue comment is not an entity descriptor location.
+    d: A workstation path is not a suitable source-control URL for registering an existing hosted descriptor.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/
+  title: Backstage Software Catalog
+  checked: '2026-12-13'
+  expect:
+  - Backstage expects the full URL to the YAML
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

@@ -1,0 +1,17 @@
+id: pmp-q-0010
+exam: pmp
+lang: pl
+scenario: "Okazuje się, że konflikt między działem operacyjnym a zespołem programistycznym dotyczy uprawnień decyzyjnych: każda ze stron uważa, że druga zatwierdziła termin wdrożenia, które zakończyło się niepowodzeniem."
+question: "Który etap zarządzania konfliktem jest teraz najbardziej odpowiedni?"
+options:
+  - { id: a, text: "Opublikować notatkę z wnioskami" }
+  - { id: b, text: "Najpierw pomóc stronom opanować emocje, a dopiero później prześledzić zatwierdzenia" }
+  - { id: c, text: "Przeanalizować kontekst konfliktu i uzgodnić, kto ma prawo podejmować decyzje o wdrożeniu" }
+  - { id: d, text: "Powiedzieć obu stronom, aby lepiej współpracowały" }
+explanation:
+  correct: "Analiza kontekstu ujawnia lukę dotyczącą uprawnień decyzyjnych. Uzgodnienie i zapisanie tych uprawnień usuwa źródło konfliktu, a nie tylko napięcie."
+  wrong:
+    a: "Spisanie wniosków po rozwiązaniu sprawy nie rozwiązuje obecnego konfliktu."
+    b: "Historia zatwierdzeń jest tu kluczowym dowodem, a nie sprawą, którą można odłożyć na później."
+    d: "Apel o współpracę nie określa, kto ma uprawnienia decyzyjne."
+---

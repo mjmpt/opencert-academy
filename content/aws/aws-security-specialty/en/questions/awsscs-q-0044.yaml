@@ -1,0 +1,48 @@
+id: awsscs-q-0044
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A hosted CI service can issue OIDC tokens for individual jobs. One pipeline must upload deployment artifacts
+  to a single production bucket, and the security team prohibits persistent AWS secrets in repository settings.
+question: Which design gives the pipeline AWS access while constraining which workload can assume the role?
+options:
+- id: a
+  text: Create an IAM user and store its access key as an organization-wide CI secret used by all repositories.
+- id: b
+  text: Allow any authenticated OIDC token from the provider to assume a role with administrator permissions.
+- id: c
+  text: Configure the OIDC provider and role trust conditions for the intended repository and job context, then
+    grant only required bucket actions.
+- id: d
+  text: Embed a role's temporary access key in the workflow file and renew it manually before each release.
+answer:
+- c
+explanation:
+  correct: OIDC lets a compatible workload exchange a provider token for temporary role credentials. Trust conditions
+    should identify the intended workload, while the role permissions should limit artifact access.
+  wrong:
+    a: A shared long-lived key creates a broad secret lifecycle and gives unrelated repositories the same AWS identity.
+    b: A provider alone does not distinguish the intended job, and administrator permissions greatly exceed the
+      artifact task.
+    d: Temporary credentials are generated dynamically and expire; putting a copy in workflow source is both unreliable
+      and unsafe.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html
+  title: OIDC federation
+  checked: '2026-12-13'
+  expect:
+  - do not store AWS credentials long-term
+  - temporary AWS security credentials dynamically
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

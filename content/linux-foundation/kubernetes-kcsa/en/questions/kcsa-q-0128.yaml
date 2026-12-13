@@ -1,0 +1,45 @@
+id: kcsa-q-0128
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-6.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A team sets `allowPrivilegeEscalation: false` at Pod level, but one container manifest sets the field
+  to true.'
+question: What should the team’s manifest policy inspect to determine the effective setting for that container?
+options:
+- id: a
+  text: The node runtime configuration, because the API ignores container security contexts.
+- id: b
+  text: Only the Pod security context, because it always overrides container values.
+- id: c
+  text: The container security context, which takes precedence for overlapping settings.
+- id: d
+  text: Only the ServiceAccount, because it supplies the process security context.
+answer:
+- c
+explanation:
+  correct: Kubernetes applies container-level security settings to that container, and they override overlapping
+    Pod-level settings.
+  wrong:
+    a: The API accepts securityContext fields in the workload specification; this is not determined solely by node
+      configuration.
+    b: Pod-level values do not always win when a container defines the same setting.
+    d: A ServiceAccount controls API identity and does not replace the container security context.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Configure a Security Context for a Pod or Container
+  checked: '2026-12-13'
+  expect:
+  - Set the security context for a Pod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

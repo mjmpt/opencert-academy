@@ -1,0 +1,47 @@
+id: cnpe-q-0052
+exam: cnpe
+objective_ids:
+- cnpe-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team requires every application pull request to reveal newly introduced vulnerable packages
+  before merge. The repository already has a dependency graph and protected branches.
+question: Which pipeline control best meets this requirement?
+options:
+- id: a
+  text: Require developers to paste package manifests into the pull request description.
+- id: b
+  text: Run a dependency inventory once after each monthly production deployment.
+- id: c
+  text: Add a runtime alert for failed authentication in the production cluster.
+- id: d
+  text: Run a dependency review check on pull requests and require its status before merging.
+answer:
+- d
+explanation:
+  correct: A pull request dependency review compares proposed dependency changes and can fail a required status
+    when policy detects unacceptable risk.
+  wrong:
+    a: A pasted manifest is not a reliable comparison of resolved direct and transitive dependencies and has no
+      automated enforcement.
+    b: A monthly inventory can find existing exposure, but it does not prevent an unsafe dependency change from
+      entering through a pull request.
+    c: An authentication alert monitors service behavior after deployment and does not inspect package changes before
+      merge.
+sources:
+- url: https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review
+  title: Dependency review (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - catch insecure dependencies before you introduce them to your environment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

@@ -1,0 +1,20 @@
+id: cks-q-0059
+exam: cks
+lang: zh-hans
+scenario: 发布控制器验证了已签名的镜像，但 Pod 模板仍引用一个可变的 `release` 标签。
+question: 哪项更改最能确保部署的内容与通过验证的内容一致？
+options:
+- id: a
+  text: 在 Pod 模板中固定经过验证的镜像摘要。
+- id: b
+  text: 为生产环境添加第二个可变标签。
+- id: c
+  text: 将签名者证书存储在命名空间注解中。
+- id: d
+  text: 将 imagePullPolicy 设置为 Always 并保留该标签。
+explanation:
+  correct: 部署经过验证的摘要，可将引用固定到已检查的确切镜像内容。
+  wrong:
+    b: 另一个标签也可能被重新分配，无法保证内容一致。
+    c: 注解无法将工作负载绑定到已签名的镜像摘要。
+    d: 如果标签已移动，再次拉取该标签可能会获取不同的内容。

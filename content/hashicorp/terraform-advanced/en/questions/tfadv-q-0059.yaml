@@ -1,0 +1,51 @@
+id: tfadv-q-0059
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-5a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: CI reports that `terraform init` completed and selected the expected AWS provider version. Planning now
+  fails with an authorization response from the cloud API, while the same configuration works with the approved
+  runner identity.
+question: Which layer should the operator investigate first?
+options:
+- id: a
+  text: The provider requirement source address
+- id: b
+  text: The cloud identity permissions and account context used by CI
+- id: c
+  text: The provider binary checksum recorded in the lock file
+- id: d
+  text: Terraform Core's HCL parser
+answer:
+- b
+explanation:
+  correct: A service authorization response after initialization points to the runtime identity, permissions, or
+    account context.
+  wrong:
+    a: A wrong source address is a package identity concern and would not explain a cloud API authorization response
+      after successful startup.
+    c: A checksum problem concerns package verification during installation, not permissions returned by the service.
+    d: A parser failure occurs before Terraform can send an authenticated provider request.
+sources:
+- url: https://developer.hashicorp.com/terraform/plugin
+  title: Plugin development
+  checked: '2026-12-13'
+  expect:
+  - design, develop, and test plugins that connect Terraform to external services
+- url: https://developer.hashicorp.com/terraform/language/providers
+  title: Providers
+  checked: '2026-12-13'
+  expect:
+  - some providers require configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

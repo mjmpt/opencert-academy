@@ -1,0 +1,20 @@
+id: ica-q-0023
+exam: istio-ica
+lang: ja
+scenario: payments ワークロードが HTTPS で api.partner.example を呼び出します。セキュリティチームは、メッシュがこの宛先を認識して管理できるように、外部ホスト名を Istio に登録したいと考えています。一方、到達可能な宛先は既存のネットワーク制御によって引き続き決定されます。
+question: この目的のためにチームが追加すべきリソースはどれですか？
+options:
+- id: a
+  text: payments ワークロードをインバウンドサービスとして公開する Gateway。
+- id: b
+  text: 外部ホスト、ポート、プロトコル、名前解決方式を記述する ServiceEntry。
+- id: c
+  text: パートナーのゾーンに DNS レコードを作成する VirtualService。
+- id: d
+  text: パートナーの API を Kubernetes Pod として取り込む WorkloadEntry。
+explanation:
+  correct: ServiceEntry は外部サービスをメッシュのサービスレジストリに追加し、そのホストとポートに対するメッシュ対応のトラフィック処理を可能にします。
+  wrong:
+    a: ingress Gateway はメッシュに入るトラフィックを設定します。ここでのリクエストはメッシュから外部 API に向かいます。
+    c: VirtualService は、メッシュがすでに認識しているトラフィックのルーティングを設定します。外部 DNS ゾーンにレコードは作成しません。
+    d: WorkloadEntry はメッシュ接続用の外部ワークロードエンドポイントを表します。ホスト名でパブリック HTTPS サービスを登録する一般的な方法ではありません。

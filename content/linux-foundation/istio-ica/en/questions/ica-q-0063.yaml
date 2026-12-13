@@ -1,0 +1,42 @@
+id: ica-q-0063
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-troubleshooting-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A proxy is SYNCED, and a request matches the expected host, but traffic returns no upstream endpoints.
+question: Which diagnostic view most directly checks the endpoint set Envoy loaded?
+options:
+- id: a
+  text: Use `istioctl proxy-status` and treat SYNCED as proof that endpoints exist.
+- id: b
+  text: Use `istioctl proxy-config endpoints` for the affected workload proxy.
+- id: c
+  text: Use `istioctl analyze --use-kube=false` on an empty directory.
+- id: d
+  text: Read the Gateway certificate Secret to determine which service endpoints were selected.
+answer:
+- b
+explanation:
+  correct: The proxy-config endpoints view shows the endpoints available to Envoy for its clusters.
+  wrong:
+    a: SYNCED confirms acknowledgement of configuration, not that a cluster has healthy endpoints.
+    c: Offline analysis of an empty file set cannot show the live proxy endpoint assignment.
+    d: The ingress certificate Secret controls TLS credentials, not backend endpoint membership.
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  title: Debugging Envoy and Istiod
+  checked: '2026-12-13'
+  expect:
+  - SYNCED
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

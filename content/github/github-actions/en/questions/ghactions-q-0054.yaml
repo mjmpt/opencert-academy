@@ -1,0 +1,45 @@
+id: ghactions-q-0054
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team repeats the same tool-installation and configuration steps in several jobs. Each job should keep
+  control of its own runner and job dependencies, while the shared setup remains packaged together.
+question: Which component best matches this design?
+options:
+- id: a
+  text: An organization workflow template copied into each job's repository
+- id: b
+  text: A composite action invoked as a step in each job
+- id: c
+  text: A reusable workflow that owns all caller job definitions
+- id: d
+  text: A workflow_dispatch event that repeats the setup at run time
+answer:
+- b
+explanation:
+  correct: A composite action groups workflow steps and is invoked as one step, while each caller job retains its
+    runner and surrounding structure.
+  wrong:
+    a: A workflow template helps create a workflow file and does not package steps for invocation by existing jobs.
+    c: A reusable workflow is appropriate for shared jobs, but it does not preserve the caller-owned job structure
+      described here.
+    d: workflow_dispatch controls how a workflow is started; it does not package reusable setup steps.
+sources:
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action
+  title: Creating a composite action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - single job step
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

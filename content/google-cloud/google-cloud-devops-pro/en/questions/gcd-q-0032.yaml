@@ -1,0 +1,45 @@
+id: gcd-q-0032
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A build job federates to Google Cloud and then impersonates a dedicated service account. Reviewers want
+  to know why its access token is less persistent than the key used by the former pipeline.
+question: Which credential property supports that conclusion?
+options:
+- id: a
+  text: The service account has no IAM roles after the first API call.
+- id: b
+  text: The identity provider permanently deletes the external job identity.
+- id: c
+  text: The token can be used only from the same source file that requested it.
+- id: d
+  text: The short-lived OAuth access token expires by default after one hour.
+answer:
+- d
+explanation:
+  correct: The impersonated service account OAuth access token is short-lived and expires by default after one hour,
+    limiting how long a stolen token remains usable.
+  wrong:
+    a: The service account's IAM roles determine authorization; they are not removed after an API call.
+    b: Federation does not permanently delete the external job identity; it exchanges its identity for Google Cloud
+      credentials.
+    c: An access token is not bound to the source file that requested it; its use is governed by its scope and permissions.
+sources:
+- url: https://docs.cloud.google.com/iam/docs/service-account-creds
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - tokens expire after 1 hour
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

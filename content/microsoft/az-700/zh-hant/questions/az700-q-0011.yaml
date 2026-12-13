@@ -1,0 +1,20 @@
+id: az700-q-0011
+exam: az-700
+lang: zh-hant
+scenario: 某組織使用受支援的 NVA，其路由公告會隨著分公司網路新增而變更。工程師目前會在每台設備上更新靜態路由清單。
+question: 哪一項 Azure 服務專為與這些設備動態交換路由而設計？
+options:
+- id: a
+  text: 依排程執行的 Network Watcher Connection troubleshoot。
+- id: b
+  text: Azure NAT Gateway，並附加公用 IP 前綴。
+- id: c
+  text: Azure Route Server，使用 BGP 與受支援的 NVA 交換路由。
+- id: d
+  text: 為每個分公司前綴建立記錄的公用 DNS 區域。
+explanation:
+  correct: Azure Route Server 使用 BGP 在 Azure 與受支援的 NVA 之間交換路由，減少因前綴變更而需要手動維護路由的工作。
+  wrong:
+    a: Connection troubleshoot 可診斷連線問題，但不是動態路由服務。
+    b: NAT Gateway 提供輸出來源位址轉譯，不會交換網路路由。
+    d: DNS 記錄會將名稱對應至位址，不會安裝網路路由。

@@ -1,0 +1,20 @@
+id: pmp-q-0204
+exam: pmp
+lang: pl
+scenario: Wnioski zostały wykorzystane i zaktualizowano listę kontrolną. Ten sam błąd powraca, ponieważ lista znajduje się w miejscu, do którego planiści nie zaglądają podczas szacowania.
+question: Który element dyscypliny doskonalenia nie został zrealizowany?
+options:
+- id: a
+  text: Zapewnienie ciągłego aktualizowania procesów doskonalenia i integrowania ich z codzienną pracą, a następnie sprawdzenie efektów
+- id: b
+  text: Ponowne zaktualizowanie listy kontrolnej i dodanie kolejnych pozycji
+- id: c
+  text: Zapewnienie dokładniejszego szkolenia planistów
+- id: d
+  text: Zgłoszenie, że wykorzystanie wniosków zostało zakończone
+explanation:
+  correct: Aktualizacje procesów doskonalenia muszą trafić do miejsca, w którym wykonuje się pracę, a ich efekt trzeba zweryfikować. Lista kontrolna, z której nikt nie korzysta podczas szacowania, nie zmieni wyników.
+  wrong:
+    b: Dodawanie kolejnych punktów do niewykorzystywanej listy niczego nie zmienia.
+    c: Szkolenie bez integracji z procesem nie przynosi trwałych efektów.
+    d: Deklarowanie zakończenia bez efektów zniekształca wskaźniki doskonalenia.

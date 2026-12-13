@@ -1,0 +1,22 @@
+id: gcpnet-q-0048
+exam: google-cloud-network-engineer
+lang: ja
+scenario: オペレーターは、Partner Interconnect VLAN アタッチメントの BGP セッションで、転送パスの障害をより迅速に検出したいと考えています。このアタッチメントでは Dataplane
+  v2 が使用されています。
+question: サポートされている操作はどれですか？
+options:
+- id: a
+  text: HA VPN ゲートウェイでマルチホップ BFD 認証を有効にする。
+- id: b
+  text: NCC で必要なため、ルーターアプライアンスのセッションで BFD を有効にする。
+- id: c
+  text: 対象となる Cloud Router BGP セッションでシングルホップ BFD を構成し、互換性のあるピアタイマーを調整する。
+- id: d
+  text: MED を増やして、BGP セッションがパケット損失をより早く検出できるようにする。
+explanation:
+  correct: Cloud Router は VLAN アタッチメントのセッションでシングルホップ BFD をサポートしており、Dataplane v2 が必要です。HA VPN セッションとルーターアプライアンスのセッションでは
+    BFD はサポートされていません。また、MED はパス選択に影響しますが、障害検出には影響しません。
+  wrong:
+    a: HA VPN ゲートウェイでマルチホップ BFD 認証を有効にする。
+    b: NCC で必要なため、ルーターアプライアンスのセッションで BFD を有効にする。
+    d: MED を増やして、BGP セッションがパケット損失をより早く検出できるようにする。

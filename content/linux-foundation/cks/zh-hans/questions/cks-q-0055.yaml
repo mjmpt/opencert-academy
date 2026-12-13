@@ -1,0 +1,20 @@
+id: cks-q-0055
+exam: cks
+lang: zh-hans
+scenario: 响应人员在一个预约系统镜像中发现了易受攻击的软件包，但部署记录中只有标签 `stable`。
+question: 响应人员应使用哪个标识符在制品仓库中查找确切的镜像内容？
+options:
+- id: a
+  text: 运行中工作负载记录的镜像摘要。
+- id: b
+  text: 部署模板中的可变发布标签。
+- id: c
+  text: 分配给该工作负载的 Kubernetes 命名空间。
+- id: d
+  text: 开发人员使用的源代码分支名称。
+explanation:
+  correct: 摘要可标识确切的镜像内容，并可与仓库和构建记录关联。
+  wrong:
+    b: 标签可能会随时间指向不同的镜像内容。
+    c: 命名空间用于组织 Kubernetes 资源，但不能标识镜像字节。
+    d: 分支名称无法标识生成的镜像或其构建输入。

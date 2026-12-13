@@ -1,0 +1,44 @@
+id: redis-q-0060
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python cache lookup calls GET for a key that may not exist. The application must distinguish absence
+  from a stored empty string.
+question: What should the code check?
+options:
+- id: a
+  text: Whether the result is false-like.
+- id: b
+  text: Whether the result is None.
+- id: c
+  text: Whether the client raised a protocol exception.
+- id: d
+  text: Whether the server returned the status OK.
+answer:
+- b
+explanation:
+  correct: redis-py returns `None` when GET finds no key, while a stored empty string is returned as `b''` or `''`
+    depending on decoding.
+  wrong:
+    a: An empty stored value is false-like too, so this check cannot distinguish it from a missing key.
+    c: A missing key is a normal GET result, not a protocol exception.
+    d: GET returns the value or a nil reply for an absent key, not an OK status.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/
+  title: redis-py guide (Python)
+  checked: '2026-12-13'
+  expect:
+  - All responses are returned as bytes in Python
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

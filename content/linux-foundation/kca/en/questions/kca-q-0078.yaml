@@ -1,0 +1,46 @@
+id: kca-q-0078
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A reviewer sees a PolicyReport entry showing skip for a Deployment after an approved PolicyException matched.
+  The security team needs evidence that explains the skip and preserves approval history.
+question: Which interpretation and follow-up are most accurate?
+options:
+- id: a
+  text: Skip proves a permanent approval, so no change record or review is needed.
+- id: b
+  text: Skip means the resource failed validation and should be deleted immediately.
+- id: c
+  text: Skip indicates an evaluation was bypassed; retain approval evidence separately and review the exception
+    lifecycle.
+- id: d
+  text: Skip means Prometheus could not scrape the Kyverno metrics endpoint.
+answer:
+- c
+explanation:
+  correct: Reports can record a skipped evaluation when an exception matches. Reports describe current state rather
+    than a historical audit log, so approval history and expiry review require a separate durable process.
+  wrong:
+    a: A report result is not proof of approval or a permanent exception lifecycle.
+    b: The documented skip result means evaluation was bypassed, not that the resource failed.
+    d: Metrics scraping health does not define a PolicyReport result.
+sources:
+- url: https://kyverno.io/docs/guides/reports/
+  title: Policy Reports
+  checked: '2026-12-13'
+  expect:
+  - Reports represent the current state of resources in the cluster
+  - skip
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

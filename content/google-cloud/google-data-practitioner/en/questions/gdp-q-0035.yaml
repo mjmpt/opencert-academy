@@ -1,0 +1,44 @@
+id: gdp-q-0035
+exam: google-data-practitioner
+objective_ids:
+- gdp-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team compares two classifiers and will score production rows. It needs an auditable record of which
+  model produced each prediction.
+question: Which design is strongest?
+options:
+- id: a
+  text: Keep only a screenshot of the query editor.
+- id: b
+  text: Overwrite a single table without recording when it was scored.
+- id: c
+  text: Rename the model after each run but leave output rows unchanged.
+- id: d
+  text: Persist scoring time and model version with each prediction batch and retain the evaluation decision.
+answer:
+- d
+explanation:
+  correct: A scoring timestamp and model identity connect outputs to the model and input run. Overwriting removes
+    history; a name change alone does not tag old predictions; screenshots are incomplete operational records.
+  wrong:
+    a: A screenshot is not a structured, queryable record of model output.
+    b: Overwriting without a timestamp removes the ability to reconstruct earlier scoring results.
+    c: Renaming a model does not attach its identity to existing output rows.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict
+  title: Google Cloud BigQuery documentation
+  checked: '2026-12-13'
+  expect:
+  - ML.PREDICT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0

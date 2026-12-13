@@ -1,0 +1,39 @@
+id: jsec-q-0059
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A change review finds that one firewall has a licensed security feature enabled, while the proposed cluster
+  peer does not have the same license key installed.
+question: What is the correct readiness decision for this pair?
+options:
+- id: a
+  text: Install and verify the corresponding license on each device before production use.
+- id: b
+  text: Proceed if the peer is assigned node 1 and has a lower priority.
+- id: c
+  text: Proceed because the active node shares its licenses over the control link.
+- id: d
+  text: Remove the feature from the active device after cluster formation.
+answer:
+- a
+explanation:
+  correct: Juniper says licenses are unique to each device and that both members should have identical enabled features
+    and license keys.
+  wrong:
+    b: Node identity and priority do not correct a license mismatch.
+    c: The control link synchronizes cluster information, but a license installed on one device is not shared with
+      the other.
+    d: Removing a required feature after formation leaves the pair unprepared and does not satisfy the intended
+      service design.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/concept/chassis-cluster-formation-understanding.html
+  title: Preparing Your Equipment for Chassis Cluster Formation (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - licenses are unique to each device
+status: draft

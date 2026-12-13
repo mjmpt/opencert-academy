@@ -1,0 +1,44 @@
+id: ckad-q-0048
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A platform team sees low CPU usage in monitoring, but creation of a new Service fails with a quota message.
+  The namespace quota includes services: 12, and current usage is 12.'
+question: What is the direct cause?
+options:
+- id: a
+  text: The namespace has reached its object-count ceiling for Services
+- id: b
+  text: CPU usage is below its request, so the Service controller cannot schedule it
+- id: c
+  text: The Service needs a CPU limit before the quota admits it
+- id: d
+  text: A Service object consumes one Pod from the pods quota automatically
+answer:
+- a
+explanation:
+  correct: The services quota is an object-count limit, and its used value has reached the hard ceiling. CPU monitoring
+    is unrelated.
+  wrong:
+    b: Low observed CPU does not change a Service object-count quota.
+    c: The named constraint is object count, not a container CPU declaration.
+    d: A Service is a distinct API object and does not itself create a Pod.
+sources:
+- url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+  title: Resource Quotas
+  checked: '2026-12-12'
+  expect:
+  - A ResourceQuota can also limit the quantity of objects that can be created in a namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: ghactions-q-0101
+exam: github-actions
+lang: es
+scenario: La página de Marketplace de una acción muestra una insignia de creador verificado y muchos usuarios. La acción solicita
+  un token con permisos de escritura y envía metadatos de compilación a un endpoint que el equipo no reconoce.
+question: ¿Qué debería hacer el equipo de plataforma antes de aprobar la acción para los flujos de trabajo de publicación?
+options:
+- id: a
+  text: Aceptarla porque la insignia y la adopción demuestran que su comportamiento es seguro.
+- id: b
+  text: Aumentar los permisos del token para que la acción pueda terminar sin errores de acceso.
+- id: c
+  text: Revisar el código fuente, los flujos de datos, los endpoints y los permisos mínimos necesarios.
+- id: d
+  text: Añadir la acción a la lista de permitidos y considerar que eso equivale a completar una revisión del código.
+explanation:
+  correct: La revisión del código fuente debería determinar a qué accede la acción, adónde envía datos y qué permisos necesita
+    realmente antes de que reciba el contexto de publicación.
+  wrong:
+    a: Una insignia de creador verificado es una señal de identidad, y la popularidad no demuestra que el código o el manejo
+      de datos sean seguros.
+    b: Ampliar los permisos aumenta el impacto potencial antes de investigar la inquietud del equipo.
+    d: Una política de permitidos controla qué acciones pueden ejecutarse, pero no inspecciona la implementación de una acción
+      ni su comportamiento de red.

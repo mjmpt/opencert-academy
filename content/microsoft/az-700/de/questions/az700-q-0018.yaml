@@ -1,0 +1,28 @@
+id: az700-q-0018
+exam: az-700
+lang: de
+scenario: Ein Partner verwendet ein älteres VPN-Gerät, das feste lokale und entfernte
+  Traffic Selector erfordert. Es kann die für den vorgeschlagenen BGP-Entwurf erforderliche
+  routenbasierte Konfiguration nicht verwenden. Das Azure-Team muss einen interoperablen
+  VPN-Typ auswählen.
+question: Was sollte das Team zuerst prüfen?
+options:
+- id: a
+  text: Ein P2S-Gateway verwenden, da es beliebige Traffic Selector akzeptiert
+- id: b
+  text: ExpressRoute Private Peering verwenden, um die IPsec-Selector zu übertragen
+- id: c
+  text: Den routenbasierten Modus beibehalten, da alle Azure-VPN-Gateways ihn erfordern
+- id: d
+  text: Prüfen, ob eine unterstützte richtlinienbasierte Gatewaykonfiguration die
+    Partneranforderung unter Einhaltung ihrer Funktionseinschränkungen erfüllt
+explanation:
+  correct: Richtlinienbasierte VPNs verwenden Traffic Selector und können Fälle mit
+    eingeschränkter Interoperabilität abdecken. Die unterstützten SKUs und Funktionen
+    sind jedoch begrenzter und müssen geprüft werden.
+  wrong:
+    a: P2S verbindet einzelne Clients und macht beliebige S2S-Selector nicht gültig.
+    b: ExpressRoute ist ein anderer Konnektivitätsdienst und überträgt die IPsec-Aushandlung
+      mit dem Partner nicht wie beschrieben.
+    c: Azure unterstützt richtlinienbasierte Konfigurationen in eingeschränkten Szenarien.
+      Routenbasiert ist das übliche Design, aber nicht das einzige.

@@ -1,0 +1,25 @@
+id: ghactions-q-0075
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe regulamentada exige que cada atualização de workflow identifique um commit exato da action.
+  O publicador da action ainda quer publicar releases legíveis para outros consumidores.
+question: Como um chamador pode atender ao requisito de referência fixa da equipe?
+options:
+- id: a
+  text: Referenciar a ramificação padrão da action porque nomes de ramificações são identificadores estáveis.
+- id: b
+  text: Usar a tag major móvel e copiar seu nome atual para uma exceção de política.
+- id: c
+  text: Fixar a referência use da action no SHA completo do commit verificado para a release aprovada.
+- id: d
+  text: Manter uma tag específica da release e presumir que o nome dela prova que a tag não pode mudar.
+explanation:
+  correct: Um SHA completo de commit identifica o commit exato usado pelo chamador. A equipe deve verificar esse
+    SHA em relação à release aprovada antes de fixá-lo.
+  wrong:
+    a: Um nome de ramificação acompanha o cabeçalho da ramificação e pode resolver para commits diferentes ao longo
+      do tempo.
+    b: Um alias major pode se mover intencionalmente à medida que releases compatíveis avançam, portanto não atende
+      à regra declarada de commit fixo.
+    d: Uma tag com aparência de versão é legível, mas o nome da tag, por si só, não comprova imutabilidade. Os controles
+      de release do repositório são relevantes.

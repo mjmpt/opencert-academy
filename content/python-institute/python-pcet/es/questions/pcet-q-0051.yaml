@@ -1,0 +1,23 @@
+id: pcet-q-0051
+exam: python-pcet
+lang: es
+scenario: Un ingeniero de guardia ve una excepción no controlada en una reproducción local y necesita inspeccionar
+  el contexto activo del traceback. Los datos de producción no están conectados a la reproducción.
+question: ¿Qué acción es adecuada para realizar una inspección interactiva posterior al fallo?
+options:
+- id: a
+  text: Vuelva a ejecutar la misma entrada con métodos de aserción de unittest agregados a la aplicación.
+- id: b
+  text: Inicie pdb después de la excepción e inspeccione el marco seleccionado y las variables locales.
+- id: c
+  text: Reemplace el traceback por una instrucción print y dé por sentado que la primera línea es la causa.
+- id: d
+  text: Use un punto de interrupción en otro proceso porque comparte el estado de la excepción.
+explanation:
+  correct: pdb admite la depuración posterior al fallo para que el ingeniero pueda inspeccionar interactivamente
+    el marco del traceback.
+  wrong:
+    a: Las aserciones de prueba corresponden a las pruebas y no proporcionan acceso posterior al fallo al marco
+      de una aplicación.
+    c: Una instrucción print puede aportar pruebas, pero no determina la causa ni permite inspeccionar el marco.
+    d: Un proceso independiente no comparte la memoria del proceso fallido ni el estado de excepción activo.

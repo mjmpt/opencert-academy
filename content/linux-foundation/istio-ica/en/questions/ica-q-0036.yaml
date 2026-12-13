@@ -1,0 +1,47 @@
+id: ica-q-0036
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A change moves a payment API from a stable version to a candidate. The candidate is receiving a small
+  weighted share, but its error rate rises sharply during the review window.
+question: Which immediate Istio routing action most directly stops new matching requests from reaching the candidate?
+options:
+- id: a
+  text: Increase the candidate Deployment replica count to dilute its error rate.
+- id: b
+  text: Delete the DestinationRule so the route weights are recalculated from pod counts.
+- id: c
+  text: Leave the route unchanged and wait for Kubernetes to roll back the application.
+- id: d
+  text: Set the candidate destination weight to zero and direct the route to stable.
+answer:
+- d
+explanation:
+  correct: A zero destination weight sends no traffic to that destination under the route. Restoring stable routing
+    is the direct traffic-management response while the incident is investigated.
+  wrong:
+    a: Scaling changes available instances, not the configured share. It also leaves new requests exposed to the
+      failing version.
+    b: The DestinationRule defines subsets and policies, not a replacement calculation based on replica count. Removing
+      it can also invalidate subset routing.
+    c: The described action does not change Istio routing, and Kubernetes does not automatically infer application
+      errors and restore a prior VirtualService.
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/virtual-service/
+  title: Virtual Service (Istio)
+  checked: '2026-12-13'
+  expect:
+  - weight
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

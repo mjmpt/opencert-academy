@@ -1,0 +1,47 @@
+id: ghactions-q-0106
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'A workflow updates a label on one repository issue. Its job currently requests `contents: write` and
+  `issues: write`, although it does not change repository files.'
+question: Which permission adjustment follows least privilege for this operation?
+options:
+- id: a
+  text: 'Retain `issues: write` and remove `contents: write` if no other step needs it.'
+- id: b
+  text: Remove the permissions map and accept whatever access the runner provides.
+- id: c
+  text: 'Set `permissions: write-all` so future GitHub API calls do not fail.'
+- id: d
+  text: Replace the built-in token with a personal access token that has repository administration access.
+answer:
+- a
+explanation:
+  correct: 'The workflow needs to update an issue label, so `issues: write` is relevant. Removing unused content
+    write authority narrows what a compromised step can do.'
+  wrong:
+    b: Omitting an explicit map does not demonstrate a least-privilege decision and may leave defaults broader than
+      required.
+    c: '`write-all` grants broad access unrelated to issue labeling and makes the job''s authority harder to audit.'
+    d: A user-linked credential with administrative access is far more authority than this repository issue operation
+      requires.
+sources:
+- url: https://docs.github.com/en/actions/tutorials/authenticate-with-github_token
+  title: Use GITHUB_TOKEN for authentication in workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - minimum required permissions
+  - least required access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

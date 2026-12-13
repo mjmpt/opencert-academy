@@ -1,0 +1,22 @@
+id: az700-q-0005
+exam: az-700
+lang: fr
+scenario: Une machine virtuelle d’application utilise le DNS fourni par Azure. Le nom privé de sa base de données
+  figure dans une zone DNS privée Azure, mais la recherche ne renvoie aucune adresse privée.
+question: Quelle configuration l’ingénieur doit-il vérifier en premier ?
+options:
+- id: a
+  text: That the database subnet has a public IP prefix
+- id: b
+  text: That the private DNS zone has the correct record and is linked to the VM's VNet
+- id: c
+  text: That the private zone is delegated at the public domain registrar
+- id: d
+  text: That the VM has a default route to the internet
+explanation:
+  correct: Le DNS fourni par Azure résout les enregistrements des zones privées pour un réseau virtuel lorsque la
+    zone est liée à ce réseau et que l’enregistrement existe.
+  wrong:
+    a: Un préfixe d’adresses IP publiques n’a aucun lien avec la visibilité d’une zone DNS privée.
+    c: Les zones DNS privées ne sont pas déléguées par l’intermédiaire du bureau d’enregistrement du domaine public.
+    d: La recherche de l’enregistrement privé ne dépend pas d’une route par défaut vers Internet.

@@ -1,0 +1,16 @@
+id: itil-q-0057
+exam: itil5f
+lang: pl
+scenario: "Szablon mierników pyta o termin określający miary pokazujące, czy praktyka odnosi sukces, obok samych miar."
+question: "Wpisz termin występujący w czynnikach sukcesu praktyki razem z terminem metric: ____"
+options:
+  - { id: a, text: "Incident" }
+  - { id: b, text: "Critical success factor" }
+  - { id: c, text: "Prototype" }
+  - { id: d, text: "Warranty" }
+explanation:
+  correct: "Miernik to pomiar. Krytyczny czynnik sukcesu to warunek lub miara wskazująca, że cele praktyki są osiągane."
+  wrong:
+    a: "Incydent to zdarzenie operacyjne związane z awarią, a nie miara sukcesu."
+    c: "Prototyp służy do sprawdzenia projektu. Nie jest terminem określającym miernik praktyki."
+    d: "Gwarancja dotyczy zapewnienia jakości usługi. Termin występujący razem z metric to critical success factor."

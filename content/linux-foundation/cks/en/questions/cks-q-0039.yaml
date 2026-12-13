@@ -1,0 +1,45 @@
+id: cks-q-0039
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A thumbnail worker runs on Linux nodes with an approved AppArmor profile already installed. The team also
+  wants to limit the system calls available to the process.
+question: Which statement correctly describes how the two controls can be combined?
+options:
+- id: a
+  text: AppArmor limits system calls, while seccomp controls access to mounted file paths
+- id: b
+  text: AppArmor and seccomp are interchangeable, so enabling both prevents normal filesystem checks
+- id: c
+  text: AppArmor controls Kubernetes API permissions, while seccomp filters network policies
+- id: d
+  text: AppArmor can constrain program resource access, while seccomp filters system calls
+answer:
+- d
+explanation:
+  correct: AppArmor applies program-specific access rules to resources such as paths, while seccomp filters system
+    calls. They address separate boundaries and can be used together.
+  wrong:
+    a: This reverses the primary distinction between AppArmor and seccomp.
+    b: The controls are not interchangeable, and neither removes ordinary filesystem permission checks.
+    c: Kubernetes API authorization and network policy are separate controls.
+sources:
+- url: https://kubernetes.io/docs/tutorials/security/apparmor/
+  title: Restrict a Container's Access to Resources with AppArmor (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - appArmorProfile
+  - AppArmor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

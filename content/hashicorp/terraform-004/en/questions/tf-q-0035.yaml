@@ -1,0 +1,48 @@
+id: tf-q-0035
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3e
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A protected deployment pipeline has already reviewed a saved plan file.
+question: Which apply behavior is expected when the pipeline passes that file?
+options:
+- id: a
+  text: Terraform ignores the plan and performs a refresh-only operation.
+- id: b
+  text: Terraform asks for confirmation and creates a new plan using extra -var flags.
+- id: c
+  text: Terraform applies the operations in the saved plan without prompting.
+- id: d
+  text: Terraform treats the file as configuration and formats it.
+answer:
+- c
+explanation:
+  correct: Saved-plan mode executes recorded operations without a prompt; planning decisions are already in the
+    file.
+  wrong:
+    a: Refresh-only is another planning mode, not the default interpretation of a saved file.
+    b: Saved-plan mode does not accept additional planning options.
+    d: The saved plan is an opaque plan artifact, not HCL source.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/apply
+  title: Terraform apply command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform apply command executes the operations proposed in a Terraform plan
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: Terraform plan command reference
+  checked: '2026-12-12'
+  expect:
+  - You can use the optional -out=FILE option to save the generated plan to a file on disk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

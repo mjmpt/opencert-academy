@@ -1,0 +1,20 @@
+id: cks-q-0018
+exam: cks
+lang: zh-hans
+scenario: 审计发现，某命名空间的 billing-reader 组通过一个旧绑定拥有 `get` Secret 的权限。新的 RoleBinding 只授予该组访问 ConfigMap 的权限。团队计划依靠新绑定来消除凭据暴露。
+question: 要确保该组不再拥有 Secret 读取权限，正确的下一步是什么？
+options:
+- id: a
+  text: 添加一个优先级更高的 RoleBinding，其中列出 ConfigMap，但不包含 Secret。
+- id: b
+  text: 将新 Role 的资源列表设为空列表，以覆盖较早的规则。
+- id: c
+  text: 重命名 Secret 对象，使现有绑定不再与其匹配。
+- id: d
+  text: 找到并删除或收窄现有的 Secret 授权绑定，然后验证该组的有效访问权限。
+explanation:
+  correct: RBAC 授权是累加的。之后添加的范围较窄的绑定不会取消较早授予的权限，因此必须更改现有授权，并在之后检查有效权限。
+  wrong:
+    a: Kubernetes RBAC 没有优先级机制，无法让范围较窄的绑定覆盖其他适用的授权。
+    b: 空规则或范围较窄的规则不会撤销其他角色和绑定授予的权限。
+    c: 重命名对象不会移除该组在此命名空间中读取 Secret 资源的授权。

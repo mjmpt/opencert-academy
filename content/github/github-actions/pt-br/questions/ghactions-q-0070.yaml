@@ -1,0 +1,23 @@
+id: ghactions-q-0070
+exam: github-actions
+lang: pt-br
+scenario: Um grupo de engenharia quer que qualquer workflow da organização reutilize uma action cuja origem deve
+  permanecer interna.
+question: Qual modelo de distribuição melhor atende ao público e à visibilidade indicados?
+options:
+- id: a
+  text: Um workflow inicial copiado para cada repositório
+- id: b
+  text: Um repositório público sem análise de acesso
+- id: c
+  text: Uma listagem no Marketplace que oculta o código-fonte do repositório
+- id: d
+  text: Uma action em um repositório privado com acesso configurado para os consumidores
+explanation:
+  correct: Um repositório privado pode permitir a reutilização interna controlada quando as permissões de acesso
+    e as políticas da organização permitem o acesso pelos repositórios consumidores.
+  wrong:
+    a: Um workflow copiado não é um modelo de distribuição de action compartilhada e cria cópias independentes para
+      manter.
+    b: Um repositório público expõe amplamente o código-fonte e não mantém a visibilidade interna solicitada.
+    c: O Marketplace não oculta o código-fonte nem transforma o conteúdo público de uma action em conteúdo privado.

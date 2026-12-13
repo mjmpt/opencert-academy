@@ -1,0 +1,24 @@
+id: az700-q-0024
+exam: az-700
+lang: pt-br
+scenario: Após uma alteração incluir uma sub-rede de aplicativo privado nas rotas P2S aprovadas, um funcionário
+  ainda consegue se conectar à VPN, mas não consegue acessar essa sub-rede. O pacote de cliente importado é anterior
+  à alteração, enquanto um pacote recém-gerado contém a configuração atualizada.
+question: Qual é a melhor próxima etapa para a equipe de endpoints?
+options:
+- id: a
+  text: Aumentar o tamanho do pool de endereços P2S e manter o perfil importado sem alterações
+- id: b
+  text: Substituir o gateway VPN por um NSG para que o cliente aprenda a nova rota
+- id: c
+  text: Alterar a autenticação do usuário de certificado para RADIUS para atualizar as rotas
+- id: d
+  text: Distribuir e importar o perfil atual do cliente VPN e, em seguida, verificar a rota no dispositivo
+explanation:
+  correct: O perfil atual contém a configuração atualizada do cliente. Importá-lo e verificar a rota resultante
+    no dispositivo permite testar se o pacote desatualizado causou a falha de alcance.
+  wrong:
+    a: Aumentar o pool de endereços altera a quantidade de endereços disponíveis para clientes, não as rotas contidas
+      no pacote antigo.
+    b: Um NSG filtra o tráfego e não substitui um gateway VPN nem distribui a configuração de rotas do cliente.
+    c: Alterar a autenticação não atualiza um perfil de cliente desatualizado nem instala a rota ausente.

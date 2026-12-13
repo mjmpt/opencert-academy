@@ -1,0 +1,22 @@
+id: ghactions-q-0019
+exam: github-actions
+lang: es
+scenario: Un trabajo de publicación se ejecuta tras una inserción de etiqueta y debe registrar en su registro de
+  auditoría la referencia que activó el flujo. El operador quiere el valor en su forma completa.
+question: ¿Qué propiedad del contexto proporciona esa referencia?
+options:
+- id: a
+  text: github.sha
+- id: b
+  text: github.run_attempt
+- id: c
+  text: github.ref
+- id: d
+  text: runner.os
+explanation:
+  correct: github.ref proporciona la referencia completa de rama o etiqueta, lo que resulta útil para distinguir
+    entre refs/tags y refs/heads.
+  wrong:
+    a: github.sha identifica la confirmación que activó el flujo, no la referencia completa de la etiqueta.
+    b: github.run_attempt distingue los intentos de repetición y no describe la referencia.
+    d: runner.os describe el sistema operativo de la máquina, no la referencia del evento que activó el flujo.

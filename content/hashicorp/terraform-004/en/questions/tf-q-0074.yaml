@@ -1,0 +1,48 @@
+---
+id: tf-q-0074
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-5b
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A root module calls a child module that declares a required string input named account_id.
+question: Which module block argument (`____`) binds the caller value to the child input?
+options:
+- id: a
+  text: variable
+- id: b
+  text: account_id
+- id: c
+  text: output
+- id: d
+  text: module
+answer:
+- b
+explanation:
+  correct: The module block uses an argument named account_id to bind the caller value to the child variable.
+  wrong:
+    a: variable introduces a declaration block inside a module.
+    c: output declares a value leaving a module.
+    d: module introduces the call block itself.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/values/variables
+  title: Use input variables to add module arguments
+  checked: '2026-12-12'
+  expect:
+  - input variables
+  - optional validation block
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- account_id
+fold_case: true
+---

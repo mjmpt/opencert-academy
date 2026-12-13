@@ -1,0 +1,20 @@
+id: az700-q-0029
+exam: az-700
+lang: ja
+scenario: ある小売業者は、Azure リージョン間で支店の VPN 接続、VNet トランジット、高度なハブ ルーティング ポリシーを必要としています。
+question: 設計者はどの Virtual WAN SKU を選択すべきですか。
+options:
+- id: a
+  text: Standard
+- id: b
+  text: Basic
+- id: c
+  text: Local
+- id: d
+  text: Premium
+explanation:
+  correct: Standard は、VNet 接続や高度なハブ ルーティングを含む、本番環境のトランジット設計で使われる幅広い Virtual WAN 機能をサポートします。
+  wrong:
+    b: Basic は、機能が限定されたサイト間 VPN アーキテクチャを想定しています。
+    c: Local は ExpressRoute の層であり、Virtual WAN の SKU ではありません。
+    d: Premium は ExpressRoute の層であり、Virtual WAN の SKU ではありません。

@@ -1,0 +1,47 @@
+id: kcsa-q-0057
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster upgrade will change the Pod Security Standards version represented
+  by latest. The security team needs a namespace to retain its current policy behavior
+  until a separately approved policy review.
+question: What should the administrator configure for that namespace?
+options:
+- id: a
+  text: Set its enforce policy version to latest and hold the cluster upgrade.
+- id: b
+  text: Set audit to privileged and remove the enforce label.
+- id: c
+  text: Add a runtime class exemption for every workload in the namespace.
+- id: d
+  text: Pin the namespace policy version to the intended Kubernetes minor version.
+answer:
+- d
+explanation:
+  correct: A pinned policy version makes namespace behavior deliberate across a cluster
+    upgrade, allowing the team to evaluate a later policy change separately.
+  wrong:
+    a: Latest tracks the version supported by the cluster and can therefore change
+      with an upgrade.
+    c: Exemptions bypass checks rather than preserving the selected policy behavior.
+    b: Removing enforcement stops rejecting violations, and privileged is not the
+      previous constrained policy.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission
+  checked: '2026-12-13'
+  expect:
+  - version
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

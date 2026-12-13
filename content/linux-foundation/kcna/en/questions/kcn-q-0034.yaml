@@ -1,0 +1,45 @@
+id: kcn-q-0034
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A ServiceAccount needs to read one ConfigMap in one namespace. Which binding design keeps the grant scoped
+  to that namespace?
+question: Which RBAC binding design meets the stated scope?
+options:
+- id: a
+  text: Create a ClusterRoleBinding for the ServiceAccount
+- id: b
+  text: Bind a Role with a ClusterRoleBinding
+- id: c
+  text: Bind a ClusterRole with a RoleBinding in the target namespace
+- id: d
+  text: Add the ServiceAccount to the system:masters group
+answer:
+- c
+explanation:
+  correct: A RoleBinding can reference a ClusterRole while limiting its grant to the RoleBinding namespace.
+  wrong:
+    a: A ClusterRoleBinding grants its permissions cluster-wide, exceeding the requirement.
+    b: A ClusterRoleBinding makes a Role reference unsuitable and would grant cluster scope.
+    d: A broad administrator group membership is far beyond a single ConfigMap read.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: RBAC Authorization
+  expect:
+  - RoleBinding
+  - ClusterRoleBinding
+  - resourceNames
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

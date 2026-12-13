@@ -1,0 +1,47 @@
+id: pcpp1-q-0039
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'An engineering group wants one review rule for two concerns: naming and spacing in new modules, and whether
+  a language feature can run on Python 3.11.'
+question: Which approach correctly separates the guidance and runtime checks?
+options:
+- id: a
+  text: Use PEP 20 as a complete syntax specification, and ignore the supported interpreter matrix.
+- id: b
+  text: Use PEP 8 for style conventions, and check the feature's implementation and minimum Python version separately.
+- id: c
+  text: Treat PEP 8 compliance as proof that the module runs on every supported Python version.
+- id: d
+  text: Treat any accepted PEP as a promise that every Python implementation already supports the feature.
+answer:
+- b
+explanation:
+  correct: PEP 8 provides style conventions. Runtime compatibility depends on whether the feature is implemented
+    in the Python versions the project supports.
+  wrong:
+    a: PEP 20 records design principles, not a complete syntax specification, and it does not replace runtime compatibility
+      testing.
+    c: Style conformance says nothing about whether a particular syntax or API exists in the interpreter version.
+    d: Acceptance records a decision in the proposal process. Implementations and release versions still determine
+      availability.
+sources:
+- url: https://peps.python.org/pep-0008/
+  title: PEP 8, Style Guide for Python Code (Python)
+  checked: '2026-12-13'
+  expect:
+  - Code is read much more often
+  - Readability counts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

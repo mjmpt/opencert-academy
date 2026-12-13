@@ -1,0 +1,43 @@
+id: jsec-q-0055
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A change reviewer sees RG1 primary on node 0 and RG2 primary on node 1. Both groups are healthy, and the
+  design intentionally splits traffic paths.
+question: What does this status indicate about the cluster?
+options:
+- id: a
+  text: The cluster is inconsistent because all groups must share one primary node
+- id: b
+  text: RG0 has failed because the data groups have different active nodes
+- id: c
+  text: The cluster can distribute group activity across nodes because redundancy groups fail over independently
+- id: d
+  text: Node 1 must take control of RG1 before RG2 can forward traffic
+answer:
+- c
+explanation:
+  correct: Redundancy groups are independent failover units, so different groups can be primary on different nodes.
+  wrong:
+    a: Chassis cluster groups do not have to share one primary node.
+    b: Different RG1 and RG2 primary nodes do not establish that RG0 failed.
+    d: RG2 can be primary and forward traffic on node 1 independently of RG1.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/topic-map/security-chassis-cluster-redundancy-groups.html
+  title: Chassis Cluster Redundancy Groups
+  checked: 2026-12-13
+  expect:
+  - Redundancy groups operate as independent failover units
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

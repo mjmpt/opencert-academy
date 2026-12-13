@@ -1,0 +1,25 @@
+id: pcet-q-0032
+exam: python-pcet
+lang: es
+scenario: Un responsable del mantenimiento de un paquete ha editado muchos archivos de Python y quiere comprobar
+  rápidamente la compilación sintáctica en todo el árbol del paquete antes de disponer de un entorno de pruebas.
+question: ¿Qué comando se ajusta mejor a esta comprobación estática?
+options:
+- id: a
+  text: '`python3 -m unittest` para verificar todas las rutas de entrada posibles.'
+- id: b
+  text: '`python3 -m doctest package_dir` para probar las reglas de negocio de todas las funciones.'
+- id: c
+  text: '`python3 -m compileall package_dir` para compilar archivos de código fuente de forma recursiva.'
+- id: d
+  text: '`python3 package_dir` para demostrar que todos los módulos devuelven resultados correctos.'
+explanation:
+  correct: '`compileall` puede compilar archivos de código fuente de Python en un árbol de directorios e informar
+    de errores de sintaxis.'
+  wrong:
+    a: '`unittest` ejecuta los casos de prueba existentes. No compila todas las garantías de comportamiento ni cubre
+      automáticamente todas las entradas posibles.'
+    b: '`doctest` ejecuta los ejemplos interactivos que encuentra. No deduce las reglas de negocio de todas las
+      funciones.'
+    d: Ejecutar una ruta no es una comprobación general de compilación recursiva y no permite establecer que todos
+      los resultados sean correctos.

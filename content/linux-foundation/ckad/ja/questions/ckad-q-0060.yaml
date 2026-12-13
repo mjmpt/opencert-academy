@@ -1,0 +1,21 @@
+id: ckad-q-0060
+exam: ckad
+lang: ja
+scenario: Deployment テンプレートで ServiceAccount report-reader が指定されましたが、既存の Pod は以前の ID を引き続き使用しています。次に何をしますか？
+question: 更新後の ServiceAccount ID を、実行中の Deployment ワークロードに反映するにはどうすればよいですか？
+options:
+- id: a
+  text: ServiceAccount を削除して再作成する
+- id: b
+  text: 実行中の Pod の status を編集して ID を変更する
+- id: c
+  text: 古い ID に cluster-admin を付与する
+- id: d
+  text: テンプレートとロールアウトを確認してから、新しい Pod を調べる
+explanation:
+  correct: ID は Pod 仕様で選択されるため、ロールアウトを確認し、新しく作成された Pod を調べます。アカウントの再作成は不要です。RBAC を変更しても Pod の ID は変わらず、仕様を置き換えるために
+    status を編集することもありません。
+  wrong:
+    a: ServiceAccount を再作成しても、既存 Pod に記録された ID は変わりません。更新済みテンプレートから Pod を作り直す必要があります。
+    b: Pod の status は観測された状態であり、ID 変更のために編集できません。serviceAccountName は Pod spec の一部です。
+    c: cluster-admin の付与は権限を変えるだけで、Pod テンプレートや Pod に記録された ServiceAccount ID は変えません。

@@ -1,0 +1,57 @@
+id: pcet-q-0003
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A release contains a rarely used refund calculation with a high financial impact if wrong, and a frequently
+  used internal status label with little customer effect. The team has time to add one focused test before deployment.
+
+  '
+question: 'Which selection principle best guides the team''s test choice?
+
+  '
+options:
+- id: a
+  text: Choose the feature with the largest existing test count.
+- id: b
+  text: Choose a random feature so selection appears neutral.
+- id: c
+  text: Prioritize the refund calculation because its failure could have greater impact.
+- id: d
+  text: Test only the status label because it is used more often.
+answer:
+- c
+explanation:
+  correct: 'Test selection should consider risk, including the impact and likelihood of failures, rather than raw
+    test counts or frequency alone.
+
+    '
+  wrong:
+    a: 'Existing test volume does not show which uncovered behavior poses the greatest risk.
+
+      '
+    b: 'Random selection ignores the known difference in potential harm.
+
+      '
+    d: 'Frequency matters, but it does not outweigh the stated high financial impact automatically.
+
+      '
+sources:
+- url: https://pythoninstitute.org/pcet-exam-syllabus
+  title: PCET-30-01 Exam Syllabus
+  checked: '2026-12-13'
+  expect:
+  - Explain why software testing is critical for identifying defects and improving software quality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

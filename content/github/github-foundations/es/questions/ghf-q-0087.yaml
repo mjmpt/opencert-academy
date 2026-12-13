@@ -1,0 +1,24 @@
+id: ghf-q-0087
+exam: github-foundations
+lang: es
+scenario: Un repositorio tiene un conjunto de reglas activo de la organización que requiere confirmaciones firmadas
+  y una regla de protección de rama que requiere dos aprobaciones. El conjunto de reglas también exige una comprobación
+  de estado, y ambos controles se aplican a la rama predeterminada.
+question: ¿Cómo debe determinar un responsable de mantenimiento qué requisitos se aplican antes de fusionar?
+options:
+- id: a
+  text: Aplicar únicamente el conjunto de reglas de la organización porque tiene un alcance más amplio
+- id: b
+  text: Aplicar únicamente la protección de rama porque se dirige a la rama exacta
+- id: c
+  text: Revisar el conjunto de reglas aplicables y cumplirlas todas
+- id: d
+  text: Elegir el requisito que se haya editado más recientemente
+explanation:
+  correct: Los conjuntos de reglas pueden combinarse con la protección de ramas y los requisitos aplicables se agregan;
+    si hay versiones incompatibles de una misma regla, se aplica la versión más restrictiva.
+  wrong:
+    a: Un alcance más amplio no anula una regla de protección de rama del repositorio que también se aplica.
+    b: La segmentación exacta no convierte la protección de rama en el único control aplicable.
+    d: La combinación de conjuntos de reglas no establece una prioridad general según la última edición que elimine
+      otras reglas aplicables.

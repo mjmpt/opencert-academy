@@ -1,0 +1,44 @@
+id: cnpa-q-0045
+exam: cnpa
+objective_ids:
+- cnpa-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A GitLab project has lint and unit-test jobs in the same stage, followed by packaging in the next stage.
+question: Which behavior should the team expect?
+options:
+- id: a
+  text: The jobs in the first stage run sequentially, then packaging starts before they finish.
+- id: b
+  text: The stage names only label logs and do not affect ordering.
+- id: c
+  text: Packaging runs in parallel with the first stage unless manually approved.
+- id: d
+  text: The first-stage jobs can run in parallel, and the next stage waits for the stage to succeed.
+answer:
+- d
+explanation:
+  correct: GitLab stages sequence groups of work; jobs within a stage can execute concurrently.
+  wrong:
+    a: Jobs in the same stage can run at the same time if runners are available. Packaging waits for the earlier
+      stage.
+    b: Stage order determines when groups of jobs can run.
+    c: With default stage ordering, packaging waits for the previous stage to succeed. Manual approval is a separate
+      control.
+sources:
+- url: https://docs.gitlab.com/ci/pipelines/
+  title: CI/CD pipelines (GitLab Docs)
+  checked: '2026-12-13'
+  expect:
+  - stages run in sequence
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

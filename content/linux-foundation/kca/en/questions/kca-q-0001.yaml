@@ -1,0 +1,45 @@
+id: kca-q-0001
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A cluster administrator reviews a legacy ClusterPolicy manifest. One rule contains a resource selector
+  and a validation declaration.
+question: What role does the policy resource play in this design?
+options:
+- id: a
+  text: It combines validation and mutation into one indivisible rule action.
+- id: b
+  text: It stores the current values of every Kubernetes object selected by Kyverno.
+- id: c
+  text: It schedules a separate controller to run only after a workload starts.
+- id: d
+  text: It groups policy rules and defines whether their scope is namespaced or cluster-wide.
+answer:
+- d
+explanation:
+  correct: A Kyverno policy is a logical collection of rules. The policy kind also indicates namespaced or cluster-wide
+    scope.
+  wrong:
+    a: A rule has one action declaration. Validation and mutation are distinct actions.
+    b: Policies describe behavior. They are not an inventory or state database of all selected objects.
+    c: A policy is evaluated through Kyverno mechanisms such as admission or background processing, not by defining
+      a post-start controller schedule.
+sources:
+- url: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/overview/
+  title: ClusterPolicy Overview (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - A Kyverno ClusterPolicy contains a list of rules.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

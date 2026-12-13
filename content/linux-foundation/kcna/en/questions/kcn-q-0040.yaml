@@ -1,0 +1,47 @@
+id: kcn-q-0040
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'A Service has no ready backends. Its selector requests `app: billing` and
+  `track: stable`, while the intended ready Pods have labels `app: billing` and `track:
+  current`. What is the most direct explanation?'
+question: Which configuration should be compared or corrected?
+options:
+- id: a
+  text: The cluster DNS system cannot assign a ClusterIP to the Service
+- id: b
+  text: The Pods need a larger CPU limit before labels can be evaluated
+- id: c
+  text: The Service must be changed to NodePort to discover its backends
+- id: d
+  text: The Service selector does not match the intended Pod labels
+answer:
+- d
+explanation:
+  correct: Service selectors match Pod labels. The track value differs, so these Pods
+    are not selected by this selector.
+  wrong:
+    a: DNS resolution is not required for the controller to match selectors and publish
+      endpoint data.
+    b: Resource limits do not change a Pod label match.
+    c: NodePort changes exposure type and does not repair the selector mismatch.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+  title: Kubernetes documentation
+  expect:
+  - selector
+  - EndpointSlices
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

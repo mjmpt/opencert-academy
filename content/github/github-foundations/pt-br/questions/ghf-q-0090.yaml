@@ -1,0 +1,25 @@
+id: ghf-q-0090
+exam: github-foundations
+lang: pt-br
+scenario: Uma empresa permite que engenheiros de produto criem repositórios, mas quer impedir que criem repositórios
+  públicos. Também precisa de um processo de revisão separado para alterar a visibilidade de repositórios existentes.
+question: Qual plano de configuração atende aos dois requisitos?
+options:
+- id: a
+  text: Exigir revisões de branch e presumir que os repositórios são privados ao serem criados
+- id: b
+  text: Definir as permissões base como leitura e presumir que a criação está desativada
+- id: c
+  text: Restringir a visibilidade na criação e restringir separadamente as alterações de visibilidade
+- id: d
+  text: Designar mantenedores de equipe e presumir que a visibilidade existente está bloqueada
+explanation:
+  correct: As configurações de criação de repositórios limitam o que os integrantes podem criar, enquanto a alteração
+    da visibilidade de repositórios existentes é um controle separado.
+  wrong:
+    a: As revisões de branch regem alterações em branches protegidos, não a criação de repositórios nem alterações
+      de visibilidade.
+    b: As permissões base definem o acesso dos integrantes aos repositórios; elas não determinam a visibilidade
+      dos repositórios criados.
+    d: Os mantenedores de equipe gerenciam a associação e as configurações da equipe; essa função não bloqueia a
+      visibilidade dos repositórios.

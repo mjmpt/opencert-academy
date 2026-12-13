@@ -1,0 +1,42 @@
+id: vault-q-0104
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8b
+type: single
+difficulty_target: medium
+sources:
+- url: https://developer.hashicorp.com/vault/docs/configuration/storage/raft
+  title: Integrated storage configuration | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - all the nodes in a Vault cluster will have a replicated copy of Vault's data.
+origin: ai-draft
+lang: en
+scenario: A team wants Vault data replicated across its Vault nodes without operating a separate external database.
+question: Which backend matches that description?
+options:
+- id: a
+  text: Integrated storage using the Raft consensus algorithm.
+- id: b
+  text: A KV secrets engine mounted at `secret/`.
+- id: c
+  text: An in-memory backend that persists through server restarts.
+- id: d
+  text: Transit, which stores application ciphertext in Vault’s database.
+answer:
+- a
+explanation:
+  correct: Integrated storage is Raft-based and replicates persistent data among Vault nodes.
+  wrong:
+    b: A KV secrets engine is a mount for secret operations, not the Raft server storage backend.
+    c: An in-memory backend does not provide persistent copies across process restarts.
+    d: Transit provides cryptographic operations and does not configure server persistence.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

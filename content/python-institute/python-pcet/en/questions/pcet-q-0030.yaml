@@ -1,0 +1,44 @@
+id: pcet-q-0030
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A reminder service retries a temporary delivery failure once. The test currently uses an unrestricted
+  mock, and a misspelled method name on the mock does not fail until the production deployment.
+question: Which adjustment most directly makes the test double catch interface mistakes earlier?
+options:
+- id: a
+  text: Replace the mock with a static dictionary that stores test messages.
+- id: b
+  text: Allow the mock to create any attribute so the test remains flexible.
+- id: c
+  text: Add more chained mock attributes to mirror the production call path.
+- id: d
+  text: Configure the mock with a specification or autospec based on the real interface.
+answer:
+- d
+explanation:
+  correct: A specification or autospec constrains available attributes and can check callable signatures against
+    the real object.
+  wrong:
+    a: A dictionary may be useful for stored data, but it does not constrain the sender interface.
+    b: Unrestricted attribute creation preserves the behavior that allowed the mistake to pass.
+    c: Adding more permissive mock attributes does not detect misspellings or invalid call signatures.
+sources:
+- url: https://docs.python.org/3/library/unittest.mock.html
+  title: unittest.mock, mock object library (Python)
+  checked: '2026-12-13'
+  expect:
+  - auto-speccing creates mock objects that have the same attributes and methods as the objects they are replacing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,47 @@
+id: lfcs-q-0011
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A systemd calendar timer was inactive through a maintenance reboot and one scheduled export time elapsed.
+  The team wants a single run when the timer is activated again.
+question: Which timer setting provides that catch-up activation?
+options:
+- id: a
+  text: Set Unit=partner-export.timer in the service unit.
+- id: b
+  text: Set Persistent=true on the calendar timer.
+- id: c
+  text: Set AccuracySec=0 and remove the OnCalendar expression.
+- id: d
+  text: Set OnBootSec=0 so the service repeats all missed calendar events.
+answer:
+- b
+explanation:
+  correct: Persistent=true stores the last trigger time for a calendar timer and activates the service when re-enabled
+    if an event elapsed while it was inactive.
+  wrong:
+    a: Unit= names the service activated by a timer and belongs in the timer configuration. Pointing it at another
+      timer would not request catch-up behavior.
+    c: AccuracySec controls the scheduling window, while removing OnCalendar removes the calendar trigger that the
+      team needs.
+    d: OnBootSec is a monotonic delay after boot, not a replay mechanism for missed calendar occurrences.
+sources:
+- url: https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html
+  title: systemd.timer manual
+  checked: '2026-12-13'
+  expect:
+  - "Persistent="
+  - "triggered at least once during the time when the timer was inactive"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

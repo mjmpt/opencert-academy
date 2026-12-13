@@ -1,0 +1,76 @@
+exams:
+  - id: cilium-cca
+    vendor: Linux Foundation
+    name: "Cilium Certified Associate"
+    code: CCA
+    version: "Not stated on the current public exam page or exam-language guide"
+    target_for_content: true
+    version_notes: "Use the current Domains & Competencies outline on the Linux Foundation certification page. No version label or effective date is published there."
+    exam_languages: [en]
+    language_notes: "The Linux Foundation exam-language table checked 2026-12-13 lists CCA in English only. German, Japanese, Simplified Chinese, and Polish are not listed for CCA. No other exam language is inferred."
+    question_count: 60
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: "Not stated on the official CCA page or Multiple Choice Exams: Important Instructions"
+    aliases: [CCA, "Cilium Certified Associate"]
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, minutes, pass], note: "OCA practice estimates only. Linux Foundation's multiple-choice instructions state 60 questions and 90 minutes; the practice pass threshold of 70% is an OCA estimate and is not a vendor passing score." }
+    price_usd: 250
+    retirement: "Not stated on the official CCA page or exam-language guide"
+    level: associate
+    checked: 2026-12-13
+    notes: "The current vendor page describes this as entry-level and beginner. Online, remotely proctored, multiple-choice exam. Credential validity is two years. No prerequisites are listed; Kubernetes and basic networking knowledge are recommended. Exam purchase includes 12-month eligibility and two attempts."
+    sources:
+      - https://training.linuxfoundation.org/certification/cilium-certified-associate-cca/
+      - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
+      - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
+    domains:
+      - id: cilium-cca-architecture
+        name: "Architecture"
+        weight: "20%"
+        objectives:
+          - { id: cilium-cca-architecture-1, name: "Explain Cilium's role in Kubernetes environments" }
+          - { id: cilium-cca-architecture-2, name: "Describe Cilium architecture, components, IPAM, and datapath models" }
+      - id: cilium-cca-network-policy
+        name: "Network Policy"
+        weight: "18%"
+        objectives:
+          - { id: cilium-cca-network-policy-1, name: "Interpret Cilium network policies and their intent" }
+          - { id: cilium-cca-network-policy-2, name: "Explain identity-based network security and enforcement modes" }
+          - { id: cilium-cca-network-policy-3, name: "Interpret policy rule structure and compare Kubernetes and Cilium network policies" }
+      - id: cilium-cca-service-mesh
+        name: "Service Mesh"
+        weight: "16%"
+        objectives:
+          - { id: cilium-cca-service-mesh-1, name: "Choose Ingress or Gateway API for ingress routing" }
+          - { id: cilium-cca-service-mesh-2, name: "Explain service mesh use cases, traffic encryption, and sidecar versus sidecarless designs" }
+          - { id: cilium-cca-service-mesh-3, name: "Describe benefits of Gateway API compared with Ingress" }
+      - id: cilium-cca-network-observability
+        name: "Network Observability"
+        weight: "10%"
+        objectives:
+          - { id: cilium-cca-network-observability-1, name: "Describe Hubble observability capabilities and Layer 7 visibility" }
+          - { id: cilium-cca-network-observability-2, name: "Use Hubble CLI or UI for network observation" }
+      - id: cilium-cca-installation-configuration
+        name: "Installation and Configuration"
+        weight: "10%"
+        objectives:
+          - { id: cilium-cca-installation-configuration-1, name: "Use Cilium CLI to inspect or change configuration" }
+          - { id: cilium-cca-installation-configuration-2, name: "Install Cilium, run connectivity tests, and check status with Cilium CLI" }
+      - id: cilium-cca-cluster-mesh
+        name: "Cluster Mesh"
+        weight: "10%"
+        objectives:
+          - { id: cilium-cca-cluster-mesh-1, name: "Explain Cluster Mesh benefits for multi-cluster connectivity" }
+          - { id: cilium-cca-cluster-mesh-2, name: "Describe cross-cluster service discovery and load balancing" }
+      - id: cilium-cca-ebpf
+        name: "eBPF"
+        weight: "10%"
+        objectives:
+          - { id: cilium-cca-ebpf-1, name: "Explain eBPF's role and key benefits in Cilium" }
+          - { id: cilium-cca-ebpf-2, name: "Compare eBPF-based platforms with iptables-based platforms" }
+      - id: cilium-cca-bgp-external-networking
+        name: "BGP and External Networking"
+        weight: "6%"
+        objectives:
+          - { id: cilium-cca-bgp-external-networking-1, name: "Identify egress connectivity requirements" }
+          - { id: cilium-cca-bgp-external-networking-2, name: "Describe options for connecting Cilium-managed clusters to external networks" }

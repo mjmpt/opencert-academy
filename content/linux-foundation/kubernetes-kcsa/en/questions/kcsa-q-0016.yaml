@@ -1,0 +1,43 @@
+id: kcsa-q-0016
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A web service only reads its mounted configuration and does not call the Kubernetes API. The team wants
+  to avoid exposing an unnecessary API credential to the container.
+question: What should it configure?
+options:
+- id: a
+  text: Grant the default ServiceAccount cluster-admin access.
+- id: b
+  text: Run the container as UID 0 so it can ignore the token.
+- id: c
+  text: Disable automatic ServiceAccount token mounting for the Pod.
+- id: d
+  text: Store a long-lived API token in the container image.
+answer:
+- c
+explanation:
+  correct: Disabling automatic token mounting avoids exposing an API credential the container does not need.
+  wrong:
+    a: Cluster-admin grants excessive API access instead of removing an unnecessary credential.
+    b: Running as UID 0 does not prevent token mounting and adds unnecessary privilege.
+    d: Embedding a long-lived token exposes a credential and is unnecessary for this workload.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - Concepts for keeping your cloud-native workload secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

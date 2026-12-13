@@ -1,0 +1,44 @@
+id: gcd-q-0059
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operator asks an AI assistant to explain why an error chart rose after deployment. The assistant attributes
+  the increase to a database change, but the dashboard also shows a new application revision and a payment dependency
+  metric.
+question: What should the operator do before changing production?
+options:
+- id: a
+  text: Roll back the database because the generated explanation names it
+- id: b
+  text: Disable the error alert while the assistant investigates
+- id: c
+  text: Ask the assistant to apply the recommended change directly
+- id: d
+  text: Compare underlying metric definitions, time ranges, and correlated logs or traces
+answer:
+- d
+explanation:
+  correct: Checking the source evidence tests whether the suggested relationship matches the observed event sequence.
+  wrong:
+    a: An AI summary is a hypothesis and does not establish that the database caused the symptom.
+    b: Disabling the alert removes a response signal and provides no validation of the proposed cause.
+    c: A generated interpretation should not authorize an unreviewed production action.
+sources:
+- url: https://docs.cloud.google.com/monitoring/dashboards
+  title: Dashboards
+  checked: '2026-12-13'
+  expect:
+  - custom dashboards let you view and analyze data from different sources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

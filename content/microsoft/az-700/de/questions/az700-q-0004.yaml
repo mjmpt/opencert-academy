@@ -1,0 +1,26 @@
+id: az700-q-0004
+exam: az-700
+lang: de
+scenario: Ein Plattformdienst muss in einem Subnetz bereitgestellt werden. Die Dienst-Dokumentation
+  verlangt eine Subnetzdelegierung, und das Netzwerteam plant Kapazität für eine zukünftige
+  Skalierung.
+question: Welche zwei Maßnahmen sollte das Team ergreifen? Wählen Sie zwei aus.
+options:
+- id: a
+  text: Den Delegierungsnamespace und die Subnetzeinschränkungen des Dienstes bestätigen
+- id: b
+  text: Annehmen, dass eine Delegierung einem Service Endpoint entspricht
+- id: c
+  text: Ausreichend nicht überlappende Subnetzkapazität für das erwartete Wachstum
+    des Dienstes reservieren
+- id: d
+  text: Nicht zugehörige Netzwerkgeräte ohne Prüfung der Dienstregeln im Subnetz platzieren
+explanation:
+  correct: Delegierungs- und Dimensionierungsanforderungen sind dienstspezifisch.
+    Die Subnetzkapazität sollte das erwartete Wachstum berücksichtigen.
+  wrong:
+    b: Delegierung und Service Endpoints sind unterschiedliche Netzwerkmechanismen
+      mit verschiedenen Zwecken.
+    d: Für delegierte Subnetze können dienstspezifische Einschränkungen bei der Platzierung
+      gelten. Eine gemeinsame Nutzung muss anhand der Dienst-Dokumentation bestätigt
+      werden.

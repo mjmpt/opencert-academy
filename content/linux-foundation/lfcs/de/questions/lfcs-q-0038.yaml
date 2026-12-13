@@ -1,0 +1,24 @@
+id: lfcs-q-0038
+exam: lfcs
+lang: de
+scenario: Eine öffentliche Verbindung trifft für TCP 8443 bei `wan0` ein. Die Anwendung lauscht auf einem separaten
+  Server unter `10.24.8.40:8443`, und das Linux-Gateway leitet zwischen Uplink und LAN weiter.
+question: Welche NAT-Aktion sollte das Paketziel vor der Routenentscheidung auf den LAN-Server ändern?
+options:
+- id: a
+  text: Wenden Sie `masquerade` in postrouting an, damit das Gateway den Server als Ziel auswählt.
+- id: b
+  text: Wenden Sie `redirect` in prerouting an, damit das Paket die lokale Anwendung des Gateways erreicht.
+- id: c
+  text: Fügen Sie in der input-Chain eine Filterregel `accept` für den TCP-Zielport 8443 hinzu.
+- id: d
+  text: Wenden Sie `dnat` in einer NAT-prerouting-Chain an, um `10.24.8.40:8443`.
+explanation:
+  correct: DNAT ändert das Ziel vor der Routenauswahl und leitet die Verbindung so an den separat gehosteten LAN-Dienst
+    weiter.
+  wrong:
+    a: Masquerade ändert eine Quelladresse beim Verlassen des Netzwerks, nicht das Ziel des eingehenden Pakets.
+    b: Redirect sendet ein Paket an einen lokalen Dienst auf dem Gateway, während diese Anwendung auf einem anderen
+      Host läuft.
+    c: Die input-Chain verarbeitet Verkehr, der an das Gateway selbst zugestellt wird. Ein accept-Urteil übersetzt
+      kein Ziel.

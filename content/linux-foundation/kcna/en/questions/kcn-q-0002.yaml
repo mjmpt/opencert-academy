@@ -1,0 +1,46 @@
+id: kcn-q-0002
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Service has no endpoints after a team renamed a Pod template label. The Deployment rollout is Ready.
+  What should the operator inspect first?
+question: What should the operator compare to restore Service endpoint selection?
+options:
+- id: a
+  text: The Deployment replica count and the API server process list.
+- id: b
+  text: The ConfigMap data keys mounted by the application.
+- id: c
+  text: The kubelet version on every node in the cluster.
+- id: d
+  text: The Service selector and labels on the Ready Pods.
+answer:
+- d
+explanation:
+  correct: Service selection depends on Pod labels matching its selector. A Ready Deployment can still have no Pods
+    selected by this Service.
+  wrong:
+    a: Replica count does not explain a selector mismatch, and an API server process list is not the first relevant
+      evidence.
+    b: ConfigMap keys may affect application behavior, but they do not create Service endpoint membership.
+    c: A cluster-wide kubelet version audit is unrelated to the direct label relationship unless other evidence
+      points to node incompatibility.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Working with Kubernetes Objects
+  checked: '2026-12-12'
+  expect:
+  - labels
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

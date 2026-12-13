@@ -1,0 +1,20 @@
+id: ica-q-0064
+exam: istio-ica
+lang: ja
+scenario: VirtualService は Kubernetes によって受け付けられましたが、影響を受けた Envoy のルートテーブルに新しい URI プレフィックスがありません。
+question: 次に行う最善の手順は何ですか？
+options:
+- id: a
+  text: Envoy の生成済みルート設定を直接編集して、欠落しているプレフィックスを追加します。
+- id: b
+  text: HTTP ルートの欠落は証明書の配信が無効であることを示すため、サービス証明書をローテーションします。
+- id: c
+  text: VirtualService の host と gateway の参照を調べ、影響を受けたプロキシのルート設定を正常なピアと比較します。
+- id: d
+  text: 受け付けられたリソースは Istio による解析の対象にならないため、すべての DestinationRule を削除します。
+explanation:
+  correct: Envoy にルートがない場合は、まず元のルートのスコープと参照先を確認し、次に実行時の状態を比較します。
+  wrong:
+    a: 生成された Envoy の状態は、直接編集するのではなく、元となる Istio リソースを修正して変更します。
+    b: ルートがないことは、TLS 証明書が無効である証拠にはなりません。
+    d: DestinationRule は宛先ポリシーに影響しますが、すべて削除しても無関係なうえ、サービスに支障をきたします。

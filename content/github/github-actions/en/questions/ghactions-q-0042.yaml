@@ -1,0 +1,49 @@
+id: ghactions-q-0042
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A change updates a shared `&build_defaults` anchor. Four job mappings reuse that anchored mapping through
+  YAML aliases.
+question: What should the reviewer do to assess the change's likely scope?
+options:
+- id: a
+  text: Inspect only the first job because YAML anchors apply once.
+- id: b
+  text: Check only whether the edited YAML parses, then approve automatically.
+- id: c
+  text: Treat the anchor as a separate reusable workflow with its own run history.
+- id: d
+  text: Search all references and expand the effective mapping for each affected job.
+answer:
+- d
+explanation:
+  correct: Each alias that references the changed anchor reuses the updated mapping. Inspect every affected job
+    to confirm the shared values are appropriate wherever they are reused.
+  wrong:
+    a: An anchor can be referenced from multiple places in the YAML document, so one definition can influence several
+      jobs.
+    b: Parsing can catch syntax errors, but it does not show the operational blast radius or whether effective job
+      settings are appropriate.
+    c: An anchor is YAML structure inside the workflow document. A reusable workflow is a separate workflow file
+      that is invoked by another workflow.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - YAML anchors and aliases
+  - Find information about avoiding duplication when creating a workflow by reusing existing workflows and using
+    YAML anchors and aliases
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: vault-q-0073
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5e
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A broker reads a generated secret and uses response wrapping to hand it to a worker through
+  a queue. Queue messages are visible to operators.
+question: Which value should the broker put in the message?
+options:
+- id: a
+  text: The wrapping token, handled as a sensitive bearer credential.
+- id: b
+  text: The generated password in clear text.
+- id: c
+  text: The Transit key name and raw key material.
+- id: d
+  text: A Vault root token for the worker to use once.
+answer:
+- a
+explanation:
+  correct: A wrapping token is the handoff value. Anyone possessing it may attempt to unwrap, so protect
+    the queue and token.
+  wrong:
+    b: Putting the secret itself in a logged message defeats the protected handoff.
+    c: Response wrapping does not involve distributing Transit key material.
+    d: A root token is excessive authority and is not the response-wrapping handoff mechanism.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/response-wrapping
+  title: Response Wrapping | Vault
+  checked: '2026-12-12'
+  expect:
+  - response wrapping
+  - wrapping token
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

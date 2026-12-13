@@ -1,0 +1,46 @@
+id: kcn-q-0067
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A project’s public documentation describes an API, but the team has not tested its current deployment
+  version. The system will be a critical telemetry dependency. Which evidence provides the strongest basis to approve
+  adoption?
+question: What should the architecture review require?
+options:
+- id: a
+  text: A dated review of releases and security handling, plus a representative compatibility and failure test.
+- id: b
+  text: A screenshot of the project in a landscape category and a recent conference talk.
+- id: c
+  text: A statement that all cloud native projects are designed for portable operation.
+- id: d
+  text: A list of the project’s dependencies without examining maintenance ownership.
+answer:
+- a
+explanation:
+  correct: A dated maintenance and security review combined with tests of the required integration and failure behavior
+    directly addresses the operational dependency.
+  wrong:
+    b: Discovery and community visibility do not prove required operational behavior.
+    c: A general architectural goal does not prove this deployment is portable or reliable.
+    d: Dependency inventory helps, but maintenance ownership and runtime behavior are also essential.
+sources:
+- url: https://www.cncf.io/projects/
+  title: Graduated and Incubating Projects | CNCF
+  expect:
+  - Graduated Projects considered stable, widely adopted, and production ready
+  - Incubating Projects used successfully in production
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

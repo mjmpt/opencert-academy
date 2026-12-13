@@ -1,0 +1,25 @@
+id: az700-q-0003
+exam: az-700
+lang: de
+scenario: Ein Partner akzeptiert eingehende Verbindungen ausschließlich von einer dokumentierten Gruppe öffentlicher
+  Unternehmensadressen. Der Azure-Dienst verwendet in einer Region sechs statische Standard-Public-IP-Ressourcen.
+question: Welcher Entwurf erfüllt die Anforderung nach einem bekannten zusammenhängenden Adressbereich am besten?
+options:
+- id: a
+  text: Sechs dynamische Basic-Public-IP-Adressen in verschiedenen Regionen erstellen
+- id: b
+  text: Private IP-Adressen aus einem delegierten Anwendungs-Subnetz zuweisen
+- id: c
+  text: Eine Public IP erstellen und für alle sechs Endpunkte wiederverwenden
+- id: d
+  text: Ein Standard-Public-IP-Präfix mit passender Größe für die benötigten Adressen erstellen und daraus statische
+    IP-Adressen zuweisen
+explanation:
+  correct: Ein Public-IP-Präfix reserviert einen zusammenhängenden Bereich, aus dem statische Standard-Public-IP-Ressourcen
+    erstellt werden können, sofern Ressourcen und Region kompatibel sind.
+  wrong:
+    a: Dynamische Basic-Adressen bieten nicht den angeforderten Entwurf mit statischen Standardadressen aus einem
+      Präfix.
+    b: Private Subnetzadressen sind keine öffentlich routbaren Adressen für eine Internet-Zulassungsliste.
+    c: Eine Adresse kann nicht als sechs unabhängige Public-IP-Ressourcen dienen, es sei denn, die Dienstarchitektur
+      unterstützt ausdrücklich ein gemeinsames Frontend. Das ist hier nicht angegeben.

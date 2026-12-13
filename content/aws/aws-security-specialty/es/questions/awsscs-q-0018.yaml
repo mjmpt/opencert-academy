@@ -1,0 +1,28 @@
+id: awsscs-q-0018
+exam: aws-security-specialty
+lang: es
+scenario: Un comandante del incidente aprobó aislar una carga de trabajo de EC2 sospechosa. El equipo de seguridad quiere
+  un flujo de trabajo repetible de Systems Manager Automation.
+question: ¿Qué diseño limita más directamente los cambios no deseados?
+options:
+- id: a
+  text: Aceptar un ID de instancia, verificar sus etiquetas de cuenta y entorno, registrar los controles actuales, solicitar
+    aprobación y, luego, aplicar y confirmar el control de cuarentena.
+- id: b
+  text: Permitir que el analista que inicia el proceso pase cualquier operación de la API como parámetro para que el manual
+    de procedimientos pueda gestionar casos futuros.
+- id: c
+  text: Otorgar acceso de administrador al rol de servicio del manual de procedimientos para que ningún error de autorización
+    de la API interrumpa la contención.
+- id: d
+  text: Terminar la instancia de inmediato y confiar en una revisión posterior de los registros para determinar si era necesario
+    aislarla.
+explanation:
+  correct: La validación del objetivo, el comportamiento acotado, la aprobación y la verificación posterior a la acción limitan
+    tanto el alcance del impacto como los informes falsos de éxito.
+  wrong:
+    b: Las operaciones arbitrarias convierten un flujo de trabajo controlado en una interfaz de ejecución de propósito general
+      con efectos impredecibles.
+    c: El acceso de administrador excede las necesidades de las acciones del manual de procedimientos y aumenta el impacto
+      de los errores o el uso indebido.
+    d: La terminación es destructiva y puede eliminar contexto de investigación. El plan requiere un aislamiento aprobado.

@@ -1,0 +1,44 @@
+id: ghadmin-q-0001
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A contractor must keep a personal GitHub profile for public work while the company requires IdP authentication
+  for private organization resources.
+question: Which model best fits?
+options:
+- id: a
+  text: Require SAML SSO for the organization while the contractor continues using their personal GitHub account.
+- id: b
+  text: Create an Enterprise Managed User and allow it to collaborate publicly.
+- id: c
+  text: Use SCIM provisioning alone to link the contractor’s personal account to the organization.
+- id: d
+  text: Create an organization team and treat team membership as the user authentication method.
+answer:
+- a
+explanation:
+  correct: SAML links the personal account to an external identity for organization access while preserving the
+    personal GitHub account.
+  wrong:
+    b: EMU managed accounts cannot collaborate outside the enterprise, so this conflicts with the public-work requirement.
+    c: SCIM is provisioning and lifecycle exchange, not a way to turn a personal account into an EMU identity.
+    d: Teams grant organization or repository access; they do not authenticate the user.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users
+  title: About Enterprise Managed Users (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Managed user accounts cannot create public content or collaborate outside your enterprise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

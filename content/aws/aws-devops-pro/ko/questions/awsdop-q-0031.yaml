@@ -1,0 +1,20 @@
+id: awsdop-q-0031
+exam: aws-devops-pro
+lang: ko
+scenario: 중앙 팀은 관리형 랜딩 존에 새 AWS 계정을 표준화된 방식으로 생성하고 등록해야 합니다.
+question: 어떤 Control Tower 기능을 사용해야 합니까?
+options:
+- id: a
+  text: CloudFormation 드리프트 감지
+- id: b
+  text: SCP 문
+- id: c
+  text: Account Factory
+- id: d
+  text: 교차 계정 리소스 정책
+explanation:
+  correct: Account Factory는 Control Tower 내에서 구성 가능한 표준화된 계정 프로비저닝 워크플로를 제공합니다.
+  wrong:
+    a: 드리프트 감지는 배포된 리소스와 템플릿을 비교합니다. 계정을 프로비저닝하거나 등록하지는 않습니다.
+    b: SCP는 권한 경계를 설정하며 AWS 계정을 생성할 수 없습니다.
+    d: 리소스 정책은 리소스에 대한 액세스를 제어하며 계정 프로비저닝을 제어하지는 않습니다.

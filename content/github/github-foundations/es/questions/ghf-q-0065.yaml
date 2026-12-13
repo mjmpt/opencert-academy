@@ -1,0 +1,23 @@
+id: ghf-q-0065
+exam: github-foundations
+lang: es
+scenario: Un equipo de entrega quiere que en su reunión diaria se muestre cuántos elementos hay en Backlog, Ready,
+  In progress y Review. Los miembros deben conversar sobre los cuellos de botella por etapa.
+question: ¿Qué vista debe configurar la persona responsable del proyecto?
+options:
+- id: a
+  text: Una tabla ordenada alfabéticamente por título
+- id: b
+  text: Una hoja de ruta agrupada por fecha prevista
+- id: c
+  text: Un tablero agrupado por el campo Status
+- id: d
+  text: Un gráfico filtrado para mostrar solicitudes de incorporación de cambios cerradas
+explanation:
+  correct: Un tablero organiza los elementos en columnas, y agruparlos por Status permite ver las etapas del flujo
+    de trabajo y las acumulaciones.
+  wrong:
+    a: Ordenar los títulos en una tabla no organiza el trabajo en etapas del flujo de trabajo.
+    b: Una hoja de ruta organiza la planificación según las fechas, en lugar del flujo actual por las etapas.
+    d: Un gráfico de solicitudes de incorporación de cambios cerradas omite el trabajo activo y no muestra la distribución
+      solicitada por etapa.

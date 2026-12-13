@@ -1,0 +1,47 @@
+id: ica-q-0032
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A billing service has three endpoints. A DestinationRule uses outlier detection to eject endpoints after
+  repeated 5xx responses, and the dashboard shows one endpoint ejected. The remaining two endpoints are now near
+  capacity.
+question: Which operational interpretation is most accurate?
+options:
+- id: a
+  text: Ejection repairs the failing application instance before traffic resumes
+- id: b
+  text: Ejection removes the endpoint from the pool only until its health check succeeds, then restores it automatically
+- id: c
+  text: Ejection removes the endpoint from the load balancing pool, which can increase load on remaining endpoints
+- id: d
+  text: Ejection pauses all traffic to the service until an operator deletes the DestinationRule
+answer:
+- c
+explanation:
+  correct: Outlier detection evicts unhealthy hosts from the load balancing pool. Fewer eligible endpoints can leave
+    more traffic for the remaining hosts, so capacity must be monitored.
+  wrong:
+    a: DestinationRule changes proxy traffic behavior; it does not repair application code or guarantee that the
+      host becomes healthy.
+    b: Outlier detection does not define a health-check recovery action or guarantee when an ejected host returns
+      to the pool.
+    d: A DestinationRule does not pause every request or require an operator to delete it when an endpoint is ejected.
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/destination-rule/
+  title: DestinationRule reference (Istio)
+  checked: '2026-12-13'
+  expect:
+  - Settings controlling eviction of unhealthy hosts from the load balancing pool
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

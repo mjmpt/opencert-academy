@@ -1,0 +1,48 @@
+id: tfadv-q-0030
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A child module returns a database endpoint and a map of private subnet IDs. The pipeline should consume
+  stable named fields, and the module should detect a mismatch between the returned expression and its documented
+  contract.
+question: Which output declaration best meets those requirements?
+options:
+- id: a
+  text: Return the complete provider resource as an untyped output so callers can inspect every attribute.
+- id: b
+  text: Declare an object type with endpoint and subnet_ids attributes, then set value to the corresponding expressions.
+- id: c
+  text: Put both values in a tuple and require callers to remember which numeric position is the endpoint.
+- id: d
+  text: Mark the output sensitive, which validates its structure and prevents state storage.
+answer:
+- b
+explanation:
+  correct: An object type defines named fields and their expected types. Terraform can check the output value against
+    that contract, and callers can refer to fields by name.
+  wrong:
+    a: Returning the whole resource couples callers to provider details, and an untyped output does not state the
+      intended structure.
+    c: A tuple uses positional meanings that are harder to read and extend than named fields for this record.
+    d: Sensitive changes display behavior. It does not define the output type or prevent ordinary output values
+      from being stored in state.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/block/output
+  title: Output block reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - The type argument in an output block constrains the type of value that you can assign to that output.
+  - The value of an output block is similar to a return value in other programming languages.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

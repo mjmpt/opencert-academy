@@ -1,0 +1,46 @@
+id: lpidev-q-0049
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A duty engineer has three kubeconfig contexts with similar names.
+question: Before reading a checkout Deployment, which check most directly reveals the context currently selected
+  by kubectl?
+options:
+- id: a
+  text: kubectl get contexts -n checkout
+- id: b
+  text: kubectl auth can-i get deployments -n checkout
+- id: c
+  text: kubectl cluster-info dump
+- id: d
+  text: kubectl config current-context
+answer:
+- d
+explanation:
+  correct: The current-context command reports the active local context name. The engineer should still verify its
+    cluster endpoint because a context name alone does not establish environment identity.
+  wrong:
+    a: There is no `get contexts` resource operation. Contexts are client configuration, not API objects in the
+      checkout namespace.
+    b: This checks authorization for a particular request, not which context is selected.
+    c: This reports cluster information and may contact the API, but it does not directly print the selected local
+      context name.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - current-context
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

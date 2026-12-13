@@ -1,0 +1,20 @@
+id: awsdeng-q-0087
+exam: aws-data-engineer
+lang: ko
+scenario: 감사 담당자가 BI 도구에서 제출한 문을 포함해 클러스터에서 실행된 모든 SQL 문을 요청합니다.
+question: Query Editor v2 기록만으로 충분합니까?
+options:
+- id: a
+  text: 예, 모든 클라이언트의 쿼리 기록을 자동으로 가져옵니다
+- id: b
+  text: 아니요, Query Editor v2를 통해 실행된 쿼리만 표시하며 모든 클라이언트의 쿼리는 표시하지 않습니다
+- id: c
+  text: 아니요, Query Editor v2는 쿼리 기록을 저장하지 않기 때문입니다
+- id: d
+  text: 예, Limit 100을 비활성화하면 됩니다
+explanation:
+  correct: 문서에 명시된 기록 범위는 Query Editor v2를 사용해 실행한 쿼리입니다.
+  wrong:
+    a: 편집기는 모든 클라이언트에서 기록을 가져온다고 명시하지 않습니다.
+    c: Query Editor v2는 자체 편집기 및 노트북 탭의 쿼리 기록을 제공합니다.
+    d: 결과 제한은 기록 범위를 변경하지 않습니다.

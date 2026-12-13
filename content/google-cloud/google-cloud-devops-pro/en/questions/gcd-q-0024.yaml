@@ -1,0 +1,45 @@
+id: gcd-q-0024
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A trigger-launched build has unexpected access to resources. Its build configuration names a restricted
+  service account, but the trigger itself specifies another identity.
+question: Which identity should the administrator investigate for this build?
+options:
+- id: a
+  text: The developer who last edited the build configuration
+- id: b
+  text: The source repository's default branch owner
+- id: c
+  text: The Cloud Build trigger's configured service account
+- id: d
+  text: The Artifact Registry repository's creator
+answer:
+- c
+explanation:
+  correct: Trigger-executed builds use the service account specified on the trigger; a service account in the build
+    configuration is ignored for this execution.
+  wrong:
+    a: The editor of the configuration is not necessarily the runtime identity.
+    b: Branch ownership does not set the build runtime identity.
+    d: Repository ownership does not determine the identity used to run a build.
+sources:
+- url: https://docs.cloud.google.com/build/docs/automating-builds/create-manage-triggers
+  title: Create and manage build triggers
+  checked: '2026-12-13'
+  expect:
+  - Only the service account specified
+  - ignored during build execution
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

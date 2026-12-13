@@ -1,0 +1,45 @@
+id: cgoa-q-0012
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The controller reports that the new service endpoint was applied, and the workload is ready. A business
+  probe still fails because a network policy blocks traffic to the dependency.
+question: Which conclusion best fits the evidence?
+options:
+- id: a
+  text: The Git source has not been pulled because the business probe failed.
+- id: b
+  text: The controller should be suspended until the probe passes.
+- id: c
+  text: Configuration reconciliation succeeded, while service behavior remains unhealthy due to a separate dependency
+    path.
+- id: d
+  text: The desired endpoint was rejected by the workload readiness check.
+answer:
+- c
+explanation:
+  correct: Applied configuration and workload readiness are positive evidence for those stages, but the blocked
+    dependency means service-level behavior is still failing.
+  wrong:
+    a: The controller reports the change applied, so source retrieval is not the indicated failure.
+    b: Suspending reconciliation does not repair the network policy and can prevent later desired changes.
+    d: The endpoint was applied and the workload is ready according to the scenario.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Automated Sync Policy | Argo CD
+  checked: '2026-12-13'
+  expect:
+  - automated sync
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

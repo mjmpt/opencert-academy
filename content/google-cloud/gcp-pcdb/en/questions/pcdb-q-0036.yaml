@@ -1,0 +1,43 @@
+id: pcdb-q-0036
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer reports slow checkout requests. Median latency is steady, but the 99th percentile rises after
+  a release. The database team needs an aggregate view of the affected query groups.
+question: Which Google Cloud tool should the team use first to inspect query-level performance and application attribution?
+options:
+- id: a
+  text: Bigtable Key Visualizer
+- id: b
+  text: Cloud SQL backup management
+- id: c
+  text: Cloud Billing reports
+- id: d
+  text: Cloud SQL Query Insights
+answer:
+- d
+explanation:
+  correct: Query Insights provides query performance diagnostics and can connect query activity to application context.
+  wrong:
+    a: Key Visualizer is a Bigtable access-pattern tool, not the query diagnostic view for a Cloud SQL database.
+    b: Backup management supports protection and restore workflows, but it does not rank slow query activity.
+    c: Billing reports help analyze spend and do not provide query execution diagnostics for this incident.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/using-query-insights
+  title: Use Query Insights to improve query performance
+  checked: '2026-12-13'
+  expect:
+  - detect, diagnose, and prevent query performance problems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

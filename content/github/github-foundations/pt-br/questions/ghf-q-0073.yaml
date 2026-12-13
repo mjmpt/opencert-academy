@@ -1,0 +1,21 @@
+id: ghf-q-0073
+exam: github-foundations
+lang: pt-br
+scenario: Um líder de projeto quer ver se o trabalho concluído e o trabalho restante mudaram durante o último ciclo
+  de lançamento.
+question: Qual gráfico o líder deve usar?
+options:
+- id: a
+  text: Um gráfico histórico de queima ascendente ao longo do tempo
+- id: b
+  text: Um gráfico atual agrupado por responsável
+- id: c
+  text: Um gráfico atual filtrado para um único rótulo
+- id: d
+  text: Um gráfico atual agrupado por repositório
+explanation:
+  correct: Um gráfico histórico de queima ascendente mostra o trabalho concluído e o restante ao longo do tempo.
+  wrong:
+    b: Gráficos atuais mostram campos presentes, não mudanças anteriores.
+    c: Um filtro de rótulo restringe os itens atuais e não mostra uma tendência.
+    d: O agrupamento por repositório não mostra o progresso ao longo do tempo.

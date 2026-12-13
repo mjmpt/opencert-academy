@@ -1,0 +1,20 @@
+id: psmi-q-0021
+exam: psm-i
+lang: zh-hans
+scenario: Scrum 团队无法访问所需的测试环境，因为另一个部门尚未批准账户。
+question: 哪项 Scrum Master 服务与此最相关？
+options:
+- id: a
+  text: 围绕这一阻碍重新排序产品待办列表
+- id: b
+  text: 指派一名开发人员绕过审批
+- id: c
+  text: 代表团队取消 Sprint
+- id: d
+  text: 帮助促成障碍的消除
+explanation:
+  correct: Scrum Master 通过帮助促成障碍的消除来服务团队，例如解决访问审批受阻的问题。
+  wrong:
+    a: 重新排序产品待办列表无法解除团队无法访问测试环境的阻碍。
+    b: 绕过审批并非 Scrum Master 提供的服务，还可能违反必要的控制要求。
+    c: Scrum Master 不会取消 Sprint；只有产品负责人可以取消 Sprint。

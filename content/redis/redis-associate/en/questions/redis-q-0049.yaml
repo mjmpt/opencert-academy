@@ -1,0 +1,43 @@
+id: redis-q-0049
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A production operator needs to inventory keys matching `checkout:abandoned:*` without pausing application
+  traffic.
+question: Which Redis command is designed for incremental keyspace iteration?
+options:
+- id: a
+  text: KEYS checkout:abandoned:*
+- id: b
+  text: SCAN with a cursor and MATCH pattern
+- id: c
+  text: FLUSHDB with a matching prefix
+- id: d
+  text: TYPE checkout:abandoned:*
+answer:
+- b
+explanation:
+  correct: SCAN returns keys incrementally using a cursor. MATCH filters returned names while the iteration proceeds.
+  wrong:
+    a: KEYS returns all matching keys in one operation and is not the appropriate broad production inventory method.
+    c: FLUSHDB removes the selected database contents. It does not filter or audit a prefix.
+    d: TYPE checks the type of one key name, not a pattern or an inventory.
+sources:
+- url: https://redis.io/docs/latest/commands/scan/
+  title: SCAN command reference
+  checked: '2026-12-13'
+  expect:
+  - Iterates over the key names in the database.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

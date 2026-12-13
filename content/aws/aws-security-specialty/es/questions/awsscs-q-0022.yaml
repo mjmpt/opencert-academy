@@ -1,0 +1,27 @@
+id: awsscs-q-0022
+exam: aws-security-specialty
+lang: es
+scenario: Un equipo de respuesta cambia los grupos de seguridad de una instancia EC2 por un grupo de seguridad restrictivo
+  de aislamiento. Una conexión sospechosa establecida antes del cambio continúa intercambiando datos.
+question: ¿Qué deben tener en cuenta quienes responden al incidente sobre este resultado?
+options:
+- id: a
+  text: Las conexiones con seguimiento pueden permanecer activas, así que evalúe un control de lista de control
+    de acceso de red con alcance limitado para el flujo sospechoso.
+- id: b
+  text: El cambio del grupo de seguridad falló, por lo que debe repetirse en todas las cuentas.
+- id: c
+  text: La instancia es segura porque el grupo de seguridad de reemplazo bloquea las conexiones futuras.
+- id: d
+  text: Los grupos de seguridad no pueden aislar una instancia a menos que primero se detenga.
+explanation:
+  correct: El cambio de los grupos de seguridad bloquea el tráfico futuro, pero no termina las conexiones existentes
+    con seguimiento. AWS señala las listas de control de acceso de red como una forma adicional de bloquear conexiones
+    sospechosas existentes, teniendo en cuenta el impacto en toda la subred.
+  wrong:
+    b: Un flujo activo con seguimiento no demuestra que haya fallado la asociación del grupo. Repetir los cambios
+      en todas las cuentas ampliaría el impacto sin pruebas que lo justifiquen.
+    c: Una conexión que sigue activa significa que la contención de ese flujo está incompleta; el equipo de respuesta
+      debe evaluarla y bloquearla si es necesario.
+    d: Los grupos de seguridad se pueden cambiar mientras una instancia está en ejecución. Detenerla es una opción
+      de respuesta aparte y más disruptiva.

@@ -1,0 +1,44 @@
+id: kcsa-q-0052
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A software team moves an API into a namespace using the Baseline Pod Security profile. Its manifest mounts
+  `/var/log` from the worker using hostPath.
+question: What change is required to meet the Baseline profile?
+options:
+- id: a
+  text: Change the Pod's service account to the namespace default.
+- id: b
+  text: Add a node selector so the Pod always uses the same worker.
+- id: c
+  text: Replace the hostPath with an approved claim or another permitted volume source.
+- id: d
+  text: Set the hostPath mount to read-only and keep the node path.
+answer:
+- c
+explanation:
+  correct: Baseline forbids hostPath volumes. A read-only hostPath is still a hostPath volume.
+  wrong:
+    a: A service account choice does not make the volume type conform to Baseline.
+    b: Pinning the Pod to a node does not change the hostPath security rule.
+    d: Read-only access reduces writes but does not remove the forbidden hostPath field.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards
+  checked: '2026-12-13'
+  expect:
+  - HostPath Volumes
+  - HostPath volumes must be forbidden
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

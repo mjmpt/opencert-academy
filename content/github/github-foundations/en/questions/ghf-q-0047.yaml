@@ -1,0 +1,42 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0047
+objective_ids:
+- ghf-3.4
+type: single
+difficulty_target: medium
+scenario: An engineer creates a secret Gist containing a sanitized reproduction and sends its URL to a vendor contact.
+question: What access assumption should the engineer make about that Gist?
+answer:
+- c
+options:
+- id: a
+  text: Only repository collaborators can view it.
+- id: b
+  text: It is visible only after a pull request is merged.
+- id: c
+  text: Anyone who receives the URL can view it.
+- id: d
+  text: It requires a GitHub Pages deployment to open.
+explanation:
+  correct: A secret Gist is unlisted, but people who know its URL can view it.
+  wrong:
+    a: A Gist URL is not limited to repository collaborators.
+    b: Gists are separate from pull request merge state.
+    d: Gists do not depend on Pages deployment.
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists
+  title: Creating gists
+  checked: '2026-12-13'
+  expect:
+  - Gists can be public or secret

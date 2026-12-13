@@ -1,0 +1,46 @@
+id: pcdb-q-0039
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Spanner operator can use the database but receives a permission error
+  when opening project quota details. No quota-exceeded response has occurred.
+question: Which permission should the operator check for viewing quota information?
+options:
+- id: a
+  text: serviceusage.quotas.update
+- id: b
+  text: serviceusage.services.enable
+- id: c
+  text: spanner.databases.update
+- id: d
+  text: serviceusage.quotas.get
+answer:
+- d
+explanation:
+  correct: Spanner documentation identifies serviceusage.quotas.get as the permission
+    needed to view quotas.
+  wrong:
+    a: The update permission is associated with changing quotas and is not the documented
+      view permission.
+    b: Enabling APIs changes service availability and does not grant quota visibility.
+    c: Database update access controls a different resource operation and does not
+      provide project quota lookup.
+sources:
+- url: https://docs.cloud.google.com/spanner/quotas
+  title: Quotas & limits (Spanner)
+  checked: '2026-12-13'
+  expect:
+  - To change your quotas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

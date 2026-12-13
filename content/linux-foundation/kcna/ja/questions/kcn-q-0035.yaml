@@ -1,0 +1,20 @@
+id: kcn-q-0035
+exam: kcna
+lang: ja
+scenario: API クライアントは report-settings という名前の ConfigMap だけを読み取る必要があります。この要件を最も直接的に表すルールはどれですか？
+question: 最も限定的で適切な RBAC ルールはどれですか？
+options:
+- id: a
+  text: core API グループのすべてのリソースに対する get
+- id: b
+  text: クラスタ全体のすべての ConfigMap に対する list と watch
+- id: c
+  text: configmaps に対する get。resourceNames を report-settings に設定する
+- id: d
+  text: 名前空間内の ConfigMap に対する create と update
+explanation:
+  correct: このルールでは、リソースを configmaps、動詞を get、名前を report-settings に限定できます。
+  wrong:
+    a: ワイルドカードのリソース指定には無関係な種類も含まれ、必要な範囲より広くなります。
+    b: クラスタ全体の list と watch は該当するすべてのオブジェクトを公開するため、単一オブジェクトの要件を超えます。
+    d: 書き込み動詞は、ワークロードに不要な変更権限を許可します。

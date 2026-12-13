@@ -1,0 +1,44 @@
+id: az700-q-0031
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Team schlägt vor, einen Hub im selben Adressbereich wie ein verbundenes Zweigstellennetzwerk einzurichten,
+  weil der Hub von Microsoft verwaltet wird.
+question: Wie sollte darauf beim Entwurf reagiert werden?
+options:
+- id: a
+  text: Ein eindeutiges Hubpräfix reservieren und mit den Bereichen verbundener Netzwerke abgleichen
+- id: b
+  text: Überlappungen zulassen, weil der Hubrouter Zweigstellenadressen übersetzt
+- id: c
+  text: Die Basic-SKU verwenden, weil sie überlappende Adressen akzeptiert
+- id: d
+  text: ExpressRoute Direct aktivieren, um die Adressierungsbeschränkung aufzuheben
+answer:
+- a
+explanation:
+  correct: Ein Präfix reservieren, das in den IPAM-Zuweisungen nicht vorkommt, damit die Routen des Hubs und der
+    Zweigstelle eindeutig bleiben.
+  wrong:
+    b: Virtual WAN macht überlappende Adressräume nicht automatisch durch Übersetzung eindeutig routbar.
+    c: Die Basic-SKU löst keine Adressüberschneidungen.
+    d: ExpressRoute Direct hat nichts mit der Adressplanung des Hubs zu tun.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-site-to-site-portal
+  title: Microsoft Learn documentation
+  checked: '2026-12-12'
+  expect:
+  - use Virtual WAN to connect to your resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

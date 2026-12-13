@@ -1,0 +1,45 @@
+id: dbde-q-0019
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The finance team needs a notebook to read an external PostgreSQL table. Reviewers must control access
+  to the stored database credential, and notebooks should not contain its URL or password.
+question: Which design best meets these requirements?
+options:
+- id: a
+  text: Store the password in a notebook widget and grant notebook access to analysts.
+- id: b
+  text: Create a Unity Catalog JDBC connection and grant the job principal permission to use it.
+- id: c
+  text: Put the JDBC URL and password in a cluster Spark configuration shared by all users.
+- id: d
+  text: Use a Databricks ODBC DSN on the notebook driver and commit its credentials.
+answer:
+- b
+explanation:
+  correct: A Unity Catalog JDBC connection is a securable object that holds connection details and credentials,
+    so access can be governed separately from notebook code.
+  wrong:
+    a: A widget is still notebook input and can expose a credential to users who can run or inspect the notebook.
+    c: A shared cluster configuration can expose secrets to a broader audience and does not provide the connection
+      object governance described here.
+    d: An ODBC DSN is a client configuration pattern, not the governed notebook-to-source JDBC connection requested.
+sources:
+- url: https://docs.databricks.com/aws/en/connect/jdbc-connection
+  title: JDBC connection (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - A JDBC connection is a securable object in Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

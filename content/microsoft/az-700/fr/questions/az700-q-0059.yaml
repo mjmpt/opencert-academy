@@ -1,0 +1,28 @@
+id: az700-q-0059
+exam: az-700
+lang: fr
+scenario: Une application publique utilise Front Door à l’échelle mondiale et une
+  origine Application Gateway régionale. L’origine dispose également d’un écouteur
+  public direct.
+question: Quelle modification réduit le mieux le risque de contournement du WAF ?
+options:
+- id: a
+  text: Utiliser uniquement le WAF Front Door et laisser l’origine accessible publiquement
+- id: b
+  text: Appliquer la stratégie WAF requise à la passerelle et restreindre les accès
+    directs non prévus à l’origine
+- id: c
+  text: Laisser définitivement les deux stratégies WAF en mode Détection
+- id: d
+  text: Ajouter une règle NAT à la stratégie WAF
+explanation:
+  correct: Protégez le point d’application de la passerelle lorsque cela est nécessaire
+    et empêchez les clients de contourner le chemin prévu en accédant directement
+    à l’origine.
+  wrong:
+    a: L’origine exposée permet d’emprunter un chemin qui peut éviter le point d’application
+      WAF prévu.
+    c: Une stratégie de passerelle protège son propre chemin de trafic. L’architecture
+      doit aussi restreindre les chemins de contournement.
+    d: Le mode Détection ne bloque pas le trafic correspondant et ne constitue pas
+      une mesure durable contre le contournement.

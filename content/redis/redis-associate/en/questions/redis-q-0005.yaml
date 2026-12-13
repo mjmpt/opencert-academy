@@ -1,0 +1,43 @@
+id: redis-q-0005
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Python service receives a wrong-type error when calling HGET on a key used for a customer profile.
+question: What is the safest first response?
+options:
+- id: a
+  text: Delete the key and let the next request recreate it.
+- id: b
+  text: Inspect the key type and identify which writer created or changed its representation.
+- id: c
+  text: Retry HGET repeatedly until the server converts the value.
+- id: d
+  text: Replace the profile with a sorted set using the same key.
+answer:
+- b
+explanation:
+  correct: Inspecting the current type and tracing the writer establishes whether the model assumption or producer
+    is wrong.
+  wrong:
+    a: Deletion may destroy valid data and does not fix a conflicting writer.
+    c: Retrying cannot convert a value of another Redis type into a hash.
+    d: A sorted set is a different representation and does not preserve profile fields.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/
+  title: Redis data modeling documentation (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Redis is a data structure server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

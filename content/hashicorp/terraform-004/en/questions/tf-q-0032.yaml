@@ -1,0 +1,48 @@
+id: tf-q-0032
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pipeline must apply the exact operations reviewed by a change board.
+question: Which handoff best matches that requirement?
+options:
+- id: a
+  text: Save a plan with -out, inspect it with terraform show, then pass that file to terraform apply.
+- id: b
+  text: Run terraform plan without -out, then apply the configuration in a later job.
+- id: c
+  text: Run terraform apply -target on each resource listed in the ticket.
+- id: d
+  text: Store terraform show output as a plan file and use it as apply input.
+answer:
+- a
+explanation:
+  correct: A saved opaque plan can be inspected with terraform show and passed to apply to execute those planned
+    operations.
+  wrong:
+    b: A speculative plan is not a saved artifact for exact later execution.
+    c: Targeting resources does not preserve the reviewed full plan.
+    d: terraform show renders a plan; its text output is not the saved plan artifact.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: Terraform plan command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform plan command creates an execution plan, which lets you preview the changes
+- url: https://developer.hashicorp.com/terraform/cli/commands/apply
+  title: Terraform apply command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform apply command executes the operations proposed in a Terraform plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

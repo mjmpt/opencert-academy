@@ -1,0 +1,20 @@
+id: az700-q-0058
+exam: az-700
+lang: ko
+scenario: 팀이 오탐 여부를 확인하면서 새 Application Gateway WAF 정책을 평가하고 있습니다.
+question: 일치하는 요청을 차단하지 않고 기록만 하는 모드는 무엇입니까?
+options:
+- id: a
+  text: 방지
+- id: b
+  text: 사용 안 함
+- id: c
+  text: 탐지
+- id: d
+  text: 리디렉션
+explanation:
+  correct: 탐지 모드는 일치하는 요청을 모니터링하고 기록하면서 계속 통과시킵니다.
+  wrong:
+    a: 방지는 일치하는 요청에 구성된 작업을 적용합니다.
+    b: 사용 안 함은 검사를 중지하고 WAF 평가를 건너뜁니다.
+    d: 리디렉션은 설명된 WAF 작동 모드가 아니라 작업 설정입니다.

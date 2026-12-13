@@ -1,0 +1,46 @@
+id: cnpe-q-0028
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team receives repeated requests to configure approved staging nodes. The same package and service
+  settings must be applied on every request.
+question: Which automation design best supports repeatable provisioning while reducing unnecessary changes?
+options:
+- id: a
+  text: Run an imperative shell command that always reinstalls the package.
+- id: b
+  text: Store the package version in a dashboard without changing the nodes.
+- id: c
+  text: Ask each requester to follow a shared manual checklist.
+- id: d
+  text: Use a state-aware Ansible module in a playbook to ensure the package is present.
+answer:
+- d
+explanation:
+  correct: State-aware modules can detect when the requested final state already exists, making repeated runs converge
+    without unnecessary action.
+  wrong:
+    a: An unconditional reinstall can cause repeated changes and does not express whether the desired state is already
+      satisfied.
+    b: Recording a version in a dashboard does not configure the managed nodes.
+    c: A checklist may standardize human steps, but it does not make execution repeatable or report machine-level
+      changes.
+sources:
+- url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html
+  title: Ansible playbooks
+  checked: '2026-12-13'
+  expect:
+  - Most Ansible modules check whether the desired final state has already been achieved
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

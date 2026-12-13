@@ -1,0 +1,46 @@
+id: vaultadv-q-0032
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-2c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security reviewer asks for the API path and response returned to a service identity during
+  a failed login. The operations team also has server logs, but those logs only show a general authentication
+  subsystem warning.
+question: Which record should the reviewer use to inspect the request and response details?
+options:
+- id: a
+  text: A Vault telemetry time series for authentication request totals.
+- id: b
+  text: An audit device record associated with the relevant API interaction.
+- id: c
+  text: A Vault server startup message from the node's operational log.
+- id: d
+  text: A rotated operational log archive from the previous maintenance window.
+answer:
+- b
+explanation:
+  correct: Audit devices record API request and response details. The reviewer should locate the relevant
+    interaction and handle the record under the organization's access controls.
+  wrong:
+    a: A time series can show request volume but not the detailed request and response for this interaction.
+    c: A startup message describes server lifecycle activity and is not the API interaction record.
+    d: An older operational archive may provide historical process context, but it does not replace the
+      audit record for request and response details.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/audit
+  title: Audit Devices (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Vault sends the audit log entry of every API request and response to all enabled audit devices
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

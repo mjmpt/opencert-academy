@@ -1,0 +1,43 @@
+id: lpidev-q-0055
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payroll API Deployment requests three replicas. One Pod is deleted during node maintenance, and the
+  operations team wants Kubernetes to create a replacement from the declared template.
+question: Which object directly maintains the desired number of matching Pods for the Deployment?
+options:
+- id: a
+  text: The ReplicaSet owned by the Deployment.
+- id: b
+  text: The Service that selects the application Pods.
+- id: c
+  text: The scheduler that places Pods onto nodes.
+- id: d
+  text: The kubelet running on the affected node.
+answer:
+- a
+explanation:
+  correct: A Deployment manages a ReplicaSet, and that ReplicaSet maintains the desired count of matching Pods.
+  wrong:
+    b: A Service provides a network endpoint for selected backends; it does not create replacement Pods.
+    c: The scheduler assigns eligible Pods to nodes; it does not decide the workload's desired replica count.
+    d: A kubelet manages Pods assigned to its node; it does not replace a Deployment replica lost with that node.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The ReplicaSet creates Pods in the background
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

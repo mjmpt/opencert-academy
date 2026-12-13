@@ -1,0 +1,20 @@
+id: awsdeng-q-0050
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 操作员停止了一个同步 Glue 任务，但工作流角色缺少停止下游作业的权限。
+question: 文档所述的 .sync 策略模板包含哪项操作？
+options:
+- id: a
+  text: states:DeleteStateMachine
+- id: b
+  text: glue:DeleteTable
+- id: c
+  text: glue:BatchStopJobRun
+- id: d
+  text: events:PutTargets
+explanation:
+  correct: Glue .sync IAM 模板包含 BatchStopJobRun，以及启动和监控权限。
+  wrong:
+    a: 删除状态机不会停止 Glue 运行。
+    b: 删除表并不等于取消任务。
+    d: 管理 EventBridge 目标不是停止 Glue 作业所需的权限。

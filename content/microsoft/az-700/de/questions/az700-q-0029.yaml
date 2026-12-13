@@ -1,0 +1,26 @@
+id: az700-q-0029
+exam: az-700
+objective_ids:
+- az700-connectivity-4
+type: single
+difficulty_target: easy
+lang: de
+scenario: Ein Einzelhändler benötigt VPN-Konnektivität für Filialen, VNet-Transit und erweiterte Hub-Routingrichtlinien
+  über Azure-Regionen hinweg.
+question: Welche Virtual-WAN-SKU sollte der Architekt auswählen?
+options:
+- id: a
+  text: Standard
+- id: b
+  text: Basic
+- id: c
+  text: Local
+- id: d
+  text: Premium
+explanation:
+  correct: Standard unterstützt die umfassenderen Virtual-WAN-Funktionen für Produktions-Transitdesigns, einschließlich
+    VNet-Konnektivität und erweitertem Hub-Routing.
+  wrong:
+    b: Basic ist für eine eingeschränkte Site-to-Site-VPN-Architektur vorgesehen.
+    c: Local ist eine ExpressRoute-Stufe und keine Virtual-WAN-SKU.
+    d: Premium ist eine ExpressRoute-Stufe und keine Virtual-WAN-SKU.

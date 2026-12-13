@@ -1,0 +1,44 @@
+id: kca-q-0048
+exam: kca
+objective_ids:
+- kca-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster-wide validation policy is being configured for a requirement that applies only to newly submitted
+  admission requests. The rule depends on request identity and cannot evaluate that context for stored objects.
+question: Which setting decision best matches this rule's input limitation?
+options:
+- id: a
+  text: Use Audit because it makes request context available to background scans.
+- id: b
+  text: Set failureAction to Enforce so existing objects are rewritten.
+- id: c
+  text: Disable background processing for the policy and verify admission behavior directly.
+- id: d
+  text: Replace the validation with a generate rule for all stored objects.
+answer:
+- c
+explanation:
+  correct: Request-only context is not available in the same way for existing objects, so the policy should avoid
+    relying on background evaluation and be tested in admission.
+  wrong:
+    a: Audit changes the failure response, not the inputs available to a background scan.
+    b: Enforce controls failed admission behavior and does not rewrite existing resources.
+    d: Generation has different behavior and is not a substitute for this request-context validation.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/validate/
+  title: Validate rules (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - periodic scans of Kubernetes resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

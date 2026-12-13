@@ -1,0 +1,54 @@
+id: awsscs-q-0009
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security engineer finds no matching records for a suspected DNS lookup
+  in the Resolver query log group. The workload VPC permits an application team to
+  configure custom DNS forwarding.
+question: What is the best first conclusion and follow-up?
+options:
+- id: a
+  text: Conclude the hostname was not queried because Resolver logs are authoritative
+    for all DNS paths.
+- id: b
+  text: Increase the CloudTrail event history period because DNS lookups are management
+    events.
+- id: c
+  text: Disable the custom forwarder so the existing query result becomes complete.
+- id: d
+  text: Verify the workload's resolver path and logging configuration before treating
+    the empty result as evidence.
+answer:
+- d
+explanation:
+  correct: Resolver query logs cover configured Resolver paths. A custom forwarding
+    path may use another resolver, so coverage must be established before interpreting
+    absence.
+  wrong:
+    a: The presence of a Resolver log group does not establish that every workload
+      query traverses the logged Resolver endpoint.
+    b: DNS query records are not CloudTrail management events, and expanding Event
+      history would not add this source data.
+    c: Disabling a production resolver path is disruptive and does not establish whether
+      the earlier query occurred. Trace and instrument the existing path first.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Determine and configure appropriate log sources based on network design, threats,
+    and attacks
+  - Route 53 Resolver logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: ghf-q-0094
+exam: github-foundations
+lang: es
+scenario: Una persona desarrolladora quiere encontrar repositorios relacionados con un marco de programación específico.
+question: ¿Qué función de GitHub está diseñada para acotar la búsqueda a un tema conocido?
+options:
+- id: a
+  text: Búsqueda de GitHub
+- id: b
+  text: Lista de seguidores del perfil personal
+- id: c
+  text: Reglas de protección de ramas del repositorio
+- id: d
+  text: Panel de GitHub Sponsors
+explanation:
+  correct: La búsqueda de GitHub permite encontrar repositorios por tema y otros criterios de consulta, lo que ayuda
+    a acotar la búsqueda a un marco de programación.
+  wrong:
+    b: Una lista de seguidores muestra a las personas que siguen un perfil, no los repositorios sobre un tema específico.
+    c: La protección de ramas controla los cambios en el repositorio y no permite acotar la búsqueda de proyectos.
+    d: El panel de Sponsors sirve para consultar la actividad de patrocinio, no para encontrar repositorios relacionados
+      con un marco de programación.

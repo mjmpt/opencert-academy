@@ -1,0 +1,45 @@
+id: vault-q-0026
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An API endpoint reports that the operation requires a privileged capability. The operator is preparing
+  a narrow policy change for that endpoint.
+question: What should the operator verify before editing the policy?
+options:
+- id: a
+  text: Add delete, since it is the closest capability name.
+- id: b
+  text: Add sudo to every path in the workload policy.
+- id: c
+  text: Replace the token with a root token permanently.
+- id: d
+  text: Check the endpoint documentation to determine whether sudo is required for that operation.
+answer:
+- d
+explanation:
+  correct: Some root-protected API endpoints require `sudo` in addition to the operation capability. Check the endpoint
+    documentation and grant it only on the required path.
+  wrong:
+    a: '`delete` is a distinct capability and does not substitute for `sudo`.'
+    b: A blanket sudo grant exceeds the endpoint-specific need.
+    c: A permanent root token bypasses the intended workload boundary.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/capabilities
+  title: token capabilities command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault token capabilities
+  - capabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

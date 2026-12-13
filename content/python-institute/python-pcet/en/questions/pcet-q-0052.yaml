@@ -1,0 +1,44 @@
+id: pcet-q-0052
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer adds a check that a computed list of valid rows is nonempty during development. The condition
+  represents an internal assumption, not customer input.
+question: Which Python construct expresses this development-time condition?
+options:
+- id: a
+  text: raise AssertionError before evaluating rows
+- id: b
+  text: 'if rows is None: raise ValueError'
+- id: c
+  text: unittest.main()
+- id: d
+  text: assert rows
+answer:
+- d
+explanation:
+  correct: A language-level assert is intended for convenient debugging assertions about expected conditions.
+  wrong:
+    a: Raising before evaluating the condition fails unconditionally and does not express the expected condition.
+    b: This explicit branch checks only for None and raises an input-oriented exception, which is not the stated
+      invariant.
+    c: unittest.main starts a test runner rather than checking an application invariant.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - assertEqual
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: pmp-q-0042
+exam: pmp
+lang: pl
+scenario: Młodszy koordynator projektu mógłby skorzystać z mentoringu doświadczonego interesariusza, który zna działalność szpitala. Kierownik dostrzega w tym korzyść dla zaangażowania.
+question: Który czynnik wspierający uzgadnianie oczekiwań jest tu wykorzystywany?
+options:
+- id: a
+  text: Określenie oczekiwań interesariusza
+- id: b
+  text: Prowadzenie rozmów w celu uzgodnienia oczekiwań
+- id: c
+  text: Organizowanie możliwości mentoringu i korzystanie z nich
+- id: d
+  text: Kategoryzowanie interesariuszy
+explanation:
+  correct: Wykorzystanie możliwości mentoringu jest wyraźnie wskazanym czynnikiem wspierającym uzgadnianie oczekiwań interesariuszy. Wspólnie buduje kompetencje i dobre relacje.
+  wrong:
+    a: Oczekiwania zostały już rozpoznane. Opisane działanie ma charakter rozwojowy.
+    b: Rozmowa uzgadnia oczekiwania, a mentoring rozwija kompetencje.
+    d: Kategoryzacja to wcześniejsze przygotowanie. Opisanym działaniem jest mentoring.

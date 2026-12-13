@@ -1,0 +1,45 @@
+id: ghactions-q-0117
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An enterprise allows selected actions and requires full commit SHA references. A repository proposes an
+  unverified action pinned to a full SHA, but no one has inspected its implementation or permission needs.
+question: What can the security reviewer conclude from the SHA pin alone?
+options:
+- id: a
+  text: It confirms that GitHub has reviewed the action implementation.
+- id: b
+  text: It identifies a stable code revision, but does not establish that the revision is safe.
+- id: c
+  text: It proves the action cannot read workflow secrets.
+- id: d
+  text: It automatically makes the action compliant with the selected-actions policy.
+answer:
+- b
+explanation:
+  correct: A full commit SHA prevents the reference from silently following a changed tag. Reviewers still need
+    to assess the code, source, permissions, and policy eligibility.
+  wrong:
+    a: Pinning is a reference control and does not indicate that GitHub or the organization audited the implementation.
+    c: Whether action code can access secrets depends on the workflow context and how values are exposed, not on
+      the reference format.
+    d: The action source and reference must still match the organization’s allowed patterns and settings.
+sources:
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
+  title: Managing GitHub Actions settings for a repository (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - require actions to be pinned to a full-length commit sha
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

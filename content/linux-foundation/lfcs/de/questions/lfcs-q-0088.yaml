@@ -1,0 +1,25 @@
+id: lfcs-q-0088
+exam: lfcs
+lang: de
+scenario: Ein Techniker benötigt ein interaktives lokales Konto namens `mrivera` mit einem Home-Verzeichnis und
+  der Mitgliedschaft in der vorhandenen Gruppe `ops-read`. Das Konto soll die übliche Standard-Primärgruppe des
+  Hosts beibehalten.
+question: Welcher Befehl erstellt ausdrücklich das Home-Verzeichnis und fügt die angeforderte ergänzende Gruppe
+  hinzu?
+options:
+- id: a
+  text: '`useradd -m -G ops-read mrivera`'
+- id: b
+  text: '`groupadd -m -G ops-read mrivera`'
+- id: c
+  text: '`usermod -aG ops-read mrivera`'
+- id: d
+  text: '`useradd -g ops-read mrivera`'
+explanation:
+  correct: '`useradd -m` fordert die Erstellung des Home-Verzeichnisses an, und `-G` legt beim Erstellen die Mitgliedschaft
+    in der ergänzenden Gruppe fest.'
+  wrong:
+    b: '`groupadd` erstellt ein Gruppenkonto und nicht die angeforderte Benutzeranmeldung.'
+    c: '`usermod` ändert ein bereits vorhandenes Konto und erstellt daher nicht diesen neuen Benutzer.'
+    d: '`-g` wählt die Primärgruppe aus, und dieser Befehl fordert die Erstellung des Home-Verzeichnisses nicht
+      ausdrücklich an.'

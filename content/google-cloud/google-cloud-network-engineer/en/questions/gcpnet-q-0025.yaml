@@ -1,0 +1,43 @@
+id: gcpnet-q-0025
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A network team attaches three non-overlapping VPCs to one NCC hub. The team wants their subnet routes
+  exchanged centrally.
+question: Which resource represents each connected VPC network?
+options:
+- id: a
+  text: Cloud DNS peering zone
+- id: b
+  text: Cloud Router
+- id: c
+  text: Firewall policy
+- id: d
+  text: VPC spoke
+answer:
+- d
+explanation:
+  correct: NCC VPC spokes connect VPC networks to a hub and exchange subnet routes.
+  wrong:
+    a: A DNS peering zone affects name resolution, not VPC route exchange.
+    b: Cloud Router provides BGP exchange for hybrid connectivity, not the NCC attachment representing a VPC.
+    c: A firewall policy controls traffic permission and does not attach a VPC to an NCC hub.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - VPC spokes export subnet routes to the hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

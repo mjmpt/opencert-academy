@@ -1,0 +1,20 @@
+id: kcn-q-0054
+exam: kcna
+lang: ja
+scenario: API コンテナーが数分おきに再起動します。現在のログ ストリームは空ですが、Pod の状態には以前のコンテナー インスタンスが終了したことが示されています。
+question: アプリケーションの出力を取得するのに最も適したコマンドはどれですか。
+options:
+- id: a
+  text: kubectl get events -n shop
+- id: b
+  text: kubectl logs api-pod -n shop --previous
+- id: c
+  text: kubectl describe service api -n shop
+- id: d
+  text: kubectl rollout history deployment/api -n shop
+explanation:
+  correct: previous フラグを使うと、最後に終了したコンテナーのログを取得できます。そこには再起動の原因となった障害が記録されている可能性があります。
+  wrong:
+    a: イベントからコンポーネント レベルの手掛かりを得られることはありますが、ここでは終了したプロセスの出力を求めています。
+    c: Service の調査ではコンテナーの出力を取得できません。
+    d: ロールアウト履歴にはリビジョンが一覧表示されますが、プロセス ログは表示されません。

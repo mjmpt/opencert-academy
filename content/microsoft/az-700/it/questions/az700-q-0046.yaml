@@ -1,0 +1,22 @@
+id: az700-q-0046
+exam: az-700
+lang: it
+scenario: Un tecnico consumer crea un endpoint privato usando l’alias del servizio di un partner. L’endpoint resta
+  in sospeso e la connessione dell’applicazione va in timeout.
+question: Quale azione deve avvenire prima che la connessione possa trasportare traffico?
+options:
+- id: a
+  text: Il consumer deve modificare la scheda di interfaccia di rete dell’endpoint assegnandole un IP pubblico statico
+- id: b
+  text: Il provider deve approvare la richiesta di connessione dell’endpoint privato
+- id: c
+  text: Il consumer deve creare un peering di rete virtuale con il provider
+- id: d
+  text: Il provider deve aggiungere la subnet del consumer a un record DNS pubblico
+explanation:
+  correct: Il provider deve approvare la richiesta di connessione dell’endpoint privato. Una connessione in sospeso
+    non può ancora trasportare traffico.
+  wrong:
+    a: Un endpoint privato usa un indirizzo privato nella VNet del consumer, non un IP pubblico.
+    c: Private Link evita di richiedere un peering diretto tra le VNet del provider e del consumer.
+    d: Un record DNS pubblico non approva la connessione lato provider e non crea il percorso dati privato.

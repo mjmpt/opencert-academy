@@ -1,0 +1,25 @@
+id: az700-q-0039
+exam: az-700
+lang: it
+scenario: Un’azienda ospita diversi siti HTTPS su un singolo frontend di Application
+  Gateway. Ogni sito ha un nome host e un certificato distinti, e il percorso `/api/*`
+  di uno dei siti deve raggiungere un pool separato.
+question: Quali due decisioni di configurazione supportano questa progettazione? Selezionare
+  due risposte.
+options:
+- id: a
+  text: Usare un singolo listener di base e presumere che selezioni il certificato
+    specifico per il nome host.
+- id: b
+  text: Usare listener basati sull’host con certificati che coprono i rispettivi nomi.
+- id: c
+  text: Usare una regola basata sul percorso per `/api/*` nel listener pertinente.
+- id: d
+  text: Usare una regola di Load Balancer per esaminare il percorso URL HTTPS.
+explanation:
+  correct: I listener basati sull’host distinguono i nomi dei siti e associano i certificati
+    appropriati. Una mappa dei percorsi può instradare `/api/*` al proprio backend.
+  wrong:
+    a: Un listener di base non fornisce la selezione del sito e l’associazione del
+      certificato specifiche per host richieste.
+    d: Azure Load Balancer opera al Layer 4 e non esamina i percorsi URL HTTPS.

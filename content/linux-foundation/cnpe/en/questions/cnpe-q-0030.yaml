@@ -1,0 +1,48 @@
+id: cnpe-q-0030
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-3.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production preview shows no proposed changes for a task that calls a module whose documentation does
+  not list check-mode support. The task also depends on a value registered by an earlier task. The change is high
+  impact and requires approval.
+question: What should the platform engineer do before approving the production run?
+options:
+- id: a
+  text: Approve because check mode is equivalent to executing the task against production.
+- id: b
+  text: Treat the empty preview as incomplete, verify the task in a disposable environment, and inspect its normal-run
+    behavior.
+- id: c
+  text: Change the task to ignore errors so the play can finish without a preview.
+- id: d
+  text: Add diff mode and assume it will execute modules that lack check-mode support.
+answer:
+- b
+explanation:
+  correct: Unsupported modules do nothing and report nothing in check mode, while registered-variable conditionals
+    can lack realistic results. Validate the behavior safely outside production before approval.
+  wrong:
+    a: Check mode is a simulation and does not reproduce normal execution for unsupported modules or all task dependencies.
+    c: Ignoring errors can hide failure and does not provide evidence about what the task will do.
+    d: Diff mode shows details only for modules that support it; it does not make an unsupported check-mode task
+      execute.
+sources:
+- url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html
+  title: 'Validating tasks: check mode and diff mode'
+  checked: '2026-12-13'
+  expect:
+  - Modules that do not support check mode report nothing and do nothing
+  - It will not generate output for tasks that use conditionals based on registered variables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

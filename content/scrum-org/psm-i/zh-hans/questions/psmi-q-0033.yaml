@@ -1,0 +1,20 @@
+id: psmi-q-0033
+exam: psm-i
+lang: zh-hans
+scenario: 产品团队有一个待办事项列表，其中描述了许可证门户的改进。Product Owner 希望确定一个未来状态，以指导排序。
+question: 哪项承诺属于产品待办事项列表？
+options:
+- id: a
+  text: 完成的定义
+- id: b
+  text: 冲刺目标
+- id: c
+  text: 产品目标
+- id: d
+  text: 冲刺评审
+explanation:
+  correct: 产品目标描述未来状态，并属于产品待办事项列表。
+  wrong:
+    a: 完成的定义是增量的承诺，并描述所要求的质量。
+    b: 冲刺目标是冲刺待办事项列表的承诺，并指导一个冲刺。
+    d: 冲刺评审是一项活动，不是工件承诺。

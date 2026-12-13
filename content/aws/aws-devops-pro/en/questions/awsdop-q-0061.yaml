@@ -1,0 +1,46 @@
+id: awsdop-q-0061
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The platform team needs operating-system memory data from a fleet of EC2 instances. Basic instance metrics
+  do not expose the required measurement.
+question: What should the team deploy?
+options:
+- id: a
+  text: A CloudTrail trail that records instance API calls
+- id: b
+  text: A CloudWatch agent configured to collect the required host metric
+- id: c
+  text: A metric stream that exports existing CloudWatch metrics
+- id: d
+  text: A Logs Insights query over application request events
+answer:
+- b
+explanation:
+  correct: CloudWatch agent collects detailed system metrics from EC2 instances, including memory. CloudTrail records
+    API activity, a metric stream exports existing metrics rather than creating missing host telemetry, and a query
+    cannot derive memory measurements absent from its input.
+  wrong:
+    a: CloudTrail records control-plane API activity, not operating-system measurements such as memory utilization.
+    c: A metric stream exports metric data that already exists. It cannot create a missing host metric.
+    d: A query can analyze collected events, but request logs do not contain host memory values unless a source
+      explicitly records them.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - Collects metrics, logs, and traces from your Amazon EC2 instances
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

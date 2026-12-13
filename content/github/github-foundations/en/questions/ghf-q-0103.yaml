@@ -1,0 +1,44 @@
+id: ghf-q-0103
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company wants engineers in different departments to reuse an internal deployment workflow without publishing
+  proprietary code.
+question: Which approach fits?
+options:
+- id: a
+  text: Create an internal repository with documentation and a contribution path.
+- id: b
+  text: Make a public repository and rely on an unlisted URL.
+- id: c
+  text: Copy the workflow into each team’s private repository.
+- id: d
+  text: Give every employee administrator access to the platform organization.
+answer:
+- a
+explanation:
+  correct: An internal repository keeps proprietary workflow code private while documentation and contribution guidance
+    let teams reuse and improve it.
+  wrong:
+    b: An unlisted URL does not make a public repository private, so proprietary code remains publicly accessible.
+    c: Separate copies duplicate maintenance and can drift instead of providing one reusable workflow.
+    d: Organization-wide administrator access grants far more control than engineers need to reuse a workflow.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-best-practices/use-innersource
+  title: Using innersource in your enterprise
+  checked: '2026-12-13'
+  expect:
+  - Help dispersed teams to collaborate by setting up
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

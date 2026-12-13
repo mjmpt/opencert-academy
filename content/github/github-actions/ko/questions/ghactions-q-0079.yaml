@@ -1,0 +1,20 @@
+id: ghactions-q-0079
+exam: github-actions
+lang: ko
+scenario: 문서 팀은 Linux 단위 테스트를 실행해야 하고, 비공개 네트워크 종속성이 없으며, 러너 운영 체제를 GitHub가 관리하기를 원합니다.
+question: 어떤 선택이 적합합니까?
+options:
+- id: a
+  text: 수동으로 관리하는 셀프 호스팅 Linux 서버
+- id: b
+  text: 레이블로 선택하는 표준 GitHub 호스팅 Linux 러너
+- id: c
+  text: 엔터프라이즈 범위의 셀프 호스팅 러너
+- id: d
+  text: 비공개 네트워크에 연결된 사용자 지정 이미지 러너
+explanation:
+  correct: 정답입니다. 호스팅 러너는 GitHub에서 관리하며 워크플로 레이블을 통해 선택합니다.
+  wrong:
+    a: 명시된 필요가 없는데 수동 호스팅을 선택하면 패치 작업만 추가됩니다.
+    c: 엔터프라이즈 범위는 액세스 권한을 바꾸지만 호스트를 관리하는 주체는 바꾸지 않습니다.
+    d: 사용자 지정 이미지와 비공개 네트워킹은 여기서 요구하지 않는 문제를 해결하기 위한 것입니다.

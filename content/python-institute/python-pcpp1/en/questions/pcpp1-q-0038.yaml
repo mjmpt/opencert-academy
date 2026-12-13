@@ -1,0 +1,46 @@
+id: pcpp1-q-0038
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maintenance team reviews a Python script that hides a broad exception and continues after failing to
+  remove a required archive. The author says this is justified by the Zen of Python.
+question: What is the best review response?
+options:
+- id: a
+  text: Accept the handler, because the Zen requires every cleanup task to continue after any error.
+- id: b
+  text: Reject all exception handling, because Python design principles prohibit catching exceptions.
+- id: c
+  text: Ask which failures are recoverable, then handle known cases explicitly and make unexpected failures visible.
+- id: d
+  text: Replace the handler with a shorter expression, because concise code is always easier to maintain.
+answer:
+- c
+explanation:
+  correct: Design principles prompt review of behavior. The team should define recoverable failures and expose unexpected
+    ones rather than silently accepting incomplete cleanup.
+  wrong:
+    a: The Zen does not prescribe that every task continue after every failure. Whether recovery is safe depends
+      on the operation.
+    b: Python permits exception handling, and targeted handling is useful when a layer can recover or add context.
+    d: Shorter code is not automatically clearer, safer, or easier to maintain.
+sources:
+- url: https://peps.python.org/pep-0020/
+  title: PEP 20, The Zen of Python (Python)
+  checked: '2026-12-13'
+  expect:
+  - Errors should never pass silently
+  - Readability counts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

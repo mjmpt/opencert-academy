@@ -1,0 +1,49 @@
+id: ghadmin-q-0081
+objective_ids:
+- gha-4.1
+type: single
+difficulty_target: hard
+scenario: A private central repository contains a reusable release workflow. The caller YAML uses the correct path,
+  but GitHub reports that the workflow cannot be accessed.
+question: Which configuration should the administrators verify first?
+options:
+- id: a
+  text: That the called workflow repository is renamed to match the caller.
+- id: b
+  text: That the called repository’s Actions access policy allows the caller and the caller repository allows reusable
+    workflows.
+- id: c
+  text: That the caller changes `uses` to a step-level `run` command.
+- id: d
+  text: That the called workflow grants the caller additional `GITHUB_TOKEN` permissions.
+answer:
+- b
+explanation:
+  correct: Private reusable workflows require access to be allowed by the called repository, and the caller’s Actions
+    settings must permit the use of reusable workflows.
+  wrong:
+    a: The workflow path is stated to be correct. Renaming a repository would change references and does not grant
+      access.
+    c: Reusable workflows are called at job level, not converted to shell steps.
+    d: A called workflow cannot increase the caller’s token permissions; access policy is the first issue to verify.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations
+  checked: '2026-12-13'
+  expect:
+  - For private repositories, the Access policy on the Actions settings page of the called workflow's repository
+    must be explicitly configured
+  - The GITHUB_TOKEN permissions passed from the caller workflow can be only downgraded
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

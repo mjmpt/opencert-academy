@@ -1,0 +1,46 @@
+id: lfcs-q-0039
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-networking-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Linux router has two addressed interfaces. A firewall rule accepts a new packet in the forward chain,
+  but the packet never leaves its ingress network. The host is intended to route IPv4 between those interfaces.
+question: Which kernel setting should the administrator inspect first to confirm IPv4 packet forwarding is enabled?
+options:
+- id: a
+  text: '`net.ipv4.conf.default.rp_filter`'
+- id: b
+  text: '`net.ipv4.conf.all.accept_redirects`'
+- id: c
+  text: '`net.ipv4.tcp_syncookies`'
+- id: d
+  text: '`net.ipv4.ip_forward`'
+answer:
+- d
+explanation:
+  correct: The kernel documents `net.ipv4.ip_forward` as the control for forwarding packets between interfaces,
+    and its default is disabled.
+  wrong:
+    a: Reverse path filtering checks source-route consistency and can affect packet acceptance, but it does not
+      turn IPv4 forwarding on.
+    b: This setting controls acceptance of ICMP redirect messages, not whether the host routes packets between interfaces.
+    c: TCP syncookies address handling under certain SYN backlog conditions and do not enable IP routing.
+sources:
+- url: https://docs.kernel.org/networking/ip-sysctl.html
+  title: IP Sysctl (Linux kernel documentation)
+  checked: '2026-12-13'
+  expect:
+  - ip_forward
+  - Forward Packets between interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

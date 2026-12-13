@@ -1,0 +1,16 @@
+id: pmp-q-0100
+exam: pmp
+lang: pl
+scenario: "Jedyny specjalista od baz danych jest przydzielony do dwóch projektów w wymiarze 150 procent. Oba projekty odkrywają konflikt w tym samym tygodniu."
+question: "Który czynnik wspierający powinien zapobiec powtórzeniu się tej sytuacji?"
+options:
+  - { id: a, text: "Zarządzać potrzebami i dostępnością zasobów w różnych projektach oraz optymalizować przydziały pod kątem ich przepustowości" }
+  - { id: b, text: "Poprosić specjalistę, aby pracował szybciej" }
+  - { id: c, text: "Ukryć nadmierne obciążenie do czasu przeglądów" }
+  - { id: d, text: "Usunąć jeden projekt z portfela" }
+explanation:
+  correct: "Optymalizacja potrzeb i dostępności to wskazany czynnik wspierający. Przydzielanie uwzględniające przepustowość zapobiega niezauważonemu podwójnemu przydzieleniu."
+  wrong:
+    b: "Szybsza praca nie zwiększa przepustowości."
+    c: "Ukrywanie problemu gwarantuje konflikt."
+    d: "Usunięcie projektu z portfela jest nieproporcjonalne do potrzeby skorygowania przydziału."

@@ -1,0 +1,16 @@
+id: pmp-q-0018
+exam: pmp
+lang: pl
+scenario: "Mimo dwóch mediowanych rozwiązań konflikt wciąż powraca wokół tego samego tematu. Dane źródłowe pokazują, że jego rzeczywistą przyczyną jest niedostateczna obsada etapu przeglądu, od którego zależą obie strony."
+question: "Jaki wniosek powinien wyciągnąć kierownik projektu?"
+options:
+  - { id: a, text: "Zaprzestać mediacji, skoro nie działa" }
+  - { id: b, text: "Ponownie skierować ten sam spór do eskalacji, bez żadnych zmian" }
+  - { id: c, text: "Zespół potrzebuje silniejszych osobowości" }
+  - { id: d, text: "Widoczny konflikt jest objawem. Należy usunąć przyczynę związaną z przepustowością i nadal stosować strategię rozwiązywania bieżących sporów" }
+explanation:
+  correct: "Analiza kontekstu pozwala odróżnić objaw od przyczyny. Zwiększenie przepustowości przeglądu usuwa powracający czynnik wyzwalający, a standardowe postępowanie w konfliktach nadal ma zastosowanie."
+  wrong:
+    a: "Mediacja ograniczyła objawy. Wniosek jest taki, że trzeba również usunąć przyczyny."
+    b: "Ponawianie eskalacji bez nowej analizy powtarza wcześniejsze niepowodzenie."
+    c: "Przypisywanie problemu osobowościom pomija jego przyczynę strukturalną."

@@ -1,0 +1,20 @@
+id: pmp-q-0035
+exam: pmp
+lang: pl
+scenario: Dwie grupy interesariuszy domagają się sprzecznych rozwiązań, a każda z nich ma uzasadnione argumenty. Cel projektu można osiągnąć w pełni dla jednej grupy albo częściowo dla obu.
+question: Jakie działanie w zakresie zaangażowania jest zgodne z ECO?
+options:
+- id: a
+  text: Przekazać sprawę sponsorowi bez analizy
+- id: b
+  text: Wybrać głośniejszą grupę i poinformować drugą
+- id: c
+  text: Zoptymalizować zgodność potrzeb i oczekiwań interesariuszy z celami projektu, jasno określając kompromis
+- id: d
+  text: Odłożyć decyzję do czasu, aż samoistnie pojawi się konsensus
+explanation:
+  correct: Optymalizacja zgodności wymaga jawnych negocjacji z uwzględnieniem celów. Udokumentowany kompromis jest lepszy niż kierowanie się głośniejszymi głosami, dryf decyzyjny lub bezrefleksyjna eskalacja.
+  wrong:
+    a: Eskalacja bez przedstawienia przeanalizowanego kompromisu nie pozwala w pełni wykorzystać osądu sponsora.
+    b: To, kto mówi najgłośniej, nie przesądza o zasadności stanowiska.
+    d: Przy sprzecznych żądaniach konsensus nie pojawi się sam.

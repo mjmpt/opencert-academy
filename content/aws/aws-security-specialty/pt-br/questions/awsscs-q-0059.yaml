@@ -1,0 +1,26 @@
+id: awsscs-q-0059
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe de conformidade quer habilitar a rotação programada de uma chave KMS gerenciada pelo cliente
+  que protege objetos do S3 arquivados. A equipe deve preservar o acesso a textos cifrados antigos.
+question: O que a rotação do material da chave existente altera?
+options:
+- id: a
+  text: Ela move todos os objetos do S3 para uma chave KMS recém-criada e exclui a chave anterior.
+- id: b
+  text: Ela cria novo material criptográfico, preservando a chave do KMS para operações de descriptografia compatíveis
+    com textos cifrados antigos.
+- id: c
+  text: Ela remove usuários antigos da chave da política de chave após a conclusão da rotação.
+- id: d
+  text: Ela converte todos os objetos SSE-S3 do bucket para SSE-KMS.
+explanation:
+  correct: A rotação adiciona novo material de chave à chave KMS existente. O material anterior continua sendo necessário
+    para descriptografar textos cifrados criados antes da rotação.
+  wrong:
+    a: Uma nova chave KMS e uma migração de dados são operações separadas. A rotação não exclui a chave anterior
+      nem reescreve os objetos.
+    c: A rotação não altera a política de autorização, portanto entidades principais obsoletas devem ser removidas
+      por meio de uma alteração na política.
+    d: A rotação se aplica ao material da chave KMS em questão e não altera a configuração de criptografia dos objetos
+      nem converte dados SSE-S3.

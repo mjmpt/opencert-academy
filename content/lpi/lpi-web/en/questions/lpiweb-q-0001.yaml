@@ -1,0 +1,37 @@
+id: lpiweb-q-0001
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A web team is choosing how to implement a small feature in an existing application. The team wants to
+  minimize deployment and maintenance changes.
+question: Which factor should guide the initial language and runtime choice?
+options:
+- id: a
+  text: Whether the editor offers the largest number of optional extensions.
+- id: b
+  text: Whether the language is described as interpreted in introductory material.
+- id: c
+  text: Whether the choice fits the existing system, deployment environment, and team support skills.
+- id: d
+  text: Whether a language can be used for more than one type of application.
+answer:
+- c
+explanation:
+  correct: Existing architecture, deployment constraints, and support capability determine whether the team can
+    operate the change reliably.
+  wrong:
+    a: Editor extensions do not establish that the deployed application can run the feature.
+    b: Interpreted or compiled describes part of execution, not overall suitability.
+    d: Many languages serve multiple purposes, but broad capability does not resolve this project’s constraints.
+sources:
+- url: https://nodejs.org/learn/getting-started/introduction-to-nodejs
+  title: Introduction to Node.js
+  checked: '2026-12-13'
+  expect:
+  - JavaScript runtime
+status: draft

@@ -1,0 +1,25 @@
+id: awsscs-q-0038
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um worker pode enviar uma solicitação a um serviço, mas a resposta expira. O grupo de segurança permite
+  a conexão iniciada. A ACL da sub-rede permite a porta de serviço na entrada, mas suas regras de saída são restritivas.
+question: Qual alteração o engenheiro deve investigar primeiro?
+options:
+- id: a
+  text: Adicionar uma segunda regra de entrada ao grupo de segurança para a resposta
+- id: b
+  text: Verificar as regras da ACL para o pacote de retorno na direção inversa
+- id: c
+  text: Adicionar uma rota de gateway da internet à sub-rede do worker
+- id: d
+  text: Substituir a ACL da sub-rede pela ACL padrão
+explanation:
+  correct: As ACLs de rede não têm estado, portanto a resposta é avaliada separadamente em relação às regras de
+    saída da sub-rede do serviço e às regras de entrada da sub-rede do worker.
+  wrong:
+    a: Os grupos de segurança rastreiam as conexões permitidas e permitem automaticamente o tráfego de resposta,
+      portanto uma regra de entrada duplicada não resolve o caminho da ACL sem estado.
+    c: Uma rota de gateway da internet não tem relação com um caminho de retorno privado entre worker e serviço
+      e pode criar uma rota pública insegura.
+    d: Substituir a ACL por uma política padrão ampla pode expor tráfego não relacionado e deixa de identificar
+      a regra específica de retorno ausente.

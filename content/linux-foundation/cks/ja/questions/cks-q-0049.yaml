@@ -1,0 +1,20 @@
+id: cks-q-0049
+exam: cks
+lang: ja
+scenario: あるプラットフォームチームはCiliumを使用しており、異なるノード上のPod間のトラフィックを暗号化する必要があります。
+question: 転送中の機密性要件に直接対処する変更はどれですか？
+options:
+- id: a
+  text: アプリケーションの名前空間だけを許可するNetworkPolicyを追加する。
+- id: b
+  text: 管理対象エンドポイントのトラフィックに対して、Cilium WireGuard暗号化を有効にする。
+- id: c
+  text: 内部ClusterIP Serviceの背後にサービスを配置する。
+- id: d
+  text: 各アプリケーションコンテナーにreadiness probeを追加する。
+explanation:
+  correct: Cilium WireGuardは、異なるノード上にあるCilium管理対象エンドポイント間のトラフィックを透過的に暗号化するため、記載された転送要件に合致します。
+  wrong:
+    a: NetworkPolicyでは到達可能性を制限できますが、許可されたフローが暗号化されるわけではありません。
+    c: ClusterIPはクラスター内のサービスアドレスを提供します。それ自体がPodのトラフィックを暗号化することはありません。
+    d: readiness probeは、Podがサービスのトラフィックを受信すべきかどうかを報告します。パケットは保護しません。

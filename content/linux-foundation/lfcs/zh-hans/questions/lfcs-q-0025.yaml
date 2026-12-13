@@ -1,0 +1,20 @@
+id: lfcs-q-0025
+exam: lfcs
+lang: zh-hans
+scenario: 一台 Debian 工作站具有有效的 IPv4 地址，并且可以访问网关。网络配置文件更改后，应用程序无法解析内部主机名。
+question: 哪项检查最能确定操作系统解析器能否解析受影响的名称？
+options:
+- id: a
+  text: 将接口地址替换为链路本地地址。
+- id: b
+  text: 添加一条跃点数更低的备用默认路由。
+- id: c
+  text: 使用完整的内部主机名运行 getent ahosts。
+- id: d
+  text: 在连接配置文件中禁用 IPv6。
+explanation:
+  correct: getent 会使用应用程序所用的系统名称服务路径，而完整域名可避免搜索列表造成的歧义。
+  wrong:
+    a: 链路本地地址无法提供预期的路由连接，也无法诊断解析器。
+    b: 存在竞争关系的默认路由会改变转发，但不会直接测试名称解析。
+    d: 禁用 IPv6 无法定位名称服务故障，并且可能破坏有效的 IPv6 连接。

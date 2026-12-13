@@ -1,0 +1,20 @@
+id: cks-q-0039
+exam: cks
+lang: zh-hans
+scenario: 一个缩略图工作负载运行在 Linux 节点上，这些节点已安装获批的 AppArmor 配置文件。团队还希望限制进程可用的系统调用。
+question: 关于如何组合使用这两种控制，哪项描述正确？
+options:
+- id: a
+  text: AppArmor 限制系统调用，而 seccomp 控制对已挂载文件路径的访问
+- id: b
+  text: AppArmor 和 seccomp 可以互换，因此同时启用两者会阻止正常的文件系统检查
+- id: c
+  text: AppArmor 控制 Kubernetes API 权限，而 seccomp 过滤网络策略
+- id: d
+  text: AppArmor 可以限制程序对资源的访问，而 seccomp 可以过滤系统调用
+explanation:
+  correct: AppArmor 会针对路径等资源应用特定于程序的访问规则，而 seccomp 会过滤系统调用。两者针对不同的边界，可以组合使用。
+  wrong:
+    a: 这颠倒了 AppArmor 和 seccomp 的主要区别。
+    b: 这两种控制不可互换，且都不会移除常规的文件系统权限检查。
+    c: Kubernetes API 授权和网络策略是不同的控制措施。

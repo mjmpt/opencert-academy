@@ -1,0 +1,46 @@
+id: prom-q-0046
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-binary-operators
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A dashboard divides an error vector labeled by service, route, and code by a request vector labeled by
+  service and route. The result is empty.
+question: Which change directly addresses the additional `code` label when matching the vectors?
+options:
+- id: a
+  text: Add `group_left` without checking series cardinality.
+- id: b
+  text: Multiply each input by the scalar 1 before division.
+- id: c
+  text: Replace division with the set operator `and`.
+- id: d
+  text: Use `ignoring(code)` between the left and right vector expressions.
+answer:
+- d
+explanation:
+  correct: Ignoring `code` removes that label from the default matching key, allowing otherwise aligned series to
+    match.
+  wrong:
+    a: A group modifier is for a confirmed cardinality difference and is not a generic way to discard a label.
+    b: Scalar multiplication does not change the label sets used for vector matching.
+    c: '`and` filters based on series presence and does not calculate a ratio.'
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/operators/
+  title: PromQL operators, Prometheus
+  checked: '2026-12-13'
+  expect:
+  - Operations between vectors attempt to find a matching element
+  - ignoring(<label list>)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

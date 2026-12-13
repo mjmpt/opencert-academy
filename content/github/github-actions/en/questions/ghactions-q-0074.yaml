@@ -1,0 +1,45 @@
+id: ghactions-q-0074
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A shared action corrects a retry condition without changing inputs, outputs, or permissions. Its current
+  stable line is v3.2, and the team wants the smallest compatible release increment.
+question: Which version label fits the documented release strategy?
+options:
+- id: a
+  text: v4, because every new commit needs a new major line.
+- id: b
+  text: v3.3, because fixes are published as a new minor release.
+- id: c
+  text: v3.2.1, because backwards-compatible bug fixes use a patch version.
+- id: d
+  text: v3, because patch releases must replace only the major alias.
+answer:
+- c
+explanation:
+  correct: GitHub's release guidance assigns backwards-compatible bug fixes to patch versions, so a patch after
+    v3.2 is appropriate.
+  wrong:
+    a: A new major line signals breaking changes, which the scenario explicitly excludes.
+    b: A minor version communicates new backwards-compatible functionality, not a bug correction alone.
+    d: The major alias may be maintained to point at a compatible release, but it is not the release-specific patch
+      label.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases
+  title: Using immutable releases and tags to manage your action's releases
+  checked: '2026-12-13'
+  expect:
+  - If your release contains backwards-compatible bug fixes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: cca-q-0055
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-cluster-mesh-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An MCS service export exists, but consumers cannot resolve its clusterset.local name.
+question: What dependency should be checked?
+options:
+- id: a
+  text: Expose every workload through a public load balancer and rely on external DNS only.
+- id: b
+  text: Enable a single shared Kubernetes API server so both clusters use one control plane.
+- id: c
+  text: The clusterset.local DNS domain requires CoreDNS configuration, which Cilium can manage when auto-configuration
+    is enabled.
+- id: d
+  text: Replace the Cilium datapath with a mandatory application proxy between every pod.
+answer:
+- c
+explanation:
+  correct: The clusterset.local DNS domain depends on CoreDNS configuration; check that it is configured, including
+    Cilium's auto-configuration if enabled.
+  wrong:
+    a: External DNS and public load balancers do not configure CoreDNS to resolve clusterset.local names.
+    b: A shared API server does not configure the DNS records or domain used by MCS service names.
+    d: An application proxy does not resolve or configure the MCS service DNS domain.
+sources:
+- url: https://docs.cilium.io/en/stable/network/clustermesh/load-balancing/
+  title: Load-balancing & Service Discovery, Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - ServiceExport and ServiceImport resources
+  - Cluster Mesh
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

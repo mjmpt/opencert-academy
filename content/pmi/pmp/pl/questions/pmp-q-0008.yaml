@@ -1,0 +1,17 @@
+id: pmp-q-0008
+exam: pmp
+lang: pl
+scenario: "Podczas spotkania inauguracyjnego kierownik projektu musi zdecydować, jak rozpocząć rozmowę o wizji z jedenastoma interesariuszami, którzy mają cztery różne definicje sukcesu."
+question: "Które rozpoczęcie będzie najskuteczniejsze?"
+options:
+  - { id: a, text: "Przedstawić preferowaną przez kierownika wizję do zatwierdzenia" }
+  - { id: b, text: "Pomóc uzgodnić wspólną wizję z kluczowymi interesariuszami, najpierw poznając ich definicje sukcesu, a następnie wspólnie wypracowując jej brzmienie" }
+  - { id: c, text: "Pominąć definicje i od razu przejść do planu realizacji" }
+  - { id: d, text: "Zapisać wszystkie cztery definicje jako równie ważne wizje" }
+explanation:
+  correct: "Pierwszym czynnikiem umożliwiającym jest pomoc w uzgodnieniu wspólnej wizji z kluczowymi interesariuszami. Poznanie ich definicji na początku ujawnia rozbieżności, zanim zostanie ustalone brzmienie wizji."
+  wrong:
+    a: "Przedstawienie gotowej wizji zachęca do jej formalnego przyklepania, a nie do wzięcia za nią odpowiedzialności."
+    c: "Plany oparte na czterech definicjach utrwalą konflikt."
+    d: "Cztery równoległe wizje opisują problem, a nie jego rozwiązanie."
+---

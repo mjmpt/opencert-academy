@@ -1,0 +1,22 @@
+id: ghactions-q-0040
+exam: github-actions
+lang: es
+scenario: 'Un flujo de trabajo define env: &shared con REGION: east y LOG_LEVEL: info. Un segundo trabajo contiene env: *shared
+  y no tiene anulaciones locales.'
+question: ¿Qué asignación de entorno debería inferir el revisor para ese trabajo?
+options:
+- id: a
+  text: Solo está presente REGION porque los alias copian la primera clave.
+- id: b
+  text: Una asignación que contiene REGION east y LOG_LEVEL info.
+- id: c
+  text: Una asignación vacía hasta que se invoque un flujo de trabajo reutilizable.
+- id: d
+  text: El texto *shared se pasa como valor de REGION.
+explanation:
+  correct: El alias hace referencia a la asignación anclada, por lo que el trabajo reutiliza ambas entradas de clave y valor.
+  wrong:
+    a: Un alias hace referencia al nodo anclado completo, no solo a su primera entrada.
+    c: La reutilización de alias de YAML se resuelve dentro del documento del flujo de trabajo y no requiere invocar un flujo
+      de trabajo reutilizable.
+    d: El alias es una referencia de YAML a la asignación, no una cadena escalar asignada a REGION.

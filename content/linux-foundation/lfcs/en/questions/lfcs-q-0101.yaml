@@ -1,0 +1,44 @@
+id: lfcs-q-0101
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-users-and-groups-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After SSSD is configured, `getent passwd builduser` returns the expected UID and home directory.
+question: What conclusion is supported by this result?
+options:
+- id: a
+  text: The password is valid and the user may log in to every service
+- id: b
+  text: The user has no supplementary groups
+- id: c
+  text: The LDAP server has no TLS configuration
+- id: d
+  text: The identity record resolves through NSS, but login authorization still needs separate validation
+answer:
+- d
+explanation:
+  correct: A successful NSS lookup confirms account information resolution; it does not test authentication or access
+    policy.
+  wrong:
+    a: Name resolution does not validate a password or prove that every service allows login.
+    b: A passwd lookup does not establish supplementary group membership; check `id` or `getent group`.
+    c: A lookup result provides no evidence about the transport security configuration.
+sources:
+- url: https://man7.org/linux/man-pages/man5/nsswitch.conf.5.html
+  title: nsswitch.conf(5), Linux man-pages
+  checked: '2026-12-13'
+  expect:
+  - The Name Service Switch (NSS) configuration file
+  - The remaining columns describe the order of sources to query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

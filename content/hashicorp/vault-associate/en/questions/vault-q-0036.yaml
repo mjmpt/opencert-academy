@@ -1,0 +1,45 @@
+id: vault-q-0036
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A developer proposes batch tokens for a client that runs for hours and cannot restart during the task.
+question: What lifecycle limitation must the design address?
+options:
+- id: a
+  text: Batch tokens always inherit root policy after the first renewal.
+- id: b
+  text: A batch token accessor can be exchanged for a service token.
+- id: c
+  text: The client cannot renew that token and must reauthenticate before it expires.
+- id: d
+  text: Batch tokens cannot carry any policy names.
+answer:
+- c
+explanation:
+  correct: Batch tokens cannot be renewed. The client needs to finish within the effective TTL or authenticate again
+    before expiry.
+  wrong:
+    a: Batch tokens do not become root tokens through renewal; they cannot be renewed at all.
+    b: An accessor is not an exchange credential and cannot convert a batch token into a service token.
+    d: Batch tokens can carry authorization policies; the problem here is their nonrenewable lifecycle.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/create
+  title: token create command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault token create
+  - orphan
+  - periodic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

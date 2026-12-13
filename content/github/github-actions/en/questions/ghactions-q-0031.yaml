@@ -1,0 +1,46 @@
+id: ghactions-q-0031
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-11
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A build job computes a short package version, and a later publish job needs that value. The workflow already
+  uses `needs` to order the jobs.
+question: Which additional configuration exposes the version string to the publish job?
+options:
+- id: a
+  text: Append the value to GITHUB_ENV in the build job and reference env.version in publish.
+- id: b
+  text: Set a shell variable in the last build step and use the same variable name in publish.
+- id: c
+  text: Upload a file named version.txt and read it from the publish job without downloading it.
+- id: d
+  text: Give the producing step an id, write to GITHUB_OUTPUT, and map that step output as a job output.
+answer:
+- d
+explanation:
+  correct: A step output written through GITHUB_OUTPUT can be mapped to a job output, which the dependent job reads
+    with the needs context.
+  wrong:
+    a: GITHUB_ENV sets an environment value for later steps in the same job. It does not expose a value to another
+      job.
+    b: Shell variables belong to a process environment and are not shared across separate jobs or runner machines.
+    c: An artifact must be explicitly downloaded by the consumer. Uploading alone does not make the file appear
+      in another runner's workspace.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - output values used by other actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

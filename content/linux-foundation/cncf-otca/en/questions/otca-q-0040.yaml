@@ -1,0 +1,44 @@
+id: otca-q-0040
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A message producer propagates trace context with queue metadata. A consumer team proposes using the received
+  trace ID to decide whether the caller is allowed to read a medical appointment.
+question: Which design decision is appropriate?
+options:
+- id: a
+  text: Trust the trace ID because the default propagator validates the caller.
+- id: b
+  text: Keep propagation for correlation and enforce access through authenticated authorization controls.
+- id: c
+  text: Disable extraction and create unrelated traces for all messages.
+- id: d
+  text: Use baggage as a signed authorization token by convention.
+answer:
+- b
+explanation:
+  correct: Trace context supports observability correlation, not caller authentication or authorization. Access
+    decisions must use the application's security controls.
+  wrong:
+    a: Trace headers carry correlation metadata and do not authenticate the sender.
+    c: Disabling propagation loses useful causal information without solving the security requirement.
+    d: Baggage is propagated application metadata and is not inherently a signed authorization mechanism.
+sources:
+- url: https://opentelemetry.io/docs/concepts/context-propagation/
+  title: OpenTelemetry context propagation concepts
+  checked: '2026-12-13'
+  expect:
+  - Malicious actors could send forged trace headers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

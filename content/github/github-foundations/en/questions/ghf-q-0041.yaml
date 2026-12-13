@@ -1,0 +1,45 @@
+id: ghf-q-0041
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A repository receives bug reports without version numbers or reproduction steps. The maintainers want
+  new reporters to see consistent prompts before submitting an issue, including a reminder to remove credentials
+  from logs.
+question: Which repository feature best standardizes this intake?
+options:
+- id: a
+  text: A saved search that edits new issue descriptions automatically.
+- id: b
+  text: An issue template with focused prompts and a safety reminder.
+- id: c
+  text: An assignee rule that grants reporters write permission.
+- id: d
+  text: A pull request review that runs before an issue is created.
+answer:
+- b
+explanation:
+  correct: Issue templates customize the prompts contributors see when opening new issues, allowing the repository
+    to request useful report details.
+  wrong:
+    a: A search helps users find records and does not populate new issue descriptions.
+    c: Assignees express responsibility. They do not grant reporters repository permissions.
+    d: Pull request reviews evaluate proposed code changes and do not run before issue submission.
+sources:
+- url: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository
+  title: Configuring issue templates for your repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - customize the templates that are available for contributors to use
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

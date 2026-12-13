@@ -1,0 +1,25 @@
+id: itil-q-0041
+exam: itil5f
+lang: pl
+scenario: Sponsor pyta, który element decyduje, czy ryzykowny przypadek użycia AI
+  zostanie dopuszczony w regulowanej usłudze.
+question: Która odpowiedź pasuje do systemu wartości?
+options:
+- id: a
+  text: Praktyki zarządzania określają apetyt organizacji na ryzyko
+- id: b
+  text: Decydują wyłącznie zasady przewodnie, a nadzór jest tylko komentarzem
+- id: c
+  text: Łańcuch wartości ustala politykę przez głosowanie większościowe
+- id: d
+  text: Nadzór ustala polityki, progi i ścieżki eskalacji dla takich decyzji, uwzględniając
+    zasady oraz dane z praktyk i doskonalenia
+explanation:
+  correct: Nadzór wyznacza kierunek i kontrolę przez polityki oraz progi. Zasady wspierają
+    ocenę sytuacji, praktyki dostarczają danych, a doskonalenie pozwala wyciągać wnioski
+    z rezultatów.
+  wrong:
+    a: Apetyt na ryzyko określa się w ramach nadzoru. Praktyki działają w tych granicach.
+    b: Zasady ukierunkowują, ale nie udzielają zgody. Udzielanie zgód i określanie
+      progów należy do nadzoru.
+    c: Działania łańcucha wartości służą dostarczaniu i wsparciu. Nie ustalają polityki.

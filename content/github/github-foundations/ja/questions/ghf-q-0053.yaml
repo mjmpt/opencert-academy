@@ -1,0 +1,20 @@
+id: ghf-q-0053
+exam: github-foundations
+lang: ja
+scenario: ある開発者は、編集内容を自分で管理しながら、Copilotに関数の説明とテストケースの提案を求めたいと考えています。
+question: 質問をして提案を受け取るのに、最も直接的に適したチャットモードはどれですか？
+options:
+- id: a
+  text: モデルセレクター
+- id: b
+  text: Agentモード
+- id: c
+  text: Planモード
+- id: d
+  text: Askモード
+explanation:
+  correct: Askモードは、コーディングに関する質問や提案に適しています。
+  wrong:
+    a: モデルセレクターは利用可能なモデルを変更するもので、チャットモードではありません。
+    b: Agentモードでは、ツールを使ってタスクを自律的に進めることができます。
+    c: Planモードは、実装手順の概要を作成することに重点を置いています。

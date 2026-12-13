@@ -1,0 +1,44 @@
+id: kcsa-q-0048
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.10
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a production change, an engineer selects a context named `payments-prod`. The change ticket lists
+  an API endpoint, but the engineer has not checked which server that context references.
+question: Which practice best reduces the chance of changing the wrong cluster?
+options:
+- id: a
+  text: Use the current context so the command remains shorter
+- id: b
+  text: Trust the context label because it includes the production environment name
+- id: c
+  text: Set the namespace to `payments` and omit all context checks
+- id: d
+  text: Verify the configured API endpoint and use the intended context explicitly
+answer:
+- d
+explanation:
+  correct: Context names are local labels and can be stale or misleading. Verify the configured endpoint against
+    an approved inventory and select the intended context explicitly.
+  wrong:
+    a: The current context may differ from the change target and hides that choice from the command.
+    b: A descriptive name does not prove which API server or identity the context references.
+    c: A namespace scopes namespaced resources but does not choose or validate the target cluster.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
+  title: Organizing Cluster Access Using kubeconfig Files (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The kubectl command-line tool uses kubeconfig files to find the information it needs to choose a cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

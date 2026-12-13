@@ -2,11 +2,9 @@ package web
 
 import (
 	"net/http"
-	"path/filepath"
+
 	"strings"
 	"testing"
-
-	"opencertacademy.com/oca/internal/content"
 )
 
 // The landing page explains the platform before any sign-in, even in private
@@ -47,11 +45,7 @@ func TestLessonPlayerAndProgress(t *testing.T) {
 		t.Error("the first lesson should not carry a checkpoint quiz")
 	}
 	// The lesson that closes the first block carries the quiz for the block.
-	root, _ := filepath.Abs(filepath.Join("..", "..", ".."))
-	lib, err := content.Load(root)
-	if err != nil {
-		t.Fatal(err)
-	}
+	lib := e.lib
 	c := lib.Course("az-900", "en")
 	var cp string
 	for _, l := range c.Lessons {

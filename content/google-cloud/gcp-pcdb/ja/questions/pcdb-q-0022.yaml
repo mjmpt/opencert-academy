@@ -1,0 +1,20 @@
+id: pcdb-q-0022
+exam: gcp-pcdb
+lang: ja
+scenario: ある診療所では、リレーショナル制約を持つPostgreSQLアプリケーションを運用しており、マネージドサービスの利用を希望しています。分散型のマルチリージョンデータベースが必要だとは特定されていません。
+question: マネージドPostgreSQLのデプロイに向けて、アーキテクトが最初に評価すべきサービスはどれですか？
+options:
+- id: a
+  text: 各リレーショナルテーブルをドキュメントとして表現するFirestore
+- id: b
+  text: 患者ごとに行キーを割り当てたBigtable
+- id: c
+  text: トランザクション処理の信頼できる唯一の情報源としてのBigQuery
+- id: d
+  text: Cloud SQL for PostgreSQL
+explanation:
+  correct: Cloud SQLはPostgreSQL向けのマネージドリレーショナルデータベースサービスを提供し、指定されたエンジンとリレーショナルアプリケーションモデルに合致します。
+  wrong:
+    a: Firestoreはドキュメント指向であり、リレーショナル操作や制約を再設計する必要があります。
+    b: Bigtableはワイドカラム型のキーバリューサービスであるため、リレーショナル制約やクエリ動作をそのまま維持するものではありません。
+    c: BigQueryはデータの管理と分析を目的としており、診療所のリレーショナルなトランザクションシステムとして使うものではありません。

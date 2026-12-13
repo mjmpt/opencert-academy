@@ -1,0 +1,44 @@
+id: kca-q-0053
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A policy condition checks the submitting user name from an AdmissionReview. An operator proposes enabling
+  background evaluation so old objects can be audited too.
+question: What is the safest policy configuration decision?
+options:
+- id: a
+  text: Disable background evaluation for this policy because scans lack request user information
+- id: b
+  text: Enable background scans and substitute the controller service account identity
+- id: c
+  text: Enable background scans only during admission failures
+- id: d
+  text: Keep background enabled and treat missing identity as a match
+answer:
+- a
+explanation:
+  correct: Background scans do not have the original AdmissionReview user. Disable background evaluation for a rule
+    that requires that identity.
+  wrong:
+    b: The controller identity is not the original requester.
+    c: Treating unavailable identity as a match can change policy meaning.
+    d: Background evaluation does not run only after an admission failure.
+sources:
+- url: https://kyverno.io/docs/guides/reports/
+  title: Policy Reports (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - do not have the original AdmissionReview request’s user information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

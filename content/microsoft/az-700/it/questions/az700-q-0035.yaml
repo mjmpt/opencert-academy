@@ -1,0 +1,31 @@
+id: az700-q-0035
+exam: az-700
+lang: it
+scenario: Un’applicazione pubblica deve inoltrare il traffico in ingresso e in uscita
+  attraverso un set di scalabilità di firewall stateful di terze parti. Il team firewall
+  segnala che entrambe le direzioni di ogni flusso devono raggiungere la stessa istanza
+  dell’appliance.
+question: Quali due affermazioni descrivono la progettazione appropriata con Gateway
+  Load Balancer? Selezionare due risposte.
+options:
+- id: a
+  text: Collegare tramite chaining un frontend consumer supportato a Gateway Load
+    Balancer.
+- id: b
+  text: Usare il routing DNS per priorità per far transitare i pacchetti dell’applicazione
+    attraverso l’appliance.
+- id: c
+  text: Usare il percorso dell’appliance di Gateway Load Balancer e convalidare la
+    simmetria dei flussi.
+- id: d
+  text: Impostare il frontend di Gateway Load Balancer come hop successivo di una
+    UDR.
+explanation:
+  correct: Gateway Load Balancer usa il chaining per inserire NVA e mantiene l’affinità
+    del flusso, così l’appliance gestisce il traffico in modo simmetrico.
+  wrong:
+    b: Traffic Manager seleziona gli endpoint tramite risposte DNS e non costituisce
+      un percorso inline per i pacchetti.
+    d: Gli indirizzi IP frontend di Gateway Load Balancer non possono essere configurati
+      direttamente come hop successivi di una UDR. I consumer supportati usano il
+      chaining.

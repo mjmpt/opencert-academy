@@ -1,0 +1,43 @@
+id: ghf-q-0018
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pull request implements a fix for a previously reported issue and needs to provide a clear handoff.
+question: What should the author include to make the change traceable to its reported problem?
+options:
+- id: a
+  text: Paste the entire issue log into the title
+- id: b
+  text: Link the issue and summarize the change in the pull request body
+- id: c
+  text: Use only an emoji in the body
+- id: d
+  text: Replace the issue with a wiki page and omit the pull request context
+answer:
+- b
+explanation:
+  correct: GitHub Flow guidance recommends a pull request summary and linking the related issue so stakeholders
+    can navigate between them.
+  wrong:
+    a: A title cannot convey adequate context and raw logs may expose sensitive information.
+    c: An emoji does not explain scope or connect records.
+    d: A wiki page does not substitute for context in the pull request.
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue
+  title: Getting started with writing and formatting on GitHub
+  checked: '2026-12-13'
+  expect:
+  - You can link a pull request or branch to an issue to show that a fix is in progress
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

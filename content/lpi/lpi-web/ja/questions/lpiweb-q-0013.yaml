@@ -1,0 +1,20 @@
+id: lpiweb-q-0013
+exam: lpi-web
+lang: ja
+scenario: 開発者が英語の診療所ページを作成し、標準準拠モードの HTML 文書に主言語を宣言したいと考えています。
+question: DOCTYPE とルート要素の言語を正しく指定する開始部分の構造はどれですか？
+options:
+- id: a
+  text: <!doctype html><html lang="en">
+- id: b
+  text: <html><head lang="en"><!doctype html>
+- id: c
+  text: <!doctype html><head lang="en"><body>
+- id: d
+  text: <html lang="en"><!doctype html><head>
+explanation:
+  correct: DOCTYPE はルートの html 要素より前に置き、lang で主言語を指定します。
+  wrong:
+    b: DOCTYPE はルート要素より前に置く必要があります。また、head の lang では文書の言語を宣言できません。
+    c: ルートの html 要素がないため、文書のルートに言語が割り当てられていません。
+    d: DOCTYPE はルートの html 要素の前に置く必要があり、その中に置いてはいけません。

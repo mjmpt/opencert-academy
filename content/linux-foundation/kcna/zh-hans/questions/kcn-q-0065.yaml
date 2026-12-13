@@ -1,0 +1,20 @@
+id: kcn-q-0065
+exam: kcna
+lang: zh-hans
+scenario: 一个研究团队希望组合使用两项开源服务。两者都发布了 API，但其中一项使用的身份流程和数据架构与团队预期不同。最佳架构应对是什么？
+question: 哪种做法可以降低集成风险？
+options:
+- id: a
+  text: Remove interface tests because open source projects expose their implementation.
+- id: b
+  text: Choose the service with more stars and infer that its API is compatible.
+- id: c
+  text: Assume the CNCF stage guarantees compatible identity and schema behavior.
+- id: d
+  text: Document the required interface behavior and test the identity and data paths together.
+explanation:
+  correct: 必须针对工作负载实际使用的接口、版本、身份和数据路径验证兼容性。
+  wrong:
+    a: 能够访问开源代码，并不意味着不再需要稳定的接口和测试。
+    b: 受欢迎程度不能证明两个系统会按要求集成。
+    c: 成熟度阶段不能保证功能或协议兼容性。

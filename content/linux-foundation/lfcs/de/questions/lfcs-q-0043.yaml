@@ -1,0 +1,26 @@
+id: lfcs-q-0043
+exam: lfcs
+lang: de
+scenario: Ein Virtualisierungshost muss zwei Gastschnittstellen mit dem Ethernet-Segment des Lagers verbinden und
+  den Host in diesem Segment erreichbar halten. Der Administrator hat bereits zwei physische Uplinks zu bond0 zusammengefasst.
+question: Welche zusätzliche Linux-Schnittstelle sollte die Gäste verbinden und die Hostadresse in diesem Layer-2-Segment
+  tragen?
+options:
+- id: a
+  text: Eine statische Route von jeder Gastadresse zu den physischen Uplinks.
+- id: b
+  text: Ein zweiter Bond mit den Gastschnittstellen als physische Slaves.
+- id: c
+  text: Eine Bridge mit bond0 und den Gastschnittstellen als Ports.
+- id: d
+  text: Ein Loopback-Gerät, dem die Gastschnittstellen als Aliase zugewiesen sind.
+explanation:
+  correct: Eine Bridge leitet Ethernet-Frames zwischen ihren Ports weiter. Wenn der Bond und die Gastschnittstellen
+    angeschlossen werden, können sie dasselbe Layer-2-Segment nutzen, wobei die Hostadresse auf der Bridge konfiguriert
+    wird.
+  wrong:
+    a: Routen wählen IP-Nächste-Hops aus und können Gastschnittstellen nicht mit demselben Layer-2-Segment verbinden.
+    b: Ein Bond fasst Verbindungen zu einer logischen Schnittstelle zusammen, bietet aber nicht die hier beschriebene
+      switchartige Weiterleitung zwischen Gast-Ports.
+    d: Loopback-Schnittstellen dienen der lokalen Kommunikation des Hosts und leiten den Gastverkehr nicht an physische
+      Verbindungen weiter.

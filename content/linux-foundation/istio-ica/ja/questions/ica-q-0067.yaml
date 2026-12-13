@@ -1,0 +1,20 @@
+id: ica-q-0067
+exam: istio-ica
+lang: ja
+scenario: エンジニアは、ルーティング設定一式を適用する前に、無効なゲートウェイ参照を検出したいと考えています。この設定一式には参照されているIstioリソースがすべて含まれており、クラスターにアクセスせずにチェックする必要があります。
+question: このデプロイ前チェックに適したコマンドモードはどれですか？
+options:
+- id: a
+  text: istioctl proxy-status --use-kube=false ./manifests
+- id: b
+  text: kubectl apply --dry-run=serverを実行した後、メッシュ全体を再起動する
+- id: c
+  text: istioctl proxy-config routes --all-namespaces ./manifests
+- id: d
+  text: istioctl analyze --use-kube=false ./manifests/*.yaml
+explanation:
+  correct: analyzeはローカルの設定ファイルを検査できます。--use-kube=falseを指定すると、この自己完結した設定一式に対して実行する際に、稼働中のKubernetesクラスターを使用しません。
+  wrong:
+    a: proxy-statusは接続中のプロキシの同期状態を報告するもので、ローカルマニフェストの解析機能ではありません。
+    b: サーバー側のドライランはKubernetesのアドミッションを検証しますが、メッシュの再起動は無関係であり、障害を伴います。
+    c: proxy-configは特定のプロキシから生成済みの設定を読み取るもので、ローカルのリソース一式を解析するものではありません。

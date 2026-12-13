@@ -1,0 +1,29 @@
+id: az700-q-0058
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Se está evaluando una nueva directiva WAF de Application Gateway mientras
+  el equipo comprueba si hay falsos positivos.
+question: ¿Qué modo registra las solicitudes coincidentes sin bloquearlas?
+options:
+- id: a
+  text: Prevention
+- id: b
+  text: Disabled
+- id: c
+  text: Detection
+- id: d
+  text: Redirect
+explanation:
+  correct: El modo Detection supervisa y registra las solicitudes coincidentes mientras
+    permite que continúen.
+  wrong:
+    a: Prevention aplica las acciones configuradas a las solicitudes coincidentes.
+    b: Disabled pausa la inspección y omite la evaluación de WAF.
+    d: Redirect es una configuración de acción, no el modo de funcionamiento de WAF
+      descrito.

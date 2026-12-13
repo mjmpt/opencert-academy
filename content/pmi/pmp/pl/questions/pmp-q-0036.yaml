@@ -1,0 +1,20 @@
+id: pmp-q-0036
+exam: pmp
+lang: pl
+scenario: 'W trakcie projektu pojawia się nowy interesariusz: organ regionalny, którego zgoda stała się wymagana po zmianie zakresu.'
+question: Jakie powinno być pierwsze działanie związane z zaangażowaniem?
+options:
+- id: a
+  text: Dodać go do listy dystrybucyjnej
+- id: b
+  text: Rozpoznać i przeanalizować nowego interesariusza, a następnie dostosować sposób zaangażowania do jego potrzeb i uprawnień decyzyjnych
+- id: c
+  text: Poprosić go o zapoznanie się z informacjami na stronie projektu
+- id: d
+  text: Zaczekać na następne posiedzenie komitetu sterującego
+explanation:
+  correct: Nowych interesariuszy trzeba rozpoznać i przeanalizować, a następnie celowo zaangażować. Sama lista dystrybucyjna nie uwzględnia uprawnień decyzyjnych.
+  wrong:
+    a: Lista mailingowa służy do informowania, ale nie uzgadnia stanowisk.
+    c: Strona internetowa nie dostosowuje informacji do potrzeb organu wydającego zgodę.
+    d: Czekanie może sprawić, że zgoda stanie się przeszkodą w późnej fazie projektu.

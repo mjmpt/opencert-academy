@@ -1,0 +1,44 @@
+id: tfadv-q-0044
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-3d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A core infrastructure configuration places a subnet in a child module. A separate application configuration
+  needs the subnet ID through the root configuration's outputs.
+question: What must the core configuration expose for a remote-state consumer to read that value?
+options:
+- id: a
+  text: A provider alias that names the child module's subnet resource.
+- id: b
+  text: A local value with the same name as the child module output.
+- id: c
+  text: A root-level output that explicitly passes through the child module output.
+- id: d
+  text: A CLI workspace whose name matches the child module label.
+answer:
+- c
+explanation:
+  correct: The remote-state data source exposes root-level outputs. The root module must explicitly pass through
+    a child module output when a consumer needs it.
+  wrong:
+    a: Provider aliases select provider configurations and do not publish module values to another state.
+    b: A local value exists only within its configuration and is not part of the root output interface.
+    d: Workspace names select state contexts; they do not expose nested module outputs.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state/remote-state-data
+  title: The terraform_remote_state Data Source
+  checked: '2026-12-13'
+  expect:
+  - Only the root-level output values from the remote state snapshot are exposed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

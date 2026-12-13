@@ -1,0 +1,27 @@
+id: itil-q-0073
+exam: itil5f
+lang: es
+scenario: Las unidades de un banco quieren ampliar el uso de la IA. La evaluación
+  de capacidades revela que las herramientas son sólidas, pero las reglas de calidad
+  de los datos son deficientes y no se practica el muestreo de precisión.
+question: ¿Qué indica el modelo de capacidad de IA?
+options:
+- id: a
+  text: Implantarla en todas partes porque las herramientas son sólidas
+- id: b
+  text: Evaluar únicamente la dimensión tecnológica
+- id: c
+  text: Prohibir la IA hasta que todos los elementos sean perfectos
+- id: d
+  text: Corregir los elementos con menor capacidad, las reglas de datos y el muestreo
+    de calidad, antes de ampliar el alcance
+explanation:
+  correct: La evaluación de capacidades identifica el elemento más débil. Ampliar
+    el uso antes de corregir los datos y la medición aumenta el riesgo sin controlar.
+  wrong:
+    a: Unas herramientas sólidas no compensan la falta de control de los datos ni
+      la ausencia de medición de los resultados.
+    b: La capacidad abarca conjuntamente la rendición de cuentas, los datos, las herramientas,
+      las competencias y la medición.
+    c: Una secuenciación proporcional es mejor tanto que la imprudencia como que las
+      prohibiciones generales.

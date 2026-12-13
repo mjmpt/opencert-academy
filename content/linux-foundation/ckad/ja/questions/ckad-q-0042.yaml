@@ -1,0 +1,20 @@
+id: ckad-q-0042
+exam: ckad
+lang: ja
+scenario: オペレーターは namespace `media` にカスタムリソースを適用しようとしています。
+question: その名前空間がそのリソースに対して有効かどうかは、何によって決まりますか？
+options:
+- id: a
+  text: kubectl で現在設定されている名前空間。
+- id: b
+  text: コントローラーの Deployment 名。
+- id: c
+  text: API グループ名のみ。
+- id: d
+  text: CustomResourceDefinition で宣言されているスコープ。
+explanation:
+  correct: CRD は、カスタムタイプのスコープが Namespaced か Cluster かを宣言します。現在のコンテキストや API グループによってスコープが決まることはなく、コントローラーの名前もオブジェクトのスコープとは無関係です。
+  wrong:
+    a: 現在の namespace は、namespace 指定を省略した場合の作成先に影響しますが、CRD が宣言したスコープは変更しません。
+    b: コントローラー Deployment の名前は、CRD が宣言するカスタムリソースのスコープを決めません。
+    c: API グループはリソース種別のまとまりを示しますが、Namespaced か Cluster かは決めません。

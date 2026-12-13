@@ -1,0 +1,30 @@
+id: itil-q-0078
+exam: itil5f
+lang: es
+scenario: Un proyecto de un ayuntamiento entrega un sistema a tiempo y dentro del
+  presupuesto. Tres meses después, el personal no sabe utilizarlo con confianza y
+  los ahorros previstos no se han materializado.
+question: ¿Qué explicación se ajusta a la complementariedad entre ITIL (Version 5)
+  y PRINCE2?
+options:
+- id: a
+  text: PRINCE2 prohíbe medir los resultados después del proyecto
+- id: b
+  text: El éxito del proyecto garantiza el valor del servicio
+- id: c
+  text: ITIL solo empieza cuando fracasa un proyecto
+- id: d
+  text: El proyecto entregó los productos, pero fueron incompletas la transferencia
+    a la gestión del servicio, la preparación y la medición de beneficios, por lo
+    que no se obtuvieron los resultados
+explanation:
+  correct: PRINCE2 controla el proyecto acotado. ITIL asume la responsabilidad del
+    ciclo de vida y demuestra el valor en la operación. La falta de transferencia
+    y revisión de beneficios rompe la conexión entre ambos.
+  wrong:
+    a: La revisión de beneficios tras el cierre forma parte de una gestión disciplinada
+      del proyecto y del servicio.
+    b: Entregar productos a tiempo sin obtener resultados operativos no constituye
+      un éxito de valor.
+    c: ITIL rige los servicios de forma continua. Los proyectos los cambian. Se necesitan
+      ambos.

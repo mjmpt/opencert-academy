@@ -1,0 +1,44 @@
+id: cks-q-0034
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team adds an egress-only NetworkPolicy selecting every Pod in a namespace. It lists policyTypes as Egress
+  and has no egress rules. The CNI supports Kubernetes NetworkPolicy.
+question: What outbound behavior should the team expect for selected Pods?
+options:
+- id: a
+  text: Only connections to other namespaces are denied, while internet access remains open.
+- id: b
+  text: New outbound connections are denied, including DNS unless a separate rule permits it.
+- id: c
+  text: The policy changes inbound access but leaves all outbound connections unchanged.
+- id: d
+  text: Outbound connections are allowed until a matching ingress policy is created.
+answer:
+- b
+explanation:
+  correct: Egress isolation permits only traffic matched by applicable egress rules. With no egress entries, no
+    new outbound destination is allowed, and DNS needs a separate allowance.
+  wrong:
+    a: NetworkPolicy does not preserve internet access by default after egress isolation applies.
+    c: policyTypes explicitly makes this policy apply to egress, not ingress.
+    d: Ingress and egress isolation are independent directions.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies
+  checked: '2026-12-13'
+  expect:
+  - A default deny-all egress policy also blocks DNS traffic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

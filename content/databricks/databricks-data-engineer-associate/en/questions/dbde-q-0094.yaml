@@ -1,0 +1,43 @@
+id: dbde-q-0094
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-gov-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A support analyst has SELECT on a customer table, but records outside the analyst’s permitted region do
+  not appear in query results.
+question: Which control most directly accounts for the missing rows?
+options:
+- id: a
+  text: USE SCHEMA hid rows based on the table owner.
+- id: b
+  text: A column mask converted the region value to NULL and deleted matching records.
+- id: c
+  text: A row filter function evaluated the records and excluded rows that failed its condition.
+- id: d
+  text: BROWSE removed records from the query result while preserving metadata.
+answer:
+- c
+explanation:
+  correct: A row filter evaluates each row at query time and excludes rows for which its function returns FALSE.
+  wrong:
+    a: USE SCHEMA permits use of a container and does not filter rows by user region.
+    b: A column mask changes values in a column; it does not exclude records from query results.
+    d: BROWSE provides metadata discovery and does not change query results.
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/
+  title: Databricks Unity Catalog documentation
+  checked: '2026-12-13'
+  expect:
+  - row filters and column masks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

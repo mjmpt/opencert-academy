@@ -1,0 +1,44 @@
+id: gcd-q-0045
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new Cloud Run revision shows a higher error ratio than the stable revision during a canary. The stable
+  revision is healthy and can serve the current schema.
+question: What should the incident lead do first to limit exposure?
+options:
+- id: a
+  text: Increase the candidate revision maximum and continue promotion.
+- id: b
+  text: Scale both revisions to zero while investigating.
+- id: c
+  text: Delete the stable revision to prevent mixed behavior.
+- id: d
+  text: Reduce traffic to the candidate and verify user-facing metrics on the stable path.
+answer:
+- d
+explanation:
+  correct: Reducing candidate traffic limits impact while checking user-facing metrics on the known healthy stable
+    path.
+  wrong:
+    a: More candidate capacity does not address its higher error ratio, and continuing promotion increases exposure.
+    b: Scaling both revisions to zero interrupts service even though the stable revision can serve the current schema.
+    c: Deleting the healthy stable revision removes the rollback path and increases operational risk.
+sources:
+- url: https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - roll out a new revision gradually
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

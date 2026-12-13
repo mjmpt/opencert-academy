@@ -1,0 +1,16 @@
+id: itil-q-0023
+exam: itil5f
+lang: pl
+scenario: "Zmiany demograficzne i starzenie się pracowników sprawiają, że brakuje doświadczonych pracowników centrum obsługi. Dostawcy automatyzacji obiecują zniwelować tę lukę. Planowanie zatrudnienia musi uwzględnić tę sytuację."
+question: "Która analiza jest poprawna?"
+options:
+  - { id: a, text: "Czynniki zewnętrzne nigdy nie wpływają na wewnętrzne planowanie zatrudnienia" }
+  - { id: b, text: "Automatyzacja eliminuje wymiar ludzi z planowania" }
+  - { id: c, text: "Demografia to czynnik technologiczny, więc należy kupić więcej automatyzacji" }
+  - { id: d, text: "Zmiany społeczne i demograficzne są czynnikami zewnętrznymi wpływającymi na organizacje i ludzi. Odpowiedź może łączyć rekrutację, szkolenia, automatyzację i decyzje dotyczące dostawców" }
+explanation:
+  correct: "Demografia to zewnętrzny czynnik społeczny. Wywiera presję na wymiar ludzi, a odpowiedź może obejmować kilka działań w różnych wymiarach."
+  wrong:
+    a: "Zmiany zewnętrzne regularnie wpływają na planowanie wewnętrznych zdolności organizacji."
+    b: "Automatyzacja zmienia pracę ludzi. Nie eliminuje potrzeby jej planowania."
+    c: "Zakup narzędzi bez zmian w umiejętnościach, rolach i procesach powiela typowy błąd polegający na skupieniu się wyłącznie na technologii."

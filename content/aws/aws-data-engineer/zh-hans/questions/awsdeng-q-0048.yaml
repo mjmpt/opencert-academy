@@ -1,0 +1,20 @@
+id: awsdeng-q-0048
+exam: aws-data-engineer
+lang: zh-hans
+scenario: Glue 任务成功启动，但由于状态机无法确定运行状态，任务一直处于进行中。
+question: 哪项权限与状态轮询直接相关？
+options:
+- id: a
+  text: glue:GetJobRun
+- id: b
+  text: athena:StartQueryExecution
+- id: c
+  text: glue:CreateDatabase
+- id: d
+  text: s3:ListAllMyBuckets
+explanation:
+  correct: Step Functions 文档指出，glue:GetJobRun 是 Glue 集成所需的监控权限。
+  wrong:
+    b: 执行 Athena 查询与监控 Glue 运行无关。
+    c: 创建数据库无法报告作业状态。
+    d: 列出存储桶无法提供 Glue 作业状态。

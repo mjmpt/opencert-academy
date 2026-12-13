@@ -1,0 +1,81 @@
+---
+exam: aws-security-specialty
+lang: pt-br
+id: awsscs-l-009
+title: Diagnosticar lacunas nos alarmes do CloudWatch e falsa confiança
+summary: Rastreie um alerta desde a entrada de métricas ou logs, passando pelo estado do alarme, até a configuração da ação.
+---
+
+## Cenário
+
+Um centro de operações de segurança não recebe notificações quando as falhas de autenticação aumentam bruscamente em um aplicativo. O painel do CloudWatch mostra um gráfico, mas os responsáveis pela resposta não conseguem determinar se o alarme avaliou os dados pretendidos, entrou no estado ALARM ou falhou ao invocar sua ação. O responsável pelo serviço precisa de uma sequência de diagnóstico que preserve a distinção entre detecção e notificação.
+
+## O que você precisa saber
+
+### Siga a cadeia do alerta
+
+Um alarme do CloudWatch é uma cadeia de dependências. Um alarme de métrica avalia uma métrica ou uma expressão de matemática de métricas em relação a um limite ao longo de períodos de avaliação. Um alarme de logs avalia os resultados de uma consulta agendada do CloudWatch Logs Insights. Um alarme composto avalia os estados de outros alarmes. Em seguida, o alarme pode invocar ações configuradas, como publicar em um tópico do SNS ou criar uma investigação ou um incidente. Um gráfico no painel não comprova que toda essa cadeia funciona.
+
+Quando falta uma notificação, primeiro inspecione o estado e o histórico do alarme. Se ele nunca entrou no estado ALARM, investigue a entrada, as dimensões, a consulta, o limite, o período ou o tratamento de dados ausentes. Se entrou no estado ALARM, mas nenhuma notificação chegou, inspecione a ação configurada e o destino. O CloudWatch não valida se as ações configuradas existem, e a AWS alerta que não detecta certos erros resultantes de ações do SNS ou do EC2. Portanto, um alarme pode ser avaliado corretamente enquanto sua rota subsequente está com defeito.
+
+Um alarme de métrica identifica uma métrica ou expressão específica. As dimensões fazem parte da identidade da métrica. Uma métrica personalizada com o namespace e o nome corretos, mas sem as dimensões necessárias, pode não representar a carga de trabalho pretendida. Em um alarme de logs, a consulta agendada do Logs Insights deve retornar o resultado agregado esperado. Confirme a seleção de grupos de logs, o intervalo de tempo, as premissas de análise e os campos retornados pela consulta antes de alterar o limite do alarme. Caso contrário, a resposta pode ocultar um defeito de ingestão ou de consulta ao facilitar que o limite seja atingido.
+
+### Interprete os estados dos alarmes com cuidado
+
+`OK` significa que os dados avaliados não violam o limite segundo a regra configurada. `ALARM` significa que a regra foi violada. `INSUFFICIENT_DATA` significa que o alarme não tem dados suficientes para avaliar conforme a configuração; isso pode ocorrer quando um recurso não emite métricas em determinadas condições ou quando não há dados de métricas. A AWS documenta que alguns recursos não emitem dados de métricas em estados específicos e que cada alarme pode especificar como os dados ausentes devem ser tratados. Não presuma que todo estado `INSUFFICIENT_DATA` signifique um ataque ou uma falha do serviço de alarmes.
+
+Alarmes compostos podem reduzir o ruído ao exigir uma combinação de estados dos alarmes subjacentes. Esse filtro também cria uma dependência: um alarme composto que permanece em OK pode refletir uma condição falsa em um dos alarmes filhos. Rastreie cada alarme filho e verifique seu estado, sua entrada e seu histórico de avaliação. Alarmes compostos podem enviar notificações e criar determinados registros operacionais, mas não podem executar ações do EC2 ou do Auto Scaling. Selecione ações que correspondam ao tipo de alarme e à resposta pretendida.
+
+As ações dos alarmes ocorrem quando há mudanças de estado, com uma exceção documentada para ações do Auto Scaling. Um teste que define manualmente o estado de um alarme é temporário até a próxima comparação. Uma notificação de teste ou mudança de estado não deve ser confundida com prova de que a métrica subjacente ou a consulta de logs está correta. Mantenha os testes de produção sob controle e registre qual etapa cada teste exercitou.
+
+## Como funciona na prática
+
+Para um alerta de falha de autenticação, comece com um intervalo de tempo conhecido e um evento de teste inofensivo. Confirme que o log de origem chegou ao grupo de logs pretendido. Execute a consulta do Logs Insights diretamente e verifique se ela retorna a contagem que o alarme deve avaliar. Em seguida, inspecione o histórico de estado do alarme e o destino da ação configurada.
+
+```text
+Input: application authentication events
+Query: count matching failures by evaluation window
+Alarm: threshold comparison over configured periods
+Action: SNS topic or approved incident workflow
+```
+
+Para um alarme de métrica, inspecione o namespace, o nome da métrica, as dimensões, a estatística, o limite e os períodos de avaliação. Para um alarme de logs, inspecione a consulta, o agendamento, os grupos selecionados e a saída agregada. Para um alarme composto, rastreie a expressão da regra e cada alarme referenciado. Não ajuste as três camadas de uma só vez. Corrija um defeito identificado, execute o teste novamente e registre se o alarme mudou de estado e se o destino da ação o recebeu.
+
+Uma tabela de investigação prática no registro do incidente pode acompanhar o horário, as evidências do produtor, o resultado da entrada do alarme, o estado do alarme e o resultado da ação. Se o evento de log nunca chegou, corrija os registros do produtor antes de modificar o alarme. Se o resultado da consulta for zero apesar da presença do evento, inspecione a análise e os filtros. Se o alarme entrar no estado ALARM, mas o assinante do SNS não receber nada, valide o ARN do tópico, a política do tópico, as assinaturas e qualquer status de entrega relevante. Se a ação do alarme for inválida, corrija esse destino e teste-o separadamente.
+
+Por fim, verifique o caminho de recuperação. Um alarme que entra uma vez no estado ALARM, mas não retorna a OK, pode ter uma entrada desatualizada, comportamento relacionado a dados ausentes ou um limite inadequado ao padrão operacional. O objetivo é diagnosticar a solução completa de monitoramento de segurança, não apenas fazer um bloco colorido aparecer no painel. Preserve evidências suficientes para demonstrar qual etapa foi testada e o que mudou.
+
+### Comparação diagnóstica
+
+| Etapa do alarme | Evidências a inspecionar | Falha comum |
+|---|---|---|
+| Produtor e ingestão | Evento de log ou métrica na conta, Região e intervalo de tempo esperados | Dados de origem ausentes ou escopo incorreto |
+| Entrada do alarme | Dimensões da métrica ou resultado do Logs Insights | Identidade da métrica, consulta ou filtro incorretos |
+| Avaliação | Estado e histórico do alarme | Limite, períodos ou comportamento de dados ausentes |
+| Regra composta | Estados dos alarmes filhos e expressão da regra | Uma dependência nunca atinge o estado exigido |
+| Ação | Destino configurado e evidências de entrega | Destino de SNS ou incidente inválido ou sem autorização |
+
+## Armadilhas comuns
+
+- **Tratar um gráfico do painel como teste do alarme.** Verifique separadamente a entrada e o histórico de estado do alarme.
+- **Reduzir o limite antes de validar a consulta.** Confirme que o evento foi ingerido e que a consulta retorna a contagem pretendida.
+- **Interpretar `INSUFFICIENT_DATA` como sinal de ataque.** Verifique se o recurso monitorado emite dados nesse estado e analise o tratamento de dados ausentes.
+- **Presumir que o CloudWatch validou uma ação do SNS.** Verifique se o destino existe e pode receber a ação.
+- **Ignorar os alarmes filhos em um alarme composto.** Rastreie todas as condições da regra composta.
+- **Usar uma mudança manual de estado como prova de ponta a ponta.** Ela testa um estado temporário, não o caminho do produtor ou da consulta.
+
+## Foco no exame
+
+- Diferencie as entradas de alarmes de métrica, de logs e compostos.
+- Rastreie falhas desde os dados do produtor, passando pela avaliação do alarme, até a entrega da ação.
+- Interprete `INSUFFICIENT_DATA` considerando os dados ausentes e o comportamento dos recursos.
+- Valide dimensões, resultados de consultas, histórico de estado e destinos das ações configuradas.
+- Reconheça que alarmes compostos podem reduzir o ruído, mas dependem da correção dos alarmes filhos.
+
+## Resumo
+
+- Um gráfico funcional não comprova que uma ação do alarme funciona.
+- As dimensões da métrica e os resultados das consultas do Logs Insights determinam o que o alarme avalia.
+- O histórico de estado separa problemas de entrada e avaliação dos problemas de entrega da ação.
+- O CloudWatch não valida se todos os destinos de ação configurados podem ser usados.
+- A verificação de ponta a ponta deve testar cada etapa com um evento controlado.

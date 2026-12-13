@@ -1,0 +1,50 @@
+id: tf-q-0018
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-2c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A plan targets the right region but uses the wrong account identity.
+question: Which statement is accurate?
+options:
+- id: a
+  text: A resource name overrides the provider identity.
+- id: b
+  text: The workspace name automatically chooses the matching AWS account credentials.
+- id: c
+  text: Terraform infers the intended account from the ticket text.
+- id: d
+  text: The alias selects a provider configuration, while its identity and permissions determine access.
+answer:
+- d
+explanation:
+  correct: An alias selects a provider configuration. That configuration’s credentials and permissions determine
+    the account access.
+  wrong:
+    a: A resource label does not override the provider configuration selected for that resource.
+    b: A workspace selects a state context. It does not automatically select AWS credentials or account identity.
+    c: Terraform does not infer an AWS account from a ticket or resource name; the selected credentials and permissions
+      determine identity.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/providers/configuration
+  title: Provider block reference for the Terraform configuration language
+  checked: '2026-12-12'
+  expect:
+  - provider blocks
+  - alias
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Overview of the core Terraform workflow
+  checked: '2026-12-12'
+  expect:
+  - core Terraform workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

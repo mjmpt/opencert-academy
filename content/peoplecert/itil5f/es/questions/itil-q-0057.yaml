@@ -1,0 +1,24 @@
+id: itil-q-0057
+exam: itil5f
+lang: es
+scenario: Una plantilla de métricas solicita el término que designa las medidas que indican si una práctica tiene éxito, junto con las propias medidas sin procesar.
+question: 'Escriba el término que acompaña a metric en los factores de éxito de una práctica: ____'
+options:
+- id: a
+  text: Incident
+- id: b
+  text: Critical success factor
+- id: c
+  text: Prototype
+- id: d
+  text: Warranty
+accept:
+- Critical success factor
+- CSF
+fold_case: true
+explanation:
+  correct: Una metric es una medición. Un critical success factor es la condición o medida que indica si se están alcanzando los objetivos de la práctica.
+  wrong:
+    a: Un incident es un evento de fallo operativo, no una medida de éxito.
+    c: Un prototype demuestra un diseño. No es un término de métricas de prácticas.
+    d: Warranty se refiere a la garantía del servicio. El término que acompaña a metric es critical success factor.

@@ -1,0 +1,43 @@
+id: ckad-q-0024
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Kustomize build renders the expected image, but the applied Deployment never becomes Ready.
+question: What should the operator conclude first?
+options:
+- id: a
+  text: The build proves the application is healthy, so the readiness display is stale
+- id: b
+  text: Repeat kubectl kustomize until the controller reconciles the Deployment
+- id: c
+  text: Kustomize rendering confirms desired YAML; inspect Deployment conditions, Pod events, and runtime dependencies
+- id: d
+  text: Change the overlay namespace because rendered output cannot be applied
+answer:
+- c
+explanation:
+  correct: Rendering proves the transformation output, not controller convergence. Runtime status and events identify
+    scheduling, image, or readiness faults.
+  wrong:
+    a: Rendered YAML cannot prove runtime health.
+    b: Rendering does not submit changes to the API server.
+    d: An overlay can be applied when it renders correctly; namespace changes should follow evidence.
+sources:
+- url: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+  title: Declarative management with Kustomize
+  checked: '2026-12-12'
+  expect:
+  - kubectl apply with --kustomize or -k flag
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

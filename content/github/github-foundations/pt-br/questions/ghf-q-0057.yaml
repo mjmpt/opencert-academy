@@ -1,0 +1,22 @@
+id: ghf-q-0057
+exam: github-foundations
+lang: pt-br
+scenario: Um administrador de segurança atribuiu licenças do Copilot Business, mas os usuários não conseguem selecionar um
+  modelo que aparece em uma comparação de recursos.
+question: O que o administrador deve verificar primeiro?
+options:
+- id: a
+  text: Se o usuário enviou uma alteração ao repositório
+- id: b
+  text: Se a política do administrador ou os controles de gastos limitam a disponibilidade
+- id: c
+  text: Se os usuários mudaram para o Codespaces
+- id: d
+  text: Se o repositório tem um arquivo README
+explanation:
+  correct: A documentação informa que a disponibilidade de recursos e modelos pode estar sujeita às políticas do administrador
+    e aos controles de gastos.
+  wrong:
+    a: Um commit no repositório não determina a disponibilidade de modelos do plano.
+    c: O Codespaces é um ambiente de desenvolvimento e não substitui a política do Copilot.
+    d: Um README não controla a elegibilidade para modelos do Copilot.

@@ -1,0 +1,25 @@
+id: ghf-q-0044
+exam: github-foundations
+lang: pt-br
+scenario: Uma pessoa responsável pela resposta quer fazer a triagem de atualizações do GitHub pelo celular e manter
+  o mesmo estado das notificações na caixa de entrada da web. A conta está com a entrega por e-mail ativada, mas
+  as notificações no GitHub estão desativadas.
+question: Qual alteração de configuração é necessária para o fluxo de trabalho da caixa de entrada do GitHub e do
+  celular descrito na documentação?
+options:
+- id: a
+  text: Desative a entrega por e-mail e todas as inscrições em repositórios.
+- id: b
+  text: Crie um quadro de projeto e atribua cada notificação a uma equipe.
+- id: c
+  text: Ative as notificações por E-mail e No GitHub nas configurações de notificação.
+- id: d
+  text: Marque todas as mensagens como concluídas antes de abrir o aplicativo móvel.
+explanation:
+  correct: As orientações de configuração do GitHub dizem que as notificações por E-mail e No GitHub devem estar
+    ativadas para usar as caixas de entrada do GitHub e do GitHub Mobile.
+  wrong:
+    a: Desativar o e-mail e as inscrições não ativa o fluxo de trabalho sincronizado das caixas de entrada da web
+      e do celular.
+    b: Um quadro de projeto gerencia itens de trabalho e não configura a entrega de notificações.
+    d: Concluído é uma ação de triagem da caixa de entrada, não uma configuração que ativa a entrega ou a sincronização.

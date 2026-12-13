@@ -1,0 +1,45 @@
+id: lfcs-q-0058
+exam: lfcs
+objective_ids:
+- lfcs-storage-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A design team needs several Linux clients to access the same project directory. The storage server should
+  own the directory tree and export it to authorized clients.
+question: Which storage approach matches this requirement?
+options:
+- id: a
+  text: Connect one NBD export to every client and format it independently.
+- id: b
+  text: Export the directory through NFS and mount the server path on each client.
+- id: c
+  text: Add the server's local disk device path to each client's /etc/fstab.
+- id: d
+  text: Create a separate ext4 filesystem on each client's root partition.
+answer:
+- b
+explanation:
+  correct: NFS presents a server export as a remote filesystem, matching shared directory access with server-side
+    storage ownership.
+  wrong:
+    a: NBD exposes block storage, and independent filesystems on the same writable export can corrupt data.
+    c: A server-local device node is not a client-accessible remote filesystem source.
+    d: Local root filesystems do not provide a shared project directory hosted by the storage server.
+sources:
+- url: https://man7.org/linux/man-pages/man8/mount.nfs.8.html
+  title: mount.nfs(8), Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - mount a Network File System
+  - servername:/path/to/share
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

@@ -1,0 +1,26 @@
+id: awsscs-q-0027
+exam: aws-security-specialty
+lang: es
+scenario: Se espera que un nuevo grupo de reglas de AWS WAF detecte solicitudes abusivas, pero el equipo de operaciones no
+  puede arriesgarse a bloquear el tráfico de pago el primer día. Disponen de tráfico de pruebas y pueden observar las coincidencias
+  en producción.
+question: ¿Qué secuencia de implementación limita mejor el impacto de los falsos positivos?
+options:
+- id: a
+  text: Habilitar el bloqueo en producción y luego revisar los tickets de soporte para determinar el impacto
+- id: b
+  text: Deshabilitar el registro, habilitar el bloqueo en pruebas y luego copiar la regla a producción
+- id: c
+  text: Probar y ajustar en pruebas, luego usar el modo de recuento con tráfico de producción antes de bloquear
+- id: d
+  text: Asociar el grupo de reglas al balanceador de carga de origen y dejar CloudFront sin protección
+explanation:
+  correct: AWS recomienda realizar primero pruebas o validaciones, y luego evaluar en producción en modo de recuento antes
+    de habilitar el bloqueo.
+  wrong:
+    a: Los tickets de soporte son evidencia tardía e incompleta para una implementación segura; el bloqueo debe realizarse
+      después de las pruebas y la medición del impacto.
+    b: El bloqueo en pruebas puede ayudar a validar el comportamiento, pero no mide las coincidencias en producción; además,
+      deshabilitar los registros elimina evidencia útil.
+    d: La ruta perimetral especificada es CloudFront, por lo que proteger solo un recurso distinto deja sin validar el límite
+      previsto.

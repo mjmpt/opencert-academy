@@ -1,0 +1,20 @@
+id: lpiweb-q-0034
+exam: lpi-web
+lang: ja
+scenario: 図書館のページでは、パディングと境界線を持つコンテンツパネルを使っています。スタッフがパネルの幅を100%に設定しましたが、外端が狭い親コンテナーからはみ出しています。
+question: 宣言した幅にパネルのパディングと境界線を含めるには、どの変更を行いますか？
+options:
+- id: a
+  text: 'パネルに `margin: border-box` を設定する'
+- id: b
+  text: 'パネルに `padding: content-box` を設定する'
+- id: c
+  text: 'パネルに `box-sizing: border-box` を設定する'
+- id: d
+  text: 'パネルに `width: inherit` を設定する'
+explanation:
+  correct: border-box のサイズ設定では、宣言した幅にコンテンツ、パディング、境界線が含まれます。そのため、マージンを加える前の100%幅は包含ブロック内に収まります。
+  wrong:
+    a: マージンは境界線の外側の空間を制御するもので、宣言した幅の計算方法は変わりません。
+    b: content-box は box-sizing のサイズ設定モードであり、この目的に使う有効なパディング値ではありません。
+    d: width を継承すると親の値がコピーされますが、適用される box-sizing のモデルはそのまま使われます。

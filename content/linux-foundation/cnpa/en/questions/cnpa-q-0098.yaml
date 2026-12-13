@@ -1,0 +1,44 @@
+id: cnpa-q-0098
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform lead wants to compare provisioning time before and after a template change. The existing report
+  starts timing when an operator begins work, which may be hours after the request was approved.
+question: What change makes the measurement more useful for evaluating the developer workflow?
+options:
+- id: a
+  text: Compare the new platform workflow with every service in the company as one average.
+- id: b
+  text: Exclude requests that took longer than one business day from both periods.
+- id: c
+  text: Replace the elapsed-time measure with a count of API calls made during provisioning.
+- id: d
+  text: Define consistent request and usable-completion events, then record the population and reporting window.
+answer:
+- d
+explanation:
+  correct: Stable boundaries and a defined population make the before-and-after values interpretable and reproducible.
+  wrong:
+    a: A company-wide average may blend service classes with different approval and operating needs.
+    b: Removing long requests after observing their duration biases the comparison and hides the tail the lead needs
+      to understand.
+    c: API call count describes implementation activity, not the time a developer waits for a usable result.
+sources:
+- url: https://dora.dev/guides/dora-metrics/
+  title: DORA software delivery performance metrics
+  checked: '2026-12-13'
+  expect:
+  - best suited for measuring one application or service at a time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

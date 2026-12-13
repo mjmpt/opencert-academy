@@ -1,0 +1,20 @@
+id: lfcs-q-0053
+exam: lfcs
+lang: zh-hans
+scenario: 主机管理员编辑了 `/etc/fstab` 以添加数据卷。服务所有者想在下次重启之前确认该文件系统现在是否已挂载。
+question: 哪项检查会直接检查覆盖服务路径的活动挂载？
+options:
+- id: a
+  text: 使用 `findmnt --target /srv/data` 并检查报告的活动源。
+- id: b
+  text: 只读取 fstab 中的行，并将其视为当前挂载状态的证明。
+- id: c
+  text: 运行 `pvdisplay` 并根据物理卷状态推断挂载情况。
+- id: d
+  text: 对已配置的源运行 `mkfs`，以强制刷新挂载表。
+explanation:
+  correct: 不使用仅限 fstab 的筛选选项运行 findmnt，会检查当前挂载信息，并可解析覆盖目标路径的文件系统。
+  wrong:
+    b: fstab 描述已配置的挂载，但其中的条目可能挂载失败或仍未挂载。它不是内核的活动挂载表。
+    c: pvdisplay 会报告 LVM 物理卷元数据。即使 PV 存在，请求路径上也可能没有挂载任何文件系统。
+    d: mkfs 会创建文件系统并有数据丢失风险。它既不会刷新挂载状态，也无法确认活动源。

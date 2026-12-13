@@ -1,0 +1,25 @@
+id: pmp-q-0132
+exam: pmp
+lang: pl
+scenario: Wymogi dotyczące zrównoważonego rozwoju nakazują korzystanie z hostingu
+  o niskim zużyciu energii. Plan jakości traktuje zużycie energii jako szczegół operacyjny
+  poza zakresem jakości.
+question: Który akcent ECO z 2026 r. ma tu zastosowanie?
+options:
+- id: a
+  text: Zarządzać kosztem jakości i zrównoważonym rozwojem łącznie w ramach planowania
+    jakości
+- id: b
+  text: Jakość obejmuje wyłącznie defekty, a zrównoważony rozwój na zawsze pozostaje
+    osobną kwestią
+- id: c
+  text: Zrównoważony rozwój należy wyłącznie do zamówień
+- id: d
+  text: Ignorować zużycie energii do czasu audytu
+explanation:
+  correct: ECO z 2026 r. uwzględnia zrównoważony rozwój w zarządzaniu jakością, obok
+    kosztu jakości. W tym przypadku efektywność energetyczna jest cechą jakościową.
+  wrong:
+    b: Myślenie silosowe odtwarza problem, któremu ma zaradzić aktualizacja.
+    c: Zamówienia obsługują dostawy. Jakość obejmuje cechy, w tym zrównoważony rozwój.
+    d: Wykrycie problemu dopiero podczas późnego audytu jest kosztownym rozwiązaniem.

@@ -1,0 +1,25 @@
+id: ghactions-q-0073
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe adiciona uma entrada opcional que preserva o comportamento existente quando omitida. Os testes
+  passam, e o responsável pela release quer adicionar funcionalidade sem exigir que os chamadores editem seus workflows.
+question: Qual classe de release comunica melhor essa alteração compatível?
+options:
+- id: a
+  text: Uma release patch, porque qualquer adição de comportamento é uma correção de defeito.
+- id: b
+  text: Uma release major, porque todas as alterações de entradas quebram workflows existentes.
+- id: c
+  text: Uma release minor, porque adiciona funcionalidade compatível com versões anteriores.
+- id: d
+  text: Somente uma ramificação de pré-release, porque alterações compatíveis não podem receber tags.
+explanation:
+  correct: As orientações de release do GitHub classificam novas funcionalidades compatíveis com versões anteriores
+    como uma release minor. O cenário informa que a entrada é opcional e preserva o funcionamento dos chamadores
+    atuais.
+  wrong:
+    a: Versões patch comunicam correções de bugs compatíveis com versões anteriores, não funcionalidades recém-adicionadas.
+    b: Uma versão major é usada quando os chamadores existentes enfrentam alterações incompatíveis. A entrada opcional
+      não exige edições por parte dos chamadores.
+    d: Uma ramificação de release pode dar suporte à validação, mas não impede a equipe de publicar uma release
+      compatível com tag.

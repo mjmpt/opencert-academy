@@ -1,0 +1,46 @@
+id: tfadv-q-0025
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A hospital platform has three Terraform-managed nodes named billing, records, and reporting. The team
+  inserts a new service into a positional list, and the plan now shifts existing node addresses. The configuration
+  must preserve each node's identity when another service is added.
+question: Which change best models these independently named nodes?
+options:
+- id: a
+  text: Use a map keyed by service role with for_each and per-role values.
+- id: b
+  text: Keep count and sort the names before passing them to the resource.
+- id: c
+  text: Add depends_on references between each node to preserve its address.
+- id: d
+  text: Set prevent_destroy on the resource so Terraform retains list positions.
+answer:
+- a
+explanation:
+  correct: A map key gives each instance a role-based address, so adding another key does not renumber the existing
+    service identities.
+  wrong:
+    b: Sorting still makes the address an integer index. A new name can change which object occupies an index.
+    c: Dependencies control graph ordering, not resource identity or address selection.
+    d: Destruction protection does not convert count indexes into stable service keys.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/meta-arguments/for_each
+  title: for_each meta-argument reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - The for_each meta-argument accepts a map or a set of strings
+  - Terraform makes a distinction between the block containing the for_each argument and the instances
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

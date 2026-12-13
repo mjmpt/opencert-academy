@@ -1,0 +1,27 @@
+id: ghactions-q-0014
+exam: github-actions
+lang: pt-br
+scenario: Uma tarefa de teste usa um serviço PostgreSQL. O processo do contêiner está em execução, mas várias execuções
+  falham porque os testes se conectam antes do fim da inicialização. A equipe quer uma verificação explícita e limitada
+  de prontidão.
+question: Qual configuração trata melhor essa corrida de inicialização?
+options:
+- id: a
+  text: Defina um comando de verificação de integridade do contêiner usando pg_isready com um intervalo, um tempo
+    limite e uma contagem de tentativas.
+- id: b
+  text: Adicione uma espera fixa de 15 minutos antes de cada execução de teste.
+- id: c
+  text: Aumente o valor de max-parallel da tarefa.
+- id: d
+  text: Remova o serviço e instale o PostgreSQL em uma tarefa posterior do fluxo de trabalho.
+explanation:
+  correct: Uma verificação de integridade testa se o banco de dados está pronto e limita as tentativas, permitindo
+    que o trabalho dependente aguarde uma condição significativa em vez de um atraso estimado.
+  wrong:
+    b: Uma espera fixa sempre consome todo o tempo definido e ainda não garante a prontidão se a inicialização demorar
+      mais.
+    c: A concorrência da matriz afeta quantas tarefas são executadas ao mesmo tempo; ela não determina se um banco
+      de dados aceita conexões.
+    d: Uma tarefa posterior tem seu próprio contexto de execução e não resolve a prontidão para a tarefa de teste
+      original.

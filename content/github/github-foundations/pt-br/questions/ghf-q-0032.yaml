@@ -1,0 +1,23 @@
+id: ghf-q-0032
+exam: github-foundations
+lang: pt-br
+scenario: Um repositório privado no GitHub Free não exibe o gráfico Traffic. O gerente presume que ninguém o acessou.
+question: Qual é a melhor interpretação a seguir?
+options:
+- id: a
+  text: O repositório não teve visitantes desde que foi criado.
+- id: b
+  text: O gráfico está oculto porque o repositório não tem lançamentos.
+- id: c
+  text: 'Verifique as regras de disponibilidade dos gráficos: alguns exigem um repositório público no GitHub Free,
+    enquanto os planos pagos oferecem todos os gráficos para repositórios privados.'
+- id: d
+  text: Traffic só fica disponível depois que o repositório alcança 10.000 commits.
+explanation:
+  correct: O GitHub documenta a disponibilidade dos gráficos de acordo com a visibilidade e o plano. A ausência
+    de exibição não prova que não houve tráfego.
+  wrong:
+    a: A ausência de dados não permite concluir que houve zero visitantes.
+    b: A observação sobre 10.000 commits se aplica a determinados indicadores de colaboradores, commits e frequência
+      de código, não a Traffic.
+    d: Releases não é indicado como requisito prévio para o gráfico.

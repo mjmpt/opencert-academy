@@ -1,0 +1,25 @@
+id: az700-q-0049
+exam: az-700
+lang: de
+scenario: Ein Subnetz verwendet einen Microsoft.Storage-Dienstendpunkt. Die Anwendung muss zwei genehmigte Speicherkonten
+  erreichen und alle anderen Konten blockieren.
+question: Welches Steuerelement sollte den Zugriff des Subnetzes auf diese angegebenen Konten beschränken?
+options:
+- id: a
+  text: Für jedes Konto einen privaten Endpunkt hinzufügen und den gesamten Datenverkehr weiterhin an den öffentlichen
+    Hostnamen richten
+- id: b
+  text: Die Storage-Firewall deaktivieren, damit der Dienstendpunkt den Datenverkehr weiterleiten kann
+- id: c
+  text: Eine NSG-Regel hinzufügen, die das regionale Storage-Diensttag zulässt
+- id: d
+  text: Eine Dienstendpunktrichtlinie zuordnen, in der die genehmigten Storage-Ressourcen-IDs aufgeführt sind
+explanation:
+  correct: Eine Dienstendpunktrichtlinie kann den ausgehenden Datenverkehr des Subnetzes auf angegebene Azure Storage-Ressourcen
+    beschränken. Ein Dienstendpunkt allein legt keine Zulassungsliste für Konten fest.
+  wrong:
+    a: Private Endpunkte stellen private Adressierung bereit. Diese Option erstellt jedoch nicht die angeforderte
+      Zulassungsliste einer Dienstendpunktrichtlinie.
+    b: Durch das Deaktivieren der Firewall entfällt eine Zielsteuerung, statt den Zugriff einzugrenzen.
+    c: Ein regionales Diensttag bezeichnet einen umfassenden Dienstadressbereich und nicht die beiden angegebenen
+      Konten.

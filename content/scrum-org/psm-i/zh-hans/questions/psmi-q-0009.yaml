@@ -1,0 +1,20 @@
+id: psmi-q-0009
+exam: psm-i
+lang: zh-hans
+scenario: 一位高管要求 Developers 承诺完成所有选定的工作项，尽管一项外部依赖尚未解决。
+question: 哪种回应最能体现 Commitment？
+options:
+- id: a
+  text: 从 Sprint Backlog 中移除该依赖项。
+- id: b
+  text: 承诺固定范围以显示信心。
+- id: c
+  text: 要求 Scrum Master 保证交付。
+- id: d
+  text: 致力于实现 Sprint Goal，并坦诚说明依赖关系和不确定性。
+explanation:
+  correct: Commitment 指致力于实现目标并相互支持，同时坦诚沟通不确定性。
+  wrong:
+    a: 移除可见的工作会降低透明度。
+    b: 明知有相关情况却保证范围固定，会造成误导。
+    c: Scrum Master 不负责保证交付。

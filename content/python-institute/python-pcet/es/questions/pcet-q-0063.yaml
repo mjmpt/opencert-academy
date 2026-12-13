@@ -1,0 +1,23 @@
+id: pcet-q-0063
+exam: python-pcet
+lang: es
+scenario: Un ticket indica que se aplica un descuento de membresía solo cuando el cliente está activo y el total del carrito
+  es de al menos 100 unidades. Actualmente, la aplicación devuelve un descuento, pero no existe una tabla de decisiones.
+question: ¿Qué debería hacer primero el probador para derivar casos útiles de caja negra?
+options:
+- id: a
+  text: Enumerar las dos condiciones y el resultado esperado del descuento para cada combinación significativa.
+- id: b
+  text: Inspeccionar las sentencias condicionales y reflejar sus ramas en los resultados esperados.
+- id: c
+  text: Generar muchos totales del carrito y aceptar como oráculo el resultado devuelto con mayor frecuencia.
+- id: d
+  text: Probar solo un cliente activo con un total del carrito de 100 unidades.
+explanation:
+  correct: Una tabla de decisiones explicita las condiciones que interactúan y sus resultados esperados antes de seleccionar
+    casos representativos.
+  wrong:
+    b: Las ramas del código fuente pueden revelar la estructura de la implementación, pero el oráculo debe derivarse de la
+      regla de negocio indicada, no de copiar el código actual.
+    c: La frecuencia de los resultados observados no demuestra que estos cumplan el requisito.
+    d: Esto prueba una combinación que reúne las condiciones y deja sin examinar las demás combinaciones.

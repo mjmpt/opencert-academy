@@ -1,0 +1,47 @@
+id: ghadmin-q-0106
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A customer administrator manages GitHub Enterprise Cloud and sees a service error affecting users in several
+  organizations.
+question: Which action is appropriate after checking scope and recording timestamps?
+options:
+- id: a
+  text: Open a support ticket with impact, affected organizations, timestamps, and representative error details.
+- id: b
+  text: Attempt to collect host operating-system logs from GitHub production servers.
+- id: c
+  text: Change every organization policy until the error disappears.
+- id: d
+  text: Upload access tokens with the ticket so Support can reproduce the issue.
+answer:
+- a
+explanation:
+  correct: The customer cannot inspect GitHub-managed host telemetry. A precise ticket lets Support correlate service-side
+    evidence.
+  wrong:
+    b: Customers do not have administrative access to GitHub-managed production servers, so they cannot collect
+      host operating-system logs there.
+    c: Changing every organization policy could disrupt working configurations and would not isolate a service-side
+      failure.
+    d: Access tokens are secrets and should never be attached to a support request; provide redacted evidence and
+      precise reproduction details.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/support/contacting-github-support/creating-a-support-ticket
+  title: Creating a support ticket
+  checked: '2026-12-13'
+  expect:
+  - Before you submit a ticket
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

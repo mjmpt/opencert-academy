@@ -1,0 +1,22 @@
+id: az700-q-0027
+exam: az-700
+lang: it
+scenario: Un architetto di rete sta confrontando ExpressRoute Direct con Premium. Il requisito è una connessione
+  dedicata tramite porta in un sito di peering supportato.
+question: Quale opzione descrive questo requisito?
+options:
+- id: a
+  text: Livello del circuito Premium
+- id: b
+  text: ExpressRoute Direct
+- id: c
+  text: FastPath
+- id: d
+  text: Global Reach
+explanation:
+  correct: ExpressRoute Direct è il modello di connessione dedicata tramite porta. Premium è un livello del circuito
+    che estende la portata geografica.
+  wrong:
+    a: Premium modifica la portata e le funzionalità correlate. Non specifica una connessione fisica dedicata.
+    c: FastPath è una funzionalità per i percorsi di traffico del gateway idonei.
+    d: Global Reach connette i siti dei clienti tramite circuiti ExpressRoute.

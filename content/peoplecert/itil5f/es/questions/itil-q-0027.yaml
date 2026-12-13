@@ -1,0 +1,28 @@
+id: itil-q-0027
+exam: itil5f
+lang: es
+scenario: Un gerente pregunta por qué el ciclo de vida enumera ocho actividades mientras
+  que la cadena de valor anterior enumeraba cinco. En un taller, el equipo confunde
+  ambos modelos.
+question: ¿Qué afirmación los distingue correctamente?
+options:
+- id: a
+  text: La cadena de valor es solo para proveedores y el ciclo de vida solo para consumidores
+- id: b
+  text: El ciclo de vida describe las etapas por las que pasa un producto o servicio
+    durante su existencia. La cadena de valor describe las actividades que transforman
+    la demanda y las oportunidades en valor
+- id: c
+  text: Ninguno de los dos modelos está relacionado con la operación
+- id: d
+  text: Son modelos idénticos con nombres distintos
+explanation:
+  correct: Las etapas del ciclo de vida siguen una oferta durante su existencia. Las
+    actividades de la cadena de valor transforman entradas en valor cada vez que surge
+    una demanda. Aunque se solapan, los modelos responden a preguntas distintas.
+  wrong:
+    a: Ambos modelos abarcan las perspectivas del proveedor y del consumidor.
+    c: La operación es una actividad del ciclo de vida y recibe el trabajo de entrega
+      y soporte de la cadena de valor.
+    d: 'Aunque el vocabulario se parece, los propósitos son distintos: la evolución
+      de una oferta frente a la transformación de la demanda.'

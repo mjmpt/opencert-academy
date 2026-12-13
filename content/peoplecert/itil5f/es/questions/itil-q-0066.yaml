@@ -1,0 +1,25 @@
+id: itil-q-0066
+exam: itil5f
+lang: es
+scenario: Un diagrama mural muestra doce pasos de un proceso de alta, pero no registra
+  tiempos, colas, responsables ni recuentos de fallos. Los responsables debaten las
+  prioridades basándose en opiniones.
+question: ¿Qué le falta al diagrama?
+options:
+- id: a
+  text: Más pasos
+- id: b
+  text: Solo una codificación por colores
+- id: c
+  text: Un logotipo de certificación
+- id: d
+  text: 'Los elementos de un mapa de flujo de valor: pasos con responsables, tiempos
+    de trabajo y espera, colas, traspasos, retrabajo y medidas de resultados'
+explanation:
+  correct: Un mapa útil mide el flujo. Los pasos por sí solos no muestran dónde se
+    acumula el tiempo ni qué restricción debe corregirse.
+  wrong:
+    a: Añadir más recuadros sin mediciones aumenta la confusión.
+    b: La presentación no mejora la calidad de las decisiones. Para ello se necesitan
+      elementos medidos.
+    c: Los logotipos no aportan valor analítico.

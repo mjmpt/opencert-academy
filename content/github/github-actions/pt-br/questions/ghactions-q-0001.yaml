@@ -1,0 +1,22 @@
+id: ghactions-q-0001
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe quer verificações em pull requests direcionados a main e em commits enviados para main. As credenciais
+  de implantação devem permanecer fora de ambas as execuções de validação.
+question: Qual configuração de gatilhos corresponde ao escopo de validação solicitado?
+options:
+- id: a
+  text: Use pull_request e push filtrados para main, com permissões somente de leitura para o token.
+- id: b
+  text: Use apenas schedule e, depois, inspecione o branch padrão uma vez por noite.
+- id: c
+  text: Use workflow_dispatch e exija que cada colaborador inicie cada verificação manualmente.
+- id: d
+  text: Use release published para que as verificações comecem somente depois que uma versão for criada.
+explanation:
+  correct: O gatilho pull_request valida as alterações propostas, e o gatilho push no branch main valida o branch após a mesclagem.
+    As permissões somente de leitura mantêm restrito o acesso durante a validação.
+  wrong:
+    b: Um agendamento é executado periodicamente e não fornece validação em tempo hábil quando um pull request muda.
+    c: A execução manual exige uma ação de um operador e não abrange automaticamente as atualizações dos colaboradores.
+    d: Os eventos de versão ocorrem após a atividade de lançamento e não testam cada alteração proposta.

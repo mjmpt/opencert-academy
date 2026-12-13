@@ -1,0 +1,46 @@
+id: ghactions-q-0061
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A local JavaScript action fails immediately with a module resolution error. The workflow checked out the
+  repository successfully, and the step never prints the first message from the action's entry point.
+question: What should the maintainer inspect first?
+options:
+- id: a
+  text: Whether the action ref contains the entry file and packaged dependencies named by its metadata.
+- id: b
+  text: Whether a later workflow step has permission to read the action's output value.
+- id: c
+  text: Whether the workflow trigger includes a schedule event for the default branch.
+- id: d
+  text: Whether the repository has a runner debug variable enabled for all jobs.
+answer:
+- a
+explanation:
+  correct: A module resolution failure before the entry point's first message points to the packaged code or dependencies.
+    Compare the selected ref, metadata path, and included distribution files.
+  wrong:
+    b: A downstream output permission does not explain why the action cannot load a module before running its code.
+    c: The workflow already ran and reached this action step, so trigger configuration is not the first boundary
+      to investigate.
+    d: Runner debug logging can add runner detail, but the missing module error calls for checking the package contents
+      first.
+sources:
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action
+  title: Creating a JavaScript action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - GitHub downloads each action run in a workflow during runtime
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

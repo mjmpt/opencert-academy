@@ -1,0 +1,44 @@
+id: otca-q-0046
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team adds a processor to a Collector trace pipeline. The selected processor is documented as supporting
+  metrics only, and the Collector rejects the configuration at startup.
+question: Which issue best accounts for the startup error?
+options:
+- id: a
+  text: Exporters cannot follow processors in any Collector pipeline
+- id: b
+  text: Trace pipelines cannot contain processors
+- id: c
+  text: Pipeline components must support the signal type assigned to that pipeline
+- id: d
+  text: A receiver must be listed after every exporter
+answer:
+- c
+explanation:
+  correct: Collector pipeline components must support the pipeline's signal, and a mismatch is reported when configuration
+    loads.
+  wrong:
+    a: Exporters follow processors in the normal Collector data path.
+    b: Pipelines can include optional processors for supported signals.
+    d: The data path starts with receivers and ends with exporters.
+sources:
+- url: https://opentelemetry.io/docs/collector/architecture/
+  title: Collector architecture
+  checked: '2026-12-13'
+  expect:
+  - Receivers, processors, and exporters used in a pipeline must support the particular data type
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: tfadv-q-0003
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service team changes a registry module's source and selected version in its root configuration. Its
+  local working directory still contains the previously retrieved module files.
+question: What should the operator do before calculating a plan that reflects the new module declaration?
+options:
+- id: a
+  text: Copy the old module files over the new source declaration.
+- id: b
+  text: Run terraform state rm on every resource in the module.
+- id: c
+  text: Run terraform refresh without initializing the changed source.
+- id: d
+  text: Run terraform init again, then inspect the resulting plan.
+answer:
+- d
+explanation:
+  correct: Terraform init retrieves module sources, and the changed declaration should be initialized before a fresh
+    plan is reviewed.
+  wrong:
+    a: Manually copying old files would leave the working code inconsistent with the declared source and version.
+    b: Removing resource mappings changes state and does not retrieve the declared module source.
+    c: Refreshing state does not install the changed module source.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/sources
+  title: Module Sources (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - run terraform init to download the module files
+  - change the source argument
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

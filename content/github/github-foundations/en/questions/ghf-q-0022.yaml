@@ -1,0 +1,43 @@
+id: ghf-q-0022
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A repository visitor needs to understand the project purpose and find the initial setup steps.
+question: Which file should provide this first orientation?
+options:
+- id: a
+  text: CODEOWNERS
+- id: b
+  text: SECURITY.md
+- id: c
+  text: README.md
+- id: d
+  text: LICENSE
+answer:
+- c
+explanation:
+  correct: The README introduces the project and commonly provides getting-started information. CODEOWNERS identifies
+    review ownership, SECURITY.md explains vulnerability reporting, and LICENSE communicates reuse terms.
+  wrong:
+    a: CODEOWNERS identifies review ownership for paths; it is not the visitor-facing project introduction.
+    b: SECURITY.md describes vulnerability reporting, not general purpose and setup.
+    d: LICENSE states reuse terms, not the project overview and initial setup.
+sources:
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+  title: About Files
+  checked: '2026-12-13'
+  expect:
+  - A README is often the first item a visitor will see when visiting your repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

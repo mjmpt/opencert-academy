@@ -1,0 +1,16 @@
+id: itil-q-0028
+exam: itil5f
+lang: pl
+scenario: "Uniwersytet odkrywa, że studenci rezygnują z zapisów, ponieważ informacje o kursach są rozproszone. Zespołowi zlecono poznanie popytu, problemów i możliwych ofert przed rozpoczęciem projektowania."
+question: "Jakie działanie w cyklu życia wykonuje zespół?"
+options:
+  - { id: a, text: "Wsparcie" }
+  - { id: b, text: "Przekazanie" }
+  - { id: c, text: "Odkrywanie" }
+  - { id: d, text: "Budowanie" }
+explanation:
+  correct: "Odkrywanie pozwala rozpoznać popyt, problemy i możliwości oraz wstępnie określić propozycje, zanim projektowanie zaangażuje zasoby."
+  wrong:
+    a: "Wsparcie pomaga odbiorcom korzystać z działających usług. Problem z zapisami wymaga odkrywania przed projektowaniem."
+    b: "Przekazanie wprowadza przetestowane oferty do użytku. Oferta jeszcze nie istnieje."
+    d: "Nic nie jest jeszcze budowane. Zespół bada popyt i oczekiwane rezultaty."

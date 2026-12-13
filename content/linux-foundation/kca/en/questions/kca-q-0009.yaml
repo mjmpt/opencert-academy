@@ -1,0 +1,43 @@
+id: kca-q-0009
+exam: kca
+objective_ids:
+- kca-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Deployment is accepted and stored. Later, its controller submits a Pod creation request, and the Pod
+  request is denied by a matching Kyverno policy.
+question: Why can the controller-generated Pod request receive an admission decision?
+options:
+- id: a
+  text: Admission applies only to requests submitted directly by a human.
+- id: b
+  text: The scheduler converts all controller errors into policy denials.
+- id: c
+  text: A stored Deployment makes all future child resources exempt from policy.
+- id: d
+  text: Controllers call the API server, and their matching API requests pass through admission.
+answer:
+- d
+explanation:
+  correct: Controllers create resources by making API requests, which are subject to applicable admission processing.
+  wrong:
+    a: The API request path is not limited to interactive human clients.
+    b: The scheduler places accepted Pods and does not convert controller requests into Kyverno decisions.
+    c: A Deployment's acceptance does not exempt later requests to create Pods.
+sources:
+- url: https://kyverno.io/docs/guides/applying-policies/
+  title: Applying Kyverno policies
+  checked: '2026-12-13'
+  expect:
+  - Kyverno receives validating and mutating admission webhook HTTP callbacks from the Kubernetes API server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

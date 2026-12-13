@@ -1,0 +1,45 @@
+id: ghactions-q-0102
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization pins third-party actions to full commit SHAs. Six months later, one pinned action has
+  a security fix in a newer release, but workflows continue using the old reviewed commit.
+question: Which governance change best addresses the maintenance gap without discarding review?
+options:
+- id: a
+  text: Assign an owner to track advisories and update the pin through review.
+- id: b
+  text: Replace every SHA with main so all workflows use current code.
+- id: c
+  text: Keep the old SHA permanently because immutable references receive fixes.
+- id: d
+  text: Grant the action repository administrator access to update its own workflow pin.
+answer:
+- a
+explanation:
+  correct: A SHA pin preserves the selected revision but does not automatically adopt fixes. An owner should monitor
+    notices and advance the reference through the established review process.
+  wrong:
+    b: A moving branch removes the guarantee that the workflow executes the code that was reviewed.
+    c: An immutable SHA continues to identify old code; it does not receive later security fixes.
+    d: Giving an external action repository authority over workflow changes would expand trust and write access
+      instead of creating controlled maintenance.
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Pin actions to a full-length commit SHA
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

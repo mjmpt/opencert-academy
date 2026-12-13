@@ -1,0 +1,44 @@
+id: tfadv-q-0046
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-4a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is extracting a security group and compute instance into a new child module. Reviewers
+  need to see the module's required service name and reject invalid values before provider operations.
+question: Which module design best supports that requirement?
+options:
+- id: a
+  text: Hard-code the service name in every resource label in the module.
+- id: b
+  text: Read the service name from a local file inside the resource block.
+- id: c
+  text: Declare a typed name variable with a description and a relevant validation rule.
+- id: d
+  text: Return the service name from an output without defining a module input.
+answer:
+- c
+explanation:
+  correct: A declared input variable defines the caller contract, and type or validation constraints can reject
+    unsuitable values.
+  wrong:
+    a: Hard-coding prevents callers from selecting the service identity and duplicates the value across implementation.
+    b: A hidden file dependency is not a clear caller-facing module input and does not provide the requested contract.
+    d: An output returns a value to the caller; it does not accept or validate the caller's value.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/values/variables
+  title: Input Variables
+  checked: '2026-12-13'
+  expect:
+  - Use input variables to add module arguments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

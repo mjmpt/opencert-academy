@@ -1,0 +1,47 @@
+id: psmi-q-0052
+exam: psm-i
+objective_ids:
+- psmi-people-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An executive wants a fixed implementation design before Developers investigate a complex migration.
+question: Which response best fits a self-managing Scrum Team?
+options:
+- id: a
+  text: Ask the executive to define each technical task because the deadline is external.
+- id: b
+  text: Clarify the desired outcome and constraints, then let Developers determine how to create the Increment.
+- id: c
+  text: Ask the Scrum Master to produce the technical plan for management approval.
+- id: d
+  text: Let each Developer choose separate work without considering the Sprint Goal.
+answer:
+- b
+explanation:
+  correct: The outcome and constraints can guide the work while Developers decide how to build the Increment.
+  wrong:
+    a: An external deadline does not make task assignment by an executive consistent with Developers’ self-management.
+    c: The Scrum Master serves the team and does not create its technical plan for management approval.
+    d: Separate work that ignores the Sprint Goal undermines the shared Sprint focus.
+sources:
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - self-managing
+- url: https://www.scrum.org/resources/professional-scrum-competency-developing-people-and-teams
+  title: Developing People and Teams competency
+  checked: '2026-12-13'
+  expect:
+  - Scrum Teams are self-managing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

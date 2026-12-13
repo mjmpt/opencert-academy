@@ -1,0 +1,46 @@
+id: jsec-q-0042
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A compromised workstation is assigned infected-host status after repeated malicious activity. The network
+  team wants to prevent later outbound sessions while preserving a record of what triggered containment.
+question: Which operational check best confirms that host-level remediation is active?
+options:
+- id: a
+  text: Confirm infected-host status and the SRX policy action on later traffic.
+- id: b
+  text: Confirm that the original file's verdict number is greater than one.
+- id: c
+  text: Confirm that the ATP Cloud account registration email was received.
+- id: d
+  text: Confirm that the workstation resolved its gateway through DNS.
+answer:
+- a
+explanation:
+  correct: Host scoring can add a client to the infected-host list, while the actual later blocking depends on SRX
+    policy configuration.
+  wrong:
+    b: A file verdict is evidence about a sample, but it does not alone establish the host score or containment
+      action.
+    c: Account registration is a setup event and does not show that a host was scored or that later traffic is blocked.
+    d: Gateway name resolution does not verify infected-host status or firewall enforcement.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/atp-cloud-admin-guide/topics/concept/atp-cloud-about.html
+  title: About Juniper ATP Cloud
+  checked: '2026-12-13'
+  expect:
+  - the client system is marked as an infected host
+  - the SRX Series Firewall can block inbound and outbound traffic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

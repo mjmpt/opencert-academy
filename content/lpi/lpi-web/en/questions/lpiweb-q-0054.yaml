@@ -1,0 +1,46 @@
+id: lpiweb-q-0054
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-035.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A second administrator clones a Node.js application repository. The repository has package.json and package-lock.json,
+  and the team wants dependency installation to follow its recorded project setup.
+question: Which action installs the dependencies in the project context?
+options:
+- id: a
+  text: Run node package.json from the user's home directory
+- id: b
+  text: Run npm ci from the project directory
+- id: c
+  text: Run npm init again and skip the generated metadata
+- id: d
+  text: Copy a global npm cache into the application's source folder
+answer:
+- b
+explanation:
+  correct: npm ci performs a clean install from the existing package lock, exits if the lock and package.json disagree,
+    and does not rewrite the lockfile.
+  wrong:
+    a: node executes JavaScript files, and package.json is metadata rather than an application entry script.
+    c: npm init creates or updates package metadata and does not install the declared dependency tree.
+    d: A global cache is not the project's declared installation and does not establish a correct local dependency
+      tree.
+sources:
+- url: https://docs.npmjs.com/cli/v11/commands/npm-ci/
+  title: npm ci (npm Docs)
+  checked: '2026-12-13'
+  expect:
+  - Clean install a project
+  - existing package-lock.json
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

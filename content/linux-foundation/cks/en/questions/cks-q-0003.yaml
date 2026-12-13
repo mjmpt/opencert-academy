@@ -1,0 +1,49 @@
+id: cks-q-0003
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A database Pod is selected by two ingress policies. The first permits TCP 5432 from the order API. The
+  second permits all ports from Pods in a namespace labeled team=analytics. An analytics test Pod connects successfully
+  on TCP 8080.
+question: What is the best explanation for the observed connection?
+options:
+- id: a
+  text: The second policy replaces the first because it was created later.
+- id: b
+  text: The database Pod inherits the analytics namespace label from its client.
+- id: c
+  text: The matching policies add their allowed traffic, and the second rule has no port restriction.
+- id: d
+  text: The API server treats omitted ports as a request to deny all ports.
+answer:
+- c
+explanation:
+  correct: Applicable NetworkPolicies are additive for a direction. A rule without a ports restriction allows traffic
+    for its matched peers across ports, so the analytics rule contributes the TCP 8080 permission.
+  wrong:
+    a: Kubernetes NetworkPolicy rules are not processed as an ordered override list. Matching policies contribute
+      permissions additively.
+    b: The client namespace selector is evaluated against the source namespace; it is not inherited as a label on
+      the destination Pod.
+    d: An omitted ports field does not mean deny all ports. It leaves the matching peer traffic unrestricted by
+      destination port.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Network policies do not conflict; they are additive
+  - the connections allowed in that direction from that pod is the union
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

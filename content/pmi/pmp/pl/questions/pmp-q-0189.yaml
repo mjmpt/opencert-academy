@@ -1,0 +1,16 @@
+id: pmp-q-0189
+exam: pmp
+lang: pl
+scenario: "Zastosowano interwencję w sprawie przeszkody i zarezerwowano dodatkowe terminy testów. Po dwóch tygodniach kolejki nadal się utrzymują, ponieważ popyt potroił się."
+question: "Który element wspomagający pozwala kontynuować działania?"
+options:
+- { id: a, text: "Uznać przeszkodę za usuniętą już po pierwszej interwencji" }
+- { id: b, text: "Przekazać sponsorowi, że problem został rozwiązany" }
+- { id: c, text: "Przestać śledzić problem po interwencji" }
+- { id: d, text: "Stale ponownie oceniać, czy przeszkody i blokady są usuwane" }
+explanation:
+  correct: "Wyraźnym wymaganiem jest ciągła ponowna ocena sytuacji. Skuteczność interwencji trzeba sprawdzać w odniesieniu do bieżącego zapotrzebowania, a nie uznawać rozwiązanie za trwałe po jednorazowym działaniu."
+  wrong:
+    a: "Ogłoszenie rozwiązania bez efektów to właśnie wzorzec niepowodzenia."
+    b: "Twierdzenie o rozwiązaniu bez dowodów wprowadza w błąd osoby nadzorujące projekt."
+    c: "Nieśledzone przeszkody powracają bez sygnału."

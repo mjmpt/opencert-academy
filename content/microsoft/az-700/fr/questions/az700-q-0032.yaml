@@ -1,0 +1,25 @@
+id: az700-q-0032
+exam: az-700
+lang: fr
+scenario: Un ingénieur en sécurité doit faire inspecter uniquement certains flux Virtual WAN par une appliance virtuelle
+  réseau (NVA) de pare-feu intégrée.
+question: Quelle approche limite le mieux les modifications de routes involontaires ?
+options:
+- id: a
+  text: Propager toutes les routes vers une seule table par défaut et inspecter tous les flux
+- id: b
+  text: Définir une stratégie de routage pour les préfixes sélectionnés et valider les chemins aller et retour
+- id: c
+  text: Supprimer les connexions de réseaux virtuels afin que les succursales ne puissent pas accéder aux réseaux
+    spoke
+- id: d
+  text: Déployer n’importe quelle machine virtuelle de la Marketplace dans le hub et en faire le prochain saut
+explanation:
+  correct: Une stratégie de routage sélective dirige le trafic visé vers l’inspection. Il faut vérifier les deux
+    directions afin que l’inspection avec état observe des flux symétriques.
+  wrong:
+    a: La propagation généralisée de toutes les routes peut modifier du trafic sans rapport avec le besoin et n’est
+      pas sélective.
+    c: La suppression des connexions ne met pas en œuvre une inspection sélective et interrompt la connectivité
+      requise.
+    d: Seules les intégrations qualifiées peuvent être déployées comme NVA intégrées dans le hub.

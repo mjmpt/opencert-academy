@@ -1,0 +1,45 @@
+id: otca-q-0050
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Kubernetes platform sends OTLP traces to three gateway replicas. Most traffic still reaches one replica
+  because clients keep long-lived gRPC connections through a Layer 4 load balancer.
+question: What change best addresses the uneven distribution?
+options:
+- id: a
+  text: Increase the gateway memory limit and retain the current balancer
+- id: b
+  text: Use a gRPC-aware Layer 7 load balancer for the gateway service
+- id: c
+  text: Replace the gateway tier with one sidecar per backend
+- id: d
+  text: Add a second OTLP receiver to each gateway process
+answer:
+- b
+explanation:
+  correct: A gRPC-aware Layer 7 load balancer can distribute OTLP gRPC traffic more appropriately than connection-level
+    balancing.
+  wrong:
+    a: More memory does not change how persistent connections are assigned.
+    c: Sidecars change placement and do not solve the gateway service's connection balancing issue.
+    d: A second receiver in each process does not distribute client connections among replicas.
+sources:
+- url: https://opentelemetry.io/docs/collector/scaling/
+  title: Scaling the Collector (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - When gRPC is used to receive the data
+  - L7 load balancer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

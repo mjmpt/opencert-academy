@@ -1,0 +1,20 @@
+id: awsdop-q-0099
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 合规团队需要防止每份已签署的月度报告在固定保留期限内被删除。这些报告存储在一个新建的 S3 存储桶中。
+question: S3 Object Lock 保护需要哪项配置？
+options:
+- id: a
+  text: 启用生命周期过期规则，并在每次上传后禁用 S3 Versioning。
+- id: b
+  text: 使用存储桶策略拒绝简单的 DELETE 请求，但不启用版本控制。
+- id: c
+  text: 启用 S3 Versioning 和 Object Lock，然后应用经过批准的保留模式和期限。
+- id: d
+  text: 只启用默认加密，因为加密对象无法被覆盖。
+explanation:
+  correct: Object Lock 需要版本控制，并且必须应用保留模式和期限，才能在固定期限内保护对象版本。
+  wrong:
+    a: 生命周期过期规则会删除对象，而禁用版本控制会移除 Object Lock 的前提条件。
+    b: 存储桶策略可以限制请求，但无法提供 Object Lock 的保留执行能力。
+    d: 加密可以保护机密性，但无法防止删除或覆盖。

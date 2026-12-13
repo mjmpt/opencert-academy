@@ -1,0 +1,29 @@
+id: itil-q-0004
+exam: itil5f
+lang: es
+scenario: Un proveedor vende una plataforma de monitorización como un servicio completo.
+  El comprador aún debe asignar personal a la gestión de alertas, definir umbrales
+  e integrarla con los procesos de incidentes antes de obtener valor.
+question: ¿Cómo deben aplicarse aquí los términos producto y servicio?
+options:
+- id: a
+  text: La plataforma es el servicio y la asignación de personal es secundaria
+- id: b
+  text: La plataforma es un producto que respalda un servicio, y el servicio surge
+    cuando el proveedor aplica recursos y conocimientos especializados para lograr
+    resultados
+- id: c
+  text: Como se ejecuta en la nube, la plataforma se considera un servicio por definición
+- id: d
+  text: El comprador no necesita gestión de servicios porque el producto está completo
+explanation:
+  correct: Los productos son recursos configurables que respaldan servicios. Se crea
+    un servicio cuando un proveedor aplica capacidades para ofrecer resultados a un
+    consumidor.
+  wrong:
+    a: Una plataforma adquirida no se convierte en servicio hasta que se aplica con
+      personas, procesos y socios para producir resultados.
+    c: La ubicación del alojamiento no determina el término. Lo determina el uso dentro
+      de una relación de servicio.
+    d: El producto sigue necesitando operación, integración y titularidad. Las afirmaciones
+      de que está completo pasan por alto el sistema de servicio que lo rodea.

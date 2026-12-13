@@ -1,0 +1,20 @@
+id: cks-q-0032
+exam: cks
+lang: zh-hans
+scenario: 某个报表 Pod 调用 Kubernetes API，读取其自身命名空间中的两个指定 ConfigMap。审查发现，其服务账户绑定到了一个授予所有资源通配符操作动词权限的 ClusterRole。
+question: 对该工作负载，最佳的授权更改是什么？
+options:
+- id: a
+  text: 保留 ClusterRole 并添加命名空间标签，让 API 服务器限制其操作动词。
+- id: b
+  text: 将 ClusterRoleBinding 替换为 RoleBinding，但保留通配符操作动词和资源。
+- id: c
+  text: 将授予两个所需 ConfigMap 仅 get 权限的命名空间级 Role 绑定到专用服务账户。
+- id: d
+  text: 保留现有绑定，并依靠 Pod 的容器用户 ID 限制 API 请求。
+explanation:
+  correct: 专用服务账户和限定所需资源及操作动词的命名空间级 Role，可将 API 权限收窄到该工作负载所述用途。
+  wrong:
+    a: 命名空间标签不会限制 RBAC 规则中的操作动词或资源。
+    b: RoleBinding 会限制 ClusterRole 的授权范围，但通配符权限仍比读取所需的两个对象宽泛。
+    d: 容器的 Linux 用户 ID 不能取代 Kubernetes API 授权。API 会根据经过身份验证的身份及其 RBAC 授权来进行评估。

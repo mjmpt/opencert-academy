@@ -1,0 +1,22 @@
+id: ghf-q-0010
+exam: github-foundations
+lang: pt-br
+scenario: Uma empresa regional de engenharia está analisando como pessoas e repositórios de divisões devem ser representados
+  no GitHub.
+question: Qual organização de contas preserva a atribuição pessoal e dá propriedade compartilhada a cada divisão?
+options:
+- id: a
+  text: Cada divisão usa uma organização e cada funcionário entra com uma conta de usuário
+- id: b
+  text: Uma única conta de usuário compartilhada é proprietária de todos os repositórios das divisões
+- id: c
+  text: Cada divisão cria uma conta corporativa para cada repositório
+- id: d
+  text: Os funcionários entram na conta da organização
+explanation:
+  correct: As organizações podem ser proprietárias de recursos compartilhados, enquanto as pessoas entram com contas
+    de usuário e suas ações são atribuídas a elas.
+  wrong:
+    b: Um login compartilhado obscurece a atribuição individual e não corresponde ao modelo de organização.
+    c: Contas corporativas coordenam várias organizações; elas não são criadas por repositório.
+    d: As pessoas não entram em uma conta de organização.

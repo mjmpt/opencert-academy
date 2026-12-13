@@ -1,0 +1,48 @@
+id: ghf-q-0062
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer edits a source file in github.dev and must compile it and run the test suite before opening
+  a pull request.
+question: Which environment supplies the needed capability?
+options:
+- id: a
+  text: github.dev, because it always includes a project terminal
+- id: b
+  text: A GitHub Wiki, because it can execute repository code
+- id: c
+  text: GitHub Codespaces, because it provides a virtual machine and terminal
+- id: d
+  text: A Gist, because it clones the full repository
+answer:
+- c
+explanation:
+  correct: Codespaces supplies remote compute and a terminal where developers can build and run code.
+  wrong:
+    a: The web editor has no associated compute or integrated terminal for running the project.
+    b: A Wiki is documentation and does not run a repository test suite.
+    d: A Gist is not a full Codespaces development environment.
+sources:
+- url: https://docs.github.com/en/codespaces/the-githubdev-web-based-editor
+  title: Using VS Code for the Web from GitHub (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - There is no associated compute
+- url: https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces
+  title: What are GitHub Codespaces? (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A codespace is a development environment that's hosted in the cloud
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

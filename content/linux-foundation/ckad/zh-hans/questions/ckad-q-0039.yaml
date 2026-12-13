@@ -1,0 +1,20 @@
+id: ckad-q-0039
+exam: ckad
+lang: zh-hans
+scenario: 来自三个互不相关 Deployment 的 Pod 在同一分钟内发生故障，而且它们都调度到了 `worker-7`。
+question: 请补全 `kubectl describe ____ worker-7`，填入资源类型，以查看能解释这些机器上 Pod 共同故障的状态和近期事件。
+options:
+- id: a
+  text: node
+- id: b
+  text: pod
+- id: c
+  text: deployment
+- id: d
+  text: service
+explanation:
+  correct: 查看 Node 描述可以看到节点状态和近期事件，从而调查共同故障范围。
+  wrong:
+    b: 查看 Pod 描述只涵盖一个工作负载实例，无法显示来自三个 Deployment 的 Pod 所共有的节点状态。
+    c: Deployment 描述涵盖应用控制器，而不是这些 Pod 共用的机器。
+    d: Service 描述不会报告节点状态或节点事件。

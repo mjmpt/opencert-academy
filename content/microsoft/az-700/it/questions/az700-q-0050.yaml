@@ -1,0 +1,24 @@
+id: az700-q-0050
+exam: az-700
+lang: it
+scenario: Un team abilita un endpoint di servizio di Archiviazione in una subnet. Le richieste a un account approvato
+  continuano a non riuscire perché il firewall dell’account non include la subnet.
+question: Che cosa deve modificare l’amministratore?
+options:
+- id: a
+  text: Aggiungere la rete virtuale o la subnet alle regole di accesso alla rete dell’account di Archiviazione.
+- id: b
+  text: Creare una regola NSG in uscita che consente l’IP pubblico di Archiviazione.
+- id: c
+  text: Convertire l’endpoint di servizio in un gruppo di sicurezza delle applicazioni.
+- id: d
+  text: Concedere al carico di lavoro il ruolo Collaboratore ai dati BLOB di Archiviazione e lasciare invariato
+    il firewall.
+explanation:
+  correct: Il firewall di destinazione di Archiviazione deve consentire la subnet per l’accesso previsto tramite
+    endpoint di servizio. Le autorizzazioni di identità non rimuovono questa restrizione di rete.
+  wrong:
+    b: Una sola regola NSG non aggiunge la subnet alla configurazione di accesso alla rete dell’account di Archiviazione.
+    c: Un ASG raggruppa le interfacce delle VM per le regole NSG e non è correlato alla configurazione degli endpoint
+      di servizio.
+    d: L’autorizzazione del piano dati non prevale sul firewall di rete dell’account.

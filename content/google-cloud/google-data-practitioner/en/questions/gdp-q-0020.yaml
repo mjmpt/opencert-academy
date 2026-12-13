@@ -1,0 +1,43 @@
+id: gdp-q-0020
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A sales operations lead needs a shared interactive report for regional managers. The underlying BigQuery
+  query has already been reviewed and returns one row per region and month.
+question: Which delivery choice best fits the requested audience use?
+options:
+- id: a
+  text: Connect the approved BigQuery result to a shared interactive report with scoped access.
+- id: b
+  text: Publish a notebook with unrestricted access to the full source dataset.
+- id: c
+  text: Send a screenshot that cannot be filtered by region or month.
+- id: d
+  text: Send each manager a CSV of raw transactions by email.
+answer:
+- a
+explanation:
+  correct: A shared report supports interactive consumption while access can be managed for its audience.
+  wrong:
+    b: Unrestricted notebook access exposes more data than the summarized result requires.
+    c: A screenshot does not meet the need to explore regional and monthly views.
+    d: Raw transaction exports exceed what the managers need and weaken access control.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/visualize-looker-studio
+  title: Analyze data with Data Studio (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - build and consume interactive data visualizations, dashboards, and reports
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

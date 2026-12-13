@@ -1,0 +1,45 @@
+id: vault-q-0013
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A client has logged in successfully and is preparing an authenticated request to the Vault HTTP
+  API.
+question: Where should the client send the returned token?
+options:
+- id: a
+  text: In the HTTP response status line.
+- id: b
+  text: As the auth mount name in the query string.
+- id: c
+  text: In the `X-Vault-Token` request header.
+- id: d
+  text: As the URL hostname in place of the Vault address.
+answer:
+- c
+explanation:
+  correct: Vault API clients present the token with the X-Vault-Token header.
+  wrong:
+    d: The hostname identifies the server.
+    a: Status lines report response status, not credentials.
+    b: The mount path is used for login routing, not as the token.
+sources:
+- url: https://developer.hashicorp.com/vault/api-docs/auth/token
+  title: Token API (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+    - Creates a new token. Certain options are only available when called by a root token.
+
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

@@ -1,0 +1,45 @@
+id: awsscs-q-0057
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A records platform requires centralized control of key rotation and auditing for newly uploaded S3 objects.
+  Application and restore roles must continue to read the objects.
+question: Which design best meets the requirement?
+options:
+- id: a
+  text: Keep SSE-S3 and add an IAM bucket policy that requires TLS for every request.
+- id: b
+  text: Enable EBS encryption by default in the bucket's Region.
+- id: c
+  text: Configure SSE-KMS with the approved customer managed key and authorize the application and restore roles
+    for the needed S3 and KMS actions.
+- id: d
+  text: Encrypt the database volume and assume S3 objects inherit the database setting.
+answer:
+- c
+explanation:
+  correct: SSE-KMS with a customer managed key provides key policy and rotation control for new object encryption.
+    Readers need both applicable S3 access and permission to use the key.
+  wrong:
+    a: TLS protects data in transit and SSE-S3 does not provide the requested customer managed key control.
+    b: EBS settings govern EBS volumes and snapshot copies, not S3 object encryption.
+    d: Database storage encryption does not propagate to objects in an S3 bucket.
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html
+  title: Setting default server-side encryption behavior for Amazon S3 buckets
+  checked: '2026-12-13'
+  expect:
+  - If you need more control over your keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

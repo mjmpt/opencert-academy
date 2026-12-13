@@ -1,0 +1,47 @@
+id: tf-q-0058
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4f
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A consumer argument already contains `aws_subnet.app.id`.
+question: What dependency behavior does that reference normally provide?
+options:
+- id: a
+  text: No graph relationship because the value is unknown until apply
+- id: b
+  text: A dependency only if a separate `depends_on` is also present
+- id: c
+  text: Ordering based on which block appears first in the file
+- id: d
+  text: An implicit dependency from the consumer to the subnet
+answer:
+- d
+explanation:
+  correct: Terraform infers the edge from the expression reference, even if the ID is unknown during planning.
+  wrong:
+    a: Unknown planned values still participate in the dependency graph.
+    b: A separate explicit edge is not required for the value dependency.
+    c: Source order does not establish Terraform dependencies.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/expressions/references
+  title: References to Values
+  checked: '2026-12-12'
+  expect:
+  - resource reference
+- url: https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on
+  title: depends_on Meta-Argument
+  checked: '2026-12-12'
+  expect:
+  - depends_on
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

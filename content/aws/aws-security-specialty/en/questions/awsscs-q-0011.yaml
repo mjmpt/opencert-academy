@@ -1,0 +1,49 @@
+id: awsscs-q-0011
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization trail delivers files to S3, but one member account has no
+  events. The trail home Region is opt-in and that account has not enabled it.
+question: What should the administrator correct first?
+options:
+- id: a
+  text: Attach CloudWatch Logs permissions to the member account role.
+- id: b
+  text: Grant the S3 bucket policy broader write access.
+- id: c
+  text: Enable the trail home Region for the member account, then verify new activity.
+- id: d
+  text: Replace the organization trail with a single-Region trail.
+answer:
+- c
+explanation:
+  correct: CloudTrail documents that member accounts must opt into the home Region
+    when an organization multi-Region trail is based there. The symptom is account
+    coverage, not S3 delivery authorization.
+  wrong:
+    a: This concerns CloudTrail organization trail coverage rather than CloudWatch
+      Logs delivery.
+    b: A bucket policy does not make an account send activity from a Region it has
+      not enabled.
+    d: A single-Region trail would narrow coverage and would not resolve the missing
+      Region enrollment.
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-troubleshooting.html
+  title: Troubleshooting issues with an organization trail
+  checked: '2026-12-13'
+  expect:
+  - opt-in Region
+  - member accounts will not send activity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

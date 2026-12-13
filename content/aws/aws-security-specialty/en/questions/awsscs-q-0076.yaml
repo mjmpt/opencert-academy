@@ -1,0 +1,45 @@
+id: awsscs-q-0076
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company needs to deploy the same set of AWS Config rules and parameters across several accounts and
+  Regions as a baseline.
+question: Which AWS Config capability best packages related rules for consistent deployment?
+options:
+- id: a
+  text: A resource group that assigns compliance status to all tagged resources.
+- id: b
+  text: A configuration aggregator that creates rules in every source account.
+- id: c
+  text: An organization trail that records API calls for each resource.
+- id: d
+  text: A conformance pack containing the selected rules and parameters.
+answer:
+- d
+explanation:
+  correct: A conformance pack packages Config rules and can be deployed as a consistent set across its intended
+    scope.
+  wrong:
+    a: A resource group organizes resources but does not define or evaluate Config rules.
+    b: An aggregator collects Config data centrally; it does not create source rules.
+    c: A trail supports API activity logging and does not package Config evaluations.
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html
+  title: Conformance packs
+  checked: '2026-12-13'
+  expect:
+  - conformance pack
+  - AWS Config rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

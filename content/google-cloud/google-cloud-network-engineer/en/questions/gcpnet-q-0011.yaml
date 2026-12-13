@@ -1,0 +1,45 @@
+id: gcpnet-q-0011
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company requires an encrypted, dynamically routed backup between its data center and a VPC. The peer
+  firewall team confirms BGP support.
+question: Which Google Cloud VPN pattern fits these requirements?
+options:
+- id: a
+  text: Classic VPN with policy-based static routes.
+- id: b
+  text: VPC Network Peering with custom static routes on each VM.
+- id: c
+  text: Cloud NAT with a reserved public address and route advertisements.
+- id: d
+  text: HA VPN with BGP sessions and redundant tunnel design.
+answer:
+- d
+explanation:
+  correct: HA VPN uses IPsec and supports dynamic BGP routing. A redundant tunnel and peer design supports the availability
+    goal, subject to the selected topology and configuration.
+  wrong:
+    a: Classic VPN uses static routing and does not meet the dynamic routing requirement.
+    b: VPC Network Peering connects VPC networks and is not an encrypted hybrid tunnel to the data center.
+    c: Cloud NAT provides outbound translation and does not establish a site-to-site VPN or BGP exchange.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+  title: Cloud VPN overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - only dynamic routing (BGP)
+  - VPN connection encrypts traffic traveling between the networks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: pmp-q-0163
+exam: pmp
+lang: pl
+scenario: Dwa projekty korzystają ze wspólnej platformy. Każdy ma własne zasady zarządzania i sprzeczne progi, przez co decyzje dotyczące obu projektów utknęły między forami.
+question: Które usprawnienie zasad zarządzania będzie odpowiednie?
+options:
+- id: a
+  text: Przekazywać wszystkie sprawy dyrektorowi generalnemu
+- id: b
+  text: Określić zasady zarządzania obejmujące wspólny zakres oraz jedną ścieżkę eskalacji decyzji dotyczących obu projektów, zapisaną w zasobach procesów organizacyjnych
+- id: c
+  text: Pozostawić obu forom prawo weta
+- id: d
+  text: Zrezygnować z zasad zarządzania przy decyzjach dotyczących obu projektów
+explanation:
+  correct: Ustanowienie zasad zarządzania obejmuje dobranie struktury i ścieżek eskalacji do rzeczywistego układu decyzyjnego, także w zakresie wspólnym.
+  wrong:
+    a: Eskalowanie każdej sprawy przeciąża kierownictwo i wszystko spowalnia.
+    c: Podwójne prawo weta gwarantuje impas.
+    d: Decyzje dotyczące wspólnych spraw, pozbawione zasad zarządzania, z góry będą podejmowane nieskutecznie.

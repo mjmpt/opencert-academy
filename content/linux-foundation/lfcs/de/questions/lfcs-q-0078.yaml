@@ -1,0 +1,26 @@
+id: lfcs-q-0078
+exam: lfcs
+lang: de
+scenario: Ein Administrator sieht in `top` einen Prozess mit einem sehr hohen `VIRT`-Wert. Auf dem Host wurden keine Anforderungsfehler
+  festgestellt, und `MemAvailable` bleibt über mehrere Messungen stabil.
+question: Welche Schlussfolgerung wird durch diese Beobachtungen am besten gestützt?
+options:
+- id: a
+  text: Der Prozess verbraucht definitiv diese Menge an physischem RAM.
+- id: b
+  text: Der Prozess muss auf die Festplatte warten, weil VIRT groß ist.
+- id: c
+  text: VIRT umfasst Adressraum, der reserviert oder zugeordnet sein kann. Prüfen Sie daher den residenten Speicher und dessen
+    Verlauf.
+- id: d
+  text: Der Dienstmanager hat den Prozess als fehlgeschlagen markiert und neu gestartet.
+explanation:
+  correct: '`VIRT` steht für verwendeten oder reservierten Adressraum, während der residente Speicher Seiten beschreibt, die
+    aktuell physischen Speicher belegen. Stabiler verfügbarer Speicher spricht ebenfalls dagegen, allein anhand von VIRT einen
+    Speicherdruck zu diagnostizieren.'
+  wrong:
+    a: Die virtuelle Größe entspricht nicht dem residenten physischen Speicherverbrauch. Die Schlussfolgerung verwechselt
+      zwei unterschiedliche Prozessmesswerte.
+    b: Ein großer Adressraum sagt für sich genommen nichts darüber aus, ob eine Aufgabe auf den Speicher wartet.
+    d: Prozessspeicherspalten melden weder den Zustand der systemd-Unit noch deren Neustartverlauf. Prüfen Sie `systemctl`
+      und das Journal auf diese Informationen.

@@ -1,0 +1,20 @@
+id: awsdeng-q-0054
+exam: aws-data-engineer
+lang: zh-hans
+scenario: Firehose 警报旨在捕获持续的目标延迟。短暂的突发情况很常见，而且 CloudWatch 图表使用一分钟聚合数据。
+question: 哪种警报设计最有依据？
+options:
+- id: a
+  text: 任何一个一分钟 IncomingRecords 样本缺失时就触发警报
+- id: b
+  text: 当目标数据新鲜度超过约定上限时触发警报，并通过传输指标进行调查
+- id: c
+  text: 仅当传输流资源的配置发生变化时触发警报
+- id: d
+  text: 只要流有任何传入字节就触发警报
+explanation:
+  correct: 目标数据新鲜度直接体现了传输延迟。超过约定上限的阈值具有可操作性，而一分钟聚合数据可能无法完整呈现短暂的突发情况。
+  wrong:
+    a: 此选项关注的是任何一个一分钟 IncomingRecords 样本缺失时就触发警报，这无法解决场景中的运行证据或需求。
+    c: 此选项关注的是仅当传输流资源的配置发生变化时触发警报，这无法解决场景中的运行证据或需求。
+    d: 此选项关注的是只要流有任何传入字节就触发警报，这无法解决场景中的运行证据或需求。

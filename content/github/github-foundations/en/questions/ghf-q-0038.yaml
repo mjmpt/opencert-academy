@@ -1,0 +1,44 @@
+id: ghf-q-0038
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Users of a public project want to compare options for renaming a configuration flag. The maintainers have
+  not agreed on a change, and they want an open-ended conversation that can include questions and community input.
+question: Where should the maintainers host this early exploration?
+options:
+- id: a
+  text: A discussion enabled for the repository.
+- id: b
+  text: A pull request that changes the flag before the proposal is settled.
+- id: c
+  text: An issue assigned to every repository contributor.
+- id: d
+  text: A branch protection rule on the default branch.
+answer:
+- a
+explanation:
+  correct: Discussions support open-ended questions and project conversations. An administrator must enable the
+    feature for the repository.
+  wrong:
+    b: A pull request is for proposing a concrete branch change, which the group has not chosen yet.
+    c: An issue can track a concrete task, but assigning every contributor does not create a focused open conversation.
+    d: Branch protection governs changes to a branch and does not provide a forum for gathering user input.
+sources:
+- url: https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions
+  title: About discussions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use discussions to ask and answer questions, share information, make announcements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

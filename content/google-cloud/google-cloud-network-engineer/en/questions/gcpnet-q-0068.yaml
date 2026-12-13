@@ -1,0 +1,46 @@
+id: gcpnet-q-0068
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-6.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A software vendor requires customers to allowlist the source IPv4 addresses used by private build VMs.
+  The build service has bursty concurrency and currently relies on automatic Public NAT address allocation.
+question: What should the network engineer do?
+options:
+- id: a
+  text: Continue automatic allocation and publish the current addresses as a permanent fixed set.
+- id: b
+  text: Assign an external IPv4 address to each VM and remove Cloud NAT.
+- id: c
+  text: Use Secure Web Proxy logs as the vendor-visible source IP list.
+- id: d
+  text: Manually assign reserved regional external IP addresses and size the pool for peak port demand.
+answer:
+- d
+explanation:
+  correct: Manual Public NAT IP assignment provides predictable addresses for external allowlists. It also makes
+    capacity planning important because an undersized manual pool can drop packets.
+  wrong:
+    a: Automatic allocation can add or remove addresses, and the next address is not predictable.
+    b: Per-VM external addresses change the architecture and do not provide the requested centralized NAT pool.
+    c: Proxy logs provide request context, but they do not assign or define the public source addresses observed
+      by the vendor.
+sources:
+- url: https://cloud.google.com/nat/docs/ports-and-addresses
+  title: IP addresses and ports (Cloud NAT)
+  checked: '2026-12-13'
+  expect:
+  - you cannot predict the next IP address
+  - manual NAT IP address assignment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

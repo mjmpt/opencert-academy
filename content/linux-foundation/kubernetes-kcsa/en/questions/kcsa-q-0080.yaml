@@ -1,0 +1,45 @@
+id: kcsa-q-0080
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An incident team removes a compromised API Pod. The process had access to a service account and a third-party
+  deployment credential stored outside the cluster.
+question: Which response best addresses persistence through credentials?
+options:
+- id: a
+  text: Add a readiness probe so future Pods start more slowly.
+- id: b
+  text: Delete the namespace without checking external systems or audit evidence.
+- id: c
+  text: Rotate only the Pod name and keep both credentials active for availability.
+- id: d
+  text: Revoke or rotate exposed credentials with their issuers, then review and reduce the service account permissions.
+answer:
+- d
+explanation:
+  correct: Credentials may remain usable beyond the compromised process. Revoke them at the issuing systems and
+    remove unnecessary Kubernetes permissions.
+  wrong:
+    a: A readiness probe affects traffic eligibility, not credential validity or authorization.
+    b: Namespace deletion does not revoke a credential accepted by a third-party system and may destroy incident
+      evidence.
+    c: Pod names do not invalidate credentials, and retaining exposed credentials preserves the access path.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/
+  title: Kubernetes Security
+  checked: '2026-12-13'
+  expect:
+  - Concepts for keeping your cloud-native workload secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

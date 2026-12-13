@@ -1,0 +1,44 @@
+id: cks-q-0067
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment Pod is evicted during a node repair, and the incident team needs records after the node no longer
+  has the container.
+question: Which logging design best preserves application logs beyond the Pod and node lifecycle?
+options:
+- id: a
+  text: Keep all output only in the container's writable layer.
+- id: b
+  text: Store the logs only in Kubernetes Events attached to the Pod.
+- id: c
+  text: Increase the Pod's restart policy so the old container remains available.
+- id: d
+  text: Forward records to a cluster-level backend with independent storage and retention.
+answer:
+- d
+explanation:
+  correct: A separate backend gives logs a lifecycle independent of Pods and nodes, supporting later search and
+    retention.
+  wrong:
+    a: A writable layer is tied to the container and does not provide durable centralized retention.
+    b: Events provide high-level object activity and are not a replacement for application log storage.
+    c: Restart behavior does not preserve an evicted container or its node-local logs.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+  title: Logging Architecture (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - separate storage and lifecycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: ghf-q-0015
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A repository is configured to require two approvals and successful status checks before integration. One
+  check is currently failing.
+question: What must the team resolve before this repository will permit integration?
+options:
+- id: a
+  text: Merge because one approval is sufficient in every repository
+- id: b
+  text: Resolve the failing check and satisfy the configured approval requirement
+- id: c
+  text: Delete the branch to clear the check
+- id: d
+  text: Create a new issue and merge without rerunning checks
+answer:
+- b
+explanation:
+  correct: Repository rules can require approvals and checks; all configured merge requirements must be met.
+  wrong:
+    a: The prompt states two approvals and a passing check are required.
+    c: Deleting a branch does not satisfy a failing required check.
+    d: An issue does not replace the required status check.
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-flow
+  title: GitHub flow
+  checked: '2026-12-13'
+  expect:
+  - Your changes will not end up on the default branch until you merge your branch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

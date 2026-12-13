@@ -1,0 +1,43 @@
+id: ghadmin-q-0086
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A job needs a particular runner group and an Ubuntu 24.04 runner label. The organization has runners in
+  several groups.
+question: How does GitHub select an eligible runner?
+options:
+- id: a
+  text: The group name is informational, so any runner with the label can run it.
+- id: b
+  text: A matching label overrides group membership whenever the runner is idle.
+- id: c
+  text: The runner must belong to the group and match the requested label.
+- id: d
+  text: The workflow must list every runner label in the organization.
+answer:
+- c
+explanation:
+  correct: Combining a group and labels requires a runner to meet both conditions.
+  wrong:
+    a: The group is part of routing, not descriptive metadata.
+    b: Labels do not override the group requirement.
+    d: A job names the requirements for its own runner and does not enumerate every organization label.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job
+  title: Choosing the runner for a job
+  checked: '2026-12-13'
+  expect:
+  - the runner must meet both requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

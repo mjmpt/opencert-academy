@@ -1,0 +1,44 @@
+id: gdp-q-0003
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A telemetry feed needs continuous parsing, enrichment, and output to BigQuery.
+question: Which approach should the team choose?
+options:
+- id: a
+  text: A recurring BigQuery dataset copy with no transformation stage
+- id: b
+  text: A Pub/Sub and Dataflow streaming pipeline that writes transformed records to BigQuery
+- id: c
+  text: A daily scheduled query over a table that has not yet received the events
+- id: d
+  text: A BigQuery external table used as the event-processing engine
+answer:
+- b
+explanation:
+  correct: Dataflow supports streaming pipelines with stages for reading, transforming, and writing records; Pub/Sub
+    can ingest the events.
+  wrong:
+    a: A dataset copy is not a continuous event-processing design and does not perform enrichment.
+    c: A daily query does not meet the continuous latency requirement and has no loaded input table.
+    d: An external table exposes external data for querying; it is not a streaming transformation runtime.
+sources:
+- url: https://docs.cloud.google.com/dataflow/docs/overview
+  title: Dataflow overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - ETL (extract-transform-load) workflows
+  - Dataflow uses the same programming model for both batch and stream analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

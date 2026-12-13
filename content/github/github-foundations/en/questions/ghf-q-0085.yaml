@@ -1,0 +1,44 @@
+id: ghf-q-0085
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A contractor needs to inspect a source repository during a six-week engagement. The company does not want
+  the repository readable by people outside its approved access list.
+question: Which repository visibility is the direct fit for this requirement?
+options:
+- id: a
+  text: Public, with a branch rule requiring reviewed changes
+- id: b
+  text: Private, with access granted to the contractor
+- id: c
+  text: Internal, even if the contractor is outside the enterprise
+- id: d
+  text: Public, with the default branch renamed
+answer:
+- b
+explanation:
+  correct: Private visibility limits access to the owner, explicitly shared people, and certain organization members.
+  wrong:
+    a: Branch review rules govern changes, not who can read repository content.
+    c: Internal visibility is for access within the enterprise and does not satisfy access for an outside contractor
+      by itself.
+    d: A branch name has no effect on who can view the repository.
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories
+  checked: '2026-12-13'
+  expect:
+  - Private repositories are only accessible
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

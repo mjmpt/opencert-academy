@@ -1,0 +1,44 @@
+---
+id: tf-q-0108
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-8c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team proposes a project per environment, but each service already has
+  independent workspaces and owners.
+question: Which design question should decide whether the extra projects help?
+options:
+- id: a
+  text: Whether each environment has a different Terraform provider version.
+- id: b
+  text: Whether the project boundary represents useful shared ownership or administration.
+- id: c
+  text: Whether HCP Terraform can merge the environment states after grouping.
+- id: d
+  text: Whether workspace names can be replaced by project names.
+answer:
+- b
+explanation:
+  correct: Projects are useful when they express a meaningful portfolio or ownership
+    grouping.
+  wrong:
+    a: Provider versions do not establish an ownership boundary.
+    c: Projects do not merge workspace state.
+    d: A project does not replace the identity of its workspaces.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/projects
+  title: Projects in HCP Terraform
+  checked: '2026-12-12'
+  expect:
+  - Consider which groups of resources need distinct access rules
+- url: https://developer.hashicorp.com/terraform/cloud-docs/workspaces
+  title: HCP Terraform workspaces
+  checked: '2026-12-12'
+  expect:
+  - HCP Terraform manages infrastructure collections with workspaces instead of directories
+status: draft
+---

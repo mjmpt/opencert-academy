@@ -1,0 +1,22 @@
+id: ghf-q-0079
+exam: github-foundations
+lang: pt-br
+scenario: Um prestador de serviços de documentação precisa rotular, atribuir e organizar problemas em um repositório
+  de uma organização, mas não pode enviar código.
+question: Qual função é adequada?
+options:
+- id: a
+  text: Triagem
+- id: b
+  text: Leitura
+- id: c
+  text: Gravação
+- id: d
+  text: Proprietário
+explanation:
+  correct: A função de triagem gerencia problemas, discussões e solicitações de pull sem acesso de gravação.
+  wrong:
+    b: A função de leitura permite visualizar e participar de discussões, mas não realizar as operações de triagem
+      solicitadas.
+    c: A função de gravação inclui acesso para enviar código, que o prestador não precisa.
+    d: A função de proprietário concede amplos privilégios de administração da organização.

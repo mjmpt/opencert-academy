@@ -1,0 +1,45 @@
+id: vault-q-0058
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-4c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retired migration service has one dynamic credential and its exact lease ID is recorded.
+question: Which command revokes only that lease?
+options:
+- id: a
+  text: vault lease renew -prefix <lease_id>
+- id: b
+  text: vault lease revoke <lease_id>
+- id: c
+  text: vault token revoke <lease_id>
+- id: d
+  text: vault lease revoke -force <lease_id>
+answer:
+- b
+explanation:
+  correct: The exact lease revoke command targets one identified lease.
+  wrong:
+    a: The renew command extends a lease. The prefix flag would also broaden scope, not revoke this exact ID.
+    c: The token revoke command manages an authentication token, not a dynamic secret lease.
+    d: Force is for recovery after engine revocation failure and requires prefix mode; it is unnecessary for a normal
+      exact revoke.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/lease
+  title: Lease, renew, and revoke | Vault
+  checked: '2026-12-12'
+  expect:
+  - When a lease is revoked
+  - automatically revokes
+  - sys/leases endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: ghadmin-q-0098
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization owner configures a signing secret used by exactly two release repositories. The administrator
+  wants to use the CLI and avoid granting access to the rest of the organization.
+question: Which command pattern best expresses the intended repository policy?
+options:
+- id: a
+  text: '`gh secret set SIGN_KEY --org acme --visibility all`'
+- id: b
+  text: '`gh variable set SIGN_KEY --org acme`'
+- id: c
+  text: '`gh secret set SIGN_KEY --org acme --repos release-a,release-b`'
+- id: d
+  text: '`gh secret set SIGN_KEY --user`'
+answer:
+- c
+explanation:
+  correct: The `--org` flag selects organization scope and `--repos` limits access to the selected repositories.
+  wrong:
+    a: Visibility `all` is broader than the two-repository requirement.
+    b: The requested value is sensitive and should be configured as a secret, not a variable.
+    d: User scope is intended for user-level use such as Codespaces, not an organization's Actions repositories.
+sources:
+- url: https://cli.github.com/manual/gh_secret_set
+  title: gh secret set (GitHub CLI manual)
+  checked: '2026-12-13'
+  expect:
+  - List of repositories that can access an organization or user secret
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

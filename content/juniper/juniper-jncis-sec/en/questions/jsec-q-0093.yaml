@@ -1,0 +1,46 @@
+id: jsec-q-0093
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-sd-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team manages physical SRX devices and cloud-delivered security services. It wants a management
+  portal that is not installed into its own Junos Space cluster.
+question: Which deployment model best matches the stated management-plane requirement?
+options:
+- id: a
+  text: Install the Junos Space Security Director application on a local KVM host.
+- id: b
+  text: Run the Junos Space virtual appliance on VMware and access it through its local interface.
+- id: c
+  text: Use Security Director Cloud, then validate account and device connectivity requirements for the planned
+    estate.
+- id: d
+  text: Configure each SRX as a standalone portal and avoid centralized management.
+answer:
+- c
+explanation:
+  correct: Security Director Cloud is documented as a cloud-based portal for managing on-premises, cloud-based,
+    and cloud-delivered security. Connectivity and onboarding still need validation.
+  wrong:
+    a: This is an on-premises Junos Space application deployment, contrary to the requirement to avoid hosting the
+      management plane locally.
+    b: VMware hosting also places the Junos Space management appliance in the organization's virtualization environment.
+    d: Standalone device administration does not provide the requested centralized portal and would fragment operations.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/sd-cloud/sd-cloud-user-guide/index.html
+  title: Juniper Security Director Cloud User Guide
+  checked: '2026-12-13'
+  expect:
+  - cloud-based portal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

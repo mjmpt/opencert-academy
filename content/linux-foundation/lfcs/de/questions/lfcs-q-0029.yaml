@@ -1,0 +1,24 @@
+id: lfcs-q-0029
+exam: lfcs
+lang: de
+scenario: Eine Produktionsdatenbank liegt mehrere Minuten hinter ihrer genehmigten Zeitquelle. Das Team untersucht
+  die Lage, bevor es entscheidet, ob ein sprunghaftes Verstellen der Uhr sicher ist.
+question: Welche chrony-Aktion stellt die Uhr sofort vor, um die verbleibende Korrektur anzuwenden?
+options:
+- id: a
+  text: Führen Sie chronyc makestep aus, nachdem Sie bestätigt haben, dass die betrieblichen Auswirkungen akzeptabel
+    sind.
+- id: b
+  text: Führen Sie timedatectl timesync-status aus, um den Synchronisierungsstatus zu prüfen.
+- id: c
+  text: Führen Sie chronyc tracking aus, um den aktuellen Zeitversatz auszugeben.
+- id: d
+  text: Ändern Sie die Zeitzone in die Zeitzone des Quellservers.
+explanation:
+  correct: chronyc makestep bricht die verbleibende schrittweise Korrektur ab und nimmt die entsprechende Korrektur
+    sofort vor. Daher ist eine Prüfung der Auswirkungen erforderlich.
+  wrong:
+    b: Der Befehl meldet den Status von systemd-timesyncd und stellt keine sprunghafte Korrektur einer von chrony
+      verwalteten Uhr her.
+    c: Tracking meldet den Status der lokalen Uhr, wendet selbst aber keine Korrektur an.
+    d: Eine Zeitzone beeinflusst die angezeigte Ortszeit, nicht den zugrunde liegenden Zeitversatz zur Referenz.

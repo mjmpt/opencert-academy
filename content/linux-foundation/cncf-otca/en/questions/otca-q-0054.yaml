@@ -1,0 +1,45 @@
+id: otca-q-0054
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team plans to add replicas to a tail-sampling tier. Trace spans currently reach arbitrary replicas through
+  a generic load balancer, and the team has not defined how related spans will be grouped.
+question: What must the team resolve before treating replica count as the scaling solution?
+options:
+- id: a
+  text: How trace affinity and processor state will be preserved across replicas
+- id: b
+  text: Whether all spans can be converted to metrics before sampling
+- id: c
+  text: Whether the gateway can use a longer readiness timeout
+- id: d
+  text: Whether the exporter queue can be removed from every replica
+answer:
+- a
+explanation:
+  correct: Tail sampling keeps meaningful state, so related spans and their sampling decision need an appropriate
+    routing and state design.
+  wrong:
+    b: Converting signals does not preserve the tail sampler's trace-level decision context.
+    c: A readiness timeout does not determine which replica receives related spans.
+    d: Removing queues does not establish state affinity for a trace.
+sources:
+- url: https://opentelemetry.io/docs/collector/scaling/
+  title: Scaling the Collector (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - tail sampling processor cannot be easily scaled
+  - require some careful consideration before being scaled up
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

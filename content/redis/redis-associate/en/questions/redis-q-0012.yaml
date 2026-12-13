@@ -1,0 +1,46 @@
+id: redis-q-0012
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service is adding a required timezone field to existing customer hashes while both old and new application
+  versions will run during a rolling deployment. Some records will be backfilled after the new code is deployed.
+question: Which migration approach best avoids breaking readers during the rollout?
+options:
+- id: a
+  text: Deploy readers that immediately fail when the field is absent, then start the backfill.
+- id: b
+  text: Rename an unrelated existing field to timezone without checking its current readers.
+- id: c
+  text: Store the timezone only in process memory until every old application instance exits.
+- id: d
+  text: Deploy readers that tolerate the field being absent, write and backfill it, then require it after migration
+    verification.
+answer:
+- d
+explanation:
+  correct: Readers remain compatible with older records while the field is written and backfilled, and the requirement
+    is enforced after verifying migration.
+  wrong:
+    a: New readers would fail on records that have not yet been backfilled, breaking the rollout.
+    b: Renaming an unrelated field can break existing code that still depends on it and does not safely populate
+      timezone.
+    c: Process memory is not shared durable hash data and would not make the field available to other instances.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/compare-data-types/
+  title: Compare data types
+  checked: '2026-12-13'
+  expect:
+  - store key-value pairs within a single key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: lpiweb-q-0020
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A documentation page has a large title, two peer topics, and two subsections under the first topic. The
+  author wants browser and assistive technology users to find the sections without relying on visual font styling.
+question: Which approach best preserves the document hierarchy?
+options:
+- id: a
+  text: Use bold paragraphs for every title and arrange them visually with CSS.
+- id: b
+  text: Mark every title as h1, then use CSS classes to show nesting.
+- id: c
+  text: Mark the page title as h1, peer topics as h2, and nested subsections as h3.
+- id: d
+  text: Use h2 for the page title and h4 for all topic headings to make them smaller.
+answer:
+- c
+explanation:
+  correct: Heading elements should reflect content relationships. The h1, h2, and h3 sequence marks the title, peer
+    topics, and their nested subsections.
+  wrong:
+    a: Visual bolding does not expose a heading hierarchy to users navigating headings.
+    b: Repeating h1 for every label loses the distinction between page title, topics, and subsections.
+    d: Heading levels describe nesting rather than visual size, and jumping from h2 to h4 misrepresents the structure.
+sources:
+- url: https://www.w3.org/WAI/tutorials/page-structure/
+  title: WAI Tutorials, Page Structure
+  checked: '2026-12-13'
+  expect:
+  - Add headings and nest them logically
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

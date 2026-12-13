@@ -1,0 +1,44 @@
+id: otca-q-0034
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A checkout service's batch processor reports a full queue while the telemetry endpoint is unavailable.
+  The operator proposes doubling queue capacity to permanently resolve the incident.
+question: Which interpretation best describes the queue behavior?
+options:
+- id: a
+  text: A larger queue guarantees delivery after the endpoint returns.
+- id: b
+  text: Queue capacity changes whether spans are recording.
+- id: c
+  text: Spans can be dropped at capacity, so buffering does not fix sustained downstream failure.
+- id: d
+  text: The exporter automatically creates a durable disk queue when memory fills.
+answer:
+- c
+explanation:
+  correct: The batch processor has a finite queue and drops spans when the maximum is reached. More capacity may
+    absorb a short burst, but does not solve a persistent exporter outage.
+  wrong:
+    a: A queue is not a delivery guarantee, and in-memory queued data can be lost when the process exits.
+    b: Recording is determined upstream, not by queue capacity.
+    d: The specified batch queue is not described as an automatic durable disk queue.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/trace/sdk/
+  title: OpenTelemetry Tracing SDK specification
+  checked: '2026-12-13'
+  expect:
+  - After the size is reached, spans are dropped.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: ghactions-q-0003
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A compliance report should run weekly at 02:00 UTC. The team accepts that GitHub may delay scheduled work
+  during periods of high load.
+question: Which trigger is designed for this recurring start?
+options:
+- id: a
+  text: repository_dispatch with a payload that contains the next run time.
+- id: b
+  text: workflow_dispatch with a required operator confirmation.
+- id: c
+  text: schedule with a cron expression representing 02:00 UTC weekly.
+- id: d
+  text: push with a branch filter matching the report branch.
+answer:
+- c
+explanation:
+  correct: The schedule event is intended for recurring time-based workflow starts, and its cron schedule is interpreted
+    in UTC.
+  wrong:
+    a: repository_dispatch is initiated by an external API caller, so it would require another scheduler to provide
+      recurring timing.
+    b: workflow_dispatch is an operator-initiated mechanism and waits for a person or API caller rather than recurring
+      on its own.
+    d: A push trigger follows repository changes, so quiet weeks would not produce the requested report run.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - at a scheduled time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

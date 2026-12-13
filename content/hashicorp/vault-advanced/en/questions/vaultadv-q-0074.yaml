@@ -1,0 +1,45 @@
+id: vaultadv-q-0074
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operator wants a new write-request rule to report failures during a pilot while still allowing requests
+  through. The rule should later be made enforceable.
+question: Which Sentinel enforcement level should be used for the pilot?
+options:
+- id: a
+  text: '`advisory`, because the policy may fail without blocking the request'''
+- id: b
+  text: '`hard-mandatory`, because failed requests are permitted until rollout ends'''
+- id: c
+  text: '`soft-mandatory`, because overrides are automatically granted to every token'''
+- id: d
+  text: '`deny`, because Sentinel uses deny as its observation mode'''
+answer:
+- a
+explanation:
+  correct: Advisory allows a policy to fail and is useful for education or observation before enforcement.
+  wrong:
+    b: Hard-mandatory requires the policy to pass and does not serve as a permissive pilot level.
+    c: Soft-mandatory requires a pass unless an override is specified; overrides are not automatic for every token.
+    d: Deny is not one of Sentinel's three enforcement levels.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/sentinel
+  title: Manage Vault policies with Sentinel (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - advisory
+  - soft-mandatory
+  - hard-mandatory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

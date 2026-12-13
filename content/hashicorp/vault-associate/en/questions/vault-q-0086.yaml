@@ -1,0 +1,44 @@
+id: vault-q-0086
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-6a
+lang: en
+difficulty_target: medium
+type: single
+scenario: A records service wants Vault to protect cryptographic keys while its document database remains the system
+  of record for encrypted documents.
+question: Which statement describes Transit correctly?
+options:
+- id: a
+  text: Transit encrypts and decrypts submitted data but does not store that data itself.
+- id: b
+  text: The database engine issues a lease for each document.
+- id: c
+  text: KV stores plaintext and ciphertext while Transit replicates the documents.
+- id: d
+  text: A mount path automatically persists ciphertext as a KV value.
+answer:
+- a
+explanation:
+  correct: Transit performs cryptographic operations; the caller retains responsibility for record storage.
+  wrong:
+    b: The database engine issues database credentials, not leases for documents.
+    c: KV can store values, but Transit does not replicate application documents between stores.
+    d: A mount path routes requests. It does not persist payloads automatically.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/transit
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - The primary use case for transit is to encrypt data from applications while still storing that encrypted data
+    in some primary data store.
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

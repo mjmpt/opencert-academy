@@ -1,0 +1,45 @@
+id: dbde-q-0083
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An account owner enables predictive optimization, but a newly registered external table receives no automatic
+  maintenance.
+question: What should the engineer conclude?
+options:
+- id: a
+  text: Wait for the account setting to propagate, since external tables become eligible after a delay.
+- id: b
+  text: Predictive optimization supports Unity Catalog managed tables, so this external table is outside its supported
+    scope.
+- id: c
+  text: Run OPTIMIZE once because that converts an external table into a managed table.
+- id: d
+  text: Grant SELECT to the owner because query permission activates predictive optimization.
+answer:
+- b
+explanation:
+  correct: Predictive optimization applies to Unity Catalog managed tables, not external tables.
+  wrong:
+    a: The account setting does not change a table type or extend supported scope.
+    c: OPTIMIZE does not convert an external table into a managed table.
+    d: SELECT is a data access privilege, not a maintenance setting.
+sources:
+- url: https://docs.databricks.com/aws/en/optimizations/predictive-optimization
+  title: Databricks product documentation
+  checked: '2026-12-13'
+  expect:
+  - Predictive optimization automatically runs
+  - Unity Catalog managed tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

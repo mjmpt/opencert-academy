@@ -1,0 +1,27 @@
+id: awsscs-q-0019
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe de segurança precisa verificar o encaminhamento de eventos, o reconhecimento pelo responsável
+  pela resposta, a consulta à propriedade da conta e o acesso aos logs relevantes, protegendo as cargas de trabalho
+  dos clientes.
+question: Qual exercício melhor atende a esse objetivo?
+options:
+- id: a
+  text: Executar um experimento de injeção de falhas no serviço de pagamentos de produção e inferir a prontidão
+    dos responsáveis pela resposta com base na integridade do serviço.
+- id: b
+  text: Realizar apenas um exercício de mesa e presumir que as permissões do arquivo de logs estão corretas.
+- id: c
+  text: Enviar um evento sintético em uma conta que não seja de produção e rastrear o encaminhamento, o reconhecimento,
+    a identificação do proprietário e o acesso aos logs.
+- id: d
+  text: Gerar um evento real de roubo de credenciais em produção para que a equipe vivencie uma pressão realista.
+explanation:
+  correct: Um exercício sintético em ambiente que não seja de produção testa diretamente o encaminhamento e o acesso,
+    limitando o risco operacional.
+  wrong:
+    a: Um experimento com falhas na carga de trabalho pode testar o comportamento de resiliência, mas a integridade
+      do serviço não demonstra o encaminhamento de eventos nem o acesso dos investigadores.
+    b: Um exercício de mesa explora decisões e transferências de responsabilidade, mas não comprova que as permissões
+      configuradas para o arquivo funcionam.
+    d: Um comprometimento real de credenciais cria riscos desnecessários e excede o escopo do exercício.

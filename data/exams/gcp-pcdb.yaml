@@ -1,0 +1,54 @@
+# Google Cloud Professional Cloud Database Engineer facts and outline verified on 2026-12-13.
+# Objectives are concise paraphrases of the public exam guide v1.2.
+exams:
+  - id: gcp-pcdb
+    vendor: Google Cloud
+    name: "Professional Cloud Database Engineer"
+    code: "not stated (Google identifies the exam by certification name)"
+    version: "Exam guide v1.2"
+    target_for_content: true
+    version_notes: "The current certification page links the public exam guide, marked v1.2. No separate exam version or effective date is stated in the guide."
+    exam_languages: [en, ja]
+    language_notes: "The current exam page explicitly lists English and Japanese. Polish is not listed. No other exam languages are confirmed by that page."
+    question_count: "50-60"
+    question_types: [multiple choice]
+    duration_minutes: 120
+    passing_score: "to confirm (not stated on the official certification page or exam guide checked)"
+    aliases: ["Professional Cloud Database Engineer", "Cloud Database Engineer"]
+    practice: { questions: 60, minutes: 120, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, minutes, pass], note: "OCA practice estimates. The vendor states 50-60 exam questions and 2 hours. The practice pool size and 70% practice threshold are OCA estimates, not Google's scoring rule." }
+    price_usd: "$200 (plus tax where applicable)"
+    retirement: "not stated on the current certification page or exam guide checked"
+    level: professional
+    checked: 2026-12-13
+    notes: "No prerequisites. Google recommends 5+ years of overall database and IT experience, including 2 years hands-on with Google Cloud database solutions. Certification validity is 2 years. Exam can be online proctored or onsite at a testing center."
+    sources:
+      - https://cloud.google.com/learn/certification/cloud-database-engineer
+      - https://services.google.com/fh/files/misc/professional_cloud_database_engineer_exam_guide_english.pdf
+    domains:
+      - id: gcp-pcdb-1
+        name: "Design innovative, scalable, and highly available cloud database solutions"
+        weight: "~32%"
+        objectives:
+          - { id: gcp-pcdb-1.1, name: "Plan database capacity and usage from workloads, growth, performance, and cost needs." }
+          - { id: gcp-pcdb-1.2, name: "Choose availability, disaster recovery, and maintenance approaches for requirements." }
+          - { id: gcp-pcdb-1.3, name: "Plan application connectivity, network and key security, pooling, and auditing." }
+          - { id: gcp-pcdb-1.4, name: "Select Google Cloud database technologies for data, application, compliance, organizational, cost, and AI needs." }
+      - id: gcp-pcdb-2
+        name: "Manage a solution that can span multiple database technologies"
+        weight: "~25%"
+        objectives:
+          - { id: gcp-pcdb-2.1, name: "Plan database connectivity, IAM, user authentication, and access control." }
+          - { id: gcp-pcdb-2.2, name: "Configure monitoring, alerting, quota review, and troubleshooting for performance and resource issues." }
+          - { id: gcp-pcdb-2.3, name: "Design backups, exports, imports, recovery targets, point-in-time recovery, and retention." }
+          - { id: gcp-pcdb-2.4, name: "Optimize database scaling, replication, query performance, and operating cost." }
+          - { id: gcp-pcdb-2.5, name: "Automate maintenance, exports, managed database upgrades, and service objective monitoring." }
+      - id: gcp-pcdb-3
+        name: "Migrate data solutions"
+        weight: "~23%"
+        objectives:
+          - { id: gcp-pcdb-3.1, name: "Plan and execute database migration and replication with conversion, downtime, and fallback strategies." }
+      - id: gcp-pcdb-4
+        name: "Deploy scalable and highly available databases in Google Cloud"
+        weight: "~20%"
+        objectives:
+          - { id: gcp-pcdb-4.1, name: "Provision, scale, replicate, and monitor highly available databases, then test recovery strategies." }

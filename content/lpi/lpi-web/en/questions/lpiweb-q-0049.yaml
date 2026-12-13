@@ -1,0 +1,44 @@
+id: lpiweb-q-0049
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clinic page has a select element and a paragraph with id slot-status. The paragraph exists when the
+  script runs, and the staff wants its message updated after changing the selection.
+question: Which approach registers code to respond when the selected value changes?
+options:
+- id: a
+  text: Set the paragraph's id property to the selected value
+- id: b
+  text: Add a change event listener to the select and update the paragraph in its callback
+- id: c
+  text: Read the paragraph's initial HTML attribute after each selection
+- id: d
+  text: Add a load event listener to the document for every selection
+answer:
+- b
+explanation:
+  correct: A change listener on the control runs a callback for the selection change, where the script can update
+    the target node.
+  wrong:
+    a: Changing an id does not register behavior for a user selection.
+    c: An initial attribute is not the event mechanism and may not reflect current control state.
+    d: The document load event concerns page loading, not each later selection.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+  title: EventTarget addEventListener method (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - sets up a function that will be called whenever the specified event is delivered to the target
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

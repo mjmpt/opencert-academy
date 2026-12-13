@@ -1,0 +1,44 @@
+id: tfadv-q-0047
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-4a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A module maintainer wants downstream configurations to use a created queue identifier while retaining
+  freedom to reorganize the module's internal resources later.
+question: What should the maintainer add to the module?
+options:
+- id: a
+  text: A local value named after the queue resource address.
+- id: b
+  text: A provider alias that exposes the queue identifier to the root.
+- id: c
+  text: A second resource declaration that copies the queue identifier.
+- id: d
+  text: An output with a description and a value derived from the queue identifier.
+answer:
+- d
+explanation:
+  correct: A purposeful output forms the module interface and exposes the selected value without requiring callers
+    to know the internal resource address.
+  wrong:
+    a: A local value is internal to the module and is not directly exported to its caller.
+    b: Provider configuration selects provider behavior and credentials; it is not the module's value-output interface.
+    c: Declaring another managed resource does not export the existing identifier and can create an unintended object.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/develop
+  title: Creating Modules
+  checked: '2026-12-13'
+  expect:
+  - output values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

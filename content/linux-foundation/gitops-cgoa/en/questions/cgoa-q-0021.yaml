@@ -1,0 +1,44 @@
+id: cgoa-q-0021
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hospital platform team must keep a scheduling Deployment at two replicas and use an approved image.
+  A runbook lists kubectl commands, but operators sometimes skip a step during outages.
+question: Which change best expresses the approved target for repeated reconciliation?
+options:
+- id: a
+  text: Configure the controller to accept any live value without comparison.
+- id: b
+  text: Store the last successful kubectl command in the incident ticket.
+- id: c
+  text: Ask each operator to check the replica count at the start of a shift.
+- id: d
+  text: Add the desired replica count and image to the managed declarative manifests.
+answer:
+- d
+explanation:
+  correct: Declarative manifests record the intended properties so a reconciler can compare actual state with the
+    target.
+  wrong:
+    a: Ignoring differences removes the desired-state comparison the team needs.
+    b: A command log records an action but does not define the current desired state.
+    c: A manual check can detect a problem but does not provide an authoritative target or correction loop.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps Principles
+  checked: '2026-12-13'
+  expect:
+  - desired state expressed declaratively
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

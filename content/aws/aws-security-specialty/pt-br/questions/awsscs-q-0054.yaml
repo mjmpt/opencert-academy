@@ -1,0 +1,26 @@
+id: awsscs-q-0054
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma migração de cluster altera a configuração de segurança do tráfego entre nós. Os engenheiros mostram
+  que todos os nós estão em sub-redes privadas e que os Flow Logs registram conexões aceitas. O arquiteto precisa
+  de evidências de que os dados trocados entre os nós estão criptografados.
+question: Qual evidência responde mais diretamente à pergunta do arquiteto?
+options:
+- id: a
+  text: A configuração documentada de criptografia entre nós do serviço de cluster e o valor implantado.
+- id: b
+  text: Um registro do Flow Log que mostra tráfego aceito entre duas interfaces de nós.
+- id: c
+  text: Uma regra de grupo de segurança que permite somente o grupo de segurança dos nós do cluster.
+- id: d
+  text: Uma tabela de rotas que mostra que o cluster não tem rota para um gateway da internet.
+explanation:
+  correct: A criptografia entre nós é específica do serviço. A configuração documentada e seu valor implantado estabelecem
+    se essa proteção está habilitada na configuração do cluster.
+  wrong:
+    b: Os Flow Logs mostram metadados do tráfego de rede e sua aceitação, não a negociação TLS nem a criptografia
+      dos dados.
+    c: Um grupo de segurança restrito limita quais interfaces podem se conectar, mas a autorização na camada de
+      rede não criptografa o tráfego.
+    d: Uma rota privada limita a exposição da rede, mas não indica se os dados estão protegidos criptograficamente
+      entre os nós.

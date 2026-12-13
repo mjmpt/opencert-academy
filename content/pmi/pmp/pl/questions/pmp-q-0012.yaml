@@ -1,0 +1,17 @@
+id: pmp-q-0012
+exam: pmp
+lang: pl
+scenario: "Przed napiętą oceną ofert dostawców kierownik projektu informuje zespół i interesariuszy zewnętrznych, jak będą rozstrzygane spory podczas oceny."
+question: "Który czynnik umożliwiający jest tu realizowany?"
+options:
+  - { id: a, text: "Przekazanie zespołowi i interesariuszom zewnętrznym zasad zarządzania konfliktami" }
+  - { id: b, text: "Wypracowanie wspólnej wizji" }
+  - { id: c, text: "Wyłącznie planowanie i zarządzanie komunikacją" }
+  - { id: d, text: "Usuwanie przeszkód" }
+explanation:
+  correct: "Poinformowanie interesariuszy o zasadach zarządzania konfliktami jest wyraźnie wskazanym czynnikiem umożliwiającym. To działanie proaktywne, podjęte przed nasileniem napięcia."
+  wrong:
+    b: "Praca nad wizją pomaga uzgodnić cele. Ten scenariusz dotyczy sposobu rozstrzygania sporów."
+    c: "Planowanie komunikacji ma szerszy zakres. Konkretne działanie polega na przekazaniu zasad zarządzania konfliktami."
+    d: "Usuwanie przeszkód dotyczy blokad. W tym przypadku chodzi o omówienie procedury."
+---

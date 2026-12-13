@@ -1,0 +1,45 @@
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+type: single
+origin: ai-draft
+lang: en
+status: draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+id: awsdeng-q-0035
+objective_ids:
+- awsdeng-store-3
+difficulty_target: easy
+scenario: A field operations application stores inspection photos alongside structured equipment records. Each photo
+  can be several megabytes, while the application usually needs only a photo link and capture time in its equipment
+  view.
+question: Where should the photo bytes be stored in this design?
+options:
+- id: a
+  text: In a DynamoDB item attribute together with every inspection event.
+- id: b
+  text: In Amazon S3, with a locator and required metadata stored in DynamoDB.
+- id: c
+  text: As an oversized projected attribute in every secondary index.
+- id: d
+  text: In a sort-key string so the application can reconstruct the binary contents.
+answer:
+- b
+explanation:
+  correct: AWS guidance recommends keeping metadata in DynamoDB, storing the large object in S3, and retaining a
+    reference in the table.
+  wrong:
+    a: Large binary content increases item size and does not fit the metadata-oriented lookup.
+    c: Projecting large photo bytes into indexes duplicates data and adds unnecessary index storage and write work.
+    d: A sort key organizes records and does not store or reconstruct arbitrary binary contents.
+sources:
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-data-modeling/best-practices.html
+  title: Best practices for DynamoDB data modeling
+  checked: '2026-12-13'
+  expect:
+  - save the blob in Amazon S3, and keep the reference in DynamoDB

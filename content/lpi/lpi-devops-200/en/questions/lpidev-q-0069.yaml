@@ -1,0 +1,47 @@
+id: lpidev-q-0069
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team grants a contractor permission to create Deployments in a namespace. A sensitive ServiceAccount
+  in that namespace can read several Secrets. The contractor cannot directly read Secrets with their own identity.
+question: Which security concern should the cluster administrator raise?
+options:
+- id: a
+  text: A workload created by the contractor may run as the powerful ServiceAccount and gain its API access.
+- id: b
+  text: The contractor can only read ConfigMaps because Deployments cannot select a ServiceAccount.
+- id: c
+  text: Deployment creation is harmless because RBAC checks only the contractor's direct API calls.
+- id: d
+  text: The contractor can read Secrets only if a NetworkPolicy allows TCP port 443.
+answer:
+- a
+explanation:
+  correct: Permission to create workloads can allow a principal to run Pods as another ServiceAccount in the namespace,
+    exposing that identity's permissions.
+  wrong:
+    b: Pod templates can specify a ServiceAccount, so workload creation must be evaluated alongside identities available
+      in the namespace.
+    c: Kubernetes RBAC guidance identifies workload creation as an indirect route to namespace resources and ServiceAccount
+      privileges.
+    d: NetworkPolicy does not grant API authorization; it filters network traffic and does not remove an identity's
+      RBAC rights.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: Role Based Access Control Good Practices (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - granting permission to create workloads also implicitly grants the API access levels of any service account
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: psmi-q-0026
+exam: psm-i
+lang: zh-hans
+scenario: 一个为期一个月的 Sprint 团队询问其 Sprint 评审的最长时间盒。
+question: 哪项正确？
+options:
+- id: a
+  text: 四小时
+- id: b
+  text: 一小时
+- id: c
+  text: 三小时
+- id: d
+  text: 八小时
+explanation:
+  correct: 为期一个月的 Sprint，其 Sprint 评审的时间盒最长为四小时。
+  wrong:
+    b: 一小时并非为期一个月的 Sprint 评审的最长时间盒。
+    c: 三小时短于规定的最长时间盒。
+    d: 八小时超过了为期一个月的 Sprint 的四小时上限。

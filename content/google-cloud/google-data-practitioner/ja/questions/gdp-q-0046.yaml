@@ -1,0 +1,20 @@
+id: gdp-q-0046
+exam: google-data-practitioner
+lang: ja
+scenario: チームは依存関係のある SQL モデルを持っており、スケジュール実行とアクション単位のステータスを必要としています。
+question: 最も適したサービスはどれですか？
+options:
+- id: a
+  text: Cloud Storage のライフサイクル ルール。
+- id: b
+  text: リリース構成を使用する Dataform ワークフロー構成。
+- id: c
+  text: Pub/Sub のプッシュ サブスクリプション。
+- id: d
+  text: Cloud Scheduler のみを使用し、ジョブの説明に SQL を保存する。
+explanation:
+  correct: Dataform ワークフロー構成では、リリース構成から選択したワークフロー アクションをスケジュールし、ワークフロー実行ステータスを確認できます。
+  wrong:
+    a: ライフサイクル ルールはオブジェクト ストレージの動作を制御するもので、SQL オーケストレーションには使用されません。
+    c: プッシュ サブスクリプションはエンドポイントにメッセージを配信するもので、SQL の依存関係をモデル化しません。
+    d: Cloud Scheduler でジョブを開始できますが、SQL モデルの依存関係やアクション単位のワークフロー ステータスは管理できません。

@@ -1,0 +1,42 @@
+id: gcd-q-0054
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An analyst must group thousands of application log entries by normalized error class and deployment revision.
+question: Which interface is designed for this aggregate analysis?
+options:
+- id: a
+  text: Logs Explorer with a filter that returns individual entries
+- id: b
+  text: Observability Analytics on a supported analytics-enabled log bucket
+- id: c
+  text: Cloud Trace with one span selected from a request
+- id: d
+  text: Cloud Monitoring metrics scope settings
+answer:
+- b
+explanation:
+  correct: Observability Analytics supports SQL-based grouped and aggregate analysis for supported log data.
+  wrong:
+    a: Logs Explorer is for troubleshooting individual entries and does not support aggregate operations.
+    c: Cloud Trace presents spans and request timing rather than general log aggregation.
+    d: Metrics scope settings select project metric visibility, not SQL analysis of logs.
+sources:
+- url: https://docs.cloud.google.com/logging/docs/log-analytics
+  title: Analyze logs using Logs Explorer and Observability Analytics (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Analyze logs using Logs Explorer and Observability Analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

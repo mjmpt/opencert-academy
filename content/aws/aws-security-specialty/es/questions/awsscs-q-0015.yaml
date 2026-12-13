@@ -1,0 +1,24 @@
+id: awsscs-q-0015
+exam: aws-security-specialty
+lang: es
+scenario: Una función de Lambda recién invocada no tiene un grupo de registros después del intervalo de visibilidad
+  previsto. Su rol de ejecución permite `logs:CreateLogGroup` y `logs:CreateLogStream`, pero no `logs:PutLogEvents`.
+question: ¿Cuál es la corrección probable más específica?
+options:
+- id: a
+  text: Conceder `cloudtrail:PutEventSelectors` al rol de ejecución de la función.
+- id: b
+  text: Cambiar la configuración de datos faltantes de la alarma de CloudWatch para tratarlos como incumplimiento
+    del umbral.
+- id: c
+  text: Agregar `sns:Publish` para que Lambda pueda crear flujos de registros.
+- id: d
+  text: Permitir `logs:PutLogEvents` para los recursos de registros configurados para la función.
+explanation:
+  correct: Lambda requiere `logs:PutLogEvents` para cargar eventos de registro. Las otras acciones de creación ya
+    están presentes, así que agregue la acción de escritura que falta con un alcance adecuado.
+  wrong:
+    a: Los selectores de eventos de CloudTrail no autorizan la entrega de registros de Lambda.
+    b: El tratamiento de alarmas cambia el comportamiento de evaluación y no puede crear los eventos de registro
+      que faltan del productor.
+    c: La publicación en SNS no es el permiso que Lambda utiliza para escribir en CloudWatch Logs.

@@ -1,0 +1,45 @@
+id: lfcs-q-0094
+exam: lfcs
+objective_ids:
+- lfcs-users-and-groups-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A help desk user receives a new open-file policy, but an existing terminal still reports its old soft
+  and hard values. The user has not logged out since the policy change.
+question: What is the correct next verification step?
+options:
+- id: a
+  text: Restart the host so the kernel reloads every user's process limits from disk.
+- id: b
+  text: Start a new session through the relevant PAM service and inspect both values with ulimit.
+- id: c
+  text: Run systemctl daemon-reload to rewrite the limit on the existing shell process.
+- id: d
+  text: Change the user's login shell to Bash so PAM applies the rule retroactively.
+answer:
+- b
+explanation:
+  correct: PAM session limits apply when the session is established. A newly created session through the same login
+    path is the relevant test.
+  wrong:
+    a: A host reboot is not required for a PAM limits edit, and the change does not rewrite limits on already-running
+      processes.
+    c: daemon-reload refreshes systemd unit definitions and does not change a user's current shell limits.
+    d: Shell choice does not make an existing process inherit newly configured PAM limits.
+sources:
+- url: https://man7.org/linux/man-pages/man8/pam_limits.8.html
+  title: pam_limits(8)
+  checked: '2026-12-13'
+  expect:
+  - sets limits on the system resources that can be obtained in a user-session
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

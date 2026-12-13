@@ -1,0 +1,42 @@
+id: tf-q-0095
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-7b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reviewer needs the attributes Terraform has recorded for one specific instance.
+question: Which inspection command is the direct fit?
+options:
+- id: a
+  text: terraform state show <address>
+- id: b
+  text: terraform state list <attribute>
+- id: c
+  text: terraform state rm <address>
+- id: d
+  text: terraform graph <address>
+answer:
+- a
+explanation:
+  correct: state show presents the recorded attributes of one resource instance.
+  wrong:
+    b: state list lists addresses rather than a selected object’s attributes.
+    c: state rm removes a binding instead of inspecting it.
+    d: terraform graph produces a dependency graph, not state attributes.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/state/inspect
+  title: Inspect Terraform state overview
+  checked: '2026-12-12'
+  expect:
+  - terraform state show command displays detailed state data about one resource
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

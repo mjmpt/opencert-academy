@@ -1,0 +1,23 @@
+id: ghactions-q-0050
+exam: github-actions
+lang: pt-br
+scenario: Um grupo de engenharia altera o modelo de origem da organização para adicionar uma etapa de teste. Uma
+  equipe relata que seu workflow existente continua sem essa etapa após a alteração do modelo.
+question: O que explica o comportamento do repositório existente?
+options:
+- id: a
+  text: As atualizações do modelo só entram em vigor depois que o repositório seleciona o modelo novamente
+- id: b
+  text: O workflow copiado pertence ao repositório de destino e precisa ser atualizado deliberadamente
+- id: c
+  text: O GitHub coloca as atualizações do modelo na fila até a próxima alteração da ramificação padrão
+- id: d
+  text: O executor do Actions armazena em cache o conteúdo do modelo para cada repositório
+explanation:
+  correct: A seleção de um modelo de workflow cria um arquivo de workflow no repositório de destino. Essa cópia
+    confirmada passa então a ser mantida nesse repositório.
+  wrong:
+    a: Selecionar novamente um modelo não é um mecanismo de sincronização automática e pode criar outro arquivo
+      de workflow.
+    c: Uma alteração na ramificação padrão não faz com que o GitHub mescle um modelo em um workflow existente.
+    d: A diferença está na propriedade de um arquivo copiado, não no comportamento de cache do executor.

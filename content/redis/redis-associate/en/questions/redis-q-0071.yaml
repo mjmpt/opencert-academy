@@ -1,0 +1,49 @@
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-5.1
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: redis-q-0071
+difficulty_target: medium
+scenario: A Python reservation function receives WatchError from pipe.execute() after another request changes the
+  watched key.
+question: What should the function do next?
+options:
+- id: a
+  text: Retry EXEC immediately without rereading.
+- id: b
+  text: Assume Redis rolled back every earlier command in the application request.
+- id: c
+  text: Convert the exception to zero available units without reading the key.
+- id: d
+  text: Reread the latest value and recompute the proposed update, within a bounded retry policy.
+answer:
+- d
+explanation:
+  correct: A watched transaction aborts when its key changes. The application must restart its decision using current
+    data and should limit retries.
+  wrong:
+    a: The queued transaction was aborted; an immediate execute without rebuilding the decision remains stale.
+    b: WATCH aborts this transaction attempt, but says nothing about unrelated commands already issued by the application.
+    c: The exception signals a conflict, not a value. The state must be read again.
+sources:
+- url: https://redis.io/docs/latest/develop/using-commands/transactions/
+  title: Transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - All the commands in a transaction are serialized
+- url: https://redis.io/docs/latest/develop/clients/redis-py/transpipe/
+  title: Pipelines and transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Redis supports optimistic locking

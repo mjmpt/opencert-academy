@@ -1,0 +1,88 @@
+# Juniper JNCIS-SEC. Objective wording paraphrases the current official exam outline.
+# Juniper publishes no domain weights or numeric passing threshold.
+exams:
+  - id: juniper-jncis-sec
+    vendor: HPE Juniper Networking
+    name: "Security, Specialist (JNCIS-SEC)"
+    code: JN0-336
+    version: "Junos OS 24.4"
+    target_for_content: true
+    version_notes: "Juniper's current JNCIS-SEC page identifies JN0-336 and Junos OS 24.4; checked 2026-12-12."
+    exam_languages: [en]
+    language_notes: "The official page says the exam is only provided in English. Polish is not offered for this exam."
+    question_count: "65 multiple-choice questions"
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: "to confirm (Juniper does not publish a numeric threshold on the official page)"
+    aliases: ["JNCIS-SEC", "JN0-336"]
+    practice: { questions: 65, minutes: 90, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [pass], note: "The 65-question, 90-minute practice format mirrors Juniper's published exam count and duration. The 70% practice pass mark is an OCA estimate, not a Juniper threshold." }
+    price_usd: "to confirm (not stated on the official certification page)"
+    retirement: "not stated"
+    level: associate   # Specialist, consistent with the JNCIS-ENT course.
+    checked: 2026-12-12
+    notes: "JNCIA-SEC is the prerequisite certification. Juniper certifications are valid for three years. Juniper reports pass/fail immediately."
+    sources:
+      - https://www.juniper.net/us/en/training/certification/tracks/security/jncis-sec.html/
+      - https://www.juniper.net/content/dam/www/assets/flyers/us/en/security-specialist-jncis-sec.pdf
+    domains:
+      - id: jsec-idp
+        name: "Intrusion Detection and Prevention (IDP)"
+        weight: "not published"
+        objectives:
+          - { id: jsec-idp-1, name: "Identify application IDP concepts" }
+          - { id: jsec-idp-2, name: "Manage the IDP signature database" }
+          - { id: jsec-idp-3, name: "Understand IDP policy concepts" }
+          - { id: jsec-idp-4, name: "Configure, monitor, or troubleshoot IDP" }
+      - id: jsec-ipsec
+        name: "IPsec VPN"
+        weight: "not published"
+        objectives:
+          - { id: jsec-ipsec-1, name: "Explain IPsec tunnel establishment" }
+          - { id: jsec-ipsec-2, name: "Explain IPsec traffic processing" }
+          - { id: jsec-ipsec-3, name: "Explain site-to-site IPsec VPNs" }
+          - { id: jsec-ipsec-4, name: "Explain Juniper Secure Connect" }
+          - { id: jsec-ipsec-5, name: "Configure, monitor, or troubleshoot IPsec VPNs" }
+      - id: jsec-atp
+        name: "Juniper Advanced Threat Prevention (ATP) Cloud"
+        weight: "not published"
+        objectives:
+          - { id: jsec-atp-1, name: "Identify supported files" }
+          - { id: jsec-atp-2, name: "Explain ATP Cloud components" }
+          - { id: jsec-atp-3, name: "Explain security feeds" }
+          - { id: jsec-atp-4, name: "Explain traffic remediation" }
+          - { id: jsec-atp-5, name: "Explain ATP Cloud workflow" }
+          - { id: jsec-atp-6, name: "Explain Encrypted Traffic Insights (ETI)" }
+          - { id: jsec-atp-7, name: "Explain DNS and IoT security" }
+          - { id: jsec-atp-8, name: "Explain adaptive threat profiling" }
+          - { id: jsec-atp-9, name: "Configure, monitor, or troubleshoot ATP Cloud" }
+      - id: jsec-ha
+        name: "High Availability (HA) Clustering"
+        weight: "not published"
+        objectives:
+          - { id: jsec-ha-1, name: "Explain HA features and characteristics" }
+          - { id: jsec-ha-2, name: "Identify deployment requirements and considerations" }
+          - { id: jsec-ha-3, name: "Explain chassis cluster characteristics and operation" }
+          - { id: jsec-ha-4, name: "Explain real-time objects and state synchronization" }
+          - { id: jsec-ha-5, name: "Configure, monitor, or troubleshoot clustering" }
+      - id: jsec-identity
+        name: "Identity-Aware Security Policies"
+        weight: "not published"
+        objectives:
+          - { id: jsec-identity-1, name: "Explain Juniper Identity Management Service (JIMS)" }
+          - { id: jsec-identity-2, name: "Identify relevant ports and protocols" }
+          - { id: jsec-identity-3, name: "Explain identity-aware policy data flow" }
+          - { id: jsec-identity-4, name: "Configure, monitor, or troubleshoot identity-aware policies" }
+      - id: jsec-ssl
+        name: "SSL Proxy"
+        weight: "not published"
+        objectives:
+          - { id: jsec-ssl-1, name: "Explain SSL proxy certificates" }
+          - { id: jsec-ssl-2, name: "Explain client and server protection" }
+          - { id: jsec-ssl-3, name: "Configure, monitor, or troubleshoot SSL proxy" }
+      - id: jsec-sd
+        name: "Security Director"
+        weight: "not published"
+        objectives:
+          - { id: jsec-sd-1, name: "Explain Security Director deployment options" }
+          - { id: jsec-sd-2, name: "Onboard devices" }
+          - { id: jsec-sd-3, name: "Manage security policies in Security Director" }

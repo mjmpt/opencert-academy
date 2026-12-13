@@ -1,0 +1,26 @@
+id: awsscs-q-0070
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um serviço central de auditoria está integrado ao AWS Organizations. Durante a limpeza, um operador planeja
+  desativar a integração diretamente no console do Organizations, mas talvez o serviço precise remover recursos
+  que criou.
+question: Qual abordagem preserva melhor o comportamento de limpeza do serviço?
+options:
+- id: a
+  text: Excluir manualmente todas as funções vinculadas ao serviço antes de alterar o acesso confiável.
+- id: b
+  text: Desativar a integração pelo próprio console, CLI ou API do serviço confiável, quando disponível.
+- id: c
+  text: Remover a conta de gerenciamento da organização para interromper a integração.
+- id: d
+  text: Anexar uma SCP que negue o principal de serviço e manter o acesso confiável ativado.
+explanation:
+  correct: A AWS recomenda usar o fluxo de trabalho do serviço integrado, quando disponível, para que ele possa
+    realizar a limpeza necessária ao desativar o acesso confiável.
+  wrong:
+    a: Excluir manualmente as funções geradas pode interromper o comportamento do serviço e não executa o fluxo
+      de trabalho de limpeza documentado pelo serviço.
+    c: A conta de gerenciamento é proprietária da organização; removê-la não é a maneira compatível de desativar
+      uma integração de serviço.
+    d: Uma negação por SCP não equivale a desativar o acesso confiável e pode deixar o estado da integração e os
+      recursos inconsistentes.

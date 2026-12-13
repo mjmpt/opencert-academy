@@ -1,0 +1,46 @@
+id: prom-q-0073
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-alerting-alertmanager
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment API outage causes one alert for each affected pod. The incident commander wants one page for
+  the cluster while retaining access to the individual pod alerts.
+question: Which Alertmanager feature best addresses the notification volume?
+options:
+- id: a
+  text: Create a silence matching every pod alert.
+- id: b
+  text: Group alerts by cluster and alert name.
+- id: c
+  text: Inhibit alerts whenever any pod alert fires.
+- id: d
+  text: Add a separate receiver for every pod.
+answer:
+- b
+explanation:
+  correct: Grouping combines alerts with the selected labels into a compact notification while keeping the alert
+    members available for inspection.
+  wrong:
+    a: A silence mutes matching notifications and would hide the incident instead of summarizing it.
+    c: Inhibition suppresses target notifications based on a source alert, but no higher-level source condition
+      is described.
+    d: Per-pod receivers multiply delivery paths and do not consolidate the notifications.
+sources:
+- url: https://prometheus.io/docs/alerting/latest/alertmanager/
+  title: Alertmanager (Prometheus)
+  checked: 2026-12-13
+  expect:
+  - Grouping categorizes alerts of similar nature into a single notification
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

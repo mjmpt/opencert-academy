@@ -1,0 +1,21 @@
+id: kcn-q-0050
+exam: kcna
+lang: ja
+scenario: あるサービスには 6 つのレプリカがあり、更新中に使用不能になってよいレプリカは最大 1 つです。置き換えを速めるため、一時的に追加の Pod
+  を 1 つ稼働させることもチームは希望しています。この計画を表す Deployment の設定はどれですか？
+question: 可用性に関するこの計画を表す Deployment の設定はどれですか？
+options:
+- id: a
+  text: '`maxUnavailable: 2` と `maxSurge: 0` を設定する'
+- id: b
+  text: '`maxUnavailable: 0` と `maxSurge: 0` を設定する'
+- id: c
+  text: '`maxUnavailable: 1` と `maxSurge: 1` を設定する'
+- id: d
+  text: strategy を `Recreate` に設定し、レプリカ数を 6 のままにする
+explanation:
+  correct: これらの値により、RollingUpdate 中に使用不能なレプリカを 1 つまで許容し、Pod を 1 つ追加できます。
+  wrong:
+    a: 使用不能なレプリカを 2 つまで許容し、追加分の容量はありません。
+    b: 使用不能なレプリカと追加 Pod の両方を許容しないため、更新の進行が制約される可能性があります。
+    d: Recreate は置き換えを作成する前に古い Pod を削除するため、計画された段階的な更新に反します。

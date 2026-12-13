@@ -1,0 +1,20 @@
+id: ghactions-q-0067
+exam: github-actions
+lang: ko
+scenario: 복합 액션의 한 단계에서 체크섬을 계산하고 다음 단계에서 이를 출력해야 합니다. 액션은 해당 값을 명시적 결과로 노출해야 합니다.
+question: 계산 단계는 러너가 제공하는 어떤 메커니즘에 기록해야 하나요?
+options:
+- id: a
+  text: 작업의 이후 단계들을 구성하는 GITHUB_ENV 파일
+- id: b
+  text: 단계의 출력을 기록하는 GITHUB_OUTPUT 파일
+- id: c
+  text: 다음 단계가 출력으로 읽는 워크플로 로그
+- id: d
+  text: 런타임 값을 저장하는 액션 메타데이터 파일
+explanation:
+  correct: GITHUB_OUTPUT은 명명된 단계 출력을 기록하며, 이를 액션 메타데이터를 통해 매핑할 수 있습니다. GitHub는 출력을 위한 환경 파일을 문서화합니다.
+  wrong:
+    a: GITHUB_ENV는 환경 변수를 이후 단계에서 사용할 수 있게 하지만, 요청된 명시적 액션 출력을 정의하지는 않습니다.
+    c: 로그는 진단용 텍스트이며 다음 단계의 출력 인터페이스가 아닙니다.
+    d: 메타데이터는 출력 매핑을 선언하지만 런타임 값 저장소는 아닙니다.

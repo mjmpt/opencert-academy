@@ -1,0 +1,46 @@
+id: gcpnet-q-0017
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer keeps network routes in a central project and runs application instances in separate projects
+  inside the same organization. Application teams need approved subnet access while the network team retains route
+  administration.
+question: Which project attachment and role model meets this requirement?
+options:
+- id: a
+  text: Attach the workload projects as service projects to a Shared VPC host project.
+- id: b
+  text: Peer each application VPC with the central VPC and copy all firewall rules.
+- id: c
+  text: Create one auto mode VPC in each workload project and rely on subnet exchange.
+- id: d
+  text: Move all application instances into the network project and grant project editor access.
+answer:
+- a
+explanation:
+  correct: Shared VPC separates workload projects from the host project while allowing eligible resources to use
+    host subnets.
+  wrong:
+    b: Peering connects separate VPC networks and does not copy firewall rules or centralize subnet use.
+    c: Auto mode creates separate VPCs and does not provide the requested shared subnet administration.
+    d: Moving workloads into the network project expands the administrative boundary and is not required.
+sources:
+- url: https://cloud.google.com/vpc/docs/shared-vpc
+  title: Shared VPC
+  checked: '2026-12-13'
+  expect:
+  - host project
+  - service projects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

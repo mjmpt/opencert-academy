@@ -1,0 +1,44 @@
+id: ghactions-q-0113
+exam: github-actions
+objective_ids:
+- gha-secure-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a workflow review, a developer proposes pinning `vendor/deploy` to a full SHA copied from a fork
+  because the upstream release page is temporarily unavailable.
+question: What should the reviewer require before approving the reference?
+options:
+- id: a
+  text: Confirm only that the SHA has 40 hexadecimal characters
+- id: b
+  text: Approve it because a full SHA guarantees the code is trustworthy
+- id: c
+  text: Replace the SHA with `@latest` so GitHub selects the newest code
+- id: d
+  text: Confirm that the commit is from the intended upstream action repository, then review that revision
+answer:
+- d
+explanation:
+  correct: GitHub advises verifying that the SHA is from the action's repository rather than a fork, then assessing
+    the code selected by that immutable reference.
+  wrong:
+    a: A correctly shaped hash can still identify a commit in the wrong repository.
+    b: Immutability stabilizes selection but does not establish that the selected code is safe or authentic.
+    c: '`@latest` is not a commit identity and would not provide a verified, fixed revision.'
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - verify it is from the action's repository and not a repository fork
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

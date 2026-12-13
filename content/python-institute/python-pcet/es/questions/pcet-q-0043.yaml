@@ -1,0 +1,25 @@
+id: pcet-q-0043
+exam: python-pcet
+lang: es
+scenario: Un equipo de facturación ejecuta sus pruebas unitarias de Python y quiere encontrar las instrucciones
+  que nunca se alcanzaron durante la ejecución. El equipo solo dispone de la biblioteca estándar de Python.
+question: ¿Qué función de la herramienta debería usar la persona responsable del mantenimiento para identificar
+  las instrucciones no ejecutadas?
+options:
+- id: a
+  text: Añadir llamadas de registro a cada función y comparar el tamaño de los archivos de registro.
+- id: b
+  text: Usar el descubrimiento de unittest para enumerar los métodos de prueba sin ejecutarlos.
+- id: c
+  text: Ejecutar el módulo trace con el recuento y la notificación de líneas faltantes habilitados.
+- id: d
+  text: Medir cuántas aserciones aparecen en los archivos de código fuente de las pruebas.
+explanation:
+  correct: El módulo trace puede generar listados de cobertura de instrucciones anotados y marcar las líneas faltantes
+    cuando se solicita.
+  wrong:
+    a: Los registros pueden ayudar a diagnosticar el comportamiento durante la ejecución, pero el tamaño del archivo
+      no determina la cobertura de instrucciones.
+    b: El descubrimiento encuentra los casos de prueba y los ejecuta. No informa qué instrucciones de la aplicación
+      no se alcanzaron.
+    d: Contar las aserciones no muestra qué instrucciones del código de producción ejecutan las pruebas.

@@ -1,0 +1,24 @@
+id: dbde-q-0080
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um estágio de junção relata volumes consideráveis de leitura e gravação de dados intermediários entre
+  partições em muitas tarefas, enquanto as durações das tarefas são relativamente uniformes e não há gravação em
+  disco por falta de memória.
+question: Qual próxima etapa é mais adequada para investigar o padrão observado?
+options:
+- id: a
+  text: Inspecionar o plano da junção e avaliar o particionamento dos dados intermediários em uma entrada comparável
+- id: b
+  text: Adicionar imediatamente um sal aleatório a cada chave
+- id: c
+  text: Aumentar a memória porque a gravação em disco por falta de memória está confirmada
+- id: d
+  text: Desativar todas as operações de dados intermediários no Spark
+explanation:
+  correct: Um volume alto e distribuído uniformemente de dados intermediários aponta para a análise da troca de
+    dados e da estratégia de particionamento.
+  wrong:
+    b: A adição de sal é direcionada à distorção na distribuição dos dados, que essas medições não indicam.
+    c: A gravação em disco por falta de memória está explicitamente ausente, portanto não há evidências de pressão
+      de memória.
+    d: Junções podem exigir a troca de dados entre partições; em geral, ela não pode ser desativada por completo.

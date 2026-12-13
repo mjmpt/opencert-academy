@@ -1,0 +1,44 @@
+id: cnpa-q-0022
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team has a compile job, two independent unit test jobs, and a package job that requires successful compilation
+  and tests. The current pipeline runs every job one after another.
+question: How should the team represent the job relationships to improve feedback time safely?
+options:
+- id: a
+  text: Run independent test jobs concurrently after their required build input is ready, then gate packaging on
+    their results.
+- id: b
+  text: Start packaging before compilation so artifacts are ready for the tests.
+- id: c
+  text: Remove the job dependencies and let each runner choose its start time.
+- id: d
+  text: Put all commands into one job so no result is reported until every command ends.
+answer:
+- a
+explanation:
+  correct: Independent jobs can run in parallel, while explicit dependencies preserve the required order for packaging.
+  wrong:
+    b: Packaging depends on successful build output, so starting it before compilation reverses the necessary dependency.
+    c: Unspecified ordering can allow a dependent job to run without the files or results it requires.
+    d: One large job hides useful intermediate results and prevents independent checks from providing earlier feedback.
+sources:
+- url: https://docs.gitlab.com/ci/pipelines/
+  title: CI/CD pipelines (GitLab Docs)
+  checked: '2026-12-13'
+  expect:
+  - Stages run in sequence
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: cca-q-0067
+exam: cilium-cca
+objective_ids:
+- cilium-cca-bgp-external-networking-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team routes pod addresses across its private network. A workload reaching a VM in the configured native
+  routing range should preserve its pod source address.
+question: Which configuration concept should the operator verify first?
+options:
+- id: a
+  text: The configured native routing CIDR includes the VM destination range.
+- id: b
+  text: The Hubble UI has been exposed outside the cluster.
+- id: c
+  text: The BGP peer has negotiated a shorter keepalive timer.
+- id: d
+  text: The cluster has enabled an ingress controller for the VM.
+answer:
+- a
+explanation:
+  correct: The native routing CIDR determines which destinations bypass masquerading. Including the VM range lets
+    the pod source address be preserved.
+  wrong:
+    b: Hubble exposes observability data and does not control source address translation.
+    c: A BGP keepalive timer affects peer liveness, not pod masquerading.
+    d: An ingress controller handles inbound application traffic and does not determine pod egress source addresses.
+sources:
+- url: https://docs.cilium.io/en/stable/network/concepts/masquerading/
+  title: Masquerading (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - Masquerading
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

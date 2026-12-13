@@ -1,0 +1,22 @@
+id: ghactions-q-0019
+exam: github-actions
+lang: pt-br
+scenario: Um job de lançamento é executado após um push de tag e precisa registrar a ref que o acionou no log de
+  auditoria. A pessoa operadora quer o valor em sua forma completa.
+question: Qual propriedade de contexto fornece essa ref?
+options:
+- id: a
+  text: github.sha
+- id: b
+  text: github.run_attempt
+- id: c
+  text: github.ref
+- id: d
+  text: runner.os
+explanation:
+  correct: github.ref fornece a referência completa da branch ou tag, o que é útil para distinguir refs/tags de
+    refs/heads.
+  wrong:
+    a: github.sha identifica o commit que acionou a execução, não a referência completa da tag.
+    b: github.run_attempt distingue as tentativas de reexecução e não descreve a ref.
+    d: runner.os descreve o sistema operacional da máquina, não a ref do evento que acionou a execução.

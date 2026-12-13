@@ -1,0 +1,16 @@
+id: pmp-q-0060
+exam: pmp
+lang: pl
+scenario: "Ekspertka dziedzinowa przechodząca na emeryturę zgadza się mentorować następców, ale sesje są ciągle przesuwane, bo presja realizacji ma zawsze pierwszeństwo."
+question: "Jakie działanie w zakresie zarządzania zapewni, że przekazanie wiedzy rzeczywiście się odbędzie?"
+options:
+  - { id: a, text: "Zarezerwować czas na mentoring w planie i śledzić przekazane tematy aż do wykazania kompetencji, tak jak w przypadku każdego rezultatu" }
+  - { id: b, text: "Mieć nadzieję, że ekspertka sporządzi notatki w wolnym czasie" }
+  - { id: c, text: "Nagrywać sesje bez późniejszych ćwiczeń" }
+  - { id: d, text: "Zastąpić mentoring repozytorium dokumentów" }
+explanation:
+  correct: "Wspieranie przekazywania wiedzy wymaga celowego zapewnienia zasobów: zarezerwowanego czasu, śledzenia tematów i oceny kompetencji, a nie polegania na materiałach, które być może powstaną."
+  wrong:
+    b: "Notatki sporządzane w wolnym czasie jako pierwsze ustępują presji realizacji."
+    c: "Nagrania bez ćwiczeń nie przekazują osądu."
+    d: "Repozytoria przechowują wiedzę, ale same nie przekazują umiejętności."

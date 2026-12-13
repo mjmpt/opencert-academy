@@ -1,0 +1,46 @@
+id: cnpa-q-0083
+exam: cnpa
+objective_ids:
+- cnpa-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform template creates a repository and requests a production database. The database action uses
+  a privileged service identity, and teams have different production approval requirements.
+question: What is the safest way to offer the common repository workflow while preserving the production control
+  boundary?
+options:
+- id: a
+  text: Add a boolean input that lets any requester skip the production approval
+- id: b
+  text: Store the privileged identity token in a template parameter so users can inspect it
+- id: c
+  text: Hide the database option in the browser while leaving its backend action unrestricted
+- id: d
+  text: Keep the repository path bounded and route database provisioning through a separately authorized workflow
+answer:
+- d
+explanation:
+  correct: A bounded development workflow can remain self-service while production provisioning follows its own
+    authorization and review requirements.
+  wrong:
+    a: A requester-controlled switch cannot replace authorization and review for a high-impact production change.
+    b: Secrets should not be exposed as user inputs or made visible in task details.
+    c: Hiding a browser control is not backend authorization and does not protect the privileged action.
+sources:
+- url: https://backstage.io/docs/features/software-templates/
+  title: Backstage Software Templates
+  checked: '2026-12-13'
+  expect:
+  - Before you run the template
+  - you'll be taken to a summary page
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

@@ -1,0 +1,45 @@
+id: pcpp1-q-0057
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A monitoring script establishes TCP connections to a service, but users still report failed API calls.
+  The script currently marks every successful connection as a healthy transaction.
+question: What change gives the monitor evidence about the API operation itself?
+options:
+- id: a
+  text: Send a protocol-valid request and validate the application response
+- id: b
+  text: Resolve the hostname again and treat any address as a healthy result
+- id: c
+  text: Repeat the TCP handshake twice before recording success
+- id: d
+  text: Increase the local ephemeral port range used by the client
+answer:
+- a
+explanation:
+  correct: A TCP connection only establishes transport reachability. A protocol-valid request and checked response
+    provide evidence about the application transaction.
+  wrong:
+    b: DNS resolution supplies endpoint addresses but does not establish that the service handled a request correctly.
+    c: Repeating a handshake still tests connection establishment, not API authentication, semantics, or response
+      validity.
+    d: The local port range does not turn a connection check into an application health check.
+sources:
+- url: https://docs.python.org/3/library/socket.html
+  title: socket documentation
+  checked: '2026-12-13'
+  expect:
+  - function returns a socket object
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

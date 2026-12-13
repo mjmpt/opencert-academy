@@ -1,0 +1,20 @@
+id: ghf-q-0046
+exam: github-foundations
+lang: ja
+scenario: サポートエンジニアが短いシェルの例を公開して共有する必要があり、その例には機密データが含まれていません。
+question: この用途に合う GitHub の機能はどれですか？
+options:
+- id: a
+  text: 公開 Gist
+- id: b
+  text: GitHub Pages サイト
+- id: c
+  text: リポジトリ Wiki ページ
+- id: d
+  text: 保護されたデプロイ環境
+explanation:
+  correct: Gist は、特定のファイルやスニペットを共有するための機能です。
+  wrong:
+    b: Pages は Web サイトを公開する機能で、このスニペットには必要以上に構造が複雑です。
+    c: Wiki は、より長いプロジェクトドキュメントに適しています。
+    d: デプロイ環境はリリースを制御するもので、コンテンツ共有機能ではありません。

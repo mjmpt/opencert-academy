@@ -1,0 +1,46 @@
+id: prom-q-0002
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-metrics
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An appointment service needs a metric for the number of requests currently being processed. That value
+  rises when requests start and falls when they finish.
+question: Which metric type should the developers use?
+options:
+- id: a
+  text: A counter, because every request contributes once
+- id: b
+  text: A histogram, because requests have different durations
+- id: c
+  text: A counter, because the total can be reset at deployment
+- id: d
+  text: A gauge, because the current value can rise or fall
+answer:
+- d
+explanation:
+  correct: A gauge represents a numerical value that can move in either direction, which fits the current number
+    of in-progress requests.
+  wrong:
+    a: A counter accumulates completed events and does not represent a current concurrent quantity that decreases.
+    b: A histogram can record request durations, but it does not directly represent current in-progress work.
+    c: A process restart can reset a counter, but that does not make it the right type for a value that normally
+      decreases as requests finish.
+sources:
+- url: https://prometheus.io/docs/concepts/metric_types/
+  title: Prometheus metric types
+  checked: '2026-12-13'
+  expect:
+  - A gauge is a metric that represents a single numerical value that can arbitrarily go up and down.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

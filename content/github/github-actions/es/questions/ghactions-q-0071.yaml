@@ -1,0 +1,24 @@
+id: ghactions-q-0071
+exam: github-actions
+lang: es
+scenario: Un equipo publica un repositorio público de acciones y quiere que los usuarios lo encuentren mediante
+  el proceso estándar de inclusión automática en Marketplace.
+question: ¿Dónde debe ubicarse el archivo de metadatos de la acción para que se incluya en esa lista?
+options:
+- id: a
+  text: Únicamente en un directorio oculto .github
+- id: b
+  text: En la raíz del repositorio
+- id: c
+  text: En el repositorio que contiene el flujo de trabajo que invoca la acción
+- id: d
+  text: En el archivo del lanzamiento, sin metadatos en el repositorio
+explanation:
+  correct: La guía de publicación de GitHub Marketplace indica que el archivo de metadatos debe estar en la raíz
+    del repositorio para la inclusión automática.
+  wrong:
+    a: Un archivo de metadatos en un subdirectorio no cumple el requisito indicado de ubicarlo en la raíz para la
+      inclusión automática.
+    c: El repositorio del flujo de trabajo consumidor no aloja los metadatos de la acción del publicador.
+    d: Un archivo que solo está en un archivo del lanzamiento no es el metadato en la raíz del repositorio que espera
+      el proceso de publicación.

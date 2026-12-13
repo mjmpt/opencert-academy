@@ -1,0 +1,45 @@
+id: az700-q-0006
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Azure VMs in a spoke VNet must resolve `corp.example` records held on-premises. The organization has deployed
+  Azure DNS Private Resolver and reachable on-premises DNS servers.
+question: What should the network engineer configure for the Azure-to-on-premises query path?
+options:
+- id: a
+  text: A Private DNS zone link without a forwarding rule or resolver endpoint
+- id: b
+  text: An inbound endpoint and a public DNS record for each corporate host
+- id: c
+  text: An outbound endpoint, a forwarding rule for corp.example, and a ruleset association with the spoke VNet
+- id: d
+  text: A public IP address on each VM and a static host entry
+answer:
+- c
+explanation:
+  correct: Azure clients use an outbound endpoint and a forwarding rule targeting the corporate DNS servers. The
+    ruleset must be associated with the spoke VNet.
+  wrong:
+    a: A private zone link does not forward corporate queries to on-premises DNS.
+    b: An inbound endpoint receives queries from external clients toward Azure; it is not the Azure-to-on-premises
+      forwarding path.
+    d: Public VM addresses and per-host entries do not provide managed suffix-based DNS forwarding.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  title: Azure DNS Private Resolver overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure DNS Private Resolver is a fully managed, highly available service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ghf-q-0055
+exam: github-foundations
+lang: ko
+scenario: 엔지니어 25명이 있는 조직에서 관리자가 Copilot 좌석을 할당하고 조직 정책 제어를 적용해야 합니다.
+question: 이 요구 사항에 가장 적합한 플랜은 무엇인가요?
+options:
+- id: a
+  text: 엔터프라이즈 계정 없이 Copilot Enterprise 사용
+- id: b
+  text: 개발자별 Copilot Pro
+- id: c
+  text: 모든 개발자를 위한 Copilot Free
+- id: d
+  text: 조직 구성원을 위한 Copilot Business
+explanation:
+  correct: Copilot Business는 조직을 위해 설계되었으며 중앙 집중식 관리와 정책 제어를 제공합니다.
+  wrong:
+    a: Enterprise는 GitHub Enterprise Cloud를 사용하는 기업을 위해 설계되었으며, 시나리오에는 해당 조건이 명시되어 있지 않습니다.
+    b: Pro는 개인용 플랜이므로 명시된 조직 단위 좌석 관리 요구를 충족하지 않습니다.
+    c: Free는 개인용 액세스 옵션이므로 명시된 중앙 집중식 관리 요구를 충족하지 않습니다.

@@ -1,0 +1,24 @@
+id: ghf-q-0095
+exam: github-foundations
+lang: es
+scenario: Una persona responsable del mantenimiento pide a los usuarios que debatan una dirección propuesta antes
+  de definir cualquier tarea.
+question: ¿Dónde debe empezar un colaborador si el repositorio tiene habilitadas las discusiones?
+options:
+- id: a
+  text: Abra una solicitud de incorporación de cambios con una implementación que no se ha revisado.
+- id: b
+  text: Inicie una discusión en la categoría correspondiente.
+- id: c
+  text: Cree un problema con la etiqueta de una versión ya publicada.
+- id: d
+  text: Marque el repositorio con una estrella y espere la respuesta de una persona responsable del mantenimiento.
+explanation:
+  correct: Las discusiones son adecuadas para propuestas abiertas y comentarios de la comunidad antes de que el
+    trabajo se convierta en una tarea definida.
+  wrong:
+    a: Una solicitud de incorporación de cambios propone cambios de código, lo cual es prematuro antes de acordar
+      la dirección.
+    c: Un problema permite hacer seguimiento del trabajo concreto y la etiqueta de una versión publicada representaría
+      incorrectamente una propuesta abierta.
+    d: Una estrella registra interés, pero no inicia una conversación con las personas responsables del mantenimiento.

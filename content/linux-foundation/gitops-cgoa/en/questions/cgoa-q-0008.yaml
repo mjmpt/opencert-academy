@@ -1,0 +1,44 @@
+id: cgoa-q-0008
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations team merges a manifest requesting three API replicas. The GitOps controller reports the
+  new revision as processed, but only two pods become ready because the cluster lacks capacity.
+question: What is the most accurate interpretation of the difference?
+options:
+- id: a
+  text: The desired declaration proves the third pod is healthy even if it is absent.
+- id: b
+  text: The declaration should be deleted because actual state is authoritative.
+- id: c
+  text: The controller must silently change the source to match available capacity.
+- id: d
+  text: Desired state remains three replicas, while observed status reports incomplete convergence.
+answer:
+- d
+explanation:
+  correct: Desired configuration and observed state are distinct. A controller can report that it has not reached
+    the requested target, and operators should investigate the capacity constraint.
+  wrong:
+    a: A requested value is not proof of runtime readiness.
+    b: Observed state informs diagnosis but does not automatically replace approved intent.
+    c: Controllers act on configuration; they do not normally redefine team intent by editing its source.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/
+  title: Argo CD Documentation
+  checked: '2026-12-13'
+  expect:
+  - compares the current, live state against the desired target state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

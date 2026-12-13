@@ -1,0 +1,45 @@
+id: kca-q-0058
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release team signs application images and wants Pods from its repository to use the exact content that
+  passed verification.
+question: Which setting helps replace a matching tag with the resolved image digest?
+options:
+- id: a
+  text: 'required: true'
+- id: b
+  text: 'mutateDigest: true'
+- id: c
+  text: 'skipImageReferences: true'
+- id: d
+  text: 'imageRegistryCredentials: true'
+answer:
+- b
+explanation:
+  correct: The documented default for mutateDigest is true and it can add a digest to matching images.
+  wrong:
+    a: required requires verification. It does not perform tag resolution.
+    c: skipImageReferences excludes selected image references.
+    d: imageRegistryCredentials configures registry access and does not pin content.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/verify-images/
+  title: 'ClusterPolicy Verify Image Rules: Overview'
+  checked: '2026-12-13'
+  expect:
+  - imageReferences
+  - mutateDigest is set to true
+  - Sigstore Cosign supports public keys, certificates, and keyless attestors
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,26 @@
+id: lfcs-q-0075
+exam: lfcs
+lang: de
+scenario: Ein Dienst startet erfolgreich von einem Terminal aus, schlägt unter systemd jedoch fehl, weil sein `ExecStart`
+  `receiver --watch /data > /var/log/receiver.log` enthält. Die Administration muss dafür sorgen, dass die Anwendung
+  weiterhin überwacht wird und ihre Ausgabe das Journal erreicht.
+question: Wie sollte der Unit-Befehl am besten korrigiert werden?
+options:
+- id: a
+  text: Den Empfänger direkt und ohne Shell-Operatoren ausführen und die Erfassung durch das systemd-Journal nutzen.
+- id: b
+  text: '`After=network.target` hinzufügen, damit systemd die Umleitung interpretiert.'
+- id: c
+  text: Den Befehl unverändert lassen und Type=forking festlegen.
+- id: d
+  text: '`RemainAfterExit=yes` hinzufügen, damit die Shell den Befehl auswertet.'
+explanation:
+  correct: systemd führt `ExecStart` standardmäßig ohne Shell aus. Ein direkter Aufruf der ausführbaren Datei ist
+    passend. Standardausgabe und Standardfehler können vom Dienstjournal erfasst werden.
+  wrong:
+    b: '`After=` legt die Reihenfolge zwischen Units fest. Die Option hat keinen Einfluss auf die Auswertung der
+      Befehlszeile oder die Ausgabeumleitung.'
+    c: '`Type=forking` ändert, wie systemd erkennt, dass der Start abgeschlossen ist. Für `>` wird dadurch keine
+      Shell-Auswertung hinzugefügt.'
+    d: '`RemainAfterExit` beeinflusst die Meldung des Aktivstatus für einen beendeten Prozess. Damit wird weder
+      eine Shell gestartet noch die Ausgabe umgeleitet.'

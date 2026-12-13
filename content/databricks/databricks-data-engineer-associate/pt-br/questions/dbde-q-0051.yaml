@@ -1,0 +1,22 @@
+id: dbde-q-0051
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma tarefa processa uma lista de identificadores independentes de lojas com a mesma lógica de notebook.
+  Cada iteração recebe um identificador e grava em uma partição específica da loja.
+question: Qual projeto de tarefa evita manter uma cópia separada da tarefa de notebook para cada loja?
+options:
+- id: a
+  text: Configure uma tarefa If/else com uma comparação fixa
+- id: b
+  text: Use uma tarefa For each com uma tarefa aninhada parametrizada
+- id: c
+  text: Ative novas tentativas no notebook e não passe parâmetros
+- id: d
+  text: Crie uma cadeia de dependências sequenciais de tarefas de notebook duplicadas
+explanation:
+  correct: Uma tarefa For each executa uma tarefa aninhada repetidamente e passa parâmetros diferentes para suas
+    iterações.
+  wrong:
+    a: If/else seleciona um caminho com base em uma condição e não itera por uma coleção.
+    c: As novas tentativas respondem a falhas de tarefas; elas não fornecem identificadores distintos de lojas.
+    d: Tarefas duplicadas aumentam a manutenção da configuração e não oferecem a iteração parametrizada desejada.

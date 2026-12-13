@@ -1,0 +1,78 @@
+# Facts checked 2026-12-13 against HashiCorp's current certification page and exam content list.
+exams:
+  - id: terraform-advanced
+    vendor: HashiCorp
+    name: "HashiCorp Certified: Terraform Authoring & Operations Advanced"
+    code: "to confirm (not stated on current public pages checked)"
+    version: "Terraform 1.6"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "The current certification page lists English only. Polish and other languages are not listed there. Checked 2026-12-13."
+    question_count: "to confirm (not stated on public pages checked)"
+    question_types: [lab-based scenarios, multiple choice]
+    duration_minutes: 240
+    passing_score: "to confirm (not stated on public pages checked)"
+    aliases: ["Terraform Authoring and Operations Advanced", "Terraform Authoring and Operations Professional"]
+    practice: { questions: 60, minutes: 240, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "The vendor does not publish an item count or raw percentage threshold on the checked pages. 60 practice items and 70% are OCA estimates, not HashiCorp exam values. The practice duration follows the vendor exam duration." }
+    price_usd: "$295 USD, plus locally applicable taxes and fees; free retake included, checked 2026-12-13"
+    retirement: "not stated on the pages checked"
+    level: professional
+    checked: 2026-12-13
+    notes: "HashiCorp lists the active exam as Terraform Authoring & Operations Advanced. The Fall 2026 notice says prior Terraform Professional holders are reclassified as Advanced holders and exam content and format remain the same. AWS and Azure exam versions grant the same credential. Credential expiration is two years. Production Terraform experience is necessary."
+    sources:
+      - https://developer.hashicorp.com/certifications/terraform-advanced
+      - https://developer.hashicorp.com/terraform/tutorials/pro-cert/adv-review
+      - https://developer.hashicorp.com/terraform/tutorials/pro-cert/adv-update
+    domains:
+      - id: terraform-advanced-1
+        name: Manage resource lifecycle
+        weight: "not published"
+        objectives:
+          - { id: terraform-advanced-1a, name: Initialize configurations using terraform init and its options }
+          - { id: terraform-advanced-1b, name: Generate execution plans using terraform plan and its options }
+          - { id: terraform-advanced-1c, name: Apply configuration changes using terraform apply and its options }
+          - { id: terraform-advanced-1d, name: Destroy resources using terraform destroy and its options }
+          - { id: terraform-advanced-1e, name: Manage resource state, imports, and drift reconciliation }
+      - id: terraform-advanced-2
+        name: Develop and troubleshoot dynamic configuration
+        weight: "not published"
+        objectives:
+          - { id: terraform-advanced-2a, name: Use Terraform language features to validate configuration }
+          - { id: terraform-advanced-2b, name: Query providers using data sources }
+          - { id: terraform-advanced-2c, name: Compute and interpolate data using HCL functions }
+          - { id: terraform-advanced-2d, name: Use meta-arguments in configuration }
+          - { id: terraform-advanced-2e, name: Configure input variables and outputs, including complex types }
+          - { id: terraform-advanced-2f, name: Apply best practices for sensitive data, including Vault secrets management }
+      - id: terraform-advanced-3
+        name: Develop collaborative Terraform workflows
+        weight: "not published"
+        objectives:
+          - { id: terraform-advanced-3a, name: Manage Terraform binary, provider, and module versions with constraints }
+          - { id: terraform-advanced-3b, name: Configure remote state }
+          - { id: terraform-advanced-3c, name: Use Terraform workflows in automation }
+          - { id: terraform-advanced-3d, name: Share data across configurations and workspaces }
+      - id: terraform-advanced-4
+        name: Create, maintain, and use Terraform modules
+        weight: "not published"
+        objectives:
+          - { id: terraform-advanced-4a, name: Create modules }
+          - { id: terraform-advanced-4b, name: Use modules in configurations }
+          - { id: terraform-advanced-4c, name: Refactor modules and use module versioning }
+          - { id: terraform-advanced-4d, name: Refactor existing configurations into modules }
+      - id: terraform-advanced-5
+        name: Configure and use Terraform providers
+        weight: "not published"
+        objectives:
+          - { id: terraform-advanced-5a, name: Explain Terraform's plugin-based provider architecture }
+          - { id: terraform-advanced-5b, name: Configure provider aliases, versions, sources, and upgrades }
+          - { id: terraform-advanced-5c, name: Manage provider authentication }
+          - { id: terraform-advanced-5d, name: Troubleshoot provider errors }
+      - id: terraform-advanced-6
+        name: Collaborate on infrastructure as code using HCP Terraform
+        weight: "not published"
+        notes: "Multiple-choice only per the official exam content list."
+        objectives:
+          - { id: terraform-advanced-6a, name: Analyze the HCP Terraform run workflow }
+          - { id: terraform-advanced-6b, name: Understand HCP Terraform workspaces, configuration, and access management }
+          - { id: terraform-advanced-6c, name: Manage provider credentials in HCP Terraform }
+          - { id: terraform-advanced-6d, name: Analyze policy as code and governance features }

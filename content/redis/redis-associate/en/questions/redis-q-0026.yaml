@@ -1,0 +1,44 @@
+id: redis-q-0026
+exam: redis-associate
+objective_ids:
+- redis-associate-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a rolling release, old Python workers read a ticket summary as a String while new workers expect
+  a Hash with fields.
+question: Which naming change best allows both formats to coexist during migration?
+options:
+- id: a
+  text: Add the current status to the existing key name.
+- id: b
+  text: Keep one key and let each worker infer its value type.
+- id: c
+  text: Use separate v1 and v2 key names for the incompatible formats.
+- id: d
+  text: Replace the tenant ID with the display label.
+answer:
+- c
+explanation:
+  correct: Distinct versioned names make the representation difference explicit while old and new consumers overlap.
+    The migration still needs a defined conversion and retirement plan.
+  wrong:
+    a: Status is mutable and does not distinguish the stored representation reliably.
+    b: A key has one value type at a time, and commands for the wrong type can fail.
+    d: A display label may change and does not address format compatibility.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/compare-data-types/
+  title: Compare data types (Redis)
+  checked: '2026-12-13'
+  expect:
+  - store key-value pairs within a single key
+status: draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13

@@ -1,0 +1,23 @@
+id: az700-q-0060
+exam: az-700
+lang: de
+scenario: Eine verwaltete Regel blockiert eine legitime Suchanforderung, weil ein Abfrageparameter ein dokumentiertes
+  Legacy-Format verwendet.
+question: Welcher Anpassungsansatz ist am sichersten?
+options:
+- id: a
+  text: Anhand der Protokolle die genaue Regel und das Feld ermitteln und dann den engsten begründeten Ausschluss
+    erstellen.
+- id: b
+  text: Den verwalteten Regelsatz deaktivieren und sich ausschließlich auf NSGs verlassen.
+- id: c
+  text: Die gesamte Abfragezeichenfolge aus allen verwalteten Regeln ausschließen.
+- id: d
+  text: Den Detection-Modus dauerhaft beibehalten, damit Anforderungen nie blockiert werden.
+explanation:
+  correct: Verwenden Sie WAF-Protokolle, um den falsch positiven Treffer zu bestätigen, und schließen Sie anschließend
+    nur das erforderliche Feld für die betreffende Regel gezielt aus.
+  wrong:
+    b: NSGs filtern Netzwerkdatenflüsse und ersetzen keine WAF-Prüfung auf Anwendungsebene.
+    c: Ein umfassender Ausschluss entfernt die Prüfung auch für nicht betroffene Abfragedaten.
+    d: Der Detection-Modus beobachtet Datenverkehr, bietet aber keinen blockierenden Schutz.

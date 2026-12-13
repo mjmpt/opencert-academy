@@ -1,0 +1,45 @@
+id: lfcs-q-0001
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A gateway administrator needs IPv4 forwarding enabled across reboots. The current value was changed with
+  a runtime command and reverted after maintenance.
+question: Which configuration approach makes this supported sysctl setting persistent on a systemd host?
+options:
+- id: a
+  text: Add the assignment to the shell profile of the root account.
+- id: b
+  text: Add the assignment to a local .conf file under /etc/sysctl.d and apply or reload it.
+- id: c
+  text: Run sysctl -w again and leave the terminal session open.
+- id: d
+  text: Add the key as an argument to the next service restart command.
+answer:
+- b
+explanation:
+  correct: sysctl.d configuration is read during boot by systemd-sysctl, and the changed file can be applied before
+    reboot for verification.
+  wrong:
+    a: A shell profile runs for selected login shells and does not provide system-wide boot configuration for kernel
+      controls.
+    c: A runtime write changes the active kernel value but does not store a durable setting for the next boot.
+    d: Restarting an unrelated service does not configure a kernel parameter or preserve it across reboot.
+sources:
+- url: https://man7.org/linux/man-pages/man5/sysctl.d.5.html
+  title: sysctl.d(5), Linux manual pages
+  checked: '2026-12-13'
+  expect:
+  - Configure kernel parameters at boot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

@@ -1,0 +1,44 @@
+id: ghf-q-0087
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A repository has an active organization ruleset requiring signed commits and a branch protection rule
+  requiring two approvals. The ruleset also requires a status check, and both controls target the default branch.
+question: How should a maintainer determine which requirements apply before merging?
+options:
+- id: a
+  text: Apply only the organization ruleset because it has broader scope
+- id: b
+  text: Apply only branch protection because it targets the exact branch
+- id: c
+  text: Review the combined applicable rules and satisfy all of them
+- id: d
+  text: Choose whichever requirement was edited most recently
+answer:
+- c
+explanation:
+  correct: Rulesets can layer with branch protection, and applicable requirements are aggregated; conflicting versions
+    of the same rule resolve to the more restrictive version.
+  wrong:
+    a: Broader scope does not cancel a repository branch protection rule that also applies.
+    b: Exact targeting does not make branch protection the sole applicable control.
+    d: Ruleset layering has no general last-edited priority that removes other applicable rules.
+sources:
+- url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
+  title: About rulesets
+  checked: '2026-12-13'
+  expect:
+  - all applicable rules are enforced
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

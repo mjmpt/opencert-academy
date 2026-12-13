@@ -1,0 +1,45 @@
+id: cks-q-0031
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hospital node's metrics agent only needs to read a protected metrics directory, but its process currently
+  runs as root.
+question: Which change best reduces the agent's standing host privilege while preserving an attributable service
+  identity?
+options:
+- id: a
+  text: Keep it as root and rename its process to make its purpose clearer.
+- id: b
+  text: Run it under a dedicated non-root account and grant access only to the required directory.
+- id: c
+  text: Place its credentials in the shared operator account so the team can rotate them together.
+- id: d
+  text: Add every operator to the host administrator group and run the agent under an operator login.
+answer:
+- b
+explanation:
+  correct: A dedicated non-root identity limits the process's host authority and makes its purpose independently
+    reviewable. The directory permission should match the agent's actual need.
+  wrong:
+    a: A process name is not an authorization control. Root retains broad host authority.
+    c: A shared human account weakens attribution and couples a service lifecycle to operator credentials.
+    d: Broad administrator membership increases standing access for people and does not narrow the agent's permissions.
+sources:
+- url: https://man7.org/linux/man-pages/man5/passwd.5.html
+  title: passwd file format (Linux man-pages)
+  checked: '2026-12-13'
+  expect:
+  - Each line of the file describes a single user
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

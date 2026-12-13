@@ -1,0 +1,45 @@
+id: kca-q-0062
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A policy needs the number of LoadBalancer Services in the namespace of the Service being created. The
+  API response contains an items array.
+question: Which context design provides a scoped count for a later condition?
+options:
+- id: a
+  text: Use a namespace-scoped urlPath and a jmesPath that filters items and applies length
+- id: b
+  text: Call the cluster root path and compare the raw JSON string
+- id: c
+  text: Place a variable in the match kind and read a ConfigMap instead
+- id: d
+  text: Call an external URL without naming a context variable
+answer:
+- a
+explanation:
+  correct: A namespaced API path plus JMESPath extraction stores a compact count in rule context for later use.
+  wrong:
+    b: A raw response is not a count and a cluster root path is broader than needed.
+    c: The match selector chooses applicable rules and is not a variable lookup location.
+    d: A context entry needs a named result; this choice also does not query the Kubernetes API.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/external-data-sources/
+  title: ClusterPolicy External Data Sources
+  checked: '2026-12-13'
+  expect:
+  - API calls
+  - urlPath
+  - jmesPath
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

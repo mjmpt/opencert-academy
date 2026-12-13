@@ -86,7 +86,7 @@ Description: $SUMMARY
  opencert-academy.
 EOF
 		find "$root" -type d -exec chmod 755 {} +
-		dpkg-deb --root-owner-group -Zxz --build "$root" "$OUT/OpenCertAcademy-$VERSION-linux-$cpu.deb" >/dev/null
+		dpkg-deb --root-owner-group -Zxz -z3 --build "$root" "$OUT/OpenCertAcademy-$VERSION-linux-$cpu.deb" >/dev/null
 		echo "built OpenCertAcademy-$VERSION-linux-$cpu.deb"
 	done
 }
@@ -97,7 +97,7 @@ build_rpm() {
 		top="$WORK/rpm-$arch"
 		root="$top/root"
 		linux_root "$(tree "linux-$cpu")" "$root"
-		mkdir -p "$top/RPMS" "$top/BUILD"
+		mkdir -p "$top/db" "$top/RPMS" "$top/BUILD"
 		cat >"$top/opencert-academy.spec" <<EOF
 Name: opencert-academy
 Version: $PKGVER
@@ -128,6 +128,7 @@ cp -a "$root/." %{buildroot}/
 /usr/share/icons/hicolor/512x512/apps/opencert-academy.png
 EOF
 		rpmbuild -bb --quiet --target "$arch" --define "_topdir $top" --define "_rpmdir $top/RPMS" \
+			--define "_binary_payload w8.zstdio" --define "_dbpath $top/db" \
 			--define "_build_id_links none" "$top/opencert-academy.spec"
 		mv "$top/RPMS/$arch/"*.rpm "$OUT/OpenCertAcademy-$VERSION-linux-$cpu.rpm"
 		echo "built OpenCertAcademy-$VERSION-linux-$cpu.rpm"
@@ -137,14 +138,21 @@ EOF
 build_nsis() {
 	# VIProductVersion needs four numbers.
 	vi=$(echo "$PKGVER.0.0.0.0" | cut -d. -f1-4)
+	pids=""
 	for cpu in x64 arm64; do
 		makensis -V2 -INPUTCHARSET UTF8 \
 			-DVERSION="$VERSION" -DVIVERSION="$vi" -DCPU="$cpu" \
 			-DSRC="$(tree "windows-$cpu")" -DICON="$DESK/opencert-academy.ico" \
 			-DOUTFILE="$OUT/OpenCertAcademy-$VERSION-windows-$cpu-setup.exe" \
-			"$DESK/installer.nsi"
-		echo "built OpenCertAcademy-$VERSION-windows-$cpu-setup.exe"
+			"$DESK/installer.nsi" &
+		pids="$pids $!"
 	done
+	failed=0
+	for pid in $pids; do
+		wait "$pid" || failed=1
+	done
+	[ "$failed" -eq 0 ] || return 1
+	echo "built both Windows setup programs"
 }
 
 build_dmg() {

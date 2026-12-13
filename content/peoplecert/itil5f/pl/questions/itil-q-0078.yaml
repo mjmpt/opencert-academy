@@ -1,0 +1,16 @@
+id: itil-q-0078
+exam: itil5f
+lang: pl
+scenario: "Projekt realizowany przez urząd dostarcza system zgodnie z harmonogramem i budżetem. Po trzech miesiącach pracownicy nie potrafią pewnie z niego korzystać, a oczekiwane oszczędności się nie pojawiają."
+question: "Które wyjaśnienie odpowiada wzajemnemu uzupełnianiu się ITIL (Version 5) i PRINCE2?"
+options:
+  - { id: a, text: "PRINCE2 zabrania pomiaru po zakończeniu projektu" }
+  - { id: b, text: "Sukces projektu gwarantuje wartość usługi" }
+  - { id: c, text: "ITIL zaczyna obowiązywać dopiero po niepowodzeniu projektu" }
+  - { id: d, text: "Projekt dostarczył produkty, ale nie dopilnowano przekazania do właściciela usługi, gotowości operacyjnej i pomiaru korzyści, więc nie osiągnięto oczekiwanych wyników" }
+explanation:
+  correct: "PRINCE2 nadzoruje ograniczony w czasie projekt. Właścicielstwo w cyklu życia ITIL pozwala wykazać wartość podczas eksploatacji. Brak przekazania i przeglądu korzyści zrywa połączenie między tymi obszarami."
+  wrong:
+    a: "Przegląd korzyści po zamknięciu projektu jest elementem zdyscyplinowanego zarządzania projektem i usługą."
+    b: "Produkty dostarczone na czas, lecz bez wyników operacyjnych, nie oznaczają sukcesu w tworzeniu wartości."
+    c: "ITIL dotyczy ciągłej eksploatacji usług. Projekty je zmieniają. Potrzebne są oba podejścia."

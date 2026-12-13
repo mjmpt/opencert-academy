@@ -1,0 +1,20 @@
+id: gcpnet-q-0024
+exam: google-cloud-network-engineer
+lang: ja
+scenario: アプライアンス挿入に使用する内部パススルー Network Load Balancer を静的ルートが指しています。転送ルールは正常ですが、パケットがバックエンド VM を通過しません。
+question: パケット転送を復旧するために、エンジニアは何を確認すべきですか？
+options:
+- id: a
+  text: VM が転送パケットを受け入れるまで、ルートの優先度を下げる。
+- id: b
+  text: バックエンド VM で IP 転送を有効にし、アプライアンスのファイアウォールと戻りルートを確認する。
+- id: c
+  text: ロードバランサの次ホップを Cloud Router の BGP ピアに置き換える。
+- id: d
+  text: バックエンド サブネットで Private Google Access を有効にする。
+explanation:
+  correct: バックエンド VM の要件として文書化されているのは IP 転送です。アプライアンスのポリシーと戻り経路も検証する必要があります。
+  wrong:
+    a: ルートの優先度では、バックエンドのオペレーティング システムや VM 構成内のパケット転送を有効にできません。
+    c: BGP は、構成済みの内部パススルー ロードバランサの次ホップの代わりにはなりません。
+    d: Private Google Access は、検査アプライアンスを介したパケット転送とは関係ありません。

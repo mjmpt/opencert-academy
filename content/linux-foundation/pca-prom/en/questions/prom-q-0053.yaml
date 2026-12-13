@@ -1,0 +1,46 @@
+id: prom-q-0053
+exam: pca-prom
+objective_ids:
+- pca-prom-promql-timestamps
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A range query shows a memory value at every step. The operator claims each value must have been scraped
+  at that exact step.
+question: Which statement is accurate?
+options:
+- id: a
+  text: Prometheus always samples every target at the query evaluation step.
+- id: b
+  text: A range query interpolates every metric value to the exact scrape time.
+- id: c
+  text: An instant selector can return the most recent eligible sample at or before each evaluation timestamp.
+- id: d
+  text: A selector returns only a sample whose timestamp exactly equals the step.
+answer:
+- c
+explanation:
+  correct: Selectors can choose the latest sample at or before evaluation time, subject to the lookback period.
+    Query steps do not schedule scrapes.
+  wrong:
+    a: Scrape and query evaluation schedules are independent.
+    b: This is not a general selector guarantee.
+    d: Exact timestamp equality is not required for a selected sample.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: Query functions (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - timestamp(v instant-vector) returns the timestamp of each of the samples
+  - time() returns the number of seconds since January 1, 1970 UTC.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

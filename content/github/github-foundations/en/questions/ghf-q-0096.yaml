@@ -1,0 +1,45 @@
+id: ghf-q-0096
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An engineer has a reproducible defect and the project requests changes through pull requests from forks.
+question: Which sequence best follows that process?
+options:
+- id: a
+  text: Check existing work and contribution guidance, fork the repository, make and validate a focused change,
+    then open a pull request.
+- id: b
+  text: Star the repository, edit a downloaded archive, and assume the change is upstream.
+- id: c
+  text: Create a new upstream repository, copy the code, and change the project license.
+- id: d
+  text: Open a discussion with production credentials, then ask maintainers to apply the patch directly.
+answer:
+- a
+explanation:
+  correct: Checking existing work and guidance, then making and validating a focused change in a fork before opening
+    a pull request follows the requested contribution process.
+  wrong:
+    b: A downloaded archive and a star do not provide the fork-based contribution path or submit changes upstream.
+    c: Creating a separate upstream repository and changing its license does not contribute the fix to the original
+      project.
+    d: A discussion is not a patch submission channel, and production credentials should not be shared there.
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - contribute to open source by collaborating with other people
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

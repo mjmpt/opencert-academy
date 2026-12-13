@@ -1,0 +1,45 @@
+id: vaultadv-q-0057
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-6a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team requires operators to identify and revoke one compromised credential immediately. The
+  application team proposes switching those credentials to batch tokens to reduce storage writes.
+question: Which design concern should block an untested switch?
+options:
+- id: a
+  text: Batch tokens cannot carry policies, so the application would have no access rules.
+- id: b
+  text: Batch tokens can only authenticate to the root namespace.
+- id: c
+  text: Batch tokens are not individually tracked like service tokens, so the response procedure must be validated.
+- id: d
+  text: Batch tokens automatically gain all policies attached to the auth method.
+answer:
+- c
+explanation:
+  correct: The security requirement relies on individual credential tracking and revocation behavior; batch-token
+    lifecycle differences require an explicit tested containment plan.
+  wrong:
+    a: Tokens map to policies; batch token selection does not remove authorization policy design.
+    b: Namespace availability is not the defining lifecycle limitation in this scenario.
+    d: Token policies still need to be deliberately scoped through the issuing workflow.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/tokens
+  title: Tokens
+  checked: '2026-12-13'
+  expect:
+  - service tokens
+  - batch tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

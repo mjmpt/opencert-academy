@@ -1,0 +1,43 @@
+id: pcet-q-0054
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A test for a tax calculator currently uses self.assertTrue(calculate_tax(100) == 8). The team wants failures
+  to show the actual and expected values clearly.
+question: Which test assertion best matches this check?
+options:
+- id: a
+  text: self.assertTrue(calculate_tax(100))
+- id: b
+  text: assert calculate_tax(100) == 8
+- id: c
+  text: self.assertEqual(calculate_tax(100), 8)
+- id: d
+  text: self.assertIs(calculate_tax(100), 8)
+answer:
+- c
+explanation:
+  correct: assertEqual directly compares the actual result with the expected value and gives a focused failure report.
+  wrong:
+    a: This checks only truthiness, so many incorrect nonzero results would pass.
+    b: This is a language-level assertion inside the test, not the specific TestCase method asked for.
+    d: assertIs checks object identity, not numeric equality.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - assertEqual
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

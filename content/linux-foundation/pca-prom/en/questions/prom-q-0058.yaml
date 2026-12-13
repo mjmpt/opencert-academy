@@ -1,0 +1,45 @@
+id: prom-q-0058
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-instrumentation-apps
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An online booking API team is adding metrics before a major release. Support needs to distinguish a traffic
+  increase from a rise in slow or failed requests.
+question: Which group of measurements best supports that investigation?
+options:
+- id: a
+  text: Process start time, binary checksum, and deployment author.
+- id: b
+  text: Queue capacity, disk inode count, and last successful batch timestamp.
+- id: c
+  text: Request count, error count, latency, and in-progress requests.
+- id: d
+  text: Total log bytes, number of code branches, and database table names.
+answer:
+- c
+explanation:
+  correct: Online-serving instrumentation should cover performed requests, errors, latency, and useful in-progress
+    work.
+  wrong:
+    a: These deployment details do not describe request health.
+    b: These may help other workloads, but they do not answer the API request question.
+    d: These values do not directly distinguish request volume, errors, and latency.
+sources:
+- url: https://prometheus.io/docs/practices/instrumentation/
+  title: Instrumentation practices (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - The key metrics in such a system are the number of performed queries, errors, and latency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

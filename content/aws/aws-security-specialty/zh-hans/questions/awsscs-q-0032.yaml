@@ -1,0 +1,20 @@
+id: awsscs-q-0032
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 某容器团队希望在披露新的语言包漏洞时收到发现结果，包括披露前已推送的映像。其存储库中包含正在使用和已归档的映像。
+question: 哪种扫描设计最符合对正在使用的映像的要求？
+options:
+- id: a
+  text: 仅在开发人员推送映像时使用 ECR 基本扫描。
+- id: b
+  text: 对这些存储库使用 ECR 增强型扫描，并启用持续扫描。
+- id: c
+  text: 每晚针对 ECR 存储库运行 Patch Manager。
+- id: d
+  text: 启用 GuardDuty 运行时监控，但不配置映像扫描。
+explanation:
+  correct: 增强型扫描与 Inspector 集成，涵盖编程语言包漏洞，并可在出现新漏洞时持续更新结果。
+  wrong:
+    a: 基本扫描涵盖操作系统漏洞，其推送时扫描模式无法满足题目所述的持续语言包漏洞检测要求。
+    c: Patch Manager 会对受管节点应用更新。它不是用于扫描注册表映像中软件包漏洞的控制措施。
+    d: 运行时监控用于查找可疑的工作负载行为。它无法为正在使用的映像提供所要求的持续映像软件包漏洞发现结果。

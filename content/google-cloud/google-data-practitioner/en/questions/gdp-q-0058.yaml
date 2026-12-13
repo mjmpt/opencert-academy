@@ -1,0 +1,42 @@
+id: gdp-q-0058
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A bucket holds objects with strongly varying read patterns and the team cannot define stable age thresholds.
+question: Which option should it evaluate?
+options:
+- id: a
+  text: Autoclass, while separately reviewing retention and location requirements.
+- id: b
+  text: Archive as the default because it eliminates access charges.
+- id: c
+  text: A multi-region location, because it automatically selects classes.
+- id: d
+  text: A Delete rule for every object after 30 days.
+answer:
+- a
+explanation:
+  correct: Autoclass can manage transitions when access patterns vary, but it does not decide retention or location.
+  wrong:
+    b: Archive includes retrieval fees and does not eliminate every cost.
+    c: Location and class are separate bucket and object decisions.
+    d: Deletion is not a class management choice and may remove needed data.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/storage-classes
+  title: Storage classes
+  checked: '2026-12-13'
+  expect:
+  - Storage class set for an object affects the object's availability and pricing model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

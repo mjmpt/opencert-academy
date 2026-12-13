@@ -1,0 +1,44 @@
+id: az700-q-0058
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hant
+scenario: 團隊正在評估新的 Application Gateway WAF policy，並檢查是否有誤判。
+question: 哪種模式會記錄符合條件的要求，但不予封鎖？
+options:
+- id: a
+  text: Prevention
+- id: b
+  text: Disabled
+- id: c
+  text: Detection
+- id: d
+  text: Redirect
+answer:
+- c
+explanation:
+  correct: Detection 模式會監視並記錄符合條件的要求，同時允許要求繼續通過。
+  wrong:
+    a: Prevention 會對符合條件的要求套用已設定的動作。
+    b: Disabled 會暫停檢查並略過 WAF 評估。
+    d: Redirect 是動作設定，不是題目所述的 WAF 運作模式。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/create-waf-policy-ag
+  title: Create Web Application Firewall policies for Application Gateway (Microsoft
+    Learn)
+  checked: '2026-12-13'
+  expect:
+  - In Detection mode, WAF doesn't block any requests
+  - matching WAF rules are logged in the WAF logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

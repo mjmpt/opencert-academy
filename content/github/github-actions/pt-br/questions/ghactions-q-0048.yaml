@@ -1,0 +1,23 @@
+id: ghactions-q-0048
+exam: github-actions
+lang: pt-br
+scenario: Um gerente de lançamento não encontra o pacote de ontem na seção Artifacts de uma execução. O workflow enviou artefatos,
+  mas este repositório usa um período de retenção mais curto do que o padrão documentado.
+question: Qual verificação distingue melhor a expiração de um envio com falha?
+options:
+- id: a
+  text: Verifique apenas se o resultado da execução foi bem-sucedido.
+- id: b
+  text: Compare a idade da execução e a configuração de retenção, depois inspecione se o envio foi concluído.
+- id: c
+  text: Pesquise na ramificação de origem um arquivo com o mesmo nome do pacote.
+- id: d
+  text: Execute o workflow novamente e presuma que o artefato anterior será restaurado.
+explanation:
+  correct: A retenção controla por quanto tempo um artefato enviado permanece disponível, enquanto o registro do job e da
+    etapa mostra se o envio realmente foi executado.
+  wrong:
+    a: Um workflow bem-sucedido pode não incluir um artefato ou pode ignorar sua etapa de envio, e o sucesso, por si só, não
+      determina o status de retenção.
+    c: Um arquivo de origem na ramificação não é o artefato enviado associado a esta execução do workflow.
+    d: Uma nova execução pode produzir um novo artefato, mas não comprova se o artefato anterior expirou ou se o envio falhou.

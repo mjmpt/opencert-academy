@@ -1,0 +1,20 @@
+id: ckad-q-0046
+exam: ckad
+lang: ja
+scenario: namespace `billing` の Deployment は、3 つ目のレプリカを作成するときに拒否されます。API の応答には requests.memory quota exceeded とあります。ノードには空きメモリがあります。
+question: オペレーターは最初に何を調べるべきですか？
+options:
+- id: a
+  text: スケジューラープロファイル。API のクォータ確認は配置時に行われるため
+- id: b
+  text: コンテナーのメモリ上限を調べ、API が Pod を受け付けるまで値を下げる
+- id: c
+  text: ノードのイメージキャッシュ。空きメモリにはキャッシュ済みレイヤーが含まれないため
+- id: d
+  text: requests.memory に関する名前空間の ResourceQuota 使用量と、レプリカのリクエスト値
+explanation:
+  correct: 拒否応答では、名前空間のクォータ項目が明示されています。その使用量と上限値をレプリカのリクエスト値と比較してください。ノードに空きメモリがあっても、名前空間の Admission 制御は上書きされません。このリクエストクォータとスケジューリング容量は別のものです。
+  wrong:
+    b: 応答が示しているのは requests.memory であり、実行時のメモリ上限ではありません。
+    c: イメージキャッシュの状態は ResourceQuota の計算には影響しません。
+    a: クォータによる Admission は、受け付けられた Pod がスケジューラーによって配置される前に行われます。

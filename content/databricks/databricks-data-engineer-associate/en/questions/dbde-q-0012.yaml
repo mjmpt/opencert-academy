@@ -1,0 +1,43 @@
+id: dbde-q-0012
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team expects millions of files to accumulate in a cloud prefix and schema changes are frequent.
+question: Which ingestion approach best fits these characteristics?
+options:
+- id: a
+  text: A single COPY INTO statement with an expanding file list.
+- id: b
+  text: A notebook that lists every object before each append.
+- id: c
+  text: A separate COPY INTO command for every file.
+- id: d
+  text: Auto Loader with a durable checkpoint and schema location.
+answer:
+- d
+explanation:
+  correct: Databricks positions Auto Loader for very large file discovery workloads and frequent schema evolution.
+    Its state locations support incremental processing.
+  wrong:
+    a: Maintaining an expanding literal list becomes unwieldy at this scale.
+    b: Repeated full listings add discovery work and custom state management.
+    c: Concurrent per-file commands are inefficient and complicate operations.
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage
+  title: Get started using COPY INTO to load data
+  checked: '2026-12-13'
+  expect:
+  - SQL users can idempotently and incrementally ingest data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

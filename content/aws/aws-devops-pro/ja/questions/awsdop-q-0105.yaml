@@ -1,0 +1,20 @@
+id: awsdop-q-0105
+exam: aws-devops-pro
+lang: ja
+scenario: 監査チームがトレイルで CloudTrail ログファイルの整合性検証を有効にしました。
+question: 配信されたログファイルが変更または削除されたかどうかを確認するには、どの追加手順を実行すべきですか？
+options:
+- id: a
+  text: 配信されたファイルとダイジェストに対して CloudTrail ログファイルの検証手順を実行する
+- id: b
+  text: トレイルのイベントを EventBridge にルーティングし、ターゲットのステータスを調べる
+- id: c
+  text: S3 オブジェクトごとに AWS Config ルールを有効にする
+- id: d
+  text: アーカイブバケットで GuardDuty のマルウェア保護を有効にする
+explanation:
+  correct: CloudTrail の検証では、配信されたログファイルをダイジェストファイルと照合し、変更やファイルの欠落を特定します。
+  wrong:
+    b: EventBridge のターゲットステータスが示すのはイベント配信の状態であり、配信済みログファイルの変更や削除は検出しません。
+    c: Config はリソース設定を評価するものであり、CloudTrail ログファイルの整合性は検証しません。
+    d: GuardDuty のマルウェア保護はマルウェアをスキャンするものであり、CloudTrail のダイジェストは検証しません。

@@ -1,0 +1,46 @@
+id: gcpnet-q-0008
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A stateful inspection appliance is being inserted between an application subnet and a legacy destination.
+  The initial route design sends requests through the appliance but leaves the return path unchanged.
+question: What is the primary design risk?
+options:
+- id: a
+  text: The return traffic may bypass stateful inspection and the appliance may not recognize the session.
+- id: b
+  text: The VPC will automatically change its MTU to match the appliance.
+- id: c
+  text: The appliance will convert the regional subnet into a global resource.
+- id: d
+  text: DNS forwarding will stop because routes are asymmetric.
+answer:
+- a
+explanation:
+  correct: Stateful appliances commonly need to see both directions of a flow, so asymmetric routing can disrupt
+    session inspection.
+  wrong:
+    b: MTU settings are not automatically negotiated by inserting an appliance.
+    c: Appliance routing does not change VPC or subnet scope.
+    d: Asymmetric routing can affect flow handling but does not inherently disable DNS forwarding.
+sources:
+- url: https://cloud.google.com/vpc/docs/routes
+  title: VPC routes
+  checked: '2026-12-13'
+  expect:
+  - next hop
+  - route
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

@@ -1,0 +1,20 @@
+id: awsdeng-q-0050
+exam: aws-data-engineer
+lang: ja
+scenario: 同期 Glue タスクがオペレーターによって停止されましたが、ワークフローロールには後続ジョブを停止する権限がありません。
+question: 文書化された .sync ポリシーテンプレートに関連付けられているアクションはどれですか？
+options:
+- id: a
+  text: states:DeleteStateMachine
+- id: b
+  text: glue:DeleteTable
+- id: c
+  text: glue:BatchStopJobRun
+- id: d
+  text: events:PutTargets
+explanation:
+  correct: Glue .sync IAM テンプレートには、開始および監視の権限とともに BatchStopJobRun が含まれています。
+  wrong:
+    a: ステートマシンを削除しても Glue の実行は停止しません。
+    b: テーブルの削除はタスクのキャンセルではありません。
+    d: EventBridge ターゲットの管理は、Glue ジョブの停止権限ではありません。

@@ -1,0 +1,44 @@
+id: ghf-q-0101
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization wants an integration to read issue metadata and act for a user when authorized.
+question: Which distinction should the administrator use when evaluating setup?
+options:
+- id: a
+  text: A GitHub Action and an OAuth app use identical permission setup.
+- id: b
+  text: A Marketplace listing always grants both installation and user authorization.
+- id: c
+  text: Authorization selects repositories while installation selects user identity.
+- id: d
+  text: Installation and authorization are separate grants with different access context.
+answer:
+- d
+explanation:
+  correct: Installation grants an app access to selected resources, while user authorization grants access in the
+    user’s context when requested.
+  wrong:
+    a: GitHub Actions and OAuth apps have different permission and authorization models.
+    b: A Marketplace listing does not automatically grant installation and user authorization; these are distinct
+      steps.
+    c: Installation determines app access to resources, while authorization is tied to a user’s identity and consent.
+sources:
+- url: https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-github-marketplace-for-your-personal-account
+  title: Installing a GitHub App from GitHub Marketplace for your personal account
+  checked: '2026-12-13'
+  expect:
+  - Difference between installation and authorization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

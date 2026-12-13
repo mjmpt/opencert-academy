@@ -1,0 +1,24 @@
+id: az700-q-0014
+exam: az-700
+lang: de
+scenario: Ein Serviceverantwortlicher meldet sporadischen Paketverlust zwischen einer Azure-VM und einem Partnerendpunkt.
+  Ein einmaliger Test ist erfolgreich, und das Betriebsteam benötigt laufende Messwerte.
+question: Welche Funktion eignet sich am besten zur kontinuierlichen Überwachung der Verbindung?
+options:
+- id: a
+  text: Die Überwachung von Secure Score, da sie Netzwerkpaketverluste aufzeichnet.
+- id: b
+  text: IP flow verify, einmalig mit dem aktuellen Quell- und Zieladress-Tupel ausgeführt.
+- id: c
+  text: Ein Export der Routentabelle, der nach jeder gemeldeten Störung geprüft wird.
+- id: d
+  text: Connection Monitor, konfiguriert zwischen der VM und dem Partnerendpunkt.
+explanation:
+  correct: Connection Monitor überwacht Endpunkte fortlaufend und misst unter anderem Paketverlust und Latenz. Das
+    eignet sich für ein sporadisch auftretendes Problem.
+  wrong:
+    a: Secure Score beschreibt die Sicherheitslage und nicht die Laufzeitleistung einer Verbindung.
+    b: IP flow verify wertet zu einem bestimmten Zeitpunkt eine konkrete NSG-Entscheidung aus und bietet keine kontinuierliche
+      Leistungsüberwachung.
+    c: Ein Routenexport kann bei der Untersuchung des Routings helfen, misst aber Erreichbarkeit oder Paketverlust
+      nicht fortlaufend.

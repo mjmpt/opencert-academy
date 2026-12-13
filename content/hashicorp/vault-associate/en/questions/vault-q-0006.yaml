@@ -1,0 +1,43 @@
+id: vault-q-0006
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An employee must use the company identity provider to sign in interactively to the Vault UI.
+question: Which authentication flow matches this requirement?
+options:
+- id: a
+  text: A batch token created for a backend process.
+- id: b
+  text: A Kubernetes service account login from an unrelated cluster.
+- id: c
+  text: AppRole authentication using a job SecretID.
+- id: d
+  text: OIDC authentication with the company identity provider.
+answer:
+- d
+explanation:
+  correct: OIDC supports interactive login with an identity provider.
+  wrong:
+    a: A batch token is a token type, not the described interactive identity flow.
+    b: The unrelated Kubernetes identity does not represent the employee.
+    c: AppRole is generally used for application or machine flows.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth/jwt
+  title: JWT/OIDC authentication (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+  - Once a JWT has been validated as being properly signed and not expired
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

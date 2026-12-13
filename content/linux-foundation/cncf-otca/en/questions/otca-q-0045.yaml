@@ -1,0 +1,43 @@
+id: otca-q-0045
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Collector configuration defines an OTLP receiver and an exporter. Both component sections are present,
+  but telemetry does not flow between them.
+question: Which configuration area should the operator inspect for the missing connection?
+options:
+- id: a
+  text: The backend's dashboard time range selector
+- id: b
+  text: The operating system's environment name for the Collector process
+- id: c
+  text: The YAML document comment above the receiver definition
+- id: d
+  text: The service section that enables the components in a signal pipeline
+answer:
+- d
+explanation:
+  correct: The service section enables components and wires them together in pipelines.
+  wrong:
+    a: A dashboard setting cannot route data inside the Collector.
+    b: An environment name does not assemble receiver and exporter components into a pipeline.
+    c: A comment does not configure or enable a component.
+sources:
+- url: https://opentelemetry.io/docs/collector/configuration/
+  title: Collector configuration
+  checked: '2026-12-13'
+  expect:
+  - The service section is used to configure what components are enabled
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

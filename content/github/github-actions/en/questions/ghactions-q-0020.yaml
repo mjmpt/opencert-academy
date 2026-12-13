@@ -1,0 +1,44 @@
+id: ghactions-q-0020
+exam: github-actions
+objective_ids:
+- gha-author-7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A repository requires fixed action revisions for a production workflow. A reviewer is updating actions/checkout
+  after reviewing an upstream release.
+question: Which reference best ensures the workflow requests the reviewed action revision?
+options:
+- id: a
+  text: actions/checkout@a full commit SHA verified from the action repository
+- id: b
+  text: actions/checkout@v4
+- id: c
+  text: actions/checkout@main
+- id: d
+  text: actions/checkout@latest
+answer:
+- a
+explanation:
+  correct: A full commit SHA fixes the requested action revision. The reviewer should verify that the SHA belongs
+    to the intended action repository.
+  wrong:
+    b: A version tag is readable, but a tag can be moved or deleted.
+    c: A branch can advance and resolve to different code later.
+    d: A latest label is not an immutable source revision and can change over time.
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Pin actions to a full-length commit SHA
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

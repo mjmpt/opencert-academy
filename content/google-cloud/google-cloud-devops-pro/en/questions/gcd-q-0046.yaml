@@ -1,0 +1,44 @@
+id: gcd-q-0046
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A canary has served only a few requests, none of which failed. The promotion policy requires evidence
+  that a low-frequency failure rate is controlled.
+question: How should the release controller treat this result?
+options:
+- id: a
+  text: Promote on schedule because the revision has been deployed for ten minutes.
+- id: b
+  text: Treat the lack of failures as a pass and send all traffic.
+- id: c
+  text: Mark the result inconclusive until the required sample or observation window is met.
+- id: d
+  text: Disable the error metric during low-volume periods.
+answer:
+- c
+explanation:
+  correct: The result is inconclusive until the policy’s required sample size or observation window provides adequate
+    evidence.
+  wrong:
+    a: Elapsed deployment time does not provide enough evidence about a low-frequency failure rate.
+    b: A few failure-free requests are too small a sample to establish that the failure rate is controlled.
+    d: Disabling the error metric removes the evidence needed to assess the release policy.
+sources:
+- url: https://docs.cloud.google.com/deploy/docs/deployment-strategies/canary
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - reliable before you deliver it to all users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

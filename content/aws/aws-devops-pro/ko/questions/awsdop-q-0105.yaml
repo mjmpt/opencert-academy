@@ -1,0 +1,20 @@
+id: awsdop-q-0105
+exam: aws-devops-pro
+lang: ko
+scenario: 감사 팀이 추적에서 CloudTrail 로그 파일 무결성 검증을 활성화했습니다.
+question: 전달된 로그 파일이 수정되거나 삭제되었는지 확인하려면 어떤 추가 단계를 수행해야 합니까?
+options:
+- id: a
+  text: 전달된 파일과 다이제스트에 CloudTrail 로그 파일 검증 절차를 실행합니다
+- id: b
+  text: 추적 이벤트를 EventBridge로 전달하고 대상 상태를 확인합니다
+- id: c
+  text: 각 S3 객체에 AWS Config 규칙을 활성화합니다
+- id: d
+  text: 아카이브 버킷에 GuardDuty 맬웨어 방지를 활성화합니다
+explanation:
+  correct: CloudTrail 검증은 전달된 로그 파일을 다이제스트 파일과 대조하여 변경되거나 누락된 파일을 식별합니다.
+  wrong:
+    b: EventBridge 대상 상태는 이벤트 전송과 관련이 있으며 전달된 로그 파일의 수정 또는 삭제를 탐지하지 않습니다.
+    c: Config는 리소스 구성을 평가하며 CloudTrail 로그 파일 무결성을 검증하지 않습니다.
+    d: GuardDuty 맬웨어 방지는 맬웨어를 검사하며 CloudTrail 다이제스트를 검증하지 않습니다.

@@ -1,0 +1,49 @@
+id: pcdb-q-0040
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Bigtable job sends batches containing many administrative operations. It receives quota errors and retries
+  the entire batch immediately, creating duplicate work. The team confirms the calls are legitimate but sees avoidable
+  repetition.
+question: What is the best first corrective action?
+options:
+- id: a
+  text: Split every batch into smaller batches and retry them without delay
+- id: b
+  text: Deduplicate the job operations and use bounded backoff before assessing quota demand
+- id: c
+  text: Move the job to another application in the same project
+- id: d
+  text: Assume a system limit can be raised through a quota request
+answer:
+- b
+explanation:
+  correct: Removing duplicate administrative requests and controlling retries addresses waste before the team evaluates
+    whether legitimate demand needs a quota adjustment.
+  wrong:
+    a: Bigtable counts each operation in a batch, and immediate retries would preserve the retry storm while adding
+      request churn.
+    c: Bigtable quotas generally apply at project scope, so another application in that project shares the constrained
+      quota.
+    d: Bigtable distinguishes adjustable quotas from system limits, which cannot be changed through an increase
+      request.
+sources:
+- url: https://docs.cloud.google.com/bigtable/quotas
+  title: Quotas and limits for Bigtable
+  checked: '2026-12-13'
+  expect:
+  - When you send multiple operations in a single batch, each operation in the batch counts towards the quota or
+    limit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

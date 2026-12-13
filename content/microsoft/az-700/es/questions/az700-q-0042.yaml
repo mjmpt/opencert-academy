@@ -1,0 +1,25 @@
+id: az700-q-0042
+exam: az-700
+lang: es
+scenario: Un grupo de orígenes de Front Door tiene dos orígenes de aplicación en buen estado que deberían recibir
+  tráfico normal. Se pretende que uno de los orígenes reciba el doble de tráfico que el otro.
+question: ¿Qué configuración expresa la distribución prevista?
+options:
+- id: a
+  text: Dar al primer origen una prioridad numérica menor y dejar los pesos iguales
+- id: b
+  text: Asignar pesos relativos de dos a uno con la misma prioridad
+- id: c
+  text: Deshabilitar las sondas de estado para que ambos orígenes sigan siendo aptos
+- id: d
+  text: Establecer el encabezado de host del origen en el nombre de host del origen preferido
+explanation:
+  correct: Los orígenes de Front Door admiten prioridades para el comportamiento principal y de respaldo, y pesos
+    para la distribución.
+  wrong:
+    a: La prioridad expresa preferencia y orden de conmutación por error, no la proporción relativa entre backends
+      del mismo nivel.
+    c: Deshabilitar las sondas elimina la elegibilidad basada en el estado y no expresa una distribución de dos
+      a uno.
+    d: El encabezado de host permite el enrutamiento de la aplicación y el comportamiento de los certificados, no
+      establece las proporciones del tráfico entre orígenes.

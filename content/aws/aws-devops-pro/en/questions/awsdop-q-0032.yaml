@@ -1,0 +1,45 @@
+id: awsdop-q-0032
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security engineer attaches an SCP that allows CloudFormation actions, but a deployment role has no IAM
+  policy granting those actions.
+question: What should the engineer expect?
+options:
+- id: a
+  text: The SCP grants CloudFormation access to the role
+- id: b
+  text: The role still lacks permission because an SCP does not grant access
+- id: c
+  text: The SCP applies only to the management account
+- id: d
+  text: The role receives administrator permissions in the account
+answer:
+- b
+explanation:
+  correct: SCPs limit maximum permissions but do not grant them. The role still needs an applicable IAM permission
+    policy.
+  wrong:
+    a: An SCP allow is not an identity permission grant.
+    c: SCPs affect member accounts and do not affect principals in the management account.
+    d: SCPs do not grant administrator permissions; the role requires an explicit grant.
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies
+  checked: '2026-12-13'
+  expect:
+  - SCPs do not grant permissions
+  - maximum available permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

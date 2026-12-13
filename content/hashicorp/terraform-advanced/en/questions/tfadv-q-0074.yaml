@@ -1,0 +1,46 @@
+id: tfadv-q-0074
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-6b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment team has Read access to a workspace, but its organization-level team grant says Manage all
+  workspaces.
+question: What access should an administrator expect the team to have on that workspace?
+options:
+- id: a
+  text: Manage all workspaces access, because effective permissions include the highest grant.
+- id: b
+  text: No access, because grants at different scopes cancel each other.
+- id: c
+  text: Read access, because workspace-level permissions always override broader grants.
+- id: d
+  text: Access determined only by the user's individual role, not team membership.
+answer:
+- a
+explanation:
+  correct: HCP Terraform permissions are additive across scopes, and effective access is the highest permission
+    granted.
+  wrong:
+    b: Permissions accumulate; grants at different scopes do not cancel out.
+    c: A narrower workspace role does not reduce a more permissive organization-level grant.
+    d: Team grants contribute to the team's effective permissions and are not ignored in favor of an individual
+      role.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/users-teams-organizations/permissions
+  title: Permission model in HCP Terraform (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Each permission is additive
+  - the highest level of permissions possible
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

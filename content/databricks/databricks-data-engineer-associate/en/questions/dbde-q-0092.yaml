@@ -1,0 +1,43 @@
+id: dbde-q-0092
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-gov-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform operator can administer permissions on a schema but cannot query its tables. The data owner
+  asks what this reveals about the operator’s current access.
+question: Which statement is accurate?
+options:
+- id: a
+  text: MANAGE implies SELECT on all child tables by definition.
+- id: b
+  text: The operator may have MANAGE without the separate data privileges needed to read the tables.
+- id: c
+  text: Schema ownership must have transferred to the operator.
+- id: d
+  text: A successful SHOW GRANTS command automatically grants data access.
+answer:
+- b
+explanation:
+  correct: MANAGE supports permission administration and is distinct from data-reading privileges such as SELECT.
+  wrong:
+    a: MANAGE is for administration and is not the SELECT privilege needed to read table rows.
+    c: The scenario establishes an administrative grant, not a transfer of schema ownership.
+    d: SHOW GRANTS reports privilege state; it does not grant data access.
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference
+  title: Databricks Unity Catalog documentation
+  checked: '2026-12-13'
+  expect:
+  - Users with MANAGE are not automatically granted all privileges on the object
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,21 @@
+id: dbde-q-0077
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um job dependente mostra sua tarefa final como ignorada. No grafo da execução, uma tarefa de reconciliação upstream
+  falhou antes de a tarefa final começar.
+question: Qual é a melhor primeira etapa de diagnóstico?
+options:
+- id: a
+  text: Executar novamente a tarefa final repetidamente até ela começar
+- id: b
+  text: Abrir a primeira tarefa com falha e inspecionar o erro e o contexto da execução
+- id: c
+  text: Aumentar a memória dos workers antes de ler os detalhes da tarefa
+- id: d
+  text: Tratar a tarefa ignorada como a falha original
+explanation:
+  correct: A primeira tarefa que falha na ordem das dependências é o melhor ponto de partida para a análise da causa raiz.
+  wrong:
+    a: A tarefa final está bloqueada pela dependência e talvez não possa ser executada de forma independente.
+    c: Ainda não há evidências relacionadas à memória.
+    d: Uma tarefa downstream ignorada é uma consequência, não necessariamente a causa raiz.

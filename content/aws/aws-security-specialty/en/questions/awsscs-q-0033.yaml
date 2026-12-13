@@ -1,0 +1,58 @@
+id: awsscs-q-0033
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company uses a custom patch baseline that approves security updates after
+  a review delay. Its latest compliance dashboard shows every managed node as compliant,
+  but the latest successful scan occurred several weeks ago.
+question: What should the security engineer conclude before reporting current fleet
+  status?
+options:
+- id: a
+  text: The fleet is secure because baseline compliance covers all security controls.
+- id: b
+  text: The snapshot may be stale, so run a current operation and check managed-node
+    coverage.
+- id: c
+  text: Patch Manager automatically upgrades major operating system versions during
+    scans.
+- id: d
+  text: The baseline should be replaced with every available patch regardless of testing.
+answer:
+- b
+explanation:
+  correct: Patch compliance reflects the latest successful operation and its capture
+    time. Refresh the evidence and confirm all intended nodes are managed before making
+    a current-status claim.
+  wrong:
+    a: A baseline only defines patch compliance. It does not evaluate identity, application
+      configuration, network exposure, or every other security control.
+    c: Patch Manager does not perform major operating system version upgrades, and
+      a scan reports status rather than upgrading versions.
+    d: Baseline rules define the organization's approved patches. Removing review
+      and validation can introduce operational failures and does not resolve stale
+      reporting evidence.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Deploy patches across compute resources to maintain secure and compliant environments
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager
+  checked: '2026-12-13'
+  expect:
+  - Patch compliance data represents a point-in-time snapshot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

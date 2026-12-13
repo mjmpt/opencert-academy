@@ -1,0 +1,45 @@
+id: gcd-q-0052
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Metrics Management shows a high-volume custom metric that is absent from dashboards. A production alert
+  policy uses the metric.
+question: What is the safest next action?
+options:
+- id: a
+  text: Confirm the alert owner and purpose, then evaluate the metric before changing collection
+- id: b
+  text: Delete and recreate the descriptor with fewer labels
+- id: c
+  text: Replace the alert with a synthetic monitor without testing equivalence
+- id: d
+  text: Exclude the metric immediately because it has no dashboard use
+answer:
+- a
+explanation:
+  correct: Metrics Management includes use in alerting policies as well as dashboards and queries. The active alert
+    must be considered before modifying collection.
+  wrong:
+    b: A descriptor change can affect queries and historical data; dashboard absence is not evidence that it is
+      safe.
+    c: A synthetic monitor measures a request path, not necessarily the alert’s metric condition.
+    d: Immediate exclusion can remove data from an active alert and cause an observability gap.
+sources:
+- url: https://docs.cloud.google.com/monitoring/docs/metrics-management
+  title: View and manage metric usage (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - View and manage metric usage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

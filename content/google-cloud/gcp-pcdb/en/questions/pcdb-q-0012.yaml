@@ -1,0 +1,45 @@
+id: pcdb-q-0012
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team needs a Spanner backup available for recovery into a different project after a project-level
+  access incident. The existing backup is in the source instance and project.
+question: What should the team arrange before relying on that recovery path?
+options:
+- id: a
+  text: Copy the completed backup to an instance in the destination project.
+- id: b
+  text: Convert the source backup into a multi-region Spanner instance.
+- id: c
+  text: Promote a database read-only replica in the target project.
+- id: d
+  text: Add the target project's IAM policy to the source backup metadata.
+answer:
+- a
+explanation:
+  correct: Spanner backups reside with the source by default. Copying a completed backup to an instance in another
+    project makes that separate destination available for recovery.
+  wrong:
+    b: An instance configuration controls placement and topology. It does not copy an existing backup into another
+      project.
+    c: A read-only replica is a live replication resource, not a copied backup isolated for project-level recovery.
+    d: IAM policies are not included in the backup, and changing metadata does not relocate the backup.
+sources:
+- url: https://docs.cloud.google.com/spanner/docs/backup
+  title: Backups overview for Spanner
+  checked: '2026-12-13'
+  expect:
+  - copy the backup to an instance in a separate region or project
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

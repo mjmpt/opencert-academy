@@ -1,0 +1,43 @@
+id: awsdeng-q-0080
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application calls StartQueryExecution, but queries are being charged and configured under the wrong
+  team boundary.
+question: How should the application identify the intended workgroup?
+options:
+- id: a
+  text: Set a Glue crawler name in QueryExecutionContext
+- id: b
+  text: Set WorkGroup in the API request
+- id: c
+  text: Add the workgroup to the SQL WHERE clause
+- id: d
+  text: Set the S3 object ACL to the workgroup name
+answer:
+- b
+explanation:
+  correct: The API request can specify the workgroup name when starting query execution.
+  wrong:
+    a: A crawler name is not a workgroup selector.
+    c: SQL predicates filter data and cannot choose query settings.
+    d: S3 ACLs do not select an Athena workgroup.
+sources:
+- url: https://docs.aws.amazon.com/athena/latest/ug/specify-wkgroup-to-athena-in-which-to-run-queries.html
+  title: Specify a workgroup for queries
+  checked: '2026-12-13'
+  expect:
+  - specify the workgroup name in the API action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,23 @@
+id: pmp-q-0139
+exam: pmp
+lang: pl
+scenario: Dostępne są dane historyczne z trzech podobnych integracji oraz wartości
+  odniesienia od dostawców. Nowy szacunek pomija oba źródła i używa okrągłej liczby
+  podanej na spotkaniu.
+question: Który element umożliwiający działanie pominięto?
+options:
+- id: a
+  text: Ustalić bazę harmonogramu
+- id: b
+  text: Wykorzystać wartości odniesienia i dane historyczne przy szacowaniu
+- id: c
+  text: Oszacować zadania projektu
+- id: d
+  text: Utworzyć harmonogram projektu
+explanation:
+  correct: Jawnie wymagane jest wykorzystywanie wartości odniesienia i danych historycznych.
+    Okrągłe liczby podane na spotkaniu nie mają podstaw w dowodach.
+  wrong:
+    a: Zatwierdzenie zgadywanych wartości jako bazy formalizuje błąd.
+    c: Szacowanie się odbyło, ale pominięto element umożliwiający oparcie go na danych.
+    d: Harmonogram oparty na zgadywanych wartościach dziedziczy ten problem.

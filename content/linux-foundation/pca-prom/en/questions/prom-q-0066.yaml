@@ -1,0 +1,45 @@
+id: prom-q-0066
+exam: pca-prom
+objective_ids:
+- pca-prom-instrumentation-naming
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A SaaS team adds a user_id label to a request-duration histogram so analysts can find individual customer
+  delays. Traffic is high and the user population changes continuously.
+question: Which change best preserves useful service-level metrics without creating a series for each user?
+options:
+- id: a
+  text: Replace user_id with a bounded operation or response-class label and use logs for per-user diagnosis.
+- id: b
+  text: Keep user_id and increase retention so every series remains queryable.
+- id: c
+  text: Rename user_id to account and keep all unique values in the metric.
+- id: d
+  text: Convert the histogram to a gauge while retaining user_id.
+answer:
+- a
+explanation:
+  correct: User identifiers have unbounded cardinality. Bounded operational categories support metric aggregation,
+    while logs or traces are better suited to per-user investigation.
+  wrong:
+    b: More retention does not reduce the number of distinct series created by user identifiers.
+    c: Renaming the label does not bound its values or reduce cardinality.
+    d: Changing metric type does not change the cardinality caused by unique label values.
+sources:
+- url: https://prometheus.io/docs/practices/naming/
+  title: Metric and label naming (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - Do not use labels to store dimensions with high cardinality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

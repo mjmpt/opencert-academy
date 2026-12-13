@@ -1,0 +1,21 @@
+id: ghf-q-0020
+exam: github-foundations
+lang: ko
+scenario: Windows를 사용하는 개발자가 리포지토리를 복제하고, 로컬 diff를 확인하고, 선택한 줄을 스테이징한 다음, 커밋을 푸시해야 합니다.
+question: 팀은 어떤 도구를 추천해야 하나요?
+options:
+- id: a
+  text: 코드 검색을 지원하는 GitHub Mobile
+- id: b
+  text: 로컬 Git 변경 사항을 시각화하는 GitHub Desktop
+- id: c
+  text: 커밋 기록을 저장하는 GitHub Discussions
+- id: d
+  text: 리포지토리 파일을 호스팅하는 GitHub Pages
+explanation:
+  correct: GitHub Desktop은 리포지토리를 다운로드하고, 브랜치에서 작업한 다음, 변경 사항을 커밋하고 푸시할 수 있도록 지원합니다. Mobile은 원격 협업과 검색을 지원하지만, 이 워크스테이션 중심의
+    로컬 워크플로에는 적합하지 않습니다. Discussions는 대화용이며 Pages는 사이트를 게시합니다.
+  wrong:
+    a: Mobile의 코드 검색은 원격으로 코드를 찾는 데 도움이 되지만, 요청된 로컬 diff 확인 및 줄 단위 스테이징 워크플로는 제공하지 않습니다.
+    c: Discussions는 프로젝트 대화를 위한 공간이며, 로컬 Git 커밋이나 기록을 관리하지 않습니다.
+    d: GitHub Pages는 리포지토리에서 웹사이트를 게시하며, 로컬 커밋 스테이징 기능은 제공하지 않습니다.

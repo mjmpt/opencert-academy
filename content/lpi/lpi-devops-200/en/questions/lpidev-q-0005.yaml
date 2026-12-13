@@ -1,0 +1,44 @@
+id: lpidev-q-0005
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release platform starts a new worker before routing jobs. The process exists, but it has not loaded
+  its configuration and cannot yet handle work.
+question: Which check should report whether the worker can receive jobs?
+options:
+- id: a
+  text: A liveness check that always fails until the database is reachable.
+- id: b
+  text: A build check that reruns compilation for every job.
+- id: c
+  text: A readiness check that becomes successful when work can be handled.
+- id: d
+  text: A process identifier check that only confirms the worker exists.
+answer:
+- c
+explanation:
+  correct: Readiness indicates whether an instance should receive work, which differs from whether the process merely
+    exists.
+  wrong:
+    a: Liveness generally controls restart decisions; coupling it to a dependency can create restart loops.
+    b: Compilation does not report runtime ability to handle work.
+    d: A process identifier cannot establish that initialization completed.
+sources:
+- url: https://12factor.net/disposability
+  title: The Twelve-Factor App, Disposability
+  checked: '2026-12-13'
+  expect:
+  - fast startup
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

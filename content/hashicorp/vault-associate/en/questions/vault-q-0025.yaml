@@ -1,0 +1,45 @@
+id: vault-q-0025
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A client can read a known KV record but cannot enumerate keys beneath a folder. The token is otherwise
+  valid.
+question: Which capability distinction best explains the different results?
+options:
+- id: a
+  text: Read automatically includes list, so the denial proves the token is invalid.
+- id: b
+  text: Read and list are separate capabilities, so enumeration may need list on the appropriate path.
+- id: c
+  text: Sudo should be granted for every listing request.
+- id: d
+  text: Update includes list because both operations use the same mount.
+answer:
+- b
+explanation:
+  correct: Read and list represent different operations. The exact endpoint and path determine the list grant. Update
+    does not imply list, and sudo is not a blanket workaround.
+  wrong:
+    a: Read and list are separate. A valid token can read a known value but lack enumeration access.
+    c: Sudo is not a general listing workaround. Check the endpoint and narrow list permission.
+    d: Sharing a mount does not make update imply list. Capabilities are distinct.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/capabilities
+  title: token capabilities command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault token capabilities
+  - capabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

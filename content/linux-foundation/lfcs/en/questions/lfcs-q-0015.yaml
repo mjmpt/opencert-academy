@@ -1,0 +1,43 @@
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-operations-deployment-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A remotely managed appliance must reboot after a kernel panic so monitoring can detect an outage and restart
+  it. The team wants a 30-second delay for console capture.
+question: Which kernel panic setting expresses that delay in seconds?
+options:
+- id: a
+  text: Set kernel.panic_on_oops to 30.
+- id: b
+  text: Set kernel.panic_print to 30.
+- id: c
+  text: Set kernel.panic_on_io_nmi to 30.
+- id: d
+  text: Set kernel.panic to 30.
+answer:
+- d
+explanation:
+  correct: The kernel panic control uses a positive value as the number of seconds before rebooting.
+  wrong:
+    a: panic_on_oops is a control for whether an Oops or BUG triggers a panic, not the reboot delay.
+    b: panic_print is a bitmask controlling information printed during panic, not a time value.
+    c: panic_on_io_nmi controls reaction to an I/O-related NMI and is not the panic reboot timer.
+sources:
+- url: https://docs.kernel.org/admin-guide/sysctl/kernel.html
+  title: Documentation for /proc/sys/kernel/ (Linux kernel documentation)
+  checked: '2026-12-13'
+  expect:
+  - The value in this file determines the behaviour of the kernel on a panic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: lfcs-q-0015

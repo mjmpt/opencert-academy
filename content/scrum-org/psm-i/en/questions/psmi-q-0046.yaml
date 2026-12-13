@@ -1,0 +1,48 @@
+id: psmi-q-0046
+exam: psm-i
+objective_ids:
+- psmi-framework-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two Scrum Teams build one product. One team’s local checklist is less stringent than the organizational
+  minimum.
+question: Which constraint applies?
+options:
+- id: a
+  text: The teams can merge checklists at Sprint Review.
+- id: b
+  text: Each team follows only its own checklist if its Increment is usable.
+- id: c
+  text: The Product Owner chooses one checklist after each Sprint.
+- id: d
+  text: They must mutually define and comply with the same Definition of Done, and organizational standards remain
+    a minimum.
+answer:
+- d
+explanation:
+  correct: Teams on one product share a mutually defined Definition of Done, and organizational standards apply
+    as a minimum.
+  wrong:
+    a: Waiting until review allows incompatible quality claims during the Sprint.
+    b: Usability alone does not replace the required shared commitment.
+    c: The Product Owner does not unilaterally set the Definition of Done.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: '2026-12-13'
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - The Product Backlog is an emergent, ordered list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

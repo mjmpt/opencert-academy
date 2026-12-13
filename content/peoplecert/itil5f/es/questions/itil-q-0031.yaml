@@ -1,0 +1,25 @@
+id: itil-q-0031
+exam: itil5f
+lang: es
+scenario: Se aprueba un diseño de servicio. A continuación, el equipo obtiene las
+  licencias, el hardware y una plataforma de proveedor, y después monta y configura
+  la oferta para probarla.
+question: ¿Qué dos actividades del ciclo de vida se describen?
+options:
+- id: a
+  text: Operar y dar soporte
+- id: b
+  text: Adquirir y construir
+- id: c
+  text: Descubrir y diseñar
+- id: d
+  text: Transicionar y entregar
+explanation:
+  correct: Adquirir obtiene los componentes y las capacidades que requiere el diseño.
+    Construir los monta y configura para crear una oferta que se pueda probar.
+  wrong:
+    a: Aún no hay nada en producción, por lo que la operación y el soporte no han
+      comenzado.
+    c: La demanda ya se descubrió y diseñó en etapas anteriores.
+    d: La transición y la entrega se realizan después de las pruebas. El escenario
+      trata de adquirir y montar componentes.

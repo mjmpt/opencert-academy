@@ -1,0 +1,45 @@
+id: az700-q-0053
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An API tier scales out weekly, causing private IP addresses to change. The NSG rules should continue to
+  allow only web-tier interfaces to reach API interfaces on TCP 8443.
+question: What should the administrator use?
+options:
+- id: a
+  text: Reference source and destination application security groups in the NSG rule.
+- id: b
+  text: Use an Internet service tag as the source and restrict only the port.
+- id: c
+  text: Put the API virtual machines in a public load balancer backend pool.
+- id: d
+  text: Create a separate NSG for every API virtual machine.
+answer:
+- a
+explanation:
+  correct: ASGs let NSG rules refer to network interfaces by application role, reducing dependence on changing explicit
+    addresses.
+  wrong:
+    b: An Internet source is broader than the web tier and violates the stated restriction.
+    c: A public load balancer is not needed to express a tier-to-tier NSG policy.
+    d: A per-VM NSG does not solve membership churn and complicates policy administration.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups
+  title: Application security groups (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - group virtual machines and define network security policies based on those groups
+  - without manual maintenance of explicit IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

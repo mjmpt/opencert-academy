@@ -1,0 +1,20 @@
+id: awsdeng-q-0028
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 分析人员可以调用 Glue API，但在查询受 Lake Formation 管理的表时遇到授权失败。表元数据可见。
+question: 接下来最相关的检查是什么？
+options:
+- id: a
+  text: 向每位用户授予管理员访问权限，因为元数据可见证明数据策略存在问题。
+- id: b
+  text: 再次运行爬网程序，因为爬网会向使用者授予数据权限。
+- id: c
+  text: 更改 S3 存储类别，因为它控制目录授权。
+- id: d
+  text: 检查服务 API 的 IAM 权限，以及针对目录资源和底层数据的 Lake Formation 权限。
+explanation:
+  correct: 对受治理目录资源及其底层数据的请求，必须满足适用的 IAM 和 Lake Formation 检查。元数据可见并不能证明可以访问数据。
+  wrong:
+    a: 授予广泛的管理员访问权限既不是遵循最小权限原则的诊断，也没有症状依据。
+    b: 爬网程序用于发现元数据，不会授予使用者权限。
+    c: 存储类别影响对象访问特性，不影响 Lake Formation 授权。

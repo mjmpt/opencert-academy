@@ -1,0 +1,25 @@
+id: dbde-q-0032
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma junção externa à esquerda para enriquecer os dados de sinistros produz o dobro de linhas em relação
+  à entrada de sinistros. Cada sinistro deve corresponder a, no máximo, um registro atual de fabricante.
+question: O que o engenheiro deve inspecionar primeiro?
+options:
+- id: a
+  text: Se a entrada de sinistros precisa de uma junção cruzada.
+- id: b
+  text: Se uma junção semijunção pode anexar o nome do fabricante.
+- id: c
+  text: Se deve aplicar `distinct` ao resultado final.
+- id: d
+  text: Se provider_id é exclusivo no DataFrame de fabricantes do lado direito, após a filtragem.
+explanation:
+  correct: Várias correspondências no lado direito para uma chave de junção multiplicam as linhas do lado esquerdo.
+    Verifique a cardinalidade da chave e corrija a seleção da dimensão. Distinct pode ocultar os sintomas e remover
+    registros legítimos. Uma semijunção não anexa atributos do lado direito.
+  wrong:
+    a: Esta opção não atende ao requisito de transformação informado. Se a entrada de sinistros precisa de uma junção
+      cruzada.
+    b: Esta opção não atende ao requisito de transformação informado. Se uma junção semijunção pode anexar o nome
+      do fabricante.
+    c: Esta opção não atende ao requisito de transformação informado. Se deve aplicar `distinct` ao resultado final.

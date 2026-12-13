@@ -1,0 +1,43 @@
+id: pcet-q-0037
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reviewer sees a Python helper named `parse_value` that converts a payment string into integer cents.
+  The project follows PEP 8.
+question: Which change best communicates the helper’s role?
+options:
+- id: a
+  text: Rename it `parse_amount_cents`.
+- id: b
+  text: Rename it `ParseAmountCents`.
+- id: c
+  text: Keep the name because short identifiers are always clearer.
+- id: d
+  text: Rename it `parseAmountCents`.
+answer:
+- a
+explanation:
+  correct: '`parse_amount_cents` uses the PEP 8 lowercase-with-underscores style and makes the value and unit clear.'
+  wrong:
+    b: '`ParseAmountCents` uses CapWords, which PEP 8 reserves mainly for class names.'
+    c: A short name can obscure purpose; this helper’s name should convey that it parses an amount into cents.
+    d: '`parseAmountCents` uses mixed case rather than PEP 8’s recommended lowercase-with-underscores function style.'
+sources:
+- url: https://peps.python.org/pep-0008/
+  title: PEP 8, Style Guide for Python Code
+  checked: '2026-12-13'
+  expect:
+  - This document gives coding conventions for the Python code comprising the standard library
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

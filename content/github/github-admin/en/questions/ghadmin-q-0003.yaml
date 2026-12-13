@@ -1,0 +1,42 @@
+id: ghadmin-q-0003
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A user can sign in to GitHub through the IdP but receives a not-authorized message for a private repository.
+question: What should the administrator check next?
+options:
+- id: a
+  text: Disable SAML because successful authentication proves SAML is misconfigured.
+- id: b
+  text: Convert the account to an Enterprise Managed User immediately.
+- id: c
+  text: Verify organization membership and repository permissions for the linked GitHub account.
+- id: d
+  text: Add the user to every enterprise team regardless of repository ownership.
+answer:
+- c
+explanation:
+  correct: Authentication succeeded; authorization and membership determine resource access.
+  wrong:
+    a: Successful IdP authentication is evidence that the SAML path worked, not a reason to disable it.
+    b: The symptom alone does not establish that the account model is wrong.
+    d: Grant only the required team or repository access after checking the intended authorization path.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users
+  title: About Enterprise Managed Users (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Managed user accounts cannot create public content or collaborate outside your enterprise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: itil-q-0012
+exam: itil5f
+lang: es
+scenario: Dos proveedores ofrecen el mismo servicio de asistencia. Uno es más barato,
+  pero exige que el comprador aporte tres empleados adicionales. El otro cuesta más
+  y no requiere ninguno. Finanzas compara solo los precios anunciados.
+question: ¿Qué falta en la comparación financiera?
+options:
+- id: a
+  text: El riesgo corresponde únicamente al proveedor
+- id: b
+  text: Nada. El precio por sí solo determina el valor
+- id: c
+  text: La cocreación de valor significa que el comprador no debe contabilizar sus
+    propios costes
+- id: d
+  text: El coste debe incluir los recursos que el consumidor emplea para utilizar
+    el servicio, ponderados frente a los resultados, los riesgos, la utilidad, la
+    garantía, la experiencia y la sostenibilidad
+explanation:
+  correct: El valor equilibra los resultados con el coste total y el riesgo para ambas
+    partes. El esfuerzo y la exposición al riesgo del consumidor forman parte del
+    análisis del valor.
+  wrong:
+    a: Los consumidores afrontan riesgos como interrupciones y pérdida de datos, aunque
+      un proveedor opere el servicio.
+    b: El precio anunciado no tiene en cuenta el coste del consumidor, el riesgo ni
+      la calidad de los resultados, por lo que puede llevar a elegir la opción de
+      menor valor.
+    c: La cocreación significa que ambas partes aportan recursos y evalúan el valor.
+      Los costes del comprador cuentan.

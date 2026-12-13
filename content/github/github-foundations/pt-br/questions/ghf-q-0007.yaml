@@ -1,0 +1,22 @@
+id: ghf-q-0007
+exam: github-foundations
+lang: pt-br
+scenario: Um mantenedor precisa de um lugar para encontrar os arquivos de um projeto e inspecionar como eles mudaram
+  ao longo do tempo.
+question: Qual conceito do Git contém os arquivos do projeto e seu histórico de revisões?
+options:
+- id: a
+  text: Uma ramificação, que é uma discussão de revisão associada a uma implantação.
+- id: b
+  text: Um repositório, que agrupa os arquivos do projeto e o histórico registrado deles.
+- id: c
+  text: Um commit, que é todo o projeto hospedado e cada configuração de acesso.
+- id: d
+  text: Um pull request, que armazena a única cópia de cada arquivo do projeto.
+explanation:
+  correct: Um repositório contém os arquivos de um projeto e seu histórico de revisões. Ramificações e commits organizam
+    linhas de desenvolvimento e instantâneos dentro desse histórico.
+  wrong:
+    a: Uma ramificação é uma linha de desenvolvimento dentro de um repositório, não uma discussão de revisão.
+    c: Um commit é um instantâneo de alterações, não o projeto inteiro ou suas configurações de acesso.
+    d: Um pull request propõe alterações entre ramificações e não substitui o repositório.

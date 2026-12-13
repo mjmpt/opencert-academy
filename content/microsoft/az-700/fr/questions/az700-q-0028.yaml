@@ -1,0 +1,35 @@
+id: az700-q-0028
+exam: az-700
+objective_ids:
+- az700-connectivity-3
+type: multi
+lang: fr
+scenario: Une organisation souhaite que le trafic entre ses deux sites locaux emprunte
+  le réseau Microsoft.
+question: Sélectionnez DEUX éléments que l’équipe de conception doit identifier avant
+  la mise en œuvre.
+options:
+- id: a
+  text: Activer Global Reach sur les circuits ExpressRoute admissibles
+- id: b
+  text: Configurer le peering privé Azure pour le chemin de site à site
+- id: c
+  text: Vérifier que chaque circuit et emplacement prend en charge la connectivité
+    prévue
+- id: d
+  text: Déployer FastPath sur les deux routeurs de périphérie du client
+explanation:
+  correct: Global Reach relie les sites locaux via leurs circuits ExpressRoute. La
+    conception doit vérifier que le circuit et l’emplacement concernés prennent en
+    charge la connectivité choisie.
+  wrong:
+    b: Le peering privé relie les réseaux virtuels Azure aux routes locales via une
+      passerelle. Ce n’est pas la fonctionnalité qui relie les sites du client.
+    d: FastPath n’est pas déployé sur les routeurs de périphérie du client et ne relie
+      pas les sites du client.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Documentation Microsoft Learn
+  checked: '2026-12-12'
+  expect:
+  - you can exchange data across your on-premises sites

@@ -1,0 +1,45 @@
+id: kcsa-q-0125
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-6.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release manager must show which source and build process produced an image digest running in production.
+  A signed image is available, but the audit also asks about build integrity and origin.
+question: Which evidence most directly describes the artifact's production context?
+options:
+- id: a
+  text: A registry tag, because tags are immutable records of source history.
+- id: b
+  text: A vulnerability report, because it proves the build service was controlled.
+- id: c
+  text: An SBOM, because it identifies the build identity and source revision.
+- id: d
+  text: A provenance statement, verified against the expected builder and artifact digest.
+answer:
+- d
+explanation:
+  correct: Provenance records information about how an artifact was produced. Verification should bind the statement
+    to the artifact and assess its builder claims.
+  wrong:
+    a: A tag is a reference that may be changed. It does not prove source history or build integrity.
+    b: A vulnerability report addresses detected issues and does not establish build origin or builder control.
+    c: An SBOM describes components, not by itself the build process or identity.
+sources:
+- url: https://slsa.dev/spec/v1.2/
+  title: SLSA specification v1.2
+  checked: '2026-12-13'
+  expect:
+  - incrementally improving supply chain security
+  - increasing security guarantees
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

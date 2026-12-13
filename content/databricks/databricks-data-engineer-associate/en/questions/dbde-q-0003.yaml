@@ -1,0 +1,44 @@
+id: dbde-q-0003
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-plat-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The storage path is reachable by the platform identity, and the Delta transaction log is present. A user
+  receives an authorization error when querying a table.
+question: Which layer should the operator investigate next?
+options:
+- id: a
+  text: Review the querying principal’s Unity Catalog grants on the catalog, schema, and table.
+- id: b
+  text: Resize the compute resource before reviewing permissions.
+- id: c
+  text: Change the Delta transaction log version manually.
+- id: d
+  text: Delete old data files so the table is rebuilt.
+answer:
+- a
+explanation:
+  correct: When storage and table state are available but the error is authorization, inspect Unity Catalog identity
+    and grants.
+  wrong:
+    b: Resizing compute does not grant access to the table.
+    c: Manually editing transaction history is unsafe and does not resolve a privilege check.
+    d: Deleting data files risks table integrity and has no bearing on the missing authorization.
+sources:
+- url: https://docs.databricks.com/en/data-governance/unity-catalog/index.html
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - unified governance layer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

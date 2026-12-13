@@ -1,0 +1,44 @@
+id: ghf-q-0084
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization member has a Copilot Business license and can use Copilot in most repositories. The member
+  cannot use Copilot in one repository that the organization intentionally excluded from its cloud feature scope.
+question: Which review best isolates the control causing this difference?
+options:
+- id: a
+  text: Increase the member's organization role to owner
+- id: b
+  text: Replace the managed identity with an outside collaborator account
+- id: c
+  text: Compare repository feature scope with the member's repository permission
+- id: d
+  text: Change the repository from private to public
+answer:
+- c
+explanation:
+  correct: Licensing, policy scope, and repository permissions are distinct checks; comparing the excluded repository
+    with an allowed one isolates the relevant scope.
+  wrong:
+    a: Organization ownership is excessive and does not establish that the repository is included in feature scope.
+    b: Changing identity type is unrelated to a repository-specific Copilot scope exclusion.
+    d: Public visibility does not itself grant eligibility or override Copilot repository access controls.
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud
+  title: Managing GitHub Copilot in the cloud for your organization
+  checked: '2026-12-13'
+  expect:
+  - Repository access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

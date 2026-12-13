@@ -1,0 +1,43 @@
+id: cnpa-q-0029
+exam: cnpa
+objective_ids:
+- cnpa-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team replaces pods frequently, so their IP addresses change. A billing service needs a stable way to
+  authenticate the calling scheduling workload.
+question: Which approach best addresses the changing network location?
+options:
+- id: a
+  text: Trust any connection arriving from the cluster network
+- id: b
+  text: Assign each pod a manually copied permanent IP address
+- id: c
+  text: Use a workload identity that is independent of its current pod address
+- id: d
+  text: Put the service password in the container image
+answer:
+- c
+explanation:
+  correct: A workload identity can identify software as it moves across changing infrastructure and addresses.
+  wrong:
+    a: Network location alone does not authenticate which workload initiated the connection.
+    b: Manually pinning pod addresses conflicts with dynamic scheduling and does not prove process identity.
+    d: An image-baked password is difficult to rotate and can be copied with the image.
+sources:
+- url: https://spiffe.io/docs/latest/spiffe-about/overview/
+  title: SPIFFE Overview
+  checked: '2026-12-13'
+  expect:
+  - heterogeneous environments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

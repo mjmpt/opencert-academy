@@ -1,0 +1,20 @@
+id: awsscs-q-0017
+exam: aws-security-specialty
+lang: ko
+scenario: CloudWatch 경보가 비정상적인 API 활동을 보고하고 OpsCenter 작업 항목을 생성합니다. 아직 분석가가 이벤트를 평가하지 않았습니다.
+question: 건전한 인시던트 의사 결정 절차를 가장 잘 유지하는 다음 단계는 무엇입니까?
+options:
+- id: a
+  text: OpsItem이 생성되었으므로 즉시 인스턴스 종료 자동화를 실행합니다.
+- id: b
+  text: OpsItem을 침해가 확인되었다는 증거로 간주하고 고객에게 알립니다.
+- id: c
+  text: 중복 OpsItem 생성을 막기 위해 EventBridge를 비활성화합니다.
+- id: d
+  text: OpsItem의 출처와 관련 증거를 분류한 다음, 이벤트가 인시던트 기준에 해당하는지 판단한 후에 복구 조치를 결정합니다.
+explanation:
+  correct: OpsCenter는 경보로 생성된 OpsItem을 수신하고 조사에 필요한 맥락을 제공할 수 있습니다. 분류를 통해 운영상 전달과 보안 인시던트 확인을 구분합니다.
+  wrong:
+    a: 작업 항목이 생성되었다고 해서 종료 조치가 정당하거나 안전하다는 뜻은 아닙니다.
+    b: OpsItem은 운영 작업 항목이며, 그 자체로 검증된 보안 탐지 결과나 고객 통지의 근거가 되지는 않습니다.
+    c: 이벤트 전달을 비활성화하면 유용한 전달 경로가 사라지며, 중복 제거 또는 신호 품질 문제도 해결되지 않습니다.

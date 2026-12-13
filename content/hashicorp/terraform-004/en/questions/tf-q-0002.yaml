@@ -1,0 +1,51 @@
+id: tf-q-0002
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-1a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After an engineer changes a firewall rule in the console, the next Terraform run proposes restoring the
+  repository value.
+question: What best explains this result?
+options:
+- id: a
+  text: Terraform treats every console edit as an approved configuration update.
+- id: b
+  text: The configuration declares the desired value, and refresh exposes a difference from the remote object.
+- id: c
+  text: The provider lock file automatically rewrites firewall rules to defaults.
+- id: d
+  text: Terraform Core stores the console change as a new variable value.
+answer:
+- b
+explanation:
+  correct: Terraform reconciles declared intent with provider-visible remote state. Console edits do not update
+    configuration. Lock files select providers, and Core does not rewrite variables from console activity.
+  wrong:
+    a: A console change alters the remote object, not the version-controlled HCL. Terraform refreshes observations,
+      then compares them with the configuration’s declared value.
+    c: The provider lock file pins provider packages; it does not reset remote arguments to provider defaults.
+    d: Terraform does not convert an out-of-band edit into an input variable. Variables are defined in configuration
+      or supplied by the caller.
+sources:
+- url: https://developer.hashicorp.com/terraform/intro
+  title: Terraform Overview (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - terraform is an infrastructure as code tool
+- url: https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004
+  title: Terraform Associate review (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - terraform associate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

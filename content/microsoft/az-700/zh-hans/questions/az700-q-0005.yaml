@@ -1,0 +1,24 @@
+id: az700-q-0005
+exam: az-700
+objective_ids:
+- az700-core-2
+type: single
+difficulty_target: medium
+lang: zh-hans
+scenario: 应用程序 VM 使用 Azure 提供的 DNS。Azure 专用 DNS 区域中存在其专用数据库名称，但查询未返回专用地址。
+question: 工程师应首先验证哪项配置？
+options:
+- id: a
+  text: 数据库子网是否有公共 IP 前缀
+- id: b
+  text: 专用 DNS 区域是否包含正确记录，并且已链接到 VM 所在的 VNet
+- id: c
+  text: 专用区域是否已在公共域名注册商处委派
+- id: d
+  text: VM 是否有指向 Internet 的默认路由
+explanation:
+  correct: 如果专用区域已链接到某个 VNet 且记录存在，Azure 提供的 DNS 就能为该 VNet 解析该区域中的记录。
+  wrong:
+    a: 公共 IP 前缀与专用 DNS 区域的可见性无关。
+    c: 专用 DNS 区域无需通过公共域名注册商进行委派。
+    d: 查询专用记录不依赖 Internet 默认路由。

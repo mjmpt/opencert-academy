@@ -1,0 +1,25 @@
+id: ghactions-q-0120
+exam: github-actions
+lang: pt-br
+scenario: No momento, o trabalho de atestação tem acesso somente de leitura ao conteúdo. A equipe quer habilitar
+  a geração de procedência sem conceder amplo acesso de gravação ao repositório.
+question: Qual ajuste de permissões corresponde às necessidades do fluxo de trabalho de atestação?
+options:
+- id: a
+  text: 'Definir `contents: write` para todos os trabalhos do repositório.'
+- id: b
+  text: 'Conceder `actions: write` e remover todas as outras permissões do trabalho.'
+- id: c
+  text: 'Conceder `id-token: write` e `attestations: write` ao trabalho que cria a atestação.'
+- id: d
+  text: Armazenar como segredo um token de acesso pessoal com acesso de administrador ao repositório.
+explanation:
+  correct: A geração de atestação precisa de um token de identidade e da permissão para gravar atestações. Sempre
+    que possível, restrinja essas permissões ao trabalho responsável.
+  wrong:
+    a: A permissão de gravação de conteúdo concede uma capacidade mais ampla de modificar o repositório e não expressa
+      as permissões específicas para atestação.
+    b: A permissão de gravação de ações controla operações relacionadas a fluxos de trabalho e não substitui as
+      permissões de identidade e de atestação.
+    d: Um token de administrador de longa duração cria risco desnecessário relacionado a credenciais e não é a abordagem
+      de privilégio mínimo para a geração de atestações compatível.

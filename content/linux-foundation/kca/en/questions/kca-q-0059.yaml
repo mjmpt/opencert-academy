@@ -1,0 +1,45 @@
+id: kca-q-0059
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company uses keyless Cosign signing through its CI identity provider. A proposed policy accepts any
+  certificate issued by the organization trusted issuer.
+question: What change best narrows the signer trust boundary?
+options:
+- id: a
+  text: Set verifyDigest to false for all images
+- id: b
+  text: Allow every image in the registry without verification
+- id: c
+  text: Require the expected issuer and CI identity subject
+- id: d
+  text: Use the image tag as the signer identity
+answer:
+- c
+explanation:
+  correct: Keyless verification should constrain the certificate issuer and the intended signing identity.
+  wrong:
+    a: Disabling digest checks does not constrain the signer and weakens immutability.
+    b: Registry location does not establish a signer identity.
+    d: A tag names an image reference and is not an authenticated signing identity.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/verify-images/sigstore/
+  title: 'ClusterPolicy Verify Image Rules: Sigstore'
+  checked: '2026-12-13'
+  expect:
+  - Cosign
+  - public key
+  - attestors
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

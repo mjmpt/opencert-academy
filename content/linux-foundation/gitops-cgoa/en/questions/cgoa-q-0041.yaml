@@ -1,0 +1,47 @@
+id: cgoa-q-0041
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-related-practices-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payment service has a code review process but no security scans in its CI pipeline. A recently introduced
+  dependency is found to have a known vulnerability after release, and the team wants new merge requests to surface
+  similar issues earlier.
+question: Which change most directly adds a DevSecOps check to the existing delivery path?
+options:
+- id: a
+  text: Add a GitOps controller that reconciles workloads but does not inspect software dependencies.
+- id: b
+  text: Ask operations to inspect production logs for dependency versions after every deployment.
+- id: c
+  text: Require developers to email the security team after they merge code.
+- id: d
+  text: Configure dependency scanning in the CI pipeline and review its findings as part of the merge request process.
+answer:
+- d
+explanation:
+  correct: Dependency scanning can identify known vulnerable packages during the software lifecycle, with results
+    available for review before release.
+  wrong:
+    a: A reconciler applies desired state. It does not scan application dependencies unless a separate security
+      tool is configured.
+    b: Runtime logs may help incident investigation but do not provide the requested pre-merge dependency analysis.
+    c: A notification after merge creates a handoff, not an automated security check on the change.
+sources:
+- url: https://docs.gitlab.com/user/application_security/get-started-security/
+  title: Get started securing your application (GitLab)
+  checked: '2026-12-13'
+  expect:
+  - Dependency scanning analyzes your application's dependencies for known vulnerabilities.
+  - review and address them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,28 @@
+id: az700-q-0060
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Una regla administrada bloquea una solicitud de búsqueda legítima porque uno de los parámetros de consulta
+  usa un formato heredado documentado.
+question: ¿Cuál es el método de ajuste más seguro?
+options:
+- id: a
+  text: Use logs to identify the exact rule and field, then create the narrowest justified exclusion
+- id: b
+  text: Disable the managed rule set and rely only on NSGs
+- id: c
+  text: Exclude the entire query string from all managed rules
+- id: d
+  text: Keep detection mode forever so requests are never blocked
+explanation:
+  correct: Use los registros de WAF para confirmar el falso positivo y luego excluya de forma precisa solo el campo
+    necesario para la regla pertinente.
+  wrong:
+    b: Las NSG filtran flujos de red y no sustituyen la inspección WAF de la capa de aplicación.
+    c: Una exclusión amplia elimina la inspección de datos de consulta no relacionados.
+    d: El modo Detection permite observar, pero no ofrece protección mediante bloqueo.

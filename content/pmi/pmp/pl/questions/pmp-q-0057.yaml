@@ -1,0 +1,16 @@
+id: pmp-q-0057
+exam: pmp
+lang: pl
+scenario: "Dostawca przekazuje obsługę zespołowi wewnętrznemu. Zespół dostawcy formalnie współpracuje, ale jego rzeczywista wiedza fachowa dotyczy nieudokumentowanego osądu przy eskalacji."
+question: "Jak należy zapewnić przekazanie wiedzy?"
+options:
+  - { id: a, text: "Zorganizować ustrukturyzowane obserwowanie pracy, wspólne przeglądy incydentów i oceniane ćwiczenia, aż pracownicy wewnętrzni wykażą się samodzielnym osądem" }
+  - { id: b, text: "Bezterminowo przedłużyć umowę z dostawcą" }
+  - { id: c, text: "Raz przeprowadzić wywiad z liderem dostawcy" }
+  - { id: d, text: "Uznać dokumentację umowną za kompletne przekazanie wiedzy" }
+explanation:
+  correct: "Wiedzę należy zdobywać przez wspólne ćwiczenia, aż kompetencje zostaną wykazane. Formalne dokumenty rzadko przekazują osąd potrzebny przy eskalacji."
+  wrong:
+    b: "Bezterminowe przedłużenie umowy omija cel przekazania wiedzy."
+    c: "Jeden wywiad pozwala poznać opinie, ale nie osąd operacyjny."
+    d: "Przekazanie dokumentów bez ćwiczeń pozostawia kompetencje po stronie dostawcy."

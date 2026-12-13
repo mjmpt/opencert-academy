@@ -1,0 +1,44 @@
+id: ghf-q-0057
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security administrator has assigned Copilot Business seats but users cannot select a model that appears
+  in a feature comparison.
+question: What should the administrator check first?
+options:
+- id: a
+  text: Whether the user has committed a repository change
+- id: b
+  text: Whether administrator policy or spending controls limit availability
+- id: c
+  text: Whether users have switched to Codespaces
+- id: d
+  text: Whether the repository has a README file
+answer:
+- b
+explanation:
+  correct: The documentation says feature and model availability can be subject to administrator policies and spending
+    controls.
+  wrong:
+    a: A repository commit does not determine plan model availability.
+    c: Codespaces is a development environment and does not override Copilot policy.
+    d: A README does not control Copilot model eligibility.
+sources:
+- url: https://docs.github.com/en/copilot/get-started/plans
+  title: Plans for GitHub Copilot (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Feature and model availability is subject to administrator policies and spending controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

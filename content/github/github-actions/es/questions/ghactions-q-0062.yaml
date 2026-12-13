@@ -1,0 +1,29 @@
+id: ghactions-q-0062
+exam: github-actions
+lang: es
+scenario: Una ejecución fallida de Actions tiene registros habituales, pero estos no muestran si el proceso de trabajo
+  del ejecutor falló al preparar el trabajo. La persona responsable del mantenimiento puede volver a ejecutar el
+  flujo de trabajo y tiene permiso para establecer variables del repositorio.
+question: ¿Qué opción de diagnóstico añade registros de los procesos del ejecutor y del proceso de trabajo al archivo
+  descargado?
+options:
+- id: a
+  text: Establezca ACTIONS_STEP_DEBUG en true; esto añade registros de los procesos del ejecutor y del proceso de
+    trabajo.
+- id: b
+  text: Establezca GITHUB_ACTION_PATH en true; esto registra detalles de coordinación del trabajo.
+- id: c
+  text: Establezca ACTIONS_RUNNER_DEBUG en true; esto añade registros de los procesos del ejecutor y del proceso
+    de trabajo.
+- id: d
+  text: Establezca RUNNER_TEMP en true; esto amplía la carga útil del evento del flujo de trabajo.
+explanation:
+  correct: ACTIONS_RUNNER_DEBUG habilita el registro de diagnóstico del ejecutor. GitHub documenta que el archivo
+    incluye entonces registros de los procesos del ejecutor y del proceso de trabajo.
+  wrong:
+    a: ACTIONS_STEP_DEBUG aumenta el nivel de detalle de los registros de los pasos. No es la opción documentada
+      para los dos archivos de registro de diagnóstico del ejecutor.
+    b: GITHUB_ACTION_PATH identifica el directorio de la acción para el código de esta. No habilita el registro
+      de diagnóstico.
+    d: RUNNER_TEMP es una ruta del entorno del ejecutor, no un conmutador documentado para los registros de diagnóstico
+      del ejecutor ni para la salida de la carga útil del evento.

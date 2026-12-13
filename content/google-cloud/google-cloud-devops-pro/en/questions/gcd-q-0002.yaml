@@ -1,0 +1,44 @@
+id: gcd-q-0002
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company wants application administrators to create VMs in approved shared subnets, but only the network
+  team should edit routes and firewall rules.
+question: Which design meets the requirement?
+options:
+- id: a
+  text: Attach workload projects as service projects and grant subnet use without network administration.
+- id: b
+  text: Place every VM in the host project and give application teams project Editor.
+- id: c
+  text: Create one standalone VPC per team and copy firewall rules manually each week.
+- id: d
+  text: Attach the host project to each workload project and grant service project ownership.
+answer:
+- a
+explanation:
+  correct: Shared VPC lets the network team manage the host network while workload administrators use granted subnet
+    permissions in service projects.
+  wrong:
+    b: Project Editor grants broad permissions and does not limit application teams to using approved subnets.
+    c: Standalone VPCs duplicate network administration and do not provide approved shared subnets.
+    d: The host project attaches to service projects, not the reverse, and service project ownership is too broad.
+sources:
+- url: https://docs.cloud.google.com/vpc/docs/shared-vpc
+  title: Shared VPC
+  checked: '2026-12-13'
+  expect:
+  - A service project is any project that has been attached to a host project by a Shared VPC Admin
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

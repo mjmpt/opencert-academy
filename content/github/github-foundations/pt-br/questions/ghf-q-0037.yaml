@@ -1,0 +1,23 @@
+id: ghf-q-0037
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe de suporte confirma que uma ferramenta de linha de comando ignora uma flag após uma atualização. Ainda
+  não foi proposta nenhuma alteração de código, e a equipe precisa de um local permanente para registrar etapas de reprodução
+  e acompanhar a investigação.
+question: Qual recurso do GitHub a equipe deve usar primeiro?
+options:
+- id: a
+  text: Um issue com a versão e os detalhes de reprodução.
+- id: b
+  text: Um pull request com um diff de branch vazio.
+- id: c
+  text: Uma enquete de discussão sobre preferências de lançamento não relacionadas.
+- id: d
+  text: Uma estrela no repositório dada pelo engenheiro de suporte.
+explanation:
+  correct: Um issue acompanha um relatório de bug ou uma tarefa antes da existência de uma alteração de código e pode manter
+    os detalhes de reprodução e o status.
+  wrong:
+    b: Um pull request propõe uma alteração para revisão. Ainda não há um diff proposto para revisar.
+    c: Uma enquete pode coletar opiniões, mas não serve como o registro específico do defeito necessário neste caso.
+    d: Uma estrela marca um repositório como favorito ou indica interesse nele e não cria um item de trabalho.

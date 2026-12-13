@@ -1,0 +1,20 @@
+id: awsdop-q-0037
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 平台团队需要一份可搜索的列表，汇总多个账户和区域中已安装的代理版本。
+question: 它应配置哪项 Systems Manager 功能？
+options:
+- id: a
+  text: State Manager
+- id: b
+  text: 清单
+- id: c
+  text: 维护时段
+- id: d
+  text: Run Command
+explanation:
+  correct: 清单会收集已安装应用程序及其版本等元数据，便于跨受管节点进行搜索。
+  wrong:
+    a: State Manager 通过关联维护节点配置；它不是用于收集可搜索软件清单的功能。
+    c: 维护时段用于安排运维任务，不会收集已安装的代理版本。
+    d: Run Command 会在节点上执行命令，但不会持续收集可搜索的清单数据。

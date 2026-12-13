@@ -1,0 +1,22 @@
+id: ckad-q-0022
+exam: ckad
+lang: ja
+scenario: レビュアーは変更承認中に、本番環境用マニフェストのレンダリング結果を確認したいと考えています。クラスターには一切変更を加えてはいけません。
+question: '`kubectl ____ overlays/production` を完成させてください。リソースを送信せずに Kustomize ディレクトリをローカルでレンダリングするサブコマンドを入力します。'
+options:
+- id: a
+  text: kustomize
+- id: b
+  text: apply
+- id: c
+  text: replace
+- id: d
+  text: create
+answer:
+- a
+explanation:
+  correct: '`kustomize` はディレクトリをローカルでレンダリングし、結果を出力します。'
+  wrong:
+    b: '`apply` はリソースをクラスターに送信します。また、Kustomize ディレクトリには `-k` オプションが必要です。'
+    c: '`replace` はリソース定義を送信するもので、Kustomize ディレクトリをレンダリングしません。'
+    d: '`create` はリソースを送信するもので、Kustomize ディレクトリをレンダリングしません。'

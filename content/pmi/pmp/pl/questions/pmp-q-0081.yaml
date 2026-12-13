@@ -1,0 +1,16 @@
+id: pmp-q-0081
+exam: pmp
+lang: pl
+scenario: 'Program obejmuje predykcyjne prace infrastrukturalne oraz zwinne prace nad funkcjami. Kierownictwo żąda jednolitego podejścia dla obu rodzajów prac, aby uprościć zarządzanie.'
+question: 'Co ECO zaleca zamiast tego?'
+options:
+  - { id: a, text: 'Recommend development approaches per component inside one integrated plan, with consolidated dependencies and value checks' }
+  - { id: b, text: 'Uniform agile for everything' }
+  - { id: c, text: 'No integrated plan, two separate worlds' }
+  - { id: d, text: 'Uniform predictive for everything' }
+explanation:
+  correct: 'ECO oczekuje zalecania podejścia do wytwarzania na podstawie cech poszczególnych komponentów, w ramach zintegrowanego planu. Pozorna prostota jednolitości prowadzi do niedopasowania sposobu realizacji.'
+  wrong:
+    b: 'Jednolite podejście zwinne nie pozwala ustalić punktu odniesienia dla infrastruktury objętej regulacjami.'
+    c: 'Oddzielne obszary tracą integrację zależności i wartości.'
+    d: 'Jednolite podejście predykcyjne tłumi odkrywanie potrzeb w szybko zmieniających się pracach nad funkcjami.'

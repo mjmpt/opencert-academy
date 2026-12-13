@@ -1,0 +1,44 @@
+id: redis-q-0025
+exam: redis-associate
+objective_ids:
+- redis-associate-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python worker stores a building as a Redis Hash. The application team plans to use colon-delimited key
+  names for tenant ownership.
+question: What does the tenant prefix in the key enforce by itself?
+options:
+- id: a
+  text: It restricts commands to records owned by that tenant.
+- id: b
+  text: It creates a server-managed folder for tenant records.
+- id: c
+  text: It provides a naming convention but no access boundary.
+- id: d
+  text: It changes the Hash fields into separate Redis keys.
+answer:
+- c
+explanation:
+  correct: Redis does not implement colon segments as namespaces. The prefix helps application code and operators
+    organize names, while access control requires separate controls.
+  wrong:
+    a: A key prefix is not authorization and does not filter commands.
+    b: Redis keys are flat names; punctuation does not create server-managed folders.
+    d: The Hash remains one value under one key. Its fields do not become independent keys.
+sources:
+- url: https://redis.io/docs/latest/develop/using-commands/keyspace/
+  title: Keys and values (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Redis doesn't support namespaces
+status: draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13

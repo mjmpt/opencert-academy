@@ -1,0 +1,53 @@
+id: prom-q-0006
+exam: pca-prom
+objective_ids:
+- pca-prom-observability-logs-events
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A database maintenance record says work began at 02:00. Prometheus shows API errors rising shortly afterward,
+  while application logs arrive in the collector several minutes late. The incident report must describe the evidence
+  without overstating causation.
+question: How should the operator characterize the relationship among these observations?
+options:
+- id: a
+  text: The maintenance caused the errors because its timestamp precedes the metric increase.
+- id: b
+  text: The late log arrival proves the errors began only when the collector received them.
+- id: c
+  text: The maintenance record should replace both telemetry sources because it is authoritative.
+- id: d
+  text: The metrics show aggregate impact, and timestamped records provide context, but timing alone does not prove
+    cause.
+answer:
+- d
+explanation:
+  correct: Metrics quantify behavior and records add occurrence context. Delayed ingestion and timestamps must be
+    considered, and temporal proximity alone does not establish causation.
+  wrong:
+    a: A preceding event is relevant evidence but does not by itself establish that it caused the metric change.
+    b: Collector arrival time can differ from event time when delivery is delayed.
+    c: An authoritative maintenance record establishes the change details, not the service's measured behavior or
+      application errors.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/logs/data-model/
+  title: OpenTelemetry logs data model
+  checked: '2026-12-13'
+  expect:
+  - represent logs from various sources
+- url: https://prometheus.io/docs/introduction/overview/
+  title: Prometheus overview
+  checked: '2026-12-13'
+  expect:
+  - stores all scraped samples locally
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

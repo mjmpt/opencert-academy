@@ -1,0 +1,57 @@
+id: az700-q-0048
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An on-premises build host is connected to Azure over ExpressRoute. Its storage hostname still resolves
+  publicly, while a VM in the endpoint VNet resolves to a private address.
+question: What should the DNS team configure for hybrid clients?
+options:
+- id: a
+  text: A second private endpoint in the on-premises network
+- id: b
+  text: A static route from the build host to the public storage IP
+- id: c
+  text: A public DNS A record that maps the storage hostname to the endpoint private IP
+- id: d
+  text: A conditional forwarder for the public storage service DNS zone `blob.core.windows.net` to an Azure Private
+    Resolver inbound endpoint that can resolve the linked private DNS zone
+answer:
+- d
+explanation:
+  correct: For Azure Storage blob endpoints, Microsoft recommends conditionally forwarding the public service DNS
+    zone `blob.core.windows.net` to Azure Private Resolver. The resolver can query Azure DNS and the linked private
+    DNS zone, so hybrid clients resolve the storage hostname to the private endpoint address. ExpressRoute provides
+    network transport.
+  wrong:
+    a: Private endpoints are deployed in Azure VNets, not directly inside an on-premises network.
+    b: A route does not change DNS resolution. The public endpoint may also be blocked by policy.
+    c: Publishing a private endpoint IP in public DNS exposes private addressing and is not the supported private
+      zone design.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns-integration
+  title: Azure Private Endpoint DNS integration scenarios (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - The conditional forwarding must be made to the recommended public DNS zone forwarder
+  - blob.core.windows.net
+  - For on-premises workloads to resolve the FQDN of a private endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

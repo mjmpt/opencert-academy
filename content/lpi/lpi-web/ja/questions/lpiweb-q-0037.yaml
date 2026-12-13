@@ -1,0 +1,20 @@
+id: lpiweb-q-0037
+exam: lpi-web
+lang: ja
+scenario: '技術者がスマートフォンで3枚のチケットカードを確認しています。各カードはwidth: 320pxで、左右両側に16pxのpaddingがあり、borderは1pxです。カードには既定のcontent-boxのサイズ設定が使われ、行がビューポートからはみ出しています。'
+question: 各カードで、指定した幅にpaddingとborderを含めるには、どの変更を行いますか？
+options:
+- id: a
+  text: 'カードにbox-sizing: border-boxを設定する。'
+- id: b
+  text: 'カードにposition: relativeを設定する。'
+- id: c
+  text: 'カードの行にoverflow: hiddenを設定する。'
+- id: d
+  text: 'カードにmargin: 0を設定する。'
+explanation:
+  correct: border-boxでは、指定した幅にコンテンツ、padding、borderが含まれるため、幅320pxはカードのボーダーボックスの幅を表します。
+  wrong:
+    b: 相対位置指定では、要素はフロー内に残り、オフセットを指定できますが、ボックスサイズの計算は変わりません。
+    c: overflowをhiddenにするとコンテンツを切り取れますが、カードの計算上の外幅は修正されません。
+    d: marginを削除すると外側の間隔は小さくなりますが、ここで示されている幅の超過は、content-boxでのpaddingとborderが原因です。

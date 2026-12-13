@@ -1,0 +1,44 @@
+id: ghactions-q-0047
+exam: github-actions
+objective_ids:
+- gha-consume-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A run's first attempt executed the `build` and `package` jobs. An engineer reran only the failed `package`
+  job and downloaded the log archive from the rerun attempt.
+question: Why might that archive omit the original `build` job logs?
+options:
+- id: a
+  text: GitHub removes successful job logs as soon as another attempt starts.
+- id: b
+  text: Partial rerun archives include only jobs that ran in that attempt.
+- id: c
+  text: Job logs are stored only when the workflow has artifacts.
+- id: d
+  text: Rerunning a job deletes every earlier attempt's logs.
+answer:
+- b
+explanation:
+  correct: A partial rerun's archive is scoped to the jobs rerun, so the earlier attempt's build logs must be retrieved
+    separately.
+  wrong:
+    a: Successful status does not cause logs to disappear merely because a different job is rerun.
+    c: Logs and uploaded artifacts are separate run data; artifacts are not a prerequisite for job logs.
+    d: The earlier attempt remains relevant and its archive can be downloaded to complete the record.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs
+  title: Using workflow run logs
+  checked: '2026-12-13'
+  expect:
+  - the archive only includes the jobs that were re-run
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

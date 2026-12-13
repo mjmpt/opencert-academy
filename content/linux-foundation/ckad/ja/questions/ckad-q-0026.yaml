@@ -1,0 +1,22 @@
+id: ckad-q-0026
+exam: ckad
+lang: ja
+scenario: Deployment マニフェストでは、バックエンドのスキーマがサポート対象のバージョンと異なる古い Ingress API が使われています。
+question: 移行には何を含める必要がありますか？
+options:
+- id: a
+  text: '`apiVersion` だけを更新し、古いフィールドはすべてそのまま残す'
+- id: b
+  text: 古い API グループを避けるために Ingress の名前を変更する
+- id: c
+  text: 古いスキーマを受け入れるよう admission を無効にする
+- id: d
+  text: '`apiVersion` を変更し、フィールドを置き換え後のスキーマに合わせて変換してから、移行先の API サーバーに対して検証する'
+answer:
+- d
+explanation:
+  correct: API の移行ではフィールドの構造変更が必要になる場合があります。更新したオブジェクトを移行先サーバーに対して検証してください。
+  wrong:
+    a: 新しいスキーマでは、古いフィールド名や階層構造が拒否される可能性があります。
+    b: オブジェクト名によって API バージョンが選択されることはありません。
+    c: admission を無効にしても API スキーマは元に戻らず、制御が弱まります。

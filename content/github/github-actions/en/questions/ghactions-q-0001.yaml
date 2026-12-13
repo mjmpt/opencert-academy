@@ -1,0 +1,44 @@
+id: ghactions-q-0001
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants checks on pull requests targeting main and commits pushed to main. Deployment credentials
+  must stay out of both validation runs.
+question: Which trigger design matches the requested validation scope?
+options:
+- id: a
+  text: Use pull_request and push filtered to main, with read-only token permissions.
+- id: b
+  text: Use schedule only, then inspect the default branch once each night.
+- id: c
+  text: Use workflow_dispatch and require every contributor to start each check manually.
+- id: d
+  text: Use release published so checks begin only after a release is created.
+answer:
+- a
+explanation:
+  correct: The pull_request trigger validates proposed changes, and the main branch push trigger validates the merged
+    branch. Read-only permissions keep validation access narrow.
+  wrong:
+    b: A schedule runs periodically and does not provide timely validation when a pull request changes.
+    c: Manual dispatch requires an operator action and does not automatically cover contributor updates.
+    d: Release events occur after release activity and do not test each proposed change.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Workflow triggers are events that cause a workflow to run
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

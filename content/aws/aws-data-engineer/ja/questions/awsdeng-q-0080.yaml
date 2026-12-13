@@ -1,0 +1,20 @@
+id: awsdeng-q-0080
+exam: aws-data-engineer
+lang: ja
+scenario: アプリケーションは StartQueryExecution を呼び出しますが、クエリの料金と設定が誤ったチームの境界に紐付けられています。
+question: アプリケーションでは、対象のワークグループをどのように指定すべきですか？
+options:
+- id: a
+  text: QueryExecutionContext に Glue クローラー名を設定する
+- id: b
+  text: API リクエストで WorkGroup を設定する
+- id: c
+  text: SQL の WHERE 句にワークグループを追加する
+- id: d
+  text: S3 オブジェクトの ACL にワークグループ名を設定する
+explanation:
+  correct: クエリ実行を開始する際、API リクエストでワークグループ名を指定できます。
+  wrong:
+    a: クローラー名はワークグループの選択には使えません。
+    c: SQL の述語はデータをフィルタリングするものであり、クエリ設定を選択できません。
+    d: S3 ACL で Athena のワークグループを選択することはできません。

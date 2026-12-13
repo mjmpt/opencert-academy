@@ -1,0 +1,16 @@
+id: pmp-q-0098
+exam: pmp
+lang: pl
+scenario: "Można dostarczyć wartość przyrostową po trzecim miesiącu, ale umowa przewiduje płatność dopiero po końcowym odbiorze całego zakresu. Zespół nie dostarcza niczego użytecznego aż do dziewiątego miesiąca."
+question: "Który czynnik wspierający powinien wykorzystać kierownik we współpracy z interesariuszami?"
+options:
+  - { id: a, text: "Dostarczyć produkt użytkownikom potajemnie, przed odbiorem" }
+  - { id: b, text: "Skondensować cały zakres do trzeciego miesiąca" }
+  - { id: c, text: "Ocenić możliwości przyrostowego dostarczania wartości i renegocjować punkty odbioru, aby wcześniej wykazać wartość" }
+  - { id: d, text: "Uznać warunki umowy za niezmienne" }
+explanation:
+  correct: "Ocena możliwości dostarczania przyrostowego obejmuje zmianę zasad odbioru tak, aby można było wcześnie wykazać wartość. Warunki umowy można negocjować na poziomie nadzoru."
+  wrong:
+    a: "Potajemne dostarczenie narusza zasady odbioru."
+    b: "Kompresja zniekształca zakres, aby dopasować go do terminu płatności."
+    d: "Niezmienne zasady odbioru marnują dziewięć miesięcy, w których wartość pozostaje niepotwierdzona."

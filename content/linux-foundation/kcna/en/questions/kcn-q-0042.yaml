@@ -1,0 +1,45 @@
+id: kcn-q-0042
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Several unrelated workloads across namespaces report failures, and most affected Pods are assigned to
+  one node. That node reports MemoryPressure. Which next action is best?
+question: How should the operator classify and investigate the incident?
+options:
+- id: a
+  text: Correlate node conditions and events with affected Pods, then follow the cluster node remediation procedure
+- id: b
+  text: Change every affected Service selector to exclude the node immediately
+- id: c
+  text: Disable NetworkPolicy cluster-wide to rule out policy as the cause
+- id: d
+  text: Restart the control plane because multiple namespaces are involved
+answer:
+- a
+explanation:
+  correct: Failures correlated by node plus a node pressure condition justify node-scoped investigation. Follow
+    the cluster procedure and preserve evidence.
+  wrong:
+    b: Service selectors select by labels, not directly by node health, and changing all of them is not a diagnosis.
+    c: A broad policy disablement is unsafe and the evidence points to node scope.
+    d: Multiple namespaces alone do not prove a control plane failure, and restarting it is not evidence-based.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+  title: Kubernetes documentation
+  expect:
+  - MemoryPressure
+  - kubectl describe node
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

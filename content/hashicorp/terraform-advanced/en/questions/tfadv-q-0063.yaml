@@ -1,0 +1,49 @@
+id: tfadv-q-0063
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-5b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A reviewed change updates an AWS provider constraint to allow a newer compatible release. The team wants
+  Terraform to refresh the selected provider and show the new package checksums in the pull request.
+question: Which initialization action should the operator take?
+options:
+- id: a
+  text: Run `terraform plan -upgrade` because upgrade is a planning option
+- id: b
+  text: Delete the lock file and run `terraform apply` to install the release
+- id: c
+  text: Add an alias to the provider block and run `terraform validate`
+- id: d
+  text: Run `terraform init -upgrade`, then review the lock file and plan
+answer:
+- d
+explanation:
+  correct: '`terraform init -upgrade` permits selection of newer versions satisfying constraints and updates the
+    lock selection for review.'
+  wrong:
+    a: The upgrade option belongs to initialization, not the plan command.
+    b: Deleting the lock file discards reviewed selections and applying is not the provider installation command.
+    c: An alias creates another provider configuration and does not refresh the package selection.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/init
+  title: terraform init command
+  checked: '2026-12-13'
+  expect:
+  - -upgrade
+- url: https://developer.hashicorp.com/terraform/language/providers/requirements
+  title: Provider Requirements
+  checked: '2026-12-13'
+  expect:
+  - version constraints
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

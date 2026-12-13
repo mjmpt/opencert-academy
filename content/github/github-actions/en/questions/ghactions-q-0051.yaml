@@ -1,0 +1,46 @@
+id: ghactions-q-0051
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A public organization template should be available to its internal, private, and public repositories.
+  A second internal template repository should be restricted to the organization's internal and private repositories.
+question: Which visibility arrangement matches those requirements?
+options:
+- id: a
+  text: Keep both template repositories private because templates are always limited to private destinations
+- id: b
+  text: Make the first repository internal and the second public
+- id: c
+  text: Make both repositories public and rely on destination branch protection
+- id: d
+  text: Make the first repository public and the second internal
+answer:
+- d
+explanation:
+  correct: GitHub documents public .github workflow templates as available to all repository types, while internal
+    templates are available to internal and private repositories.
+  wrong:
+    a: A private template repository is available only to private repositories, so it cannot serve the public destinations.
+    b: An internal template repository is not available to public repositories, while a public one would make the
+      second template too broadly available.
+    c: Branch protection governs changes in destination repositories and does not limit template availability to
+      internal and private repositories.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Workflow templates in a public .github repository are available to all repository types
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

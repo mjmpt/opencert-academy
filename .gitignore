@@ -17,10 +17,10 @@ app/var/
 _scratch*
 *.tmp
 
-# The maintainer's local working files: AI session notes, local preview
+# The maintainer's local working files: assistant session notes, local preview
 # settings, the internal plan and the vendor-page snapshots of the weekly
 # freshness run (copies of third-party pages, never published).
-/CLAUDE.md
+/AGENTS.md
 /MEMORY.md
 /.claude/
 /docs/plan.md

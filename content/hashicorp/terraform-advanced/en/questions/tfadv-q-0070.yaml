@@ -1,0 +1,44 @@
+id: tfadv-q-0070
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-6a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A production VCS-driven run is waiting for confirmation. A newer commit has already started a second run
+  with a different plan.
+question: What should the change approver inspect before authorizing an apply?
+options:
+- id: a
+  text: The pull request approval from the earlier commit only.
+- id: b
+  text: The pending run's workspace, commit, and plan output.
+- id: c
+  text: The latest successful apply from any workspace in the project.
+- id: d
+  text: The local plan file on the approver's workstation.
+answer:
+- b
+explanation:
+  correct: Run details identify the workspace, associated commit, and plan output. Approval must apply to the current
+    pending run.
+  wrong:
+    a: A new commit creates a distinct proposal, so approval of the earlier revision does not approve this run.
+    c: A different workspace's apply does not establish what this production run proposes.
+    d: A local plan is not the pending HCP Terraform run's reviewed plan.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/manage
+  title: Manage and view runs (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - The code commit associated with the run
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

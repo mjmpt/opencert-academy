@@ -1,0 +1,20 @@
+id: ica-q-0049
+exam: istio-ica
+lang: zh-hans
+scenario: ledger 命名空间中的 finance API 必须只接受来自 report 服务账号的调用。其他调用方都必须被拒绝，包括使用不同 HTTP 路径的调用方。
+question: 操作员应配置哪种控制？
+options:
+- id: a
+  text: 选择该 API 并匹配 report 主体及允许操作的 ALLOW AuthorizationPolicy
+- id: b
+  text: 设置为 PERMISSIVE 模式的 PeerAuthentication 策略，用于按服务账号筛选调用方
+- id: c
+  text: 不包含 JWT 规则的 RequestAuthentication 策略，用于允许一个工作负载身份
+- id: d
+  text: 设置 TLS 模式的 DestinationRule，用于拒绝来自其他服务账号的请求
+explanation:
+  correct: ALLOW 策略可在所选工作负载上匹配源主体和操作。应用允许规则后，未匹配的请求会被拒绝。
+  wrong:
+    b: PERMISSIVE 控制入站连接是否使用 mTLS，但不会选择获准的调用方。
+    c: RequestAuthentication 用于验证 JWT，本身不会验证工作负载主体；空规则也无法提供此允许列表。
+    d: DestinationRule 配置客户端侧的流量行为，例如 TLS，而不配置请求授权。

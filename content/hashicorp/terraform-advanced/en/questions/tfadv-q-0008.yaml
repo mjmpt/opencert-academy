@@ -1,0 +1,48 @@
+id: tfadv-q-0008
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During an outage, an operator changed a managed resource through the provider console. The incident lead
+  confirms the new remote value is intentional and asks Terraform to record what the provider currently reports
+  before the team updates its configuration.
+question: Which planning mode fits this request?
+options:
+- id: a
+  text: Use -destroy so the resource can be recreated from current values.
+- id: b
+  text: Use -target with the resource address to rewrite its configuration.
+- id: c
+  text: Use -replace to force the provider to retain the console edit.
+- id: d
+  text: Use -refresh-only to update state and root output values.
+answer:
+- d
+explanation:
+  correct: Refresh-only planning updates Terraform state and root module outputs to reflect provider-observed remote
+    values. A later normal plan can identify any remaining difference from configuration.
+  wrong:
+    a: Destroy mode proposes removing managed objects. It does not record an intentional external edit as the new
+      state baseline.
+    b: Targeting narrows the planning scope. It does not rewrite configuration and is not the mode for recording
+      provider-observed values.
+    c: Replacement asks Terraform to replace an instance. It does not preserve the edited instance as the desired
+      configuration.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/apply
+  title: terraform apply command reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - -refresh-only
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

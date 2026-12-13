@@ -1,0 +1,28 @@
+id: az700-q-0020
+exam: az-700
+lang: pt-br
+scenario: Uma empresa está configurando a autenticação RADIUS P2S para um novo gateway.
+  A revisão do projeto exige duas verificações antes dos testes com usuários.
+question: Quais duas condições a equipe precisa validar para que o gateway autentique
+  por meio do RADIUS?
+options:
+- id: a
+  text: O servidor RADIUS tem um endereço IP público, mesmo quando há um caminho roteado
+    privado disponível
+- id: b
+  text: O gateway consegue alcançar o servidor RADIUS configurado pelo caminho de
+    rede previsto
+- id: c
+  text: O gateway e o servidor RADIUS usam configurações correspondentes de segredo
+    compartilhado
+- id: d
+  text: Uma NSG contém o nome de usuário como uma etiqueta de serviço
+explanation:
+  correct: O gateway precisa alcançar o ponto de extremidade RADIUS, e as configurações
+    do gateway e do servidor precisam usar o segredo correto em comum. Ambos são requisitos
+    da configuração da conexão RADIUS.
+  wrong:
+    a: Um endereço público não é necessário quando o gateway tem um caminho roteado
+      privado compatível até o servidor.
+    d: As etiquetas de serviço de NSG representam intervalos de rede de serviços,
+      não identidades de usuários.

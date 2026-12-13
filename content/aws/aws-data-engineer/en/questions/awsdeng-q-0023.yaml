@@ -1,0 +1,47 @@
+id: awsdeng-q-0023
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance team runs recurring SQL aggregations across years of curated sales data. The order service must
+  continue handling small transactional updates.
+question: Which design best separates the workloads?
+options:
+- id: a
+  text: Run broad recurring aggregates directly against the order service during peak hours.
+- id: b
+  text: Load curated analytical data into an Amazon Redshift warehouse and keep order transactions in their operational
+    store.
+- id: c
+  text: Use DynamoDB as the sole historical SQL warehouse.
+- id: d
+  text: Store aggregate result records as Glue Data Catalog table definitions.
+answer:
+- b
+explanation:
+  correct: A warehouse serves analytical queries over curated data, while the operational store remains responsible
+    for application transactions.
+  wrong:
+    a: This couples analytical scans to the latency-sensitive transaction service.
+    c: DynamoDB does not provide the warehouse role or general relational SQL analytics assumed here.
+    d: Catalog definitions describe data and do not store aggregate result records.
+sources:
+- url: https://docs.aws.amazon.com/redshift/latest/dg/welcome.html
+  title: What is Amazon Redshift?
+  checked: '2026-12-13'
+  expect:
+  - fully managed, petabyte-scale data warehouse service in the cloud
+  - access and analyze data without the usual configurations of a provisioned data warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

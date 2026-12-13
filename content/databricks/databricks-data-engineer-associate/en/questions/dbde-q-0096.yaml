@@ -1,0 +1,42 @@
+id: dbde-q-0096
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-gov-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team has a unique region rule for one stable table, and the table owner must maintain the control locally.
+question: Which implementation is the best fit?
+options:
+- id: a
+  text: Apply a table-level row filter with a reviewed SQL UDF on that table.
+- id: b
+  text: Grant the table owner MANAGE on the entire metastore.
+- id: c
+  text: Add a catalog-wide governed-tag ABAC policy without checking other tables.
+- id: d
+  text: Create a dynamic view and grant its consumers direct access to every source table.
+answer:
+- a
+explanation:
+  correct: A table-level row filter is appropriate for table-specific logic and is managed on the individual table.
+  wrong:
+    b: Metastore-wide MANAGE is excessive for a table-specific control.
+    c: A catalog-wide ABAC policy is broader than the one-table requirement and may affect unrelated tables.
+    d: Giving consumers direct access to every source table undermines the curated boundary.
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/
+  title: Databricks Unity Catalog documentation
+  checked: '2026-12-13'
+  expect:
+  - row filters and column masks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

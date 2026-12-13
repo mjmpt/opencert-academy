@@ -1,0 +1,44 @@
+id: psmi-q-0067
+exam: psm-i
+objective_ids:
+- psmi-people-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Developer asks the Scrum Master for advice about an unfamiliar stakeholder conversation. The Scrum Master
+  has relevant experience.
+question: What is the best response?
+options:
+- id: a
+  text: Write the message and require the Developer to send it unchanged.
+- id: b
+  text: Offer the experience as one perspective, check whether it helps, and leave the choice with the Developer.
+- id: c
+  text: Refuse to share experience because only coaching is permitted.
+- id: d
+  text: Ask the stakeholder to handle the conversation instead.
+answer:
+- b
+explanation:
+  correct: Sharing experience as an optional perspective can help while preserving the Developer’s ownership of
+    the conversation and decision.
+  wrong:
+    a: Requiring the Developer to send a prescribed message takes away their agency and turns advice into direction.
+    c: A Scrum Master can share relevant experience; coaching does not require withholding useful information.
+    d: Delegating the conversation to the stakeholder avoids supporting the Developer who asked for help.
+sources:
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Coaching, Mentoring and Teaching
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

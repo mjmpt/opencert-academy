@@ -1,0 +1,20 @@
+id: ckad-q-0041
+exam: ckad
+lang: zh-hans
+scenario: 自定义资源已被接受，但仍处于 Pending 状态。
+question: 哪组检查最能区分架构问题与控制器协调问题？
+options:
+- id: a
+  text: 重启命名空间中的每个 Pod，然后重新应用该对象。
+- id: b
+  text: 删除 CRD 并重新创建自定义对象。
+- id: c
+  text: 向应用程序服务账户授予 cluster-admin 权限。
+- id: d
+  text: 检查对象状态和事件，然后检查 Operator 控制器的运行状况和日志。
+explanation:
+  correct: 对象已被接受，说明它通过了 API 验证，因此接下来应查看状态、事件和控制器运行状况。删除 CRD 会造成破坏，过多权限不能确保协调成功，而大范围重启会销毁线索，却无法解决控制器问题。
+  wrong:
+    a: 重启命名空间中的所有 Pod 可能影响无关工作负载，也无法定位或修复不健康的 Operator。应先检查自定义对象和控制器证据。
+    b: 删除 CRD 会移除其 API 端点，并删除该类型下存储的所有自定义对象；重新创建后对象为空。这种破坏性操作无法诊断控制器为何让已接受的对象停留在 Pending。
+    c: 正在调查的控制器不是应用服务账户。授予 cluster-admin 权限过大，也不能让 Operator 自动协调该对象。

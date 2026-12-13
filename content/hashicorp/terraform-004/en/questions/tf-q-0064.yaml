@@ -1,0 +1,48 @@
+---
+id: tf-q-0064
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-5c
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A root module calls the same child module for each environment in var.environments. The child module exports output "endpoint". The root needs a map keyed by environment name, with each matching child endpoint.
+question: Which expression (`____`) accesses the child module output for the current `for_each` key?
+options:
+- id: a
+  text: module.service.endpoint[each.key]
+- id: b
+  text: module.service[0].endpoint
+- id: c
+  text: module[each.key].service.endpoint
+- id: d
+  text: module.service[each.key].endpoint
+answer:
+- d
+explanation:
+  correct: A module call using for_each is keyed by each instance key, and its output is selected after that keyed module instance.
+  wrong:
+    a: The instance key indexes the module call before selecting its output.
+    b: Index zero is not the environment key and can select the wrong instance.
+    c: The module label follows the module namespace; this expression has no such syntax.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/block/module
+  title: module block reference
+  checked: '2026-12-12'
+  expect:
+  - source argument
+  - version argument
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- module.service[each.key].endpoint
+fold_case: true
+---

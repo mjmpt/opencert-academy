@@ -1,0 +1,26 @@
+id: awsscs-q-0003
+exam: aws-security-specialty
+lang: es
+scenario: Un hallazgo de GuardDuty debe abrir un ticket solo cuando coincide con el umbral de gravedad aprobado
+  por el equipo. El detector genera hallazgos, pero no se crea ningún ticket.
+question: ¿Qué componente debe inspeccionar primero el ingeniero para determinar si los eventos coincidentes se
+  enrutan al destino de gestión de tickets?
+options:
+- id: a
+  text: El patrón de la regla de EventBridge y los permisos configurados para su destino.
+- id: b
+  text: El intervalo de agregación de todos los hallazgos de GuardDuty.
+- id: c
+  text: El período de retención del Historial de eventos de CloudTrail en la cuenta miembro.
+- id: d
+  text: El estado de la alarma compuesta de CloudWatch de la cuenta miembro.
+explanation:
+  correct: EventBridge evalúa cada evento entrante según las reglas y envía las coincidencias a los destinos configurados.
+    El patrón y la autorización del destino determinan esta ruta.
+  wrong:
+    b: GuardDuty agrega las ocurrencias posteriores, pero el paso de enrutamiento sigue dependiendo de una regla
+      de EventBridge y un destino.
+    c: El Historial de eventos de CloudTrail puede ayudar a investigar la actividad de la API, pero no determina
+      si un evento de GuardDuty coincide con una regla de EventBridge.
+    d: Una alarma compuesta combina los estados de las alarmas de CloudWatch y es independiente de la ruta de tickets
+      de GuardDuty mediante EventBridge.

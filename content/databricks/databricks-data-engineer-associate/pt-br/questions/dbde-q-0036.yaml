@@ -1,0 +1,25 @@
+id: dbde-q-0036
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um pipeline usa `distinct` para garantir uma linha por device_id e event_time. As linhas conflitantes
+  diferem no valor do sensor.
+question: Que alteração torna o resultado determinístico?
+options:
+- id: a
+  text: Mantenha `distinct`, porque o Spark compara apenas as colunas de chave listadas.
+- id: b
+  text: Remova o valor do sensor antes de distinct e restaure-o a partir de uma linha de origem arbitrária.
+- id: c
+  text: Ordene o DataFrame e chame distinct.
+- id: d
+  text: Defina a chave de negócio e uma regra determinística para selecionar entre linhas conflitantes.
+explanation:
+  correct: Distinct compara linhas completas, não uma chave arbitrária de subconjunto. O pipeline precisa de uma
+    chave explícita e de uma regra de desempate, como precedência da fonte ou versão do evento. A ordenação, por
+    si só, não define a resolução de duplicatas.
+  wrong:
+    a: Esta opção não atende ao requisito de transformação informado. Mantenha `distinct`, porque o Spark compara
+      apenas as colunas de chave listadas.
+    b: Esta opção não atende ao requisito de transformação informado. Remova o valor do sensor antes de distinct
+      e restaure-o a partir de uma linha de origem arbitrária.
+    c: Esta opção não atende ao requisito de transformação informado. Ordene o DataFrame e chame distinct.

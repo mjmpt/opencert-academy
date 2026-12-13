@@ -1,0 +1,21 @@
+id: cks-q-0007
+exam: cks
+lang: zh-hans
+scenario: 该诊所通过命名空间 `records` 中的 Ingress 发布 `records.example.org`。证书 Secret 位于命名空间 `default` 中，浏览器收到的是控制器回退证书。团队需要 Ingress
+  使用其主机名证书。
+question: 哪项更改能直接解决 Secret 引用问题？
+options:
+- id: a
+  text: 添加一个名为 https 的第二个 Service 端口，同时将 Secret 保留在 default 中。
+- id: b
+  text: 在 records 中创建或同步 TLS Secret，并在 Ingress 中引用它。
+- id: c
+  text: 将后端 Pod 的就绪探针改为在端口 443 上使用 HTTPS。
+- id: d
+  text: 添加一条不带主机名的默认路由，以便它捕获 TLS 连接。
+explanation:
+  correct: Ingress 引用的 Secret 必须位于该 Ingress 所在的命名空间中。这样，控制器就能为匹配的主机加载配置的证书。
+  wrong:
+    a: Service 端口不会移动 Secret，也无法解决 Ingress 的证书引用问题。
+    c: 就绪探针会影响 Pod 是否就绪，但不会决定面向客户端的证书。
+    d: 不带主机名的默认路由无法提供对所有主机名均有效的证书。

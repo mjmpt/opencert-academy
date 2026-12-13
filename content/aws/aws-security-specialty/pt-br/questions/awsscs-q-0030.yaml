@@ -1,0 +1,25 @@
+id: awsscs-q-0030
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma API de emissão de ingressos recebe um pico de pesquisas repetidas. Uma regra baseada em taxa do AWS
+  WAF contaria os clientes usando um cabeçalho de endereço encaminhado, mas a aplicação aceita esse cabeçalho diretamente
+  da internet sem sobrescrevê-lo.
+question: O que o engenheiro de segurança deve fazer antes de confiar nesse cabeçalho para agregar taxas?
+options:
+- id: a
+  text: Configurar a aplicação para confiar no cabeçalho somente quando a solicitação usar HTTPS
+- id: b
+  text: Aumentar o limite até que valores falsificados deixem de aparecer nos logs
+- id: c
+  text: Desativar a regra e confiar no cache do CloudFront para todas as respostas da API
+- id: d
+  text: Estabelecer um caminho de proxy confiável que defina ou valide o valor da identidade do cliente
+explanation:
+  correct: Um cabeçalho fornecido pelo cliente pode ser falsificado; a agregação de taxas deve usar uma identidade
+    estabelecida por um caminho de proxy confiável.
+  wrong:
+    a: O HTTPS protege o transporte até o endpoint, mas não comprova que o cabeçalho foi inserido por um proxy confiável.
+    b: Um limite mais alto não torna confiável uma identidade controlada pelo atacante e pode reduzir a proteção
+      útil.
+    c: Respostas dinâmicas ou personalizadas da API podem não ser adequadas para cache, e o cache não substitui
+      controles de solicitação.

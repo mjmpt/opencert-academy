@@ -1,0 +1,16 @@
+id: itil-q-0077
+exam: itil5f
+lang: pl
+scenario: "Zespół programistyczny realizuje cele wdrożeniowe, podczas gdy operacje toną w incydentach, bo nie dostarczono monitorowania ani runbooków. Każda strona ogłasza sukces według własnej miary."
+question: "Jakie uzupełniające się działania naprawcze są potrzebne?"
+options:
+  - { id: a, text: "Mierzyć wyłącznie pracę programistów, i to dokładniej" }
+  - { id: b, text: "Ustalić wspólne cele usługowe i uwzględnić operacyjność w kryteriach ukończenia, a informacje zwrotne z zarządzania incydentami i problemami przekazywać do backlogu" }
+  - { id: c, text: "Przestać mierzyć incydenty, aby ograniczyć konflikty" }
+  - { id: d, text: "Przenieść cały personel operacyjny do zespołu programistycznego" }
+explanation:
+  correct: "Uzupełnianie się wymaga wspólnych celów, uwzględnienia operacyjności w dostarczaniu oraz pętli przekazujących informacje o awariach do prac nad produktem."
+  wrong:
+    a: "Lokalne miary doprowadziły do podziału. Skupienie się jeszcze mocniej na jednej stronie go pogłębi."
+    c: "Ukrywanie danych o incydentach niszczy informacje zwrotne potrzebne obu podejściom."
+    d: "Sama zmiana granic zespołów niewiele zmieni bez wspólnych celów."

@@ -1,0 +1,23 @@
+id: ghactions-q-0067
+exam: github-actions
+lang: es
+scenario: Una acción compuesta calcula una suma de comprobación en un paso y el siguiente paso debe imprimirla. La acción
+  debe exponer el valor como un resultado explícito.
+question: ¿En qué mecanismo proporcionado por el ejecutor debe escribir el paso que realiza el cálculo?
+options:
+- id: a
+  text: El archivo GITHUB_ENV, que configura los pasos posteriores del trabajo
+- id: b
+  text: El archivo GITHUB_OUTPUT, que registra una salida para el paso
+- id: c
+  text: El registro del flujo de trabajo, que el siguiente paso lee como una salida
+- id: d
+  text: El archivo de metadatos de la acción, que almacena valores en tiempo de ejecución
+explanation:
+  correct: GITHUB_OUTPUT registra salidas de pasos con nombre que se pueden asignar mediante los metadatos de la acción. GitHub
+    documenta los archivos de entorno para las salidas.
+  wrong:
+    a: GITHUB_ENV hace que las variables de entorno estén disponibles para los pasos posteriores, pero no define la salida
+      explícita solicitada para la acción.
+    c: Los registros son texto de diagnóstico y no constituyen una interfaz de salida para un paso posterior.
+    d: Los metadatos declaran la asignación de la salida, pero no son un almacén de valores en tiempo de ejecución.

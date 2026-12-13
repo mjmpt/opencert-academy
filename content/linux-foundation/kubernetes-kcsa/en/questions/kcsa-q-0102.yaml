@@ -1,0 +1,44 @@
+id: kcsa-q-0102
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Pod starts on an existing node but fails to pull its private image on a newly provisioned node. The
+  Pod event says unauthorized.
+question: Which first check best targets the reported failure?
+options:
+- id: a
+  text: Change the container readiness probe to a longer delay
+- id: b
+  text: Set imagePullPolicy to Never so the node skips registry authentication
+- id: c
+  text: Increase the Deployment replica count to force another scheduling attempt
+- id: d
+  text: Confirm the Pod template references a valid pull Secret in the Pod's namespace and that its identity can
+    read the repository
+answer:
+- d
+explanation:
+  correct: An unauthorized response points first to credential linkage, identity validity, or repository read scope.
+  wrong:
+    a: Readiness probes run after the image is available and do not authenticate registry pulls.
+    b: Never avoids contacting the registry but fails when the image is absent and bypasses normal distribution.
+    c: More replicas do not correct registry authorization and may create more failing Pods.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
+  title: Pull an Image from a Private Registry
+  checked: '2026-12-13'
+  expect:
+  - kubectl create secret docker-registry regcred
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

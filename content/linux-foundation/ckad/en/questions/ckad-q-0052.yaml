@@ -1,0 +1,43 @@
+id: ckad-q-0052
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A news API reads EDITION from its process environment. The ConfigMap changed, but existing Pods still
+  report global.
+question: What change makes the running application receive the updated value?
+options:
+- id: a
+  text: Recreate or roll the Pods so new containers receive the environment value
+- id: b
+  text: Add the key to binaryData and leave the Pods running
+- id: c
+  text: Change the ConfigMap namespace label
+- id: d
+  text: Set defaultMode on the ConfigMap object
+answer:
+- a
+explanation:
+  correct: Environment variables are established when a container starts. A new container receives the updated value.
+  wrong:
+    b: binaryData is for binary values and does not refresh an existing process environment.
+    c: Labels do not move an object or refresh a process.
+    d: defaultMode applies to projected files, not environment variables.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+  title: Configure a Pod to Use a ConfigMap
+  checked: '2026-12-12'
+  expect:
+  - environment variables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

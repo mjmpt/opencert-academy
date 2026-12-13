@@ -1,0 +1,20 @@
+id: psmi-q-0036
+exam: psm-i
+lang: zh-hans
+scenario: 一位评审者询问，与增量相关的承诺是什么。
+question: 哪个答案正确？
+options:
+- id: a
+  text: 产品目标
+- id: b
+  text: 完成的定义
+- id: c
+  text: 冲刺目标
+- id: d
+  text: 产品待办列表排序
+explanation:
+  correct: 增量的承诺是完成的定义。
+  wrong:
+    a: 产品目标承诺产品待办列表。
+    c: 冲刺目标承诺冲刺待办列表。
+    d: 排序属于产品待办列表管理的一部分，而不是增量的承诺。

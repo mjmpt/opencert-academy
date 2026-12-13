@@ -1,0 +1,36 @@
+id: redis-q-0055
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A cleanup script calls redis-py delete with four explicit keys. Redis returns the integer 3.
+question: What does the reply report?
+options:
+- id: a
+  text: Three of the four supplied keys were removed.
+- id: b
+  text: The command removed three fields from each key.
+- id: c
+  text: The command removed all four keys and found three more matches.
+- id: d
+  text: The command moved three keys to another logical database.
+answer:
+- a
+explanation:
+  correct: DEL returns the number of specified keys that Redis removed. An absent key contributes no removal.
+  wrong:
+    b: DEL removes whole keys. It does not count fields inside a hash.
+    c: The command does not expand patterns or report extra matches. A reply of three means three specified keys
+      were removed.
+    d: Deletion and database movement are separate operations. DEL does not move keys.
+sources:
+- url: https://redis.io/docs/latest/commands/del/
+  title: DEL command
+  checked: '2026-12-13'
+  expect:
+  - The number of keys that were removed
+status: draft

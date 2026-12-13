@@ -1,0 +1,20 @@
+id: kcn-q-0025
+exam: kcna
+lang: zh-hans
+scenario: 一次 rollout 期间，checkout Deployment 替换了它的 Pod。客户端仍在使用一个从现已不存在的 Pod 复制来的地址。
+question: 进行哪项更改可以为客户端提供稳定的集群内目标地址？
+options:
+- id: a
+  text: 将替换后的 Pod 固定到前一个 Pod 的 IP
+- id: b
+  text: 将客户端配置为调用一个 ClusterIP Service，并通过 checkout Pod 标签选择该 Service
+- id: c
+  text: 将 Pod 重启策略改为 Always
+- id: d
+  text: 手动为旧地址创建 EndpointSlice
+explanation:
+  correct: Service 提供稳定的虚拟目标地址，并在 Pod 变化时跟踪所选的后端端点。
+  wrong:
+    a: Pod IP 不是稳定的工作负载标识。
+    c: 重启策略不会在 Pod 被替换后保留其 IP。
+    d: EndpointSlice 用于表示端点数据，不应保留已过期的地址。

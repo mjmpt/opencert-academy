@@ -1,0 +1,44 @@
+id: ghf-q-0005
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team uses GitHub to host its code and discuss proposed changes. A developer asks whether the team's
+  branch and commit commands still work if the organization moves to a different hosting service.
+question: Which answer accurately distinguishes Git from GitHub?
+options:
+- id: a
+  text: Git commands require GitHub accounts, so changing hosts removes the repository history.
+- id: b
+  text: Git manages version history, while GitHub hosts Git repositories and provides collaboration tools.
+- id: c
+  text: GitHub creates commits, while Git only stores copies of files without history.
+- id: d
+  text: Git and GitHub are two names for the same hosted repository database.
+answer:
+- b
+explanation:
+  correct: Git provides version control operations and history. GitHub hosts repositories and adds platform tools
+    for collaboration.
+  wrong:
+    a: Git can be used without GitHub. Moving hosts does not inherently remove a repository's Git history.
+    c: Git creates and manages commits. GitHub hosts repositories and supplies a collaboration platform.
+    d: 'The terms describe related but different things: software for version control and a hosting platform.'
+sources:
+- url: https://docs.github.com/en/get-started/using-github
+  title: GitHub FAQ
+  checked: '2026-12-13'
+  expect:
+  - You can discuss specific projects and changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

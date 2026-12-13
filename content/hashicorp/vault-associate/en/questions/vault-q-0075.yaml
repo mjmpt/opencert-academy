@@ -1,0 +1,45 @@
+id: vault-q-0075
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5e
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A job queue records message bodies for troubleshooting. A team plans to send response-wrapping tokens
+  through it to a worker.
+question: Which handling practice protects the handoff?
+options:
+- id: a
+  text: Write the wrapper to logs because it is not the secret's plaintext.
+- id: b
+  text: Keep wrappers out of logs, restrict queue access, and require the intended worker to authenticate before
+    unwrapping.
+- id: c
+  text: Skip worker authentication because queue possession proves identity.
+- id: d
+  text: Commit wrapper tokens to source control until the worker starts.
+answer:
+- b
+explanation:
+  correct: Protect the token channel and authenticate the recipient that performs the unwrap.
+  wrong:
+    a: A wrapping token is a bearer value and can expose the wrapped response if misused.
+    c: Queue access alone should not replace Vault authentication and authorization.
+    d: Source control is not an appropriate store for a live bearer token.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/response-wrapping
+  title: Response Wrapping | Vault
+  checked: '2026-12-12'
+  expect:
+  - response wrapping
+  - wrapping token
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: ghactions-q-0015
+exam: github-actions
+lang: es
+scenario: 'Un trabajo de integración declara `container: node:22` y un servicio llamado `postgres` con PostgreSQL escuchando
+  en su puerto predeterminado del contenedor. El proceso de prueba se ejecuta dentro del contenedor del trabajo de Node.'
+question: ¿Qué punto de conexión usa correctamente la red del contenedor del trabajo?
+options:
+- id: a
+  text: localhost:5432, porque localhost siempre designa el contenedor del servicio.
+- id: b
+  text: github-hosted:5432, porque los ejecutores alojados reenvían allí todos los puertos del servicio.
+- id: c
+  text: postgres:5432, usando la etiqueta del servicio y su puerto del contenedor.
+- id: d
+  text: postgres:80, porque los puertos del servicio se traducen a HTTP.
+explanation:
+  correct: Un trabajo en contenedor y su servicio comparten una red en la que la etiqueta del servicio se resuelve en el contenedor
+    del servicio. La base de datos escucha en su puerto interno 5432.
+  wrong:
+    a: Dentro del contenedor de Node, localhost se refiere a ese contenedor, no al servicio PostgreSQL independiente.
+    b: El nombre del ejecutor alojado no es el nombre DNS del servicio disponible en la red del trabajo.
+    d: El escenario especifica que PostgreSQL escucha en 5432; no hay ninguna traducción HTTP al puerto 80.

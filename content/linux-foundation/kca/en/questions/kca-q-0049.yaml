@@ -1,0 +1,44 @@
+id: kca-q-0049
+exam: kca
+objective_ids:
+- kca-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A policy selects every Service, but the traffic-policy requirement is relevant only when spec.type is
+  NodePort. ClusterIP Services must remain unaffected.
+question: Where should the rule test the Service type before evaluating its validation body?
+options:
+- id: a
+  text: In the validation message
+- id: b
+  text: In the preconditions block
+- id: c
+  text: In the policy metadata name
+- id: d
+  text: In an exception resource for all Services
+answer:
+- b
+explanation:
+  correct: Preconditions refine selection after match and exclude, and can inspect fields such as spec.type before
+    the rule body runs.
+  wrong:
+    a: A message describes a failure; it does not select which resources run the validation.
+    c: A name labels the policy and does not participate in resource evaluation.
+    d: A broad exception would suppress the rule rather than select NodePort Services.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/preconditions/
+  title: Preconditions (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Preconditions allow for more fine-grained selection of resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

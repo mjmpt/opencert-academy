@@ -1,0 +1,20 @@
+id: ica-q-0021
+exam: istio-ica
+lang: zh-hans
+scenario: 平台工程师为内部 API 创建了一个 Kubernetes Service，并需要让发往 api.example.test 的外部 HTTPS 请求通过网格边缘访问该服务。
+question: 哪一对 Istio 资源可以配置边缘监听器，并将匹配的请求路由到该服务？
+options:
+- id: a
+  text: 为该 API 配置一个 ServiceEntry，并为公共主机名配置一个 DestinationRule。
+- id: b
+  text: 使用 Gateway 配置监听器，并使用 VirtualService 匹配主机并路由到后端。
+- id: c
+  text: 为该主机配置 PeerAuthentication，并为该服务端口配置 Sidecar 资源。
+- id: d
+  text: 为负载均衡器配置 WorkloadEntry，并为该路径配置 AuthorizationPolicy。
+explanation:
+  correct: Gateway 配置边缘监听器。VirtualService 将路由绑定到该网关，并选择 Kubernetes Service 作为目标。
+  wrong:
+    a: ServiceEntry 在 Kubernetes 服务发现之外注册服务。DestinationRule 为目标配置策略，不会创建边缘监听器或 HTTP 路由。
+    c: PeerAuthentication 控制工作负载的 mTLS 行为，而 Sidecar 配置代理范围和出站流量可见性。这两种资源组合都无法暴露此 HTTP 主机。
+    d: WorkloadEntry 表示 Kubernetes 之外的工作负载。AuthorizationPolicy 管理访问决策，不会配置公共监听器或后端路由。

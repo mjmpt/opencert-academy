@@ -1,0 +1,44 @@
+id: gcd-q-0020
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Administrators change the base image in a Cloud Workstations configuration. Several developers still have
+  running workstations created before the update.
+question: When should those workstations use the revised configuration?
+options:
+- id: a
+  text: Immediately, while existing sessions continue without interruption.
+- id: b
+  text: After developers manually copy the new image into their home directories.
+- id: c
+  text: Only after the cluster is deleted and recreated.
+- id: d
+  text: After each workstation restarts using its configuration.
+answer:
+- d
+explanation:
+  correct: Configuration updates apply to associated workstations when they restart.
+  wrong:
+    a: Existing running sessions do not switch images immediately.
+    b: The image is part of the environment configuration, not a file users copy into persistent home storage.
+    c: Deleting the cluster is not required for a configuration update to apply.
+sources:
+- url: https://docs.cloud.google.com/workstations/docs/overview
+  title: Cloud Workstations overview
+  checked: '2026-12-13'
+  expect:
+  - Configuration updates
+  - when each workstation restarts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

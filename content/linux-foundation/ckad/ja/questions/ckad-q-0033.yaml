@@ -1,0 +1,20 @@
+id: ckad-q-0033
+exam: ckad
+lang: ja
+scenario: '`kubectl top pods -n finance` は、メトリクス API を利用できないと報告します。'
+question: アプリケーションの使用状況について結論を出す前に、妥当な解釈はどれですか？
+options:
+- id: a
+  text: The metrics source is unavailable, so usage cannot be inferred from this result.
+- id: b
+  text: The namespace has exceeded its ResourceQuota.
+- id: c
+  text: All finance Pods are currently using zero CPU and memory.
+- id: d
+  text: The Pods must be restarted to refresh their metrics.
+explanation:
+  correct: メトリクス API を利用できない場合、コマンドは測定値を取得できなかったという意味です。使用量がゼロだと報告しているわけではありません。
+  wrong:
+    b: メトリクス API を利用できないというエラーだけでは、Pod の再起動は正当化されません。
+    c: このエラーから、クォータの状態は判断できません。
+    d: この結果は、個々の Pod を再起動する必要があるかどうかについて何も示していません。

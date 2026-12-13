@@ -1,0 +1,43 @@
+id: lfcs-q-0100
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-users-and-groups-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new RHEL host must resolve LDAP users and groups through SSSD.
+question: Which file contains SSSD domain and provider configuration?
+options:
+- id: a
+  text: /etc/sssd/sssd.conf
+- id: b
+  text: /etc/passwd
+- id: c
+  text: /etc/hosts.allow
+- id: d
+  text: /etc/security/limits.conf
+answer:
+- a
+explanation:
+  correct: SSSD domains and their identity provider settings are configured in `/etc/sssd/sssd.conf`.
+  wrong:
+    b: '`/etc/passwd` stores local account records; manually copying remote identities there would create duplicate
+      authority.'
+    c: This is not the SSSD domain configuration file and does not define LDAP search settings.
+    d: This file concerns resource limits and cannot configure an LDAP identity provider.
+sources:
+- url: https://sssd.io/docs/quick-start.html
+  title: SSSD or Red Hat documentation
+  checked: '2026-12-13'
+  expect:
+  - sssd.conf needs to be edited manually
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

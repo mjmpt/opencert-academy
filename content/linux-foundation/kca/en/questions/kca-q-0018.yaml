@@ -1,0 +1,51 @@
+id: kca-q-0018
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production upgrade introduces a policy API version that staging accepts. The cluster also stores policies
+  using an older version, and the change plan proposes deleting and recreating the CRDs to resolve the mismatch.
+question: What should the administrator do before changing the definitions?
+options:
+- id: a
+  text: Delete the CRDs first, because their custom resources will be recreated from controller memory.
+- id: b
+  text: Follow the matching release upgrade guidance and inventory affected resources and served versions.
+- id: c
+  text: Rewrite every policy apiVersion to the newest visible version without checking schema changes.
+- id: d
+  text: Remove the Kyverno admission webhook so the API server accepts both versions.
+answer:
+- b
+explanation:
+  correct: CRD changes can affect stored custom resources and served versions. The release-specific upgrade path
+    and inventory should guide a controlled migration.
+  wrong:
+    a: Deleting a CRD can delete the custom resources it defines. Kubernetes does not recreate policy objects from
+      controller memory.
+    c: An apiVersion edit alone does not establish compatibility of schemas or policy semantics.
+    d: Admission webhook configuration does not make an unserved API version valid and may weaken policy enforcement.
+sources:
+- url: https://kyverno.io/docs/policy-types/overview/
+  title: Policy Types Overview (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - All policy types below use
+  - Use the version selector to access reference documentation for older Kyverno releases.
+- url: https://kyverno.io/docs/installation/upgrading/
+  title: Upgrading Kyverno (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Deleting a policy CRD also deletes its stored resources.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

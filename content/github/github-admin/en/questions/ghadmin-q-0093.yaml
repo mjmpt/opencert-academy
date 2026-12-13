@@ -1,0 +1,44 @@
+id: ghadmin-q-0093
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A short-lived self-hosted runner handles release jobs and is deleted after each run. An audit needs enough
+  diagnostic evidence to investigate intermittent worker failures later.
+question: What should the administrator arrange before retiring each runner?
+options:
+- id: a
+  text: Keep the runner registered but remove its service account.
+- id: b
+  text: Forward the runner application and worker logs to protected external storage.
+- id: c
+  text: Increase the workflow log retention and assume that it includes host diagnostics.
+- id: d
+  text: Disable TLS verification so network failures cannot interrupt log upload.
+answer:
+- b
+explanation:
+  correct: Ephemeral runner diagnostics must be preserved externally if they are needed after the instance is removed.
+  wrong:
+    a: A registered runner without a working service is not useful evidence preservation and may leave stale capacity.
+    c: Workflow run logs and runner application diagnostics are distinct evidence sources; retention changes do
+      not preserve files on a deleted host.
+    d: Disabling TLS verification weakens transport security and does not provide a sound logging design.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot
+  title: Monitoring and troubleshooting self-hosted runners (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Runner application log files for ephemeral runners must be forwarded and preserved externally
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

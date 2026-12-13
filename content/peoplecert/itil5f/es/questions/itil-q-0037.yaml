@@ -1,0 +1,29 @@
+id: itil-q-0037
+exam: itil5f
+lang: es
+scenario: Se revierte una versión tras la transición porque el volumen de datos en
+  producción supera la capacidad del nuevo servicio. El equipo debe explicar la reversión
+  en términos del ciclo de vida.
+question: ¿Qué explicación es correcta?
+options:
+- id: a
+  text: La transición incluye controles de introducción, y la reversión es un resultado
+    posible de la transición cuando las condiciones reales invalidan los supuestos
+    de las pruebas
+- id: b
+  text: La reversión demuestra que el modelo del ciclo de vida ha fallado
+- id: c
+  text: Las actividades de operación provocaron la decisión de revertir
+- id: d
+  text: El soporte debería haber evitado ese volumen de datos
+explanation:
+  correct: La transición contrasta la oferta con la realidad de producción de forma
+    controlada. La reversión es un resultado legítimo de la transición cuando fallan
+    los supuestos.
+  wrong:
+    b: Aplicar correctamente un control no es un fallo del modelo. Significa que el
+      modelo funciona.
+    c: La decisión corresponde a la gobernanza de la transición, antes de que comience
+      la operación estable.
+    d: El soporte ayuda a los consumidores después de la introducción. El diseño para
+      ese volumen y la preparación corresponden a etapas anteriores.

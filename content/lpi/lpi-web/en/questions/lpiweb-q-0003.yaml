@@ -1,0 +1,37 @@
+id: lpiweb-q-0003
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application bug report says postal codes beginning with zero lose that zero after a form submission.
+  The developer reproduces it with the synthetic value "01234".
+question: Which debugging step best targets the likely data handling problem?
+options:
+- id: a
+  text: Replace the submitted value with a longer postal code and close the report.
+- id: b
+  text: Disable the test suite until the form is deployed again.
+- id: c
+  text: Change the page background so the missing character is easier to notice.
+- id: d
+  text: Trace where the value is converted and verify it remains a string through formatting.
+answer:
+- d
+explanation:
+  correct: An identifier whose leading zeros matter should be traced through parsing and display without accidental
+    numeric conversion.
+  wrong:
+    a: A different value does not test the reproduced failure and closing the report would leave the defect unresolved.
+    b: Disabling tests removes evidence and does not identify the conversion.
+    c: Styling does not correct a value transformation.
+sources:
+- url: https://docs.python.org/3/tutorial/
+  title: The Python Tutorial
+  checked: '2026-12-13'
+  expect:
+  - Text
+status: draft

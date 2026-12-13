@@ -1,0 +1,44 @@
+id: cnpa-q-0041
+exam: cnpa
+objective_ids:
+- cnpa-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A contributor opens a pull request from a fork. The test job runs code from that branch, while a separate
+  release job publishes production images.
+question: Which change best reduces the chance that pull request code can publish with production authority?
+options:
+- id: a
+  text: Give the test job the production secret but mask it in logs.
+- id: b
+  text: Run the release job for every pull request so permissions are consistent.
+- id: c
+  text: Keep production credentials out of pull request jobs and grant them only to a protected release job.
+- id: d
+  text: Store the production credential in the repository so every runner can retrieve it.
+answer:
+- c
+explanation:
+  correct: Separate untrusted validation from the protected job that needs deployment authority. Masking does not
+    prevent code with access from using a credential.
+  wrong:
+    a: A secret available to the job can be used by executing code even if output is masked.
+    b: Running release work for every proposed change expands exposure.
+    d: Committing a credential exposes it to source readers and history.
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - minimum required permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

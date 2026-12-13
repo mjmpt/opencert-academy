@@ -1,0 +1,47 @@
+id: kcn-q-0016
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Pod is Pending. Its required label exists on one node, but that node lacks enough requested memory.
+question: What should the on-call operator inspect first?
+options:
+- id: a
+  text: Remove all affinity and taints from the cluster
+- id: b
+  text: Change the container image pull policy to Always
+- id: c
+  text: Inspect Pod events, node labels, and requested versus allocatable memory
+- id: d
+  text: Add a toleration for every node taint without reviewing them
+answer:
+- c
+explanation:
+  correct: Events and capacity evidence test both constraints implicated by the scenario.
+  wrong:
+    a: Removing every safeguard is not a diagnosis and can allow unsafe placement.
+    b: Image pulling follows node assignment and cannot solve memory fit.
+    d: Broad tolerations do not create memory capacity and may admit unsuitable placement.
+sources:
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+  title: Kubernetes Scheduler
+  checked: '2026-12-12'
+  expect:
+  - kube-scheduler
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+  title: Assigning Pods to Nodes
+  checked: '2026-12-12'
+  expect:
+  - node affinity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

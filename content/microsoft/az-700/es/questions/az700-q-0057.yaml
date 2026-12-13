@@ -1,0 +1,27 @@
+id: az700-q-0057
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Una revisión de diseño solicita las dos descripciones correctas de Azure
+  Firewall Manager y Azure Firewall.
+question: Seleccione dos afirmaciones.
+options:
+- id: a
+  text: Firewall Manager provides central security policy and route management
+- id: b
+  text: Azure Firewall evaluates traffic against configured rules
+- id: c
+  text: Firewall Manager is the stateful packet inspection engine
+- id: d
+  text: A firewall policy automatically changes every route in a VNet
+explanation:
+  correct: Firewall Manager proporciona administración central de directivas de seguridad
+    y rutas. Azure Firewall es el servicio de inspección que evalúa los flujos.
+  wrong:
+    c: Esta es la función de administración documentada de Firewall Manager.
+    d: Azure Firewall realiza la inspección del tráfico y la evaluación de reglas.

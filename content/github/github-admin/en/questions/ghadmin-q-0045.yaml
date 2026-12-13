@@ -1,0 +1,44 @@
+id: ghadmin-q-0045
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company operates Enterprise Cloud and Enterprise Server. The same engineers use both. Finance wants
+  to avoid counting the same person twice across deployments.
+question: What should the administrator verify?
+options:
+- id: a
+  text: That each Server instance has a different organization name
+- id: b
+  text: That all repositories are transferred to GitHub.com
+- id: c
+  text: That every engineer has two separate personal accounts
+- id: d
+  text: That Cloud and Server license usage is synchronized
+answer:
+- d
+explanation:
+  correct: GitHub documents synchronizing usage between Server and Cloud to ensure unique users are not counted
+    more than once across deployments.
+  wrong:
+    a: Organization names do not synchronize unique-user license use.
+    b: Moving all repositories is unnecessary to use the documented cross-deployment synchronization.
+    c: Separate accounts would not solve unique-user reconciliation and could complicate identity management.
+sources:
+- url: https://docs.github.com/en/billing/concepts/enterprise-billing/billing-for-enterprises
+  title: Billing for GitHub Enterprise
+  checked: '2026-12-13'
+  expect:
+  - you synchronize license usage between your GitHub Enterprise Server and GitHub Enterprise Cloud environments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

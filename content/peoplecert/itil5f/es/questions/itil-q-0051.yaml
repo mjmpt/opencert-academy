@@ -1,0 +1,20 @@
+id: itil-q-0051
+exam: itil5f
+lang: es
+scenario: Una herramienta de monitorización informa de que un disco se está llenando en un servidor. Una hora después, los usuarios no pueden iniciar sesión y se abre un ticket. Un tercer elemento relaciona el fallo de inicio de sesión con una actualización defectuosa de la semana pasada.
+question: ¿Qué secuencia nombra correctamente los tres elementos?
+options:
+- id: a
+  text: Problem, incident, event
+- id: b
+  text: Change, release, test
+- id: c
+  text: Event, incident, problem
+- id: d
+  text: Incident, event, known error
+explanation:
+  correct: La señal del disco es un event. La imposibilidad de los usuarios para iniciar sesión es un incident. La causa subyacente, la actualización defectuosa, es el problem que se está investigando.
+  wrong:
+    a: Desde la perspectiva del usuario, la secuencia comienza con la señal observada, continúa con el impacto y termina con la investigación de la causa.
+    b: No se describe ninguna actividad de change ni de release.
+    d: Un known error se registra después del análisis del problem. El escenario aún no ha llegado a ese punto.

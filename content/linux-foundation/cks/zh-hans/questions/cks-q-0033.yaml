@@ -1,0 +1,20 @@
+id: cks-q-0033
+exam: cks
+lang: zh-hans
+scenario: 在一次访问审查中，工程师发现某个工作负载使用命名空间的默认服务账户。它的 RoleBinding 授予该账户读取 ConfigMap 的权限，但另一个 ClusterRoleBinding 也指定了同一个服务账户。
+question: 在断定该工作负载只有命名空间级读取权限之前，工程师应检查什么？
+options:
+- id: a
+  text: Deployment 副本数量和节点的 Linux 发行版版本。
+- id: b
+  text: ClusterRole 的有效权限，以及适用于该服务账户的每个绑定。
+- id: c
+  text: ConfigMap 数据是否已加密，因为加密会覆盖其他 RBAC 绑定。
+- id: d
+  text: 服务账户名称是否包含 default 一词，因为默认账户不能获得集群权限。
+explanation:
+  correct: RBAC 授权是累加的。单独的 ClusterRoleBinding 可能会授予额外的集群范围权限，因此应检查其引用的 ClusterRole 和所有适用的绑定。
+  wrong:
+    a: 副本数量和节点发行版不会决定服务账户的 API 授权。
+    c: 静态数据加密不会覆盖 RBAC 授权，也不会移除绑定所授予的权限。
+    d: 默认服务账户可以作为主体列在 RoleBinding 或 ClusterRoleBinding 中。其名称不会阻止权限授予。

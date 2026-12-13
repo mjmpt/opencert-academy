@@ -1,0 +1,44 @@
+id: cba-q-0016
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Backstage repository completes Yarn installation, but its next validation step reports TypeScript errors
+  in a plugin changed by the pull request.
+question: What conclusion should the reviewer draw from the successful installation?
+options:
+- id: a
+  text: The dependency installation succeeded, and compilation still needs separate investigation.
+- id: b
+  text: The type errors can be ignored because Yarn owns source validation.
+- id: c
+  text: The plugin is compatible because all declared packages were downloaded.
+- id: d
+  text: The lockfile must be deleted so TypeScript can resolve the source files.
+answer:
+- a
+explanation:
+  correct: Installing dependencies and compiling TypeScript are separate steps. Successful installation does not
+    establish that the changed source compiles.
+  wrong:
+    b: Yarn installs dependencies. TypeScript validation is a separate project command and its errors require review.
+    c: Downloading packages does not prove that the plugin source is compatible with the app's types or APIs.
+    d: A lockfile records package resolutions; deleting it is not a remedy for source-level type errors.
+sources:
+- url: https://backstage.io/docs/getting-started/
+  title: Standalone Installation (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - executing yarn tsc
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

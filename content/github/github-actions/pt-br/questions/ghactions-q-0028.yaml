@@ -1,0 +1,23 @@
+id: ghactions-q-0028
+exam: github-actions
+lang: pt-br
+scenario: Uma compilação baixa as mesmas dependências npm em execuções repetidas. O job pode restaurá-las do armazenamento
+  ou baixá-las novamente.
+question: Qual opção de armazenamento é adequada?
+options:
+- id: a
+  text: Grave os arquivos na imagem do runner porque os runners hospedados mantêm as alterações feitas nos jobs.
+- id: b
+  text: Envie o diretório como um artefato e exija que todas as execuções futuras o reutilizem.
+- id: c
+  text: Armazene o diretório em um segredo do repositório para que persista entre as execuções.
+- id: d
+  text: Armazene em cache o diretório de downloads do gerenciador de pacotes usando uma chave que reflita o arquivo
+    de lock.
+explanation:
+  correct: Os caches de dependências servem para reutilizar downloads de pacotes, enquanto a compilação continua
+    podendo se recuperar quando não há correspondência no cache.
+  wrong:
+    a: Os jobs em runners hospedados começam com imagens limpas, então as alterações locais ao job não persistem.
+    b: Os artefatos preservam as saídas de uma execução e não são o mecanismo reutilizável para dependências.
+    c: Os segredos armazenam valores confidenciais, não diretórios grandes de dependências.

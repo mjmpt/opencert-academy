@@ -1,0 +1,20 @@
+id: ghf-q-0058
+exam: github-foundations
+lang: ko
+scenario: 팀은 새로 만드는 모든 클라우드 개발 환경에 프로젝트 런타임과 합의된 도구를 포함하기를 원합니다.
+question: 저장소 관리자는 무엇을 추가해야 합니까?
+options:
+- id: a
+  text: 개인 dotfiles 저장소만
+- id: b
+  text: 저장소 dev container 구성
+- id: c
+  text: GitHub Pages 워크플로
+- id: d
+  text: 풀 리퀘스트 템플릿
+explanation:
+  correct: 저장소 dev container 구성은 프로젝트 요구 사항에 맞게 Codespaces 환경을 조정합니다.
+  wrong:
+    a: dotfiles는 사용자 환경을 개인화하는 것이며 공유 프로젝트 구성은 아닙니다.
+    c: Pages 워크플로는 사이트를 게시하며 개발 환경을 정의하지 않습니다.
+    d: 풀 리퀘스트 템플릿은 협업 문구의 형식을 정리하며 개발 컨테이너를 설정하지 않습니다.

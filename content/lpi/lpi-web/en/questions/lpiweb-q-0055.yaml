@@ -1,0 +1,42 @@
+id: lpiweb-q-0055
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-035.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A repair shop has a stylesheet in its public directory and wants Express to return it to browser requests.
+question: Which application setup serves files from that directory as static assets?
+options:
+- id: a
+  text: Add a POST route that sends the directory path as plain text.
+- id: b
+  text: Register express.urlencoded with the public directory as its root.
+- id: c
+  text: Call res.render with the stylesheet filename as the view name.
+- id: d
+  text: Register express.static with the public directory as its root.
+answer:
+- d
+explanation:
+  correct: express.static is built-in middleware for serving assets from a root directory.
+  wrong:
+    a: A POST handler returning a path string does not expose the file contents as a static resource.
+    b: express.urlencoded parses submitted form bodies. It does not serve files.
+    c: res.render invokes a template engine to produce a view, not to return a CSS file as a static asset.
+sources:
+- url: https://expressjs.com/en/starter/static-files/
+  title: Serving static files in Express
+  checked: '2026-12-13'
+  expect:
+  - express.static
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

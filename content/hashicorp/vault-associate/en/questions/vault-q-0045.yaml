@@ -1,0 +1,45 @@
+id: vault-q-0045
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A maintenance job can take 90 minutes, but its token has a 30-minute effective TTL and is not
+  renewable.
+question: What should the team arrange before starting?
+options:
+- id: a
+  text: Use the accessor as a replacement after 30 minutes.
+- id: b
+  text: Disable authorization checks during the maintenance window.
+- id: c
+  text: Provide a reauthentication path or issue a suitable credential before the effective TTL expires.
+- id: d
+  text: Request a larger TTL and assume Vault must honor it.
+answer:
+- c
+explanation:
+  correct: The job needs a valid reauthentication path or a suitably configured renewable credential before
+    the 30-minute TTL ends.
+  wrong:
+    a: An accessor is not an authentication credential and cannot replace an expired token.
+    b: Disabling authorization removes a security control and does not solve token expiry.
+    d: Vault may cap or adjust a requested TTL, so the team must use an actually issued suitable credential.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/lookup
+  title: token lookup command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault token lookup
+  - accessor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

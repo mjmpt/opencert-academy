@@ -1,0 +1,23 @@
+id: ghf-q-0030
+exam: github-foundations
+lang: es
+scenario: Una persona responsable de mantenimiento tiene un paquete de diagnóstico de 32 MiB que debe confirmar
+  en un repositorio. La carga desde el navegador lo rechaza. El equipo confirma que la política del repositorio
+  permite el artefacto.
+question: ¿Qué método documentado corresponde al tamaño del archivo?
+options:
+- id: a
+  text: Dividir el archivo en varias cargas desde el navegador y unirlas después de confirmarlas.
+- id: b
+  text: Cambiar su extensión a .txt y volver a intentar cargarlo desde el navegador.
+- id: c
+  text: Usar la línea de comandos de Git para un archivo de menos de 100 MiB, o Git LFS si supera ese límite.
+- id: d
+  text: Crear un repositorio nuevo para cada parte del paquete.
+explanation:
+  correct: El límite del navegador es de 25 MiB por archivo. La línea de comandos de Git admite hasta 100 MiB por
+    archivo y se usa Git LFS para archivos más grandes.
+  wrong:
+    a: Dividir un artefacto crea riesgos evitables para su integridad y gestión.
+    b: Cambiar la extensión del nombre de archivo no reduce los bytes ni hace que la carga sea adecuada.
+    d: Varios repositorios dificultan el seguimiento de un solo artefacto y no resuelven el límite de tamaño.

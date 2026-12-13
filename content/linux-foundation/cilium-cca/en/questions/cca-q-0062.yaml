@@ -1,0 +1,44 @@
+id: cca-q-0062
+exam: cilium-cca
+objective_ids:
+- cilium-cca-ebpf-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security agent relies on host-namespace netfilter rules to inspect Pod traffic. An administrator proposes
+  enabling Cilium eBPF host-routing after a benchmark, but has not checked how packets reach that agent.
+question: What is the most important compatibility concern to investigate first?
+options:
+- id: a
+  text: Whether Kubernetes labels will be replaced by DNS names
+- id: b
+  text: Whether eBPF changes the cluster's Pod CIDR automatically
+- id: c
+  text: Whether host-routing bypasses netfilter hooks used by the agent
+- id: d
+  text: Whether Hubble requires the agent to run inside each application container
+answer:
+- c
+explanation:
+  correct: Cilium documents that eBPF host-routing can bypass host-namespace netfilter tables, which can affect
+    components that depend on those hooks.
+  wrong:
+    a: Host-routing does not replace Kubernetes labels with DNS names.
+    b: Enabling host-routing does not automatically change the Pod CIDR.
+    d: Hubble is integrated with Cilium; it does not require an agent inside every application container.
+sources:
+- url: https://docs.cilium.io/en/stable/operations/performance/tuning/
+  title: Tuning Guide (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - packets no longer hit the netfilter tables in the host namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

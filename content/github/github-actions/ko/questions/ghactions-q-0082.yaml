@@ -1,0 +1,20 @@
+id: ghactions-q-0082
+exam: github-actions
+lang: ko
+scenario: 공급업체 방화벽에서 하나의 안정적인 공용 출발지 범위에서 오는 배포 요청을 허용해야 합니다.
+question: 지원되는 Linux 대형 러너를 사용할 수 있을 때 어떤 설계가 적합합니까?
+options:
+- id: a
+  text: REST 메타데이터의 Actions 키 아래에 반환된 모든 범위 허용
+- id: b
+  text: Azure VNET 삽입을 사용하고 동적 주소를 고정 주소로 간주
+- id: c
+  text: 대형 러너 풀에 고정 IP 범위를 할당하고 공급업체에서 허용
+- id: d
+  text: ubuntu-latest를 사용하고 작업 로그에서 주소 확인
+explanation:
+  correct: 정답입니다. 지원되는 대형 러너 풀에는 방화벽 규칙에 사용할 고정 범위를 지정할 수 있습니다.
+  wrong:
+    a: 메타데이터의 범위는 여러 사용자가 공유하며 범위가 넓습니다.
+    b: 이 모드에서 Azure VNET 러너 주소는 동적입니다.
+    d: 표준 호스팅 작업은 저장소별로 안정적인 공용 주소를 제공하지 않습니다.

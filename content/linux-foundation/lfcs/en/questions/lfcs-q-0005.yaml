@@ -1,0 +1,45 @@
+id: lfcs-q-0005
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A systemd unit uses Type=exec, but the service binary path was changed during a deployment. Operators
+  need the start operation to report an invocation failure rather than treating a fork alone as readiness.
+question: Which behavior should they expect from this service type?
+options:
+- id: a
+  text: The manager considers startup successful after the service binary is executed.
+- id: b
+  text: The manager marks the service ready as soon as the unit file is read.
+- id: c
+  text: The manager waits until every client request has completed successfully.
+- id: d
+  text: The manager waits for the process to fork and its original parent to exit.
+answer:
+- a
+explanation:
+  correct: Type=exec delays the successful start point until execution of the configured service binary succeeds,
+    so a missing executable is reported.
+  wrong:
+    b: Reading a unit definition is not the startup milestone described for Type=exec.
+    c: systemd service startup does not ordinarily wait for all application client work to finish; that is a separate
+      health or workload check.
+    d: That startup model describes Type=forking, not Type=exec.
+sources:
+- url: https://freedesktop.org/software/systemd/man/latest/systemd.service.html
+  title: systemd.service
+  checked: '2026-12-13'
+  expect:
+  - the service manager will consider the unit started immediately after the main service binary has been executed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

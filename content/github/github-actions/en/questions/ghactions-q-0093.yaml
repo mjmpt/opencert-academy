@@ -1,0 +1,53 @@
+id: ghactions-q-0093
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company adds a production token as an environment secret and configures required reviewers for its production
+  environment. A workflow deploys a preview from pull requests and publishes production releases from the default
+  branch. The preview job does not declare an environment.
+question: Which change best preserves the intended credential boundary?
+options:
+- id: a
+  text: Move the token to an organization secret visible to all repositories so both jobs can use one name.
+- id: b
+  text: Declare the production environment on both jobs, then rely on reviewers to distinguish the preview deployment.
+- id: c
+  text: Copy the token into a repository variable because the preview workflow does not use a production environment.
+- id: d
+  text: Keep the secret in the production environment and declare that environment only on the production job.
+answer:
+- d
+explanation:
+  correct: Environment secrets are associated with the named environment. Only the production job should target
+    that protected environment and receive its deployment secret.
+  wrong:
+    a: Organization scope increases the credential's potential reach and removes the clear environment boundary
+      described in the deployment design.
+    b: Adding the preview job to production would subject it to that environment and potentially expose the production
+      secret to preview code.
+    c: Variables are not a safe place for credentials, and moving the token to repository scope broadens which workflows
+      can access it.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - environment secrets
+- url: https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment
+  title: Using environments for deployment
+  checked: '2026-12-13'
+  expect:
+  - deployment protection rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

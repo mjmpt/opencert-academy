@@ -1,0 +1,20 @@
+id: dbde-q-0088
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 파이프라인에서 Databricks가 찾고 관리해야 하는 새 Delta 테이블을 생성합니다.
+question: 요구 사항에 맞는 테이블 유형은 무엇인가요?
+options:
+- id: a
+  text: 명시적으로 선택한 경로를 사용하는 외부 테이블이며 파일 수명 주기는 버킷 팀에 위임합니다.
+- id: b
+  text: 의도한 카탈로그와 스키마에 생성하는 Unity Catalog 관리형 테이블입니다.
+- id: c
+  text: 다른 카탈로그에서 등록한 외부 시스템 테이블이며, 이 경우 Databricks가 데이터 파일을 제어합니다.
+- id: d
+  text: Unity Catalog 객체 없이 클라우드 경로로만 등록한 테이블입니다.
+explanation:
+  correct: 관리형 테이블은 Unity Catalog 관리 스토리지와 수명 주기를 사용하며, 데이터는 고객의 클라우드 계정에 유지됩니다.
+  wrong:
+    a: 외부 테이블은 위치와 파일 수명 주기에 대한 책임을 조직에 남겨 둡니다.
+    c: 외부 시스템의 파일은 외부 테이블을 생성해도 관리형 테이블이 되지 않습니다.
+    d: 경로만 사용한 액세스는 요청된 관리형 Unity Catalog 객체를 제공하지 않습니다.

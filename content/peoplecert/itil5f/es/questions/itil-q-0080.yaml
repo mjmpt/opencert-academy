@@ -1,0 +1,29 @@
+id: itil-q-0080
+exam: itil5f
+lang: es
+scenario: El caso de beneficios preveía un ahorro del 30 por ciento en el tiempo de
+  gestión. No se registró ningún valor de referencia al inicio del proyecto, por lo
+  que la revisión posterior no puede comprobar la afirmación.
+question: ¿Qué aprendizaje del ciclo de vida debe registrarse?
+options:
+- id: a
+  text: Los proyectos deben registrar al inicio los valores de referencia de los resultados
+    del servicio, para que la operación de ITIL y la mejora continua puedan demostrar
+    los beneficios tras la transferencia
+- id: b
+  text: Los beneficios se presuponen, nunca se miden
+- id: c
+  text: Los valores de referencia corresponden únicamente a las auditorías financieras
+- id: d
+  text: El cierre de PRINCE2 sustituye la revisión de beneficios
+explanation:
+  correct: Para demostrar los beneficios se necesita un valor de referencia anterior,
+    cuya continuidad se mantenga bajo la responsabilidad de operaciones del servicio.
+    Sin él, las opiniones al cierre no pueden convertirse en evidencias.
+  wrong:
+    b: Dar por supuestos los beneficios permite que sobrevivan los casos débiles.
+      La medición es la corrección.
+    c: Los valores de referencia son evidencias de resultados para tomar decisiones
+      continuas sobre el servicio, no simples documentos de auditoría.
+    d: El cierre transfiere la responsabilidad. La revisión posterior comprueba el
+      caso de negocio.

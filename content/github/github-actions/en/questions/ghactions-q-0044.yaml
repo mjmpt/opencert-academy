@@ -1,0 +1,43 @@
+id: ghactions-q-0044
+exam: github-actions
+objective_ids:
+- gha-consume-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A six-configuration matrix excludes `os: windows-latest` together with `runtime: 20`. The other axis
+  values are Ubuntu and runtimes 20, 22, and 24.'
+question: How many base matrix jobs remain after this exclusion?
+options:
+- id: a
+  text: Four, because both Windows combinations with newer runtimes are removed.
+- id: b
+  text: Five, because only the Windows 20 pair is removed.
+- id: c
+  text: Three, because excluding Windows removes that entire axis value.
+- id: d
+  text: Two, because both values named in the entry are removed entirely.
+answer:
+- b
+explanation:
+  correct: The base product has six pairs and the entry matches exactly one pair, leaving five configurations.
+  wrong:
+    a: The exclusion removes only Windows with runtime 20, so the two newer Windows combinations still run.
+    c: The exclusion specifies both an operating system and a runtime, so it does not remove every Windows configuration.
+    d: Matrix exclusion removes matching combinations rather than deleting the named axis values globally.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+  title: Running variations of jobs in a workflow
+  checked: '2026-12-13'
+  expect:
+  - To remove specific configurations defined in the matrix
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

@@ -1,0 +1,21 @@
+id: awsdop-q-0071
+exam: aws-devops-pro
+lang: ja
+scenario: サービスでは、1分あたりの許容可能なエラー数の上限が明確に定められています。運用担当者は、測定された件数がその境界を超えたときに通知を受け取りたいと考えています。
+question: 何を設定すべきですか？
+options:
+- id: a
+  text: 1分に等しい CloudWatch Logs の保持期間
+- id: b
+  text: アプリケーションエラーごとの CloudTrail 検索
+- id: c
+  text: リクエスト数を評価する AWS Config ルール
+- id: d
+  text: エラーメトリクスに関連付け、適切なしきい値を設定した CloudWatch アラーム
+explanation:
+  correct: CloudWatch アラームは、ユーザー定義のしきい値に照らしてメトリクスを継続的に評価し、しきい値超過時に通知できます。ログ保持は保存済みログの保持期間を制御し、CloudTrail は AWS API アクティビティを記録し、Config
+    はアプリケーションのエラー数ではなくリソース設定を評価します。
+  wrong:
+    a: ログ保持が制御するのは保存期間であり、エラー数のメトリクスが運用上のしきい値を超えたかどうかではありません。
+    b: CloudTrail が記録するのは AWS API アクティビティであり、個々のアプリケーションエラー数ではありません。
+    c: AWS Config が評価するのはリソース設定であり、リクエスト数のメトリクスではありません。

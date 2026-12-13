@@ -1,0 +1,43 @@
+id: vault-q-0089
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-6b
+lang: en
+difficulty_target: medium
+type: single
+scenario: A compliance change will raise a Transit key's minimum decryption version. Some archived records may still
+  use earlier key versions.
+question: What must the team establish before enforcing the new minimum?
+options:
+- id: a
+  text: That records using older versions have been migrated or no longer need decryption.
+- id: b
+  text: That every application has a separate KV mount.
+- id: c
+  text: That the Transit key has never been rotated.
+- id: d
+  text: That every ciphertext record has been copied into Vault storage.
+answer:
+- a
+explanation:
+  correct: A higher minimum can prevent decryption of older versions, so identify and resolve dependencies first.
+  wrong:
+    b: KV mount layout does not determine whether old Transit ciphertext remains needed.
+    c: Prior rotation is not itself a blocker; the relevant question is whether older ciphertext must remain decryptable.
+    d: Transit does not require ciphertext to be stored in Vault; the application may retain it externally.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/transit
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - by disallowing decryption of old versions of keys
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

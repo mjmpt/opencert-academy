@@ -1,0 +1,22 @@
+id: az700-q-0041
+exam: az-700
+lang: de
+scenario: Ein Einzelhändler muss Anfragen an `/catalog/*` an einen Speicherursprung weiterleiten, während `/api/*`
+  weiterhin an den Anwendungsursprung geht. Der öffentliche Hostname muss gleich bleiben.
+question: Welche Front Door-Konfiguration sollte der Ingenieur verwenden?
+options:
+- id: a
+  text: Einen zweiten Front Door-Endpunkt erstellen und Benutzer bitten, ihn für Katalogdateien aufzurufen
+- id: b
+  text: Den DNS-Eintrag ändern, damit Kataloganfragen zum Speicherkonto aufgelöst werden
+- id: c
+  text: Eine Route für das Katalogpfadmuster erstellen und sie der Speicherursprungsgruppe zuordnen
+- id: d
+  text: Den Hostheader des Anwendungsursprungs auf den Hostnamen des Speicherkontos setzen
+explanation:
+  correct: Die Routenkonfiguration von Front Door akzeptiert URL-Pfadpattern und bindet Domänen an Ursprungsgruppen.
+  wrong:
+    a: Ein zweiter Endpunkt würde einen anderen Einstiegspunkt erfordern und ermöglicht keine Pfadauswahl auf dem
+      vorhandenen Hostnamen.
+    b: DNS löst Hostnamen auf, nicht URL-Pfade. Daher kann DNS diese beiden Pfade nicht unabhängig voneinander weiterleiten.
+    d: Der Hostheader bezeichnet den Backend-Host der Anfrage und setzt keine Routenauswahl um.

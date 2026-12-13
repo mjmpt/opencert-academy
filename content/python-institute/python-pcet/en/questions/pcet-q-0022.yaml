@@ -1,0 +1,45 @@
+id: pcet-q-0022
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A branch office reports that the nightly membership import sent a renewal notice to a suspended member.
+  The requirement states only active members may receive notices, but no test currently covers suspended status.
+question: What should the test analyst do first to turn this report into a test condition?
+options:
+- id: a
+  text: Mark the incident resolved because the import process completed successfully.
+- id: b
+  text: Define the suspended-member condition and its expected observable outcome.
+- id: c
+  text: Add a check that every input record produces a notice.
+- id: d
+  text: Rewrite the test runner before deciding what behavior is required.
+answer:
+- b
+explanation:
+  correct: A test condition states the behavior to examine. Here, the analyst should make the suspended status and
+    expected suppression explicit before designing a case.
+  wrong:
+    a: Successful process completion does not show that the business rule was followed; the reported notice is evidence
+      of a behavior mismatch.
+    c: Sending a notice for every record conflicts with the stated restriction and would preserve the defect.
+    d: The runner executes checks, but it does not determine the requirement or expected result.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

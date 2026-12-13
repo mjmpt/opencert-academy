@@ -1,0 +1,43 @@
+id: pcet-q-0036
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A test for a priority classifier fails intermittently because it calls the live ticket API, which is sometimes
+  unavailable. The change under review only concerns the classifier's decision for given input fields.
+question: What should the team change to make this behavior test repeatable and isolated?
+options:
+- id: a
+  text: Increase the delay before each call so the live API is more likely to respond.
+- id: b
+  text: Replace the external API dependency with a controlled test double for the classifier test.
+- id: c
+  text: Catch every exception in the test and report success when the API is down.
+- id: d
+  text: Remove assertions and keep the API call as evidence that the test executed.
+answer:
+- b
+explanation:
+  correct: A controlled test double isolates the decision logic from network availability and makes inputs repeatable.
+  wrong:
+    a: A longer delay does not remove external availability as a source of flaky results.
+    c: Treating dependency failures as success hides whether the classifier meets its contract.
+    d: Removing assertions leaves no check that observed behavior matches the requirement.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test fixture represents the preparation needed to perform one or more tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

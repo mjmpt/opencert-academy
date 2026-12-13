@@ -1,0 +1,26 @@
+id: ghf-q-0025
+exam: github-foundations
+lang: pt-br
+scenario: Um departamento quer que cada novo repositório de serviço comece com as mesmas pastas e orientações, enquanto
+  cada serviço se desenvolve de forma independente.
+question: Qual configuração atende ao requisito?
+options:
+- id: a
+  text: Crie um fork do primeiro serviço e mantenha todos os projetos vinculados ao repositório upstream dele
+- id: b
+  text: Crie uma branch por serviço em um único repositório
+- id: c
+  text: Marque um repositório inicial como modelo e gere novos repositórios a partir dele
+- id: d
+  text: Importe o repositório inicial repetidamente e inicialize arquivos duplicados
+explanation:
+  correct: Um repositório modelo permite que usuários autorizados gerem um repositório com a estrutura de diretórios
+    e os arquivos iniciais. Os repositórios gerados têm históricos independentes. Forks são usados para contribuir
+    com um repositório upstream relacionado; branches mantêm o trabalho em um único repositório; inicializar arquivos
+    duplicados pode gerar conflitos com o histórico importado.
+  wrong:
+    a: Forks mantêm uma relação com um repositório upstream para contribuições; o requisito é ter repositórios independentes
+      com uma estrutura inicial reutilizável.
+    b: Branches separam o trabalho dentro de um repositório e não criam repositórios independentes para cada serviço.
+    d: Importações repetidas não fazem parte do fluxo de trabalho com modelos, e inicializar arquivos duplicados
+      pode gerar conflitos com o histórico existente.

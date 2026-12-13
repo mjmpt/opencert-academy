@@ -1,0 +1,20 @@
+id: ghactions-q-0021
+exam: github-actions
+lang: ja
+scenario: 失敗後、プルリクエストのワークフローを再実行します。インシデント記録では、同じワークフロー実行 ID を維持しながら、この試行を初回の試行と区別する必要があります。
+question: この2つの事実を表すコンテキストプロパティの組み合わせはどれですか？
+options:
+- id: a
+  text: 試行には github.run_id、安定した実行 ID には github.sha
+- id: b
+  text: 安定したワークフロー実行には github.run_id、再実行の試行には github.run_attempt
+- id: c
+  text: 試行には github.sha、安定した実行 ID には github.run_attempt
+- id: d
+  text: 試行には github.run_number、安定した実行 ID には github.ref
+explanation:
+  correct: run_id はそのワークフロー実行の識別子であり続け、再実行の試行ごとに run_attempt が増加します。
+  wrong:
+    a: github.sha はコミットを識別し、再実行の回数は数えません。
+    c: github.sha は試行回数のカウンターではなく、run_attempt は安定した実行 ID ではありません。
+    d: run_number はワークフローの実行回数を数え、ref はブランチまたはタグを識別します。

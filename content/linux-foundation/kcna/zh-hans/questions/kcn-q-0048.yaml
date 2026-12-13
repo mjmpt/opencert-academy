@@ -1,0 +1,20 @@
+id: kcn-q-0048
+exam: kcna
+lang: zh-hans
+scenario: 构建流水线已测试镜像标签 `checkout:release-18`。之后的推送可能会移动该标签，而运维团队需要记录已部署内容的确切身份。哪种引用最能提供这一身份？
+question: 发布记录应保留哪种引用？
+options:
+- id: a
+  text: 构建所用的源分支名称
+- id: b
+  text: Kubernetes Deployment 名称
+- id: c
+  text: 发布期间创建的 Pod 名称
+- id: d
+  text: 注册表记录的镜像摘要
+explanation:
+  correct: 摘要通过内容地址标识镜像内容，因此相较于可能移动的标签，它能更精确地记录制品。
+  wrong:
+    a: 分支可能继续前进，无法标识已构建的字节内容。
+    b: Deployment 名称标识工作负载，而不是镜像内容。
+    c: Pod 名称标识运行时实例，并会在 Pod 被替换时改变。

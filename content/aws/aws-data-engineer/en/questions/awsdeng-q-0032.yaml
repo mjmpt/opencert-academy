@@ -1,0 +1,46 @@
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+type: single
+origin: ai-draft
+lang: en
+status: draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+id: awsdeng-q-0032
+objective_ids:
+- awsdeng-store-3
+difficulty_target: medium
+scenario: A ticketing service has a GSI keyed by the value OPEN for every active ticket. A launch creates a sharp
+  increase in writes, and the team is reviewing its data model.
+question: Which redesign best addresses the partition-key concern while keeping tickets queryable by status?
+options:
+- id: a
+  text: Choose a higher-cardinality key strategy, such as a status value combined with a deliberate shard, and query
+    the relevant shards.
+- id: b
+  text: Use each ticket's creation timestamp as the only partition key and scan for status.
+- id: c
+  text: Keep OPEN as the sole GSI partition key and increase the table's item attributes.
+- id: d
+  text: Move the status attribute into the sort key of the base table without checking other reads.
+answer:
+- a
+explanation:
+  correct: A high-cardinality and distributed key can reduce concentration on one hot value; the application must
+    query and combine the shard results deliberately.
+  wrong:
+    b: A timestamp key does not directly serve the status lookup and scanning by status is broad.
+    c: Adding attributes does not change the low-cardinality partition key or its concentration.
+    d: Changing a base-table sort key may break existing access patterns and does not by itself ensure a suitable
+      alternate query path.
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling.html
+  title: Data modeling for DynamoDB tables
+  checked: '2026-12-13'
+  expect:
+  - choose a high cardinality and horizontally scalable attribute as a partition key

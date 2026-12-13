@@ -1,0 +1,20 @@
+id: awsdeng-q-0085
+exam: aws-data-engineer
+lang: ja
+scenario: 結合の変更後にレポートクエリが遅くなったため、エンジニアは計画された処理を確認したいと考えています。
+question: どのエディタ機能を有効にすべきですか？
+options:
+- id: a
+  text: Limit 100
+- id: b
+  text: 共有接続モード
+- id: c
+  text: Explain、必要に応じてExplainグラフも使用
+- id: d
+  text: クエリのエクスポート
+explanation:
+  correct: Explainを有効にすると、Query Editor v2でクエリプランを表示できます。
+  wrong:
+    a: 結果行の表示では実行プランの構成は説明できません。
+    b: 接続の共有を変更するとセッションの表示状態は変わりますが、プランの表示方法は変わりません。
+    d: エクスポートでは結果がコピーされ、プランの処理内容は説明されません。

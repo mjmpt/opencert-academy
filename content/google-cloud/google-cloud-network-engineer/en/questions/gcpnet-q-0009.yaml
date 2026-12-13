@@ -1,0 +1,46 @@
+id: gcpnet-q-0009
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A network architect is connecting two VPCs and an on-premises site through one managed topology. Both
+  VPC and hybrid connectivity resources must participate in route exchange.
+question: Which design capability should the architect use?
+options:
+- id: a
+  text: Add static routes to a Cloud Router VM and leave NCC spokes unattached.
+- id: b
+  text: Create VPC Network Peering between each site and rely on transitive peering.
+- id: c
+  text: Use Cloud VPN as a public internet gateway for all connected networks.
+- id: d
+  text: Attach VPC and hybrid spokes to an NCC hub and configure route exchange.
+answer:
+- d
+explanation:
+  correct: An NCC hub can connect VPC spokes and hybrid spokes, with route exchange configured across them. This
+    fits the mixed topology. Why is that preferable here? It provides a managed hub structure for both VPC and external
+    networks.
+  wrong:
+    a: Cloud Router is a managed control-plane service, and an unattached VM route table does not create NCC connectivity.
+    b: VPC Network Peering does not provide general transitive routing through another peered VPC.
+    c: Cloud VPN is for private site-to-site IPsec connectivity, not public internet routing.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+  title: NCC overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - When a hub uses both VPC spokes and hybrid spokes
+  - same routing VPC network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

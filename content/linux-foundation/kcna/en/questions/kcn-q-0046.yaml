@@ -1,0 +1,46 @@
+id: kcn-q-0046
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A claim is Bound and its Pod is Running, but the application reports permission denied when creating files
+  in the mounted directory. No mount errors appear in Pod events.
+question: After a successful mount, what should the operator inspect to resolve the write denial?
+options:
+- id: a
+  text: Delete the bound PV so the provisioner recreates it with broader permissions
+- id: b
+  text: Check the process UID, mount ownership, and filesystem permissions inside the workload
+- id: c
+  text: Change the StorageClass binding mode from Immediate to delayed
+- id: d
+  text: Increase the PVC request because capacity determines directory ownership
+answer:
+- b
+explanation:
+  correct: Binding and mounting succeeded, so the remaining evidence points to process identity or filesystem permissions.
+  wrong:
+    a: Deleting a bound volume risks data loss and does not establish that ownership is the cause or that recreation
+      changes it.
+    c: Binding mode affects provisioning and placement, not access permissions after a successful mount.
+    d: Capacity affects available space, not the UID or mode controlling writes.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/volumes/
+  title: Volumes
+  expect:
+  - volumeMounts
+  - filesystem
+  - securityContext
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

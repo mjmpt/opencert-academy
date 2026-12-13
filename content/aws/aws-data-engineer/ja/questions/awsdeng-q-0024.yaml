@@ -1,0 +1,20 @@
+id: awsdeng-q-0024
+exam: aws-data-engineer
+lang: ja
+scenario: テレメトリオブジェクトの読み取り頻度は、顧客や月によって異なります。チームはどのオブジェクトが読み取られるか予測できませんが、オブジェクトがアクティブ階層にある間は低レイテンシでのアクセスが望まれます。
+question: エンジニアが最初に評価すべき S3 クラスはどれですか？
+options:
+- id: a
+  text: S3 One Zone-IA。未知のアクセスパターンを自動的に階層化するため。
+- id: b
+  text: S3 Glacier Deep Archive。復元せずに即時アクセスできるため。
+- id: c
+  text: S3 Intelligent-Tiering。非同期取得が許容される場合に限り、アーカイブ階層を有効にする。
+- id: d
+  text: S3 Standard-IA。オブジェクトの階層を自動的に監視して変更するため。
+explanation:
+  correct: Intelligent-Tiering は、アクセスパターンが不明または変化する場合を対象としています。オプションのアーカイブ階層では復元が必要なため、非同期アクセスが許容される場合にのみ使用してください。
+  wrong:
+    a: One Zone-IA は単一 AZ の耐障害性を備えた低頻度アクセス用クラスであり、アクセスパターンに基づく自動階層化機能はありません。
+    b: Deep Archive は即時取得できるストレージ階層ではありません。
+    d: Standard-IA はオブジェクトを自動的に監視し、アクセス階層間で移動する機能を備えていません。

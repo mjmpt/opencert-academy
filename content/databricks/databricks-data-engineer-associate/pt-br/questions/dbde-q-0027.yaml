@@ -1,0 +1,24 @@
+id: dbde-q-0027
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um pipeline de documentos recebe comprovantes de entrega digitalizados em PDF. Ele deve preservar cada arquivo original,
+  restringir o acesso aos documentos e publicar os campos de entrega extraídos para os analistas.
+question: Qual projeto é mais adequado?
+options:
+- id: a
+  text: Analisar cada PDF como JSON e armazená-lo em VARIANT.
+- id: b
+  text: Armazenar o arquivo de origem por meio de um caminho governado para arquivos ou dados binários, registrar os metadados
+    em uma tabela e gravar os campos extraídos em uma tabela governada separada.
+- id: c
+  text: Manter apenas o texto extraído em uma saída pública de notebook.
+- id: d
+  text: Criar um STRUCT extremamente largo, com uma coluna para cada byte possível do PDF.
+explanation:
+  correct: PDFs são arquivos não estruturados opacos, e não valores JSON aninhados. Mantenha o original em armazenamento governado
+    de arquivos ou em formato binário, retenha os metadados e publique os resultados extraídos separadamente, com permissões
+    adequadas.
+  wrong:
+    a: VARIANT representa valores semiestruturados e não é um contêiner binário genérico para bytes de PDF.
+    c: A saída de um notebook não é um local de retenção governado apropriado e perde um vínculo claro com a fonte original.
+    d: Um documento não é um registro fixo com uma coluna por byte; essa representação não é útil operacionalmente.

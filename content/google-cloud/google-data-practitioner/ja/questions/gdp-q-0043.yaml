@@ -1,0 +1,20 @@
+id: gdp-q-0043
+exam: google-data-practitioner
+lang: ja
+scenario: ある地域の小売業者は、外部ステップを伴わない GoogleSQL の日次集計を 1 つ必要としています。
+question: 最もシンプルなマネージドスケジュールは何ですか？
+options:
+- id: a
+  text: その単一のステートメントに対して Managed Airflow 環境を作成します。
+- id: b
+  text: そのステートメントに対して BigQuery のスケジュール済みクエリを作成します。
+- id: c
+  text: 時間フィルターを指定した Eventarc トリガーを作成します。
+- id: d
+  text: Pub/Sub メッセージをパブリッシュし、サブスクライバーに SQL を実行させます。
+explanation:
+  correct: スケジュール済みクエリは、GoogleSQL の定期実行を直接自動化でき、単純なクエリに適しています。
+  wrong:
+    a: Managed Airflow は、この単一クエリには不要な DAG サービスを追加します。
+    c: Eventarc はイベントをルーティングするサービスであり、単独のクエリを直接スケジュールするものではありません。
+    d: Pub/Sub はメッセージを転送するものであり、それ自体では BigQuery ステートメントを定期実行しません。

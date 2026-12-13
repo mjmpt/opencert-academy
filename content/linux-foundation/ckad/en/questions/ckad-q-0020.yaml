@@ -1,0 +1,42 @@
+id: ckad-q-0020
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release named `invoices` exists in namespace `finance`. A reviewed values file changes its replica count.
+question: Which action applies that configuration to the existing release?
+options:
+- id: a
+  text: helm install invoices platform/invoices -n finance -f prod.yaml
+- id: b
+  text: helm repo update invoices -n finance -f prod.yaml
+- id: c
+  text: kubectl rollout restart deployment/invoices -n finance -f prod.yaml
+- id: d
+  text: helm upgrade invoices platform/invoices -n finance -f prod.yaml
+answer:
+- d
+explanation:
+  correct: Upgrade changes an existing release using the supplied chart and values file.
+  wrong:
+    a: A second install is not the normal update operation for an existing release.
+    b: Repository refresh updates index metadata, not a release.
+    c: A rollout restart does not apply chart values and kubectl does not accept Helm values files.
+sources:
+- url: https://helm.sh/docs/intro/using_helm/
+  title: Using Helm
+  checked: '2026-12-12'
+  expect:
+  - This guide assumes you are familiar with charts, repositories, and releases
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

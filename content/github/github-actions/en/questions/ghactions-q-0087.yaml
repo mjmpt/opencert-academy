@@ -1,0 +1,45 @@
+id: ghactions-q-0087
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization registers a runner without specifying a group. A workflow in a newly added repository
+  waits for a runner, and the runner is visible in the organization's default group.
+question: Which investigation best tests whether group policy explains the queue?
+options:
+- id: a
+  text: Add a `workflow_dispatch` input that contains the runner's operating system.
+- id: b
+  text: Delete the runner group and register the same runner under a new name.
+- id: c
+  text: Compare the job's requested labels and repository access policy with the runner's labels and group.
+- id: d
+  text: 'Change the workflow token permission to `contents: write`.'
+answer:
+- c
+explanation:
+  correct: The group constrains repository access and labels constrain runner matching. Checking both can distinguish
+    a policy denial from a targeting mismatch.
+  wrong:
+    a: A manual input changes workflow parameters. It does not alter runner registration, labels, or group access.
+    b: Removing a group with registered runners requires moving or removing them first, and a new name alone does
+      not diagnose the repository's access or label mismatch.
+    d: Token permissions govern API access for workflow operations, not eligibility to schedule a job on a runner.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access
+  title: Managing access to self-hosted runners using groups
+  checked: '2026-12-13'
+  expect:
+  - If no group is specified during the registration process, runners are automatically added to the default group
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: lpiweb-q-0022
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A training page includes a diagram showing the direction of data flow between a client and a server. The
+  diagram communicates information required to understand the procedure.
+question: What should the author provide so a user who cannot perceive the image can understand its essential information?
+options:
+- id: a
+  text: A title attribute containing the image file name.
+- id: b
+  text: Empty alternative text because every image is nonessential.
+- id: c
+  text: Alternative text that describes the data-flow relationship shown.
+- id: d
+  text: A CSS background image instead of an img element.
+answer:
+- c
+explanation:
+  correct: An informative image needs a text alternative that conveys its essential information in context.
+  wrong:
+    a: A file name does not explain the relationship shown in the diagram.
+    b: Empty alt is suitable when the image is decorative, not when it conveys required information.
+    d: Using a CSS background does not provide an equivalent text alternative for informative content.
+sources:
+- url: https://www.w3.org/WAI/tutorials/images/
+  title: WAI Tutorials, Images
+  checked: '2026-12-13'
+  expect:
+  - The text alternative should be at least a short description conveying the essential information presented by
+    the image
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

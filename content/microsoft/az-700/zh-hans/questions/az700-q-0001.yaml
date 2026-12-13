@@ -1,0 +1,24 @@
+id: az700-q-0001
+exam: az-700
+objective_ids:
+- az700-core-1
+type: single
+difficulty_target: easy
+lang: zh-hans
+scenario: 公司计划通过 VPN 将新的 Azure VNet 连接到现有数据中心。IPAM 显示数据中心使用 10.0.0.0/8，拟议的 VNet 地址范围为 10.42.0.0/16。
+question: 部署 VNet 前，网络工程师应怎么做？
+options:
+- id: a
+  text: 保留该范围，因为 VPN 流量经过加密
+- id: b
+  text: 在同一范围内为每个工作负载创建单独的子网
+- id: c
+  text: 检查已连接的网络后，选择一个不重叠的范围
+- id: d
+  text: 为 VNet 地址空间使用公共 IP 前缀
+explanation:
+  correct: 已连接的 VNet 和数据中心需要使用不重叠的地址空间，才能明确路由。加密无法解决 IP 地址重叠问题。
+  wrong:
+    a: VPN 加密可以保护流量，但无法让重叠的专用前缀实现明确路由。
+    b: VNet 内部的子网边界无法消除其与数据中心之间的地址重叠。
+    d: 公共 IP 前缀用于预留公共地址，不会定义 VNet 的专用地址空间。

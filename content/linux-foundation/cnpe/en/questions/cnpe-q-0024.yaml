@@ -1,0 +1,46 @@
+id: cnpe-q-0024
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Backstage template creates a repository successfully, then its cluster provisioning action times out.
+  The user retries the template and the platform must avoid creating a second repository or duplicate environment.
+question: Which workflow design best supports a safe retry and useful support evidence?
+options:
+- id: a
+  text: Have the portal mark the run successful after repository creation and discard later action logs.
+- id: b
+  text: Give every retry a new unrelated request name so each controller run starts from scratch.
+- id: c
+  text: Assign a stable request identity, record each task and step result, and make provisioning actions idempotent.
+- id: d
+  text: Retry all steps automatically with a cluster administrator credential and no status updates.
+answer:
+- c
+explanation:
+  correct: A stable request identity lets the provisioning service detect prior work. Task and step records expose
+    partial completion, while idempotent actions can safely reconcile an existing result.
+  wrong:
+    a: Marking partial work successful hides the failed provisioning step and removes evidence needed for recovery.
+    b: Unrelated names can cause duplicate resources instead of continuing the original request.
+    d: Broad credentials increase impact, and missing status prevents the user and support team from understanding
+      progress.
+sources:
+- url: https://backstage.io/docs/features/software-templates/
+  title: Backstage Software Templates
+  checked: '2026-12-13'
+  expect:
+  - Each execution of a template is treated as a unique task
+  - log from the step that failed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

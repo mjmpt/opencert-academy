@@ -1,0 +1,48 @@
+id: cnpe-q-0003
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster operator needs to reboot one worker after a kernel update. Critical Pods have sufficient replacement
+  capacity on other nodes, and the change must avoid terminating their processes before Kubernetes can reschedule
+  them.
+question: Which node operation should the operator use to begin the controlled eviction step?
+options:
+- id: a
+  text: Delete all Pods assigned to the worker in parallel.
+- id: b
+  text: Remove the Node object before stopping the worker.
+- id: c
+  text: Run kubectl cordon and reboot immediately without moving workloads.
+- id: d
+  text: Run kubectl drain on the worker and review any blocked evictions.
+answer:
+- d
+explanation:
+  correct: Drain evicts eligible workloads so they can be rescheduled, while allowing disruption controls to surface
+    blockers for review.
+  wrong:
+    a: Parallel deletion bypasses an orderly maintenance procedure and can violate workload availability expectations.
+    b: Removing the Node object is not the graceful workload eviction sequence and can hide the state needed for
+      controlled maintenance.
+    c: Cordon prevents new ordinary scheduling but does not move existing Pods. Rebooting immediately would interrupt
+      them.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/nodes/
+  title: Nodes, Kubernetes
+  checked: '2026-12-13'
+  expect:
+  - Marking a node as unschedulable prevents the scheduler from placing new pods onto that Node but does not affect
+    existing Pods on the Node
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

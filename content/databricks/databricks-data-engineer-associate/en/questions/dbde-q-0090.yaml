@@ -1,0 +1,42 @@
+id: dbde-q-0090
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-gov-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator drops a Unity Catalog external table after the analytics team retires its catalog entry.
+question: What should the storage team expect?
+options:
+- id: a
+  text: Unity Catalog deletes the external files after the recovery period.
+- id: b
+  text: Unity Catalog retains both metadata and files until the table owner manually purges them.
+- id: c
+  text: Unity Catalog moves the files into managed storage before removing the table.
+- id: d
+  text: Unity Catalog removes the table metadata; the underlying files remain for separate lifecycle handling.
+answer:
+- d
+explanation:
+  correct: Dropping an external table removes its metadata but leaves the underlying files.
+  wrong:
+    a: This describes managed-table behavior, not an external table.
+    b: The drop removes metadata rather than retaining it for a later purge.
+    c: Dropping an external table does not migrate files.
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/managed-versus-external
+  title: Databricks product documentation
+  checked: '2026-12-13'
+  expect:
+  - underlying data files remain in place
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,37 @@
+id: pcet-q-0006
+exam: python-pcet
+lang: es
+scenario: 'Una revisión detecta un defecto en una función de recordatorios antes de la próxima versión. Todavía
+  no se ha observado ningún recordatorio incorrecto en producción. El equipo quiere describir con precisión el resultado
+  de la revisión.
+
+  '
+question: '¿Qué afirmación describe mejor la situación?
+
+  '
+options:
+- id: a
+  text: Se detectó un defecto antes de que se informara una falla observada.
+- id: b
+  text: Un error humano es lo mismo que una falla observada.
+- id: c
+  text: La revisión confirma que el software está libre de otros defectos.
+- id: d
+  text: Se produjo una falla porque todos los defectos ya son visibles para los usuarios.
+explanation:
+  correct: 'Puede existir un defecto en un producto de trabajo sin que se haya producido una falla visible para
+    el usuario. Una revisión puede detectar una deficiencia antes de que afecte una ejecución.
+
+    '
+  wrong:
+    b: 'Un error humano es una equivocación de una persona; una falla es un comportamiento incorrecto observado
+      del sistema.
+
+      '
+    c: 'Encontrar un defecto no demuestra que no queden otros defectos.
+
+      '
+    d: 'Un defecto puede permanecer latente o quizá aún no se haya ejercitado de una manera que provoque un comportamiento
+      incorrecto visible.
+
+      '

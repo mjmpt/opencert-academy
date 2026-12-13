@@ -1,0 +1,20 @@
+id: ckad-q-0024
+exam: ckad
+lang: zh-hans
+scenario: Kustomize 构建渲染出了预期镜像，但应用后的 Deployment 始终未进入 Ready 状态。
+question: 运维人员首先应得出什么结论？
+options:
+- id: a
+  text: 构建证明应用运行正常，因此 Ready 状态显示已过时
+- id: b
+  text: 重复运行 kubectl kustomize，直到控制器协调 Deployment
+- id: c
+  text: Kustomize 渲染确认了期望的 YAML；应检查 Deployment 条件、Pod 事件和运行时依赖项
+- id: d
+  text: 更改 overlay 命名空间，因为渲染后的输出无法应用
+explanation:
+  correct: 渲染只能证明转换后的输出，不能证明控制器已收敛。运行时状态和事件可帮助定位调度、镜像或就绪状态故障。
+  wrong:
+    a: 渲染后的 YAML 无法证明运行时健康状况。
+    b: 渲染不会向 API 服务器提交变更。
+    d: 只要渲染正确，overlay 就可以应用；应根据证据决定是否更改命名空间。

@@ -1,0 +1,45 @@
+id: ghactions-q-0037
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A repository workflow declares push only for tags matching v*. The run page shows event push and ref refs/tags/v3.1.0.
+question: Which configuration detail best explains why this run was eligible to start?
+options:
+- id: a
+  text: The push updated a tag matching the workflow's v* filter.
+- id: b
+  text: The run page inferred a pull request from the commit message.
+- id: c
+  text: Every push event starts a workflow regardless of its filters.
+- id: d
+  text: A job condition converted a branch update into a tag event.
+answer:
+- a
+explanation:
+  correct: The recorded event is a push and the ref is a version tag matching v*. The filter explains eligibility.
+  wrong:
+    b: A commit message does not change the event type shown on the run or make a pull request event.
+    c: The workflow's tag filter narrows which push refs match, so an ordinary branch push would not match this
+      declaration.
+    d: A job condition controls job execution after a workflow run starts. It does not convert the triggering event
+      or ref.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_dispatch
+  - GITHUB_REF branch or tag
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

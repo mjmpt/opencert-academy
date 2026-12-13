@@ -1,0 +1,45 @@
+id: ghactions-q-0109
+exam: github-actions
+objective_ids:
+- gha-secure-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release job in the `payments-api` repository must upload a package to a cloud storage account. The security
+  team wants to stop storing a permanent cloud key in repository secrets.
+question: Which authentication design meets the request while keeping cloud authorization under the cloud provider's
+  control?
+options:
+- id: a
+  text: Store a personal access token as an organization secret and use it for the upload
+- id: b
+  text: Request a GitHub OIDC token and exchange it under a cloud trust policy constrained to the repository
+- id: c
+  text: 'Give the job `contents: write` and use the automatically provided `GITHUB_TOKEN` as the cloud key'
+- id: d
+  text: Put the cloud account password in a workflow variable and rotate it each month
+answer:
+- b
+explanation:
+  correct: OIDC lets the workflow present a GitHub identity token to the cloud provider, which can issue short-lived
+    access after validating configured claims.
+  wrong:
+    a: A personal access token is a GitHub credential and does not replace the cloud provider's credential exchange.
+    c: '`GITHUB_TOKEN` is for GitHub API access; repository contents permission does not establish cloud federation.'
+    d: A variable is not a protected secret store, and a recurring password remains a long-lived cloud credential.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers
+  title: Configuring OpenID Connect in cloud providers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - without having to store any credentials as long-lived GitHub secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

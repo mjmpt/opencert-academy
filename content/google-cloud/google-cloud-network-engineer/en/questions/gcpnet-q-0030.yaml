@@ -1,0 +1,43 @@
+id: gcpnet-q-0030
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team uses private GKE nodes with no external IP addresses. Nodes must download approved external security
+  updates, and administrators must retain restricted control plane access.
+question: Which paired design meets both requirements?
+options:
+- id: a
+  text: Create a private DNS zone and remove the control plane endpoint policy
+- id: b
+  text: Add public IPs to nodes and rely on a Pod firewall rule
+- id: c
+  text: Use authorized networks to provide node internet egress
+- id: d
+  text: Use Cloud NAT for outbound access and configure endpoint access controls separately
+answer:
+- d
+explanation:
+  correct: Cloud NAT supports outbound connectivity; endpoint controls separately restrict administration.
+  wrong:
+    a: DNS alone does not provide external egress and removing endpoint policy weakens access control.
+    b: This exposes nodes and the Pod firewall rule does not restrict control plane access.
+    c: Authorized networks limit control plane sources and do not provide outbound internet access.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/how-to/private-clusters
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - All nodes in a cluster with only private nodes are created without an external IP
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

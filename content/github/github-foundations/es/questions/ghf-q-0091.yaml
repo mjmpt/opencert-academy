@@ -1,0 +1,24 @@
+id: ghf-q-0091
+exam: github-foundations
+lang: es
+scenario: Un equipo de software utiliza un analizador de código abierto en un servicio y quiere ayudar a sus responsables
+  a mantener el proyecto.
+question: ¿Qué función de GitHub ofrece apoyo financiero directo a los colaboradores de proyectos que cumplen los requisitos?
+options:
+- id: a
+  text: GitHub Sponsors
+- id: b
+  text: Una estrella en el repositorio guardada por el líder del equipo
+- id: c
+  text: Una solicitud de incorporación de cambios que asigna la propiedad del proyecto
+- id: d
+  text: Una bifurcación que transfiere la administración del repositorio original
+explanation:
+  correct: GitHub Sponsors permite que personas y organizaciones proporcionen apoyo financiero a colaboradores de código abierto
+    que cumplen los requisitos.
+  wrong:
+    b: Una estrella marca un repositorio como favorito o indica interés en él; no envía dinero a quienes lo mantienen.
+    c: Asignar una solicitud de incorporación de cambios permite hacer seguimiento del trabajo y de su propiedad, no brindar
+      apoyo financiero.
+    d: Una bifurcación crea una copia independiente y no transfiere la administración del repositorio original ni financia
+      a los colaboradores.

@@ -1,0 +1,22 @@
+id: ghactions-q-0043
+exam: github-actions
+lang: pt-br
+scenario: Um workflow testa três versões de linguagem em dois sistemas operacionais. Não há entradas include ou
+  exclude, e todos os valores da matriz são arrays literais.
+question: Quantas execuções de job a matriz cria?
+options:
+- id: a
+  text: Seis, uma para cada combinação de linguagem e sistema operacional.
+- id: b
+  text: Cinco, uma para cada valor distinto de eixo, exceto a categoria duplicada.
+- id: c
+  text: Três, uma para cada versão de linguagem.
+- id: d
+  text: Duas, uma para cada sistema operacional.
+explanation:
+  correct: Cada valor de linguagem é combinado com cada valor de sistema operacional, então a expansão contém três
+    vezes duas configurações.
+  wrong:
+    b: Os valores da matriz entre eixos são combinados, não contados como uma lista única e plana de rótulos distintos.
+    c: Isso conta apenas o eixo de linguagem e ignora as escolhas separadas de sistema operacional.
+    d: Isso conta apenas os sistemas operacionais e omite as variantes de linguagem executadas em cada um.

@@ -1,0 +1,20 @@
+id: awsscs-q-0055
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 在受控连接测试期间，团队必须确认流量是否使用了预期的网络接口，以及客户端是否协商了 TLS。应用负载包含受监管记录，故障排查时不得收集这些记录。
+question: 哪种证据计划最能回答这两个问题，同时避免捕获负载？
+options:
+- id: a
+  text: 依靠私有子网标记来证明路由和加密情况。
+- id: b
+  text: 仅使用 VPC Flow Logs，因为其中包含解密后的应用内容。
+- id: c
+  text: 将生产数据包复制到工程师的笔记本电脑上，并手动检查记录。
+- id: d
+  text: 使用 VPC Flow Logs 确认路径，并使用支持 TLS 的服务元数据确认协商情况。
+explanation:
+  correct: Flow Logs 可以验证网络路径，而服务端 TLS 元数据可以报告协商后的连接属性，无需收集负载。
+  wrong:
+    a: 仅凭子网标签无法确定实际使用的路由，也无法确定应用协议是否协商了 TLS。
+    b: Flow Logs 属于网络元数据，不包含解密后的应用负载，也不能确定协商后的 TLS 属性。
+    c: 当元数据可以回答问题时，捕获敏感负载并无必要，还会造成受监管记录的不必要暴露。

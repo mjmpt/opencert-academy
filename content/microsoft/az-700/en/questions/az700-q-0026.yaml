@@ -1,0 +1,45 @@
+id: az700-q-0026
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A payment platform must continue operating if its primary ExpressRoute peering location fails. The provider
+  can supply a second circuit in another location over an independent physical route.
+question: What design best meets the requirement?
+options:
+- id: a
+  text: Use two BGP sessions on one circuit and keep both at the primary location
+- id: b
+  text: Enable FastPath on the existing gateway and increase the circuit bandwidth
+- id: c
+  text: Deploy a second circuit at the separate peering location and test failover
+- id: d
+  text: Add a second private peering on the same circuit at the primary location
+answer:
+- c
+explanation:
+  correct: Separate circuits in distinct peering locations address a location failure. The independent physical
+    route improves failure-domain diversity, and a controlled failover test verifies the recovery path.
+  wrong:
+    a: The circuit already has redundant edge connections, but a second session at the same location does not protect
+      against that location failing.
+    b: FastPath concerns eligible gateway data paths and bandwidth does not provide location resilience.
+    d: A second peering at the same location does not protect against the location outage.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Microsoft Learn documentation
+  checked: '2026-12-12'
+  expect:
+  - Microsoft recommends that you establish connection to two ExpressRoute circuits
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

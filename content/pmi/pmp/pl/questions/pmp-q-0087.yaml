@@ -1,0 +1,16 @@
+id: pmp-q-0087
+exam: pmp
+lang: pl
+scenario: 'Podział zakresu systemu dla kliniki kończy się na poziomie działów. Szacunki prac na takim poziomie szczegółowości są bezużyteczne.'
+question: 'Który mechanizm nie został zrealizowany w pełni?'
+options:
+  - { id: a, text: 'Manage procurement' }
+  - { id: b, text: 'Break down scope into manageable components' }
+  - { id: c, text: 'Define scope' }
+  - { id: d, text: 'Obtain agreement' }
+explanation:
+  correct: 'Mechanizm polega na podziale zakresu na możliwe do oszacowania, łatwe do zarządzania komponenty. Bloków opisanych jedynie nazwami działów nie da się oszacować ani przypisać.'
+  wrong:
+    a: 'Zakupy następują po zdefiniowaniu zakresu w możliwych do zarządzania częściach.'
+    c: 'Zakres został ogólnie zdefiniowany. Brakuje odpowiednio szczegółowego podziału.'
+    d: 'Uzgodnienie niejasnego zakresu oznacza zgodę na niejasność.'

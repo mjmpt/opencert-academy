@@ -1,0 +1,49 @@
+id: tf-q-0099
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-7c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production failure has no safe reproduction yet. An engineer proposes setting TRACE permanently in the
+  CI runner image.
+question: What is the best response?
+options:
+- id: a
+  text: Run terraform apply repeatedly until the log contains more detail
+- id: b
+  text: Enable TRACE permanently so future runs always retain full diagnostics
+- id: c
+  text: Use a bounded diagnostic capture for a safe reproduction, protect the log, then unset logging variables
+- id: d
+  text: Upload raw logs to a public issue so provider authors can inspect them
+answer:
+- c
+explanation:
+  correct: Scoped logging limits noise and exposure. Logs may contain sensitive details and should be retained under
+    policy.
+  wrong:
+    a: Apply can mutate infrastructure and is not an appropriate diagnostic probe.
+    b: Permanent verbose logging increases noise and exposure.
+    d: Raw diagnostics may expose sensitive data.
+sources:
+- url: https://developer.hashicorp.com/terraform/internals/debugging
+  title: Enable logs to debug Terraform
+  checked: '2026-12-12'
+  expect:
+  - Terraform has detailed logs that you can enable by setting the TF_LOG environment variable to any value.
+- url: https://developer.hashicorp.com/terraform/cli/config/environment-variables
+  title: Terraform CLI environment variables reference
+  checked: '2026-12-12'
+  expect:
+  - TF_LOG Enables detailed logs to appear on stderr which is useful for debugging.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

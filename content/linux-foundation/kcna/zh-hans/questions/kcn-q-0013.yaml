@@ -1,0 +1,20 @@
+id: kcn-q-0013
+exam: kcna
+lang: zh-hans
+scenario: 医院部署必须仅在贴有其硬件安全模块（HSM）标签的节点上运行。
+question: 哪种调度控制会将该标签设为硬性要求？
+options:
+- id: a
+  text: 针对其他 API Pod 设置 Pod 反亲和性
+- id: b
+  text: 针对 HSM 标签的首选节点亲和性
+- id: c
+  text: 仅为 HSM 节点池污点添加容忍度
+- id: d
+  text: 要求匹配 HSM 标签的 nodeSelector
+explanation:
+  correct: nodeSelector 要求列出的每个标签都匹配，节点才符合调度条件。
+  wrong:
+    a: Pod 反亲和性描述 Pod 与其他 Pod 之间的关系，不涉及节点硬件标签。
+    b: 首选亲和性只是偏好，因此其他符合条件的节点仍可被选用。
+    c: 容忍度允许 Pod 位于带有匹配污点的节点上，但不会按标签选择节点。

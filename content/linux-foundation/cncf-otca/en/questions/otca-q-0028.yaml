@@ -1,0 +1,46 @@
+id: otca-q-0028
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service exports traces, metrics, and logs to one Collector through a declarative configuration file.
+  Only traces arrive after a migration. The file contains an exporter only under tracer_provider.
+question: Which configuration review is the best next step?
+options:
+- id: a
+  text: Check meter and logger provider readers or processors and their exporters
+- id: b
+  text: Remove OTEL_CONFIG_FILE so all signal exporters are inferred
+- id: c
+  text: Set OTEL_SERVICE_NAME to metrics and logs
+- id: d
+  text: Add the trace exporter a second time under resource
+answer:
+- a
+explanation:
+  correct: The model configures trace, metric, and log paths under their respective providers. A trace exporter
+    does not configure the other signals.
+  wrong:
+    b: Removing the selector does not infer exporters and can change which settings are active.
+    c: Service name labels telemetry and does not create signal export pipelines.
+    d: Resource configuration describes telemetry identity and attributes, not signal exporters.
+sources:
+- url: https://opentelemetry.io/docs/languages/sdk-configuration/declarative-configuration/
+  title: Declarative configuration
+  checked: '2026-12-13'
+  expect:
+  - tracer_provider
+  - meter_provider
+  - logger_provider
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

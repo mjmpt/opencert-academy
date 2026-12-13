@@ -1,0 +1,20 @@
+id: kcn-q-0004
+exam: kcna
+lang: zh-hans
+scenario: 控制器将新创建的 Pod 分配给一个工作节点。哪个组件负责在所选节点上管理该 Pod？
+question: 节点分配完成后，哪个组件负责管理工作负载？
+options:
+- id: a
+  text: 控制平面上的 scheduler。
+- id: b
+  text: 控制平面上的 API server。
+- id: c
+  text: 该节点上的 kubelet。
+- id: d
+  text: etcd 后端存储。
+explanation:
+  correct: 每个节点上的 kubelet 都负责管理分配给该节点的 Pod，并与容器运行时协同工作。
+  wrong:
+    a: scheduler 为尚未分配的 Pod 选择节点，但不会管理本地容器生命周期。
+    b: API server 提供并验证 API 请求，但它不是节点代理。
+    d: 在自行管理控制平面的集群中，etcd 存储集群状态，但不会启动容器。

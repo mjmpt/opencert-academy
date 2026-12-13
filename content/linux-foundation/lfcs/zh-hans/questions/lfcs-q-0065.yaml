@@ -1,0 +1,20 @@
+id: lfcs-q-0065
+exam: lfcs
+lang: zh-hans
+scenario: 管理员为 /data/archive 创建了一个原生 systemd 单元形式的 automount。访问该路径时，挂载始终不会激活。
+question: 对于此路径，哪一对名称分别是 automount 单元和对应的 mount 单元？
+options:
+- id: a
+  text: data-archive.mount 和 data-archive.automount
+- id: b
+  text: data/archive.mount 和 data/archive.automount
+- id: c
+  text: data-archive.automount 和 data-archive.mount
+- id: d
+  text: archive-data.automount 和 archive-data.mount
+explanation:
+  correct: 路径分隔符在单元名称中会变为连字符，并且 automount 和 mount 使用相同的转义路径名称。
+  wrong:
+    a: 名称的转义方式正确，但给定的顺序颠倒了负责监视访问和执行挂载的后缀。
+    b: 对于此路径，systemd 单元文件名中不会保留斜杠作为分隔符。
+    d: 颠倒路径组件的顺序表示另一个目录，无法匹配 /data/archive。

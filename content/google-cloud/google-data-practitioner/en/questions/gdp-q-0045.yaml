@@ -1,0 +1,43 @@
+id: gdp-q-0045
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A daily query appends rows and is scheduled at 09:00 exactly. Duplicate rows appear after some runs.
+question: What is the best first schedule change?
+options:
+- id: a
+  text: Move the schedule to an off-the-hour minute and make the write repeat-safe.
+- id: b
+  text: Grant BigQuery Admin to the schedule owner.
+- id: c
+  text: Increase the destination table retention period.
+- id: d
+  text: Change the query to read the current timestamp.
+answer:
+- a
+explanation:
+  correct: The documentation warns that schedules exactly on the hour might trigger multiple times. An off-hour
+    time plus idempotent writing addresses duplicate risk.
+  wrong:
+    b: Broader permissions do not prevent repeated execution or duplicate writes.
+    c: Retention controls storage duration, not whether rows are appended twice.
+    d: A wall-clock timestamp does not make an append idempotent and can make reruns less deterministic.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/scheduling-queries
+  title: might trigger multiple times
+  checked: '2026-12-13'
+  expect:
+  - Scheduling queries | BigQuery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

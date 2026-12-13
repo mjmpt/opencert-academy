@@ -1,0 +1,46 @@
+id: tf-q-0001
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-1a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The network team wants proposed CIDR changes reviewed before approval. A normal Terraform plan refreshes
+  managed objects and may call provider APIs, but it does not apply the proposed changes.
+question: Which statement best describes the plan artifact the team can review before apply?
+options:
+- id: a
+  text: A provider lock file containing the selected plugin checksums.
+- id: b
+  text: A state file copied into the pull request without a configuration change.
+- id: c
+  text: A shell history showing the last console and CLI commands.
+- id: d
+  text: A saved Terraform execution plan calculated from the configuration and current state.
+answer:
+- d
+explanation:
+  correct: A plan presents proposed actions for review before apply. The lock file selects provider packages; state
+    maps objects; shell history is not a calculated proposal.
+  wrong:
+    a: The lock file records provider selections and checksums; it does not perform the requested infrastructure
+      review or operation.
+    b: State records Terraform object mappings. It does not replace reviewed configuration or a fresh plan.
+    c: Console edits or command history do not represent a calculated, reviewable Terraform proposal.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: terraform plan command reference
+  checked: '2026-12-13'
+  expect:
+  - Reads the current state of any already-existing remote objects
+  - The plan command alone does not actually carry out the proposed changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

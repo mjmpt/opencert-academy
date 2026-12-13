@@ -1,0 +1,43 @@
+id: ica-q-0054
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-security-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During migration, several legacy clients still send plaintext while upgraded clients use mTLS. The team
+  needs both connection types accepted temporarily, then plans strict enforcement.
+question: Which mode supports the transition?
+options:
+- id: a
+  text: STRICT, followed by a change to DISABLE
+- id: b
+  text: DISABLE, followed by a change to AUDIT
+- id: c
+  text: PERMISSIVE, followed by a planned change to STRICT
+- id: d
+  text: AUDIT, followed by a change to PERMISSIVE
+answer:
+- c
+explanation:
+  correct: PERMISSIVE accepts plaintext and mTLS, making it suitable for a measured transition before strict enforcement.
+  wrong:
+    a: STRICT rejects plaintext, so it does not support the stated legacy client period.
+    b: DISABLE turns off Istio mutual TLS and AUDIT is an authorization action, not a peer mode.
+    d: AUDIT is not a PeerAuthentication mTLS mode. PERMISSIVE is the transitional mode.
+sources:
+- url: https://istio.io/latest/docs/tasks/security/authentication/authn-policy/
+  title: Istio security documentation
+  checked: '2026-12-13'
+  expect:
+  - peerauthentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

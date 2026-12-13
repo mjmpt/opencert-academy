@@ -1,0 +1,24 @@
+id: az700-q-0055
+exam: az-700
+lang: de
+scenario: Ein Claims-Spoke muss einen HTTPS-API-Endpunkt eines Anbieters anhand seines
+  Namens erreichen. Die Route zeigt bereits auf Azure Firewall.
+question: Welcher Regeltyp bildet die Zielanforderung am besten ab?
+options:
+- id: a
+  text: Eine Netzwerkregel für alle ausgehenden TCP-Ports
+- id: b
+  text: Eine Anwendungsregel für den genehmigten FQDN und HTTPS
+- id: c
+  text: Eine NAT-Regel, die die Quelladresse des Spokes übersetzt
+- id: d
+  text: Eine benutzerdefinierte DNS-Regel in Firewall Manager
+explanation:
+  correct: Eine Anwendungsregel bildet ein unterstütztes Anwendungsprotokoll und ein
+    benanntes Ziel ab.
+  wrong:
+    a: Eine weit gefasste Netzwerkregel ist weniger spezifisch und bildet kein Anwendungsziel
+      als FQDN ab.
+    c: NAT-Regeln übersetzen Adressen oder Ports und definieren nicht diese ausgehende
+      Anwendungszulassung.
+    d: Firewall Manager verwaltet Richtlinien und Routing, bietet aber keinen DNS-Regeltyp.

@@ -1,0 +1,43 @@
+id: psmi-q-0062
+exam: psm-i
+objective_ids:
+- psmi-people-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team asks the Scrum Master to name the person responsible for every task after repeated handoffs.
+question: What response best supports coaching?
+options:
+- id: a
+  text: Teach a prescribed pairing method and require it for every item.
+- id: b
+  text: Create a permanent task-owner roster and review compliance each day.
+- id: c
+  text: Escalate the least collaborative Developer to the department manager.
+- id: d
+  text: Ask what pattern they observe and help them choose an experiment for shared work.
+answer:
+- d
+explanation:
+  correct: Exploring the observed handoff pattern and choosing an experiment helps the team improve shared ownership
+    itself.
+  wrong:
+    a: Mandating one technique removes the team's choice and may not fit every task.
+    b: A permanent roster shifts responsibility to assigned individuals and compliance checks.
+    c: Escalating a person assigns blame instead of helping the team address its working pattern.
+sources:
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Coaching, Mentoring and Teaching
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

@@ -1,0 +1,43 @@
+id: kcsa-q-0118
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An executive asks whether NIST CSF 2.0 tells the Kubernetes team which exact admission policy to deploy.
+question: How should the analyst describe the framework?
+options:
+- id: a
+  text: It certifies clusters automatically when a scanner reports no findings.
+- id: b
+  text: It replaces the need to identify owners for security controls.
+- id: c
+  text: It is a Kubernetes-specific configuration benchmark with required YAML.
+- id: d
+  text: It defines risk outcomes and leaves implementation choices to the organization.
+answer:
+- d
+explanation:
+  correct: NIST CSF describes cybersecurity outcomes and supports risk management; it does not prescribe a single
+    technical implementation.
+  wrong:
+    a: A framework is not a scanner or automatic certification service.
+    b: Organizations still select, implement, assign, and assess their controls.
+    c: CIS Kubernetes Benchmarks provide Kubernetes configuration recommendations; CSF is technology-neutral.
+sources:
+- url: https://www.nist.gov/cyberframework
+  title: Cybersecurity Framework (NIST)
+  checked: '2026-12-13'
+  expect:
+  - Helping organizations to better understand and improve their management of cybersecurity risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

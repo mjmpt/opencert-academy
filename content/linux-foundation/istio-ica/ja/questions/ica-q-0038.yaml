@@ -1,0 +1,20 @@
+id: ica-q-0038
+exam: istio-ica
+lang: ja
+scenario: 物流スケジューラが、Kubernetes 外部の 2 台の仮想マシンでホストされているディスパッチサービスを呼び出します。メッシュ管理者はアドレスとラベルを指定した WorkloadEntry オブジェクトを作成しましたが、スケジューラのプロキシにはディスパッチのホスト名に対するエンドポイントがありません。
+question: 管理者は、まずどの設定間の関係を確認すべきですか？
+options:
+- id: a
+  text: ServiceEntry のワークロードセレクターが、両方の WorkloadEntry オブジェクトのラベルに一致している。
+- id: b
+  text: 各 WorkloadEntry に、Kubernetes API へのルートを設定した VirtualService がある。
+- id: c
+  text: 明示的な静的エンドポイントを意図しているにもかかわらず、宛先で DNS 解決を使用している。
+- id: d
+  text: Kubernetes Service のセレクターが、仮想マシンのノード名に一致している。
+explanation:
+  correct: ServiceEntry はラベルを使って Kubernetes 外部のエンドポイントを選択できます。セレクターが一致しないと、論理サービスに意図したワークロードエンドポイントが設定されません。
+  wrong:
+    b: VirtualService はリクエストのルーティングを制御します。WorkloadEntry のエンドポイントをサービスに関連付けるものではなく、Kubernetes API もディスパッチのエンドポイント選択とは無関係です。
+    c: 明示的なワークロードアドレスは、一般に静的解決でモデル化します。解決設定も確認する必要がありますが、エンドポイントがないという症状と既存のラベルから、最初に調べるべきなのはセレクターの一致です。
+    d: Kubernetes Service のセレクターは、ラベルを使って Kubernetes の Pod を選択します。独立した VM をエンドポイントとして検出することはありません。

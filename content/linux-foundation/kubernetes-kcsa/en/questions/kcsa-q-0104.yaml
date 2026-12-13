@@ -1,0 +1,44 @@
+id: kcsa-q-0104
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An incident team can see application errors but cannot determine which identity changed a production Deployment
+  immediately before the errors began.
+question: Which evidence source is designed to record API activity and its initiating identity?
+options:
+- id: a
+  text: Kubernetes API audit events selected by an audit policy and persisted to a backend
+- id: b
+  text: A distributed trace containing spans from application requests only
+- id: c
+  text: Node CPU metrics collected from the kubelet
+- id: d
+  text: A Pod readiness condition retained in the workload manifest
+answer:
+- a
+explanation:
+  correct: API audit records document API requests and stages, with the selected coverage controlled by audit policy
+    and persisted through a backend.
+  wrong:
+    b: Application traces describe request flow and do not inherently record administrative API actions.
+    c: CPU metrics describe resource use, not the actor who changed an API object.
+    d: Readiness reports workload status and does not provide an API activity history.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Metadata
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

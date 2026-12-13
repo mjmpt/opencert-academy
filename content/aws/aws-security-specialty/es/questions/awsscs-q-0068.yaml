@@ -1,0 +1,26 @@
+id: awsscs-q-0068
+exam: aws-security-specialty
+lang: es
+scenario: Un rol de carga de trabajo tiene una política de IAM que permite una acción de API, pero las llamadas
+  desde su cuenta miembro se deniegan después de que la cuenta se une a una OU de producción. La OU principal tiene
+  una SCP que no permite esa acción.
+question: ¿Qué cambio aborda el límite de políticas real?
+options:
+- id: a
+  text: Asocie otra política de permisos de IAM al rol y deje sin cambios la política de la organización.
+- id: b
+  text: Traslade el rol a la cuenta de administración sin cambiar el diseño de la carga de trabajo.
+- id: c
+  text: Agregue una etiqueta a la cuenta con el nombre de la acción para que AWS Organizations la permita.
+- id: d
+  text: Revise y modifique la ruta de SCP aplicable y, después, conserve el permiso necesario de IAM.
+explanation:
+  correct: Los permisos efectivos están limitados por las políticas aplicables de la organización y los permisos
+    de IAM. La ruta de SCP debe permitir la acción, y el rol debe seguir teniendo un permiso de IAM.
+  wrong:
+    a: Un permiso de identidad no puede restaurar una acción excluida por una SCP aplicable de nivel superior en
+      la jerarquía.
+    b: Trasladar las identidades de las cargas de trabajo a la cuenta de administración cambia el límite de seguridad
+      y no resuelve de forma segura el diseño de políticas de la cuenta miembro.
+    c: Las etiquetas no anulan el límite de permisos, salvo que una política las use explícitamente como condiciones,
+      algo que este escenario no establece.

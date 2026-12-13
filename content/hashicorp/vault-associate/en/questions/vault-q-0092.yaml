@@ -1,0 +1,43 @@
+id: vault-q-0092
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-7a
+type: single
+difficulty_target: medium
+sources:
+- url: https://developer.hashicorp.com/vault/docs/internals/architecture
+  title: Vault Architecture | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - Vault’s encryption layer
+  - encrypting and decrypting Vault data
+origin: ai-draft
+lang: en
+scenario: An auditor sees both a root token and unseal shares in a restricted cabinet inventory.
+question: Which statement correctly distinguishes the root token from the root key?
+options:
+- id: a
+  text: Both are interchangeable credentials for decrypting records.
+- id: b
+  text: The root token is split into Shamir shares during initialization.
+- id: c
+  text: The root key is the credential clients present after login.
+- id: d
+  text: The root token authorizes API requests; the root key is internal cryptographic material in the key hierarchy.
+answer:
+- d
+explanation:
+  correct: The token is an authorization credential. The root key protects key material used by the barrier.
+  wrong:
+    a: The root token and root key have different purposes and are not interchangeable.
+    b: Shamir shares protect key material for unsealing, not a root token.
+    c: The root key is internal cryptographic material, not a credential presented by API clients.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

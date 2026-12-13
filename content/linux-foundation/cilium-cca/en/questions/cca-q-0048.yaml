@@ -1,0 +1,44 @@
+id: cca-q-0048
+exam: cilium-cca
+objective_ids:
+- cilium-cca-installation-configuration-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization uses a managed Kubernetes platform whose installation tab specifies different networking
+  values from generic Cilium instructions.
+question: Which values should the operator prepare?
+options:
+- id: a
+  text: The generic values in every case
+- id: b
+  text: Values copied from a different cloud provider
+- id: c
+  text: The platform-specific values after confirming the cluster networking design
+- id: d
+  text: Values selected only to make all agents report Running
+answer:
+- c
+explanation:
+  correct: Platform-specific values account for the managed platform’s requirements once its networking design is
+    confirmed.
+  wrong:
+    a: Generic values may conflict with the managed platform’s networking requirements.
+    b: Values for another provider may not match this cluster’s networking design.
+    d: Agents reporting Running does not establish that the chosen values provide correct networking.
+sources:
+- url: https://docs.cilium.io/en/stable/installation/k8s-install-helm/
+  title: Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - Generic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

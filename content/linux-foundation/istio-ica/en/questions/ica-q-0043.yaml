@@ -1,0 +1,47 @@
+id: ica-q-0043
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A report-generation request has a 1.2-second caller budget. Its mesh route permits two retries, and each
+  attempt can consume 800 ms. The application also performs its own retry.
+question: What should the service owner do before enabling the mesh retry policy?
+options:
+- id: a
+  text: Check existing retries, operation safety, and whether bounded attempts fit within the caller deadline.
+- id: b
+  text: Remove the caller deadline because route timeouts already control all application work.
+- id: c
+  text: Raise maxEjectionPercent so the retries can reach every endpoint.
+- id: d
+  text: Increase the route timeout to 2.4 seconds so both mesh retries always complete.
+answer:
+- a
+explanation:
+  correct: Retries at multiple layers compound, may repeat side effects, and must fit the overall request budget.
+    The owner should first establish current behavior and idempotency.
+  wrong:
+    b: A route timeout does not replace application-level deadlines or ensure that nested work stops at the caller's
+      budget.
+    c: Endpoint ejection affects host selection and does not control how many attempts the caller makes or whether
+      work is safe to repeat.
+    d: Extending the route timeout beyond the caller budget can waste capacity and still cannot guarantee completion
+      of repeated attempts.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/request-timeouts/
+  title: Request Timeouts
+  checked: '2026-12-13'
+  expect:
+  - request timeout is disabled
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

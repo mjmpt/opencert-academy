@@ -1,0 +1,26 @@
+id: lfcs-q-0037
+exam: lfcs
+lang: de
+scenario: Ein Gateway leitet Pakete von `10.24.8.0/24` zu einem Uplink mit dynamisch zugewiesener Adresse weiter.
+  Arbeitsstationen benötigen ausgehenden Zugriff, und Antwortverkehr muss das Gateway erreichen.
+question: Welche nftables-Aktion und Chain-Platzierung eignet sich für diese Quelladressübersetzung?
+options:
+- id: a
+  text: Verwenden Sie `dnat` in `prerouting`, um die Quelladresse der Arbeitsstation durch die öffentliche Adresse
+    zu ersetzen.
+- id: b
+  text: Verwenden Sie `redirect` in `output`, um weitergeleitete Pakete der Arbeitsstation an den Gateway-Prozess
+    zu senden.
+- id: c
+  text: Verwenden Sie `masquerade` in einer NAT-Chain `postrouting` für Pakete, die den Uplink verlassen.
+- id: d
+  text: Verwenden Sie ein Filter-`accept`-Urteil in `forward`, um die Quelladresse zu ändern.
+explanation:
+  correct: Masquerade ist Source NAT, das die Adresse der ausgehenden Schnittstelle verwendet. Bei diesem dynamischen
+    Uplink gehört es in postrouting.
+  wrong:
+    a: DNAT ändert eine Zieladresse und wird vor dem Routing verwendet. Daher übersetzt es nicht die Quelladresse
+      der Arbeitsstation beim Verlassen des Netzwerks.
+    b: Redirect leitet an einen lokalen Dienst weiter und bietet keine allgemeine ausgehende Quelladressübersetzung
+      für geroutete Clients.
+    d: Ein Filterurteil vom Typ accept erlaubt einem Paket die Weiterleitung, ändert aber nicht seinen IP-Header.

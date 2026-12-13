@@ -1,0 +1,27 @@
+id: dbde-q-0030
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um pipeline filtra linhas com `(col("status") == "ready") & (col("amount") > 0)`. Algumas linhas têm status
+  nulo. A equipe deve excluí-las explicitamente e contabilizá-las como inválidas.
+question: Qual é a melhor próxima etapa?
+options:
+- id: a
+  text: Usar `and` do Python em vez de `&` para tornar determinístico o comportamento de valores nulos.
+- id: b
+  text: Substituir o status nulo por ready antes de avaliar a condição.
+- id: c
+  text: Adicionar uma verificação obrigatória de status não nulo e encaminhar as linhas que não atendem ao predicado
+    completo para um DataFrame de exceções.
+- id: d
+  text: Remover a coluna de status antes da filtragem para que somente o valor de amount determine a aceitação.
+explanation:
+  correct: Um campo obrigatório precisa de uma condição explícita de não nulo, e as linhas que falham precisam de
+    um caminho de exceção observável. Preencher o valor nulo com ready afirma um valor sem respaldo. and do Python
+    não é o operador de coluna do Spark. Remover o campo elimina uma verificação de negócio obrigatória.
+  wrong:
+    a: Esta opção não atende ao requisito de transformação declarado. Use `and` do Python em vez de `&` para tornar
+      determinístico o comportamento de valores nulos.
+    b: Esta opção não atende ao requisito de transformação declarado. Substitua o status nulo por ready antes de
+      avaliar a condição.
+    d: Esta opção não atende ao requisito de transformação declarado. Remova a coluna de status antes da filtragem
+      para que somente o valor de amount determine a aceitação.

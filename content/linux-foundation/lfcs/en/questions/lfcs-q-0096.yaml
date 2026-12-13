@@ -1,0 +1,46 @@
+id: lfcs-q-0096
+exam: lfcs
+objective_ids:
+- lfcs-users-and-groups-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A systemd service's memory use rises sharply during a batch. Operators want pressure and reclaim before
+  a final boundary, and a last-resort cap for runaway use.
+question: Which unit policy best matches those two goals?
+options:
+- id: a
+  text: Set MemoryMax as the primary throttle and MemoryHigh as the unlimited fallback.
+- id: b
+  text: Set MemoryHigh as the main pressure control and MemoryMax as the final absolute boundary.
+- id: c
+  text: Set a PAM soft nproc limit and use Bash ulimit to control the service after it starts.
+- id: d
+  text: Set TasksMax for memory pressure and CPUQuota as the absolute memory ceiling.
+answer:
+- b
+explanation:
+  correct: systemd documents MemoryHigh as the main mechanism for memory control and MemoryMax as an absolute limit
+    and last line of defense.
+  wrong:
+    a: This reverses the intended roles; MemoryMax can invoke the OOM killer when the limit cannot contain usage.
+    c: PAM nproc counts processes in applicable login sessions, while an operator's shell cannot retroactively set
+      a service's cgroup memory policy.
+    d: TasksMax controls tasks and CPUQuota controls CPU allocation; neither is a memory boundary.
+sources:
+- url: https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html
+  title: systemd.resource-control
+  checked: '2026-12-13'
+  expect:
+  - MemoryHigh= as the main control mechanism
+  - MemoryMax= as the last line of defense
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

@@ -1,0 +1,44 @@
+id: cnpa-q-0086
+exam: cnpa
+objective_ids:
+- cnpa-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A client needs all production service components owned by group:default/dispatch. It currently returns
+  development components owned by that group as well as production services belonging to other groups.
+question: How should the client express the desired selection in one filter set?
+options:
+- id: a
+  text: Match owner and lifecycle as separate filter sets so either condition may qualify
+- id: b
+  text: Request every entity, then remove services only by their display title
+- id: c
+  text: Match kind, owner, and lifecycle conditions together in the same filter set
+- id: d
+  text: Match only lifecycle and assume the owner is implied by the portal login
+answer:
+- c
+explanation:
+  correct: Conditions within one filter set are combined with AND, so kind, owner, and lifecycle can all be required.
+  wrong:
+    a: Separate filter sets are combined with OR, which would allow entities matching only one set.
+    b: Display titles are not a reliable substitute for structured entity filters.
+    d: A user’s portal identity does not implicitly restrict the query to one owner unless the query or authorization
+      policy does so.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/software-catalog-api/
+  title: Backstage Software Catalog API
+  checked: '2026-12-13'
+  expect:
+  - conditions effectively have an AND between them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

@@ -1,0 +1,44 @@
+id: redis-q-0014
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python endpoint loads a Redis JSON contract and must retrieve only the city property under the customer
+  object.
+question: Which path should the endpoint pass to redis-py to target that nested property?
+options:
+- id: a
+  text: $.customer[city]
+- id: b
+  text: customer.$.city
+- id: c
+  text: $customer.city
+- id: d
+  text: $.customer.city
+answer:
+- d
+explanation:
+  correct: The root marker is $, followed by dot notation for the customer object and its city member.
+  wrong:
+    a: Bracket notation for a quoted property requires a quoted name, while this path uses an unquoted identifier
+      in that form.
+    b: The root marker belongs at the beginning of the path, not between property names.
+    c: The root marker is followed by a path separator before the first named property.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/json/
+  title: JSON (Redis)
+  checked: '2026-12-13'
+  expect:
+  - JSONPath
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

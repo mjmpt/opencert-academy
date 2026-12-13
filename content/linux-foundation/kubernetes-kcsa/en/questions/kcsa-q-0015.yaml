@@ -1,0 +1,44 @@
+id: kcsa-q-0015
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team changes a Deployment from a version tag to a digest, but newly created Pods cannot pull the image.
+  Events show registry authentication failures.
+question: Which response addresses the observed failure while preserving artifact identity?
+options:
+- id: a
+  text: Fix the workload’s approved registry credential integration and keep the digest reference.
+- id: b
+  text: Enable privileged mode on the container.
+- id: c
+  text: Set the imagePullPolicy to Always and retry.
+- id: d
+  text: Replace the digest with a mutable public tag.
+answer:
+- a
+explanation:
+  correct: Correcting the approved credential integration resolves the authentication failure while the digest continues
+    to identify the artifact.
+  wrong:
+    b: Privileged mode changes container permissions and does not fix registry authentication.
+    c: Always controls pull behavior, not registry credentials, so authentication failures remain.
+    d: A mutable public tag changes artifact identity and does not address the workload's approved registry access.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - imagePullPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: pmp-q-0191
+exam: pmp
+lang: pl
+scenario: "Usunięcie przeszkody wymaga, aby dyrektor finansowy udostępnił środki, ale kierownik projektu waha się przed zaangażowaniem go, ponieważ chodzi o niewielką kwotę."
+question: "Który element wspomagający ma zastosowanie?"
+options:
+- { id: a, text: "Bezterminowo prosić programistów o stosowanie obejścia" }
+- { id: b, text: "Określić i zastosować strategię interwencji z udziałem odpowiednich interesariuszy, w tym eskalację, gdy uprawnienia należą do osoby spoza zespołu" }
+- { id: c, text: "Poczekać, aż kwota stanie się większa" }
+- { id: d, text: "Opłacić wydatek z budżetu zespołu bez upoważnienia" }
+explanation:
+  correct: "Strategia interwencji obejmuje zaangażowanie osoby mającej wymagane uprawnienia. Zakres działań powinien być proporcjonalny do wpływu przeszkody, a nie do wysokości kwoty."
+  wrong:
+    a: "Stałe stosowanie obejść utrwala blokadę."
+    c: "Niewielkie przeszkody wymagające zgody konkretnej osoby mogą powodować nieproporcjonalnie duże opóźnienia."
+    d: "Nieupoważniony wydatek narusza zasady zarządzania finansami."

@@ -1,0 +1,51 @@
+id: ghactions-q-0096
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization secret should be available to exactly three repositories. An administrator is writing
+  an automation that rotates the secret and must update its access policy at the same time.
+question: Which API approach matches that requirement?
+options:
+- id: a
+  text: Omit visibility because organization secrets are accessible only to repository administrators.
+- id: b
+  text: Set visibility to `private` and provide the repository names in the secret value field.
+- id: c
+  text: Set visibility to `all` and rely on each workflow to ignore the secret in other repositories.
+- id: d
+  text: Set visibility to `selected` and include the IDs of the three allowed repositories.
+answer:
+- d
+explanation:
+  correct: The organization secret endpoint supports `selected` visibility with selected repository IDs. That expresses
+    the required allow-list in the secret access policy.
+  wrong:
+    a: The API requires a visibility choice when creating or updating an organization secret. Repository administrator
+      status does not replace that setting.
+    b: '`private` is an access category, not an exact three-repository selection, and repository names do not belong
+      in the secret value.
+
+      '
+    c: '`all` grants broader organization repository access than requested. Workflow conventions do not enforce
+      secret visibility.
+
+      '
+sources:
+- url: https://docs.github.com/en/rest/actions/secrets
+  title: REST API endpoints for GitHub Actions Secrets
+  checked: '2026-12-13'
+  expect:
+  - Lists all secrets available in an organization without revealing their encrypted values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

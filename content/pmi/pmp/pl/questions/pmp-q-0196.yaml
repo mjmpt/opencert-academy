@@ -1,0 +1,20 @@
+id: pmp-q-0196
+exam: pmp
+lang: pl
+scenario: 'Dla ryzyka związanego z kluczowym dostawcą istnieje plan reakcji: zakwalifikować drugie źródło dostaw. Mija sześć tygodni, a działania kwalifikacyjne nie zostały rozpoczęte, podczas gdy narażenie rośnie.'
+question: Który element zawiódł?
+options:
+- id: a
+  text: Realizowanie planu zarządzania ryzykiem, czyli wdrażanie uzgodnionych reakcji zgodnie z harmonogramem
+- id: b
+  text: Monitorowanie ryzyk i kontrolowanie ich
+- id: c
+  text: Prowadzenie rejestru ryzyk
+- id: d
+  text: Komunikowanie statusu ryzyk
+explanation:
+  correct: Plan trzeba realizować. Niewdrożone reakcje pozostawiają narażenie na niezmienionym poziomie, ustalonym podczas analizy.
+  wrong:
+    b: Monitorowanie pozwoliłoby wykryć odchylenie, ale problem opisany w scenariuszu polega na braku realizacji.
+    c: Prowadzenie rejestru pozwala zapisywać informacje o ryzyku, lecz go nie ogranicza.
+    d: Komunikowanie statusu rzetelnie informuje o braku działania, ale go nie naprawia.

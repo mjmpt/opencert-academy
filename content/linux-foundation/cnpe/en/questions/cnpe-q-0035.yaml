@@ -1,0 +1,44 @@
+id: cnpe-q-0035
+exam: cnpe
+objective_ids:
+- cnpe-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An HPA for a report worker cannot calculate CPU utilization, and the platform dashboard shows the container
+  has no CPU request.
+question: What should the operator verify first to make this utilization metric usable?
+options:
+- id: a
+  text: Raise the HPA maximum replicas until the scheduler accepts more workers.
+- id: b
+  text: Add a CPU request to the container and confirm the resource metrics are available.
+- id: c
+  text: Replace the CPU target with a memory limit measured from node capacity.
+- id: d
+  text: Remove the deployment readiness probe so the HPA can observe CPU directly.
+answer:
+- b
+explanation:
+  correct: CPU utilization is calculated relative to the CPU request, so the request must be defined. The operator
+    should also confirm the metrics pipeline supplies observations.
+  wrong:
+    a: A larger replica ceiling does not define the missing utilization denominator or provide metric samples.
+    c: A memory limit is not a substitute for the CPU request used by this CPU utilization target.
+    d: Readiness controls traffic eligibility and does not create CPU requests or resource metric data.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+  title: Horizontal Pod Autoscaling
+  checked: '2026-12-13'
+  expect:
+  - resource requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

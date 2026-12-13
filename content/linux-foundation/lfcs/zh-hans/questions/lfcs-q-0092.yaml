@@ -1,0 +1,20 @@
+id: lfcs-q-0092
+exam: lfcs
+lang: zh-hans
+scenario: 管理员在 Bash 配置文件中设置了 TOOL_HOME。交互式 shell 中可以显示该变量，但从该 shell 启动的命令无法看到它。
+question: 管理员首先应验证什么？
+options:
+- id: a
+  text: TOOL_HOME 是否已导出到子进程继承的环境中。
+- id: b
+  text: 该配置文件是否设置为可执行，以便子进程能够解析它。
+- id: c
+  text: nofile 硬限制是否高于 TOOL_HOME 的值。
+- id: d
+  text: /etc/profile 是否已复制到该命令的工作目录中。
+explanation:
+  correct: 变量在 shell 中可见，但只有导出该变量或以其他方式将其纳入环境后，子进程才能接收到它。
+  wrong:
+    b: 启动文件由 shell 读取，不会由子进程作为可执行程序运行；此处的关键问题是缺少 export。
+    c: nofile 控制文件描述符，与环境变量是否被继承无关。
+    d: Bash 会根据调用模式读取适用的启动文件；它不要求当前目录中存在 /etc/profile。

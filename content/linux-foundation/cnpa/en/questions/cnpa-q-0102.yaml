@@ -1,0 +1,45 @@
+id: cnpa-q-0102
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform initiative reduced change lead time for a mobile application. Executives want to rank all engineering
+  groups by a single combined DORA score, including a batch analytics service with monthly release windows.
+question: Which reporting approach best supports valid interpretation of the initiative?
+options:
+- id: a
+  text: Report the mobile service's measures with its event rules and context, then review its trend over comparable
+    periods.
+- id: b
+  text: Remove instability measures so differences in reliability do not affect the comparison.
+- id: c
+  text: Combine every service into one score and rank teams by deployment frequency.
+- id: d
+  text: Treat every production outage as failed deployment recovery time regardless of cause.
+answer:
+- a
+explanation:
+  correct: Service-level context and consistent definitions make the trend interpretable without blending unlike
+    delivery models.
+  wrong:
+    b: Omitting instability gives an incomplete picture of delivery performance.
+    c: A single score hides service context, and frequency alone omits instability and the other throughput measures.
+    d: Failed deployment recovery time focuses on recovery from a failed deployment, not every unrelated outage.
+sources:
+- url: https://dora.dev/insights/dora-metrics-history/
+  title: A history of DORA software delivery metrics
+  checked: '2026-12-13'
+  expect:
+  - DORA now utilizes five metrics to measure software delivery performance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

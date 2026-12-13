@@ -1,0 +1,20 @@
+id: ica-q-0007
+exam: istio-ica
+lang: zh-hans
+scenario: 某集群团队已使用 Helm 安装 ambient 模式。团队看到了 `istio-base`、`istiod`、CNI 和 ztunnel 发布版本，但尚未选择将测试命名空间接入 ambient 模式。
+question: 运维人员应如何将测试工作负载置于 ambient 数据平面中？
+options:
+- id: a
+  text: 将 `istio-base` 发布版本名称更改为命名空间名称
+- id: b
+  text: 添加 Gateway API CRD，使所有命名空间自动接入
+- id: c
+  text: 在每个应用程序命名空间中安装单独的 ztunnel 发布版本
+- id: d
+  text: 向命名空间添加文档中指定的 ambient 数据平面标签
+explanation:
+  correct: 接入 ambient 模式需要显式选择工作负载。将文档中指定的标签应用于目标命名空间，即可将其中的工作负载标记为使用 ambient 模式。
+  wrong:
+    a: Base chart 安装共享 CRD 和集群角色。重命名其 Helm 发布版本不会选择工作负载接入 ambient 模式。
+    b: 只有在使用 Gateway API 时才需要其 CRD。安装这些 CRD 不会使命名空间接入 ambient 数据平面。
+    c: Ztunnel 作为节点代理组件部署。它不会在每个应用程序命名空间中安装一个发布版本。

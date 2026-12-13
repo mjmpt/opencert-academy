@@ -1,0 +1,23 @@
+id: pcet-q-0036
+exam: python-pcet
+lang: es
+scenario: Una prueba de un clasificador de prioridad falla de forma intermitente porque llama a la API activa de
+  tickets, que a veces no está disponible. El cambio en revisión solo se refiere a la decisión del clasificador
+  para determinados campos de entrada.
+question: ¿Qué debería cambiar el equipo para que este comportamiento se pueda probar de forma repetible y aislada?
+options:
+- id: a
+  text: Aumentar la espera antes de cada llamada para que sea más probable que responda la API activa.
+- id: b
+  text: Sustituir la dependencia de la API externa por un doble de prueba controlado para la prueba del clasificador.
+- id: c
+  text: Capturar todas las excepciones en la prueba e indicar que tuvo éxito cuando la API no esté disponible.
+- id: d
+  text: Eliminar las aserciones y conservar la llamada a la API como prueba de que se ejecutó la prueba.
+explanation:
+  correct: Un doble de prueba controlado aísla la lógica de decisión de la disponibilidad de la red y permite repetir
+    las entradas.
+  wrong:
+    a: Una espera más larga no elimina la disponibilidad externa como causa de resultados inestables.
+    c: Considerar que los fallos de dependencias son éxitos oculta si el clasificador cumple su contrato.
+    d: Eliminar las aserciones deja sin verificar que el comportamiento observado coincida con el requisito.

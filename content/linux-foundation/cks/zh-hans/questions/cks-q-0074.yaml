@@ -1,0 +1,20 @@
+id: cks-q-0074
+exam: cks
+lang: zh-hans
+scenario: 生产环境中的工作进程会将生成的文件写入 /var/lib/worker。这些文件在 Pod 替换后仍需保留，而 /usr/local/bin 中的镜像二进制文件在运行时必须保持不变。
+question: 哪种存储设计最能满足这两项要求？
+options:
+- id: a
+  text: 保持根文件系统可写，并依靠非 root UID 保护二进制文件。
+- id: b
+  text: 在 /var 上挂载 emptyDir，使所有工作进程路径都可写。
+- id: c
+  text: 使用只读根文件系统，并在 /var/lib/worker 处挂载权限控制适当的持久卷。
+- id: d
+  text: 将生成的文件存储在容器可写层中，并增加副本数。
+explanation:
+  correct: 只读根文件系统可保护镜像路径，而持久卷则为必须在 Pod 生命周期结束后继续保留的数据提供单独管理的位置。
+  wrong:
+    a: 以非 root 身份运行并不会使根文件系统不可变，也不能保证归属于该身份的二进制文件不会被更改。
+    b: emptyDir 是临时存储，将其挂载到整个 /var 的范围超出了必要需求。
+    d: 容器可写层不是适当的持久存储位置，增加副本也无法保留其中的内容。

@@ -1,0 +1,48 @@
+id: cba-q-0032
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator validates `app-config.yaml` and `app-config.production.yaml` before a Backstage rollout. A
+  plugin key is misspelled, and the pipeline should catch it before deployment.
+question: Which check is designed to validate configuration against the app's assembled schema?
+options:
+- id: a
+  text: '`kubectl rollout status deployment/backstage`'
+- id: b
+  text: '`yarn build:backend`'
+- id: c
+  text: '`kubectl get secrets -n backstage`'
+- id: d
+  text: '`backstage-cli config:check`'
+answer:
+- d
+explanation:
+  correct: Backstage configuration documentation identifies `backstage-cli config:check` as a way to validate configuration
+    against the assembled JSON Schema.
+  wrong:
+    a: This reports rollout progress in Kubernetes and does not validate Backstage configuration keys against plugin
+      schemas.
+    b: Building the backend creates the deployable backend bundle but is not the documented configuration schema
+      check.
+    c: Listing Secret objects does not inspect the application configuration schema or detect a misspelled plugin
+      key.
+sources:
+- url: https://backstage.io/docs/conf/
+  title: Static Configuration in Backstage
+  checked: '2026-12-13'
+  expect:
+  - You can validate your configuration against the schema using backstage-cli config:check
+  - Configuration is validated using JSON Schema definitions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

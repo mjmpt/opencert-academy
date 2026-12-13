@@ -1,0 +1,20 @@
+id: kcn-q-0067
+exam: kcna
+lang: zh-hans
+scenario: 某项目的公开文档描述了一个 API，但团队尚未测试当前部署版本。该系统将成为关键遥测依赖项。哪类证据最能作为批准采用该项目的依据？
+question: 架构评审应要求什么？
+options:
+- id: a
+  text: A dated review of releases and security handling, plus a representative compatibility and failure test.
+- id: b
+  text: A screenshot of the project in a landscape category and a recent conference talk.
+- id: c
+  text: A statement that all cloud native projects are designed for portable operation.
+- id: d
+  text: A list of the project’s dependencies without examining maintenance ownership.
+explanation:
+  correct: 有日期的维护和安全审查，再加上对所需集成和故障行为的测试，可以直接评估这项运维依赖。
+  wrong:
+    b: 发现工具的渠道和社区曝光度无法证明所需的运维行为。
+    c: 笼统的架构目标无法证明此部署具有可移植性或可靠性。
+    d: 依赖项清单有帮助，但维护责任归属和运行时行为同样不可或缺。

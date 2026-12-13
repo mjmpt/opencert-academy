@@ -1,0 +1,25 @@
+id: az700-q-0037
+exam: az-700
+lang: es
+scenario: Un sitio de comercio minorista usa un nombre de host para su tienda y un grupo de backend independiente
+  para las solicitudes con la ruta `/orders/`. Ambos servicios usan el mismo frontend de Application Gateway.
+question: ¿Qué configuración de enrutamiento cumple el requisito?
+options:
+- id: a
+  text: Una regla basada en rutas con un mapa de rutas coincidentes y grupos de backend
+- id: b
+  text: Una regla básica que selecciona un grupo según la cadena de consulta
+- id: c
+  text: Un perfil ponderado de Traffic Manager para las dos rutas URL
+- id: d
+  text: Una regla NAT de entrada para el backend de pedidos
+explanation:
+  correct: Una regla de Application Gateway basada en rutas puede dirigir distintas rutas URL a diferentes
+    grupos de backend a través del agente de escucha.
+  wrong:
+    b: Una regla básica reenvía las solicitudes del agente de escucha con un único comportamiento de backend,
+      y los mapas de rutas de Application Gateway coinciden con las rutas, no con las cadenas de consulta.
+    c: Traffic Manager devuelve respuestas DNS de endpoints y no puede elegir un backend según una ruta
+      URL HTTP.
+    d: La NAT de entrada asigna un puerto de frontend a una instancia específica; no enruta rutas HTTP
+      entre grupos.

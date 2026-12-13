@@ -1,0 +1,20 @@
+id: awsdop-q-0084
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某个监控事件识别出一台代理设置已发生偏差的测试实例。补救操作必须确保生产环境不受影响。
+question: Automation 运行手册在执行修改步骤之前应做什么？
+options:
+- id: a
+  text: 读取资源元数据，并要求账户、区域和环境标签均符合预期。
+- id: b
+  text: 信任事件来源，因为 EventBridge 已经选定了目标。
+- id: c
+  text: 先对账户中的每个实例应用更改，然后检查结果。
+- id: d
+  text: 仅将实例显示名称用作资源标识。
+explanation:
+  correct: Systems Manager Automation 可以执行运行手册，但仍需验证事件输入。在进行更改之前，先检查资源身份和资格。
+  wrong:
+    b: 事件匹配并不能证明特定资源属于操作范围。
+    c: 大范围更改会扩大影响，且不符合所述边界。
+    d: 显示名称可能重复或更改，无法证明资源属于特定环境。

@@ -1,0 +1,20 @@
+id: gcpnet-q-0078
+exam: google-cloud-network-engineer
+lang: ja
+scenario: 2つのアタッチメントが1つの基盤となる物理回線を共有しています。
+question: チームは、独立した物理障害保護が得られると想定できますか？
+options:
+- id: a
+  text: はい。各アタッチメントは個別の障害ドメインです
+- id: b
+  text: いいえ。DNSSECが有効でない限り
+- id: c
+  text: はい。VLAN IDが異なる場合です
+- id: d
+  text: いいえ。どちらも共有する物理回線に依存します
+explanation:
+  correct: 1つの回線を共有するアタッチメントは、その回線の障害モードも共有します。
+  wrong:
+    a: アタッチメントが別々でも、物理経路が異なるとは限りません。
+    b: DNSSECはリンクの耐障害性とは無関係です。
+    c: VLAN識別子によって物理的な経路の多様性が生まれるわけではありません。

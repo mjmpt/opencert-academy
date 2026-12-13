@@ -1,0 +1,24 @@
+id: pcet-q-0008
+exam: python-pcet
+lang: es
+scenario: Una tienda en línea implementa pequeños cambios de código varias veces por semana. Un cambio reciente
+  en el cálculo de descuentos interrumpió un comportamiento existente del carrito.
+question: ¿Qué práctica del ciclo de vida tiene más probabilidades de proporcionar comentarios repetibles después
+  de cada cambio propuesto?
+options:
+- id: a
+  text: Ejecutar pruebas automatizadas como parte del flujo de trabajo de cambios y revisar los fallos.
+- id: b
+  text: Pedir al equipo de operaciones que inspeccione los archivos de código fuente después de cada implementación.
+- id: c
+  text: Posponer todas las comprobaciones hasta una revisión manual mensual del lanzamiento.
+- id: d
+  text: Reemplazar las comprobaciones de regresión por una única encuesta a los clientes.
+explanation:
+  correct: Las comprobaciones automatizadas pueden ejecutarse repetidamente durante los flujos de trabajo de desarrollo
+    e implementación, mientras las personas siguen revisando qué significan los fallos.
+  wrong:
+    b: La inspección del código fuente por sí sola no ejercita repetidamente el comportamiento esperado.
+    c: Una revisión mensual proporciona comentarios tardíos y puede dejar sin comprobar los cambios intermedios.
+    d: Los comentarios de los clientes pueden revelar problemas, pero no reemplazan las comprobaciones de regresión
+      repetibles.

@@ -1,0 +1,21 @@
+id: az700-q-0044
+exam: az-700
+lang: ko
+scenario: 회사는 `/old-login`을 `/signin`으로 변경하려 합니다. 브라우저 주소가 갱신되어 책갈피와 복사한 링크에 새 경로가 사용되어야 합니다.
+question: 요구 사항을 충족하는 Front Door 동작은 무엇입니까?
+options:
+- id: a
+  text: '`/old-login`에서 `/signin`으로 URL 다시 쓰기'
+- id: b
+  text: '`/signin` 응답을 이전 경로에 저장하는 캐시 규칙'
+- id: c
+  text: 모든 요청을 `/signin`으로 매핑하는 원본 경로
+- id: d
+  text: '`/old-login`에서 HTTPS `/signin` URL로 리디렉션'
+explanation:
+  correct: Front Door는 리디렉션을 사용해 클라이언트가 새 HTTPS URL `/signin`을 요청하도록 합니다. 다시 쓰기는 원본으로 보내는 요청만 변경하며 클라이언트에 표시되는 URL은
+    그대로 둡니다.
+  wrong:
+    a: 다시 쓰기는 원본으로 전송되는 요청을 변경하지만 클라이언트에 표시되는 URL은 그대로 둡니다.
+    b: 캐싱은 응답 재사용 방식을 바꾸며 클라이언트에 표시되는 URL을 변경하지 않습니다.
+    c: 원본 경로는 백엔드로 전달되는 동작을 변경하며 브라우저 주소를 갱신하도록 지시하지 않습니다.

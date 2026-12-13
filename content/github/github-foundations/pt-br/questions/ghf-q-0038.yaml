@@ -1,0 +1,24 @@
+id: ghf-q-0038
+exam: github-foundations
+lang: pt-br
+scenario: Usuários de um projeto público querem comparar opções para renomear uma flag de configuração. Os mantenedores
+  ainda não concordaram com uma alteração e querem uma conversa aberta que possa incluir perguntas e contribuições
+  da comunidade.
+question: Onde os mantenedores devem promover essa exploração inicial?
+options:
+- id: a
+  text: Uma discussão habilitada para o repositório.
+- id: b
+  text: Um pull request que altera a flag antes de a proposta ser definida.
+- id: c
+  text: Um issue atribuído a todos os colaboradores do repositório.
+- id: d
+  text: Uma regra de proteção de branch na branch padrão.
+explanation:
+  correct: As discussões dão suporte a perguntas abertas e conversas sobre o projeto. Um administrador precisa habilitar
+    o recurso para o repositório.
+  wrong:
+    b: Um pull request serve para propor uma alteração concreta em uma branch, que o grupo ainda não escolheu.
+    c: Um issue pode acompanhar uma tarefa concreta, mas atribuí-lo a todos os colaboradores não cria uma conversa
+      aberta e específica.
+    d: A proteção de branch controla alterações em uma branch e não oferece um fórum para coletar opiniões dos usuários.

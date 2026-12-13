@@ -1,0 +1,20 @@
+id: az700-q-0038
+exam: az-700
+lang: zh-hans
+scenario: Application Gateway 将 API 池中的所有服务器都标记为不健康。该 API 通过 HTTPS 8443 侦听，根据主机名选择站点，并在 `/ready` 提供就绪状态。
+question: 工程师首先应在自定义探测和后端配置中核对什么？
+options:
+- id: a
+  text: 通过 HTTPS 8443 探测 `/ready`，使用预期主机名，并允许来自网关子网的流量
+- id: b
+  text: 通过 HTTP 80 探测 `/`，并移除 API 主机名
+- id: c
+  text: 从客户端子网通过端口 443 探测公共侦听器
+- id: d
+  text: 禁用探测并增加侦听器请求超时
+explanation:
+  correct: 探测必须通过后端实际使用的 HTTPS 端口和就绪路径访问后端，并采用应用程序所需的主机名行为。
+  wrong:
+    b: 该 API 不侦听 HTTP 80，而且其站点选择依赖预期主机名。
+    c: 探测评估的是后端运行状况，因此检查公共侦听器无法测试后端终结点。
+    d: 禁用运行状况检查可能会将请求发送到不可用实例；侦听器超时也无法纠正探测配置不匹配。

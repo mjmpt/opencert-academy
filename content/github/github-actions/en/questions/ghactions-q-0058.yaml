@@ -1,0 +1,45 @@
+id: ghactions-q-0058
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A repository team wants a single reusable action call to run three existing shell steps. The commands
+  already work on each selected runner and need no extra operating system packages.
+question: Which custom action type best packages these steps?
+options:
+- id: a
+  text: A Docker container action with a separate Linux image
+- id: b
+  text: A composite action containing the three workflow steps
+- id: c
+  text: A reusable workflow invoked from the job level
+- id: d
+  text: A JavaScript action with a Node entry point
+answer:
+- b
+explanation:
+  correct: A composite action groups multiple workflow steps so a workflow can invoke them as one action step.
+  wrong:
+    a: Docker packages a container environment and is limited to Linux runners, which the scenario does not require.
+    c: A reusable workflow invokes a complete workflow rather than exposing this sequence as a composite action
+      step.
+    d: JavaScript is suited to packaged code running directly on the runner, not simply bundling existing workflow
+      steps.
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions
+  title: About custom actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can build Docker container, JavaScript, and composite actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: lfcs-q-0063
+exam: lfcs
+lang: zh-hans
+scenario: 某台 systemd 服务器已将交换文件添加到 /etc/fstab。该文件有效，但管理员想立即测试此条目，并确认它已激活。
+question: 哪组操作可以直接测试符合条件的 fstab 交换条目，并验证当前激活状态？
+options:
+- id: a
+  text: 运行 systemctl daemon-reload，然后运行 swapon --show。
+- id: b
+  text: 运行 swapoff -a，然后检查 /etc/fstab。
+- id: c
+  text: 运行 mkswap -a，然后检查 free 的输出。
+- id: d
+  text: 运行 systemctl daemon-reload，然后运行 swapon -a 和 swapon --show。
+explanation:
+  correct: 编辑 fstab 后重新加载 systemd 可刷新生成的单元；swapon -a 会激活符合条件的条目，而 --show 可验证活动区域。
+  wrong:
+    a: 仅重新加载并不会启用 fstab 条目，因此显示结果只会报告先前的活动状态。
+    b: swapoff -a 会禁用已知交换区域，而不是测试新条目的激活情况。
+    c: mkswap -a 不是激活命令，也不会读取 fstab 条目。

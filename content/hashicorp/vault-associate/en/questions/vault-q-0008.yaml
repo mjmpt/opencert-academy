@@ -1,0 +1,44 @@
+id: vault-q-0008
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer signs in through OIDC while a Kubernetes workload separately logs in with a service account
+  token.
+question: How should Vault treat the resulting clients?
+options:
+- id: a
+  text: The workload inherits the engineer’s identity because both use Vault.
+- id: b
+  text: The employee’s OIDC login changes the Kubernetes service account.
+- id: c
+  text: Only the employee receives a Vault token because workloads cannot authenticate.
+- id: d
+  text: Both authenticate and receive Vault tokens, but their identities and lifecycles differ.
+answer:
+- d
+explanation:
+  correct: Different methods can authenticate distinct principals and produce Vault tokens.
+  wrong:
+    a: Separate login identities should not be implicitly merged.
+    b: OIDC login does not modify Kubernetes identity configuration.
+    c: Workloads can authenticate using machine methods.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth/jwt
+  title: JWT/OIDC authentication (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+  - Once a JWT has been validated as being properly signed and not expired
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

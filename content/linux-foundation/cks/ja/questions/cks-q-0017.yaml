@@ -1,0 +1,22 @@
+id: cks-q-0017
+exam: cks
+lang: ja
+scenario: デプロイメント用 ServiceAccount は、意図どおり `staging` 内の Deployment を更新できます。確認の結果、本番環境の RoleBinding がないにもかかわらず、`production`
+  内の Deployment も更新できることがわかりました。
+question: 予期しない本番環境の権限の原因を特定するため、管理者はまず何を調査すべきですか？
+options:
+- id: a
+  text: ServiceAccount トークンの有効期限と、投影ボリュームの設定。
+- id: b
+  text: すべての ClusterRoleBinding とその subject グループ、次に参照されている ClusterRole のルール。
+- id: c
+  text: Pod の readiness probe と Deployment のロールアウト履歴。
+- id: d
+  text: 本番環境の名前空間の ResourceQuota オブジェクトと LimitRange オブジェクト。
+explanation:
+  correct: ClusterRoleBinding は、本番環境を含むクラスタ全体に名前空間スコープの権限を割り当てることができます。subject と参照されている ClusterRole のルールを調べれば、ServiceAccount
+    の ID またはその所属グループのいずれかに更新動詞が付与されているかどうかがわかります。
+  wrong:
+    a: トークンの有効期間は認証情報の有効性に影響しますが、その ID にどの RBAC ルールが認可を与えるかには影響しません。
+    c: Probe とロールアウト履歴は、ワークロードの健全性と変更履歴に関するものであり、認可の付与には関係しません。
+    d: Quota と上限はリソース消費や値を制限するものであり、Deployment の更新を認可する RBAC の判断には関係しません。

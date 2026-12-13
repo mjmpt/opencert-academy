@@ -1,0 +1,43 @@
+id: cnpa-q-0089
+exam: cnpa
+objective_ids:
+- cnpa-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An application team needs to find the support owner and documentation for a service already running in
+  production. The team maintains a catalog descriptor in its repository.
+question: Which portal capability best meets this need?
+options:
+- id: a
+  text: A scaffolder template that generates a new repository from starter files.
+- id: b
+  text: A software catalog entry that exposes the component and its ownership relationship.
+- id: c
+  text: A deployment controller that reconciles workloads with declared state.
+- id: d
+  text: A pipeline runner that executes the service build after each commit.
+answer:
+- b
+explanation:
+  correct: The catalog presents software entities and relationships so users can find ownership and context.
+  wrong:
+    a: A template creates a new component workflow; it does not primarily locate an existing service.
+    c: A controller reconciles resources and is not the catalog interface for ownership lookup.
+    d: A build runner executes pipeline steps but does not provide catalog relationships.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/life-of-an-entity/
+  title: The Life of an Entity (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - presented through an API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

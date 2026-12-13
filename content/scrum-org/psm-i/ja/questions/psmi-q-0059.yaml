@@ -1,0 +1,20 @@
+id: psmi-q-0059
+exam: psm-i
+lang: ja
+scenario: Sprint Reviewで、ステークホルダーから顧客ニーズが変化したという情報が共有されました。
+question: Reviewの目的に合った対応はどれですか？
+options:
+- id: a
+  text: Product Ownerが新しい情報を検討し、Product Backlogを見直すことができる。
+- id: b
+  text: Scrum Masterが会議中にSprint Backlogを変更する。
+- id: c
+  text: ステークホルダーがDevelopersに、現在のSprintで新たな作業を割り当てる。
+- id: d
+  text: チームが次のSprint Planningまで議論を延期する。
+explanation:
+  correct: Sprint Reviewでは成果と変化する状況を検査します。Product Ownerは顧客に関する新しい情報を使ってProduct Backlogを見直すことができます。
+  wrong:
+    b: Scrum MasterはSprint Backlogの所有者ではありません。DevelopersはSprint Goalの達成に向けて、必要に応じてSprint Backlogを見直します。
+    c: ステークホルダーは意見を提供しますが、Developersに作業を割り当てることはありません。Sprint BacklogはDevelopersが管理します。
+    d: Reviewは変更について今すぐ話し合う機会です。Product OwnerはSprint Planningを待たずに変更を検討できます。

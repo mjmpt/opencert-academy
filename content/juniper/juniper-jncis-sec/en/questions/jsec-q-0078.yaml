@@ -1,0 +1,49 @@
+id: jsec-q-0078
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-identity-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company uses JIMS with Active Directory. Group membership is correct, but security wants to know why
+  the SRX can match a user role against traffic from a particular endpoint.
+question: Which sequence best describes the identity information path that enables this match?
+options:
+- id: a
+  text: The SRX reads the directory group from the packet payload and compares it with the policy.
+- id: b
+  text: JIMS correlates user, group, and address information, then the SRX uses the received mapping in its authentication
+    table.
+- id: c
+  text: JIMS sends the policy action to Active Directory, which permits the endpoint's session.
+- id: d
+  text: The security policy writes a username into the SRX table after matching the destination address.
+answer:
+- b
+explanation:
+  correct: JIMS collects directory group data and address-to-user evidence, correlates the records, and makes the
+    mapping available to the SRX. The firewall uses received mapping information for identity-aware enforcement.
+  wrong:
+    a: A group membership is not carried as a directory attribute in ordinary transit packet payload for the SRX
+      to inspect.
+    c: JIMS distributes identity information to enforcement points; the SRX policy applies the traffic action rather
+      than Active Directory.
+    d: The mapping must be available to identity lookup before a policy can match the user's role. A destination
+      match does not create identity data.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/jims/JIMS/topics/topic-map/how-jims-works.html
+  title: JIMS Architecture, Workflow and Functionalities (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - communicates with Microsoft Active Directory
+  - generates authentication entries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

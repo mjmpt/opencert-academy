@@ -1,0 +1,44 @@
+id: pcet-q-0032
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A package maintainer has edited many Python files and wants a quick syntax compilation check across the
+  package tree before a test environment is available.
+question: Which command best fits this static check?
+options:
+- id: a
+  text: '`python3 -m unittest` to verify every possible input path.'
+- id: b
+  text: '`python3 -m doctest package_dir` to test every function''s business rules.'
+- id: c
+  text: '`python3 -m compileall package_dir` to compile source files recursively.'
+- id: d
+  text: '`python3 package_dir` to prove all modules return correct results.'
+answer:
+- c
+explanation:
+  correct: '`compileall` can compile Python source files in a directory tree and report syntax failures.'
+  wrong:
+    a: '`unittest` runs test cases that exist. It neither compiles every behavior guarantee nor covers every possible
+      input automatically.'
+    b: '`doctest` executes interactive examples it finds. It does not infer every function''s business rules.'
+    d: Executing a path is not a general recursive compile check and cannot establish correctness of every result.
+sources:
+- url: https://docs.python.org/3/library/compileall.html
+  title: compileall module documentation
+  checked: '2026-12-13'
+  expect:
+  - This module provides some utility functions to support installing Python libraries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

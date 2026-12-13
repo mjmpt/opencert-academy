@@ -1,0 +1,25 @@
+id: ghactions-q-0115
+exam: github-actions
+lang: pt-br
+scenario: A política de uma empresa permite apenas fontes de ações analisadas. Um fluxo de trabalho faz referência
+  a uma ação de terceiros por uma tag de lançamento mutável, e a organização quer que a revisão de código permitida
+  permaneça estável entre análises.
+question: Qual alteração atende melhor a esse requisito e preserva a política de lista de permissões?
+options:
+- id: a
+  text: Fixar a ação aprovada em seu SHA completo do commit analisado e manter sua fonte permitida.
+- id: b
+  text: Permitir todas as ações do Marketplace e confiar no nome da tag para identificar a versão.
+- id: c
+  text: Copiar o nome da ação para o resumo do fluxo de trabalho para que os revisores possam encontrá-la depois.
+- id: d
+  text: Permitir qualquer ação publicada por um proprietário com selo de verificação.
+explanation:
+  correct: Um SHA completo do commit fixa a referência do fluxo de trabalho em uma revisão específica. A fonte ainda
+    precisa cumprir a política e o processo de análise existentes.
+  wrong:
+    b: Uma tag mutável pode apontar para códigos diferentes posteriormente, e permitir todas as ações elimina a
+      restrição de fontes.
+    c: Um resumo documenta uma execução, mas não restringe a referência da dependência nem as fontes permitidas.
+    d: A verificação do publicador é um sinal de identidade, não uma garantia de que cada revisão da ação foi analisada
+      ou deva ser permitida.

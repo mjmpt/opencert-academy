@@ -1,0 +1,45 @@
+id: lpidev-q-0072
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator creates an egress NetworkPolicy for a sensitive Pod, but the Pod can still reach an unapproved
+  endpoint. The cluster uses a CNI plugin that has not been checked for policy support.
+question: What is the best first action to determine whether the policy can enforce the intended boundary?
+options:
+- id: a
+  text: Add a second policy with an empty egress list and assume it overrides existing rules.
+- id: b
+  text: Confirm the network plugin implements NetworkPolicy and test an allowed and denied connection.
+- id: c
+  text: Change the Pod's ServiceAccount to default so network rules become active.
+- id: d
+  text: Add a ClusterRole that denies the Pod's outbound packets.
+answer:
+- b
+explanation:
+  correct: NetworkPolicy enforcement depends on a supporting network plugin, so verify implementation and exercise
+    representative traffic paths.
+  wrong:
+    a: Applicable NetworkPolicy rules combine additively; a later policy does not override earlier allows.
+    c: A ServiceAccount controls API identity and does not enable CNI network policy enforcement.
+    d: RBAC authorizes Kubernetes API operations and does not filter Pod network packets.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Creating a NetworkPolicy resource without a controller that implements it will have no effect
+  - The effects of those egress lists combine additively
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

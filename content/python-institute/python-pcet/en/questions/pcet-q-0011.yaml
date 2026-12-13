@@ -1,0 +1,44 @@
+id: pcet-q-0011
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A clinic is testing a scheduling change that can assign overlapping appointments to the same room. The
+  team has identified serious service impact if this occurs.
+question: Which test plan best addresses the stated risk?
+options:
+- id: a
+  text: Check only that the appointment page title is visible.
+- id: b
+  text: Exercise overlapping and adjacent appointment intervals, then verify reservation behavior.
+- id: c
+  text: Run an unrelated report test because it has stable test data.
+- id: d
+  text: Count all Python source lines without executing the scheduling code.
+answer:
+- b
+explanation:
+  correct: The cases target the overlap condition and its boundary, then verify the behavior that protects room
+    assignments.
+  wrong:
+    a: Page-title visibility does not exercise conflicting appointment intervals.
+    c: Stable data is convenient, but the report does not address the identified scheduling failure.
+    d: Source line count gives no behavioral evidence about whether conflicting reservations are prevented.
+sources:
+- url: https://pythoninstitute.org/pcet-exam-syllabus
+  title: PCET Exam Syllabus (Python Institute)
+  checked: '2026-12-13'
+  expect:
+  - focus testing on critical and high-risk areas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

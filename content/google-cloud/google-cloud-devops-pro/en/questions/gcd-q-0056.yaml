@@ -1,0 +1,44 @@
+id: gcd-q-0056
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants to keep traces only when errors are found after all spans are available.
+question: Which statement should guide the design?
+options:
+- id: a
+  text: Cloud Trace applies tail sampling automatically when an alert detects errors
+- id: b
+  text: Set a trace label that tells Cloud Trace to buffer every span until completion
+- id: c
+  text: Route spans to a log bucket because log retention enables native tail sampling
+- id: d
+  text: Cloud Trace does not support tail-based sampling, so use an intermediary collector if tail decisions are
+    required
+answer:
+- d
+explanation:
+  correct: Cloud Trace requires sending components to make sampling decisions. An intermediary can receive complete
+    traces, evaluate them, and relay selected spans.
+  wrong:
+    a: Alert policies notify on conditions; they do not buffer spans for a tail decision.
+    b: A trace label does not enable native tail sampling.
+    c: Log bucket retention controls log storage and does not change trace sampling.
+sources:
+- url: https://docs.cloud.google.com/trace/docs/trace-sampling
+  title: Trace sampling (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Trace sampling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

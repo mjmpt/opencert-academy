@@ -1,0 +1,23 @@
+id: dbde-q-0079
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um estágio do Spark tem 200 tarefas. A duração da tarefa no percentil 75 é de 42 segundos, enquanto a
+  duração máxima é de 110 segundos.
+question: Qual problema o engenheiro deve investigar primeiro?
+options:
+- id: a
+  text: Somente uma sobreposição de agendamentos no nível do job
+- id: b
+  text: O tempo de inicialização do cluster antes do início do estágio
+- id: c
+  text: Possível distorção na distribuição dos dados, causando lentidão em um pequeno número de tarefas
+- id: d
+  text: A ausência de um grafo de tarefas no Lakeflow Jobs
+explanation:
+  correct: Um valor máximo muito maior que o percentil 75 pode indicar distorção na distribuição dos dados, que
+    deve ser confirmada examinando-se a distribuição dos dados.
+  wrong:
+    a: A sobreposição de agendamentos pode afetar o enfileiramento, mas não explica essa cauda de duração das tarefas
+      dentro do estágio.
+    b: A inicialização do cluster ocorre fora da distribuição de duração das tarefas de um estágio em execução.
+    d: O estágio do Spark existe independentemente da exibição do grafo de tarefas do Lakeflow Jobs.

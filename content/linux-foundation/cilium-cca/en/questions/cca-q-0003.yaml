@@ -1,0 +1,43 @@
+id: cca-q-0003
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-architecture-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team is tracing packet handling on a Cilium node and wants to identify the hook that runs earliest when
+  a packet arrives at a supported network driver.
+question: Which eBPF hook should the team associate with that early receive point?
+options:
+- id: a
+  text: XDP attached at the network driver receive path.
+- id: b
+  text: The tc ingress hook after initial stack processing.
+- id: c
+  text: The socket send hook for each TCP write.
+- id: d
+  text: The Kubernetes readiness probe handler.
+answer:
+- a
+explanation:
+  correct: Cilium documentation places XDP at the earliest point in the networking driver receive path.
+  wrong:
+    b: The tc ingress hook runs later, after the stack has performed initial packet processing.
+    c: Socket send and receive hooks operate on socket messages rather than the earliest driver receive point.
+    d: A readiness probe is an application health mechanism, not a Linux networking hook.
+sources:
+- url: https://docs.cilium.io/en/stable/network/ebpf/intro/
+  title: Introduction to the Cilium eBPF datapath
+  checked: '2026-12-13'
+  expect:
+  - earliest point possible in the networking driver
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

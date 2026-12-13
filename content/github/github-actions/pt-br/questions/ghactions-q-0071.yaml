@@ -1,0 +1,23 @@
+id: ghactions-q-0071
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe publica um repositório público de actions e quer que os usuários o encontrem pelo processo
+  padrão de listagem automática do Marketplace.
+question: Onde o arquivo de metadados da action deve estar localizado para essa listagem?
+options:
+- id: a
+  text: Somente em um diretório .github oculto
+- id: b
+  text: Na raiz do repositório
+- id: c
+  text: No repositório que chama o workflow
+- id: d
+  text: No arquivo de release, sem metadados no repositório
+explanation:
+  correct: As orientações de publicação do Marketplace do GitHub dizem que o arquivo de metadados deve estar na
+    raiz do repositório para a listagem automática.
+  wrong:
+    a: Um arquivo de metadados aninhado não atende à localização na raiz especificada para a listagem automática.
+    c: O repositório de workflow do consumidor não hospeda os metadados da action do publicador.
+    d: Um arquivo somente no arquivo de release não corresponde aos metadados na raiz do repositório esperados pelo
+      fluxo de publicação.

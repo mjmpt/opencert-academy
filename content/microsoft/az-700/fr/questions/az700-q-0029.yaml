@@ -1,0 +1,31 @@
+id: az700-q-0029
+exam: az-700
+objective_ids:
+- az700-connectivity-4
+type: single
+lang: fr
+scenario: Un détaillant a besoin d’une connectivité VPN pour ses succursales, du transit de réseau virtuel et de
+  stratégies avancées de routage de hub entre les régions Azure.
+question: Quelle référence SKU de Virtual WAN l’architecte doit-il sélectionner ?
+options:
+- id: a
+  text: Standard
+- id: b
+  text: Basic
+- id: c
+  text: Local
+- id: d
+  text: Premium
+explanation:
+  correct: Standard prend en charge les fonctionnalités plus étendues de Virtual WAN utilisées dans les conceptions
+    de transit de production, notamment la connectivité de réseau virtuel et le routage avancé des hubs.
+  wrong:
+    b: Basic est destiné à une architecture VPN site à site limitée.
+    c: Local est un niveau ExpressRoute, pas une référence SKU de Virtual WAN.
+    d: Premium est un niveau ExpressRoute, pas une référence SKU de Virtual WAN.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about
+  title: À propos d’Azure Virtual WAN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Azure Virtual WAN is a networking service that brings many networking

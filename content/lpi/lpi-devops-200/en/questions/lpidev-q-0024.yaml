@@ -1,0 +1,45 @@
+id: lpidev-q-0024
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A GitHub Actions workflow deploys a service after tests pass. The security team requires an authorized
+  approver before a production job can access deployment credentials.
+question: Which control most directly enforces that requirement?
+options:
+- id: a
+  text: Use a protected deployment environment that requires approval and limits secret access.
+- id: b
+  text: Store the credentials in a repository file and delete it after use.
+- id: c
+  text: Add a sleep step before the production deployment command.
+- id: d
+  text: Rename the deployment job so it appears later in the workflow view.
+answer:
+- a
+explanation:
+  correct: GitHub Actions environments can require approval for a job and limit access to secrets until the protection
+    rule is satisfied.
+  wrong:
+    b: A repository file exposes credentials to source readers and does not provide an approval gate.
+    c: A delay gives no identity-based authorization or credential boundary.
+    d: Job display order is not an authorization control.
+sources:
+- url: https://docs.github.com/en/actions/get-started/continuous-deployment
+  title: Continuous deployment (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - use environments to require approval for a job to proceed, restrict which branches can trigger a workflow, or
+    limit access to secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

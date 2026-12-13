@@ -1,0 +1,45 @@
+id: vault-q-0011
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Several engineer entities need the same maintained access policy, while their individual identities
+  remain distinct.
+question: Which identity construct should carry the shared policy?
+options:
+- id: a
+  text: A separate auth method for each policy rule.
+- id: b
+  text: An alias for every secret path.
+- id: c
+  text: A root token stored as the team identity.
+- id: d
+  text: A group with the shared policy attached.
+answer:
+- d
+explanation:
+  correct: Groups organize entities and can carry shared policies.
+  wrong:
+    a: Auth methods validate credentials, they do not replace group organization.
+    b: Aliases map auth identities to entities, not secret paths.
+    c: A root token is not a suitable team identity.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/identity
+  title: Identity (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+    - Vault provides an identity management solution through the Identity secrets engine . For more information about the Identity secrets engine
+
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

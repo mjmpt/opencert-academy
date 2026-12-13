@@ -1,0 +1,46 @@
+id: pcdb-q-0063
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a PostgreSQL migration, the destination has completed its initial load and is applying source changes.
+  The team plans to switch application writes during a maintenance window.
+question: Which condition should the operator establish immediately before promotion?
+options:
+- id: a
+  text: The source accepts writes while the destination has a separate test transaction.
+- id: b
+  text: The initial snapshot completed, regardless of the current CDC phase.
+- id: c
+  text: The application has been pointed to the destination while the source remains writable.
+- id: d
+  text: The source is no longer receiving writes and replication has caught up to the agreed boundary.
+answer:
+- d
+explanation:
+  correct: Cutover requires stopping source writes, confirming replication catch-up, and then promoting the destination
+    to avoid an incomplete boundary.
+  wrong:
+    a: Separate writes create divergent histories and do not establish that the destination contains all source
+      transactions.
+    b: Snapshot completion does not include subsequent source changes that CDC must deliver.
+    c: Switching clients before controlling source writes risks split activity and inconsistent data.
+sources:
+- url: https://docs.cloud.google.com/database-migration/docs/postgres/migration-types
+  title: PostgreSQL migration flow
+  checked: '2026-12-13'
+  expect:
+  - stop writes to the source database
+  - replication lag reaches zero
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

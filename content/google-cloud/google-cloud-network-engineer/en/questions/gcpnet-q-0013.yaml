@@ -1,0 +1,45 @@
+id: gcpnet-q-0013
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team wants Pod addresses to be routable within the VPC and wants firewall rules to target Pod
+  ranges rather than every node address.
+question: Which cluster network mode best fits this requirement?
+options:
+- id: a
+  text: A routes-based cluster that depends on custom static routes for Pod reachability.
+- id: b
+  text: A cluster that assigns external IP addresses directly to every Pod.
+- id: c
+  text: A VPC-native cluster that uses alias IP ranges for IPv4 Pod addresses.
+- id: d
+  text: A cluster that places Pod addresses in the subnet primary range with node addresses.
+answer:
+- c
+explanation:
+  correct: VPC-native clusters use alias IP ranges for IPv4 and provide Pod addresses that are natively routable
+    in the VPC. Pod ranges can also be used for targeted firewall rules.
+  wrong:
+    a: Routes-based clusters rely on custom static routes, which is not the requested mode.
+    b: External Pod addresses are not the described VPC-native design and are unnecessary for VPC routing.
+    d: VPC-native clusters allocate node addresses from the primary range and Pod addresses from secondary ranges.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips
+  title: VPC-native clusters (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - VPC-native is the default network mode
+  - single subnet secondary IPv4 address range
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

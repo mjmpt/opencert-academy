@@ -1,0 +1,27 @@
+id: awsscs-q-0033
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa utiliza una base de referencia de parches personalizada que aprueba las actualizaciones de seguridad
+  después de un período de revisión. El panel de cumplimiento más reciente indica que todos los nodos administrados cumplen
+  con los requisitos, pero el último análisis completado correctamente se realizó hace varias semanas.
+question: ¿Qué debería concluir el ingeniero de seguridad antes de informar sobre el estado actual de la flota?
+options:
+- id: a
+  text: La flota es segura porque el cumplimiento de la base de referencia abarca todos los controles de seguridad.
+- id: b
+  text: Es posible que la instantánea esté desactualizada, así que ejecute una operación actual y compruebe la cobertura de
+    los nodos administrados.
+- id: c
+  text: Patch Manager actualiza automáticamente las versiones principales del sistema operativo durante los análisis.
+- id: d
+  text: La base de referencia debería sustituirse por todos los parches disponibles, independientemente de las pruebas.
+explanation:
+  correct: El cumplimiento de parches refleja la operación completada correctamente más reciente y su hora de captura. Actualice
+    la evidencia y confirme que todos los nodos previstos están administrados antes de afirmar cuál es el estado actual.
+  wrong:
+    a: Una base de referencia solo define el cumplimiento de parches. No evalúa la identidad, la configuración de aplicaciones,
+      la exposición de la red ni todos los demás controles de seguridad.
+    c: Patch Manager no realiza actualizaciones a versiones principales del sistema operativo, y un análisis informa el estado
+      en lugar de actualizar las versiones.
+    d: Las reglas de la base de referencia definen los parches aprobados por la organización. Eliminar la revisión y la validación
+      puede provocar fallos operativos y no resuelve el problema de la evidencia desactualizada en los informes.

@@ -1,0 +1,44 @@
+id: jsec-q-0013
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A firewall engineer is diagnosing a new site-to-site VPN. The remote gateway appears in the IKE association
+  display, but there is no corresponding data association.
+question: Which negotiation should the engineer investigate next?
+options:
+- id: a
+  text: Recheck the LAN default route before confirming any IKE state.
+- id: b
+  text: Change the external interface address even though IKE is established.
+- id: c
+  text: Replace the VPN with a route-based tunnel and remove peer authentication.
+- id: d
+  text: Compare the Phase 2 IPsec proposal and traffic selectors on both peers.
+answer:
+- d
+explanation:
+  correct: IKE Phase 1 establishes the protected peer channel. The IPsec data SA is negotiated in Phase 2, so compare
+    its proposal and selectors.
+  wrong:
+    a: A LAN route can affect forwarding, but the missing IPsec SA points first to Phase 2 establishment.
+    b: An established IKE association is evidence that the peer exchange already reached Phase 1 success.
+    c: Route-based forwarding does not remove IKE authentication or explain a Phase 2 negotiation failure.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-ike-basics.html
+  title: Internet Key Exchange (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - After the participants have established a secure and authenticated channel, they proceed through Phase 2
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

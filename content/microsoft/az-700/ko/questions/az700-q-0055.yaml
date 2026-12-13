@@ -1,0 +1,20 @@
+id: az700-q-0055
+exam: az-700
+lang: ko
+scenario: 클레임 스포크가 이름으로 특정 공급업체의 HTTPS API에 연결해야 합니다. 해당 경로는 이미 Azure Firewall을 가리킵니다.
+question: 대상 요구 사항을 가장 잘 표현하는 규칙 유형은 무엇입니까?
+options:
+- id: a
+  text: 모든 아웃바운드 TCP 포트에 적용하는 네트워크 규칙
+- id: b
+  text: 승인된 FQDN과 HTTPS에 적용하는 애플리케이션 규칙
+- id: c
+  text: 스포크 원본 주소를 변환하는 NAT 규칙
+- id: d
+  text: Firewall Manager의 사용자 지정 DNS 규칙
+explanation:
+  correct: 애플리케이션 규칙은 지원되는 애플리케이션 프로토콜과 이름으로 지정된 대상을 표현합니다.
+  wrong:
+    a: 광범위한 네트워크 규칙은 구체성이 떨어지며 FQDN 애플리케이션 대상을 표현하지 않습니다.
+    c: NAT 규칙은 주소나 포트를 변환하며 아웃바운드 애플리케이션 허용을 정의하지 않습니다.
+    d: Firewall Manager는 정책과 라우팅을 관리하지만 DNS 규칙 유형을 제공하지 않습니다.

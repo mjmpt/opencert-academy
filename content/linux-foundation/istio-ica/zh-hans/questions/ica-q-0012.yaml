@@ -1,0 +1,20 @@
+id: ica-q-0012
+exam: istio-ica
+lang: zh-hans
+scenario: 集群团队审查一个 IstioOperator 覆盖配置，并看到一项禁用 Pilot 组件的请求。审查者希望配置使用安装 API 提供的直接组件控制项。
+question: 团队应使用哪个字段通过 IstioOperator API 禁用 Pilot？
+options:
+- id: a
+  text: '`spec.meshConfig.pilot.enabled: false`'
+- id: b
+  text: '`spec.profile: disabled`'
+- id: c
+  text: '`spec.components.pilot.enabled: false`'
+- id: d
+  text: '`spec.values.pilot.namespace: disabled`'
+explanation:
+  correct: 组件启用状态在 `components.<component name>` 下表达，因此 Pilot 对应的直接字段是 `components.pilot.enabled`。
+  wrong:
+    a: '`meshConfig` 控制由控制平面组件使用的网格配置。它不是组件启用状态的配置路径。'
+    b: '`profile` 用于选择安装配置文件。`disabled` 不是关闭单个组件的文档规定方式。'
+    d: '`values` 是图表传递参数，而 `namespace` 不表示 Pilot 是否已启用。安装 API 为此提供了直接的组件字段。'

@@ -1,0 +1,44 @@
+id: kcsa-q-0044
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.9
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team adds an egress default-deny policy to a namespace. Application calls by IP address work, but requests
+  using service names fail after the change.
+question: Which change most directly restores name resolution while retaining restricted egress?
+options:
+- id: a
+  text: Add a narrow egress rule for DNS traffic to the cluster DNS Pods
+- id: b
+  text: Add an IP block covering all Pod addresses to the deny policy
+- id: c
+  text: Add an ingress rule allowing all traffic to every Pod in the namespace
+- id: d
+  text: Change every Service from ClusterIP to LoadBalancer
+answer:
+- a
+explanation:
+  correct: Egress isolation blocks outbound DNS unless a policy permits the required DNS traffic. The rule should
+    target the cluster's DNS endpoints and protocol as deployed.
+  wrong:
+    b: A broad IP block does not create an allow rule and would undermine the restricted policy design.
+    c: Ingress rules govern traffic entering selected Pods, not DNS queries initiated by the application.
+    d: Service type does not restore pod egress permission to the cluster DNS service.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

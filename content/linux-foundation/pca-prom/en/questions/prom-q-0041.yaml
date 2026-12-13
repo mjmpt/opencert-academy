@@ -1,0 +1,44 @@
+id: prom-q-0041
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-time-aggregation
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform review compares two gateways. Samples from one gateway are much denser because the other had
+  scrape gaps, and an engineer presents avg_over_time as a time-weighted average.
+question: What should the reviewer explain about the function's weighting?
+options:
+- id: a
+  text: Each hour gets equal weight regardless of how many samples it contains.
+- id: b
+  text: Each observed sample gets equal weight, even if sample timestamps are unevenly spaced.
+- id: c
+  text: Only the earliest and latest samples determine the result.
+- id: d
+  text: Samples from a series with scrape gaps are automatically replaced with zeroes.
+answer:
+- b
+explanation:
+  correct: Prometheus documents equal weighting for values in the interval, even when they are not equally spaced.
+  wrong:
+    a: The function averages samples, not fixed time buckets.
+    c: That describes neither the average nor the function's input set.
+    d: A missing observation is not automatically a zero-valued sample.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: PromQL query functions
+  checked: '2026-12-13'
+  expect:
+  - all values in the specified interval have the same weight
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

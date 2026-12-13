@@ -1,0 +1,20 @@
+id: awsdeng-q-0087
+exam: aws-data-engineer
+lang: ja
+scenario: 監査担当者が、BI ツールから送信されたステートメントも含め、クラスターに対して実行されたすべての SQL ステートメントを求めています。
+question: Query Editor v2 の履歴で十分ですか？
+options:
+- id: a
+  text: はい、すべてのクライアントのクエリ履歴を自動的にインポートします
+- id: b
+  text: いいえ、表示されるのは Query Editor v2 から実行されたクエリであり、すべてのクライアントのクエリではないため
+- id: c
+  text: いいえ、Query Editor v2 はクエリ履歴を一切保存しないため
+- id: d
+  text: はい、Limit 100 が無効になっていれば
+explanation:
+  correct: ドキュメントに記載された履歴の対象範囲は、Query Editor v2 を使用して実行されたクエリです。
+  wrong:
+    a: エディタは、すべてのクライアントからのクエリをインポートするとは主張していません。
+    c: Query Editor v2 では、エディタタブとノートブックタブで実行したクエリの履歴を確認できます。
+    d: 結果の制限によって履歴の対象範囲が変わることはありません。

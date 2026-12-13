@@ -1,0 +1,44 @@
+id: ghf-q-0081
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A small research organization wants continuity if its sole organization owner loses access. The remaining
+  members need repository access but do not perform organization administration.
+question: What governance change best addresses the continuity gap?
+options:
+- id: a
+  text: Give every repository contributor the Owner role
+- id: b
+  text: Maintain at least two owners and limit the role to people who need organization administration
+- id: c
+  text: Replace all repository roles with Write
+- id: d
+  text: Use a deploy key as a second organization owner
+answer:
+- b
+explanation:
+  correct: GitHub advises limiting owners, but retaining no fewer than two for ownership continuity.
+  wrong:
+    a: Broad owner grants create unnecessary organization-wide administrative access.
+    c: Write is a repository role and does not provide organization ownership continuity.
+    d: A deploy key provides repository access for automation and cannot administer an organization.
+sources:
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization
+  title: Roles in an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Organization owners have complete administrative access to your organization. This role should be limited, but
+    to no less than two people, in your organization.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

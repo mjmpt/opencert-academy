@@ -1,0 +1,26 @@
+id: ghf-q-0001
+exam: github-foundations
+lang: es
+scenario: El equipo de programación de citas de una clínica necesita determinar qué cambio de configuración precedió
+  a un fallo en los recordatorios y restaurar una versión anterior conocida si es necesario.
+question: ¿Qué capacidad del control de versiones ayuda más directamente al equipo a investigar este cambio?
+options:
+- id: a
+  text: Una regla de permisos que aprueba cada cambio antes de guardarlo.
+- id: b
+  text: Un monitor que registra cada recordatorio entregado por el servicio en ejecución.
+- id: c
+  text: Un historial que registra los cambios del proyecto y permite a los colaboradores comparar versiones.
+- id: d
+  text: Un programador de implementaciones que restaura automáticamente el servicio después de una interrupción.
+explanation:
+  correct: El control de versiones registra el historial de cambios y permite comparar versiones anteriores y posteriores
+    del proyecto. Esto ayuda a localizar un cambio en el código fuente, aunque también puede ser necesario contar
+    con evidencia del entorno de ejecución para explicar el fallo.
+  wrong:
+    a: Las políticas de acceso y revisión pueden controlar los cambios, pero el control de versiones no aprueba
+      automáticamente cada cambio.
+    b: La supervisión del entorno de ejecución puede aportar evidencia sobre la entrega, pero no es la capacidad
+      de historial de versiones que se describe aquí.
+    d: La programación de implementaciones es una capacidad operativa independiente y no es el propósito principal
+      del control de versiones.

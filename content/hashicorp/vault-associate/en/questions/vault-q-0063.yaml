@@ -1,0 +1,44 @@
+id: vault-q-0063
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A batch platform needs a separate scoped database login for each run. After a run ends, the login should
+  be revocable through Vault's lease lifecycle.
+question: What should the administrator configure?
+options:
+- id: a
+  text: Store one shared password in KV and distribute it to every run.
+- id: b
+  text: Encrypt a shared password with Transit and reuse the database account.
+- id: c
+  text: Wrap a static password and treat unwrapping as database user creation.
+- id: d
+  text: Configure a database secrets engine role that creates scoped credentials.
+answer:
+- d
+explanation:
+  correct: A database role can issue credentials and associate them with leases for lifecycle management.
+  wrong:
+    a: KV can store a password, but does not create separate database identities for runs.
+    b: Transit encrypts data. Reusing one database account does not meet the per-run identity requirement.
+    c: Response wrapping controls delivery of a response. It does not create a database account.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets
+  title: Secrets Engines | Vault
+  checked: '2026-12-12'
+  expect:
+  - KV secrets engine
+  - Secrets engines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

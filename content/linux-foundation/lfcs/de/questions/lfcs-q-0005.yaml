@@ -1,0 +1,25 @@
+id: lfcs-q-0005
+exam: lfcs
+lang: de
+scenario: Eine systemd-Unit verwendet Type=exec, aber der Pfad zur Dienstdatei wurde während einer Bereitstellung
+  geändert. Die Betreiber benötigen eine Startoperation, die einen Ausführungsfehler meldet, statt allein das Starten
+  eines Forks als Bereitschaft zu behandeln.
+question: Welches Verhalten sollten sie für diesen Diensttyp erwarten?
+options:
+- id: a
+  text: Der Manager betrachtet den Start als erfolgreich, sobald die Dienstdatei ausgeführt wird.
+- id: b
+  text: Der Manager markiert den Dienst als bereit, sobald die Unit-Datei eingelesen wurde.
+- id: c
+  text: Der Manager wartet, bis jede Clientanfrage erfolgreich abgeschlossen wurde.
+- id: d
+  text: Der Manager wartet, bis der Prozess einen Fork ausführt und dessen ursprünglicher Elternprozess beendet
+    wird.
+explanation:
+  correct: Type=exec verschiebt den Zeitpunkt des erfolgreichen Starts, bis die Ausführung der konfigurierten Dienstdatei
+    gelingt. Eine fehlende ausführbare Datei wird daher gemeldet.
+  wrong:
+    b: Das Lesen einer Unit-Definition ist nicht der für Type=exec beschriebene Startmeilenstein.
+    c: Der Start eines systemd-Dienstes wartet normalerweise nicht darauf, dass sämtliche Arbeit der Anwendung für
+      Clients abgeschlossen ist. Dies wird separat durch eine Zustands- oder Arbeitslastprüfung kontrolliert.
+    d: Dieses Startmodell beschreibt Type=forking, nicht Type=exec.

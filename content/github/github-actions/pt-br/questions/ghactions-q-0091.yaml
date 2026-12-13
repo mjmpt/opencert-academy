@@ -1,0 +1,28 @@
+id: ghactions-q-0091
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe de engenharia de lançamento tem 18 repositórios, mas apenas dois publicam lançamentos assinados. O nome
+  de host do registro é compartilhado por todos os repositórios de build, enquanto a credencial de publicação deve ficar restrita
+  a esses dois repositórios de lançamento.
+question: Qual configuração é a mais adequada?
+options:
+- id: a
+  text: Armazene ambos os valores como variáveis no escopo da organização e permita o acesso a todos os repositórios.
+- id: b
+  text: Armazene o nome de host como uma variável da organização com acesso aos repositórios selecionados, e a credencial
+    como um segredo limitado aos dois repositórios de lançamento.
+- id: c
+  text: Armazene o nome de host como um segredo do repositório em cada repositório de build, e a credencial como uma variável
+    da organização.
+- id: d
+  text: Inclua o nome de host e a credencial em um arquivo de fluxo de trabalho compartilhado por todos os repositórios.
+explanation:
+  correct: O nome de host é uma configuração compartilhada não confidencial, portanto uma variável da organização é adequada.
+    A credencial de publicação é confidencial e deve ser um segredo com acesso limitado aos dois repositórios.
+  wrong:
+    a: Uma variável não é o local adequado para uma credencial, e permitir o acesso a todos os repositórios amplia o acesso
+      além do limite de lançamento especificado.
+    c: Um segredo do repositório duplica dados não confidenciais, enquanto uma variável da organização exporia a credencial
+      como configuração sem mascaramento.
+    d: O código-fonte do fluxo de trabalho é uma configuração visível, não um armazenamento protegido de credenciais, e o
+      arquivo compartilhado revelaria a credencial a todos os repositórios que o utilizam.

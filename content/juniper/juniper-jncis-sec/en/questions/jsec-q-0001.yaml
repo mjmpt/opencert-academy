@@ -1,0 +1,47 @@
+id: jsec-q-0001
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-idp-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A branch SRX sees an approved collaboration application on an alternate TCP port. The policy team wants
+  IDP to recognize the application rather than treating the port as its identity.
+question: Which capability provides that application context?
+options:
+- id: a
+  text: The IDP attack database changes the destination port before inspection.
+- id: b
+  text: The routing table maps the destination port to a business application name.
+- id: c
+  text: A security policy converts every permitted TCP port into an application identity.
+- id: d
+  text: Application Identification uses predefined signatures to classify supported traffic.
+answer:
+- d
+explanation:
+  correct: Juniper documents AppID as using predefined signatures to identify supported applications, including
+    those operating on nonstandard ports.
+  wrong:
+    a: IDP evaluates traffic against configured rules and objects. It does not rewrite a destination port to create
+      an application identity.
+    b: Routing selects a path based on network information. It does not provide application classification from
+      a port.
+    c: A permitted transport port does not uniquely identify an application. AppID provides the classification input.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/idp-policy/topics/topic-map/security-idp-application-identification.html
+  title: Application Identification (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - predefined application signatures
+  - nonstandard ports
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

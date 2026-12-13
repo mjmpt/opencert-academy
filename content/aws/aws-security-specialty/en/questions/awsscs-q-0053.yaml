@@ -1,0 +1,46 @@
+id: awsscs-q-0053
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workload reaches a managed AWS service through an interface endpoint in its VPC. An auditor asks whether
+  this proves the application payload is encrypted between the workload and service.
+question: What is the most accurate response?
+options:
+- id: a
+  text: Yes, endpoint network interfaces encrypt every application protocol automatically.
+- id: b
+  text: No, private connectivity controls the path; verify the service protocol's encryption separately.
+- id: c
+  text: Yes, because private routing makes service authorization unnecessary.
+- id: d
+  text: No, because interface endpoints always route through the public internet.
+answer:
+- b
+explanation:
+  correct: Private endpoints provide a private access path, but the client protocol and service configuration determine
+    cryptographic protection for the connection.
+  wrong:
+    a: Endpoint placement does not automatically transform an unencrypted application protocol into TLS.
+    c: Network reachability and authorization are separate controls; identity and resource policies still apply.
+    d: Interface endpoints are a private connectivity mechanism, so claiming they always use public internet routing
+      reverses their purpose.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain5.html
+  title: 'Content Domain 5: Data Protection'
+  checked: '2026-12-13'
+  expect:
+  - secure and private access to resources
+  - AWS PrivateLink
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: pmp-q-0041
+exam: pmp
+lang: pl
+scenario: Interesariusz oczekuje cotygodniowych indywidualnych odpraw. Projekt może zaoferować pulpit nawigacyjny i comiesięczne forum. Interesariusz czuje, że obniżono rangę jego udziału, i wycofuje się ze współpracy.
+question: Która reakcja najlepiej uzgodni oczekiwania?
+options:
+- id: a
+  text: Poprowadzić rozmowę, wyjaśnić ograniczenia i uzgodnić poziom zaangażowania, który nadal zaspokoi potrzeby decyzyjne interesariusza
+- id: b
+  text: Przedstawić sponsorowi żądanie interesariusza jako nieracjonalne
+- id: c
+  text: Zaprzestać angażowania tego interesariusza
+- id: d
+  text: Zgodzić się na indywidualne odprawy, a potem po cichu ich nie organizować
+explanation:
+  correct: Uzgadnianie oczekiwań odbywa się w drodze negocjacji. Uczciwie uzgodniony poziom, który odpowiada potrzebom decyzyjnym, lepiej podtrzymuje zaangażowanie niż fałszywe obietnice.
+  wrong:
+    b: Nazwanie żądań nieracjonalnymi pozwala uniknąć rozmowy o uzgodnieniu oczekiwań.
+    c: Wycofanie się oznacza rezygnację z interesariusza, którego projekt nadal potrzebuje.
+    d: Fałszywa zgoda niszczy zaufanie, gdy prawda wyjdzie na jaw.

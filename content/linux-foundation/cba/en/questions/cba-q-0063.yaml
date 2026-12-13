@@ -1,0 +1,51 @@
+id: cba-q-0063
+objective_ids:
+- cba-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations team has one Backstage backend instance with several plugins. A new reporting plugin has
+  bursty traffic, but there is no isolation or scaling requirement yet.
+question: Which statement correctly describes the relationship between the plugin and deployment topology?
+options:
+- id: a
+  text: Every backend plugin automatically runs in its own container.
+- id: b
+  text: The backend instance wires plugins, and operators choose whether to split deployments.
+- id: c
+  text: The plugin feature boundary requires a separate backend instance.
+- id: d
+  text: Frontend app composition determines the number of backend processes.
+answer:
+- b
+explanation:
+  correct: A backend instance wires plugins; operators can keep features together or split deployments for scaling
+    or isolation needs.
+  wrong:
+    a: A plugin is not automatically a process or container boundary.
+    c: Plugin separation does not mandate a separate backend deployment.
+    d: Frontend composition does not by itself determine backend process count.
+sources:
+- url: https://backstage.io/docs/overview/architecture-overview/
+  title: Architecture overview (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - The frontend includes the core Backstage UI
+  - The backend includes the backend plugins
+- url: https://backstage.io/docs/backend-system/architecture/index/
+  title: Backend System Architecture (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Plugins provide the actual features
+  - There can be no direct communication between plugins through code
+exam: cba
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

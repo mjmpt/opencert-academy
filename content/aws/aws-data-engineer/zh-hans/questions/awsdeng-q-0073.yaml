@@ -1,0 +1,20 @@
+id: awsdeng-q-0073
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 审计期间，工程师发现某个跟踪记录了控制平面更改，但调查人员无法确定工作负载访问了 S3 中的哪些对象。
+question: 工程师应检查跟踪配置中的什么内容？
+options:
+- id: a
+  text: 已为该存储桶选择相关的 S3 数据事件
+- id: b
+  text: CloudWatch Logs Insights 已为该存储桶保存查询
+- id: c
+  text: 该跟踪使用组织范围的事件数据存储保留选项
+- id: d
+  text: Glue 爬网程序已为该 S3 前缀设置计划
+explanation:
+  correct: 对象级 S3 活动属于数据事件覆盖范围，因此工程师应检查是否为相关存储桶和操作配置了选择器。
+  wrong:
+    b: 已保存的查询无法检索从未记录在日志源中的活动。
+    c: 在事件数据存储中进行保留，并不会添加之前未选择的事件类型。
+    d: 爬网程序用于编录数据结构，不会记录对象访问活动。

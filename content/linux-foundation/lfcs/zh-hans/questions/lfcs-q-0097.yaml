@@ -1,0 +1,20 @@
+id: lfcs-q-0097
+exam: lfcs
+lang: zh-hans
+scenario: 项目团队通过命名用户 ACL 向审核人员授予对一个文件的读取权限。`getfacl`显示`user:lee:r--`，但也报告该条目的`effective:---`。
+question: 管理员应首先检查什么？
+options:
+- id: a
+  text: ACL 掩码是否限制了命名用户条目
+- id: b
+  text: 目录是否具有默认 ACL
+- id: c
+  text: 文件所有者是否具有不同的 UID
+- id: d
+  text: 文件系统是否具有挂载点
+explanation:
+  correct: ACL 掩码会限制命名用户条目的有效权限。只有在审查对其他命名条目的影响后，才检查并调整它。
+  wrong:
+    b: 默认 ACL 管理子项的创建，无法解释当前文件条目为何受到掩码限制。
+    c: 所有者条目属于单独的 ACL 类别；它无法解释为什么 Lee 的命名条目被标记为无效。
+    d: 挂载点可能影响文件所属的文件系统，但无法解释显示的 ACL 掩码结果。

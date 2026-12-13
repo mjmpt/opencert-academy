@@ -1,0 +1,20 @@
+id: kcn-q-0023
+exam: kcna
+lang: zh-hans
+scenario: 一个 worker 容器成功启动后，在一次 rollout 期间反复退出。
+question: 哪项证据最有助于诊断进程故障？
+options:
+- id: a
+  text: 仅查看节点拓扑标签
+- id: b
+  text: 仅查看镜像仓库 DNS
+- id: c
+  text: 查看前一个容器的日志和终止详情
+- id: d
+  text: 仅查看 Service 选择器
+explanation:
+  correct: 先前的日志和终止数据有助于诊断启动后发生的进程故障。
+  wrong:
+    a: 节点拓扑标签涉及调度位置，与已经启动的进程退出无关。
+    b: 容器已经运行后，镜像仓库 DNS 的相关性较低。
+    d: Service 选择器影响流量路由，不会说明进程退出的原因。

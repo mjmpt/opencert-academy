@@ -1,0 +1,44 @@
+id: pcdb-q-0070
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Spanner team enables autoscaling for a launch, but wants spending bounded and sufficient headroom for
+  its tested peak.
+question: Which action is appropriate?
+options:
+- id: a
+  text: Set only a high maximum and let the service choose an unlimited minimum.
+- id: b
+  text: Set minimum and maximum capacity from measured baseline, peak tests, and budget limits, then monitor scaling.
+- id: c
+  text: Disable monitoring because autoscaling handles performance decisions.
+- id: d
+  text: Use daily average utilization as both bounds.
+answer:
+- b
+explanation:
+  correct: Bounds should reflect observed workload, approved headroom, and cost governance; monitoring reveals when
+    limits bind.
+  wrong:
+    a: An unbounded or arbitrarily high ceiling is not a cost-control plan.
+    c: Autoscaling does not replace monitoring for latency, capacity limits, or query issues.
+    d: Daily averages can miss peak demand and do not establish safe bounds.
+sources:
+- url: https://docs.cloud.google.com/spanner/docs/instance-configurations
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - read-write regions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

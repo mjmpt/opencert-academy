@@ -1,0 +1,23 @@
+id: ghactions-q-0084
+exam: github-actions
+lang: es
+scenario: Un ingeniero de seguridad agrega la lista completa de rangos IP de Actions hospedados a una lista de permitidos
+  de un proveedor. El proveedor pregunta si esto identifica únicamente los trabajos de esta organización.
+question: ¿Cuál es la mejor respuesta?
+options:
+- id: a
+  text: No, los rangos son compartidos y cambian, así que use tráfico saliente estático dedicado o NAT controlado
+    para ejecutores autohospedados
+- id: b
+  text: Sí, el rango está vinculado criptográficamente al repositorio
+- id: c
+  text: No, pero el filtrado de IP puede reemplazar los permisos del entorno
+- id: d
+  text: Sí, cada repositorio recibe un rango independiente
+explanation:
+  correct: Correcto. Los rangos compartidos de los servicios hospedados no proporcionan una identidad específica
+    de la carga de trabajo.
+  wrong:
+    b: Una dirección IP no acredita la identidad del repositorio.
+    c: Los filtros de red no reemplazan la autorización del grupo, el entorno ni el token.
+    d: La lista publicada no está dividida por repositorio.

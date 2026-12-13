@@ -1,0 +1,24 @@
+id: ghactions-q-0052
+exam: github-actions
+lang: pt-br
+scenario: Um repositório da plataforma contém um workflow com vários jobs. Outro repositório precisa executar esse
+  workflow como parte da própria execução de lançamento e passar um destino de implantação.
+question: O que o workflow chamado precisa declarar para dar suporte a esse uso?
+options:
+- id: a
+  text: Uma declaração de ação composta em runs usando composite
+- id: b
+  text: O evento workflow_call em on, com uma entrada declarada, se necessário
+- id: c
+  text: Um arquivo de metadados de starter workflow ao lado do chamador
+- id: d
+  text: Um evento workflow_dispatch com o destino como entrada manual
+explanation:
+  correct: Um workflow reutilizável precisa declarar workflow_call. Suas entradas podem definir os valores que um
+    chamador passa ao workflow chamado.
+  wrong:
+    a: Os metadados de ação composta agrupam etapas e são invocados em uma etapa de job, não como um workflow chamado
+      completo.
+    c: Os metadados de modelo descrevem uma opção apresentada durante a configuração do workflow; eles não definem
+      uma interface de chamada em tempo de execução.
+    d: workflow_dispatch permite a iniciação manual e não torna um workflow chamável por outro workflow.

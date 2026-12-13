@@ -1,0 +1,43 @@
+id: vaultadv-q-0079
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7e
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Vault Enterprise operator creates a payments tenant namespace. A client reports that its secret mount
+  is missing even though the same mount name works for engineering.
+question: What should the operator verify first?
+options:
+- id: a
+  text: That the client is targeting the payments namespace context
+- id: b
+  text: That the root token was renewed for the client
+- id: c
+  text: That the engineering mount was renamed globally
+- id: d
+  text: That namespace routing bypasses ACL policy checks
+answer:
+- a
+explanation:
+  correct: Mounts and API paths are interpreted in namespace context, so first confirm the client's namespace selection.
+  wrong:
+    b: A root token is not the appropriate fix for a tenant routing issue.
+    c: Mount names can exist in separate namespaces; a global rename is not indicated.
+    d: Namespace selection does not bypass the token's policy capabilities.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/namespaces
+  title: Namespace and secure multi-tenancy support in Vault
+  checked: '2026-12-13'
+  expect:
+  - separate login paths
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

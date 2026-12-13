@@ -1,0 +1,44 @@
+id: pcpp1-q-0046
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A desktop inventory tool must let a technician enter an asset tag, request a lookup, and keep the window
+  responsive while idle.
+question: Which design assigns the lookup to the button activation and then lets the GUI process input?
+options:
+- id: a
+  text: Call the lookup function while constructing the button and store its return value.
+- id: b
+  text: Run a loop that repeatedly reads the entry value and updates the label.
+- id: c
+  text: Pass a callback to the button and start the toolkit event loop after building the window.
+- id: d
+  text: Replace the button with a label and poll the operating system for mouse clicks.
+answer:
+- c
+explanation:
+  correct: A widget callback handles the semantic action, and the event loop dispatches input and redraw work. Keep
+    the lookup short or arrange long work without blocking the interface.
+  wrong:
+    a: Calling the function during construction runs it immediately rather than when the user activates the control.
+    b: A polling loop can occupy the GUI thread and does not use the toolkit's normal event dispatch model.
+    d: A label presents information and polling bypasses the GUI toolkit's event handling.
+sources:
+- url: https://docs.python.org/3/library/tkinter.html
+  title: tkinter, Python interface to Tcl/Tk
+  checked: '2026-12-13'
+  expect:
+  - mainloop()
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

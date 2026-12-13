@@ -1,0 +1,26 @@
+id: awsscs-q-0046
+exam: aws-security-specialty
+lang: es
+scenario: Una cuenta de datos es propietaria de un bucket de S3. Un rol de una cuenta de compilación independiente
+  tiene una política de identidad que permite GetObject, y la política del bucket especifica ese rol, pero el servicio
+  de compilación no puede asumirlo.
+question: ¿Qué política debería inspeccionar primero el administrador para resolver el fallo al asumir el rol?
+options:
+- id: a
+  text: La política de permisos del rol para la acción GetObject
+- id: b
+  text: La instrucción de la política del bucket que concede acceso de lectura a los objetos
+- id: c
+  text: La política de confianza del rol que especifica el principal autorizado para asumirlo
+- id: d
+  text: La configuración de cifrado del bucket para la clave del objeto
+explanation:
+  correct: Una política de confianza controla qué principales pueden llamar a AssumeRole. El fallo ocurre antes
+    de que la sesión pueda usar sus permisos de S3.
+  wrong:
+    a: La política de identidad controla las acciones disponibles para una sesión de rol asumido, no quién puede
+      asumir el rol.
+    b: La política del bucket autoriza el acceso al recurso una vez que existe la sesión del rol. No autoriza a
+      asumir el rol.
+    d: El cifrado puede afectar la recuperación del objeto después de la autorización, pero no establece la relación
+      de confianza del rol.

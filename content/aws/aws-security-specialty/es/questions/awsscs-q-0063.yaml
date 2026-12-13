@@ -1,0 +1,24 @@
+id: awsscs-q-0063
+exam: aws-security-specialty
+lang: es
+scenario: Un equipo de seguridad selecciona una clave KMS administrada por el cliente para un secreto, de modo que pueda controlar
+  la política de la clave. El equipo planea incluir la contraseña de la base de datos en la descripción del secreto para facilitar
+  su localización durante un incidente.
+question: ¿Qué ajuste protege mejor la información confidencial de este diseño?
+options:
+- id: a
+  text: Conservar la descripción porque la clave KMS seleccionada cifra todos los metadatos del secreto.
+- id: b
+  text: Poner la contraseña en una etiqueta, que se cifra por separado del valor.
+- id: c
+  text: Eliminar la contraseña de los metadatos porque el valor del secreto está cifrado, pero la descripción no.
+- id: d
+  text: Reemplazar la clave administrada por el cliente por una clave asimétrica para cifrar la descripción.
+explanation:
+  correct: Secrets Manager cifra el valor del secreto, mientras que el nombre, la descripción, las etiquetas y la configuración
+    de rotación no se cifran como el valor.
+  wrong:
+    a: La clave KMS protege el valor del secreto mediante cifrado de sobres; no cifra la descripción.
+    b: Las etiquetas también son metadatos y no se cifran como los valores de los secretos.
+    d: El cifrado de secretos de Secrets Manager admite claves KMS simétricas, y cambiar el tipo de clave no mantendría la
+      confidencialidad de los metadatos.

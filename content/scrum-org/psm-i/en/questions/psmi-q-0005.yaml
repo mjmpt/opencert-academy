@@ -1,0 +1,42 @@
+id: psmi-q-0005
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A product manager wants a chart showing “percent complete” for every Sprint Backlog item.
+question: The team has no shared rule for calculating the percentage  What is the best concern to raise?
+options:
+- id: a
+  text: All progress charts are forbidden in Scrum.
+- id: b
+  text: A chart can be useful only if it is approved by Scrum.org.
+- id: c
+  text: An undefined measure may create different interpretations and weak transparency.
+- id: d
+  text: The Product Owner must calculate every item percentage.
+answer:
+- c
+explanation:
+  correct: Without a shared meaning, a completion percentage may imply a state that stakeholders interpret differently.
+  wrong:
+    a: Charts can be used, but do not replace empiricism.
+    b: Scrum does not require that approval.
+    d: Developers own their Sprint Backlog plan; this is not a Product Owner calculation duty.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Transparency enables inspection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

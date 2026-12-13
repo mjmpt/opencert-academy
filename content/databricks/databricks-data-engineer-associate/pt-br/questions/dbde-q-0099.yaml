@@ -1,0 +1,23 @@
+id: dbde-q-0099
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Duas políticas distintas de filtro de linhas ABAC correspondem ao mesmo usuário e à mesma tabela, e as consultas
+  agora falham devido a um conflito de políticas.
+question: Qual é a melhor resposta administrativa?
+options:
+- id: a
+  text: Remova imediatamente todas as tags governadas do catálogo.
+- id: b
+  text: Inspecione as políticas efetivas e, em seguida, refine o escopo, as condições, as tags ou os principais para que apenas
+    o filtro pretendido seja aplicado.
+- id: c
+  text: Conceda MANAGE ao usuário para que a avaliação da política seja ignorada.
+- id: d
+  text: Substitua todas as tabelas por exibições dinâmicas sem revisar as políticas correspondentes.
+explanation:
+  correct: O Databricks identifica conflitos de políticas por meio da inspeção de políticas efetivas. Refine as condições,
+    as tags ou o direcionamento dos principais, ou consolide as políticas sobrepostas.
+  wrong:
+    a: Remover todas as tags do catálogo pode desativar controles não relacionados e não isola as correspondências conflitantes.
+    c: MANAGE não ignora a avaliação de políticas no momento da consulta nem resolve a correspondência de dois filtros distintos.
+    d: Substituir tabelas é uma medida disruptiva e deixa sem solução as condições de política sobrepostas.

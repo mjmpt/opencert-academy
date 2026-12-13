@@ -1,0 +1,45 @@
+id: awsdop-q-0097
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance analyst changes teams. Access to AWS accounts was assigned to groups through IAM Identity Center,
+  but an older runbook recommends editing each account's IAM users individually.
+question: What is the most consistent access change?
+options:
+- id: a
+  text: Keep the analyst in every group and rely on short session duration to remove permissions.
+- id: b
+  text: Create an IAM user for the analyst in every account and issue long-term access keys.
+- id: c
+  text: Update group membership and review remaining account assignments for obsolete access.
+- id: d
+  text: Attach a deny SCP to every account previously used by the analyst.
+answer:
+- c
+explanation:
+  correct: Group-based assignments let the identity lifecycle drive access. Review the remaining assignments and
+    change group membership to match the analyst's new responsibilities.
+  wrong:
+    a: Short sessions limit duration but do not remove authorization for future sessions.
+    b: Recreating identities and issuing keys adds unnecessary credential risk and lifecycle work.
+    d: An SCP is a broad organization guardrail, not an individual employee offboarding mechanism.
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html
+  title: Assign user or group access to AWS accounts
+  checked: '2026-12-13'
+  expect:
+  - assign access directly to groups rather than to individual users
+  - move that user to a different group
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

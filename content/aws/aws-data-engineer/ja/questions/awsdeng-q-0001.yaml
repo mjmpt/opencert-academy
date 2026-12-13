@@ -1,0 +1,20 @@
+id: awsdeng-q-0001
+exam: aws-data-engineer
+lang: ja
+scenario: 小売業者は、アラート用コンシューマーと別個のアーカイブ用コンシューマーに、同じリアルタイムの購入イベントを提供する必要があります。各チームはレコードを独立して処理する必要があります。
+question: この共有イベントストリーム要件に最適な取り込みサービスはどれですか？
+options:
+- id: a
+  text: Amazon Kinesis Data Streamsを使用し、別々のコンシューマーアプリケーションでストリームを読み取る。
+- id: b
+  text: 両チーム向けに1つの送信先を設定したAmazon Data Firehose。
+- id: c
+  text: 1分ごとに実行するクローラーを設定したAWS Glue Data Catalog。
+- id: d
+  text: 各コンシューマーが共有オブジェクトを1つずつポーリングするAmazon S3。
+explanation:
+  correct: Kinesis Data Streamsでは、同じストリームから複数のアプリケーションがレコードを独立して消費できます。
+  wrong:
+    b: Firehoseの配信ストリームは送信先を設定して使用するマネージド配信サービスであり、独立したコンシューマー向けの汎用共有ストリームではありません。
+    c: Data Catalogはメタデータを保存します。クローラーはリアルタイムのレコードストリームを提供しません。
+    d: 共有オブジェクトのポーリングでは、説明されている独立した継続的なストリーム消費は実現できません。

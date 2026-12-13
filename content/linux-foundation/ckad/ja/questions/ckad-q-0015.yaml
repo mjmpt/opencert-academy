@@ -1,0 +1,20 @@
+id: ckad-q-0015
+exam: ckad
+lang: ja
+scenario: blue-green の切り替え後、green のバージョンが blue では読み取れない新しいデータベース形式を書き込みます。リリース マネジャーは迅速なロールバックを維持したいと考えています。
+question: デプロイ計画で何を必須にすべきですか？
+options:
+- id: a
+  text: Scale blue to zero before green handles any production request.
+- id: b
+  text: Use a backward-compatible expand-and-contract data change while both versions may run.
+- id: c
+  text: Keep the production Service selector pointed to blue during all green tests.
+- id: d
+  text: Increase green replicas so a selector rollback becomes unnecessary.
+explanation:
+  correct: トラフィックの切り替えでは、互換性のないデータ書き込みを元に戻せません。ロールバック期間中は、バージョンとスキーマの互換性を保つ必要があります。
+  wrong:
+    a: blue を削除すると、トラフィックをすぐに戻す対象がなくなります。
+    c: すべてのトラフィックを blue に向けたままでは、予定している本番環境の切り替えが行われません。
+    d: green のレプリカを増やしても、blue が green の書き込んだデータと互換になるわけではありません。

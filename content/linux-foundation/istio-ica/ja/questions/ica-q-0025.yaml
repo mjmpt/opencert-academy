@@ -1,0 +1,20 @@
+id: ica-q-0025
+exam: istio-ica
+lang: ja
+scenario: サポートチームは、メッシュ内の `portal` サービス上の `/help` 宛てのリクエストを同じサービスに到達させ、その他の portal パスはすべて変更せずに維持したいと考えています。
+question: パスごとのルートを適用し、その他のパス用のデフォルトルートを維持する VirtualService の設計はどれですか？
+options:
+- id: a
+  text: portal ホストに一致させ、`/help` 用の HTTP URI prefix 条件を追加し、その後にデフォルトの HTTP ルートを追加する。
+- id: b
+  text: portal ホストに一致させ、URI 条件を指定せずにすべてのリクエストを `portal` 宛てにルーティングする。
+- id: c
+  text: '`help` という名前の DestinationRule subset を作成し、リクエストパスを検査させる。'
+- id: d
+  text: '`/help` 用の ingress Gateway リスナーを追加し、メッシュ内に VirtualService を設定しない。'
+explanation:
+  correct: HTTP マッチ条件で URI prefix を選択でき、後続のデフォルトルートで、その専用ルールに一致しないリクエストを処理できます。
+  wrong:
+    b: ホストのみのルートにはパス条件がないため、`/help` を他の portal パスと異なる動作にできません。
+    c: DestinationRule は宛先のポリシーと subset を定義します。リクエスト URI のマッチングは VirtualService のルートで行います。
+    d: ingress Gateway は外部からの流入動作を設定します。この内部クライアントに必要なメッシュルートの代わりにはなりません。

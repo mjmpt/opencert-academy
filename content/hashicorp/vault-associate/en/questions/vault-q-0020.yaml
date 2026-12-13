@@ -1,0 +1,48 @@
+id: vault-q-0020
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A report process reads one known KV record and has no requirement to discover other keys or
+  modify data.
+question: What is the narrowest suitable starting grant?
+options:
+- id: a
+  text: List on every path under the mount, because read is implied by listing.
+- id: b
+  text: Read on the specific record path, with no list capability unless the client requirement changes.
+- id: c
+  text: Create and update on the mount, because the report job runs on a schedule.
+- id: d
+  text: No policy, because authentication methods include data permissions.
+answer:
+- b
+explanation:
+  correct: The described use is a read of a known path, so grant the narrow read permission. Listing is
+    separate and mount-wide scope is excessive. Scheduling does not imply write permission, and authentication
+    does not replace authorization.
+  wrong:
+    a: List is distinct from read, and a mount-wide grant exceeds the known-record requirement.
+    c: A schedule says nothing about write needs. Create and update would grant unrelated modification
+      authority.
+    d: Authentication and authorization are separate. A successful login does not itself grant data access.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/policies
+  title: Policies (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - Policies are deny by default
+  - Policies are written in HCL or JSON
+  - describe which paths in Vault a user or machine is allowed to access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

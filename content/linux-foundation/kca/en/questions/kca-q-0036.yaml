@@ -1,0 +1,45 @@
+id: kca-q-0036
+exam: kca
+objective_ids:
+- kca-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A CI job reports that a new manifest fails a validation policy. The team confirms the control should reject
+  the manifest, but it does not want that expected deny to make the test suite appear broken.
+question: What should the maintainers do to make the check communicate policy intent accurately?
+options:
+- id: a
+  text: Change the policy to allow all Deployments during pull requests
+- id: b
+  text: Declare the resource and its expected result in a focused Kyverno test case
+- id: c
+  text: Run the test with an administrator kubeconfig
+- id: d
+  text: Skip the failing workflow step and inspect only the command exit code
+answer:
+- b
+explanation:
+  correct: A test case can capture the intended result for a known resource and policy combination, making an expected
+    deny part of the regression specification.
+  wrong:
+    a: Broadening enforcement to satisfy a test undermines the control rather than documenting intended behavior.
+    c: A local test suite does not require cluster administrator credentials, and additional access does not clarify
+      the expected result.
+    d: Skipping the step removes the behavior check and leaves the pipeline without meaningful evidence.
+sources:
+- url: https://kyverno.io/docs/guides/testing-policies/
+  title: Testing Policies
+  checked: '2026-12-13'
+  expect:
+  - Tests for Kyverno policies may be executed via a workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

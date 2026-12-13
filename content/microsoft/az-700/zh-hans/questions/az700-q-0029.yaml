@@ -1,0 +1,20 @@
+id: az700-q-0029
+exam: az-700
+lang: zh-hans
+scenario: 一家零售商需要分支机构 VPN 连接、VNet 中转，以及跨 Azure 区域的高级中心路由策略。
+question: 架构师应选择哪个 Virtual WAN SKU？
+options:
+- id: a
+  text: Standard
+- id: b
+  text: Basic
+- id: c
+  text: Local
+- id: d
+  text: Premium
+explanation:
+  correct: Standard 支持生产环境中转设计所需的更广泛 Virtual WAN 功能，包括 VNet 连接和高级中心路由。
+  wrong:
+    b: Basic 面向功能有限的站点到站点 VPN 架构。
+    c: Local 是 ExpressRoute 层级，不是 Virtual WAN SKU。
+    d: Premium 是 ExpressRoute 层级，不是 Virtual WAN SKU。

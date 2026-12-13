@@ -1,0 +1,45 @@
+id: awsdop-q-0039
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team must install a patch only during a named Sunday maintenance period and retain centralized patch
+  settings for its organization.
+question: Which design best fits?
+options:
+- id: a
+  text: Use an ALB health check to trigger an operating system upgrade
+- id: b
+  text: Create a State Manager association that runs immediately on creation and target every node
+- id: c
+  text: Use an Inventory collection interval as the maintenance scheduler
+- id: d
+  text: Configure a Quick Setup patch policy and schedule the operation in the approved maintenance window
+answer:
+- d
+explanation:
+  correct: A centrally managed Quick Setup patch policy supports organization-level patch configuration, while the
+    approved maintenance window controls when the operation runs.
+  wrong:
+    a: An ALB health check monitors application targets and cannot perform operating system upgrades.
+    b: An association configured to run immediately could patch before the named Sunday period, and targeting every
+      node is overly broad.
+    c: Inventory collection intervals gather data; they do not schedule patch installation.
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - Using patch policies is the recommended method for configuring your patching operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

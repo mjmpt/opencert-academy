@@ -1,0 +1,46 @@
+id: awsdeng-q-0021
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer keeps daily transaction files for years and reprocesses them when business rules change. They
+  are read occasionally, but some must be retrievable with millisecond access.
+question: Which storage approach best fits these requirements?
+options:
+- id: a
+  text: DynamoDB items with table scans for every raw file replay.
+- id: b
+  text: S3 Standard-IA for the objects, after confirming retrieval and retention economics.
+- id: c
+  text: An S3 archive tier that requires restore before access.
+- id: d
+  text: Amazon Redshift tables as the only raw file store.
+answer:
+- b
+explanation:
+  correct: S3 Standard-IA is intended for long-lived, infrequently accessed objects that still need millisecond
+    access. It preserves an object-based replay source.
+  wrong:
+    a: DynamoDB is an operational NoSQL database, not the natural store for large raw files and broad replay scans.
+    c: An archive tier with restore delays conflicts with the retrieval requirement.
+    d: A warehouse can support analytics, but it does not replace a durable raw object landing and replay source.
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes
+  checked: '2026-12-13'
+  expect:
+  - long-lived and infrequently accessed data
+  - millisecond access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

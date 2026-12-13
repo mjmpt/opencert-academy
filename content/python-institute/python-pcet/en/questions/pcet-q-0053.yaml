@@ -1,0 +1,43 @@
+id: pcet-q-0053
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An API must reject a negative transfer amount even when operators launch Python with optimization enabled.
+  The current implementation uses an assert at the input boundary.
+question: What change makes the rejection reliable in both normal and optimized runs?
+options:
+- id: a
+  text: Keep the assert and add a message explaining the rejected amount.
+- id: b
+  text: Use a test case assertion as the runtime validation statement.
+- id: c
+  text: Move the assert into a helper function called by the API.
+- id: d
+  text: Replace the assert with an if condition that raises a deliberate exception.
+answer:
+- d
+explanation:
+  correct: An explicit conditional and exception remain executable when optimization removes assert statements.
+  wrong:
+    a: A message does not prevent Python from omitting the assert under optimization.
+    b: Test case methods verify tests and are not runtime input validation.
+    c: Moving the assertion does not change its optimization behavior.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - assertEqual
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

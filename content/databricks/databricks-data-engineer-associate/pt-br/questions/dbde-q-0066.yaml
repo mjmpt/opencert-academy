@@ -1,0 +1,22 @@
+id: dbde-q-0066
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma implantação em produção exige um ID de warehouse explícito para uma validação controlada de uso único. O mapeamento
+  do target já define warehouse_id.
+question: Qual valor do comando tem precedência?
+options:
+- id: a
+  text: O padrão de nível superior em databricks.yml
+- id: b
+  text: O mapeamento de variáveis do target
+- id: c
+  text: O valor de variable-overrides.json
+- id: d
+  text: O valor de --var fornecido ao comando bundle
+explanation:
+  correct: Um valor explícito de --var no comando bundle tem precedência sobre valores de ambiente, arquivos de substituição,
+    mapeamentos do target e padrões.
+  wrong:
+    a: O padrão de nível superior é usado como fallback quando nenhum valor de precedência superior é fornecido.
+    b: Um mapeamento de target tem precedência inferior a um --var explícito fornecido ao comando.
+    c: Um arquivo de substituição de variáveis tem precedência inferior ao valor de --var da linha de comando.

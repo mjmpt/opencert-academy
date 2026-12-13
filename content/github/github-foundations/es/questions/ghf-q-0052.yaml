@@ -1,0 +1,24 @@
+id: ghf-q-0052
+exam: github-foundations
+lang: es
+scenario: Una organización implementa únicamente cambios revisados y quiere que la implementación en producción
+  espere hasta que el trabajo de pruebas finalice correctamente.
+question: ¿Qué diseño de flujo de trabajo aplica mejor la secuencia requerida?
+options:
+- id: a
+  text: Ejecute la implementación para cada pull request y confíe en que el autor la cancele.
+- id: b
+  text: Haga que el trabajo de implementación dependa del trabajo de pruebas y restrinja su desencadenante a uno
+    de confianza.
+- id: c
+  text: Use un flujo de trabajo independiente que implemente ante cualquier comentario en una incidencia.
+- id: d
+  text: Coloque las pruebas y la implementación en un mismo trabajo sin ordenar los pasos.
+explanation:
+  correct: Una dependencia entre trabajos puede exigir que las pruebas finalicen correctamente antes de la implementación,
+    mientras que un desencadenante de confianza limita la exposición.
+  wrong:
+    a: Los pull requests no son un desencadenante apropiado para implementar en producción sin restricciones.
+    c: Un comentario en una incidencia no demuestra que el código revisado haya superado las pruebas.
+    d: Los pasos de un mismo trabajo están ordenados, pero el diseño indicado debe expresar explícitamente la dependencia
+      entre trabajos y el límite de confianza.

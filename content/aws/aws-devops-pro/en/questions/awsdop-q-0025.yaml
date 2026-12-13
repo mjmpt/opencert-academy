@@ -1,0 +1,46 @@
+id: awsdop-q-0025
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team wants one approved S3 logging baseline consumed by several application stacks, with a
+  typed interface and independent versioning.
+question: Which CloudFormation feature best fits this reusable resource pattern?
+options:
+- id: a
+  text: A Systems Manager maintenance window
+- id: b
+  text: A StackSet operation targeting every account
+- id: c
+  text: A service control policy attached to the workload OU
+- id: d
+  text: A CloudFormation module with defined inputs
+answer:
+- d
+explanation:
+  correct: A CloudFormation module packages a reusable resource configuration behind an interface for use in templates.
+    It can be versioned and expose deliberate inputs.
+  wrong:
+    a: A maintenance window schedules Systems Manager tasks, rather than model a reusable CloudFormation pattern.
+    b: StackSets distribute stacks across accounts and Regions, rather than define a typed component for a caller
+      template.
+    c: An SCP constrains maximum permissions and does not package infrastructure resources.
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/modules.html
+  title: CloudFormation modules
+  checked: '2026-12-13'
+  expect:
+  - CloudFormation modules
+  - reusable resource configurations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

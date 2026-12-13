@@ -1,0 +1,35 @@
+id: ckad-q-0071
+exam: ckad
+lang: ja
+objective_ids:
+- ckad-5.3
+type: single
+difficulty_target: medium
+scenario: '`store` Ingress ルールは、pathType Prefix を使用して `/shop` のトラフィックを Service に送ります。ユーザーから、`/shopping` も同じバックエンドに到達すると報告がありましたが、アプリケーションチームが意図していたのは
+  `/shop` とその配下だけです。'
+question: Prefix の正しい解釈はどれですか？
+options:
+- id: a
+  text: '`/shopping` を含め、文字列が `/shop` で始まるすべてのパスに一致する。'
+- id: b
+  text: '`/shop` と、`/shop/cart` のようなそのパス要素の配下にあるパスに一致する。'
+- id: c
+  text: 末尾のスラッシュがある場合も含め、正確に `/shop` だけに一致する。
+- id: d
+  text: デフォルトで `/shop` を正規表現として解釈する。
+answer:
+- b
+explanation:
+  correct: Ingress の Prefix マッチングはパス要素単位です。そのため `/shop` と `/shop/cart` は一致しますが、`/shopping` は一致しません。
+  wrong:
+    a: これは文字列の単純な先頭一致の説明であり、`/shopping` まで誤って含めてしまいます。
+    c: パスを正確に一致させる場合に使うパスタイプは Exact です。
+    d: 正規表現として動作することは Prefix の標準的な意味ではありません。
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: Ingress (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - map traffic to different backends based on rules
+  - pathType
+  - ingressClassName

@@ -1,0 +1,20 @@
+id: awsdeng-q-0088
+exam: aws-data-engineer
+lang: ko
+scenario: 엔지니어가 저장된 쿼리를 새 탭에서 열고 프로덕션 환경에서 실행하려고 합니다.
+question: 실행 전에 엔지니어가 확인해야 할 사항은 무엇입니까?
+options:
+- id: a
+  text: 결과 탭을 내보냈다는 점
+- id: b
+  text: 쿼리가 정확히 100자라는 점
+- id: c
+  text: SQL이 Glue 카탈로그에 저장되어 있다는 점
+- id: d
+  text: 선택한 클러스터 또는 워크그룹과 데이터베이스
+explanation:
+  correct: AWS는 쿼리를 실행하기 전에 올바른 클러스터 또는 워크그룹과 데이터베이스가 선택되었는지 확인하도록 안내합니다.
+  wrong:
+    a: 이전 결과를 내보내도 실행 대상이 선택되지는 않습니다.
+    b: 쿼리 길이는 확인해야 할 대상이 아닙니다.
+    c: 저장된 SQL을 Glue Catalog에 저장할 필요는 없습니다.

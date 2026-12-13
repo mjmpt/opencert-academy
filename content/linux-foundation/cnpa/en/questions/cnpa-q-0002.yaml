@@ -1,0 +1,45 @@
+id: cnpa-q-0002
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retail team wants a repeatable, reviewable change to the container image and replica target of its service
+  across development and production. The team currently changes live objects by hand.
+question: Which workflow best expresses the requested declarative resource management?
+options:
+- id: a
+  text: Run separate scale and set-image commands in each cluster, then discard the command history.
+- id: b
+  text: Store a resource manifest in version control, review the desired fields, and apply it to the checked target.
+- id: c
+  text: Save the current status output as the configuration and reuse it as a manifest.
+- id: d
+  text: Ask each controller to infer the desired image from the running container.
+answer:
+- b
+explanation:
+  correct: A configuration file can describe the desired object fields and be reviewed before it is submitted through
+    the Kubernetes API.
+  wrong:
+    a: Imperative commands can be useful for bounded tasks, but discarded history does not provide durable declared
+      configuration.
+    c: Status reports observations and is not a substitute for an intentionally reviewed spec.
+    d: Controllers act on declared resources. They do not infer an approved image from a running container.
+sources:
+- url: "https://kubernetes.io/docs/concepts/overview/working-with-objects/"
+  title: Declarative Management of Kubernetes Objects Using Configuration Files
+  checked: '2026-12-13'
+  expect:
+  - "desired state"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

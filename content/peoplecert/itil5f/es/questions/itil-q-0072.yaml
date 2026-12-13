@@ -1,0 +1,27 @@
+id: itil-q-0072
+exam: itil5f
+lang: es
+scenario: Un organismo regulador pregunta cómo se controla la redacción de cartas
+  a clientes con ayuda de IA. El banco presenta un registro de casos de uso con niveles
+  de riesgo, responsables y resultados de controles de calidad por muestreo.
+question: ¿Qué concepto de ITIL (Version 5) demuestra este caso?
+options:
+- id: a
+  text: Únicamente el mapeo del flujo de valor
+- id: b
+  text: Un principio guía sin función de gobierno
+- id: c
+  text: 'Gobierno de la IA: rendición de cuentas, políticas, niveles de riesgo y evidencias
+    que orientan el uso de la IA dentro del gobierno organizativo'
+- id: d
+  text: Únicamente la gestión de proveedores
+explanation:
+  correct: El gobierno de la IA dirige y controla su uso mediante responsabilidades,
+    políticas basadas en el riesgo y evidencias, integradas en el gobierno de la organización.
+  wrong:
+    a: El mapeo muestra el flujo. No gobierna los niveles de riesgo ni la rendición
+      de cuentas.
+    b: Los principios orientan el criterio. Los registros y los niveles son mecanismos
+      de gobierno.
+    d: Los controles de proveedores son relevantes para quienes proporcionan modelos,
+      pero los casos de uso internos también necesitan gobierno.

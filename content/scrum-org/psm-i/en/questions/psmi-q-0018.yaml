@@ -1,0 +1,42 @@
+id: psmi-q-0018
+exam: psm-i
+objective_ids:
+- psmi-framework-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During an incident response Sprint, a director assigns each Developer a ticket every morning.
+question: What should the Scrum Master support?
+options:
+- id: a
+  text: Ask the director to assign smaller tickets
+- id: b
+  text: Help Developers self-manage their Sprint plan
+- id: c
+  text: Move all ticket decisions to the Product Owner
+- id: d
+  text: Replace the Daily Scrum with a manager review
+answer:
+- b
+explanation:
+  correct: The Scrum Master supports self-management, so Developers can plan and adapt their Sprint work themselves.
+  wrong:
+    a: The director assigning tickets still directs Developers instead of letting them manage their work.
+    c: Moving ticket decisions to the Product Owner would still prevent Developers from managing their Sprint plan.
+    d: Replacing the Daily Scrum with a manager review does not support self-management.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - self-managing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

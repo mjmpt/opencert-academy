@@ -1,0 +1,20 @@
+id: awsdeng-q-0043
+exam: aws-data-engineer
+lang: ko
+scenario: EventBridge 규칙 패턴이 올바르게 보이는데도 S3 PutObject 이벤트가 Glue 워크플로를 시작하지 않습니다.
+question: 관리자는 S3 데이터 이벤트의 어떤 전제 조건을 확인해야 합니까?
+options:
+- id: a
+  text: 버킷에서 S3 웹 사이트 엔드포인트를 사용하는지 여부
+- id: b
+  text: 모든 Glue 작업에 cron 일정이 있는지 여부
+- id: c
+  text: 버킷의 CloudTrail 데이터 이벤트가 기록되고 EventBridge로 전달되는지 여부
+- id: d
+  text: 크롤러가 이미 테이블을 생성했는지 여부
+explanation:
+  correct: 문서화된 설정에는 S3 데이터 이벤트를 CloudTrail에 기록하고 EventBridge로 전달하는 과정이 필요합니다.
+  wrong:
+    a: 웹 사이트 호스팅은 이벤트 전달과 관련이 없습니다.
+    b: 이벤트 트리거에는 작업 일정이 필요하지 않습니다.
+    d: 이벤트가 워크플로에 도달하기 위한 전제 조건은 카탈로그 생성이 아닙니다.

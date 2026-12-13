@@ -1,0 +1,22 @@
+id: dbde-q-0012
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma equipe espera que milhões de arquivos se acumulem em um prefixo na nuvem e que as alterações de esquema
+  sejam frequentes.
+question: Qual abordagem de ingestão melhor atende a essas características?
+options:
+- id: a
+  text: Uma única instrução COPY INTO com uma lista de arquivos crescente.
+- id: b
+  text: Um notebook que lista cada objeto antes de cada acréscimo.
+- id: c
+  text: Um comando COPY INTO separado para cada arquivo.
+- id: d
+  text: Auto Loader com um ponto de verificação persistente e um local de esquema.
+explanation:
+  correct: A Databricks recomenda o Auto Loader para cargas de trabalho com descoberta de arquivos em grande escala
+    e evolução frequente do esquema. Seus locais de estado dão suporte ao processamento incremental.
+  wrong:
+    a: Manter uma lista literal crescente torna-se trabalhoso nessa escala.
+    b: Listagens completas repetidas aumentam o trabalho de descoberta e o gerenciamento personalizado de estado.
+    c: Comandos simultâneos por arquivo são ineficientes e complicam as operações.

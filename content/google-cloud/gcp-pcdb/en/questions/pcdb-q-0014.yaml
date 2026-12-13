@@ -1,0 +1,47 @@
+id: pcdb-q-0014
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During Cloud SQL maintenance, an application loses a connection while a payment transaction is in flight.
+  The client cannot tell whether the database committed the request.
+question: What application design most safely handles this transient failure?
+options:
+- id: a
+  text: Use bounded retry with backoff and an idempotency or outcome check for the payment.
+- id: b
+  text: Keep the old connection open and wait for the instance IP to change.
+- id: c
+  text: Retry every failed payment immediately with no request identifier.
+- id: d
+  text: Increase the maintenance deny period so the interrupted transaction resumes.
+answer:
+- a
+explanation:
+  correct: Bounded retries with backoff help recover from transient errors. Idempotency or an outcome check prevents
+    duplicate payment work when commit status is uncertain.
+  wrong:
+    b: The client must reconnect. Maintenance preserves the instance endpoint, but an interrupted session is not
+      continued on the old connection.
+    c: An immediate unguarded retry can duplicate a payment if the first transaction committed before the connection
+      dropped.
+    d: A deny period affects scheduling of planned maintenance. It cannot resume an in-flight transaction or repair
+      client retry behavior.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/maintenance
+  title: Maintenance updates on Cloud SQL instances
+  checked: '2026-12-13'
+  expect:
+  - build connection and query retry logic with exponential back-off
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

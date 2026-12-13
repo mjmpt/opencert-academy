@@ -1,0 +1,23 @@
+id: ghactions-q-0013
+exam: github-actions
+lang: pt-br
+scenario: Uma tarefa de integração baseada em executor inicia seu serviço PostgreSQL, e o processo de teste é executado diretamente
+  na máquina do executor. O serviço escuta na porta 5432 do contêiner, que o fluxo de trabalho publica na porta 5432 do host.
+question: Qual host e porta o processo de teste deve usar para acessar o serviço?
+options:
+- id: a
+  text: localhost na porta 5432
+- id: b
+  text: postgres na porta 5432
+- id: c
+  text: localhost na porta 80
+- id: d
+  text: github na porta 5432
+explanation:
+  correct: O processo é executado no host do executor, então acessa uma porta publicada do serviço por meio de localhost.
+    O mapeamento expõe o listener 5432 do contêiner na porta 5432 do host.
+  wrong:
+    b: O rótulo do serviço é o nome de host DNS para um processo da tarefa executado dentro de um contêiner na rede compartilhada;
+      este processo é executado no host.
+    c: A porta 80 não faz parte do mapeamento especificado, portanto ela apontaria para outra porta do host.
+    d: GitHub não é o nome de host declarado do serviço e não identifica o endpoint do banco de dados desta tarefa.

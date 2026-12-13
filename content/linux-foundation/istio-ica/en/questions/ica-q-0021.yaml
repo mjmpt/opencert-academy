@@ -1,0 +1,47 @@
+id: ica-q-0021
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer has created a Kubernetes Service for an internal API and needs external HTTPS requests
+  for api.example.test to reach it through the mesh edge.
+question: Which Istio resource pair configures the edge listener and routes matching requests to the service?
+options:
+- id: a
+  text: A ServiceEntry for the API and a DestinationRule for the public hostname.
+- id: b
+  text: A Gateway for the listener and a VirtualService for host matching and backend routing.
+- id: c
+  text: A PeerAuthentication for the host and a Sidecar resource for the service port.
+- id: d
+  text: A WorkloadEntry for the load balancer and an AuthorizationPolicy for the path.
+answer:
+- b
+explanation:
+  correct: The Gateway configures the edge listener. The VirtualService binds the route to that gateway and selects
+    the Kubernetes service destination.
+  wrong:
+    a: ServiceEntry registers a service outside Kubernetes discovery. DestinationRule configures policies for a
+      destination and does not create an edge listener or HTTP route.
+    c: PeerAuthentication controls workload mTLS behavior, while Sidecar configures proxy scope and egress visibility.
+      Neither pair exposes this HTTP host.
+    d: WorkloadEntry represents a workload outside Kubernetes. AuthorizationPolicy governs access decisions and
+      does not configure the public listener or backend route.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/ingress/ingress-control/
+  title: Istio Ingress Gateways
+  checked: '2026-12-13'
+  expect:
+  - Gateway configuration resources allow external traffic to enter the Istio service mesh
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

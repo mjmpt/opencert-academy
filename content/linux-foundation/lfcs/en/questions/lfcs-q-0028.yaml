@@ -1,0 +1,44 @@
+id: lfcs-q-0028
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-networking-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Linux server runs chrony. Its monitoring dashboard shows a running daemon, but the latest tracking output
+  says the host is not synchronized.
+question: Which command displays the chrony sources and their current selection state?
+options:
+- id: a
+  text: timedatectl set-timezone UTC
+- id: b
+  text: date --set="now"
+- id: c
+  text: timedatectl timesync-status
+- id: d
+  text: chronyc sources -v
+answer:
+- d
+explanation:
+  correct: chronyc sources -v displays chrony's current time sources and provides verbose status columns for interpreting
+    them.
+  wrong:
+    a: Changing the timezone changes local-time presentation and has no role in selecting chrony sources.
+    b: Manually setting the clock does not show source selection or establish ongoing synchronization.
+    c: This timedatectl status operation is for systemd-timesyncd, not a detailed view of chrony's source selection.
+sources:
+- url: https://chrony-project.org/doc/4.6/chronyc.html
+  title: chronyc command reference
+  checked: 2026-12-13
+  expect:
+  - This command displays information about the current time sources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

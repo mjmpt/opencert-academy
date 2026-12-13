@@ -1,0 +1,44 @@
+id: cgoa-q-0027
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations team sees the expected manifest commit in its repository, but a production pod runs an image
+  published later under the same mutable tag.
+question: Which control most directly improves the link between reviewed desired state and the image artifact?
+options:
+- id: a
+  text: Add the pod restart count to the Git commit message
+- id: b
+  text: Increase the controller polling frequency for the moving image tag
+- id: c
+  text: Record a traceable immutable image identity in the reviewed deployment configuration
+- id: d
+  text: Store the image tag only in an engineer's local shell history
+answer:
+- c
+explanation:
+  correct: A stable artifact identity lets the source revision refer to the intended image content under the registry's
+    provenance controls.
+  wrong:
+    a: Restart count is runtime evidence and does not pin the artifact selected by the manifest.
+    b: Faster polling does not make a mutable tag identify fixed content.
+    d: Local shell history is neither shared review evidence nor part of the managed desired state.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps Principles
+  checked: '2026-12-13'
+  expect:
+  - immutability, versioning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

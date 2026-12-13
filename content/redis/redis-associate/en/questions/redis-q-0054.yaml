@@ -1,0 +1,37 @@
+id: redis-q-0054
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reporting service deletes several keys, including one large sorted set. Latency rises during cleanup,
+  and the next maintenance run should remove the keys with less foreground reclamation work.
+question: Which Redis command best fits the next cleanup run?
+options:
+- id: a
+  text: Use RENAME to detach each key from the keyspace without freeing it.
+- id: b
+  text: Use DEL because it always reclaims large values outside the command path.
+- id: c
+  text: Use UNLINK for the named keys so allocation reclamation runs asynchronously.
+- id: d
+  text: Use MOVE to delete the keys from the currently selected database.
+answer:
+- c
+explanation:
+  correct: UNLINK removes keys and performs allocation reclamation asynchronously, reducing the immediate work for
+    large values.
+  wrong:
+    a: RENAME changes a key name and can overwrite the destination. It is not a deletion command.
+    b: DEL performs removal work in the command path. A large collection can increase that work.
+    d: MOVE transfers a key to another logical database when supported. It does not delete the key.
+sources:
+- url: https://redis.io/docs/latest/commands/unlink/
+  title: UNLINK command
+  checked: '2026-12-13'
+  expect:
+  - Asynchronously deletes one or more keys
+status: draft

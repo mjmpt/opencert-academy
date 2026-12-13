@@ -1,0 +1,44 @@
+id: ghactions-q-0097
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release engineer starts a production deployment workflow and is also listed as an environment reviewer.
+  Company policy requires another person to authorize the deployment.
+question: Which environment setting enforces that separation for the run initiator?
+options:
+- id: a
+  text: Set a wait timer so the initiator has time to reconsider.
+- id: b
+  text: Enable Prevent self-review in the production environment.
+- id: c
+  text: Allow deployments only from protected branches.
+- id: d
+  text: Store the release token as a repository secret.
+answer:
+- b
+explanation:
+  correct: Prevent self-review prevents the user who initiated the deployment from approving it, even if they are
+    a required reviewer.
+  wrong:
+    a: A timer delays the job but does not prevent the initiator from approving it after the delay.
+    c: A protected-branch rule restricts eligible refs and says nothing about who can approve a deployment.
+    d: A repository secret changes credential scope, not reviewer eligibility.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
+  title: Deployments and environments (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - users who initiate a deployment cannot approve
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

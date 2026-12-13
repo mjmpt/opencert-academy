@@ -1,0 +1,30 @@
+id: az700-q-0025
+exam: az-700
+objective_ids:
+- az700-connectivity-3
+type: single
+difficulty_target: medium
+lang: de
+scenario: Ein Krankenhaus benötigt Azure-Zugriff über geopolitische Grenzen hinweg
+  und verbindet zwei lokale Rechenzentren über das Microsoft-Netzwerk.
+question: Welche Circuit-Stufe und welches Feature sollte der Architekt prüfen?
+options:
+- id: a
+  text: Standard-Stufe mit FastPath
+- id: b
+  text: Local-Stufe mit privatem Peering
+- id: c
+  text: Premium-Stufe mit Global Reach
+- id: d
+  text: ExpressRoute Direct mit Microsoft-Peering
+explanation:
+  correct: Premium erweitert die Reichweite eines Circuits über geopolitische Grenzen
+    hinweg. Global Reach ermöglicht den Austausch von Datenverkehr zwischen lokalen
+    Standorten über ExpressRoute-Circuits.
+  wrong:
+    a: Standard erweitert die Reichweite nicht über geopolitische Grenzen hinweg.
+      FastPath verbindet die beiden Kundenstandorte nicht.
+    b: Local ist für die Konnektivität zu einer nahe gelegenen Region vorgesehen und
+      bietet keine standortübergreifende Reichweite über geografische Grenzen.
+    d: ExpressRoute Direct ist ein physisches Übergabemodell. Microsoft-Peering ist
+      für unterstützte öffentliche Dienste vorgesehen, nicht für diesen Entwurf.

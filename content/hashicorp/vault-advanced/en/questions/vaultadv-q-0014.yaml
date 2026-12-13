@@ -1,0 +1,39 @@
+id: vaultadv-q-0014
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1e
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Vault rejects a Kubernetes pod login even though the pod presents a valid service-account JWT. Vault runs
+  outside the cluster, and its Kubernetes auth configuration has an API endpoint and CA certificate, but the configured
+  reviewer identity lacks permission to create token reviews.
+question: What should the platform team correct first?
+options:
+- id: a
+  text: Grant the Vault-side reviewer identity permission to use the TokenReview API.
+- id: b
+  text: Replace the pod service account with the Kubernetes administrator account.
+- id: c
+  text: Disable TLS verification for the Kubernetes API endpoint.
+- id: d
+  text: Add the application's Vault policy to the Kubernetes service account.
+answer:
+- a
+explanation:
+  correct: The Kubernetes auth method uses TokenReview to validate the service-account token, so the identity Vault
+    uses for review needs that API permission.
+  wrong:
+    b: The application identity should remain narrowly scoped. The reviewer permission belongs to Vault's validation
+      identity.
+    c: TLS verification does not grant TokenReview authorization and disabling it would weaken transport validation.
+    d: A Vault policy controls Vault paths after login and cannot authorize TokenReview in Kubernetes.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth/kubernetes
+  title: Kubernetes auth method (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Service Accounts used in this auth method will need to have access to the TokenReview API
+status: draft

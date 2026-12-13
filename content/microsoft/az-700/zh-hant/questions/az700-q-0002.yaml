@@ -1,0 +1,20 @@
+id: az700-q-0002
+exam: az-700
+lang: zh-hant
+scenario: 團隊正在為一組固定的 Azure 資源規劃 IPv4 子網路大小。子網路前綴為 /27，且沒有適用的服務特定最小大小限制。
+question: 扣除 Azure 保留的位址後，有多少位址可供指派？
+options:
+- id: a
+  text: 32 個位址
+- id: b
+  text: 27 個位址
+- id: c
+  text: 29 個位址
+- id: d
+  text: 27 個位址，再加上第一個與最後一個位址
+explanation:
+  correct: /27 包含 32 個 IPv4 位址。Azure 在每個子網路保留五個位址，因此剩下 27 個可指派位址。
+  wrong:
+    a: 這是扣除 Azure 保留的五個位址之前，/27 的總位址數。
+    c: 只扣除三個保留位址會錯誤計算可用容量。
+    d: 第一個與最後一個位址都包含在 Azure 保留的五個位址中，不能指派給資源。

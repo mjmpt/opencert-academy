@@ -1,0 +1,45 @@
+id: kcn-q-0043
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A batch Pod writes intermediate thumbnails that can be regenerated. The directory must be shared with
+  a sidecar while the Pod runs, but it does not need to survive Pod removal.
+question: Which volume type best matches this lifetime?
+options:
+- id: a
+  text: A PVC with a retained PV for each batch run
+- id: b
+  text: A hostPath directory shared across worker nodes
+- id: c
+  text: An emptyDir volume mounted by both containers
+- id: d
+  text: A StatefulSet claim template for the batch Pod
+answer:
+- c
+explanation:
+  correct: emptyDir is Pod-scoped temporary storage and can be mounted by multiple containers in that Pod.
+  wrong:
+    a: A retained PV adds persistent lifecycle and cleanup work that the regenerable files do not require.
+    b: hostPath refers to a particular node and does not provide portable shared storage across nodes.
+    d: StatefulSet claim templates create per-replica claims for StatefulSet Pods, not this short-lived batch Pod.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/volumes/
+  title: Volumes
+  expect:
+  - emptyDir
+  - shared volume
+  - emptyDir
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

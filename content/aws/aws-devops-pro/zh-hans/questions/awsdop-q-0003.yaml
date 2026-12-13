@@ -1,0 +1,20 @@
+id: awsdop-q-0003
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某个构建命令需要数据库密码来运行集成测试。开发人员将其作为明文 CodeBuild 项目环境变量添加。安全审查要求采用更安全的检索模式。
+question: 管理员应更改什么？
+options:
+- id: a
+  text: 将该值移至 Secrets Manager 或 Parameter Store，并向构建角色授予范围严格限定的检索权限
+- id: b
+  text: 将该值存储在存储库的 buildspec 中，以便审查人员跟踪
+- id: c
+  text: 在构建开始时打印一次该值，以便掩码服务检测到它
+- id: d
+  text: 向 CodeBuild 角色授予管理员访问权限，以避免今后的检索失败
+explanation:
+  correct: 使用对秘密存储的引用，并且只授权检索所需的秘密。明文环境变量可能会通过控制台或 CLI 显示。
+  wrong:
+    b: buildspec 是经过版本控制的源代码，不应包含密码。
+    c: 打印秘密会增加暴露风险，也无法确保安全掩码。
+    d: 管理员访问权限过度宽泛，且无法解决秘密信息的处理问题。

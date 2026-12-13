@@ -1,0 +1,25 @@
+id: awsscs-q-0001
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa añade una segunda cuenta de AWS y quiere que su registro de organización abarque la actividad en las
+  Regiones habilitadas. En una revisión se descubre que una cuenta miembro tiene un error de validación en la entrega a S3.
+question: ¿Qué acción confirma mejor que los eventos de la nueva cuenta llegan al destino central del registro?
+options:
+- id: a
+  text: Confirme que el registro aparece en la lista de registros de la cuenta miembro.
+- id: b
+  text: Compruebe el estado de entrega del registro y corrija el error en la política del destino.
+- id: c
+  text: Abra el Historial de eventos en la cuenta de administración de la organización.
+- id: d
+  text: Cree un panel de CloudWatch que incluya el nombre del registro.
+explanation:
+  correct: La creación de un registro puede completarse aunque falle la validación del recurso. El estado de entrega y la
+    política del bucket de S3 revelan si los eventos pueden llegar al destino.
+  wrong:
+    a: La visibilidad de un registro de organización confirma la propagación de la configuración, pero no demuestra que S3
+      haya aceptado la entrega de registros.
+    c: El Historial de eventos de la organización en la cuenta de administración muestra los eventos de administración recientes
+      de esa cuenta, no el historial de eventos de las cuentas miembro.
+    d: Un panel puede mostrar la telemetría seleccionada, pero incluir simplemente el nombre de un registro no valida la entrega
+      de CloudTrail.

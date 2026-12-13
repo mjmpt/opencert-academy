@@ -1,0 +1,21 @@
+id: az700-q-0021
+exam: az-700
+lang: zh-hant
+scenario: 新的區域樞紐需要具備區域備援的 VPN 閘道。容量規劃要求其連線的 VPN aggregate throughput 約為 4 Gbps。團隊正在比較適用於新部署的現行
+  Azure VPN Gateway SKU。
+question: 針對此工作負載與區域可用性，最適合優先評估哪個 SKU？
+options:
+- id: a
+  text: VpnGw1AZ，因為區域備援會移除輸送量限制
+- id: b
+  text: VpnGw2AZ，因為其 1.25 Gbps 基準值對 4 Gbps 目標而言已足夠接近
+- id: c
+  text: Basic，因為新增通道時會自動擴充輸送量
+- id: d
+  text: VpnGw4AZ，因為其公布的 aggregate throughput 基準值為 5 Gbps
+explanation:
+  correct: VpnGw4AZ 是列出的區域備援選項，aggregate throughput 基準值為 5 Gbps，因此適合做為符合 4 Gbps 需求的候選方案進行驗證。基準值並非保證值，團隊應以實際流量模式進行測試。
+  wrong:
+    a: VpnGw1AZ 的 aggregate 基準值為 650 Mbps。區域備援不會移除 SKU 的容量限制。
+    b: VpnGw2AZ 的 aggregate throughput 基準值為 1.25 Gbps，低於指定目標。
+    c: Basic 並非會自動擴充的 SKU，也無法滿足指定的容量需求。

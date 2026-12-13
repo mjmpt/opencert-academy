@@ -1,0 +1,44 @@
+id: ghf-q-0028
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release coordinator must add a short Markdown runbook to a repository where they have write access.
+  The default branch is protected.
+question: What workflow should they use?
+options:
+- id: a
+  text: Wait for an administrator to copy the file without creating a review record.
+- id: b
+  text: Upload it directly to the protected default branch and ask for review afterward.
+- id: c
+  text: Create it in a personal repository and replace the team repository link.
+- id: d
+  text: Create the file on a new branch, preview it, then propose the change for review.
+answer:
+- d
+explanation:
+  correct: Creating on a branch and proposing a change follows the documented flow when working from a protected
+    default branch.
+  wrong:
+    a: An administrator copy is unnecessary and loses the normal proposed-change review.
+    b: Creating files does not override branch protection.
+    c: A personal copy is not the authoritative team change.
+sources:
+- url: https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files
+  title: Creating new files (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - If your current branch is the default branch, you should choose to create a new branch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

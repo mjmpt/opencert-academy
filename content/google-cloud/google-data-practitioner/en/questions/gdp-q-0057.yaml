@@ -1,0 +1,43 @@
+id: gdp-q-0057
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team changes a bucket default from Standard to Coldline, then expects last year’s objects to use Coldline.
+question: What should the administrator do?
+options:
+- id: a
+  text: Wait for the bucket default to asynchronously rewrite existing objects.
+- id: b
+  text: Enable versioning, which changes every live object class.
+- id: c
+  text: Explicitly transition existing objects with a reviewed rewrite or lifecycle policy.
+- id: d
+  text: Create a second bucket because existing objects cannot change class.
+answer:
+- c
+explanation:
+  correct: Google documents that changing the default does not affect existing objects; explicit transitions are
+    needed.
+  wrong:
+    a: The default update does not migrate objects.
+    b: Versioning is not a storage-class transition mechanism.
+    d: Objects can change class through rewrite or lifecycle management.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/storage-classes
+  title: Storage classes
+  checked: '2026-12-13'
+  expect:
+  - Storage class set for an object affects the object's availability and pricing model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

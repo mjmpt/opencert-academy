@@ -1,0 +1,23 @@
+id: dbde-q-0009
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um fluxo do Auto Loader processa cada arquivo de origem uma vez. Mais tarde, um parceiro reenvia os mesmos
+  eventos lógicos de entrega com um nome de arquivo diferente.
+question: O que o engenheiro de dados deve concluir?
+options:
+- id: a
+  text: O rastreamento no nível do arquivo não garante a deduplicação de eventos de negócio repetidos em arquivos
+    diferentes.
+- id: b
+  text: O checkpoint deve ser excluído para que o fluxo possa identificar quais eventos são duplicados.
+- id: c
+  text: O Auto Loader comparará cada linha com todas as linhas anteriores da tabela e removerá as duplicatas automaticamente.
+- id: d
+  text: Mudar para COPY INTO deduplicará automaticamente os registros pelas chaves de negócio.
+explanation:
+  correct: A ingestão incremental rastreia arquivos; a deduplicação de eventos de negócio exige lógica explícita
+    nas etapas seguintes.
+  wrong:
+    b: Excluir o estado do checkpoint pode causar reprocessamento e não define a unicidade das chaves de negócio.
+    c: A ingestão de arquivos não compara automaticamente cada linha com todo o conteúdo histórico da tabela.
+    d: COPY INTO rastreia os arquivos carregados e não deduplica automaticamente registros lógicos em arquivos diferentes.

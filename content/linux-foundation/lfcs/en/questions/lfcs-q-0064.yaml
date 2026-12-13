@@ -1,0 +1,43 @@
+id: lfcs-q-0064
+exam: lfcs
+objective_ids:
+- lfcs-storage-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A workstation must mount /srv/docs only when a user opens the directory. A matching .mount unit already
+  defines the remote filesystem.
+question: Which unit should the administrator start to make access trigger that mount?
+options:
+- id: a
+  text: Start local-fs.target, which creates the matching network mount unit.
+- id: b
+  text: Start srv-docs.mount, which will wait until the path is accessed.
+- id: c
+  text: Start remote-fs.target, which watches individual paths.
+- id: d
+  text: Start srv-docs.automount, which watches the mount path.
+answer:
+- d
+explanation:
+  correct: The automount unit supervises the path and activates the matching mount unit when that path is accessed.
+  wrong:
+    a: local-fs.target concerns local filesystem ordering and does not create this trigger for a network path.
+    b: Starting the mount unit activates the filesystem directly, rather than installing the on-demand trigger.
+    c: remote-fs.target is a target for remote filesystem ordering, not a path-specific automount watcher.
+sources:
+- url: https://www.freedesktop.org/software/systemd/man/latest/systemd.automount.html
+  title: systemd.automount (systemd)
+  checked: '2026-12-13'
+  expect:
+  - activated when the automount path is accessed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

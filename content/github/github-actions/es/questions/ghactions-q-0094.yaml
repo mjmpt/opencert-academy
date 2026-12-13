@@ -1,0 +1,27 @@
+id: ghactions-q-0094
+exam: github-actions
+lang: es
+scenario: Un paso del flujo de trabajo publica un paquete y necesita un token de repositorio para un comando. El
+  resto del trabajo solo ejecuta pruebas y da formato a informes.
+question: ¿Cómo debe hacer que el token esté disponible en el flujo de trabajo?
+options:
+- id: a
+  text: Pase el token como valor de entorno del paso usando `${{ secrets.PUBLISH_TOKEN }}` únicamente en el paso
+    de publicación.
+- id: b
+  text: Coloque el token directamente en la cadena del comando de publicación como una expresión.
+- id: c
+  text: Agregue el token al mapa `env` de todo el trabajo para que todos los pasos lo hereden.
+- id: d
+  text: Escriba el token en un resumen del trabajo después del paso de publicación para que los pasos posteriores
+    puedan recuperarlo.
+explanation:
+  correct: Un mapa de entorno a nivel de paso limita qué paso recibe el secreto. El paso de publicación puede leerlo
+    sin ponerlo a disposición de pasos de prueba e informes que no lo necesitan.
+  wrong:
+    b: Incluir una credencial en el texto de un comando aumenta la posibilidad de que aparezca en los registros
+      o se gestione incorrectamente durante la evaluación del shell.
+    c: Los valores de entorno a nivel de trabajo se heredan de forma más amplia de lo necesario por los pasos de
+      prueba e informes.
+    d: Un resumen del trabajo es una superficie de salida, no un almacén de secretos, y escribir el token allí lo
+      divulgaría.

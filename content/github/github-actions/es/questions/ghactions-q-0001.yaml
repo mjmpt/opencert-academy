@@ -1,0 +1,22 @@
+id: ghactions-q-0001
+exam: github-actions
+lang: es
+scenario: Un equipo quiere ejecutar comprobaciones en las solicitudes de cambios dirigidas a main y en las confirmaciones
+  que se envían a main. Las credenciales de implementación deben mantenerse fuera de ambas ejecuciones de validación.
+question: ¿Qué diseño de desencadenadores se ajusta al alcance de validación solicitado?
+options:
+- id: a
+  text: Use pull_request y push con filtro para main, y permisos de token de solo lectura.
+- id: b
+  text: Use solo schedule y luego inspeccione la rama predeterminada una vez cada noche.
+- id: c
+  text: Use workflow_dispatch y exija que cada colaborador inicie manualmente cada comprobación.
+- id: d
+  text: Use release published para que las comprobaciones comiencen solo después de crear una versión.
+explanation:
+  correct: El desencadenador pull_request valida los cambios propuestos, y el desencadenador push en la rama main valida la
+    rama fusionada. Los permisos de solo lectura mantienen limitado el acceso de validación.
+  wrong:
+    b: Un schedule se ejecuta periódicamente y no proporciona una validación oportuna cuando cambia una solicitud de cambios.
+    c: El despacho manual requiere la acción de un operador y no cubre automáticamente las actualizaciones de los colaboradores.
+    d: Los eventos de publicación de versiones ocurren después de la actividad de publicación y no prueban cada cambio propuesto.

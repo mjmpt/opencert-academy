@@ -1,0 +1,43 @@
+id: ghf-q-0007
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A maintainer needs one place to find a project's files and inspect how those files changed over time.
+question: Which Git concept contains the project files together with their revision history?
+options:
+- id: a
+  text: A branch, which is a review discussion attached to a deployment.
+- id: b
+  text: A repository, which groups project files and their recorded history.
+- id: c
+  text: A commit, which is the entire hosted project and every access setting.
+- id: d
+  text: A pull request, which stores the only copy of each project file.
+answer:
+- b
+explanation:
+  correct: A repository contains a project's files and revision history. Branches and commits organize lines and
+    snapshots within that history.
+  wrong:
+    a: A branch is a line of development within a repository, not a review discussion.
+    c: A commit is a snapshot of changes, not the entire project or its access settings.
+    d: A pull request proposes changes between branches and does not replace the repository.
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A repository contains all of your code, your files, and each file's revision history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

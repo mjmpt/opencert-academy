@@ -1,0 +1,20 @@
+id: dbde-q-0074
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: 複数タスクのジョブのレポートでは、実行に18分かかったにもかかわらず、従来のジョブレベルの実行時間フィールドが0と表示されます。チームは過去のタスク所要時間を確認したいと考えています。
+question: 複数タスクの分析には、どのデータソースを使うべきですか？
+options:
+- id: a
+  text: 従来のjob_run_timeline durationフィールドのみ
+- id: b
+  text: ジョブ定義に設定されたタイムアウト
+- id: c
+  text: Sparkタスク数から所要時間を推定する
+- id: d
+  text: job_task_run_timelineテーブル
+explanation:
+  correct: Databricksでは、従来型ではないジョブまたは複数タスクの所要時間分析に、タスクタイムラインテーブルを使用するよう案内しています。
+  wrong:
+    a: 一部のジョブレベルの所要時間列は、従来型の単一タスクジョブにのみ適用されます。
+    b: タイムアウトは上限であり、実際の実行時間の記録ではありません。
+    c: タスク数から経過時間はわかりません。

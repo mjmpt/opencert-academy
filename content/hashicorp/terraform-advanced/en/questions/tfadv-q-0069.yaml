@@ -1,0 +1,45 @@
+id: tfadv-q-0069
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-5d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A provider process exits during planning, but the same configuration passes terraform validate. The team
+  needs evidence to determine whether the failure occurs in Terraform core or the provider plugin.
+question: Which diagnostic setup best isolates provider-side logging for a reproduction?
+options:
+- id: a
+  text: Set TF_LOG_PROVIDER to DEBUG for one run and capture the resulting stderr securely.
+- id: b
+  text: Set TF_LOG_CORE to ERROR and assume all plugin output is included.
+- id: c
+  text: Run terraform fmt with TF_LOG_PATH set, then inspect the formatted files.
+- id: d
+  text: Delete the provider lock file and retry without recording the selected version.
+answer:
+- a
+explanation:
+  correct: TF_LOG_PROVIDER enables provider plugin diagnostics at the selected level. Keep the output protected
+    and inspect it before sharing.
+  wrong:
+    b: TF_LOG_CORE narrows logging to Terraform core and does not isolate provider plugin diagnostics.
+    c: Formatting does not start provider operations, and a log path alone does not enable logging.
+    d: Removing the lock file changes dependency selection and does not isolate which process failed.
+sources:
+- url: https://developer.hashicorp.com/terraform/internals/debugging
+  title: Enable Terraform logs
+  checked: '2026-12-13'
+  expect:
+  - Logging can be enabled separately for Terraform itself and the provider plugins
+  - TF_LOG_CORE or TF_LOG_PROVIDER
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

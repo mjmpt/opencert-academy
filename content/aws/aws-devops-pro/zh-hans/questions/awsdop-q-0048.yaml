@@ -1,0 +1,20 @@
+id: awsdop-q-0048
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 零售商希望数据库支持故障转移，并从其备用实例获得额外的数据库读取容量。
+question: 应评估哪种 RDS 部署？
+options:
+- id: a
+  text: 仅 Multi-AZ DB 实例部署
+- id: b
+  text: Multi-AZ DB 集群部署
+- id: c
+  text: 带有 CloudWatch 警报的 Route 53 运行状况检查
+- id: d
+  text: 带有 ALB 目标组的单可用区 DB 实例
+explanation:
+  correct: Multi-AZ DB 集群具有提供故障转移支持且也可处理读取流量的备用实例。
+  wrong:
+    a: Multi-AZ DB 实例的备用实例提供故障转移支持，但不处理读取流量。
+    c: Route 53 运行状况检查和警报不会创建数据库读取容量。
+    d: ALB 目标组用于路由应用程序流量，不会增加数据库读取容量。

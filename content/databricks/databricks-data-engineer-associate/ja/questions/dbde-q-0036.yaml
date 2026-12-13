@@ -1,0 +1,20 @@
+id: dbde-q-0036
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: パイプラインでは、`distinct`を使用して、device_idとevent_timeの組み合わせごとに1行になるようにしています。競合する行では、センサー値が異なります。
+question: 結果を決定的にするには、どの変更が必要ですか？
+options:
+- id: a
+  text: '`distinct`を維持します。Sparkは指定されたキー列のみを比較するためです。'
+- id: b
+  text: distinctの前にセンサー値を削除し、任意のソース行から復元します。
+- id: c
+  text: DataFrameを並べ替えて、distinctを呼び出します。
+- id: d
+  text: ビジネスキーを定義し、競合する行から選択するための決定的なルールを定めます。
+explanation:
+  correct: distinctは任意の部分集合キーではなく、行全体を比較します。パイプラインには、明示的なキーと、ソースの優先順位やイベントバージョンなどのタイブレークルールが必要です。並べ替えるだけでは、重複の解決方法は定まりません。
+  wrong:
+    a: この選択肢では、指定された変換要件を満たしません。`distinct`を維持します。Sparkは指定されたキー列のみを比較するためです。
+    b: この選択肢では、指定された変換要件を満たしません。distinctの前にセンサー値を削除し、任意のソース行から復元します。
+    c: この選択肢では、指定された変換要件を満たしません。DataFrameを並べ替えて、distinctを呼び出します。

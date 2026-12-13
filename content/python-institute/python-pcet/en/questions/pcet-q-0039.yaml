@@ -1,0 +1,44 @@
+id: pcet-q-0039
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Python 3 service consumes a required CSV field named `AccountID`. Internal code passes that spelling
+  through several functions, but the external interface cannot change this release.
+question: How should the maintainer improve internal readability?
+options:
+- id: a
+  text: Rename the external CSV column immediately.
+- id: b
+  text: Disable all naming checks for the service.
+- id: c
+  text: Map the external field to a clear internal name at the boundary and preserve the contract.
+- id: d
+  text: Rename public functions and assume callers will update themselves.
+answer:
+- c
+explanation:
+  correct: Mapping `AccountID` to a clear internal name at the boundary improves internal clarity while preserving
+    the external spelling.
+  wrong:
+    a: Changing the CSV field breaks the required external contract for this release.
+    b: Disabling all naming checks discards useful feedback instead of addressing the boundary mismatch.
+    d: Callers cannot be assumed to update, and changing public function names may break compatibility.
+sources:
+- url: https://peps.python.org/pep-0008/
+  title: PEP 8, Style Guide for Python Code
+  checked: '2026-12-13'
+  expect:
+  - In the event of any conflicts, such project-specific guides take precedence for that project
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

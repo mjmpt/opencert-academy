@@ -1,0 +1,45 @@
+id: kcsa-q-0049
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.11
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance team deletes a PVC after a service migration. The storage administrator needs the PV to remain
+  available for controlled recovery and manual disposal.
+question: Which PV reclaim policy best matches this requirement?
+options:
+- id: a
+  text: Retain the backing storage for manual handling after claim release.
+- id: b
+  text: Delete the backing storage as soon as the Pod stops.
+- id: c
+  text: Recreate a claim automatically from the last mounted directory.
+- id: d
+  text: Encrypt the volume when the claim enters the Released phase.
+answer:
+- a
+explanation:
+  correct: Retain leaves the released storage resource for manual recovery or disposal. Confirm the provisioner's
+    actual behavior before relying on it.
+  wrong:
+    b: A PV reclaim policy applies after claim release, not when a Pod stops, and Delete does not meet the stated
+      retention requirement.
+    c: Reclaim policies do not recreate claims from a directory.
+    d: Reclaim policy does not enable encryption; encryption must be configured and verified in the storage system.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: Persistent Volumes
+  checked: '2026-12-13'
+  expect:
+  - Lifecycle of a volume and claim
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

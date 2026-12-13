@@ -1,0 +1,46 @@
+id: otca-q-0053
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Collector deployment has a 20,000-item exporter queue. Its sustained queue size is 13,000, while backend
+  send failures are increasing and the storage team reports ingestion delays.
+question: What is the best first operational response?
+options:
+- id: a
+  text: Investigate and restore backend capacity before increasing export pressure
+- id: b
+  text: Double Collector replicas immediately to increase backend request volume
+- id: c
+  text: Raise queue capacity and treat the backlog as resolved
+- id: d
+  text: Remove the memory limiter so queued data can keep accumulating
+answer:
+- a
+explanation:
+  correct: Rising send failures and backend delays indicate a downstream bottleneck, which more Collector pressure
+    may worsen.
+  wrong:
+    b: Replicas can send more data and increase load on an already struggling backend.
+    c: A larger queue may delay rejection but does not fix a sustained downstream rate mismatch.
+    d: Removing memory protection risks resource exhaustion and does not restore backend throughput.
+sources:
+- url: https://opentelemetry.io/docs/collector/scaling/
+  title: Scaling the Collector (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - telemetry database can’t keep up with the load
+  - Scaling the Collector
+  - otelcol_exporter_send_failed_spans
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: dbde-q-0024
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 거버넌스 팀은 지원되는 SaaS 소스 데이터의 독립적인 Delta 스냅샷을 보관해야 하지만, 사용자 지정 인증 및 증분 읽기 코드의 양은 최소화하려 합니다.
+question: 엔지니어는 무엇을 먼저 평가해야 합니까?
+options:
+- id: a
+  text: Lakehouse Federation은 항상 보관용 물리적 복사본을 만들기 때문입니다.
+- id: b
+  text: 사전 요구 사항과 대상 동작을 포함해 해당 SaaS 소스를 위한 관리형 Lakeflow Connect 커넥터를 평가합니다.
+- id: c
+  text: 소스가 비어 있고 CSV를 수동으로 업로드하는 연속 Spark 작업을 사용합니다.
+- id: d
+  text: SaaS 애플리케이션 서버에 설치된 ODBC 클라이언트를 사용합니다.
+explanation:
+  correct: 관리형 Lakeflow Connect 커넥터는 인증 및 증분 읽기와 같은 사용자 지정 수집 작업을 줄이도록 설계되었습니다. 팀은 해당 커넥터가 소스와 요구 사항을 지원하는지 확인해야 합니다.
+  wrong:
+    a: Federation은 지원되는 외부 데이터를 제자리에서 쿼리하는 기능이며, 독립적인 적재 스냅샷이 필요하다는 요구 사항을 그 자체로 충족하지 않습니다.
+    c: 이 설계에는 소스 연결이 없으므로 데이터 피드를 구현하지 못합니다.
+    d: ODBC 드라이버는 데이터베이스 클라이언트 연결용이며, 요청된 관리형 SaaS 수집 설계를 제공하지 않습니다.

@@ -1,0 +1,20 @@
+id: ghactions-q-0083
+exam: github-actions
+lang: ko
+scenario: 조직에서 고정 공용 송신 주소 없이 호스팅 작업이 Azure 가상 네트워크 내부의 비공개 서비스에 액세스하도록 하려 합니다.
+question: GitHub 문서에 설명된 기능과 일치하는 설계는 무엇입니까?
+options:
+- id: a
+  text: 적격한 대형 러너에 Azure 비공개 네트워킹을 구성하고 러너 그룹을 VNET에 연결
+- id: b
+  text: 비공개 서브넷에서 모든 공용 Actions 범위 허용
+- id: c
+  text: macOS 대형 러너에 고정 공용 IP 구성
+- id: d
+  text: 비공개 서비스에서 GitHub로 향하는 인바운드 방화벽 규칙 추가
+explanation:
+  correct: 정답입니다. 적격한 대형 러너는 구성된 Azure VNET의 리소스에 연결할 수 있습니다.
+  wrong:
+    b: 광범위한 공용 범위를 허용해도 비공개 VNET 연결이 생성되지는 않습니다.
+    c: macOS 대형 러너는 고정 IP를 지원하지 않습니다.
+    d: 연결 방향이 반대입니다. 작업이 서비스 액세스를 시작해야 합니다.

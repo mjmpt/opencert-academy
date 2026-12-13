@@ -1,0 +1,44 @@
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-2b
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: vaultadv-q-0030
+difficulty_target: hard
+scenario: During maintenance, Vault client requests start failing while the server process remains running. Monitoring
+  shows that every enabled audit device is unavailable.
+question: Which explanation best fits the observed failures?
+options:
+- id: a
+  text: Vault refuses a request if none of its enabled audit devices can record the event.
+- id: b
+  text: Vault continues serving requests and queues all audit records indefinitely in memory.
+- id: c
+  text: Vault disables auditing automatically and records the incident only in operational logs.
+- id: d
+  text: The failures prove the client token has expired, regardless of audit device health.
+answer:
+- a
+explanation:
+  correct: When Vault cannot log a request to at least one enabled audit device, it refuses to service that request.
+    A running process does not guarantee request availability.
+  wrong:
+    c: The documentation describes refusal to serve when logging is unavailable, not automatic audit disablement.
+    d: Token expiry is one possible cause of API errors, but it does not explain the all-device outage evidence.
+    b: Vault requires a successful audit write for the request. An in-memory backlog cannot satisfy this requirement.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/audit
+  title: Audit Devices (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Vault refuses to service the corresponding API request

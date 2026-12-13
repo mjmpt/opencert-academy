@@ -1,0 +1,23 @@
+id: ghf-q-0060
+exam: github-foundations
+lang: pt-br
+scenario: Um repositório com várias linguagens oferece ambientes separados para o backend e a documentação. Ao criar
+  um Codespace, os colaboradores devem escolher a configuração apropriada.
+question: Como o repositório deve estruturar as configurações?
+options:
+- id: a
+  text: Colocar vários arquivos devcontainer.json na raiz do repositório e esperar que sejam combinados
+- id: b
+  text: Usar dotfiles pessoais para selecionar cada ambiente de execução compartilhado
+- id: c
+  text: Armazenar a configuração somente na descrição de um pull request
+- id: d
+  text: Colocar configurações alternativas em subdiretórios separados dentro de `.devcontainer`
+explanation:
+  correct: As configurações alternativas podem ficar em seus próprios subdiretórios dentro de `.devcontainer`, permitindo
+    que o usuário escolha uma delas.
+  wrong:
+    a: Várias configurações na raiz não correspondem à estrutura de seleção documentada, e as configurações não
+      são combinadas.
+    b: Dotfiles são personalizações pessoais, não opções de ambiente compartilhadas do projeto.
+    c: A descrição de um pull request não configura o Codespaces.

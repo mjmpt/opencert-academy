@@ -1,0 +1,21 @@
+id: awsscs-q-0029
+exam: aws-security-specialty
+lang: ko
+scenario: CloudFront 배포에 AWS WAF 웹 ACL이 있지만, 통제된 테스트 결과 공개 Application Load Balancer 오리진이 직접 요청을 허용하는 것으로 나타났습니다. 공격자는 오리진
+  DNS 이름을 이용해 배포를 우회할 수 있습니다.
+question: 엣지 검사 설계를 유지하면서 확인된 우회 경로를 차단하려면 어떤 변경을 해야 합니까?
+options:
+- id: a
+  text: 오리진에 도달하는 캐시 미스 요청을 줄이도록 CloudFront 객체 TTL을 늘립니다
+- id: b
+  text: 오리진 DNS 이름과 일치하는 WAF 규칙을 배포에 추가합니다
+- id: c
+  text: 오리진 DNS 레코드를 공개 DNS에서 제거하되 리스너는 계속 연결할 수 있게 둡니다
+- id: d
+  text: 의도된 CloudFront 경로와 필수 상태 확인만 오리진에 도달할 수 있도록 제한합니다
+explanation:
+  correct: 오리진에 대한 직접 액세스를 제한하면 클라이언트가 배포와 연결된 웹 ACL을 우회하지 못합니다.
+  wrong:
+    a: TTL을 늘리면 일부 오리진 요청을 줄일 수 있지만 로드 밸런서에 대한 직접 연결을 차단하지는 못합니다.
+    b: 배포 규칙은 CloudFront를 통과하는 요청을 평가하며 배포를 우회하는 요청은 필터링할 수 없습니다.
+    c: DNS 레코드를 제거해도 알려졌거나 발견된 공개 리스너 주소에 클라이언트가 도달하는 것을 막지 못합니다.

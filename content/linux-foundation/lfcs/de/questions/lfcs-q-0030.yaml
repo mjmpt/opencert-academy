@@ -1,0 +1,24 @@
+id: lfcs-q-0030
+exam: lfcs
+lang: de
+scenario: Ein Administrator bestätigt, dass systemd-timesyncd der aktive Zeitdienst ist. Benötigt wird ein gut lesbarer Bericht
+  zum aktuellen Synchronisierungsstatus dieses Dienstes.
+question: Welcher Befehl liefert die gewünschte Statusansicht?
+options:
+- id: a
+  text: chronyc sources -v
+- id: b
+  text: Führen Sie timedatectl set-ntp false aus.
+- id: c
+  text: Führen Sie ip route get 192.0.2.10 aus.
+- id: d
+  text: Führen Sie timedatectl timesync-status aus.
+explanation:
+  correct: timedatectl timesync-status zeigt den aktuellen Status von systemd-timesyncd an und ist für eine gut lesbare Ansicht
+    vorgesehen.
+  wrong:
+    a: chronyc sources meldet Peers von chronyd und ist nicht die Statusschnittstelle für eine von systemd-timesyncd verwaltete
+      Uhr.
+    b: Das Deaktivieren der Netzwerkzeitsynchronisierung ändert die Dienstkonfiguration, anstatt den angeforderten Status
+      anzuzeigen.
+    c: Eine Routensuche prüft das lokale Paket-Routing und meldet nicht den Status der Zeitsynchronisierung.

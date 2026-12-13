@@ -1,0 +1,20 @@
+id: awsdeng-q-0017
+exam: aws-data-engineer
+lang: ko
+scenario: S3 알림에 weekly sales.csv라는 파일의 인코딩된 키가 포함되어 있습니다.
+question: 객체를 읽기 전에 핸들러는 무엇을 해야 합니까?
+options:
+- id: a
+  text: 모든 더하기 기호를 제거하고 퍼센트 이스케이프는 변경하지 않습니다.
+- id: b
+  text: Lambda 요청 ID를 객체 키로 사용합니다.
+- id: c
+  text: S3 키는 대소문자를 구분하지 않으므로 키를 소문자로 변환합니다.
+- id: d
+  text: S3 이벤트 인코딩 규칙에 따라 이벤트 키를 디코딩한 다음 이벤트의 bucket과 함께 사용합니다.
+explanation:
+  correct: S3 이벤트 키는 URL 인코딩을 사용합니다. 해당 규칙에 따라 키를 디코딩하고 이벤트의 bucket과 짝지어 사용합니다.
+  wrong:
+    a: 더하기 기호를 제거하면 키의 공백이 없어지고, 퍼센트 이스케이프를 디코딩하지 않으면 잘못된 키가 될 수 있습니다.
+    b: 요청 ID는 Lambda 호출을 식별하며 S3 객체를 식별하지 않습니다.
+    c: S3 키는 대소문자를 구분하므로 대소문자를 변경하면 다른 객체를 가리킬 수 있습니다.

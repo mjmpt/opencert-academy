@@ -1,0 +1,21 @@
+id: az700-q-0033
+exam: az-700
+lang: ja
+scenario: あるリージョンの API では、1 つの Azure リージョン内の VM インスタンスで TCP サービスと UDP サービスを使用しています。チームは、VNet に接続された呼び出し元向けにプライベート仮想
+  IP を必要としています。
+question: エンジニアが選ぶべきサービスとフロントエンドはどれですか。
+options:
+- id: a
+  text: プライベート DNS エンドポイントを持つ Traffic Manager
+- id: b
+  text: アプリケーションのフロントエンドとしての Gateway Load Balancer
+- id: c
+  text: パブリック リスナーを持つ Application Gateway
+- id: d
+  text: リージョン内の内部 Azure Load Balancer
+explanation:
+  correct: リージョン内の内部 Load Balancer は、そのリージョンの TCP または UDP バックエンド向けにプライベートなレイヤー 4 フロントエンドを提供します。
+  wrong:
+    a: Traffic Manager は DNS エンドポイントの応答を返すものであり、要求されているプライベートなレイヤー 4 仮想 IP は提供しません。
+    b: Gateway Load Balancer は、サポート対象のネットワーク アプライアンスを通信経路に挿入するためのものです。利用者向けアプリケーションのプライベート フロントエンドではありません。
+    c: Application Gateway は HTTP および HTTPS のアプリケーション トラフィックを処理します。汎用的な TCP または UDP サービスの要件には対応しません。

@@ -1,0 +1,24 @@
+id: lfcs-q-0016
+exam: lfcs
+lang: de
+scenario: Ein Testingenieur startet mit virsh create eine VM aus einer XML-Datei. Sie läuft während des Tests, fehlt jedoch
+  nach dem Neustart des Hosts im persistenten Gastinventar.
+question: Welche Erklärung passt am besten zu diesem Verhalten?
+options:
+- id: a
+  text: Der Gast muss mit virsh autostart gestartet worden sein, wodurch seine Definition entfernt wird.
+- id: b
+  text: virsh create startet eine in XML definierte Domain, die temporär sein und nach dem Beenden oder Herunterfahren verschwinden
+    kann.
+- id: c
+  text: virsh create wandelt eine XML-Datei immer in eine persistente Definition um.
+- id: d
+  text: Der Hostneustart hat die virtuelle Festplatte des Gasts gelöscht, weil die Domain aktiv war.
+explanation:
+  correct: Die virsh-Referenz beschreibt create als Starten einer Domain aus XML und weist darauf hin, dass erstellte Domains
+    temporär sein können und ihre Definition nach dem Beenden nicht bestehen bleibt.
+  wrong:
+    a: Autostart ist eine Eigenschaft einer persistenten Domain und entfernt deren Definition nicht.
+    c: Das Definieren einer persistenten Domain ist ein separater Vorgang. create registriert nicht immer eine Domain.
+    d: Der Laufzeitzustand löscht ein Festplattenabbild nicht von selbst. Definition und Speicherlebenszyklus müssen separat
+      verwaltet werden.

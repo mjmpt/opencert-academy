@@ -1,0 +1,44 @@
+id: otca-q-0037
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An inventory API receives an HTTP call from a storefront. Both services create spans, but the downstream
+  span appears under a separate trace.
+question: Which action lets the receiving service continue the incoming trace relationship?
+options:
+- id: a
+  text: Extract propagated context from the inbound carrier before creating the server span.
+- id: b
+  text: Copy the upstream span ID into the downstream span ID.
+- id: c
+  text: Add the caller's user name to a resource attribute.
+- id: d
+  text: Flush the exporter before every downstream call.
+answer:
+- a
+explanation:
+  correct: The receiver extracts remote context from the carrier, then creates a local server span with the remote
+    span as its parent in the trace.
+  wrong:
+    b: The downstream operation needs its own span identity; it should not reuse the upstream span ID.
+    c: A resource attribute does not establish a parent-child trace relationship and may expose identity data.
+    d: Export flushing does not propagate or extract context.
+sources:
+- url: https://opentelemetry.io/docs/concepts/context-propagation/
+  title: OpenTelemetry context propagation concepts
+  checked: '2026-12-13'
+  expect:
+  - Propagation is the mechanism that moves context between services and processes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

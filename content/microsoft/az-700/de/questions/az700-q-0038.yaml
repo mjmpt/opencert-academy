@@ -1,0 +1,49 @@
+id: az700-q-0038
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Application Gateway kennzeichnet alle Server in einem API-Pool als fehlerhaft. Die API lauscht über HTTPS
+  auf Port 8443, wählt ihre Website anhand des Hostnamens aus und stellt den Bereitschaftsstatus unter `/ready`
+  bereit.
+question: Was sollte der Ingenieur zuerst bei der benutzerdefinierten Probe und der Backendkonfiguration überprüfen?
+options:
+- id: a
+  text: HTTPS auf Port 8443 unter `/ready` mit dem erwarteten Hostnamen und zugelassenem Datenverkehr aus dem Gatewaysubnetz
+    prüfen
+- id: b
+  text: HTTP auf Port 80 unter `/` prüfen und den API-Hostnamen entfernen
+- id: c
+  text: Den öffentlichen Listener auf Port 443 aus dem Clientsubnetz prüfen
+- id: d
+  text: Probes deaktivieren und das Anforderungstimeout des Listeners erhöhen
+answer:
+- a
+explanation:
+  correct: Die Probe muss den tatsächlichen HTTPS-Port und den Bereitschaftspfad des Backends mit dem vom Anwendungsbetrieb
+    benötigten Hostverhalten erreichen.
+  wrong:
+    b: Die API lauscht nicht über HTTP auf Port 80, und die Auswahl der Website hängt vom erwarteten Hostnamen ab.
+    c: Die Probe prüft den Zustand des Backends. Die Prüfung des öffentlichen Listeners testet den Backendendpunkt
+      nicht.
+    d: Wenn Zustandsprüfungen deaktiviert werden, kann Datenverkehr an nicht verfügbare Instanzen gelangen. Das
+      Listener-Timeout behebt keine Abweichung bei der Probe.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-probe-overview
+  title: Health monitoring overview for Azure Application Gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - monitors the health of all the servers
+  - default probe uses the port number from the associated Backend Setting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

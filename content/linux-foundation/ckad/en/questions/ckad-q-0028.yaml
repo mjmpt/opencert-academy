@@ -1,0 +1,44 @@
+id: ckad-q-0028
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payments API takes 80 seconds to load its rules after a restart. A short liveness check kills it during
+  loading.
+question: Which change best addresses startup without weakening later health checks?
+options:
+- id: a
+  text: Remove the liveness probe and rely on container restart policy.
+- id: b
+  text: Add a startup probe with a bounded allowance, then retain separate readiness and liveness probes.
+- id: c
+  text: Make readiness always succeed so the Service routes traffic immediately.
+- id: d
+  text: Increase liveness failureThreshold without adding readiness.
+answer:
+- b
+explanation:
+  correct: A startup probe defers the other probes until initialization succeeds, while readiness and liveness retain
+    their distinct roles.
+  wrong:
+    a: Restart policy does not detect a stalled process that remains running.
+    c: An always-successful readiness check routes traffic before the process can serve requests.
+    d: Increasing a liveness threshold may delay detection but does not model startup and readiness separately.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - define probes to continuously monitor the health
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

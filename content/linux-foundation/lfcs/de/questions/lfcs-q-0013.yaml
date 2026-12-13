@@ -1,0 +1,26 @@
+id: lfcs-q-0013
+exam: lfcs
+lang: de
+scenario: Auf einem Datenbankhost treten wiederholt Block-E/A-Fehler auf, und das Root-Dateisystem ist schreibbar
+  eingehängt. Ein Techniker schlägt vor, sofort eine Dateisystemreparatur auszuführen.
+question: Was sollte der Administrator zuerst tun?
+options:
+- id: a
+  text: Den fehlerhaften Speicherpfad stabilisieren oder ein Abbild davon erstellen und anschließend eine Prüfung
+    im Offlinezustand planen.
+- id: b
+  text: Die Dateisystemreparatur auf dem eingehängten Root-Volume ausführen.
+- id: c
+  text: Mehrfach neu starten, bis der Kernel die Dateisystemwiederherstellung abgeschlossen hat.
+- id: d
+  text: Das Kernel-Panic-Timeout erhöhen, um die Gerätefehler zu umgehen.
+explanation:
+  correct: Wiederholte E/A-Fehler deuten auf einen Speicherfehler hin, der eine Ursache für Dateisystemschäden sein
+    kann. Schützen Sie die Daten und prüfen Sie das Dateisystem offline, sobald der Pfad stabil ist.
+  wrong:
+    b: Eine allgemeine Reparatur auf einem eingehängten Root-Dateisystem ist unsicher und behebt den fehlerhaften
+      Datenträger nicht.
+    c: Wiederholte Neustartversuche verursachen zusätzliche Schreibvorgänge und können Beweise verwischen, ohne
+      einen fehlerhaften Speicherpfad zu korrigieren.
+    d: Die Panic-Zeitsteuerung legt das Neustartverhalten nach einer Kernel-Panic fest. Speicher- oder Dateisystemfehler
+      kann sie nicht reparieren.

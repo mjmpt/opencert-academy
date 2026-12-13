@@ -1,0 +1,20 @@
+id: awsdeng-q-0030
+exam: aws-data-engineer
+lang: ko
+scenario: 한 회사가 두 AWS 리전에서 소비자를 운영하며 각 소비자가 해당 리전의 Glue Data Catalog를 통해 테이블을 검색할 수 있기를 기대합니다.
+question: 플랫폼 팀은 무엇을 고려해야 합니까?
+options:
+- id: a
+  text: 단일 글로벌 Glue Data Catalog가 모든 리전에서 자동으로 공유됩니다.
+- id: b
+  text: Data Catalog는 각 크롤러 내부에 저장되며 리전 범위가 없습니다.
+- id: c
+  text: Data Catalog는 리전별이므로 각 리전의 메타데이터 배치와 소비자 액세스를 설계해야 합니다.
+- id: d
+  text: S3 버킷 이름만 리전별이고 Glue 데이터베이스는 글로벌입니다.
+explanation:
+  correct: AWS Glue는 계정 및 리전별로 하나의 Data Catalog를 제공합니다. 따라서 다중 리전 아키텍처에는 명시적인 메타데이터 전략이 필요합니다.
+  wrong:
+    a: 카탈로그는 리전별이며 자동으로 단일 글로벌 저장소가 되지 않습니다.
+    b: 크롤러는 카탈로그 메타데이터를 채우며 독립적인 카탈로그를 소유하지 않습니다.
+    d: 이 설명은 Data Catalog의 리전 범위를 반대로 나타냅니다.

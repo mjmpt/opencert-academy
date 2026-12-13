@@ -1,0 +1,44 @@
+id: cgoa-q-0057
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-patterns-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations review shows a remote Git server feeding configuration to a controller. A reviewer labels
+  the architecture external, but the controller pods run in the same cluster whose resources they manage.
+question: What evidence should determine whether the reconciler is in-cluster or external?
+options:
+- id: a
+  text: Whether the Git server is on a different network segment
+- id: b
+  text: Where the controller runs relative to the managed cluster
+- id: c
+  text: Whether a source component creates a packaged artifact
+- id: d
+  text: Whether the controller polls on a fixed interval
+answer:
+- b
+explanation:
+  correct: Reconciler placement is defined by the controller's location relative to the target cluster, not by the
+    location of its configuration source.
+  wrong:
+    a: A remote Git host says nothing about where the reconciliation controller runs.
+    c: Artifact production describes source handling and can occur with either controller placement.
+    d: Polling behavior describes source or reconciliation timing, not controller placement.
+sources:
+- url: https://fluxcd.io/flux/concepts/
+  title: Flux Core Concepts
+  checked: '2026-12-13'
+  expect:
+  - Sources produce an artifact
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

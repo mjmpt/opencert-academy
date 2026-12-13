@@ -1,0 +1,44 @@
+id: ghactions-q-0088
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A test began failing after several days without source changes. The workflow uses `ubuntu-latest` and
+  depends on a preinstalled compiler.
+question: Where can the team find the software inventory for the exact runner used by the failing job?
+options:
+- id: a
+  text: The `Included Software` link in the run's `Set up job` and `Runner Image` log sections.
+- id: b
+  text: The repository's dependency lockfile under the root directory.
+- id: c
+  text: The Actions cache key from the most recent successful build.
+- id: d
+  text: The workflow file's `permissions` mapping.
+answer:
+- a
+explanation:
+  correct: The workflow run links to the preinstalled software list for the exact runner image in its setup log.
+  wrong:
+    b: A dependency lockfile records project dependencies. It does not inventory operating-system tools on the hosted
+      VM.
+    c: A cache key identifies cached data for reuse. It does not describe the software provisioned on the runner.
+    d: Workflow permissions govern token access. They do not identify installed compiler versions.
+sources:
+- url: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners
+  title: GitHub-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - Workflow logs include a link to the preinstalled tools on the exact runner
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

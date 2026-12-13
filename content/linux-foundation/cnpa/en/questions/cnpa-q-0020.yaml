@@ -1,0 +1,44 @@
+id: cnpa-q-0020
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A bank's new self-service environment reduces provisioning time from two days to twenty minutes. After
+  rollout, audit findings show that several teams created environments without required ownership labels.
+question: Which evaluation best determines whether the platform change succeeded?
+options:
+- id: a
+  text: Accept the speed improvement as sufficient because users received environments sooner.
+- id: b
+  text: Evaluate delivery time together with control compliance and user feedback, then fix the gap.
+- id: c
+  text: Roll back every self-service feature without checking which control failed.
+- id: d
+  text: Replace the outcome measures with a count of portal buttons.
+answer:
+- b
+explanation:
+  correct: Platform outcomes should account for both user effectiveness and safety. The missing labels reveal a
+    control gap that needs investigation.
+  wrong:
+    a: Faster provisioning alone misses the governance failure and could make the platform less reliable.
+    c: A full rollback may be disproportionate before identifying whether a focused change can restore the control.
+    d: A button count describes interface size and does not measure delivery or compliance outcomes.
+sources:
+- url: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+  title: CNCF Platforms White Paper
+  checked: '2026-12-13'
+  expect:
+  - more secure and resilient products
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

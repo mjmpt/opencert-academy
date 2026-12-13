@@ -1,0 +1,22 @@
+id: ghactions-q-0097
+exam: github-actions
+lang: pt-br
+scenario: Um engenheiro de versões inicia um workflow de implantação em produção e também está listado como revisor
+  do ambiente. A política da empresa exige que outra pessoa autorize a implantação.
+question: Qual configuração do ambiente impõe essa separação para quem inicia a execução?
+options:
+- id: a
+  text: Defina um temporizador de espera para dar tempo ao iniciador para reconsiderar.
+- id: b
+  text: Ative Prevent self-review no ambiente de produção.
+- id: c
+  text: Permita implantações somente de branches protegidas.
+- id: d
+  text: Armazene o token de versão como segredo do repositório.
+explanation:
+  correct: Prevent self-review impede que o usuário que iniciou a implantação a aprove, mesmo que ele seja um revisor
+    obrigatório.
+  wrong:
+    a: Um temporizador atrasa o job, mas não impede que o iniciador o aprove após o atraso.
+    c: Uma regra de branch protegida restringe as refs elegíveis e não determina quem pode aprovar uma implantação.
+    d: Um segredo do repositório altera o escopo da credencial, não a elegibilidade dos revisores.

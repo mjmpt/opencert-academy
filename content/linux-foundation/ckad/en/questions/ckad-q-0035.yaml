@@ -1,0 +1,46 @@
+id: ckad-q-0035
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.4
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A TLS failure is isolated to the `proxy` sidecar in Pod `gateway-5dfc7c78c6-pt9jx`; the `gateway`
+  container has separate logs.
+question: 'Complete `kubectl logs gateway-5dfc7c78c6-pt9jx -n edge ____ proxy` using the short option
+  that selects one named container.'
+options:
+- id: a
+  text: -c
+- id: b
+  text: -p
+- id: c
+  text: -f
+- id: d
+  text: -l
+answer:
+- a
+explanation:
+  correct: The short `-c` option selects the named container log stream. The long form is `--container`.
+  wrong:
+    b: '`-p` requests the prior terminated container instance.'
+    c: '`-f` is not the container selector for `kubectl logs`.'
+    d: '`-l` introduces a label selector rather than naming the container.'
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+  title: kubectl logs (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - -c, --container string
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- -c

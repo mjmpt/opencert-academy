@@ -1,0 +1,16 @@
+id: pmp-q-0075
+exam: pmp
+lang: pl
+scenario: "Kluczowe wymagania informacyjne obejmują raportowanie zrównoważonego rozwoju dla kilku produktów cząstkowych. W projekcie zintegrowanego planu całkowicie je pominięto."
+question: "Który mechanizm pominięto?"
+options:
+  - { id: a, text: "Utrzymywanie zintegrowanego planu" }
+  - { id: b, text: "Określenie kluczowych wymagań informacyjnych, takich jak raportowanie zrównoważonego rozwoju" }
+  - { id: c, text: "Szacowanie nakładu pracy" }
+  - { id: d, text: "Zaproponowanie podejścia do wytwarzania" }
+explanation:
+  correct: "Określenie kluczowych wymagań informacyjnych, w tym wyraźnie wskazanego w ECO z 2026 roku zrównoważonego rozwoju, należy uwzględnić w zintegrowanym planowaniu od samego początku."
+  wrong:
+    a: "Utrzymywanie planu nie uzupełni wymagań, których wcześniej nie określono."
+    c: "Szacowanie następuje później. Pominięte wymagania informacyjne zniekształcają podstawę planu."
+    d: "Wybór podejścia jest ważny, ale problemem w tej sytuacji jest pominięcie potrzeb informacyjnych."

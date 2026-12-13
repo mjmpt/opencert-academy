@@ -1,0 +1,42 @@
+id: cnpa-q-0100
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service team records how long code changes take to move from version control commit to production deployment.
+question: Which DORA metric does this measure describe?
+options:
+- id: a
+  text: Deployment frequency.
+- id: b
+  text: Change lead time.
+- id: c
+  text: Change fail rate.
+- id: d
+  text: Deployment rework rate.
+answer:
+- b
+explanation:
+  correct: Change lead time measures elapsed time from a change committed to version control until production deployment.
+  wrong:
+    a: Deployment frequency describes how often deployments occur, not the elapsed time for one change.
+    c: Change fail rate is the share of deployments requiring immediate intervention.
+    d: Deployment rework rate concerns unplanned deployments resulting from production incidents.
+sources:
+- url: https://dora.dev/guides/dora-metrics/
+  title: DORA software delivery performance metrics
+  checked: '2026-12-13'
+  expect:
+  - Change lead time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

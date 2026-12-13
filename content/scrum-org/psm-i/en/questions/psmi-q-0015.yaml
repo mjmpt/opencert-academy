@@ -1,0 +1,42 @@
+id: psmi-q-0015
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: In a Retrospective, a team member blames one colleague for a recurring deployment error.
+question: Which response best supports the Scrum values?
+options:
+- id: a
+  text: Stop the discussion to preserve team harmony.
+- id: b
+  text: Publish the person’s name in the stakeholder report.
+- id: c
+  text: Inspect the working conditions and interactions that contributed, then choose a specific improvement.
+- id: d
+  text: Move the topic to Sprint Review for customer voting.
+answer:
+- c
+explanation:
+  correct: Respect and openness support learning about conditions and planning an improvement to quality or effectiveness.
+  wrong:
+    a: Avoiding the issue prevents learning.
+    b: Public blame discourages openness and respect.
+    d: Review inspects product outcomes with stakeholders, not team effectiveness.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Commitment, Focus, Openness, Respect, and Courage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

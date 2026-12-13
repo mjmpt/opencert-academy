@@ -1,0 +1,49 @@
+id: tf-q-0009
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-1c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A provider configuration needs credentials in CI.
+question: Which approach is generally appropriate?
+options:
+- id: a
+  text: Commit a long-lived API token directly in the provider block.
+- id: b
+  text: Store the credential in a resource output for later runs.
+- id: c
+  text: Use the provider’s documented external credential or workload identity mechanism.
+- id: d
+  text: Put the secret in a provider version constraint.
+answer:
+- c
+explanation:
+  correct: Credentials should follow provider-supported external mechanisms and stay out of committed configuration.
+    Outputs and version constraints are not secret stores.
+  wrong:
+    a: A committed key remains in repository history even if removed later. Use the provider’s supported external
+      credential chain or short-lived identity.
+    b: Resource outputs can be persisted in state and plan files. They are not a credential store.
+    d: A provider version constraint selects a software version; it has no role in supplying credentials.
+sources:
+- url: https://developer.hashicorp.com/terraform/intro
+  title: Terraform Overview (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - terraform is an infrastructure as code tool
+- url: https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004
+  title: Terraform Associate review (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - terraform associate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

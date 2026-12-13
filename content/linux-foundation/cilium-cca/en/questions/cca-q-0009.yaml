@@ -1,0 +1,38 @@
+id: cca-q-0009
+exam: cilium-cca
+objective_ids:
+- cilium-cca-network-policy-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The records API team adds a Cilium policy with an endpoint selector for app=records-api and an ingress
+  rule allowing the portal namespace. The cluster uses the default policy enforcement mode, and no other policy
+  selects the API.
+question: What is the expected ingress effect on the selected API endpoints?
+options:
+- id: a
+  text: Ingress remains unrestricted because only cluster-wide policies enforce rules.
+- id: b
+  text: All traffic is denied, including the portal flow named in the policy.
+- id: c
+  text: Both ingress and egress become default deny even though only ingress is defined.
+- id: d
+  text: Ingress becomes default deny, with matching allowed portal traffic permitted.
+answer:
+- d
+explanation:
+  correct: In default mode, a selected endpoint with an ingress section enters default-deny for ingress, while the
+    matching allow remains permitted.
+  wrong:
+    a: A namespaced CiliumNetworkPolicy can select workload endpoints and affect their ingress behavior.
+    b: The policy explicitly allows the matching portal ingress flow.
+    c: Ingress and egress enforcement are independent. This policy defines ingress only.
+sources:
+- url: https://docs.cilium.io/en/stable/security/policy/intro/
+  title: Policy Enforcement Modes (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - If any rule selects an Endpoint and the rule has an ingress section
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

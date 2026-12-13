@@ -1,0 +1,20 @@
+id: ckad-q-0053
+exam: ckad
+lang: zh-hans
+scenario: 一个报告处理进程需要配置文件。Pod 应仅将 ConfigMap 中的 application.yaml 暴露为 /etc/report/app.yaml。
+question: 哪种 Pod 配置符合此要求？
+options:
+- id: a
+  text: 设置 envFrom.configMapRef，并将键命名为 application.yaml
+- id: b
+  text: 将 command 设置为 kubectl get configmap 并重定向其输出
+- id: c
+  text: 将文件内容放入镜像拉取 Secret
+- id: d
+  text: 定义一个 ConfigMap 卷，用 items 将 application.yaml 映射为 app.yaml，然后将其挂载到 /etc/report
+explanation:
+  correct: ConfigMap 卷会将键投射为文件，而 items 可将选定的键映射到指定路径。
+  wrong:
+    a: envFrom 会将值导入进程环境，而不是作为文件提供。
+    b: 工作负载应通过 Pod 规范使用 API 对象，而不是调用 kubectl。
+    c: 镜像拉取 Secret 用于注册表身份验证，不是配置文件。

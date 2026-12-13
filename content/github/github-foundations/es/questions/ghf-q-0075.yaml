@@ -1,0 +1,23 @@
+id: ghf-q-0075
+exam: github-foundations
+lang: es
+scenario: Una persona directiva observa que la tendencia de elementos abiertos aumenta después de que comienza una
+  nueva política de revisión y afirma que la política causó el aumento.
+question: ¿Cuál es la mejor respuesta?
+options:
+- id: a
+  text: Sustituir el gráfico por una vista actual por responsable e inferir la tendencia anterior
+- id: b
+  text: Concluir que existe causalidad porque los gráficos históricos conservan los estados de los elementos
+- id: c
+  text: Eliminar los elementos archivados para demostrar que la política no tuvo ningún efecto
+- id: d
+  text: Tratar el gráfico como una señal y luego comparar los retrasos de revisión, el volumen de entradas y la
+    capacidad del mismo período
+explanation:
+  correct: Una tendencia puede orientar una investigación, pero no demuestra la causa. Compare otras pruebas del
+    período.
+  wrong:
+    a: Una vista actual no puede recuperar una tendencia anterior.
+    b: Esto infiere una causa basándose únicamente en una tendencia.
+    c: La información valiosa no realiza seguimiento de los elementos archivados; eliminar datos no demuestra nada.

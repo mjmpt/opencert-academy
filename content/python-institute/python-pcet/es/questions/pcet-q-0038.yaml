@@ -1,0 +1,25 @@
+id: pcet-q-0038
+exam: python-pcet
+lang: es
+scenario: Un analista realiza un cambio de legibilidad en una función de facturación de Python. Su cálculo está
+  cubierto por pruebas, pero una variable local tiene un nombre engañoso.
+question: ¿Qué enfoque de revisión limita mejor el riesgo de regresión?
+options:
+- id: a
+  text: Cambiar el nombre de la variable y modificar el redondeo en el mismo parche.
+- id: b
+  text: Reformatear todos los módulos y omitir las pruebas porque la edición es cosmética.
+- id: c
+  text: Cambiar el nombre de la variable, conservar el comportamiento del cálculo y ejecutar pruebas representativas
+    y de casos límite.
+- id: d
+  text: Cambiar la firma de la función sin comprobar quiénes la llaman.
+explanation:
+  correct: Un cambio de nombre específico conserva el cálculo, mientras que las pruebas representativas y de casos
+    límite verifican que el comportamiento siga intacto.
+  wrong:
+    a: Cambiar el redondeo junto con el nombre combina un cambio de comportamiento con una edición de legibilidad
+      y aumenta el riesgo de regresión.
+    b: Un reformateo amplio añade cambios no relacionados, y omitir las pruebas deja las regresiones sin detectar.
+    d: Cambiar la firma puede afectar a quienes llaman a la función y exige comprobarlos; no guarda relación con
+      corregir el nombre engañoso de una variable local.

@@ -1,0 +1,16 @@
+id: itil-q-0050
+exam: itil5f
+lang: pl
+scenario: "Podczas projektowania zespół przygotowuje dokument dokładnie opisujący, co ma robić nowa usługa, oraz działający prototyp do przetestowania. Recenzent ma wskazać oba artefakty."
+question: "Która para jest prawidłowa?"
+options:
+  - { id: a, text: "Problem and known error" }
+  - { id: b, text: "Release and test" }
+  - { id: c, text: "Product specification and product prototype" }
+  - { id: d, text: "Incident and event" }
+explanation:
+  correct: "Prace projektowe definiują specyfikację produktu i sprawdzają ją za pomocą prototypu, zanim zapadnie decyzja o pełnej budowie."
+  wrong:
+    a: "Problemy i znane błędy opisują wzorce awarii. Nie są artefaktami projektowymi."
+    b: "Wydanie i testy następują później w cyklu życia."
+    d: "Incydenty i zdarzenia dotyczą eksploatacji. W opisanej sytuacji nic jeszcze nie działa produkcyjnie."

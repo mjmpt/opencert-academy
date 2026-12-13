@@ -1,0 +1,43 @@
+id: ghadmin-q-0062
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maintainer dismisses an open dependency alert because an upgrade is scheduled for a later maintenance
+  window.
+question: What should the maintainer add to support future review?
+options:
+- id: a
+  text: A permanent rule dismissing every alert for the package ecosystem
+- id: b
+  text: A comment documenting the reason and relevant review context
+- id: c
+  text: A change to the repository visibility
+- id: d
+  text: A public issue containing the vulnerable package details
+answer:
+- b
+explanation:
+  correct: A dismissal comment is added to the alert timeline and helps justify the triage decision.
+  wrong:
+    a: A broad permanent rule may hide unrelated future findings.
+    c: Visibility does not document why the alert was dismissed.
+    d: A public issue is unnecessary for routine alert triage and could disclose details.
+sources:
+- url: https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-dependabot-alerts/view-dependabot-alerts
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - The dismissal comment will be added to the alert timeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

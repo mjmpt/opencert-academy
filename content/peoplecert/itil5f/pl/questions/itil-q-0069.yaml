@@ -1,0 +1,16 @@
+id: itil-q-0069
+exam: itil5f
+lang: pl
+scenario: "Jedno narzędzie tworzy projekty podsumowań zgłoszeń dla agentów. Inny system planuje wieloetapowe naprawy i sam wywołuje narzędzia. Menedżer określa oba rozwiązania mianem agentic AI."
+question: "Która korekta jest właściwa?"
+options:
+  - { id: a, text: "Agentic oznacza, że w każdym przypadku system działa całkowicie bez nadzoru" }
+  - { id: b, text: "Tworzenie projektów podsumowań to generative AI wspierająca ludzi. Planowanie i wykonywanie wieloetapowych działań przy użyciu narzędzi to agentic AI" }
+  - { id: c, text: "Podsumowywanie jest zadaniem człowieka i nigdy nie wykorzystuje AI" }
+  - { id: d, text: "Oba rozwiązania są agentic, ponieważ oba korzystają z AI" }
+explanation:
+  correct: "Generative AI tworzy treści. Agentic AI realizuje cele przez sekwencje działań i użycie narzędzi, a poziom nadzoru nadal zależy od projektu rozwiązania."
+  wrong:
+    a: "Agenci mogą działać pod ścisłą kontrolą człowieka. Autonomia jest skalą, a nie definicją."
+    c: "Wsparcie w podsumowywaniu to typowe zastosowanie generative AI."
+    d: "Pojęcie AI obejmuje oba rozwiązania. Ich konkretne możliwości są różne, podobnie jak wymagania dotyczące zarządzania nimi."

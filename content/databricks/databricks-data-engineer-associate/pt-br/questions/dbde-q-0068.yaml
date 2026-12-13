@@ -1,0 +1,22 @@
+id: dbde-q-0068
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma implantação de bundle em produção é concluída com sucesso, mas uma execução de verificação detecta
+  linhas incorretas já gravadas na tabela de produção.
+question: Qual é a interpretação operacional correta?
+options:
+- id: a
+  text: A reversão de recursos do workspace e a recuperação de dados são ações separadas
+- id: b
+  text: A implantação do bundle inclui reversão de dados quando a definição do recurso é alterada
+- id: c
+  text: Reimplantar o bundle anterior reverte automaticamente todas as linhas gravadas
+- id: d
+  text: Alterar o nome do target restaura o conteúdo anterior da tabela
+explanation:
+  correct: A implantação do bundle gerencia os recursos configurados do workspace; a recuperação de linhas já gravadas
+    em uma tabela exige um procedimento separado de recuperação de dados.
+  wrong:
+    b: Uma implantação de recursos bem-sucedida não inclui reversão automática dos dados da tabela.
+    c: Reimplantar uma definição anterior de recurso não desfaz automaticamente gravações já feitas em uma tabela.
+    d: Alterar um target seleciona um ambiente de implantação; isso não pode restaurar o conteúdo anterior da tabela.

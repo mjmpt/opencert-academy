@@ -1,0 +1,22 @@
+id: dbde-q-0013
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um fluxo JSON com esquema inferido usa addNewColumns. Um novo campo aparece e o fluxo gera UnknownFieldException
+  após atualizar seu local de esquema.
+question: Qual é a próxima ação esperada?
+options:
+- id: a
+  text: Exclua os dois locais para que o fluxo possa inferir o esquema desde o início.
+- id: b
+  text: Altere o tipo de campo de todas as colunas existentes.
+- id: c
+  text: Reinicie o fluxo usando o ponto de verificação e o local de esquema existentes.
+- id: d
+  text: Alterne para failOnNewColumns e ignore o esquema registrado.
+explanation:
+  correct: No modo addNewColumns, o Auto Loader atualiza o esquema e para. Reiniciar o fluxo permite que ele continue
+    com o esquema atualizado.
+  wrong:
+    a: Excluir o estado pode causar reprocessamento e perda do histórico do esquema.
+    b: Uma nova coluna não implica que os campos existentes precisem ter seus tipos alterados.
+    d: Esse modo alteraria a resposta a colunas futuras e não resolveria o estado atual do esquema atualizado.

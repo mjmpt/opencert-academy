@@ -1,0 +1,46 @@
+id: jsec-q-0043
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A university security architect must add visibility into encrypted command-and-control traffic but has
+  a policy against intercepting student TLS sessions.
+question: Which capability matches the requested design?
+options:
+- id: a
+  text: ETI decrypts each session and forwards plaintext to ATP Cloud.
+- id: b
+  text: ETI sends connection metadata for cloud analysis without decrypting traffic.
+- id: c
+  text: ETI replaces endpoint security with certificate revocation.
+- id: d
+  text: ETI blocks all encrypted sessions before checking their certificates.
+answer:
+- b
+explanation:
+  correct: ETI uses certificate and connection metadata with ATP Cloud behavioral analysis while leaving the encrypted
+    payload undecrypted.
+  wrong:
+    a: ETI is explicitly designed to detect threats without intercepting and decrypting encrypted traffic.
+    c: ETI adds detection context and does not replace endpoint security or operate as certificate revocation.
+    d: ETI does not automatically block every encrypted connection; blocking depends on certificate matches or separate
+      policy actions.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-admin-guide/topics/concept/atp-cloud-encrypted-traffic-insights-overview.html
+  title: Encrypted Traffic Insights Overview
+  checked: '2026-12-13'
+  expect:
+  - without intercepting and decrypting the traffic
+  - connection patterns to ATP Cloud
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

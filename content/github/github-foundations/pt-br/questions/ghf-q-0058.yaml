@@ -1,0 +1,22 @@
+id: ghf-q-0058
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe quer que todo novo ambiente de desenvolvimento na nuvem inclua o ambiente de execução do projeto
+  e as ferramentas acordadas.
+question: O que os responsáveis pelo repositório devem adicionar?
+options:
+- id: a
+  text: Somente um repositório pessoal de dotfiles
+- id: b
+  text: Uma configuração de contêiner de desenvolvimento do repositório
+- id: c
+  text: Um fluxo de trabalho do GitHub Pages
+- id: d
+  text: Um modelo de pull request
+explanation:
+  correct: Uma configuração de contêiner de desenvolvimento do repositório adapta o ambiente do Codespaces aos requisitos
+    do projeto.
+  wrong:
+    a: Dotfiles personalizam o ambiente de um usuário e não são a configuração compartilhada do projeto.
+    c: Fluxos de trabalho do Pages publicam sites e não definem o ambiente de desenvolvimento.
+    d: Um modelo de pull request estrutura o texto de colaboração, não o contêiner de desenvolvimento.

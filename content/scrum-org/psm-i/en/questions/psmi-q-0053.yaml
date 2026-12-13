@@ -1,0 +1,51 @@
+id: psmi-q-0053
+exam: psm-i
+objective_ids:
+- psmi-people-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A stakeholder sends an urgent request directly to a Developer during a Sprint. The work may displace the
+  Sprint Goal.
+question: What is the most suitable next step?
+options:
+- id: a
+  text: The Scrum Master rejects it without consulting anyone.
+- id: b
+  text: The request is made visible and discussed with the Product Owner and Developers for its effect on the Sprint
+    Goal.
+- id: c
+  text: The Developer adds it immediately and informs the team after completion.
+- id: d
+  text: The Product Owner assigns the request to whichever Developer has the least work.
+answer:
+- b
+explanation:
+  correct: Making the request visible lets the Product Owner and Developers assess its impact and adapt while considering
+    the Sprint Goal.
+  wrong:
+    a: The Scrum Master should facilitate the discussion, not unilaterally reject a request that may affect the
+      Sprint.
+    c: Adding work unilaterally can disrupt the plan and jeopardize the Sprint Goal before its impact is considered.
+    d: The Product Owner orders Product Backlog work but does not assign tasks to individual Developers.
+sources:
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - self-managing
+- url: https://www.scrum.org/resources/professional-scrum-competency-developing-people-and-teams
+  title: Developing People and Teams competency
+  checked: '2026-12-13'
+  expect:
+  - Scrum Teams are self-managing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

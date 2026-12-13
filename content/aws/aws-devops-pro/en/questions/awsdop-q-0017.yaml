@@ -1,0 +1,45 @@
+id: awsdop-q-0017
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A CodePipeline team places its artifact bucket in a separate account.
+question: Which review is specifically important before relying on that bucket?
+options:
+- id: a
+  text: Use the source bucket policy as a substitute for artifact bucket permissions.
+- id: b
+  text: Make the bucket public so cross-account actions can read artifacts.
+- id: c
+  text: Confirm that the bucket is owned by an account trusted for pipeline artifacts and that required access is
+    explicitly allowed.
+- id: d
+  text: Move the bucket to a random Region because pipeline artifacts are global.
+answer:
+- c
+explanation:
+  correct: The team should verify trusted ownership and explicit cross-account permissions so the pipeline can access
+    its artifacts securely.
+  wrong:
+    a: Source bucket permissions do not grant access to a separate artifact bucket.
+    b: Making the bucket public exposes artifacts and is not needed for authorized cross-account access.
+    d: Pipeline artifact buckets are regional resources; a random Region can break pipeline access rather than make
+      artifacts global.
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials-simple-s3.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - safe and will be dependable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

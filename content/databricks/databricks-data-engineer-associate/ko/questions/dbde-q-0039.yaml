@@ -1,0 +1,22 @@
+id: dbde-q-0039
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 스트리밍 결제 피드에는 payment_id는 같지만 이벤트 타임스탬프가 약간 다른 재시도가 간혹 포함됩니다. 스트림은 payment_id를 기준으로 중복을 제거해야 하며, 상태는 지연
+  정책에 따라 제한되어야 합니다.
+question: 문서화된 워터마크 내 동작에 부합하는 접근 방식은 무엇입니까?
+options:
+- id: a
+  text: 워터마크를 추가하고 payment_id에 dropDuplicatesWithinWatermark를 사용합니다.
+- id: b
+  text: 워터마크 없이 payment_id에 dropDuplicates를 사용합니다.
+- id: c
+  text: payment_id 및 amount에 dropDuplicates를 사용한 다음 체크포인트를 삭제합니다.
+- id: d
+  text: 각 마이크로 배치에서만 payment_id로 그룹화합니다.
+explanation:
+  correct: 워터마크는 허용 지연 범위를 제한하며, dropDuplicatesWithinWatermark는 해당 범위 내에서 이벤트 타임스탬프가 서로 달라도 payment_id를 기준으로 중복을
+    제거합니다.
+  wrong:
+    b: 워터마크가 없으면 스트리밍 중복 제거 상태가 명시된 지연 한도 없이 유지될 수 있습니다.
+    c: amount를 추가하면 중복 제거 키가 바뀌며, 체크포인트를 삭제해도 필요한 워터마크 정책이 적용되지는 않습니다.
+    d: 마이크로 배치별 그룹화로는 이후 트리거에서 도착하는 재시도를 감지할 수 없습니다.

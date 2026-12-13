@@ -1,0 +1,44 @@
+id: kca-q-0029
+exam: kca
+objective_ids:
+- kca-2.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants to upgrade from an earlier Kyverno minor release to a later one, skipping an intermediate
+  minor version. Its change review contains only the target release notes.
+question: Which preparation best addresses the skipped version?
+options:
+- id: a
+  text: Read only the target chart README because release notes apply to YAML installs.
+- id: b
+  text: Replace every controller image and inspect policy behavior afterward.
+- id: c
+  text: Skip compatibility review if Helm reports that the release can be installed.
+- id: d
+  text: Review release notes for each intervening minor version before choosing the path.
+answer:
+- d
+explanation:
+  correct: Kyverno upgrade guidance says to read complete release notes and specifically calls out each intervening
+    minor release when skipping a minor version.
+  wrong:
+    a: Release notes contain upgrade and behavior changes relevant to the release, including Helm users.
+    b: Image replacement does not handle supporting resource changes and reverses the recommended planning order.
+    c: Helm installation capability does not establish that migration and policy behavior are safe.
+sources:
+- url: https://kyverno.io/docs/installation/upgrading/
+  title: Upgrading Kyverno (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - If skipping a minor version, be sure to read the release notes for each minor version in between
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

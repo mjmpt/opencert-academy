@@ -1,0 +1,47 @@
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company uses AWS Organizations and wants its central platform team to deploy an approved IAM baseline
+  to selected member-account OUs. The team does not want to create cross-account execution roles by hand.
+question: Which deployment model best meets this requirement?
+options:
+- id: a
+  text: An organization-wide SCP containing the IAM role resource definition
+- id: b
+  text: A self-managed StackSet with manually created roles in every target account
+- id: c
+  text: A separate CloudFormation stack launched manually in each account
+- id: d
+  text: A service-managed CloudFormation StackSet with trusted access enabled
+answer:
+- d
+explanation:
+  correct: Service-managed StackSets integrate with Organizations and create the roles needed to deploy to member
+    accounts after trusted access is activated.
+  wrong:
+    a: An SCP sets permission guardrails for principals. It does not define or provision IAM roles.
+    b: Self-managed permissions require the team to establish administration and execution roles, which is the maintenance
+      work the scenario wants to avoid.
+    c: Individual stacks can create resources, but they do not provide the centrally managed organization-aware
+      rollout requested.
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-associate-stackset-with-org.html
+  title: Create CloudFormation StackSets with service-managed permissions
+  checked: '2026-12-13'
+  expect:
+  - StackSet can target your entire organization
+  - StackSet can target your entire organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: awsscs-q-0071

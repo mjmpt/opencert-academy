@@ -1,0 +1,45 @@
+id: ghadmin-q-0039
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A public repository accepts pull requests from external contributors. A privileged workflow uses secrets
+  and is triggered by pull_request_target. Security requests an enterprise standard that reduces untrusted workflow
+  execution.
+question: Which response is the best first control?
+options:
+- id: a
+  text: Permit all actors but remove required reviews
+- id: b
+  text: Disable audit logs for repositories using Actions
+- id: c
+  text: Move the workflow to a public fork and keep its secrets
+- id: d
+  text: Restrict risky events and define which actors may trigger workflows
+answer:
+- d
+explanation:
+  correct: Workflow execution protections can constrain permitted events and actors, reducing exposure to untrusted
+    triggers.
+  wrong:
+    a: Removing reviews does not control event execution and weakens change governance.
+    b: Audit logs provide visibility and do not control workflow triggers.
+    c: A public fork does not make privileged secret use safe.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/actions/concepts/about-actions-policies
+  title: About Actions policies
+  checked: '2026-12-13'
+  expect:
+  - define an allowlist that controls who can trigger GitHub Actions workflows and which events are permitted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

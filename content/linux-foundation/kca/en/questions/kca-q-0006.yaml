@@ -1,0 +1,43 @@
+id: kca-q-0006
+exam: kca
+objective_ids:
+- kca-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A reviewer sees a Kyverno policy parse as YAML, but the API server rejects its custom resource because
+  the target cluster does not recognize the requested kind and version.
+question: Which check most directly addresses this failure?
+options:
+- id: a
+  text: Confirm that the YAML file uses spaces instead of tabs.
+- id: b
+  text: Confirm the Kyverno CRD is installed and serves that API version.
+- id: c
+  text: Rename the policy metadata to make it unique.
+- id: d
+  text: Add a matching label to the Namespace being governed.
+answer:
+- b
+explanation:
+  correct: The custom resource definition registers the policy resource and its schema with the API server.
+  wrong:
+    a: Indentation can affect parsing, but the stated failure is an unrecognized API kind or version.
+    c: A name collision is a different error from an unknown custom resource type.
+    d: Target labels affect matching after the policy resource can be accepted by the API server.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/
+  title: Kyverno ClusterPolicy overview
+  checked: '2026-12-13'
+  expect:
+  - A Kyverno ClusterPolicy contains a list of rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

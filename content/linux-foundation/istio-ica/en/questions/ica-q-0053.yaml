@@ -1,0 +1,43 @@
+id: ica-q-0053
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-security-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service team needs inbound connections to its selected pods to require Istio mutual TLS. It does not
+  need a user token check in this change.
+question: Which resource should it use?
+options:
+- id: a
+  text: RequestAuthentication with an issuer and no token requirement
+- id: b
+  text: AuthorizationPolicy with an empty ALLOW rule
+- id: c
+  text: PeerAuthentication with STRICT mode for the selected workload
+- id: d
+  text: DestinationRule with an outbound TLS setting on the server
+answer:
+- c
+explanation:
+  correct: PeerAuthentication controls inbound workload mTLS mode. STRICT requires mutual TLS for the selected scope.
+  wrong:
+    a: RequestAuthentication validates JWTs and does not set the workload inbound mTLS requirement.
+    b: AuthorizationPolicy decides access based on attributes. It does not establish mTLS transport.
+    d: A DestinationRule affects client side traffic policy and is not the server inbound enforcement control.
+sources:
+- url: https://istio.io/latest/docs/concepts/security/
+  title: Istio security documentation
+  checked: '2026-12-13'
+  expect:
+  - peerauthentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

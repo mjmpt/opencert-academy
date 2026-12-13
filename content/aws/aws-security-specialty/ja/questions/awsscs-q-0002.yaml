@@ -1,0 +1,20 @@
+id: awsscs-q-0002
+exam: aws-security-specialty
+lang: ja
+scenario: セキュリティチームは複数のリージョンで Security Hub CSPM を有効にしており、リンクされたリージョンの検出結果を1つの選択したリージョンで分析したいと考えています。また、統合製品からの検出結果に共通の形式を使用する必要があります。
+question: 両方の要件を直接満たす設計はどれですか？
+options:
+- id: a
+  text: EventBridge Pipes を使用して、すべての検出結果を CloudWatch メトリクスに変換する。
+- id: b
+  text: 各リージョンの CloudWatch アラーム履歴を共有ダッシュボードにエクスポートする。
+- id: c
+  text: 各メンバーアカウントで単一リージョンの CloudTrail 証跡を設定する。
+- id: d
+  text: リージョン間集約を有効にし、正規化された ASFF 検出結果フィールドを使用する。
+explanation:
+  correct: Security Hub CSPM は統合された検出結果を ASFF に正規化し、リンクされたリージョンの新規および更新済み検出結果を、選択した集約リージョンに集約できます。
+  wrong:
+    a: Pipes はポイントツーポイントのイベント処理をサポートしますが、検出結果をメトリクスに変換しても、Security Hub のリージョン間検出結果集約の代わりにはなりません。
+    b: アラーム履歴には CloudWatch アラームの状態遷移が記録されます。セキュリティ検出結果の正規化や Security Hub レコードの集約は行いません。
+    c: CloudTrail はアカウントのアクティビティを記録しますが、個別の証跡では、必要とされる共通の検出結果形式や Security Hub の集約は実現できません。

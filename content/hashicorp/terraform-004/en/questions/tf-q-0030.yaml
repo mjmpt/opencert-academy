@@ -1,0 +1,49 @@
+id: tf-q-0030
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pull request passes terraform validate.
+question: Which conclusion is justified?
+options:
+- id: a
+  text: The caller can create every remote resource.
+- id: b
+  text: No further checks are needed if formatting also passed.
+- id: c
+  text: The configuration passed structural validation, but plan and operational review remain separate.
+- id: d
+  text: The provider accepted every API request and deployment will succeed.
+answer:
+- c
+explanation:
+  correct: Validation establishes structural correctness. It does not prove permissions, remote feasibility, or
+    approval to apply.
+  wrong:
+    a: Validation does not test cloud permissions or guarantee that remote API operations will succeed.
+    b: Formatting and validation are useful checks, but they do not replace planning, review, or deployment checks.
+    d: Validation does not prove deployment success; it checks configuration structure and consistency.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/validate
+  title: terraform validate command reference
+  checked: '2026-12-12'
+  expect:
+  - syntactically valid and internally consistent
+  - terraform validate command
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Overview of the core Terraform workflow
+  checked: '2026-12-12'
+  expect:
+  - core Terraform workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

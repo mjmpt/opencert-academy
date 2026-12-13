@@ -1,0 +1,16 @@
+id: pmp-q-0059
+exam: pmp
+lang: pl
+scenario: "Kierownik projektu sporządza wykaz wiedzy krytycznej przed ważnym przekazaniem obowiązków."
+question: "Która pozycja powinna znaleźć się w tym wykazie?"
+options:
+  - { id: a, text: "Uzgodnienia dotyczące udostępniania haseł" }
+  - { id: b, text: "Preferencje dotyczące miejsc w biurze" }
+  - { id: c, text: "Ścieżki eskalacji do dostawców, decyzje projektowe wraz z uzasadnieniem oraz nierozwiązane czynniki wyzwalające ryzyko" }
+  - { id: d, text: "Harmonogramy wspólnych lunchów zespołu" }
+explanation:
+  correct: "Wiedza krytyczna to wiedza, której projekt nie może utracić: uzasadnienie decyzji, ścieżki eskalacji i czynniki wyzwalające ryzyko. Sprawy towarzyskie i udostępnianie danych uwierzytelniających nie należą do tej kategorii."
+  wrong:
+    a: "Udostępnianie danych uwierzytelniających narusza zasady bezpieczeństwa, nie jest przekazywaniem wiedzy."
+    b: "Preferencje dotyczące miejsc siedzących nie są wiedzą krytyczną."
+    d: "Ustalenia dotyczące lunchów nie są wiedzą krytyczną dla projektu."

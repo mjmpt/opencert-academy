@@ -1,0 +1,20 @@
+id: ghf-q-0012
+exam: github-foundations
+lang: ja
+scenario: 規制対象の企業には、自社の管理下にあるインフラストラクチャ上でGitHubのデプロイメントを運用する要件があります。
+question: このホスティング上の制約について、管理者が検討すべきデプロイメントモデルはどれですか？
+options:
+- id: a
+  text: GitHub Free for organizations
+- id: b
+  text: GitHub Enterprise Cloud
+- id: c
+  text: GitHub Enterprise Server
+- id: d
+  text: Enterprise Managed Users
+explanation:
+  correct: Enterprise Serverはセルフホスト型のデプロイメントオプションです。Enterprise CloudはGitHubがホストします。
+  wrong:
+    a: このプランは、顧客がGitHubのインフラストラクチャを運用することを意味しません。
+    b: これはGitHubがホストするため、提示されたホスティング要件を満たしません。
+    d: これはアカウントのプロビジョニングについて説明したものであり、デプロイメントプラットフォームではありません。

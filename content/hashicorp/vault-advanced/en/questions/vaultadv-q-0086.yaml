@@ -1,0 +1,44 @@
+id: vaultadv-q-0086
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-8b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workload uses an unleased KV v2 value. Security updates the value, but Agent should balance refresh
+  delay against request volume.
+question: Which configuration controls the periodic rendering interval for this static value?
+options:
+- id: a
+  text: '`lease_renewal_threshold` in the global template configuration.'
+- id: b
+  text: '`static_secret_render_interval` in the global template configuration.'
+- id: c
+  text: '`max_connections_per_host` in the global template configuration.'
+- id: d
+  text: '`command_timeout` in the individual template stanza.'
+answer:
+- b
+explanation:
+  correct: This global setting controls how often non-leased static secrets such as KV v2 values are rendered again.
+  wrong:
+    a: The lease threshold applies to refresh timing for eligible leased values and certificates, not the static
+      polling interval.
+    c: This limits templating engine connections to a Vault host and does not set a refresh schedule.
+    d: The timeout applies to an optional post-render command, not secret retrieval cadence.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent/template
+  title: Use Vault Agent templates
+  checked: '2026-12-13'
+  expect:
+  - static_secret_render_interval
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

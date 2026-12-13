@@ -1,0 +1,20 @@
+id: cks-q-0047
+exam: cks
+lang: ja
+scenario: 共有ビルドクラスターで、顧客が提供するプラグインを実行します。ノードチームは、より強固なランタイムハンドラーを構成し、そのRuntimeClassオブジェクトを作成しています。
+question: 構成済みのハンドラーを要求するには、Podで何を指定する必要がありますか？
+options:
+- id: a
+  text: コンテナーイメージフィールドにハンドラー名を追加する。
+- id: b
+  text: 名前空間のアノテーションだけにランタイム名を追加する。
+- id: c
+  text: Pod仕様でruntimeClassNameを設定する。
+- id: d
+  text: Pod仕様でhostNetworkをtrueに設定する。
+explanation:
+  correct: PodはruntimeClassNameフィールドを通じて、構成済みのRuntimeClassを選択します。
+  wrong:
+    a: イメージフィールドはコンテナーの内容を指定するもので、ランタイムハンドラーは選択しません。
+    b: 名前空間のアノテーションだけでは、Podのランタイムは要求されません。
+    d: ホストネットワークを使用するとネットワーク名前空間の動作が変わりますが、サンドボックスランタイムは選択されません。

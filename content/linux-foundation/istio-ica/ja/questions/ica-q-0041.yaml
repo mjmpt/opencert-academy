@@ -1,0 +1,20 @@
+id: ica-q-0041
+exam: istio-ica
+lang: ja
+scenario: カタログ API には、下流の在庫呼び出しを待つ時間のメッシュレベルの上限がありません。サービスオーナーは、プロキシが 700 ms 経過後に待機を停止するようにしたいと考えています。
+question: 管理者は、該当する HTTP ルートにどの Istio 設定を追加すべきですか？
+options:
+- id: a
+  text: DestinationRule で maxEjectionPercent を 700 に設定する。
+- id: b
+  text: DestinationRule で consecutive5xxErrors を 700 に設定する。
+- id: c
+  text: TCP 接続プールで maxConnections を 700 に設定する。
+- id: d
+  text: VirtualService でルートのタイムアウトを 700ms に設定する。
+explanation:
+  correct: VirtualService の HTTP ルートタイムアウトは、ルーティングされたリクエストが待機する時間の上限を設定します。マッチ条件と宛先で在庫関連のトラフィックを特定する必要があります。
+  wrong:
+    a: maxEjectionPercent は、エンドポイントの退避率を制限します。700 という値は、パーセンテージとして意味のある範囲も超えています。
+    b: consecutive5xxErrors は、ホスト障害に対する外れ値検出のしきい値です。リクエストの期限は設定しません。
+    c: maxConnections は、宛先への TCP 接続数を制限します。経過時間は定義しません。

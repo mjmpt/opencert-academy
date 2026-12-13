@@ -1,0 +1,22 @@
+id: ghf-q-0033
+exam: github-foundations
+lang: pt-br
+scenario: Uma organização quer encontrar lacunas na cobertura de revisões de pull requests e inspecionar os resultados
+  das revisões de código do Copilot.
+question: Qual fonte atende melhor a essa necessidade?
+options:
+- id: a
+  text: A contagem de estrelas, porque o interesse mede a qualidade dos pull requests.
+- id: b
+  text: O gráfico Traffic, porque a contagem de clones indica a cobertura das revisões.
+- id: c
+  text: O gráfico de rede, porque os forks mostram os resultados das revisões do Copilot.
+- id: d
+  text: A experiência Repository Insights da organização, após verificar os requisitos de acesso separados.
+explanation:
+  correct: O Repository Insights para repositórios pertencentes à organização apresenta a atividade de pull requests
+    e os resultados das revisões de código do Copilot, com requisitos de acesso separados.
+  wrong:
+    a: As estrelas expressam interesse e não medem a qualidade dos pull requests.
+    b: O tráfego e a atividade de clones não informam a cobertura das revisões.
+    c: As redes de forks não mostram os resultados das revisões do Copilot.

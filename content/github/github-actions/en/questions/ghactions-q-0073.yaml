@@ -1,0 +1,46 @@
+id: ghactions-q-0073
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team adds an optional input that preserves existing behavior when omitted. Tests pass, and the release
+  owner wants to add functionality without requiring callers to edit their workflows.
+question: Which release class best communicates this compatible change?
+options:
+- id: a
+  text: A patch release, because any behavior addition is a defect correction.
+- id: b
+  text: A major release, because all input changes break existing workflows.
+- id: c
+  text: A minor release, because it adds backwards-compatible functionality.
+- id: d
+  text: A pre-release branch only, because compatible changes cannot be tagged.
+answer:
+- c
+explanation:
+  correct: GitHub's release guidance classifies new backwards-compatible functionality as a minor release. The scenario
+    states that the input is optional and preserves current callers.
+  wrong:
+    a: Patch versions communicate backwards-compatible bug fixes, not newly added functionality.
+    b: A major version is used when existing callers face breaking changes. The optional input does not require
+      caller edits.
+    d: A release branch can support validation, but it does not prevent the team from publishing a compatible tagged
+      release.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases
+  title: Using immutable releases and tags to manage your action's releases
+  checked: '2026-12-13'
+  expect:
+  - If your release contains new backwards-compatible functionality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

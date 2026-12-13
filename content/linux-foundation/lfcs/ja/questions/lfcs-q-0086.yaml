@@ -1,0 +1,20 @@
+id: lfcs-q-0086
+exam: lfcs
+lang: ja
+scenario: TLS証明書は、中間証明書を経由して検証されますが、その中間証明書はマシンで承認済みのルート証明書バンドルに含まれていません。管理者は中間証明書ファイルを持っており、それを信頼アンカーとして信頼せずにテストする必要があります。
+question: '`roots.pem`を信頼元として維持しながら、中間証明書をチェーン構築の入力として指定するコマンドはどれですか？'
+options:
+- id: a
+  text: '`openssl verify -CAfile intermediate.pem -untrusted roots.pem site.pem`'
+- id: b
+  text: '`openssl x509 -in site.pem -noout -issuer -CAfile roots.pem`'
+- id: c
+  text: '`openssl verify -no-CAfile -untrusted intermediate.pem site.pem`'
+- id: d
+  text: '`openssl verify -CAfile roots.pem -untrusted intermediate.pem site.pem`'
+explanation:
+  correct: '`-CAfile`は信頼済み証明書を指定し、`-untrusted`はチェーン構築に使用できる発行者証明書を指定します。'
+  wrong:
+    a: これは意図された役割を逆転させ、中間証明書ファイルを設定済みの信頼元にします。
+    b: '`openssl x509`は証明書のフィールドを表示します。この実行方法はチェーン検証の手順ではありません。'
+    c: CAファイルを無効にすると、指定された信頼アンカーが取り除かれるため、`roots.pem`に対するテストはできません。

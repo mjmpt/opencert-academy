@@ -1,0 +1,44 @@
+id: pcpp1-q-0044
+exam: python-pcpp1
+objective_ids:
+- python-pcpp1-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A lab service annotates a function parameter as float because it expects a sensor reading. A decoded JSON
+  payload supplies the value, and a caller passes the string "0.7".
+question: What should the service rely on to reject this value before comparing it with a threshold?
+options:
+- id: a
+  text: A static type checker run after the service has accepted the request.
+- id: b
+  text: The function docstring, which enforces the declared parameter type.
+- id: c
+  text: The parameter annotation, which converts strings into floats.
+- id: d
+  text: A runtime validation step at the external input boundary.
+answer:
+- d
+explanation:
+  correct: A runtime parser or validator must inspect decoded external values and reject values outside the accepted
+    contract.
+  wrong:
+    a: Static analysis checks source assumptions before execution and does not reject a request at runtime.
+    b: A docstring explains behavior for readers and does not enforce input types.
+    c: An annotation communicates an expected type but does not coerce arguments.
+sources:
+- url: https://docs.python.org/3/library/typing.html
+  title: typing, Support for type hints
+  checked: '2026-12-13'
+  expect:
+  - The Python runtime does not enforce function and variable type annotations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101

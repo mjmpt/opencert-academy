@@ -1,0 +1,20 @@
+id: awsdop-q-0055
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某业务服务允许在区域性中断后最多 30 分钟内恢复，并且最多接受 5 分钟的数据丢失。
+question: 对服务所有者恢复目标的哪种解读是正确的？
+options:
+- id: a
+  text: RTO 为 5 分钟，RPO 为 30 分钟
+- id: b
+  text: RTO 为 30 分钟，RPO 为 5 分钟
+- id: c
+  text: 两个目标都衡量 DNS 更新所需的时间
+- id: d
+  text: RTO 衡量数据丢失，RPO 衡量服务停机时间
+explanation:
+  correct: RTO 是恢复服务所允许的最长时间，因此为 30 分钟；RPO 是可接受的数据丢失上限，因此为 5 分钟。
+  wrong:
+    a: 这里颠倒了目标：5 分钟的限制对应数据丢失（RPO），30 分钟的限制对应恢复时间（RTO）。
+    c: RTO 和 RPO 描述的是恢复时间和可接受的数据丢失，而非 DNS 更新所需的时间。
+    d: 这里颠倒了定义：RTO 衡量恢复前的停机时间，而 RPO 衡量可接受的数据丢失。

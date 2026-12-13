@@ -1,0 +1,46 @@
+id: cks-q-0032
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A report Pod calls the Kubernetes API to read two named ConfigMaps in its own namespace. A review finds
+  that its service account is bound to a ClusterRole granting wildcard verbs on all resources.
+question: What is the best authorization change for this workload?
+options:
+- id: a
+  text: Keep the ClusterRole and add a namespace label so the API server limits its verbs.
+- id: b
+  text: Replace the ClusterRoleBinding with a RoleBinding but retain the wildcard verbs and resources.
+- id: c
+  text: Bind a namespaced Role granting only get on the two required ConfigMaps to a dedicated service account.
+- id: d
+  text: Leave the binding in place and rely on the Pod's container user ID to restrict API requests.
+answer:
+- c
+explanation:
+  correct: A dedicated service account and a namespaced Role scoped to the required resources and verb narrow the
+    API permissions to the workload's stated purpose.
+  wrong:
+    a: A namespace label does not constrain RBAC rule verbs or resources.
+    b: A RoleBinding narrows where a ClusterRole is granted, but the wildcard permissions remain broader than the
+      two required reads.
+    d: A container's Linux user ID does not replace Kubernetes API authorization. The API evaluates the authenticated
+      identity and its RBAC grants.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: Using RBAC Authorization (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - A RoleBinding grants permissions within a specific namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

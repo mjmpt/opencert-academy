@@ -1,0 +1,43 @@
+id: awsdop-q-0080
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team publishes one operational event and needs an email notification plus a durable backlog that a ticket
+  processor can drain after maintenance.
+question: Which design best satisfies both delivery needs?
+options:
+- id: a
+  text: Put the event in one SQS queue and expect two consumers each to receive every message.
+- id: b
+  text: Publish to an SNS topic and deliver to subscribers, including an SQS queue for durable processing.
+- id: c
+  text: Send the event directly to a Lambda function and discard it after invocation.
+- id: d
+  text: Write the event to CloudTrail and rely on a daily export for paging.
+answer:
+- b
+explanation:
+  correct: SNS provides fan-out, and an SQS subscription can preserve work for a consumer that processes later.
+  wrong:
+    a: Consumers of one standard queue compete for messages rather than each receiving a copy.
+    c: Direct invocation does not provide the requested durable backlog.
+    d: CloudTrail is not a general application event fan-out and daily export is unsuitable for timely notification.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Building event processing workflows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

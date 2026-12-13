@@ -1,0 +1,44 @@
+id: ghadmin-q-0022
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During a quarterly review, an auditor asks which people and teams can access a repository today.
+question: Which evidence should the administrator inspect first?
+options:
+- id: a
+  text: A filtered audit log for membership events from the previous quarter.
+- id: b
+  text: A source IP report for recent enterprise audit events.
+- id: c
+  text: The repository’s current access view, including direct assignments and team grants.
+- id: d
+  text: An exported Git event file for commits to the repository.
+answer:
+- c
+explanation:
+  correct: The repository access view is direct evidence for current assignments and roles. Historical audit data
+    and Git events answer different questions.
+  wrong:
+    a: Audit events can show historical actions but do not by themselves establish the repository’s current effective
+      grants.
+    b: An IP address is activity context, not a current authorization list.
+    d: Git events describe repository activity, not all current access assignments.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-user-access-to-your-organizations-repositories
+  title: Managing user access to your organization’s repositories
+  checked: '2026-12-13'
+  expect:
+  - Organization owners can manage individual and team access to the organization's repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: dbde-q-0016
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform admin creates a production SaaS connection.
+question: What should a pipeline author receive to build a pipeline without access
+  to the stored source credentials?
+options:
+- id: a
+  text: Owner access to the administrator’s notebook.
+- id: b
+  text: A copy of the source password in a secret cell.
+- id: c
+  text: USE CONNECTION on the governed connection.
+- id: d
+  text: Workspace admin rights for the duration of the pipeline run.
+answer:
+- c
+explanation:
+  correct: A Unity Catalog connection stores authentication details. Users with USE
+    CONNECTION can build pipelines without source credential access.
+  wrong:
+    a: Notebook ownership does not provide an appropriate credential boundary.
+    b: Copying passwords into notebooks exposes them in code and history.
+    d: Broad workspace administration is not required for this delegated task.
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect
+  title: Lakeflow Connect connector concepts
+  checked: '2026-12-13'
+  expect:
+  - Managed connectors produce ingestion pipelines that are governed by Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

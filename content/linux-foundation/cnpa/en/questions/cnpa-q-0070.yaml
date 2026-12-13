@@ -1,0 +1,44 @@
+id: cnpa-q-0070
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants `tier` in a namespaced custom resource to accept only `standard` or `premium`. Invalid values
+  should be rejected when users submit the object.
+question: Which CRD design element directly expresses this constraint?
+options:
+- id: a
+  text: A controller log message emitted after the external service is created.
+- id: b
+  text: An OpenAPI schema enum for the tier field in the served version.
+- id: c
+  text: A label selector on the namespace that lists the two permitted values.
+- id: d
+  text: A finalizer that removes objects whose tier is not supported.
+answer:
+- b
+explanation:
+  correct: The CRD schema can constrain a field to enumerated values and have the API server validate submitted
+    objects.
+  wrong:
+    a: A log message is produced after processing and does not reject malformed input at the API boundary.
+    c: Namespace labels do not define allowed values for a custom resource field.
+    d: Finalizers coordinate deletion cleanup; they are not input validation rules.
+sources:
+- url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+  title: Extend the Kubernetes API with CustomResourceDefinitions
+  checked: '2026-12-13'
+  expect:
+  - validated during creation and updates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

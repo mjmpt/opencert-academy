@@ -1,0 +1,20 @@
+id: dbde-q-0038
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: データウェアハウスに、完全に重複する可能性のある売上行が届きます。レポートではbusiness_dateとstore_idごとに1つの合計が必要ですが、各行にはitem_idも含まれています。
+question: 要求された出力粒度を生成するグループ化はどれですか？
+options:
+- id: a
+  text: business_date、store_id、item_idでグループ化する
+- id: b
+  text: store_idとtransaction_idでグループ化する
+- id: c
+  text: business_dateとstore_idでグループ化する
+- id: d
+  text: すべての入力列でグループ化する
+explanation:
+  correct: これらのグループ化列により、日付と店舗ごとに1つの集計が生成されます。
+  wrong:
+    a: item_idを含めると、商品ごとに別々の行が生成され、要求された粒度より細かくなります。
+    b: トランザクション単位のグループでは、要求された日次合計が生成されません。
+    d: すべての列でグループ化すると、ほぼ行単位の詳細が維持されます。

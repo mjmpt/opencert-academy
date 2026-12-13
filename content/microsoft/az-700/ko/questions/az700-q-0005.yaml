@@ -1,0 +1,20 @@
+id: az700-q-0005
+exam: az-700
+lang: ko
+scenario: 애플리케이션 VM은 Azure 제공 DNS를 사용합니다. 프라이빗 데이터베이스 이름이 Azure Private DNS 영역에 있지만 조회 결과에 프라이빗 주소가 반환되지 않습니다.
+question: 엔지니어는 먼저 어떤 구성을 확인해야 합니까?
+options:
+- id: a
+  text: That the database subnet has a public IP prefix
+- id: b
+  text: That the private DNS zone has the correct record and is linked to the VM's VNet
+- id: c
+  text: That the private zone is delegated at the public domain registrar
+- id: d
+  text: That the VM has a default route to the internet
+explanation:
+  correct: 영역이 해당 VNet에 연결되어 있고 레코드가 존재하면 Azure 제공 DNS가 그 VNet의 프라이빗 영역 레코드를 확인합니다.
+  wrong:
+    a: 공용 IP 접두사는 프라이빗 DNS 영역의 가시성과 관련이 없습니다.
+    c: 프라이빗 DNS 영역은 공용 도메인 등록 기관을 통해 위임하지 않습니다.
+    d: 프라이빗 레코드 조회는 인터넷 기본 경로에 의존하지 않습니다.

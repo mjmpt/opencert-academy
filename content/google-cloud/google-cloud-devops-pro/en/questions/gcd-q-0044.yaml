@@ -1,0 +1,46 @@
+id: gcd-q-0044
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An HPA requests more replicas during a queue burst, but several new Pods remain Pending because the Standard
+  cluster has no schedulable nodes.
+question: Which capacity layer should the operator investigate next?
+options:
+- id: a
+  text: Change the Pod readiness probe to add virtual node capacity.
+- id: b
+  text: Increase the HPA target so fewer replicas are requested.
+- id: c
+  text: Replace the external queue metric with CPU utilization without testing.
+- id: d
+  text: Review node-pool capacity and GKE cluster autoscaling constraints.
+answer:
+- d
+explanation:
+  correct: Pending Pods with no schedulable nodes point to node-pool capacity or cluster autoscaling limits and
+    constraints.
+  wrong:
+    a: A readiness probe controls when a Pod is considered ready; it cannot provide schedulable node capacity.
+    b: Raising the HPA target may reduce requested replicas, but does not investigate why autoscaling cannot schedule
+      the requested Pods.
+    c: Changing the scaling signal does not address the stated lack of node capacity and could obscure the queue
+      burst.
+sources:
+- url: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - Cluster autoscaler
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,25 @@
+id: pcet-q-0035
+exam: python-pcet
+lang: es
+scenario: Una biblioteca incluye un breve ejemplo interactivo en la cadena de documentación de una función. El responsable
+  del mantenimiento quiere que CI ejecute ese ejemplo y detecte si el resultado mostrado deja de coincidir con la
+  implementación.
+question: ¿Qué herramienta de la biblioteca estándar sirve mejor para ese propósito?
+options:
+- id: a
+  text: '`doctest`, porque ejecuta ejemplos interactivos y comprueba su salida.'
+- id: b
+  text: '`ast`, porque el análisis ejecuta automáticamente los ejemplos que encuentra en las cadenas de documentación.'
+- id: c
+  text: '`logging`, porque los niveles de registro validan los valores de retorno esperados.'
+- id: d
+  text: '`compileall`, porque la compilación de bytes compara la salida mostrada con los resultados de la ejecución.'
+explanation:
+  correct: '`doctest` encuentra ejemplos interactivos en cadenas de documentación o texto y los ejecuta para comparar
+    la salida real con la expectativa mostrada.'
+  wrong:
+    b: El análisis del AST describe la estructura del código fuente y no ejecuta los ejemplos de las cadenas de
+      documentación.
+    c: El registro guarda mensajes de diagnóstico. No compara la salida esperada de los ejemplos.
+    d: La compilación de bytes comprueba si el código fuente se puede compilar. No ejecuta ejemplos ni compara sus
+      salidas.

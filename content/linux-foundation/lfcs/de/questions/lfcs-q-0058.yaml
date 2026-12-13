@@ -1,0 +1,23 @@
+id: lfcs-q-0058
+exam: lfcs
+lang: de
+scenario: Ein Designteam benötigt Zugriff auf dasselbe Projektverzeichnis von mehreren Linux-Clients aus. Der Speicher-Server
+  soll die Verzeichnisstruktur verwalten und sie für autorisierte Clients freigeben.
+question: Welche Speicherlösung erfüllt diese Anforderung?
+options:
+- id: a
+  text: Verbinden Sie denselben NBD-Export mit jedem Client und formatieren Sie ihn unabhängig auf jedem Client.
+- id: b
+  text: Geben Sie das Verzeichnis über NFS frei und hängen Sie den Serverpfad auf jedem Client ein.
+- id: c
+  text: Fügen Sie den Pfad zum lokalen Festplattengerät des Servers in die Datei /etc/fstab jedes Clients ein.
+- id: d
+  text: Erstellen Sie auf der Root-Partition jedes Clients ein separates ext4-Dateisystem.
+explanation:
+  correct: NFS stellt einen Server-Export als entferntes Dateisystem bereit. Damit erfüllt es die Anforderungen
+    an den gemeinsamen Verzeichniszugriff und die serverseitige Speicherverwaltung.
+  wrong:
+    a: NBD stellt Blockspeicher bereit. Unabhängige Dateisysteme auf demselben schreibbaren Export können Daten
+      beschädigen.
+    c: Ein serverlokaler Gerätedateiknoten ist keine für Clients zugängliche Quelle für ein entferntes Dateisystem.
+    d: Lokale Root-Dateisysteme stellen kein auf dem Speicher-Server gehostetes gemeinsames Projektverzeichnis bereit.

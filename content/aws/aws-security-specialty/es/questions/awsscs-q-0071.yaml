@@ -1,0 +1,25 @@
+id: awsscs-q-0071
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa utiliza AWS Organizations y quiere que su equipo central de plataforma implemente una base
+  de referencia de IAM aprobada en las OU seleccionadas de las cuentas miembro. El equipo no quiere crear manualmente
+  roles de ejecución entre cuentas.
+question: ¿Qué modelo de implementación satisface mejor este requisito?
+options:
+- id: a
+  text: Una SCP para toda la organización que contenga la definición del recurso de rol de IAM
+- id: b
+  text: Un StackSet autoadministrado con roles creados manualmente en cada cuenta de destino
+- id: c
+  text: Una pila de CloudFormation independiente iniciada manualmente en cada cuenta
+- id: d
+  text: Un StackSet de CloudFormation administrado por el servicio con acceso de confianza habilitado
+explanation:
+  correct: Los StackSets administrados por el servicio se integran con Organizations y crean los roles necesarios
+    para realizar implementaciones en las cuentas miembro después de activar el acceso de confianza.
+  wrong:
+    a: Una SCP establece límites de permisos para los principales. No define ni aprovisiona roles de IAM.
+    b: Los permisos autoadministrados requieren que el equipo establezca roles de administración y ejecución, que
+      es precisamente el trabajo de mantenimiento que el escenario quiere evitar.
+    c: Las pilas individuales pueden crear recursos, pero no ofrecen la implementación centralizada y compatible
+      con la organización que se solicita.

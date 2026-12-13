@@ -1,0 +1,20 @@
+id: ica-q-0003
+exam: istio-ica
+lang: zh-hans
+scenario: 集群团队计划创建 Istio 自定义资源，并在一个干净的命名空间中通过 Helm 部署控制平面。
+question: 团队应先安装哪个 chart，才能提供所需的 Istio API 定义？
+options:
+- id: a
+  text: istio/istiod
+- id: b
+  text: istio/gateway
+- id: c
+  text: istio/base
+- id: d
+  text: istio/cni
+explanation:
+  correct: base chart 提供 Istio 自定义资源定义和共享资源，这些资源必须先于控制平面创建。
+  wrong:
+    a: discovery chart 用于部署控制平面，应在安装 base 资源之后安装。
+    b: gateway chart 是可选的数据平面组件，不提供 Istio 核心自定义资源定义。
+    d: CNI 插件是可选的网络组件，不能替代必需的 base chart 步骤。

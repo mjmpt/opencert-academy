@@ -1,0 +1,22 @@
+id: ckad-q-0035
+exam: ckad
+lang: ja
+scenario: Pod `gateway-5dfc7c78c6-pt9jx` の `proxy` サイドカーだけで TLS エラーが発生しています。`gateway`
+  コンテナには別のログがあります。
+question: 名前を指定したコンテナを選択する短縮オプションを使って、`kubectl logs gateway-5dfc7c78c6-pt9jx -n edge
+  ____ proxy` を完成させてください。
+options:
+- id: a
+  text: -c
+- id: b
+  text: -p
+- id: c
+  text: -f
+- id: d
+  text: -l
+explanation:
+  correct: 短縮オプション `-c` は、指定したコンテナのログストリームを選択します。長い形式は `--container` です。
+  wrong:
+    b: '`-p` は、直前に終了したコンテナインスタンスを要求します。'
+    c: '`-f` は `kubectl logs` でコンテナを選択するオプションではありません。'
+    d: '`-l` はコンテナ名ではなく、ラベルセレクターを指定します。'

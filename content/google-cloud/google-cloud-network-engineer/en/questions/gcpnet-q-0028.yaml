@@ -1,0 +1,43 @@
+id: gcpnet-q-0028
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team creates a VPC-native GKE cluster. The network team needs to reserve address ranges for
+  nodes and Pods.
+question: Which allocation is correct for an IPv4 cluster?
+options:
+- id: a
+  text: Nodes and Pods share only the subnet primary range
+- id: b
+  text: Nodes use the subnet primary range and Pods use a subnet secondary range
+- id: c
+  text: Pods use Cloud NAT addresses and nodes use a secondary range
+- id: d
+  text: Pods receive public IPs and nodes use the Service range
+answer:
+- b
+explanation:
+  correct: GKE allocates node addresses from the primary range and Pod addresses from a secondary range.
+  wrong:
+    a: VPC-native Pod addresses use a secondary range separate from node addresses.
+    c: Cloud NAT provides egress translation and does not allocate Pod addresses.
+    d: Pod addresses are allocated from the configured Pod range, not public addresses or the Service range.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - Node IPv4 addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: kcn-q-0049
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release engineer changes a Deployment manifest in a reviewed configuration
+  repository and applies that file to the cluster. Which statement best describes
+  the declarative operation?
+question: What does the apply operation do?
+options:
+- id: a
+  text: It asks Kubernetes to make the live object match the declared configuration
+- id: b
+  text: It builds a container image from the manifest and pushes it to a registry
+- id: c
+  text: It permanently records the file in the application source repository
+- id: d
+  text: It disables controllers so they cannot change the object
+answer:
+- a
+explanation:
+  correct: Declarative management supplies the intended object configuration, and
+    apply creates or updates the API object toward that declared state.
+  wrong:
+    b: A Kubernetes manifest describes API objects; it does not build or publish container
+      images.
+    c: Applying a file to the cluster does not commit it to a source repository.
+    d: Controllers continue reconciling their resources after an apply operation.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Managing Kubernetes Objects
+  expect:
+  - declarative management
+  - kubectl apply
+  - configuration file
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

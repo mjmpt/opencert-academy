@@ -1,0 +1,45 @@
+id: cnpa-q-0072
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service team proposes storing millions of application telemetry samples as custom resources because
+  they want to query them with kubectl. The samples arrive continuously and are not configuration requests.
+question: Which design recommendation best fits this workload?
+options:
+- id: a
+  text: Keep telemetry in a service designed for that data and reserve custom resources for compact declarative
+    configuration.
+- id: b
+  text: Add every sample as a CRD schema property so clients can filter it with field selectors.
+- id: c
+  text: Create a cluster-scoped custom resource for each sample to avoid namespace overhead.
+- id: d
+  text: Store each sample as a custom resource and use finalizers to control API storage growth.
+answer:
+- a
+explanation:
+  correct: Custom resources are appropriate for compact declarative API objects, not high-volume application or
+    monitoring data.
+  wrong:
+    b: A schema describes object fields; it does not turn the Kubernetes API into a telemetry store.
+    c: Cluster scope changes object scope, not the data volume or workload fit.
+    d: Finalizers coordinate cleanup and do not make API storage appropriate for a continuous telemetry stream.
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+  title: Custom Resources
+  checked: '2026-12-13'
+  expect:
+  - Avoid using a Custom Resource as data storage for application
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

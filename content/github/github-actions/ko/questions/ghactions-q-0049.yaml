@@ -1,0 +1,20 @@
+id: ghactions-q-0049
+exam: github-actions
+lang: ko
+scenario: 한 엔지니어링 그룹이 테스트 단계를 추가하기 위해 소스 조직 템플릿을 변경합니다. 한 팀은 템플릿 변경 후에도 기존 워크플로에 해당 단계가 없다고 보고합니다.
+question: 조직은 템플릿 파일을 어디에 배치해야 하나요?
+options:
+- id: a
+  text: 조직의 .github 저장소에 있는 workflow-templates 디렉터리에 배치
+- id: b
+  text: 각 저장소의 .github/workflows 디렉터리에 호출된 워크플로로 배치
+- id: c
+  text: 저장소의 .github/actions 디렉터리에 복합 메타데이터로 배치
+- id: d
+  text: workflow-templates라는 이름의 조직 시크릿에 배치
+explanation:
+  correct: 조직 워크플로 템플릿은 조직의 .github 저장소에 있는 workflow-templates 디렉터리에서 제공되며, 선택기 항목을 설명하는 메타데이터를 포함합니다.
+  wrong:
+    b: 대상 저장소의 워크플로는 결과물인 워크플로 파일이지, 조직의 공유 템플릿 위치가 아닙니다.
+    c: .github/actions 디렉터리는 액션 콘텐츠에 사용되며, 복합 메타데이터는 선택기용 워크플로 템플릿이 아니라 액션을 정의합니다.
+    d: 시크릿에는 워크플로용 민감한 값이 저장되며 워크플로 템플릿 파일을 게시할 수 없습니다.

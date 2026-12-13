@@ -1,0 +1,28 @@
+id: lfcs-q-0052
+exam: lfcs
+lang: de
+scenario: Ein Incident-Ticket meldet, dass `/srv/releases` leer aussieht. `findmnt --target /srv/releases` zeigt,
+  dass an diesem Pfad unerwartet ein Dateisystem direkt eingebunden ist.
+question: Warum könnten die erwarteten Dateien noch vorhanden sein, obwohl sie über diesen Pfad nicht sichtbar sind?
+options:
+- id: a
+  text: Der Einbindungsvorgang hat sie automatisch in das Verzeichnis lost-and-found des eingebundenen Dateisystems
+    verschoben.
+- id: b
+  text: Der Kernel entfernt die zugrunde liegenden Verzeichniseinträge jedes Mal, wenn ein Dateisystem eingebunden
+    wird.
+- id: c
+  text: Der Befehl `findmnt` wechselt bei der Untersuchung des Pfads in einen privaten Mount-Namespace.
+- id: d
+  text: Eine Einbindung über einem Verzeichnis kann dessen zugrunde liegende Inhalte verbergen, bis das Dateisystem
+    ausgehängt wird.
+explanation:
+  correct: Ein eingebundenes Dateisystem wird unter seinem Einbindungspunkt sichtbar und verdeckt dabei die Ansicht
+    des darunterliegenden Verzeichnisses. Die verborgenen Dateien können wieder sichtbar werden, wenn diese Einbindung
+    sicher entfernt wird.
+  wrong:
+    a: Beim Einbinden werden Dateien nicht in ein Dateisystem-Wiederherstellungsverzeichnis verschoben. Das ursprüngliche
+      Verzeichnis bleibt unter der Einbindung bestehen.
+    b: Eine Einbindung ändert die Sichtbarkeit eines Pfads, sie löscht nicht die verdeckten Verzeichniseinträge.
+    c: findmnt meldet Einbindungsinformationen für die Ansicht des aufrufenden Prozesses. Es erstellt nicht als
+      Nebeneffekt einen neuen Namespace.

@@ -4,6 +4,7 @@ import (
 	"math/rand/v2"
 	"path/filepath"
 	"slices"
+	"sync"
 	"testing"
 
 	"opencertacademy.com/oca/internal/content"
@@ -159,12 +160,19 @@ func TestBuildBalanceAllExams(t *testing.T) {
 	}
 }
 
+var simulationLibrary = sync.OnceValues(func() (*content.Library, error) {
+	root, err := filepath.Abs(filepath.Join("..", "..", ".."))
+	if err != nil {
+		return nil, err
+	}
+	return content.Load(root)
+})
+
 func loadLib(t *testing.T) *content.Library {
 	t.Helper()
-	root, _ := filepath.Abs(filepath.Join("..", "..", ".."))
-	lib, err := content.Load(root)
+	lib, err := simulationLibrary()
 	if err != nil {
-		t.Skip("project content not available:", err)
+		t.Fatal(err)
 	}
 	return lib
 }

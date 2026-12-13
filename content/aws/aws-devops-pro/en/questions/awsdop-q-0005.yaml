@@ -1,0 +1,44 @@
+id: awsdop-q-0005
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A CodePipeline action runs in a second Region. The pipeline was created through an IaC definition and
+  the action cannot locate its artifact store. The pipeline owner is reviewing regional configuration.
+question: Which configuration should be checked?
+options:
+- id: a
+  text: An artifact bucket and encryption key in the action Region and pipeline account
+- id: b
+  text: A separate source action in the destination Region
+- id: c
+  text: A cross-account role in every Region, even when the account is unchanged
+- id: d
+  text: A second CodeBuild project with a different buildspec
+answer:
+- a
+explanation:
+  correct: Cross-Region actions require regional artifact storage configuration, including a bucket in each action
+    Region.
+  wrong:
+    b: Source actions cannot be created as cross-Region actions under this pattern.
+    c: Cross-account roles address account boundaries, not regional artifact-store configuration.
+    d: The problem concerns artifact location, not buildspec selection.
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-create-cross-region.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - one artifact bucket per Region
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

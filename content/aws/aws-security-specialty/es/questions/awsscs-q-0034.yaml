@@ -1,0 +1,26 @@
+id: awsscs-q-0034
+exam: aws-security-specialty
+lang: es
+scenario: Un grupo de operaciones está retirando un host bastión que acepta conexiones SSH entrantes. Sus instancias de EC2
+  están administradas por Systems Manager, y el equipo de seguridad requiere sesiones interactivas centralizadas sin ningún
+  puerto de administración entrante.
+question: ¿Qué enfoque satisface el requisito de forma más directa?
+options:
+- id: a
+  text: Mantener SSH abierto y distribuir cada mes una nueva clave privada compartida.
+- id: b
+  text: Usar un perfil de instancia de EC2 como terminal interactiva para todos los administradores.
+- id: c
+  text: Sustituir el host bastión por una IP pública en cada instancia y deshabilitar la rotación de claves.
+- id: d
+  text: Usar Session Manager con permisos de operador de alcance limitado y registro de sesiones configurado.
+explanation:
+  correct: Session Manager permite el acceso interactivo a los nodos administrados sin abrir puertos entrantes. La selección
+    de objetivos mediante IAM y el registro de sesiones satisfacen las necesidades de autorización y evidencia.
+  wrong:
+    a: La rotación de claves no elimina la vía de acceso por SSH entrante ni el problema de rendición de cuentas asociado
+      a las claves compartidas, por lo que no satisface el requisito de acceso indicado.
+    c: Las direcciones públicas exponen directamente cada host, y deshabilitar la rotación aumenta el riesgo relacionado con
+      las credenciales en vez de centralizar la administración.
+    b: Un perfil de instancia proporciona credenciales al software de una instancia. No es un mecanismo de acceso interactivo
+      para administradores.

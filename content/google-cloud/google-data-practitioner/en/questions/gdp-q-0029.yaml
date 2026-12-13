@@ -1,0 +1,44 @@
+id: gdp-q-0029
+exam: google-data-practitioner
+objective_ids:
+- gdp-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer has years of transactions with a `returned_within_30_days` field and wants to flag new orders
+  likely to be returned before shipment.
+question: Which initial approach best fits?
+options:
+- id: a
+  text: Use regression to predict a category without defining a numeric target.
+- id: b
+  text: Use clustering because the outcome is already known for historical records.
+- id: c
+  text: Use generative text because each order needs a prose explanation.
+- id: d
+  text: Use supervised binary classification with a label defined from historical outcomes.
+answer:
+- d
+explanation:
+  correct: Classification uses labeled examples to predict a discrete outcome. Clustering does not use the known
+    return label; text generation is not needed for this structured decision; regression is for numeric targets.
+  wrong:
+    a: Regression predicts a numeric value, but the stated target is a discrete outcome.
+    b: Clustering groups records without using the known return outcome label.
+    c: Text generation is not needed for this structured prediction task.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/model-overview
+  title: Google Cloud BigQuery documentation
+  checked: '2026-12-13'
+  expect:
+  - Create the model using the
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0

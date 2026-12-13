@@ -1,0 +1,25 @@
+id: ghactions-q-0065
+exam: github-actions
+lang: pt-br
+scenario: Um repositório armazena uma action composta em `.github/actions/report`. O job que a chama falha porque
+  o GitHub não consegue carregar o diretório da action. O job não tem etapa de checkout.
+question: O que o responsável pela manutenção deve adicionar antes da chamada da action local?
+options:
+- id: a
+  text: Uma etapa que ativa ACTIONS_STEP_DEBUG, porque actions locais exigem logs detalhados antes de serem carregadas.
+- id: b
+  text: Um evento `workflow_dispatch` que copia os arquivos da action para a imagem do runner.
+- id: c
+  text: Uma etapa de checkout que coloca os arquivos do repositório no workspace do job.
+- id: d
+  text: Uma declaração de saída no job que disponibiliza o caminho da action local.
+explanation:
+  correct: Uma action local é carregada do workspace do repositório, portanto o job deve fazer checkout do repositório
+    antes de referenciar o diretório da action.
+  wrong:
+    a: O registro de depuração da etapa altera o nível de detalhe dos logs. Não coloca o conteúdo do repositório
+      no runner.
+    b: '`workflow_dispatch` controla como um workflow é iniciado. Não copia arquivos para o workspace nem para a
+      imagem do runner.'
+    d: Uma saída de job passa um valor entre jobs. Ela não pode fornecer um diretório de action que não foi submetido
+      a checkout.

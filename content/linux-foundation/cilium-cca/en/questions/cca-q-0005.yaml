@@ -1,0 +1,46 @@
+id: cca-q-0005
+exam: cilium-cca
+objective_ids:
+- cilium-cca-architecture-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hospital cluster reports that new Pods on one worker cannot receive addresses, while existing Pods on
+  other workers continue to communicate. The deployment uses Cilium cluster-scope IPAM, and the on-call engineer
+  needs to identify the relevant control component.
+question: Which component should the engineer inspect first for cluster-level IP allocation coordination?
+options:
+- id: a
+  text: The Cilium operator, because selected IPAM modes require cluster-level allocation coordination.
+- id: b
+  text: The Kubernetes scheduler, because it assigns Pod addresses after binding.
+- id: c
+  text: Hubble Relay, because it assigns addresses from observed flow records.
+- id: d
+  text: The kube-proxy process, because it owns the cluster Pod address pool.
+answer:
+- a
+explanation:
+  correct: The operator coordinates cluster-level work including allocation for IPAM modes that require it. The
+    node agent remains important for local endpoint configuration.
+  wrong:
+    b: Kubernetes scheduling selects a node for a Pod. It is not the Cilium cluster-scope IPAM allocator.
+    c: Hubble provides observability over network flows and does not allocate endpoint addresses.
+    d: kube-proxy handles Kubernetes Service forwarding in applicable configurations. It does not own Cilium's Pod
+      address pool.
+sources:
+- url: https://docs.cilium.io/en/stable/network/concepts/ipam/
+  title: IP Address Management (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - allocation and management of IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

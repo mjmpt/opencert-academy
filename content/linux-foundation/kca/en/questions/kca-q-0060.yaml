@@ -1,0 +1,46 @@
+id: kca-q-0060
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A policy verifies a signed image and also checks an attestation condition that the build repository equals
+  the approved project. The signature is valid, but the repository claim differs.
+question: What should the admission decision conclude when that condition is required?
+options:
+- id: a
+  text: Admit because signature validation proves every claim is approved
+- id: b
+  text: Reject because the required attestation claim does not match
+- id: c
+  text: Admit because attestations are informational only
+- id: d
+  text: Retry after replacing the image tag with a different tag
+answer:
+- b
+explanation:
+  correct: A required condition evaluates signed metadata claims separately from signature validity. A mismatch
+    fails that policy requirement.
+  wrong:
+    a: A valid signature authenticates the signed payload but does not make an unexpected claim acceptable.
+    c: An attestation condition is part of the stated policy requirement.
+    d: Changing a tag does not correct a mismatch in required signed metadata.
+sources:
+- url: https://kyverno.io/docs/policy-types/image-validating-policy/
+  title: ImageValidatingPolicy
+  checked: '2026-12-13'
+  expect:
+  - matchImageReferences
+  - attestors
+  - validationConfigurations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

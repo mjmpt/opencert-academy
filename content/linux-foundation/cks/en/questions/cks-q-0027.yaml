@@ -1,0 +1,37 @@
+id: cks-q-0027
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+status: draft
+lang: en
+scenario: During a kubeadm worker upgrade, the node has been drained, kubelet and kubectl have been updated, and
+  the node reports Ready at the target version. Application health checks pass, but the node remains unschedulable
+  after maintenance.
+question: What should the operator do to return the verified node to normal scheduling?
+options:
+- id: a
+  text: Run kubeadm upgrade apply again on the worker.
+- id: b
+  text: Delete the node object and wait for workloads to recreate it.
+- id: c
+  text: Disable the node's PodDisruptionBudgets.
+- id: d
+  text: Run kubectl uncordon for the upgraded node.
+answer:
+- d
+explanation:
+  correct: After verification, `kubectl uncordon` marks the node schedulable again.
+  wrong:
+    a: '`kubeadm upgrade apply` is the first control-plane upgrade command, not the worker return-to-service action.'
+    b: Deleting the node object does not perform the documented step to resume scheduling on the upgraded node.
+    c: PodDisruptionBudgets govern voluntary disruption and are not the mechanism for making a node schedulable.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/
+  title: Upgrading kubeadm clusters (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - kubectl uncordon <node-to-uncordon>

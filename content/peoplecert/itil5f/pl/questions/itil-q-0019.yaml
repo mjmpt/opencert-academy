@@ -1,0 +1,16 @@
+id: itil-q-0019
+exam: itil5f
+lang: pl
+scenario: "Sprzedawca detaliczny uruchamia nową usługę. Plan szczegółowo opisuje oprogramowanie i umowy z dostawcami, ale pomija umiejętności pracowników, zachęty i etapy nowego procesu."
+question: "Na czym polega ten brak w odniesieniu do czterech wymiarów?"
+options:
+  - { id: a, text: "Cztery wymiary dotyczą wyłącznie dużych przedsiębiorstw" }
+  - { id: b, text: "Nie ma żadnego braku. Liczą się wymiary technologii i partnerów" }
+  - { id: c, text: "Kwestie ludzi i procesów należą do HR, nigdy do projektowania usług" }
+  - { id: d, text: "Plan pomija organizacje i ludzi oraz strumienie wartości i procesy, więc nie pozwala świadczyć usługi w sposób całościowy" }
+explanation:
+  correct: "Cztery wymiary to organizacje i ludzie, partnerzy i dostawcy, informacje i technologia oraz strumienie wartości i procesy. Skuteczna usługa uwzględnia wszystkie cztery."
+  wrong:
+    a: "Całościowe świadczenie usług jest celem modelu wymiarów w organizacjach każdej wielkości."
+    b: "Oprogramowanie i umowy obejmują tylko dwa wymiary. Brak pozostałych dwóch często prowadzi do niepowodzenia wdrożenia."
+    c: "Umiejętności, kultura i projektowanie procesów decydują o tym, czy technologia przynosi rezultaty. To kluczowe kwestie dotyczące usług."

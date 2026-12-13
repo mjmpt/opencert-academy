@@ -1,0 +1,22 @@
+id: pcet-q-0044
+exam: python-pcet
+lang: es
+scenario: Una prueba ejecuta la línea que calcula un recargo por demora, y el informe de cobertura la marca como
+  alcanzada. Una revisión revela que la prueba nunca comprueba el importe devuelto.
+question: ¿Qué conclusión sobre la prueba está justificada por el resultado de cobertura?
+options:
+- id: a
+  text: El cálculo del recargo es correcto para todas las entradas permitidas.
+- id: b
+  text: La prueba detectaría cualquier defecto en el cálculo del recargo.
+- id: c
+  text: La prueba cubre todos los resultados de las decisiones del cálculo.
+- id: d
+  text: La instrucción se ejecutó, pero el resultado todavía requiere una aserción adecuada.
+explanation:
+  correct: La cobertura de instrucciones registra la ejecución. No demuestra que la prueba compruebe el resultado
+    ni que cubra todas las entradas pertinentes.
+  wrong:
+    a: Una línea puede ejecutarse y aun así calcular un importe incorrecto. El informe no verifica el resultado.
+    b: La detección depende de aserciones que fallen cuando el comportamiento sea incorrecto, no solo de la ejecución.
+    c: La cobertura de instrucciones por sí sola no demuestra que se haya ejercitado cada resultado de una decisión.

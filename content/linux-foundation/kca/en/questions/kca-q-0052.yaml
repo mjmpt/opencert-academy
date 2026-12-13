@@ -1,0 +1,44 @@
+id: kca-q-0052
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team has a deny validation policy for Pod labels. Several older Pods remain noncompliant, and
+  the team wants findings without disrupting them.
+question: What should the team use to evaluate those existing Pods?
+options:
+- id: a
+  text: Disable reporting and inspect only new requests
+- id: b
+  text: Change the policy to delete each failing Pod
+- id: c
+  text: Rely on admission denial to recheck stored Pods
+- id: d
+  text: Enable background evaluation and review policy reports
+answer:
+- d
+explanation:
+  correct: Background evaluation can assess persisted resources and record outcomes in policy reports without blocking
+    or deleting them.
+  wrong:
+    a: A deny rule affects matching admission requests; it does not delete persisted Pods.
+    b: Admission denial applies to requests, not stored objects.
+    c: New requests do not inventory existing resources.
+sources:
+- url: https://kyverno.io/docs/guides/reports/
+  title: Policy Reports (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Background scans
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

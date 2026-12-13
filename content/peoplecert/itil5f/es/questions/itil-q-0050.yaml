@@ -1,0 +1,25 @@
+id: itil-q-0050
+exam: itil5f
+lang: es
+scenario: Durante el diseño, un equipo elabora un documento que describe exactamente
+  lo que debe hacer el nuevo servicio y crea un prototipo funcional para probarlo.
+  Un revisor debe nombrar ambos artefactos.
+question: ¿Qué pareja es correcta?
+options:
+- id: a
+  text: Problema y error conocido
+- id: b
+  text: Lanzamiento y prueba
+- id: c
+  text: Especificación del producto y prototipo del producto
+- id: d
+  text: Incidente y evento
+explanation:
+  correct: El trabajo de diseño define la especificación del producto y la valida
+    con un prototipo antes de comprometerse con la construcción completa.
+  wrong:
+    a: Los problemas y los errores conocidos describen patrones de fallo. No son artefactos
+      de diseño.
+    b: El lanzamiento y las pruebas tienen lugar más adelante en el ciclo de vida.
+    d: Los incidentes y los eventos pertenecen a la operación. En el escenario, nada
+      está aún en producción.

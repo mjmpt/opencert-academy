@@ -1,0 +1,44 @@
+id: ica-q-0070
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-troubleshooting-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A route on the client proxy points to the expected catalog subset cluster. The cluster exists, but Envoy
+  reports no endpoint addresses for it.
+question: Which evidence should the operator inspect next?
+options:
+- id: a
+  text: The subset labels in the DestinationRule and labels on catalog workloads.
+- id: b
+  text: The client namespace's default service account token expiration.
+- id: c
+  text: The public DNS record for the catalog company's website.
+- id: d
+  text: The Istiod container image pull policy on each node.
+answer:
+- a
+explanation:
+  correct: Subset membership depends on matching workload labels. A mismatch can leave the selected cluster without
+    eligible endpoints.
+  wrong:
+    b: A service account token issue does not explain an empty endpoint set for a correctly selected subset.
+    c: Public website DNS is separate from the in-mesh service's Kubernetes discovery and subset selection.
+    d: Image pull policy affects pod image retrieval, not the endpoints attached to this already present cluster.
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  title: Debugging Envoy and Istiod (Istio)
+  checked: '2026-12-13'
+  expect:
+  - To see the endpoints currently available for this cluster use the proxy-config endpoints command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

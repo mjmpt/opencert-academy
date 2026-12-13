@@ -1,0 +1,46 @@
+id: awsdop-q-0070
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team needs to determine whether an API call was made and whether the resulting resource configuration
+  violates a required rule.
+question: Which combination best answers both questions?
+options:
+- id: a
+  text: CloudWatch metric alarm for both API identity and configuration compliance
+- id: b
+  text: CloudTrail for API activity and AWS Config for configuration compliance
+- id: c
+  text: Application logs for API identity and X-Ray for Config rule compliance
+- id: d
+  text: Metric filters for API identity and CloudTrail for application request outcomes
+answer:
+- b
+explanation:
+  correct: CloudTrail supplies API activity evidence, while AWS Config rules evaluate resource configuration. A
+    metric alarm does not identify API actors or evaluate Config compliance; application logs and traces serve other
+    scopes, as do metric filters.
+  wrong:
+    a: A metric alarm evaluates metric state; it neither identifies API callers nor evaluates AWS Config compliance.
+    c: Application logs may describe requests, while X-Ray traces do not evaluate Config rules for resource compliance.
+    d: Metric filters do not identify API actors, and CloudTrail does not ordinarily capture application request
+      outcomes.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - AWS Config rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: prom-q-0056
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-instrumentation-client-libraries
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python web application has a suitable client library. Prometheus has a configured scrape target, but
+  the endpoint is returning no application series after requests complete.
+question: Which first code-level check is most useful?
+options:
+- id: a
+  text: Confirm that the scrape interval is shorter than each request duration.
+- id: b
+  text: Add a unique request identifier label so every request becomes a new series.
+- id: c
+  text: Replace the client library with a custom text formatter.
+- id: d
+  text: Confirm that the request handler updates the registered metric exposed by the endpoint.
+answer:
+- d
+explanation:
+  correct: The endpoint exposes tracked state, so the application must update the metric registry that the handler
+    serves.
+  wrong:
+    a: A scrape does not need to coincide with an individual request; cumulative metrics retain state between scrapes.
+    b: Unique identifiers create unbounded series and do not fix a missing update.
+    c: Replacing the library does not address whether application code updates an exposed metric.
+sources:
+- url: https://prometheus.io/docs/instrumenting/clientlibs/
+  title: Client libraries (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - the client library sends the current state of all tracked metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

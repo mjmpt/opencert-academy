@@ -1,0 +1,43 @@
+id: lpidev-q-0020
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Jenkins controller currently stores a production pipeline only in its web configuration. Auditors need
+  reviewers to see changes to release logic alongside application code.
+question: Which change best provides a versioned review trail for the pipeline definition?
+options:
+- id: a
+  text: Copy the last successful console log into the source repository.
+- id: b
+  text: Save screenshots of the web configuration after each release.
+- id: c
+  text: Commit a Jenkinsfile to the application repository and configure Jenkins to use it.
+- id: d
+  text: Add a second Jenkins controller with the same web configuration.
+answer:
+- c
+explanation:
+  correct: Jenkins documents a Jenkinsfile stored in source control as a reviewed, auditable pipeline definition.
+  wrong:
+    a: A build log records execution output, not the current pipeline configuration.
+    b: Screenshots do not provide an executable definition or useful line-by-line change history.
+    d: Duplicating the controller does not create source history or code review for pipeline edits.
+sources:
+- url: https://www.jenkins.io/doc/book/pipeline/
+  title: Pipeline (Jenkins)
+  checked: '2026-12-13'
+  expect:
+  - The definition of a Jenkins Pipeline is written into a text file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,21 @@
+id: cks-q-0042
+exam: cks
+lang: ja
+scenario: Pod とコンテナーのどちらのスコープにもユーザー ID が指定されていないことがセキュリティレビューで判明した後、あるサービスの Pod が Restricted によって拒否されました。承認済みのイメージは UID 12004
+  で実行され、マウントされたデータディレクトリーはその ID が所有しています。
+question: コンテナーが設定を継承できるようにしながら、非 root 要件を満たす Pod レベルの設定はどれですか？
+options:
+- id: a
+  text: spec.securityContext で runAsNonRoot を true に設定する。
+- id: b
+  text: spec.securityContext で allowPrivilegeEscalation を false に設定する。
+- id: c
+  text: Pod の seccomp プロファイルタイプを Unconfined に設定する。
+- id: d
+  text: 各コンテナーの capabilities に NET_BIND_SERVICE を追加する。
+explanation:
+  correct: Pod レベルの securityContext で runAsNonRoot を true に設定すると、コンテナーレベルの runAsNonRoot フィールドは未定義でも Restricted で許可されます。
+  wrong:
+    b: 権限昇格の無効化は別の制御であり、非 root での実行を必須にするものではありません。
+    c: Unconfined は Restricted で許可される seccomp プロファイルではありません。また、このプロファイルはユーザー ID も設定しません。
+    d: capability を追加してもプロセス ID は設定されず、明示された必要性がないまま権限を増やします。

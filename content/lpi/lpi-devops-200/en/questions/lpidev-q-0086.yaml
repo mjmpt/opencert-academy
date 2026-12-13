@@ -1,0 +1,45 @@
+id: lpidev-q-0086
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service receives thousands of requests each second. Most succeed quickly, but investigators need every
+  recorded span from requests that finish with errors. The team can afford a Collector tier that buffers complete
+  traces.
+question: Which approach best supports selecting traces based on their completed outcome?
+options:
+- id: a
+  text: Tail sampling after the trace outcome is available
+- id: b
+  text: Head sampling based only on the trace identifier at request start
+- id: c
+  text: Filtering all spans whose parent identifier is nonempty
+- id: d
+  text: Aggregating trace durations into one metric before sampling
+answer:
+- a
+explanation:
+  correct: Tail sampling can make a decision after more of the trace is available, so the policy can consider an
+    error outcome. It requires buffering and coordination.
+  wrong:
+    b: Head sampling decides early and cannot inspect a later error result.
+    c: Child spans are normal parts of traces. Dropping them would discard important work without selecting by outcome.
+    d: Aggregated metrics can show a population trend but cannot preserve complete error traces for investigation.
+sources:
+- url: https://opentelemetry.io/docs/concepts/sampling/
+  title: Sampling (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Head sampling is a sampling technique used to make a sampling decision as early as possible.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

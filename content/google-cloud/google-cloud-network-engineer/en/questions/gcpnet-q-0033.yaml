@@ -1,0 +1,45 @@
+id: gcpnet-q-0033
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team wants to send a small share of requests for api.example/v2/ to a candidate backend while leaving
+  booking.example and other API paths on stable backends.
+question: Which change best scopes the test?
+options:
+- id: a
+  text: Change the DNS record for both hostnames to the candidate address.
+- id: b
+  text: Use the URL map matcher for api.example and /v2/ with a supported weighted split between candidate and stable
+    services.
+- id: c
+  text: Route all traffic at the frontend to the candidate, then monitor booking errors.
+- id: d
+  text: Add the candidate as a healthy backend to every service.
+answer:
+- b
+explanation:
+  correct: Host and path matching isolate the affected requests, while a supported weighted split enables a controlled
+    canary.
+  wrong:
+    a: DNS does not select HTTP paths, and changing both names broadens the release.
+    c: Sending all frontend traffic to the candidate violates the narrow canary scope.
+    d: Adding the backend everywhere expands exposure beyond the requested route.
+sources:
+- url: https://cloud.google.com/load-balancing/docs/url-map
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - URL map
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

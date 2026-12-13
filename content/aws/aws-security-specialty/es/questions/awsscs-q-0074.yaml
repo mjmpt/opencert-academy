@@ -1,0 +1,28 @@
+id: awsscs-q-0074
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa ha integrado sus reglas de Guard en CI y obtiene resultados de compilación sin errores. Un
+  equipo independiente aún puede iniciar pilas de CloudFormation desde su propia cuenta aprobada. El arquitecto
+  de seguridad quiere bloquear durante la operación los recursos seleccionados que no cumplan las políticas, con
+  un período inicial para observar los hallazgos.
+question: ¿Qué configuración de control se ajusta mejor al requisito?
+options:
+- id: a
+  text: Habilitar la implementación automática de StackSets para todas las cuentas de la organización
+- id: b
+  text: Ejecutar Guard solo como Hook previo a la confirmación del desarrollador y confiar en que los equipos lo
+    instalen
+- id: c
+  text: Configurar Hooks de CloudFormation para el alcance de recursos e iniciar en modo de advertencia
+- id: d
+  text: Añadir un paquete de conformidad de AWS Config y tratar su evaluación como una puerta de control de la implementación
+explanation:
+  correct: Los Hooks evalúan los recursos configurados antes de las operaciones de pila y pueden emitir advertencias
+    primero, lo que permite revisar los hallazgos antes de pasar a la prevención.
+  wrong:
+    a: La implementación automática de StackSets administra la distribución a las cuentas; no evalúa si la configuración
+      de un recurso cumple la política de Guard.
+    b: Un Hook local depende de que cada autor lo instale y ejecute, y no cubre la ruta de operaciones del equipo
+      independiente.
+    d: Config evalúa el cumplimiento de los recursos después de registrar la configuración, por lo que no bloquea
+      la operación de pila en el punto de cumplimiento.

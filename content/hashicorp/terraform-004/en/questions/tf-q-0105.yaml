@@ -1,0 +1,47 @@
+---
+id: tf-q-0105
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-8b
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An HCP Terraform policy should report a plan issue while allowing the run to proceed for reviewer consideration.
+question: Which policy enforcement level (`____`) reports a failure while allowing the run to proceed?
+options:
+- id: a
+  text: advisory
+- id: b
+  text: hard-mandatory
+- id: c
+  text: workspace permission
+- id: d
+  text: variable set
+answer:
+- a
+explanation:
+  correct: An advisory policy reports its result without blocking the run.
+  wrong:
+    b: Hard-mandatory enforcement can block a failing run.
+    c: Workspace permission is an access control, not a policy enforcement level.
+    d: A variable set supplies values; it is not the requested policy mode.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement
+  title: Policy enforcement overview
+  checked: '2026-12-12'
+  expect:
+  - Policy enforcement overview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- advisory
+fold_case: true
+---

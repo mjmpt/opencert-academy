@@ -1,0 +1,47 @@
+id: cnpe-q-0047
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release pipeline has built image digest sha256:7f... and generated an SBOM, but the compliance archive
+  currently stores only a report for the mutable tag `payments:stable`. The cluster may have pulled a later image
+  using the same tag.
+question: Which additional identifier should the release record use to tie the inventory to the image bytes that
+  were built?
+options:
+- id: a
+  text: The Kubernetes namespace where the workload was deployed.
+- id: b
+  text: The scanner's severity threshold for blocking publication.
+- id: c
+  text: The immutable image digest associated with the SBOM subject.
+- id: d
+  text: The pipeline's human-readable release title.
+answer:
+- c
+explanation:
+  correct: The immutable digest identifies image content and lets reviewers compare the inventoried artifact with
+    the deployed image, even when a tag is later moved.
+  wrong:
+    a: A namespace locates a workload but does not uniquely identify the image contents it runs.
+    b: A severity threshold describes a decision rule and cannot establish which image was scanned.
+    d: A release title is useful context but may be reused or edited and is not a content identity.
+sources:
+- url: https://oss.anchore.com/docs/guides/sbom/
+  title: SBOM Generation
+  checked: '2026-12-13'
+  expect:
+  - SBOM Generation
+  - SBOM Generation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

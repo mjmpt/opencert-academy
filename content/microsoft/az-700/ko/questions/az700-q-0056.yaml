@@ -1,0 +1,20 @@
+id: az700-q-0056
+exam: az-700
+lang: ko
+scenario: 팀이 Azure Firewall 정책을 보안 Virtual WAN 허브에 연결했지만 지사 인터넷 트래픽은 여전히 로컬로 빠져나갑니다.
+question: 엔지니어가 가장 먼저 확인해야 할 사항은 무엇입니까?
+options:
+- id: a
+  text: 방화벽 정책에 모든 공용 대상에 대한 네트워크 규칙이 있는지 확인합니다.
+- id: b
+  text: 허브 보안 및 라우팅 구성이 인터넷 트래픽을 Azure Firewall을 거치도록 보내는지 확인합니다.
+- id: c
+  text: 워크로드 서브넷의 이름을 AzureFirewallSubnet으로 변경합니다.
+- id: d
+  text: WAF 정책이 방지 모드로 설정되어 있는지 확인합니다.
+explanation:
+  correct: 정책 연결만으로 의도한 트래픽이 방화벽을 통과해 라우팅된다고 단정할 수는 없습니다. 보안 허브의 라우팅 구성을 확인합니다.
+  wrong:
+    a: 설명된 문제는 모든 공용 대상에 대한 포괄 규칙이 아니라 트래픽 경로 지정입니다.
+    c: AzureFirewallSubnet은 VNet 방화벽 배포용 서브넷이며 Virtual WAN 지사 라우팅을 해결하지 않습니다.
+    d: WAF는 HTTP 애플리케이션 트래픽을 제어하며 Virtual WAN 지사 인터넷 트래픽의 경로를 지정하지 않습니다.

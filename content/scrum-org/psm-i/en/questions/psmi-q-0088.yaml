@@ -1,0 +1,42 @@
+id: psmi-q-0088
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team has five unrelated Product Goals in progress because each sponsor wants a separate outcome.
+question: Which Scrum Guide statement should guide the Product Owner?
+options:
+- id: a
+  text: The team must fulfill or abandon one Product Goal before taking on the next.
+- id: b
+  text: A Scrum Team may pursue one Product Goal per stakeholder.
+- id: c
+  text: Developers select a Product Goal during each Daily Scrum.
+- id: d
+  text: Product Goals are optional if the backlog is ordered.
+answer:
+- a
+explanation:
+  correct: The Scrum Guide says the Scrum Team must fulfill or abandon one Product Goal before taking on the next.
+  wrong:
+    b: Scrum does not define a separate Product Goal for each stakeholder.
+    c: The Product Goal is not selected by Developers in the Daily Scrum.
+    d: Each Product Backlog has a Product Goal; ordering the backlog does not make it optional.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - They must fulfill (or abandon) one objective before taking on the next
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

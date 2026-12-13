@@ -1,0 +1,23 @@
+id: pcet-q-0016
+exam: python-pcet
+lang: es
+scenario: Un desarrollador ha cambiado una función de Python que da formato a una cadena de fecha. Se puede llamar
+  a la función con valores fijos y no tiene dependencias de bases de datos ni de red.
+question: ¿Qué nivel de pruebas permite comprobar de forma más específica la regla de formato de esta función?
+options:
+- id: a
+  text: Pruebas de aceptación realizadas por el departamento que utiliza el servicio
+- id: b
+  text: Pruebas del sistema de la aplicación configurada de extremo a extremo
+- id: c
+  text: Pruebas unitarias de la función con valores de fecha representativos
+- id: d
+  text: Pruebas de integración entre la base de datos y el proveedor de mensajes
+explanation:
+  correct: Una función con entradas controladas y sin dependencias externas es un objetivo adecuado para pruebas
+    unitarias.
+  wrong:
+    a: Las pruebas de aceptación evalúan el uso previsto y las necesidades de las partes interesadas, una decisión
+      más amplia que una sola regla de formato.
+    b: Las pruebas del sistema abarcan la aplicación integrada, en lugar de aislar este comportamiento local.
+    d: En el caso descrito, la función no tiene ningún límite con una base de datos o un proveedor que deba integrarse.

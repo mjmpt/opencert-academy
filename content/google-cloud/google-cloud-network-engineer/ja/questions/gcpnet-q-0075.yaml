@@ -1,0 +1,20 @@
+id: gcpnet-q-0075
+exam: google-cloud-network-engineer
+lang: ja
+scenario: データセンターの運営者はコロケーション施設でGoogleと直接接続でき、物理接続を必要としています。
+question: 直接接続モデルのサービスはどれですか？
+options:
+- id: a
+  text: Partner Interconnect
+- id: b
+  text: Cloud VPN
+- id: c
+  text: Partner Cross-Cloud Interconnect
+- id: d
+  text: Dedicated Interconnect
+explanation:
+  correct: Dedicated Interconnectは、顧客ネットワークからGoogleへの直接的な物理接続を提供します。
+  wrong:
+    a: Partnerでは、サポート対象のサービスプロバイダを利用します。
+    b: Cloud VPNは別の接続サービスです。
+    c: Partner Cross-Cloudは、プロバイダを介したクラウド間接続の選択肢です。

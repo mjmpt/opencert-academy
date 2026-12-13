@@ -1,0 +1,46 @@
+id: vault-q-0022
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A KV v2 engine is mounted at `kv-apps`. An application needs the secret value at `reports/monthly` through
+  the data API.
+question: Which API path prefix addresses that value?
+options:
+- id: a
+  text: kv-apps/metadata/ followed by the secret path.
+- id: b
+  text: data/kv-apps/ followed by the secret path.
+- id: c
+  text: kv-apps/data/ followed by the secret path.
+- id: d
+  text: kv-apps/ followed only by the UI display label.
+answer:
+- c
+explanation:
+  correct: KV v2 data operations use the mount followed by data and the secret path. Metadata is a separate API
+    path. The mount prefix comes first, and a UI label alone is not necessarily the API path.
+  wrong:
+    a: That prefix is for KV v2 metadata operations, not reading the secret value through the data API.
+    b: The engine mount comes first, followed by the data API segment.
+    d: A KV v2 value request uses the data API prefix; a UI label alone may not match the request path.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/policies
+  title: Policies (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - Policies are deny by default
+  - Policies are written in HCL or JSON
+  - describe which paths in Vault a user or machine is allowed to access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

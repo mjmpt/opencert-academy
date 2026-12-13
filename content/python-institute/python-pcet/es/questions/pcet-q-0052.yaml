@@ -1,0 +1,23 @@
+id: pcet-q-0052
+exam: python-pcet
+lang: es
+scenario: Un desarrollador agrega una comprobación para verificar que una lista calculada de filas válidas no esté
+  vacía durante el desarrollo. La condición representa una suposición interna, no una entrada del cliente.
+question: ¿Qué construcción de Python expresa esta condición durante el desarrollo?
+options:
+- id: a
+  text: raise AssertionError antes de evaluar rows
+- id: b
+  text: 'if rows is None: raise ValueError'
+- id: c
+  text: unittest.main()
+- id: d
+  text: assert rows
+explanation:
+  correct: Una instrucción assert del lenguaje está pensada para realizar cómodamente aserciones de depuración sobre
+    condiciones esperadas.
+  wrong:
+    a: Generar una excepción antes de evaluar la condición falla incondicionalmente y no expresa la condición esperada.
+    b: Esta rama explícita comprueba solo si el valor es None y genera una excepción orientada a la entrada, lo
+      que no corresponde a la invariante indicada.
+    c: unittest.main inicia un ejecutor de pruebas en lugar de comprobar una invariante de la aplicación.

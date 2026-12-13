@@ -1,0 +1,23 @@
+id: az700-q-0040
+exam: az-700
+lang: fr
+scenario: Un client hérité demande `/old/catalog?region=eu`. Le backend attend `/catalog?region=eu`, tandis que
+  le navigateur doit continuer d’afficher l’adresse d’origine.
+question: Quelle action d’Application Gateway répond à ce besoin ?
+options:
+- id: a
+  text: Rediriger le client vers la nouvelle URL et terminer la requête en cours
+- id: b
+  text: Appliquer une réécriture d’URL qui modifie le chemin et préserve la chaîne de requête
+- id: c
+  text: Remplacer le certificat de l’écouteur par celui du backend
+- id: d
+  text: Ajouter le nouveau chemin comme alias DNS pour le backend
+explanation:
+  correct: Une réécriture d’URL modifie la requête transmise par la passerelle tout en préservant l’URL visible
+    par le client. La chaîne de requête peut être conservée.
+  wrong:
+    a: Une redirection demande au client d’effectuer une nouvelle requête et modifie la cible de navigation visible
+      par le client.
+    c: La sélection du certificat protège TLS et ne modifie pas le contenu de l’URL de la requête.
+    d: Les alias DNS résolvent des noms en points de terminaison et ne transforment pas les chemins d’URL HTTP.

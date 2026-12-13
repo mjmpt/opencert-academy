@@ -1,0 +1,20 @@
+id: kcn-q-0033
+exam: kcna
+lang: zh-hans
+scenario: 团队希望收集 Restricted 配置文件违规情况，同时不阻止当前的 Pod 提交。应为命名空间使用哪种模式？
+question: 哪种 Pod Security Admission 模式符合此推出目标？
+options:
+- id: a
+  text: 将 Restricted 设为 enforce
+- id: b
+  text: 将 Privileged 设为 enforce 并移除其他标签
+- id: c
+  text: 为该命名空间创建 ClusterRoleBinding
+- id: d
+  text: 评估发现的问题期间，将 Restricted 设为 audit 或 warn
+explanation:
+  correct: Audit 会记录违规情况，warn 会向 API 客户端报告违规情况，但不会拒绝请求。
+  wrong:
+    a: Enforce 会拒绝不符合要求的 Pod 请求，这与题述目标冲突。
+    b: 这种模式会提供可见性，同时根据配置的强制级别允许准入。
+    c: RBAC 绑定授予 API 权限，不会报告 Pod Security Standard 违规情况。

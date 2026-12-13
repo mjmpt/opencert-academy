@@ -1,0 +1,20 @@
+id: pmp-q-0168
+exam: pmp
+lang: pl
+scenario: Nowy kierownik projektu musi ustanowić zasady zarządzania, zanim na dobre rozpocznie się planowanie.
+question: Na podstawie jakiego źródła należy ustanowić te zasady?
+options:
+- id: a
+  text: Zasoby procesów organizacyjnych, dostosowane do projektu
+- id: b
+  text: Osobiste preferencje kierownika
+- id: c
+  text: Wyłącznie szablony dostawców
+- id: d
+  text: Wiadomości e-mail z poprzedniego projektu
+explanation:
+  correct: ECO wskazuje, że zasady zarządzania ustanawia się za pomocą zasobów procesów organizacyjnych. Improwizacja i formularze dostawców nie stanowią zasad zarządzania organizacją.
+  wrong:
+    b: Preferencje prowadzą do niespójnych uprawnień decyzyjnych.
+    c: Szablony dostawców służą przede wszystkim ich interesom.
+    d: Przeszukiwanie starych wiadomości nie jest zasobem zasad zarządzania.

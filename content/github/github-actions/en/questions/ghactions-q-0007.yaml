@@ -1,0 +1,44 @@
+id: ghactions-q-0007
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release workflow has independent lint and test jobs. The package job must wait for tests, while a diagnostic
+  job must collect status after the test result even when tests fail.
+question: Which design expresses this policy?
+options:
+- id: a
+  text: List package after test in YAML and diagnostics after package, relying on declaration order.
+- id: b
+  text: Set package.needs to test and diagnostics.needs to test with a condition that permits post-failure execution.
+- id: c
+  text: Set continue-on-error on test and let both package and diagnostics run normally.
+- id: d
+  text: Make package and diagnostics both need lint, then inspect the test log manually.
+answer:
+- b
+explanation:
+  correct: The dependency makes test a gate for packaging, while an explicit status condition lets diagnostics run
+    after a failed result.
+  wrong:
+    a: YAML declaration order does not create job dependencies, so package could start concurrently.
+    c: Ignoring the test failure also removes its protection from packaging.
+    d: The test is not a dependency in this design, so it cannot gate the package job.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - jobs.<job_id>.needs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

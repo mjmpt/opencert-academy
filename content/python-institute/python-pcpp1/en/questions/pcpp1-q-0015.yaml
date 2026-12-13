@@ -1,0 +1,47 @@
+id: pcpp1-q-0015
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A team is reviewing a class that offers three operations: update one device''s status, parse a mapping
+  into the calling subclass, and check a supplied serial string using only that string. The API should make each
+  operation''s dependency clear.'
+question: Which method-form assignment matches all three operations in that order?
+options:
+- id: a
+  text: Instance method, class method, static method
+- id: b
+  text: Instance method, static method, class method
+- id: c
+  text: Class method, instance method, static method
+- id: d
+  text: Static method, instance method, class method
+answer:
+- a
+explanation:
+  correct: Updating one device uses its instance, so it is an instance method. Parsing into the calling subclass
+    needs cls, so it is a class method. Checking only an explicit string needs no implicit receiver, so it is static.
+  wrong:
+    b: A static method has no class identity for subclass-aware parsing, and a class method is unnecessary for a
+      string-only predicate.
+    c: The status operation needs the existing device, not merely its class; the second operation needs class-aware
+      construction.
+    d: The first operation changes one device and needs its instance, while the second must know the calling class.
+sources:
+- url: https://docs.python.org/3/library/functions.html#classmethod
+  title: Built-in Functions, classmethod (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - A class method receives the class as an implicit first argument
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

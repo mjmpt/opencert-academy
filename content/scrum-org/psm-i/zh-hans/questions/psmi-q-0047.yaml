@@ -1,0 +1,20 @@
+id: psmi-q-0047
+exam: psm-i
+lang: zh-hans
+scenario: 一个缺陷反复漏过团队约定的完成定义检查。
+question: 哪种应对方式最符合 Scrum？
+options:
+- id: a
+  text: 删除这项检查，以便团队能报告更多已完成的工作。
+- id: b
+  text: 检查并改进团队的实践，同时确保当前完成情况的声明准确无误。
+- id: c
+  text: 请 Scrum Master 将受影响的工作标记为 Done。
+- id: d
+  text: 追溯更改以往 Sprint 的记录，使其符合新的定义。
+explanation:
+  correct: 团队可以检查并改进实践，同时对当前增量作出透明且准确的声明。
+  wrong:
+    a: 为夸大完成情况而删除必要的衡量标准，会损害质量和透明度。
+    c: Scrum Master 不会代表 Developers 认证工作。
+    d: 追溯更改记录会掩盖哪些工作符合先前的承诺。

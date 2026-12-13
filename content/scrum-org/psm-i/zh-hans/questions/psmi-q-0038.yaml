@@ -1,0 +1,20 @@
+id: psmi-q-0038
+exam: psm-i
+lang: zh-hans
+scenario: 一项政策变更使当前冲刺目标过时。
+question: 谁有权取消冲刺？
+options:
+- id: a
+  text: 产品负责人。
+- id: b
+  text: 开发人员通过多数票决定。
+- id: c
+  text: Scrum Master 在咨询产品负责人后决定。
+- id: d
+  text: 任何提出了受影响待办事项的利益相关者。
+explanation:
+  correct: 只有产品负责人有权取消冲刺。
+  wrong:
+    b: 开发人员会调整计划，但没有取消冲刺的权限。
+    c: Scrum Master 没有取消冲刺的权限。
+    d: 利益相关者不能取消 Scrum 冲刺。

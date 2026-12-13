@@ -1,0 +1,45 @@
+id: pcet-q-0063
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A ticket says that a membership discount applies only when the customer is active and the cart total is
+  at least 100 units. The application currently returns a discount, but no decision table exists.
+question: What should the tester do first to derive useful black-box cases?
+options:
+- id: a
+  text: List the two conditions and expected discount outcome for each meaningful combination.
+- id: b
+  text: Inspect the conditional statements and mirror their branches in the expected results.
+- id: c
+  text: Generate many cart totals and accept the most common returned outcome as the oracle.
+- id: d
+  text: Test only an active customer with a cart total of 100 units.
+answer:
+- a
+explanation:
+  correct: A decision table makes the interacting conditions and their expected outcomes explicit before selecting
+    representative cases.
+  wrong:
+    b: Source branches can reveal implementation structure, but the oracle must come from the stated business rule
+      rather than copying the current code.
+    c: Frequency of observed results does not establish whether those results satisfy the requirement.
+    d: This tests one qualifying combination and leaves the other condition combinations unexamined.
+sources:
+- url: https://docs.python.org/3/library/doctest.html
+  title: doctest, Test interactive Python examples
+  checked: '2026-12-13'
+  expect:
+  - to perform regression testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

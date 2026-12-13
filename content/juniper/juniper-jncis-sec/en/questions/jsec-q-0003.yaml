@@ -1,0 +1,49 @@
+id: jsec-q-0003
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-idp-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security engineer finds that an IDP attack object has a protocol-specific context while its parent rule
+  uses a service condition. The observed traffic uses an alternate port, and the engineer must explain why application
+  context may still matter.
+question: Which interpretation best fits Juniper's documented IDP application-identification behavior?
+options:
+- id: a
+  text: A protocol context always disables application identification whenever a service is configured.
+- id: b
+  text: A service-specific context or anomaly can imply application identification, so the complete rule and object
+    must be evaluated.
+- id: c
+  text: An alternate port prevents IDP from applying any attack object to the session.
+- id: d
+  text: The service field always overrides an explicitly configured application in every policy rule.
+answer:
+- b
+explanation:
+  correct: Juniper explains that service-specific contexts and anomalies can imply application identification. Binding
+    behavior depends on the complete attack object and policy configuration.
+  wrong:
+    a: That is too broad. Some numeric service bindings disable AppID, while protocol-specific contexts can imply
+      application identification.
+    c: AppID exists in part to recognize supported applications on nonstandard ports, so the alternate port alone
+      does not establish that no object can match.
+    d: Juniper documents cases where an explicitly configured application overrides an attack object's application
+      binding, not a universal service-field override.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/idp-policy/topics/topic-map/security-idp-application-identification.html
+  title: Application Identification (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - application identification
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

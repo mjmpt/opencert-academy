@@ -1,0 +1,47 @@
+---
+id: tf-q-0098
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-7c
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants detailed output appended to a protected file during an enabled diagnostic run.
+question: With `TF_LOG` enabled, which environment variable (`____`) selects the persistent log destination?
+options:
+- id: a
+  text: TF_LOG
+- id: b
+  text: TF_LOG_LEVEL
+- id: c
+  text: TF_LOG_PATH
+- id: d
+  text: TF_WORKSPACE
+answer:
+- c
+explanation:
+  correct: TF_LOG_PATH selects where diagnostic output persists, while TF_LOG must also be enabled.
+  wrong:
+    a: TF_LOG enables logging but does not select the persistent destination.
+    b: TF_LOG_LEVEL is not the documented destination variable.
+    d: TF_WORKSPACE selects a workspace context, not a log path.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/config/environment-variables
+  title: Terraform CLI environment variables reference
+  checked: '2026-12-12'
+  expect:
+  - TF_LOG Enables detailed logs to appear on stderr which is useful for debugging.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- TF_LOG_PATH
+fold_case: true
+---

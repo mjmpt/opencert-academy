@@ -1,0 +1,20 @@
+id: ckad-q-0063
+exam: ckad
+lang: zh-hans
+scenario: 某服务在删除 capabilities 后报错 Operation not permitted。它只需要绑定一个低编号端口。哪种修复最为精简？
+question: 应如何更改 capability，才能仅允许绑定所需的低编号端口？
+options:
+- id: a
+  text: 允许权限提升并恢复所有 capabilities
+- id: b
+  text: 仅添加绑定该端口所需的 capability，然后进行验证
+- id: c
+  text: 启用特权模式
+- id: d
+  text: 以 UID 0 运行并移除 seccomp
+explanation:
+  correct: 只授予已确认操作所需的特定 capability。其他选项会授予无关权限，或削弱其他独立控制措施。
+  wrong:
+    a: 启用权限提升并恢复所有 capabilities 会授予远超单一端口绑定所需的访问权限。
+    c: 特权模式赋予容器广泛权限，而不是仅授予绑定端口所需的 capability。
+    d: 以 UID 0 运行并移除 seccomp 会削弱其他控制，范围远大于授予所需的特定 capability。

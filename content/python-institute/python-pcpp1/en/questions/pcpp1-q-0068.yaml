@@ -1,0 +1,43 @@
+id: pcpp1-q-0068
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An inventory tool looks up a serial value supplied by an operator. The current code inserts that value
+  into SQL using string concatenation.
+question: How should the lookup pass the operator's value to sqlite3?
+options:
+- id: a
+  text: Escape quote characters, then concatenate the value into the SQL
+- id: b
+  text: Place the value in a question-mark placeholder and pass a parameter tuple
+- id: c
+  text: Convert the value to an integer before concatenating it
+- id: d
+  text: Put the value in a SQL comment before executing the query
+answer:
+- b
+explanation:
+  correct: A bound parameter keeps the serial value separate from SQL syntax and avoids manual quoting errors.
+  wrong:
+    a: Manual escaping is fragile and retains the unsafe string construction pattern.
+    c: A serial can contain nonnumeric characters, and conversion does not replace parameter binding.
+    d: A comment is SQL syntax, not a safe mechanism for supplying a query value.
+sources:
+- url: https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries
+  title: sqlite3 placeholders for bound values
+  checked: '2026-12-13'
+  expect:
+  - placeholders to bind values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

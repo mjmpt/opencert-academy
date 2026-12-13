@@ -1,0 +1,26 @@
+id: lfcs-q-0049
+exam: lfcs
+lang: de
+scenario: Ein Wartungsticket genehmigt das Hinzufügen einer leeren 40-GiB-Festplatte zu einer vorhandenen Volume
+  Group. Der Administrator hat ihre stabile Geräte-ID bestätigt und festgestellt, dass sie keine benötigten Daten
+  enthält.
+question: Welcher Befehl initialisiert dieses Gerät für LVM, bevor es der Volume Group hinzugefügt wird?
+options:
+- id: a
+  text: vgcreate
+- id: b
+  text: mkfs.xfs
+- id: c
+  text: lvcreate
+- id: d
+  text: pvcreate
+explanation:
+  correct: pvcreate schreibt Metadaten für ein LVM Physical Volume, damit das Gerät in einer Volume Group verwendet
+    werden kann. Die Zielidentität muss überprüft werden, da dieser Vorgang das Gerät verändert.
+  wrong:
+    a: vgcreate erstellt aus Physical Volumes eine neue Volume Group. Die Anforderung lautet, zuerst die bestätigte
+      Festplatte zu initialisieren.
+    b: mkfs.xfs erstellt ein XFS-Dateisystem auf einem Blockgerät und bereitet es nicht als LVM Physical Volume
+      vor.
+    c: lvcreate weist einem Logical Volume freie Extents in einer vorhandenen Volume Group zu. Es initialisiert
+      kein Rohgerät als PV.

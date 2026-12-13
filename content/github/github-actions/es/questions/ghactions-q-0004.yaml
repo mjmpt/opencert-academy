@@ -1,0 +1,24 @@
+id: ghactions-q-0004
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo de implementación reutilizable necesita recibir una etiqueta de versión de cada repositorio
+  que lo invoca. El flujo de trabajo invocado declara la etiqueta como una entrada de tipo string obligatoria.
+question: ¿Cómo debería proporcionar ese valor cada invocador?
+options:
+- id: a
+  text: Agregue la etiqueta en permissions para que el trabajo invocado pueda leerla.
+- id: b
+  text: Establézcala como una variable de entorno en el paso de checkout del invocador.
+- id: c
+  text: Declárela como un secreto en el flujo de trabajo invocado y omita el valor del invocador.
+- id: d
+  text: Pásela con la palabra clave with en el trabajo del flujo de trabajo reutilizable.
+explanation:
+  correct: El invocador proporciona las entradas declaradas del flujo de trabajo reutilizable mediante with en el trabajo
+    que invoca el flujo de trabajo.
+  wrong:
+    a: permissions controla los ámbitos de acceso del token, no los valores del contrato de entrada de un flujo de trabajo
+      reutilizable.
+    b: Una variable de entorno de un paso checkout es local a ese paso y no es la interfaz documentada para pasar entradas.
+    c: Una etiqueta de versión no confidencial es una configuración ordinaria, y una entrada obligatoria sigue necesitando
+      que el invocador proporcione un valor.

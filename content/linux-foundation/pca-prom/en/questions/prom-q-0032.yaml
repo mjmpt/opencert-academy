@@ -1,0 +1,46 @@
+id: prom-q-0032
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-exposition
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A proxy forwards a valid text metrics body but changes its response header to `application/json`. Prometheus
+  3.0 reports a scrape error.
+question: Which correction directly addresses the format mismatch?
+options:
+- id: a
+  text: Restore a valid content type that identifies the exposition format actually returned.
+- id: b
+  text: Add a second scrape job for the same target and keep the JSON header.
+- id: c
+  text: Rename every metric to include the word `text`.
+- id: d
+  text: Add timestamps to all samples while leaving the response header unchanged.
+answer:
+- a
+explanation:
+  correct: Prometheus 3.0 requires a valid supported content type, so the proxy must preserve or set the accurate
+    format header.
+  wrong:
+    b: A duplicate job does not make an invalid response content type valid.
+    c: Metric names do not identify the HTTP media type.
+    d: Timestamps affect sample lines, not the response media type.
+sources:
+- url: https://prometheus.io/docs/instrumenting/exposition_formats/
+  title: Exposition formats (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - Starting with Prometheus 3.0
+  - scrape targets must return a valid Content-Type header
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

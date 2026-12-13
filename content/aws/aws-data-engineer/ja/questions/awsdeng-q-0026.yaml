@@ -1,0 +1,20 @@
+id: awsdeng-q-0026
+exam: aws-data-engineer
+lang: ja
+scenario: データエンジニアは、Athena と AWS Glue ジョブで、S3 データレイク内のファイルの列と場所を検出する必要があります。
+question: 共有テーブルメタデータを提供する AWS コンポーネントはどれですか？
+options:
+- id: a
+  text: S3 ストレージクラスの設定。
+- id: b
+  text: DynamoDB グローバルセカンダリインデックス。
+- id: c
+  text: IAM アクセス許可境界。
+- id: d
+  text: AWS Glue Data Catalog。
+explanation:
+  correct: Data Catalog は、データベースに整理されたテーブルを含む永続的な技術メタデータストアであり、AWS の分析サービスはその定義を利用できます。
+  wrong:
+    a: ストレージクラスはオブジェクトストレージの動作を示すものであり、テーブルのスキーマやメタデータを示すものではありません。
+    b: DynamoDB インデックスは、DynamoDB データへの代替キーによるアクセスをサポートするものであり、共有データレイクカタログではありません。
+    c: IAM アクセス許可境界はアクセス許可を制限しますが、データセットの構造をカタログ化するものではありません。

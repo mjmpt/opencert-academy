@@ -1,0 +1,46 @@
+id: kcsa-q-0054
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A monitoring agent is rejected under Restricted because it requests host networking and a hostPath mount.
+  The team says it needs node metrics but has not documented which files or interfaces are required.
+question: What is the strongest next administrative action?
+options:
+- id: a
+  text: Disable Pod Security Admission cluster-wide until the monitoring rollout finishes.
+- id: b
+  text: Label the entire namespace Privileged so the deployment can proceed.
+- id: c
+  text: Determine the narrow requirement, evaluate a scoped node agent design, and document a limited exception
+    if necessary.
+- id: d
+  text: Add privileged mode to the Pod and rely on the image vendor's reputation.
+answer:
+- c
+explanation:
+  correct: The platform team should establish the operational requirement and choose the narrowest workable design.
+    Any exception should be scoped and reviewed.
+  wrong:
+    a: Disabling admission cluster-wide removes a protective control beyond the affected workload.
+    b: Broadly changing a namespace weakens policy for unrelated workloads and does not establish necessity.
+    d: Privileged mode expands host access and image reputation does not constrain a compromised process.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards
+  checked: '2026-12-13'
+  expect:
+  - Privileged Containers
+  - HostPath Volumes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

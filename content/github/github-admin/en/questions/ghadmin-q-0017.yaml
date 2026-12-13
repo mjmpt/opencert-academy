@@ -1,0 +1,44 @@
+id: ghadmin-q-0017
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'Accounting department: An analyst must update payment information for one organization but should not
+  administer teams, members, or repositories.'
+question: Which role should be assigned?
+options:
+- id: a
+  text: Organization owner, because billing access always requires complete administration.
+- id: b
+  text: Organization billing manager.
+- id: c
+  text: Repository Maintain on every repository.
+- id: d
+  text: Team maintainer, because a team role controls organization payment settings.
+answer:
+- b
+explanation:
+  correct: Billing managers can manage organization billing settings and are useful when members do not normally
+    need billing access. This avoids granting organization-wide owner powers.
+  wrong:
+    a: Owners have complete administrative access and are more privileged than this billing task requires.
+    c: Repository Maintain applies to repository tasks, not organization billing settings.
+    d: Team maintainer permissions administer a team and do not grant organization billing access.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization
+  title: Roles in an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Billing managers are users who can manage the billing settings for your organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

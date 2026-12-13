@@ -1,0 +1,46 @@
+id: cnpe-q-0044
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reporting Pod exports metrics from its own process and never calls the Kubernetes API. A review finds
+  that its Pod receives ServiceAccount credentials automatically, although no API client is configured.
+question: What is the most direct control to prevent automatic credential injection for this Pod?
+options:
+- id: a
+  text: Bind the default ServiceAccount to the view ClusterRole.
+- id: b
+  text: Change the ServiceAccount name to the namespace name.
+- id: c
+  text: Add a NetworkPolicy that denies ingress to the API server.
+- id: d
+  text: Set automountServiceAccountToken to false in the Pod specification.
+answer:
+- d
+explanation:
+  correct: The Pod specification can set automountServiceAccountToken to false, preventing automatic injection of
+    credentials into that Pod.
+  wrong:
+    a: A RoleBinding changes authorization grants but leaves token injection enabled, and it adds access the metrics
+      process does not need.
+    b: Renaming or selecting an identity does not disable credential mounting; the default account is used when
+      no account is specified.
+    c: A NetworkPolicy addresses network traffic and does not remove credentials from the Pod filesystem.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Service Accounts
+  checked: '2026-12-13'
+  expect:
+  - set the automountServiceAccountToken field in your Pod specification to false
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

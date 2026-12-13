@@ -1,0 +1,20 @@
+id: itil-q-0056
+exam: itil5f
+lang: es
+scenario: Un banco adopta una guía de prácticas. Los equipos locales quieren una referencia común para el propósito, las entradas, las salidas, las métricas y las actividades, conforme a la estructura oficial de la guía.
+question: ¿Qué aporta la estructura de la guía de prácticas?
+options:
+- id: a
+  text: Un sustituto de la gobernanza
+- id: b
+  text: 'Una definición coherente de la práctica: propósito, conceptos clave, entradas y salidas, roles, métricas y actividades que pueden adaptarse a la adopción local'
+- id: c
+  text: Un examen de certificación
+- id: d
+  text: Un contrato con un proveedor
+explanation:
+  correct: Las guías de prácticas ITIL comparten una estructura para que las organizaciones puedan adoptar las prácticas de forma coherente y adaptarlas a su contexto sin perder las definiciones esenciales.
+  wrong:
+    a: La gobernanza dirige las prácticas. Las guías las describen.
+    c: Las guías respaldan el aprendizaje y la adopción. No son exámenes, ya que la certificación es independiente.
+    d: Los contratos se gestionan mediante la gestión de proveedores. Las guías definen la práctica en sí.

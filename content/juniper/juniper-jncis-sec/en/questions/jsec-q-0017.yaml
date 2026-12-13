@@ -1,0 +1,44 @@
+id: jsec-q-0017
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator confirms an inbound ESP packet reached the SRX. The packet uses the expected peer destination,
+  but the device cannot associate it with the negotiated inbound security association.
+question: Which values does Junos use together to look up the inbound SA?
+options:
+- id: a
+  text: Source zone, destination zone, and policy name.
+- id: b
+  text: IKE gateway name, route preference, and st0 unit.
+- id: c
+  text: Inner source prefix, application name, and flow session ID.
+- id: d
+  text: Destination IP address, security protocol, and SPI.
+answer:
+- d
+explanation:
+  correct: Junos identifies the inbound SA using the destination address, the AH or ESP protocol, and the SPI value.
+  wrong:
+    a: Zones and policy names are relevant to security policy processing, not the inbound SA lookup key.
+    b: Those values help describe configuration and forwarding, but they are not the SA lookup triplet.
+    c: These may help investigate a decapsulated flow, but they do not identify the inbound SA.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-ipsec-basics.html
+  title: IPsec Basics (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - For inbound traffic, Junos OS looks up the SA
+  - SPI value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

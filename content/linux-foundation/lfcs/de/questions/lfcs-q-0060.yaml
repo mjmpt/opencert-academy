@@ -1,0 +1,23 @@
+id: lfcs-q-0060
+exam: lfcs
+lang: de
+scenario: Eine entfernte NFS-Einhängung schlägt nach einem Wartungsereignis auf dem Speicher-Server fehl. Das lokale Root-Dateisystem
+  ist intakt, und die Anwendung meldet, dass der entfernte Pfad nicht verfügbar ist.
+question: Welche Untersuchung ist der beste erste Schritt, bevor eine Reparatur des Dateisystems in Betracht gezogen wird?
+options:
+- id: a
+  text: Führen Sie e2fsck auf dem NFS-Einhängepfad aus, während die Anwendung Schreibvorgänge erneut versucht.
+- id: b
+  text: Formatieren Sie das Client-Root-Dateisystem neu, um den entfernten Export wiederherzustellen.
+- id: c
+  text: Prüfen Sie die Namensauflösung des Servers, die Netzwerkerreichbarkeit, den Exportstatus und den Einhängezustand.
+- id: d
+  text: Führen Sie mkfs.ext4 auf dem Server-Exportpfad vom Client aus aus.
+explanation:
+  correct: Bei einem Ausfall einer entfernten Einhängung sollten zuerst Namensauflösung, Transport, Server-Export und Client-Einhängezustand
+    untersucht werden.
+  wrong:
+    a: e2fsck prüft lokale Blockdateisysteme der ext-Familie und ist kein Reparaturwerkzeug für einen NFS-Pfad.
+    b: Das Neuformatieren des Root-Geräts steht nicht im Zusammenhang mit dem Problem und würde lokale Systemdaten zerstören,
+      ohne die Serververfügbarkeit wiederherzustellen.
+    d: mkfs erfordert ein Blockgerät als Ziel und würde einen nicht verfügbaren NFS-Export nicht reparieren.

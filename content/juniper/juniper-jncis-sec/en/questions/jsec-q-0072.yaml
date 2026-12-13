@@ -1,0 +1,43 @@
+id: jsec-q-0072
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-identity-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: JIMS resolves a user’s group correctly, but the client address has no associated user and the SRX has
+  no user entry.
+question: What should be traced?
+options:
+- id: a
+  text: Permit the entire wireless subnet.
+- id: b
+  text: Rebuild the already-resolving group.
+- id: c
+  text: Trace address-to-username event collection, mapping, and delivery to the SRX.
+- id: d
+  text: Disable identity policy and match only a port.
+answer:
+- c
+explanation:
+  correct: Group membership and address correlation are separate. Trace the absent address mapping and delivery.
+  wrong:
+    a: A subnet exception widens access and hides the failure.
+    b: The evidence says group resolution works.
+    d: Port matching does not explain the missing identity entry.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/jims/JIMS/topics/topic-map/how-jims-works.html
+  title: Juniper JIMS User Guide
+  checked: '2026-12-13'
+  expect:
+  - address-to-username mapping information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

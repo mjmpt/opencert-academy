@@ -1,0 +1,44 @@
+id: jsec-q-0029
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A small office has ATP Cloud's free or basic model and asks the administrator to inspect PDFs and scripts
+  along with installers.
+question: What limitation should the administrator account for when planning the profile?
+options:
+- id: a
+  text: Only PDF files can be selected in the profile.
+- id: b
+  text: Only files sent by email are eligible for inspection.
+- id: c
+  text: Profiles cannot include file categories.
+- id: d
+  text: The free or basic model is limited to the Executable category.
+answer:
+- d
+explanation:
+  correct: Juniper documents the free or basic model as limited to the Executable file category.
+  wrong:
+    a: PDF is a documented category, but it is not the stated free or basic model restriction.
+    b: Juniper describes multiple protocols for file submission, not email alone.
+    c: Profiles group file categories; the restriction concerns which category is available.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/topics/concept/atp-cloud-device-profile-overview.html
+  title: File Inspection Profiles Overview (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - free or basic model
+  - Executable file category
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

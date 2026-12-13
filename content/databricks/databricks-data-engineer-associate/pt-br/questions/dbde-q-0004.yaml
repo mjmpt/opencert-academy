@@ -1,0 +1,22 @@
+id: dbde-q-0004
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Analistas executam consultas SQL curtas em horários irregulares. O workspace oferece suporte a SQL serverless
+  para a configuração deles.
+question: Qual recurso é a opção mais direta a avaliar primeiro?
+options:
+- id: a
+  text: Um cluster all-purpose de longa duração reservado para um único notebook.
+- id: b
+  text: Um SQL warehouse serverless para a carga de trabalho variável de análise SQL.
+- id: c
+  text: Um job cluster clássico executado uma vez por noite.
+- id: d
+  text: Um local de armazenamento com um log de transações Delta maior.
+explanation:
+  correct: SQL warehouses atendem a cargas de trabalho de análise SQL, e a opção serverless pode ser adequada para
+    demandas variáveis elegíveis.
+  wrong:
+    a: Um cluster all-purpose não é o recurso direto para análise SQL e pode permanecer ocioso.
+    c: Um job cluster noturno não atende a consultas interativas ao longo do dia.
+    d: O armazenamento e o tamanho do log de transações não são recursos de computação para executar SQL.

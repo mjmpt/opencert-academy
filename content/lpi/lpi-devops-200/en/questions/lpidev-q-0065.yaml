@@ -1,0 +1,43 @@
+id: lpidev-q-0065
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator wants to inspect the templates, defaults, and metadata of a chart package before deploying
+  it.
+question: Which Helm concept contains these packaged files describing Kubernetes resources?
+options:
+- id: a
+  text: A release revision
+- id: b
+  text: A repository index
+- id: c
+  text: A namespace
+- id: d
+  text: A chart
+answer:
+- d
+explanation:
+  correct: A chart is Helm's package format and contains files that describe a related set of Kubernetes resources.
+  wrong:
+    a: A release revision records a state in an installed release's history, not the source package structure.
+    b: A repository index helps clients discover chart packages but is not itself the chart contents.
+    c: A namespace scopes Kubernetes objects and is not a Helm package.
+sources:
+- url: https://helm.sh/docs/topics/charts/
+  title: Charts (Helm)
+  checked: '2026-12-13'
+  expect:
+  - Helm uses a packaging format called charts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

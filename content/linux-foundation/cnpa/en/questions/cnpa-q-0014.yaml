@@ -1,0 +1,44 @@
+id: cnpa-q-0014
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer portal lets teams request an application namespace and approved storage class. The platform
+  team wants self-service while enforcing resource limits and access policy.
+question: Which design best supports that goal?
+options:
+- id: a
+  text: Expose a scoped request API that validates inputs and applies policy through automation.
+- id: b
+  text: Give every portal user cluster-admin credentials and publish a command example.
+- id: c
+  text: Let each team edit the control-plane database directly after portal registration.
+- id: d
+  text: Require an operator to manually create each resource without recording requests.
+answer:
+- a
+explanation:
+  correct: A scoped API provides a repeatable self-service path while retaining validation, policy, and an auditable
+    workflow.
+  wrong:
+    b: Broad administrator access bypasses the intended platform controls and increases risk.
+    c: Direct datastore changes bypass the Kubernetes API and supported control-plane behavior.
+    d: Manual work may be controlled, but it does not provide the requested self-service or traceable automation.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/
+  title: Cluster Architecture (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The API server is the front end for the Kubernetes control plane
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

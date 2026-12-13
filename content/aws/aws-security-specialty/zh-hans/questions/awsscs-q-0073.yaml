@@ -1,0 +1,20 @@
+id: awsscs-q-0073
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 一个拉取请求添加了 CloudFormation 模板，其中的存储资源缺少组织要求的加密属性。团队希望作者在部署前看到失败结果，并且其 CI 流水线可以运行策略检查。
+question: 团队应添加哪项控制以提供早期反馈？
+options:
+- id: a
+  text: 在资源创建后对其进行评估的 AWS Config 规则
+- id: b
+  text: 自动化构建中的 CloudFormation Guard 验证步骤
+- id: c
+  text: 仅在堆栈操作完成后配置的 CloudFormation Hook
+- id: d
+  text: 将加密属性插入模板的服务控制策略
+explanation:
+  correct: Guard 根据策略规则评估 JSON 或 YAML 配置，并可在部署前于自动化构建中运行。
+  wrong:
+    a: AWS Config 在部署后评估已记录的资源配置，因此无法按要求在部署前向作者提供反馈。
+    c: Hooks 会在允许配置的 CloudFormation 操作之前进行评估，但这里的需求是在团队构建流水线中检查模板。
+    d: SCP 控制主体是否可以调用 API。它不会编辑或向提交的模板插入属性。

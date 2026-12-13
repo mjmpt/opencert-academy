@@ -1,0 +1,41 @@
+---
+id: tf-q-0107
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-8c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer runs `terraform workspace select production` locally and expects
+  to select an HCP Terraform remote workspace.
+question: Which clarification is correct?
+options:
+- id: a
+  text: CLI workspaces and HCP Terraform workspaces are separate features with different
+    roles.
+- id: b
+  text: The command selects the project that contains the production workspace.
+- id: c
+  text: The command changes the VCS branch for the HCP Terraform workspace.
+- id: d
+  text: The command works only after creating a project with the same name.
+answer:
+- a
+explanation:
+  correct: Terraform CLI workspaces select state instances for a CLI configuration.
+    HCP Terraform workspaces are remote operational units.
+  wrong:
+    b: A CLI workspace does not select a project.
+    c: Branch settings are configured separately in the HCP workspace integration.
+    d: Matching labels do not couple CLI and HCP Terraform workspaces.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/workspaces
+  title: HCP Terraform workspaces
+  checked: '2026-12-12'
+  expect:
+  - Terraform CLI workspaces are associated with a specific working directory and
+    isolate multiple state files in the same working directory
+status: draft
+---

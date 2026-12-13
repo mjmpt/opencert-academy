@@ -1,0 +1,44 @@
+id: cgoa-q-0011
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reviewed production commit is visible in Git, but Flux reports an older source artifact. Events show
+  that repository authentication failed after a deploy key was rotated.
+question: Which action best addresses the observed reconciliation problem?
+options:
+- id: a
+  text: Increase the workload replica count to force the source controller to refresh.
+- id: b
+  text: Restore valid repository access for the source controller, then verify the fetched revision.
+- id: c
+  text: Change the live endpoint manually and wait for Git to detect the edit.
+- id: d
+  text: Delete the workload so Flux must retrieve the repository again.
+answer:
+- b
+explanation:
+  correct: The source stage cannot retrieve the new revision because authentication failed. Restoring authorized
+    access allows source retrieval, which can then be verified independently.
+  wrong:
+    a: Replica count does not repair repository authentication.
+    c: A live edit does not cause the source controller to retrieve the committed revision.
+    d: Deleting an application resource is disruptive and does not correct invalid source credentials.
+sources:
+- url: https://fluxcd.io/flux/
+  title: Flux Documentation
+  checked: '2026-12-13'
+  expect:
+  - Git repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

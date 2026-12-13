@@ -1,0 +1,20 @@
+id: ghf-q-0062
+exam: github-foundations
+lang: ja
+scenario: 開発者が github.dev でソースファイルを編集し、プルリクエストを作成する前にコンパイルしてテストスイートを実行する必要があります。
+question: 必要な機能を備えている環境はどれですか？
+options:
+- id: a
+  text: github.dev。常にプロジェクト用ターミナルが含まれているため
+- id: b
+  text: GitHub Wiki。リポジトリのコードを実行できるため
+- id: c
+  text: GitHub Codespaces。仮想マシンとターミナルを提供するため
+- id: d
+  text: Gist。リポジトリ全体をクローンするため
+explanation:
+  correct: Codespaces は、開発者がコードをビルドして実行できるリモートの計算リソースとターミナルを提供します。
+  wrong:
+    a: Web エディターには、プロジェクトの実行に使える計算リソースや統合ターミナルはありません。
+    b: Wiki はドキュメント用であり、リポジトリのテストスイートは実行しません。
+    d: Gist は Codespaces の完全な開発環境ではありません。

@@ -1,0 +1,43 @@
+id: az700-q-0032
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security engineer needs only selected Virtual WAN traffic inspected by an integrated firewall NVA.
+question: Which approach best limits unintended route changes?
+options:
+- id: a
+  text: Propagate every route to a single default table and inspect all flows
+- id: b
+  text: Define route policy for the selected prefixes and validate forward and return paths
+- id: c
+  text: Remove VNet connections so branches cannot reach spoke networks
+- id: d
+  text: Deploy any Marketplace VM into the hub and make it the next hop
+answer:
+- b
+explanation:
+  correct: Selective route policy directs the intended traffic through inspection. Both directions must be checked
+    so stateful inspection sees symmetric flows.
+  wrong:
+    a: Propagating every route broadly can alter unrelated traffic and is not selective.
+    c: Removing connections does not implement selective inspection and breaks required reachability.
+    d: Only qualified integrations can be deployed as integrated NVAs in the hub.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-nva-hub
+  title: Microsoft Learn documentation
+  checked: '2026-12-12'
+  expect:
+  - Not all Network Virtual Appliances in Azure Marketplace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

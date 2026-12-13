@@ -1,0 +1,44 @@
+id: psmi-q-0007
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The Scrum Team and its stakeholders need to inspect a completed Sprint outcome and discuss changes in
+  the market.
+question: Which Scrum event is specifically intended for the Scrum Team and stakeholders to inspect the Sprint outcome
+  and determine future adaptations?
+options:
+- id: a
+  text: Sprint Review
+- id: b
+  text: Sprint Retrospective
+- id: c
+  text: Daily Scrum
+- id: d
+  text: Sprint Planning
+answer:
+- a
+explanation:
+  correct: Sprint Review inspects the outcome with stakeholders and considers future adaptations.
+  wrong:
+    b: Retrospective examines how the Sprint went and plans quality and effectiveness improvements.
+    c: Daily Scrum is for Developers to inspect progress toward the Sprint Goal and adapt their plan.
+    d: Sprint Planning initiates the Sprint and lays out work.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Transparency enables inspection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

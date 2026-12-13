@@ -1,0 +1,46 @@
+id: ghactions-q-0124
+exam: github-actions
+objective_ids:
+- gha-secure-10
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A compatibility matrix has twelve independent jobs. A self-hosted runner group can safely handle four
+  jobs at once before queue times rise sharply.
+question: Which strategy setting directly limits simultaneous matrix jobs to the available capacity?
+options:
+- id: a
+  text: Set fail-fast to false so GitHub schedules no more than four jobs.
+- id: b
+  text: Set max-parallel to 4 in the matrix strategy.
+- id: c
+  text: Set the job timeout to four minutes to restrict runner usage.
+- id: d
+  text: Add needs between every matrix job so they run serially.
+answer:
+- b
+explanation:
+  correct: The matrix max-parallel setting caps how many matrix jobs run at the same time, letting the team match
+    concurrency to runner capacity.
+  wrong:
+    a: fail-fast controls whether remaining matrix work is canceled after a failure. It does not set the maximum
+      number of concurrent jobs.
+    c: A timeout controls how long a job may run before cancellation. It does not limit how many jobs start together.
+    d: needs expresses dependencies between jobs. Artificial dependencies serialize work instead of setting a clear
+      concurrency cap.
+sources:
+- url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - max-parallel
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

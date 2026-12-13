@@ -1,0 +1,44 @@
+id: cca-q-0002
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-architecture-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service team sees Pod addresses change during a rollout. Its Cilium policy should continue to express
+  access by workload role.
+question: Which policy identity approach best fits this requirement?
+options:
+- id: a
+  text: Match only the current destination Pod IP address.
+- id: b
+  text: Match the node hostname assigned when the Pod starts.
+- id: c
+  text: Match a fixed source port selected by the application.
+- id: d
+  text: Use endpoint labels that represent the workload role.
+answer:
+- d
+explanation:
+  correct: Cilium's identity model groups endpoints with shared policy characteristics, so policy intent can follow
+    workload labels as addresses churn.
+  wrong:
+    a: A Pod IP can change during replacement and is a brittle representation of workload role.
+    b: A node hostname identifies placement, not the application role, and a Pod may move.
+    c: A source port does not identify which workload is authorized.
+sources:
+- url: https://docs.cilium.io/en/stable/overview/intro/
+  title: Introduction to Cilium and Hubble
+  checked: '2026-12-13'
+  expect:
+  - service / pod / container identity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

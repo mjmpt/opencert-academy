@@ -1,0 +1,20 @@
+id: awsdop-q-0070
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 安全团队需要确定某个 API 调用是否已执行，以及由此产生的资源配置是否违反规定的规则。
+question: 哪种组合最能同时回答这两个问题？
+options:
+- id: a
+  text: 使用 CloudWatch 指标告警同时判断 API 身份和配置合规性
+- id: b
+  text: 使用 CloudTrail 查看 API 活动，并使用 AWS Config 检查配置合规性
+- id: c
+  text: 使用应用程序日志判断 API 身份，并使用 X-Ray 判断 Config 规则合规性
+- id: d
+  text: 使用指标筛选器判断 API 身份，并使用 CloudTrail 查看应用程序请求结果
+explanation:
+  correct: CloudTrail 提供 API 活动证据，而 AWS Config 规则会评估资源配置。指标告警不会识别 API 操作者或评估 Config 合规性；应用程序日志、跟踪和指标筛选器也各有不同的适用范围。
+  wrong:
+    a: 指标告警会评估指标状态；它既不会识别 API 调用方，也不会评估 AWS Config 合规性。
+    c: 应用程序日志可能会描述请求，而 X-Ray 跟踪不会评估用于资源合规性的 Config 规则。
+    d: 指标筛选器不会识别 API 操作者，而 CloudTrail 通常不会捕获应用程序请求结果。

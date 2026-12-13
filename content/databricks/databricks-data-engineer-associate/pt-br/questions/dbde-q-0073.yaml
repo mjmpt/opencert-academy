@@ -1,0 +1,22 @@
+id: dbde-q-0073
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um job incremental executado em dias úteis leva 52 minutos hoje. Sua execução de comparação anterior, de 30 minutos,
+  processou metade dos arquivos e usou uma revisão de código diferente. O operador precisa de uma comparação de desempenho
+  defensável.
+question: O que o operador deve fazer primeiro?
+options:
+- id: a
+  text: Compare com várias execuções que tenham entradas e configurações semelhantes
+- id: b
+  text: Declare uma regressão porque o tempo decorrido aumentou
+- id: c
+  text: Use a execução histórica mais rápida como meta
+- id: d
+  text: Some todas as durações das tarefas para estimar o tempo de relógio
+explanation:
+  correct: Uma linha de base deve incluir execuções comparáveis e informar as condições da carga de trabalho.
+  wrong:
+    b: O tempo decorrido, por si só, não comprova uma regressão.
+    c: A execução mais rápida pode ser um caso atípico e não é uma linha de base robusta.
+    d: Tarefas paralelas se sobrepõem, portanto suas durações não equivalem ao tempo de relógio do job.

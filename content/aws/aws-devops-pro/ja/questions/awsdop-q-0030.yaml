@@ -1,0 +1,20 @@
+id: awsdop-q-0030
+exam: aws-devops-pro
+lang: ja
+scenario: ある会社は、社内チームがプロビジョニングできる、承認済みインフラストラクチャ製品の管理されたカタログを用意し、ポートフォリオへのアクセスを制御したいと考えています。
+question: 利用者向けのガバナンス要件に最も適した AWS サービスはどれですか？
+options:
+- id: a
+  text: AWS Service Catalog
+- id: b
+  text: Amazon CloudWatch Logs
+- id: c
+  text: Systems Manager Run Command
+- id: d
+  text: AWS CloudTrail Lake
+explanation:
+  correct: Service Catalog は、ポートフォリオへのアクセス制御や承認済み製品バージョンを含め、社内利用者向けに管理された製品を提供します。
+  wrong:
+    b: CloudWatch Logs はログを収集して保存するもので、承認済み製品のプロビジョニングを管理するものではありません。
+    c: Run Command は管理対象ノードでコマンドを実行するもので、インフラストラクチャ製品カタログではありません。
+    d: CloudTrail Lake は監査イベントの分析をサポートするもので、制御されたインフラストラクチャのプロビジョニングには対応しません。

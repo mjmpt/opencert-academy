@@ -1,0 +1,20 @@
+id: psmi-q-0053
+exam: psm-i
+lang: zh-hans
+scenario: Sprint 期间，一位利益相关者直接向一名开发人员提出紧急请求。这项工作可能会挤占 Sprint 目标所需的工作。
+question: 下一步最合适的做法是什么？
+options:
+- id: a
+  text: Scrum Master 不征求任何人的意见就拒绝该请求。
+- id: b
+  text: 公开该请求，并与产品负责人和开发人员讨论它对 Sprint 目标的影响。
+- id: c
+  text: 该开发人员立即将其加入工作，并在完成后通知团队。
+- id: d
+  text: 产品负责人将该请求分配给工作量最少的开发人员。
+explanation:
+  correct: 公开该请求，能让产品负责人和开发人员在考虑 Sprint 目标的同时评估其影响并进行调整。
+  wrong:
+    a: Scrum Master 应促进讨论，而不是单方面拒绝一个可能影响 Sprint 的请求。
+    c: 单方面增加工作可能打乱计划，并在评估其影响之前危及 Sprint 目标。
+    d: 产品负责人对产品待办事项列表中的工作排序，但不会将任务分配给个别开发人员。

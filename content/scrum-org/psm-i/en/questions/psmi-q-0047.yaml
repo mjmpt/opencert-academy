@@ -1,0 +1,46 @@
+id: psmi-q-0047
+exam: psm-i
+objective_ids:
+- psmi-framework-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A defect repeatedly escapes the team’s agreed Definition of Done checks.
+question: What is the best Scrum-consistent response?
+options:
+- id: a
+  text: Delete the check so the team can report more completed work.
+- id: b
+  text: Inspect its practices and improve them while keeping current completion claims accurate.
+- id: c
+  text: Ask the Scrum Master to mark the affected work Done.
+- id: d
+  text: Retroactively change prior Sprint records to match the new definition.
+answer:
+- b
+explanation:
+  correct: The team can inspect and improve practices while maintaining transparent, accurate claims about the current
+    Increment.
+  wrong:
+    a: Deleting a needed measure to inflate completion undermines quality and transparency.
+    c: The Scrum Master does not certify work for Developers.
+    d: Changing records retroactively obscures what met the prior commitment.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: '2026-12-13'
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - The Product Backlog is an emergent, ordered list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

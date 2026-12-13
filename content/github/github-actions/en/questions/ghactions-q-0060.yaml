@@ -1,0 +1,45 @@
+id: ghactions-q-0060
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A data-validation action requires a specific Linux library and must behave consistently across repositories.
+  Consumers can accept a Linux-only execution path, and the maintainers can tolerate container startup time.
+question: Which action type best packages the required environment?
+options:
+- id: a
+  text: A composite action that automatically supplies a container image
+- id: b
+  text: A JavaScript action that assumes the library exists on each runner
+- id: c
+  text: A Docker container action that includes the library and checker
+- id: d
+  text: A workflow template that declares the library as an action output
+answer:
+- c
+explanation:
+  correct: A Docker container action can package the operating system dependencies and code into a controlled environment
+    for Linux execution.
+  wrong:
+    a: Composite actions group workflow steps but do not automatically provide a containerized environment.
+    b: Direct JavaScript execution does not supply the required native library on each runner image.
+    d: A workflow template provides starter workflow content; an output declaration does not package or install
+      a library.
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions
+  title: About custom actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - specific versions of an operating system, dependencies, tools, and code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

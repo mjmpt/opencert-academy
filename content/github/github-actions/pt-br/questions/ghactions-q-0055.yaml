@@ -1,0 +1,24 @@
+id: ghactions-q-0055
+exam: github-actions
+lang: pt-br
+scenario: O workflow de implantação agendado de um repositório público está produzindo solicitações inválidas após
+  uma alteração na API de um fabricante. A equipe planeja corrigir o workflow e retomá-lo após a revisão.
+question: Qual ação pausa os futuros gatilhos do workflow e preserva sua definição no repositório?
+options:
+- id: a
+  text: Exclua o arquivo YAML da branch padrão
+- id: b
+  text: Desative o workflow na página Actions
+- id: c
+  text: Remova o evento schedule do arquivo YAML
+- id: d
+  text: Arquive o repositório até que o fabricante responda
+explanation:
+  correct: Os controles de workflow do GitHub interrompem os acionamentos e mantêm o arquivo de workflow, que pode
+    ser habilitado novamente depois.
+  wrong:
+    a: Remover o arquivo altera o conteúdo do repositório e não oferece uma opção simples para alternar o estado
+      de ativação.
+    c: Remover um evento mantém intactos os outros gatilhos configurados e exige uma alteração confirmada no código-fonte.
+    d: Arquivar o repositório afeta de forma mais ampla o acesso e a colaboração no repositório; esse não é o controle
+      para pausar um workflow.

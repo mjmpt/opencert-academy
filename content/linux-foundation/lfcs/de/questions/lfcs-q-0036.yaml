@@ -1,0 +1,25 @@
+id: lfcs-q-0036
+exam: lfcs
+lang: de
+scenario: Ein SSH-Daemon hat globale Einstellungen und eine bedingte Richtlinie für Verbindungen aus dem Betriebs-Subnetz.
+  Eine prüfende Person muss vorhersagen, wie ein passender Match-Abschnitt seine Werte anwendet.
+question: Wie wendet der Daemon eine unterstützte Direktive in einem passenden Match-Abschnitt an?
+options:
+- id: a
+  text: Er ersetzt alle clientseitigen Optionen für sämtliche Ziele.
+- id: b
+  text: Er wendet sie nur an, wenn alle Kriterien in dieser Match-Zeile erfüllt sind.
+- id: c
+  text: Er wendet sie auf jede Verbindung an, unabhängig von den Kriterien.
+- id: d
+  text: Sie wird erst wirksam, nachdem der Client seinen SSH-Agenten neu gestartet hat.
+explanation:
+  correct: Ein `Match`-Block ist bedingt. Seine unterstützten Direktiven werden angewendet, wenn alle in dieser
+    Zeile angegebenen Kriterien mit dem Verbindungskontext übereinstimmen.
+  wrong:
+    a: Ein serverseitiger `Match`-Block steuert die Daemon-Richtlinie. Er ändert weder Client-Einstellungen noch
+      gilt er für nicht zugehörige Ziele.
+    c: Die Kriterien legen den Geltungsbereich fest. Eine Verbindung, die sie nicht erfüllt, erhält die bedingten
+      Werte nicht.
+    d: Neustarts des Agenten betreffen clientseitig gespeicherte Identitäten und bestimmen nicht die serverseitige
+      Konfigurationszuordnung.

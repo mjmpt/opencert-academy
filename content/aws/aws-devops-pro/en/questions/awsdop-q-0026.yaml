@@ -1,0 +1,45 @@
+id: awsdop-q-0026
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A change to a database subnet group may replace a production database. The deployment board requires operators
+  to inspect proposed changes before approval.
+question: What should the release pipeline create and review before executing the stack update?
+options:
+- id: a
+  text: A drift detection result only
+- id: b
+  text: A CloudFormation change set
+- id: c
+  text: A new service control policy
+- id: d
+  text: A CloudFormation stack policy with no change preview
+answer:
+- b
+explanation:
+  correct: A change set previews proposed stack actions, allowing reviewers to identify replacement and deletion
+    risks before execution.
+  wrong:
+    a: Drift detection compares deployed resources with the template. It does not preview actions from a proposed
+      update.
+    c: An SCP constrains member account permissions and does not preview resource changes.
+    d: A stack policy can protect selected resources but does not replace review of a change set.
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+  title: CloudFormation change sets
+  checked: '2026-12-13'
+  expect:
+  - change sets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

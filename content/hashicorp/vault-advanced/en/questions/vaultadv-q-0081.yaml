@@ -1,0 +1,44 @@
+id: vaultadv-q-0081
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7e
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A regulated tenant demands separate cluster upgrades, storage recovery, and failure domains. The platform
+  team proposes placing its data in a new namespace on the shared Vault Enterprise cluster.
+question: Which design decision best meets the stated independence requirement?
+options:
+- id: a
+  text: Create a deeper child namespace below the tenant namespace
+- id: b
+  text: Use a separate Vault deployment with its own infrastructure lifecycle
+- id: c
+  text: Add a second secrets engine mount to the tenant namespace
+- id: d
+  text: Apply one global policy to the existing namespaces
+answer:
+- b
+explanation:
+  correct: Namespaces share an underlying Vault instance; a separate deployment is needed when independent cluster
+    and infrastructure lifecycle is required.
+  wrong:
+    a: More namespace hierarchy does not create an independent cluster or failure domain.
+    c: A mount organizes secrets within the shared instance and does not isolate cluster operations.
+    d: A global policy changes authorization behavior, not infrastructure ownership or recovery boundaries.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/namespaces/namespace-structure
+  title: Best practices for namespaces and mount paths
+  checked: '2026-12-13'
+  expect:
+  - Vaults within a Vault
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: cgoa-q-0060
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-patterns-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release pipeline packages Kubernetes configuration as a versioned OCI artifact. The platform team wants
+  Flux to fetch that artifact as the desired configuration source for a cluster.
+question: Which Flux source kind matches this distribution method?
+options:
+- id: a
+  text: Bucket
+- id: b
+  text: GitRepository
+- id: c
+  text: HelmRepository
+- id: d
+  text: OCIRepository
+answer:
+- d
+explanation:
+  correct: OCIRepository represents an OCI artifact source that Flux can fetch and expose for downstream reconciliation.
+  wrong:
+    a: Bucket is for an object storage bucket source, not an OCI registry artifact.
+    b: GitRepository fetches configuration from a Git repository rather than the packaged OCI artifact described
+      here.
+    c: HelmRepository represents a Helm chart repository, not a general OCI configuration artifact source.
+sources:
+- url: https://fluxcd.io/flux/components/source/ocirepositories/
+  title: Flux OCI Repositories
+  checked: '2026-12-13'
+  expect:
+  - OCIRepository Status
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

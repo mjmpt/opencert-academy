@@ -1,0 +1,16 @@
+id: itil-q-0029
+exam: itil5f
+lang: pl
+scenario: "Po potwierdzeniu problemu z zapisami podczas odkrywania architekci określają plan usługi, przepływy danych, role i miary sukcesu, w tym obowiązki dostawców."
+question: "Jakie działanie w cyklu życia jest wykonywane i czego brakuje, jeśli nie określono miar?"
+options:
+  - { id: a, text: "Pozyskiwanie. Niczego nie brakuje" }
+  - { id: b, text: "Projektowanie. Bez miar późniejsze działania nie pozwolą potwierdzić, czy osiągnięto oczekiwane rezultaty" }
+  - { id: c, text: "Dostarczanie. Projektowanie nie wymaga planu" }
+  - { id: d, text: "Eksploatacja. Miary należą wyłącznie do marketingu" }
+explanation:
+  correct: "Projektowanie przekształca rozpoznany popyt w określoną ofertę o zdefiniowanych strukturach, przepływach i miarach. Miary łączą późniejszą eksploatację z pierwotnymi założeniami."
+  wrong:
+    a: "Zakup komponentów następuje później. Opracowanie planu należy do projektowania."
+    c: "Dostarczanie przekazuje wartość odbiorcom. W opisanej sytuacji oferta nie jest jeszcze dostępna."
+    d: "Eksploatacja polega na świadczeniu usługi. Opisana sytuacja dotyczy specyfikacji przed uruchomieniem."

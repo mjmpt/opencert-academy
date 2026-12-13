@@ -1,0 +1,20 @@
+id: psmi-q-0090
+exam: psm-i
+lang: zh-hans
+scenario: 在一次 Sprint 评审中，一个物流团队展示了已完成的派送筛选功能。司机们解释说，在恶劣天气下，该功能会隐藏紧急停靠点。
+question: 接下来应该怎么做？
+options:
+- id: a
+  text: 与利益相关者一起检查成果和变化的背景，然后根据需要调整产品待办列表。
+- id: b
+  text: 请 Scrum Master 决定该筛选功能是否可接受。
+- id: c
+  text: 要求利益相关者投票决定下一个 Sprint 选入哪些事项。
+- id: d
+  text: 将评审视为签署验收，并把所有讨论推迟到新项目开始时。
+explanation:
+  correct: Sprint 评审会与利益相关者一起检查增量和变化的状况，并可根据所学内容调整产品待办列表。
+  wrong:
+    b: Scrum Master 为该活动提供支持，但不会决定产品成果是否可接受。
+    c: 利益相关者提供意见，产品负责人仍对产品待办列表的排序负责。
+    d: Sprint 评审是一场协作式工作会议，而非签署验收或项目收尾。

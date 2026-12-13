@@ -1,0 +1,50 @@
+id: kcn-q-0022
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer put a provider token in a Dockerfile so it would be available
+  to every replica.
+question: How should the deployment supply this sensitive value instead?
+options:
+- id: a
+  text: Build the token into an image layer and delete it in a later layer
+- id: b
+  text: Supply it at runtime through a Secret reference with suitable access controls
+- id: c
+  text: Put it in a public ConfigMap
+- id: d
+  text: Store it in the container name
+answer:
+- b
+explanation:
+  correct: Runtime secret injection avoids embedding the credential in the distributed
+    image; access controls remain necessary.
+  wrong:
+    a: Deleting a secret in a later image layer does not remove it from an earlier
+      layer.
+    c: ConfigMaps are for non-confidential configuration.
+    d: A container name is not a secure configuration channel.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/
+  title: Containers
+  checked: '2026-12-12'
+  expect:
+  - container runtime
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  checked: '2026-12-12'
+  expect:
+  - ImagePullBackOff
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

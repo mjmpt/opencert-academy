@@ -1,0 +1,43 @@
+id: awsdeng-q-0041
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A partner uploads finalized extracts at irregular times, and the operations team wants processing to start
+  near arrival.
+question: Which start mechanism best matches this schedule?
+options:
+- id: a
+  text: An on-demand trigger requiring an operator each time
+- id: b
+  text: A Glue schedule trigger at midnight each day
+- id: c
+  text: An EventBridge event trigger for the relevant arrival event
+- id: d
+  text: A crawler that polls continuously for new objects
+answer:
+- c
+explanation:
+  correct: An event trigger is designed to start a Glue workflow when a matching EventBridge event arrives.
+  wrong:
+    a: Manual starts do not automate the arrival response.
+    b: A fixed schedule can run before or after an irregular arrival.
+    d: A crawler catalogs data; it is not continuous polling for this workflow pattern.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html
+  title: Overview of workflows in AWS Glue
+  checked: '2026-12-13'
+  expect:
+  - Any EventBridge event type can start a workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: kcn-q-0006
+exam: kcna
+lang: zh-hans
+scenario: 团队需要解释某个已被接受的对象为何尚不可用。哪种顺序最符合 Kubernetes 各组件的职责？
+question: 组件职责的正确顺序是什么？
+options:
+- id: a
+  text: API 接受请求、控制器创建资源、调度、节点启动，然后检查就绪状态和 Service。
+- id: b
+  text: 容器日志、Service 流量测试、API 身份验证，然后创建 Deployment。
+- id: c
+  text: scheduler 放置、API 持久化、节点启动，然后由控制器观察。
+- id: d
+  text: 创建 Service 端点、拉取镜像、验证清单，然后选择节点。
+explanation:
+  correct: 此顺序遵循请求从 API 验证和持久化开始，经过协调与放置，再到节点执行和应用就绪的流程。
+  wrong:
+    b: 在确认对象已被接受或其工作负载已创建之前，就先查看日志和流量，顺序不合理。
+    c: API 接受请求和控制器观察都发生在调度之前，而不是之后。
+    d: 清单验证和 API 接受请求发生在创建端点和节点执行之前。

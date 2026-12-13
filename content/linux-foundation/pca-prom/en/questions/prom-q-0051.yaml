@@ -1,0 +1,46 @@
+id: prom-q-0051
+exam: pca-prom
+objective_ids:
+- pca-prom-promql-histograms
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A dashboard combines classic latency buckets from several application instances. A query returns a quantile,
+  but Prometheus annotations report bucket monotonicity correction.
+question: What should the administrator do first?
+options:
+- id: a
+  text: Increase the quantile from 0.9 to 0.99 so the correction is bypassed.
+- id: b
+  text: Remove the le label before histogram_quantile so Prometheus can rebuild bucket boundaries.
+- id: c
+  text: Convert the bucket counters to gauges with an arithmetic operation and keep the query unchanged.
+- id: d
+  text: Inspect source bucket data, label alignment, and aggregation for invalid or inconsistent bucket counts.
+answer:
+- d
+explanation:
+  correct: A monotonicity annotation indicates the function had to repair bucket counts. Investigate instrumentation
+    and aggregation inputs to find invalid data.
+  wrong:
+    a: Changing the quantile does not repair malformed input.
+    b: Removing le destroys the classic bucket bounds.
+    c: Converting values does not restore valid cumulative bucket data.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: Query functions (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - histogram_quantile(φ scalar, b instant-vector) calculates the φ-quantile
+  - Use the rate() function to specify the time window for the quantile calculation.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

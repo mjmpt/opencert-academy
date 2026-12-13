@@ -1,0 +1,16 @@
+id: pmp-q-0055
+exam: pmp
+lang: pl
+scenario: "Starsza inżynierka odchodzi z pracy w trakcie projektu. Duża część wiedzy projektowej o rozwiązaniu znajduje się wyłącznie w jej pamięci i wątkach czatu."
+question: "Jakie działania związane z przekazaniem wiedzy należy podjąć w pierwszej kolejności?"
+options:
+  - { id: a, text: "Ograniczyć jej dostęp, aby przyspieszyć odejście" }
+  - { id: b, text: "Ustalić wiedzę krytyczną dla projektu, zebrać ją od inżynierki i z artefaktów oraz wspierać jej przekazywanie przed jej odejściem" }
+  - { id: c, text: "Zatrudnić zastępcę i pozwolić mu samodzielnie odtworzyć wiedzę" }
+  - { id: d, text: "Udokumentować wszystko po tygodniu przekazania obowiązków" }
+explanation:
+  correct: "Aby zapewnić przekazanie wiedzy, należy ustalić, jaka wiedza jest krytyczna, i zebrać ją, gdy jej źródło jest jeszcze dostępne, tworząc warunki sprzyjające dzieleniu się nią."
+  wrong:
+    a: "Ograniczenie dostępu niszczy możliwość potrzebnego przekazania wiedzy."
+    c: "Samodzielne odtwarzanie wiedzy marnuje miesiące i powiela błędy."
+    d: "Po odejściu jest już za późno na przekazanie wiedzy ukrytej."

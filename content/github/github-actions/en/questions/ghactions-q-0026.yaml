@@ -1,0 +1,43 @@
+id: ghactions-q-0026
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-9
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A local YAML parser accepts a workflow, but GitHub rejects `runs-on` because it is nested under `steps`.
+question: What should the maintainer do first?
+options:
+- id: a
+  text: Change the runner label until one happens to match the current nesting.
+- id: b
+  text: Rename the file to `action.yml` so workflow keys are accepted as action metadata.
+- id: c
+  text: Move `runs-on` under the job and validate the workflow structure against the Actions syntax.
+- id: d
+  text: Remove the job and place `runs-on` directly under the workflow name.
+answer:
+- c
+explanation:
+  correct: '`runs-on` is a job property, so correct the nesting and check the workflow syntax.'
+  wrong:
+    a: Runner labels select a runner but cannot repair an invalid workflow shape.
+    b: An action metadata file describes a reusable action. Renaming a workflow does not fix a misplaced job setting.
+    d: A workflow requires jobs, and a runner is configured on a job.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions
+  expect:
+  - A workflow is a configurable automated process
+  - jobs.<job_id>.runs-on
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

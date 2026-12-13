@@ -1,0 +1,23 @@
+id: ghactions-q-0025
+exam: github-actions
+lang: es
+scenario: El coordinador de versiones edita un flujo de trabajo en la interfaz del repositorio de GitHub y quiere
+  encontrar una acción adecuada.
+question: ¿Qué función del editor ayuda a explorar acciones y consultar la sintaxis de instalación?
+options:
+- id: a
+  text: Revise los registros de ejecución, porque enumeran las acciones que aún no se han agregado.
+- id: b
+  text: Use la barra lateral Marketplace del editor de flujos de trabajo.
+- id: c
+  text: Abra la página de caché de Actions, porque recomienda entradas de acciones.
+- id: d
+  text: Use la descarga de artefactos, porque valida los metadatos de las acciones.
+explanation:
+  correct: El editor de flujos de trabajo tiene una barra lateral Marketplace para explorar acciones y revisar la
+    sintaxis de instalación.
+  wrong:
+    a: Los registros de ejecución describen ejecuciones completadas y no permiten explorar acciones candidatas.
+    c: La administración de la caché muestra entradas de caché, no instrucciones de instalación de Marketplace.
+    d: Los controles de artefactos administran los resultados de las ejecuciones y no validan los metadatos de las
+      acciones.

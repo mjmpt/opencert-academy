@@ -1,0 +1,43 @@
+id: kca-q-0043
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team must validate Deployments only in namespaces labeled `environment=production`. The Deployment objects
+  do not carry that label.
+question: Which selection field targets namespaces by their labels?
+options:
+- id: a
+  text: '`selector` under the workload resource criteria.'
+- id: b
+  text: '`namespaceSelector` under the resource criteria.'
+- id: c
+  text: '`exclude` with a production namespace label.'
+- id: d
+  text: '`operations` with the value `production`.'
+answer:
+- b
+explanation:
+  correct: '`namespaceSelector` evaluates labels on Namespace objects, which is where the stated label resides.'
+  wrong:
+    a: A resource selector checks labels on the target workload, not labels on its Namespace.
+    c: An exclusion removes matching resources from a selected set and would not express the positive target requested.
+    d: Operations identify admission request types such as create or update, not labels.
+sources:
+- url: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/match-exclude/
+  title: Selecting Resources
+  checked: '2026-12-13'
+  expect:
+  - In the below example, Kyverno will only consider matching Pods as those in a Namespace which contains the label
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

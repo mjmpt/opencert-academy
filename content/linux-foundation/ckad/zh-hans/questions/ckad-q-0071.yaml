@@ -1,0 +1,20 @@
+id: ckad-q-0071
+exam: ckad
+lang: zh-hans
+scenario: store Ingress 规则将 /shop 流量发送到一个使用 pathType Prefix 的 Service。用户报告说，/shopping 也会到达该后端，但应用团队原本只希望 /shop 及其下级路径匹配。
+question: 对 Prefix 的哪种解释是正确的？
+options:
+- id: a
+  text: 匹配所有以 /shop 开头的字符路径，包括 /shopping。
+- id: b
+  text: 匹配 /shop 以及该路径元素下的路径，例如 /shop/cart。
+- id: c
+  text: 只匹配精确路径 /shop，不包括末尾斜杠。
+- id: d
+  text: 默认将 /shop 解释为正则表达式。
+explanation:
+  correct: Ingress 的 Prefix 匹配基于路径元素，因此 /shop 和 /shop/cart 会匹配，而 /shopping 不会。
+  wrong:
+    a: 这描述的是原始字符前缀，会错误地包含 /shopping。
+    c: 精确匹配路径使用 Exact 路径类型。
+    d: 正则表达式行为不是 Prefix 的标准含义。

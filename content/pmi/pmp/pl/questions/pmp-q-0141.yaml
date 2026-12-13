@@ -1,0 +1,22 @@
+id: pmp-q-0141
+exam: pmp
+lang: pl
+scenario: Kamienie milowe są szacowane jako pojedyncze punkty, bez zależności. Zależności
+  wychodzą na jaw dopiero podczas realizacji, gdy zadania kolidują ze sobą.
+question: Którego elementu umożliwiającego tworzenie harmonogramu zabrakło?
+options:
+- id: a
+  text: Ustalić bazę kamieni milowych
+- id: b
+  text: Realizować plan zarządzania harmonogramem
+- id: c
+  text: Analizować odchylenia
+- id: d
+  text: Oszacować zadania, uwzględniając kamienie milowe i zależności
+explanation:
+  correct: Jawne szacowanie kamieni milowych i zależności jest częścią tworzenia harmonogramu.
+    Kolizje oznaczają, że nieodkryte zależności ujawniają się z opóźnieniem.
+  wrong:
+    a: Samo ustalenie bazy nie tworzy zależności.
+    b: Nie da się zarządzać podczas realizacji logiką, której wcześniej nie zamodelowano.
+    c: Analiza odchyleń wymaga najpierw sieci logicznej.

@@ -1,0 +1,22 @@
+id: ghf-q-0056
+exam: github-foundations
+lang: pt-br
+scenario: Uma empresa já usa o GitHub Enterprise Cloud e quer os recursos do Copilot, além de capacidades empresariais
+  adicionais. O proprietário da empresa controla as decisões sobre planos.
+question: Qual plano o proprietário deve avaliar?
+options:
+- id: a
+  text: Copilot Pro
+- id: b
+  text: Somente Copilot Business
+- id: c
+  text: Copilot Free
+- id: d
+  text: Copilot Enterprise
+explanation:
+  correct: O Copilot Enterprise foi desenvolvido para empresas que usam o GitHub Enterprise Cloud e inclui os recursos
+    do Business, além de recursos empresariais adicionais.
+  wrong:
+    a: O Pro foi desenvolvido para usuários individuais, não para a gestão de planos empresariais.
+    b: O Business oferece suporte à gestão de organizações, mas a necessidade descrita inclui capacidades empresariais.
+    c: O Free não atende ao requisito de capacidades empresariais.

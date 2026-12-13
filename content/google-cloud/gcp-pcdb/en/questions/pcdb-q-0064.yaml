@@ -1,0 +1,47 @@
+id: pcdb-q-0064
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team rehearses a 600 GB PostgreSQL move. CDC lag falls overnight but grows steadily during the daytime
+  write peak, and the business has a fixed 20-minute write pause.
+question: What is the strongest next planning action?
+options:
+- id: a
+  text: Rehearse under representative peak writes, investigate convergence, and revise the window only after measurements.
+- id: b
+  text: Disable destination indexes permanently so that CDC can always catch up.
+- id: c
+  text: Schedule cutover at night using the overnight lag value as the expected maximum.
+- id: d
+  text: Stop monitoring lag because the full snapshot has already loaded.
+answer:
+- a
+explanation:
+  correct: A migration must converge under representative workload. A peak-driven lag increase means the current
+    evidence does not support a safe cutover estimate.
+  wrong:
+    b: Index behavior is workload and migration specific; a permanent schema compromise is not justified by lag
+      alone.
+    c: Quiet-period lag does not show whether the target can catch up under the workload that will exist before
+      the change window.
+    d: CDC continues after the snapshot, so lag remains relevant until the cutover boundary is reached.
+sources:
+- url: https://docs.cloud.google.com/database-migration/docs/postgres/migration-types
+  title: PostgreSQL migration flow
+  checked: '2026-12-13'
+  expect:
+  - CDC phase
+  - monitor replication progress and lag
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: vaultadv-q-0035
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-3a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Two services in the `finance` namespace need different Vault policies. The first service currently authenticates
+  with the namespace default service account.
+question: What should the administrator do before binding a Vault role for the first service?
+options:
+- id: a
+  text: Bind the role to every service account in the namespace.
+- id: b
+  text: Give both services the same account and distinguish them by pod labels.
+- id: c
+  text: Create a dedicated service account and bind the role to its exact name and namespace.
+- id: d
+  text: Bind the role to the Kubernetes node identity instead of the pod.
+answer:
+- c
+explanation:
+  correct: A dedicated account and exact role bindings give Vault a workload identity boundary that can receive
+    the intended policy.
+  wrong:
+    a: A broad binding permits unrelated service accounts to authenticate against the role.
+    b: Pod labels do not change the service account identity validated by the Kubernetes auth role.
+    d: The objective is to authorize the application workload, not grant its node's identity to every pod.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth/kubernetes
+  title: Kubernetes auth method (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - bound_service_account_names
+  - bound_service_account_namespaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

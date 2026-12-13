@@ -1,0 +1,20 @@
+id: lfcs-q-0031
+exam: lfcs
+lang: ja
+scenario: Debianのアプリケーションホストで、メンテナンス中にデフォルトルートが一時的に失われます。管理者は、カーネルのルート遷移が消える前にタイムスタンプ付きで記録したいと考えています。
+question: タイムスタンプをコンパクトに表示してルートイベントを監視するのに適したコマンドはどれですか？
+options:
+- id: a
+  text: ip -ts monitor route
+- id: b
+  text: ip route flush cache
+- id: c
+  text: ip neigh show nud reachable
+- id: d
+  text: ip address replace default via 192.0.2.1
+explanation:
+  correct: '`ip monitor route`はルートの変更をリッスンし、`-ts`はイベントにコンパクトなタイムスタンプを追加します。これにより、ルートテーブルを変更せずに、変更の発生を記録できます。'
+  wrong:
+    b: これはルートイベントの購読ではありません。このコマンドは遷移を記録するのではなく、カーネルのルーティングキャッシュの状態を変更します。
+    c: これは、ある状態にある近隣エントリを表示します。ルートの更新は監視せず、イベントにタイムスタンプも付加しません。
+    d: '`ip address`はインターフェースアドレスを管理します。提示されたデフォルトルートの構文もルート管理に属し、状態を変更するもので、監視には使えません。'

@@ -1,0 +1,24 @@
+id: awsscs-q-0029
+exam: aws-security-specialty
+lang: es
+scenario: Una distribución de CloudFront tiene una ACL web de AWS WAF, pero una prueba controlada muestra que el origen de
+  Application Load Balancer público acepta solicitudes directas. Los atacantes pueden usar el nombre DNS del origen y evitar
+  la distribución.
+question: ¿Qué cambio cierra la vía de omisión identificada y conserva el diseño de inspección perimetral?
+options:
+- id: a
+  text: Aumentar el TTL de los objetos de CloudFront para que el origen reciba menos fallos de caché
+- id: b
+  text: Añadir otra regla de WAF a la distribución que coincida con el nombre DNS del origen
+- id: c
+  text: Eliminar el registro DNS del origen del DNS público, pero dejar su listener accesible
+- id: d
+  text: Restringir la accesibilidad del origen a la ruta prevista de CloudFront y a las comprobaciones de estado necesarias
+explanation:
+  correct: Restringir el acceso directo al origen impide que los clientes eviten la distribución y su ACL web asociada.
+  wrong:
+    a: Un TTL más largo puede reducir algunas solicitudes al origen, pero no detiene las conexiones directas al balanceador
+      de carga.
+    b: Una regla de distribución evalúa las solicitudes que pasan por CloudFront; no puede filtrar las solicitudes que evitan
+      la distribución.
+    c: Eliminar un registro DNS no impide que los clientes lleguen a una dirección pública de listener que conozcan o descubran.

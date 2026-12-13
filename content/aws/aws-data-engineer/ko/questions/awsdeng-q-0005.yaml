@@ -1,0 +1,20 @@
+id: awsdeng-q-0005
+exam: aws-data-engineer
+lang: ko
+scenario: S3 분석 대상에 작은 객체가 많이 도착합니다. 팀은 전송 지연이 다소 늘어도 괜찮으며 더 적은 수의 큰 파일을 원합니다.
+question: 팀은 어떤 Firehose 설정을 먼저 평가해야 합니까?
+options:
+- id: a
+  text: 버퍼 간격을 가장 짧은 값으로 줄입니다.
+- id: b
+  text: 스트림의 CloudWatch 지표를 비활성화합니다.
+- id: c
+  text: S3 대상을 AWS Glue 크롤러로 교체합니다.
+- id: d
+  text: 대상 지침에 맞춰 대상 버퍼링 힌트를 늘립니다.
+explanation:
+  correct: 버퍼링 구성은 전송 전에 데이터를 집계하는 방식을 제어하며, 지연 시간과 객체 크기 간의 절충이 가능합니다.
+  wrong:
+    a: 간격을 줄이면 일반적으로 지연 시간이 낮아지는 대신 객체 수가 늘고 크기는 작아집니다.
+    b: 지표 가시성은 객체 집계를 제어하지 않습니다.
+    c: 크롤러는 데이터를 카탈로그화하며 Firehose 전송 대상이 아닙니다.

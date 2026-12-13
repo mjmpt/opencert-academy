@@ -1,0 +1,44 @@
+id: kcsa-q-0008
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A compliance review finds a service account bound to a ClusterRole with wildcard verbs and resources.
+  The application only needs to read ConfigMaps in its own namespace.
+question: What change best aligns the binding with the documented least-privilege control?
+options:
+- id: a
+  text: Replace the wildcard with read access to all resources in every namespace.
+- id: b
+  text: Keep the ClusterRole and add a namespace label describing the application.
+- id: c
+  text: Create a namespaced Role with get and list on ConfigMaps, then bind it in that namespace.
+- id: d
+  text: Add a NetworkPolicy that denies ingress to the service account.
+answer:
+- c
+explanation:
+  correct: A namespaced Role scoped to ConfigMaps and the required read verbs narrows both the resources and the
+    scope of access.
+  wrong:
+    a: Removing wildcard syntax while granting all-resource access across namespaces does not provide least privilege.
+    b: Labels do not constrain RBAC permissions. The wildcard ClusterRole remains broad.
+    d: NetworkPolicy governs network flows and does not change API authorization.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: RBAC good practices (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Avoid providing wildcard permissions when possible
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

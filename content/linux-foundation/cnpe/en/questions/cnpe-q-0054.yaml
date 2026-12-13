@@ -1,0 +1,46 @@
+id: cnpe-q-0054
+exam: cnpe
+objective_ids:
+- cnpe-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team builds a container image in CI and wants to catch vulnerable operating system packages and application
+  libraries before publishing it. The scanner can return a nonzero status when its configured severity threshold
+  is met.
+question: Where should the team run the image scan to enforce this control?
+options:
+- id: a
+  text: Scan only the running production node after a workload starts.
+- id: b
+  text: Scan the Dockerfile text and assume the resulting image has identical contents.
+- id: c
+  text: Scan the built image before publication and make the job fail on the selected threshold.
+- id: d
+  text: Scan the image only when an incident response ticket is opened.
+answer:
+- c
+explanation:
+  correct: Scanning the built artifact before publication evaluates the package contents that will be distributed,
+    and a nonzero result can gate the pipeline.
+  wrong:
+    a: A post-start node scan is late for a release gate and may inspect a different artifact or host state.
+    b: The Dockerfile describes build steps, but it does not by itself prove the exact package inventory in the
+      produced image.
+    d: Incident-triggered scanning is reactive and allows ordinary releases to proceed without the requested check.
+sources:
+- url: https://trivy.dev/docs/latest/target/container_image/
+  title: Container Image (Trivy)
+  checked: '2026-12-13'
+  expect:
+  - Vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

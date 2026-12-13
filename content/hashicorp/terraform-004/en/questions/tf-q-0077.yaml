@@ -1,0 +1,44 @@
+---
+id: tf-q-0077
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-5d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reviewer sees a provider version and checksum in `.terraform.lock.hcl` and asks whether it pins a registry module release too.
+question: What should the maintainer explain?
+options:
+- id: a
+  text: It pins every module and provider selection identically.
+- id: b
+  text: It controls only the local module path.
+- id: c
+  text: It makes registry modules immutable after the first apply.
+- id: d
+  text: The provider lock file does not replace the module block version constraint.
+answer:
+- d
+explanation:
+  correct: The lock file primarily records provider selections and checksums; module release policy belongs in module source and constraints.
+  wrong:
+    a: The file is useful for provider dependency selections, not a blanket module lock.
+    b: Local paths do not acquire a registry release through this file.
+    c: Initialization does not make upstream releases immutable.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/sources
+  title: Module Sources
+  checked: '2026-12-12'
+  expect:
+  - Add a module block to your configuration and configure the source, version, and required inputs.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

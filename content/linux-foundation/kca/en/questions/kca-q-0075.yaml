@@ -1,0 +1,44 @@
+id: kca-q-0075
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-6.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A request is rejected by an enforced validation policy, but the team cannot find the rejected object in
+  PolicyReport.
+question: What should the administrator investigate?
+options:
+- id: a
+  text: Only a background scan result for the nonexistent object
+- id: b
+  text: Assume reports are complete history and close the incident
+- id: c
+  text: Admission Events and Kyverno metrics for the blocked request
+- id: d
+  text: Edit the report result from fail to pass
+answer:
+- c
+explanation:
+  correct: Admission Events and Kyverno metrics can provide evidence about a blocked request that has no persisted
+    object to scan.
+  wrong:
+    a: Background scans assess existing resources; they cannot report on an object that was rejected before creation.
+    b: PolicyReports are not complete admission history, so a missing entry does not resolve the incident.
+    d: Editing a report would falsify the recorded outcome and would not explain the rejection.
+sources:
+- url: https://kyverno.io/docs/guides/reports/
+  title: Policy Reports
+  checked: '2026-12-13'
+  expect:
+  - Reports represent the current state of resources in the cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

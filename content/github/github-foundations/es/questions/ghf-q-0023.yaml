@@ -1,0 +1,23 @@
+id: ghf-q-0023
+exam: github-foundations
+lang: es
+scenario: Un responsable de mantenimiento quiere que las solicitudes de incorporación de cambios que afecten a `/deploy/`
+  soliciten la revisión del equipo de plataforma.
+question: ¿Qué archivo del repositorio permite configurar ese enrutamiento?
+options:
+- id: a
+  text: CODEOWNERS
+- id: b
+  text: CONTRIBUTING.md
+- id: c
+  text: LICENSE
+- id: d
+  text: README.md
+explanation:
+  correct: CODEOWNERS asigna responsables a las rutas para que GitHub pueda solicitarles una revisión en las solicitudes
+    de incorporación de cambios correspondientes. CONTRIBUTING explica cómo contribuir, LICENSE establece las condiciones
+    de reutilización y README presenta el proyecto.
+  wrong:
+    b: CONTRIBUTING explica el proceso para contribuir; no asigna responsables de revisión a las rutas de archivos.
+    c: LICENSE establece las condiciones de reutilización y no puede solicitar una revisión al equipo de plataforma.
+    d: README presenta el proyecto, pero no dirige las solicitudes de revisión según rutas específicas.

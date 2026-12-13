@@ -1,0 +1,20 @@
+id: kcn-q-0018
+exam: kcna
+lang: ja
+scenario: required node affinity ルールに 2 つの nodeSelectorTerms があり、それぞれ異なる許容ゾーンを指定しています。
+question: スケジューラーはこれらの terms をどのように解釈しますか？
+options:
+- id: a
+  text: 両方の terms が同じ Node に一致する必要がある
+- id: b
+  text: どちらかの term が一致すればよく、各 term 内の式は組み合わせて評価される
+- id: c
+  text: 最初の term だけが評価される
+- id: d
+  text: terms は優先設定であり、Node をフィルターできない
+explanation:
+  correct: 別々の terms は代替の一致条件です。個々の term 内の式は組み合わせて評価されます。
+  wrong:
+    a: 別々の terms は代替条件なので、両方が一致する必要はありません。
+    c: required node affinity は各 term を評価し、最初の term で評価を止めることはありません。
+    d: required node affinity の terms は優先設定ではなく、必須のフィルターです。

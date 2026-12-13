@@ -1,0 +1,43 @@
+id: dbde-q-0078
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A failed task writes to a Delta table using append semantics without a deduplication key. The source permissions
+  have just been restored, and an operator is considering repairing the run.
+question: What should the operator verify before repairing the task?
+options:
+- id: a
+  text: Whether the task name is alphabetically first
+- id: b
+  text: Whether repeating the write can create duplicate records
+- id: c
+  text: Whether the job has a longer timeout
+- id: d
+  text: Whether the run started on a weekday
+answer:
+- b
+explanation:
+  correct: Append behavior can duplicate data on retry, so establish write safety before repair.
+  wrong:
+    a: Task ordering by name does not determine data safety.
+    c: Timeout does not make an unsafe repeat safe.
+    d: The day of week is unrelated to duplicate-write behavior.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/repair-job-failures
+  title: Repair Job Failures
+  checked: '2026-12-13'
+  expect:
+  - repair failed job runs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

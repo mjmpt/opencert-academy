@@ -1,0 +1,25 @@
+id: awsscs-q-0049
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa tiene cientos de buckets de proyectos y quiere que un rol de carga de trabajo lea objetos solo cuando
+  la etiqueta del proyecto del rol coincida con la etiqueta del proyecto del bucket. El equipo de seguridad controla la asignación
+  de etiquetas y supervisa sus cambios.
+question: ¿Qué enfoque de autorización cumple mejor el requisito sin crear un rol por proyecto?
+options:
+- id: a
+  text: Conceder s3:GetObject en todos los buckets a un rol compartido
+- id: b
+  text: Crear un rol de administrador independiente para cada bucket
+- id: c
+  text: Usar una condición de política que compare las etiquetas de proyecto del principal y del recurso
+- id: d
+  text: Incluir el nombre del proyecto únicamente en el nombre de la sesión del rol
+explanation:
+  correct: ABAC puede usar atributos confiables del principal y del recurso en condiciones, lo que permite escalar el acceso
+    y, a la vez, exige gobernar las etiquetas de autorización.
+  wrong:
+    a: Una concesión general de recursos ignora la propiedad del proyecto y otorga al rol compartido un acceso más amplio
+      del solicitado.
+    b: Los roles de administrador por bucket agregan privilegios excesivos y crean una proliferación innecesaria de roles.
+    d: Un nombre de sesión no es automáticamente un atributo de autorización confiable que se compare con una etiqueta del
+      recurso.

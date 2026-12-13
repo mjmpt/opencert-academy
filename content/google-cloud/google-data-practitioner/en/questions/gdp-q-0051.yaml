@@ -1,0 +1,43 @@
+id: gdp-q-0051
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A data owner wants IAM Conditions on a bucket and one consistent access system.
+question: What should be planned?
+options:
+- id: a
+  text: Disable audit logs to avoid conflicting records.
+- id: b
+  text: Keep ACLs and grant project Owner to all data users.
+- id: c
+  text: Move the bucket to a different project without reviewing permissions.
+- id: d
+  text: Enable uniform bucket-level access after checking and migrating ACL-dependent access.
+answer:
+- d
+explanation:
+  correct: Bucket IAM Conditions require uniform bucket-level access. Existing ACL-dependent access should be identified
+    and migrated before enabling it.
+  wrong:
+    a: Audit logs are not the cause of access model conflicts.
+    b: Keeping ACLs does not provide the required uniform access mode and broadens access.
+    c: Project moves do not satisfy the bucket access requirement and add risk.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access
+  title: To set IAM Conditions on a bucket, you must first enable uniform bucket-level access
+  checked: '2026-12-13'
+  expect:
+  - Uniform bucket-level access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

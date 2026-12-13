@@ -1,0 +1,45 @@
+id: ica-q-0055
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-security-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A gateway should validate JWTs from the company identity provider. Requests without a token may reach
+  public documentation, but must not reach `/admin`.
+question: Which design is correct?
+options:
+- id: a
+  text: Configure PeerAuthentication STRICT and assume it validates bearer tokens
+- id: b
+  text: Configure only RequestAuthentication because it rejects every request without a token
+- id: c
+  text: Configure a DestinationRule that matches the JWT issuer and denies /admin
+- id: d
+  text: Configure RequestAuthentication for the issuer and an AuthorizationPolicy requiring a validated principal
+    on /admin
+answer:
+- d
+explanation:
+  correct: RequestAuthentication validates supplied JWTs, while AuthorizationPolicy can require validated request
+    identity on the protected path. This preserves the public path.
+  wrong:
+    a: PeerAuthentication enforces workload mTLS, not bearer token verification.
+    b: Requests without a token are not necessarily rejected by RequestAuthentication alone.
+    c: DestinationRule does not inspect JWT issuer claims to authorize paths.
+sources:
+- url: https://istio.io/latest/docs/tasks/security/authentication/authn-policy/
+  title: Istio security documentation
+  checked: '2026-12-13'
+  expect:
+  - requestauthentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

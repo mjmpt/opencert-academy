@@ -1,0 +1,43 @@
+id: ckad-q-0049
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants a container to request one quarter of a CPU for scheduling. Which quantity expresses that
+  request?
+question: Which value should they place under requests.cpu?
+options:
+- id: a
+  text: 0.25Mi
+- id: b
+  text: 250Gi
+- id: c
+  text: 250m
+- id: d
+  text: '25'
+answer:
+- c
+explanation:
+  correct: Kubernetes CPU quantity 250m represents 250 millicores, or one quarter of a CPU.
+  wrong:
+    a: Mi is a memory quantity suffix, not a CPU fraction.
+    d: A bare 25 means 25 CPUs, not 250 millicores.
+    b: Gi is a memory quantity suffix and far larger than the requested CPU amount.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  title: Resource Management for Pods and Containers
+  checked: '2026-12-12'
+  expect:
+  - CPU units
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

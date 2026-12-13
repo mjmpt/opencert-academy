@@ -1,0 +1,43 @@
+id: lpidev-q-0045
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A release manager needs a deployment reference that continues to identify exactly the same image content
+  after another team updates a human-readable tag.
+question: Which reference should the deployment record retain?
+options:
+- id: a
+  text: The image manifest digest returned by the registry.
+- id: b
+  text: The `latest` tag from the default registry.
+- id: c
+  text: The short repository name without a registry or tag.
+- id: d
+  text: The Dockerfile filename and its modification time.
+answer:
+- a
+explanation:
+  correct: A digest is content-addressed and identifies the image manifest independently of a movable tag.
+  wrong:
+    b: A tag such as latest can be moved to another image by registry operations.
+    c: An unqualified repository reference does not identify an exact image version.
+    d: A Dockerfile timestamp does not identify the resulting image or its resolved inputs.
+sources:
+- url: https://docs.docker.com/build/building/best-practices/
+  title: Reproducible builds (Docker Docs)
+  checked: '2026-12-13'
+  expect:
+  - Image tags are mutable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

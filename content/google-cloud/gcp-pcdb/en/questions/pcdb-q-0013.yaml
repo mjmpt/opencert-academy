@@ -1,0 +1,45 @@
+id: pcdb-q-0013
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Cloud SQL operations team wants to avoid planned maintenance during a monthly settlement run while still
+  receiving security updates in a later scheduled window.
+question: Which configuration best supports this scheduling requirement?
+options:
+- id: a
+  text: Disable maintenance permanently and rely on the current database version.
+- id: b
+  text: Put the instance in a different zone before each maintenance event.
+- id: c
+  text: Set an appropriate maintenance window and a bounded deny period for settlement.
+- id: d
+  text: Turn off automated backups so maintenance can be postponed.
+answer:
+- c
+explanation:
+  correct: A maintenance window schedules expected work, while a bounded deny period can avoid a critical business
+    interval subject to service constraints.
+  wrong:
+    a: Cloud SQL maintenance delivers updates, and settings do not provide a permanent exemption from time-sensitive
+      work.
+    b: Moving zones is a separate operation that can cause downtime and does not schedule maintenance.
+    d: Backup settings do not control the maintenance schedule and disabling backups weakens recovery.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/maintenance
+  title: Maintenance updates on Cloud SQL instances
+  checked: '2026-12-13'
+  expect:
+  - The day of the week and the hour
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

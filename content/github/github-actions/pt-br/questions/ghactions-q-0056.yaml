@@ -1,0 +1,24 @@
+id: ghactions-q-0056
+exam: github-actions
+lang: pt-br
+scenario: Um administrador desativa um fluxo de trabalho após descobrir que ele enviou atualizações duplicadas do inventário.
+  Uma execução começou dois minutos antes de o administrador alterar o estado do fluxo de trabalho.
+question: O que o administrador deve fazer em relação a essa execução?
+options:
+- id: a
+  text: Presumir que desativar o fluxo de trabalho encerra a execução imediatamente
+- id: b
+  text: Excluir o arquivo do fluxo de trabalho para cancelar o trabalho em execução
+- id: c
+  text: Inspecionar a execução e cancelá-la separadamente se o trabalho restante não for seguro
+- id: d
+  text: Reativar o fluxo de trabalho para que o GitHub possa interromper a execução existente
+explanation:
+  correct: A desativação bloqueia novos acionamentos, mas não cancela execuções já em andamento. Portanto, inspecione e gerencie
+    a execução separadamente.
+  wrong:
+    a: O comportamento de desativação documentado mantém as execuções existentes em andamento, a menos que um operador tome
+      uma ação separada.
+    b: Remover o código-fonte não é o controle para cancelar a execução e pode prejudicar a recuperação da definição do fluxo
+      de trabalho.
+    d: A reativação permite novos acionamentos. Ela não é a forma de um operador interromper uma execução ativa.

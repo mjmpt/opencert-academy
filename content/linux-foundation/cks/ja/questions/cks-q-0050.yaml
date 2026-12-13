@@ -1,0 +1,20 @@
+id: cks-q-0050
+exam: cks
+lang: ja
+scenario: あるチームがCilium WireGuardを有効にし、別々のノード上のPod間のリクエストがトンネルを使用することを確認しました。セキュリティ要件は、同じノードに配置された2つのPodも対象としています。
+question: オペレーターはどのように判断すべきですか？
+options:
+- id: a
+  text: ローカルトラフィックがトンネルに入るまでNetworkPolicyの数を増やす。
+- id: b
+  text: WireGuardのピア数に、同じノード上の両方のPodが含まれていることを確認する。
+- id: c
+  text: 同じノード上の経路はWireGuardの対象外として扱い、この経路も保護する必要がある場合は追加の対策を選択する。
+- id: d
+  text: ローカルパケットの暗号化を強制するため、ServiceをNodePortとして公開する。
+explanation:
+  correct: Ciliumのドキュメントによると、WireGuardは送信元ノード上のPod宛てのパケットを暗号化しません。この経路も保護する必要がある場合は、別の制御が必要です。
+  wrong:
+    a: NetworkPolicyは通信をフィルタリングします。ローカルパケットをWireGuard暗号化に通すものではありません。
+    b: WireGuardのピアはノード間の関係を表すもので、個々のPodを表すものではありません。ピア数を確認しても、同じノード上の暗号化は証明できません。
+    d: NodePortはサービスの公開方法を変えますが、ローカルトラフィックの暗号化を保証しません。

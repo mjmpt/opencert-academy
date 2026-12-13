@@ -1,0 +1,43 @@
+id: ckad-q-0021
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Helm reports a successful upgrade, but users still receive errors.
+question: Which next step best checks whether the package change converged in Kubernetes?
+options:
+- id: a
+  text: Run helm repo update repeatedly until the Service changes
+- id: b
+  text: Delete the namespace so Helm can recreate all package resources
+- id: c
+  text: Inspect release status, then check the relevant workload rollout and application endpoint
+- id: d
+  text: Run helm install with a second release name to force replacement
+answer:
+- c
+explanation:
+  correct: 'Helm release status and Kubernetes rollout or application checks answer separate questions: package
+    operation state and runtime health.'
+  wrong:
+    a: Repository metadata does not establish workload readiness.
+    b: Deleting a namespace is destructive and unrelated to verifying convergence.
+    d: A second release can create duplicate resources and does not diagnose the existing release.
+sources:
+- url: https://helm.sh/docs/intro/using_helm/
+  title: Using Helm
+  checked: '2026-12-12'
+  expect:
+  - This guide assumes you are familiar with charts, repositories, and releases
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,25 @@
+id: az700-q-0045
+exam: az-700
+lang: de
+scenario: Ein Softwareanbieter betreibt seinen Dienst hinter einem Azure Load Balancer. Kunden in getrennten virtuellen
+  Netzwerken sollen privat eine Verbindung herstellen können, ohne VNet-Peering zu verwenden.
+question: Was sollte der Anbieter veröffentlichen?
+options:
+- id: a
+  text: Eine Dienstendpunktrichtlinie in jedem Kundensubnetz
+- id: b
+  text: Ein öffentliches IP-Präfix, das mit den Kundenadministratoren geteilt wird
+- id: c
+  text: Einen Private Link-Dienst, der dem Standard Load Balancer des Anbieters zugeordnet ist
+- id: d
+  text: Eine VPN-Gatewayverbindung vom VNet des Anbieters zu jedem Kunden-VNet
+explanation:
+  correct: Ein Private Link-Dienst stellt einen Anbieterdienst hinter einem Standard Load Balancer für private Endpunkte
+    von Verbrauchern bereit.
+  wrong:
+    a: Dienstendpunktrichtlinien steuern den Zugriff auf unterstützte Dienste und veröffentlichen die Anbieteranwendung
+      nicht privat.
+    b: Ein öffentliches IP-Präfix weist öffentliche Adressen zu und stellt keine private Verbindung für Verbraucher
+      her.
+    d: VPN-Verbindungen pro Kunde schaffen umfassende Netzwerkverbindungen und entsprechen nicht dem Muster eines
+      Private Link-Diensts.

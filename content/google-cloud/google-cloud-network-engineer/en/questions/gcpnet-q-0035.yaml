@@ -1,0 +1,43 @@
+id: gcpnet-q-0035
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release note changes, but clients still receive the older response before its cache lifetime ends. The
+  object path is known and correct at the origin.
+question: What is the narrowest cache action?
+options:
+- id: a
+  text: Invalidate every path on the site after each edit.
+- id: b
+  text: Disable health checks on the origin backend.
+- id: c
+  text: Change DNS to a new resolver.
+- id: d
+  text: Invalidate the specific changed object path and monitor origin request load.
+answer:
+- d
+explanation:
+  correct: A targeted invalidation can remove the stale cached response without flushing unrelated content.
+  wrong:
+    a: A broad invalidation needlessly affects other objects and can cause a large origin request surge.
+    b: Health checks determine backend eligibility and do not purge cached objects.
+    c: DNS resolver changes do not clear cached HTTP content at the CDN.
+sources:
+- url: https://cloud.google.com/cdn/docs/overview
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - cache invalidation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

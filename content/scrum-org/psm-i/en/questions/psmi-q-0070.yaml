@@ -1,0 +1,43 @@
+id: psmi-q-0070
+exam: psm-i
+objective_ids:
+- psmi-products-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Three recent Sprints completed similar amounts of work. A fourth Sprint has major on-call coverage.
+question: How should the past data be used?
+options:
+- id: a
+  text: Multiply the average by four and make it a fixed release commitment.
+- id: b
+  text: Use it as context, then account for changed capacity and explain the uncertainty.
+- id: c
+  text: Discard all historical information because forecasts are never useful.
+- id: d
+  text: Ask stakeholders to select the number of items for the Sprint.
+answer:
+- b
+explanation:
+  correct: Past delivery offers context, but on-call coverage changes capacity, so the forecast should reflect that
+    uncertainty.
+  wrong:
+    a: A fixed commitment derived from a simple average ignores the changed capacity and uncertainty.
+    c: Historical information can inform a forecast even though it cannot guarantee future delivery.
+    d: The Developers select the Sprint Backlog based on the Sprint Goal; stakeholders do not choose its item count.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

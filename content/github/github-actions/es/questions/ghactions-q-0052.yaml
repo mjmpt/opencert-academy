@@ -1,0 +1,25 @@
+id: ghactions-q-0052
+exam: github-actions
+lang: es
+scenario: Un repositorio de plataforma contiene un flujo de trabajo con varios trabajos. Otro repositorio necesita
+  ejecutar ese flujo de trabajo como parte de su propia ejecución de publicación y pasar un destino de implementación.
+question: ¿Qué debe declarar el flujo de trabajo llamado para admitir este uso?
+options:
+- id: a
+  text: Una declaración de acción compuesta bajo runs usando composite
+- id: b
+  text: El evento workflow_call bajo on, con una entrada declarada si es necesario
+- id: c
+  text: Un archivo de metadatos de flujo de trabajo inicial junto al llamador
+- id: d
+  text: Un evento workflow_dispatch con el destino como entrada manual
+explanation:
+  correct: Un flujo de trabajo reutilizable debe declarar workflow_call. Sus entradas pueden definir los valores
+    que un llamador pasa al flujo de trabajo llamado.
+  wrong:
+    a: Los metadatos de una acción compuesta empaquetan pasos y se invocan dentro de un paso de trabajo, no como
+      un flujo de trabajo completo llamado.
+    c: Los metadatos de plantilla describen una opción que se presenta durante la configuración del flujo de trabajo;
+      no definen una interfaz de llamada en tiempo de ejecución.
+    d: workflow_dispatch permite el inicio manual y no hace que otro flujo de trabajo pueda llamar a un flujo de
+      trabajo.

@@ -1,0 +1,47 @@
+id: awsscs-q-0060
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application team requests deletion of a customer managed KMS key after removing its current database.
+  The key also encrypts snapshots retained for a seven-year recovery obligation.
+question: What is the safest decision before scheduling key deletion?
+options:
+- id: a
+  text: Keep the key available until the retained snapshots are migrated or their recovery obligation ends, and
+    verify a recovery path.
+- id: b
+  text: Change the key alias and then schedule deletion because aliases preserve old ciphertext.
+- id: c
+  text: Revoke the application's role and schedule deletion because snapshots do not use KMS after creation.
+- id: d
+  text: Delete the key because the database instance is no longer present.
+answer:
+- a
+explanation:
+  correct: Snapshots remain encrypted data that may need the key for restore. Deletion can make that data unrecoverable,
+    so dependencies and recovery requirements must be resolved first.
+  wrong:
+    b: An alias is a name that points to a key; changing it does not replace the key material protecting existing
+      ciphertext.
+    c: Revoking application access does not eliminate the snapshot's cryptographic dependency, and snapshots may
+      still require the key during restore.
+    d: Removing the live database does not remove dependencies in retained snapshots.
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html
+  title: Delete an AWS KMS key
+  checked: '2026-12-13'
+  expect:
+  - data becomes unrecoverable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

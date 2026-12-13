@@ -16,8 +16,8 @@ func verbs(s string) string { return strings.Join(verbRe.FindAllString(s, -1), "
 // same order per string, so a translation cannot break a format call.
 func TestCatalogsComplete(t *testing.T) {
 	en := catalogs["en"]
-	if len(Supported) != 16 {
-		t.Errorf("Supported has %d languages, the launch set has 16", len(Supported))
+	if len(Supported) != 17 {
+		t.Errorf("Supported has %d languages, the launch set has 17", len(Supported))
 	}
 	for _, l := range Supported {
 		c := catalogs[l]
@@ -85,6 +85,8 @@ func TestDetect(t *testing.T) {
 		{"", "ko-KR", "", "ko"},
 		{"", "id-ID", "", "id"},
 		{"", "it-IT", "", "it"},
+		{"", "pl-PL", "", "pl"},
+		{"", "pl", "", "pl"},
 		{"", "nl-NL", "MX", "es"}, // unsupported tag, country decides
 		{"", "hi-IN,en;q=0.8", "", "hi"},
 		{"", "en-IN", "IN", "en"},
@@ -111,6 +113,7 @@ func TestDetect(t *testing.T) {
 		{"", "", "DE", "de"},
 		{"", "", "ID", "id"},
 		{"", "", "IT", "it"},
+		{"", "", "PL", "pl"},
 		{"", "", "AR", "es"}, // AR is Argentina
 		{"ur", "en-US", "US", "ur"},
 		{"zh-hans", "", "", "zh-hans"},
@@ -136,7 +139,7 @@ func TestLangMeta(t *testing.T) {
 	cases := map[string][2]string{ // code: html lang, dir
 		"en": {"en", "ltr"}, "pt-br": {"pt-BR", "ltr"}, "zh-hans": {"zh-Hans", "ltr"},
 		"zh-hant": {"zh-Hant", "ltr"}, "ja": {"ja", "ltr"}, "ko": {"ko", "ltr"},
-		"de": {"de", "ltr"}, "id": {"id", "ltr"}, "it": {"it", "ltr"},
+		"de": {"de", "ltr"}, "id": {"id", "ltr"}, "it": {"it", "ltr"}, "pl": {"pl", "ltr"},
 		"ar": {"ar", "rtl"}, "ur": {"ur", "rtl"}, "hi": {"hi", "ltr"}, "ru": {"ru", "ltr"},
 	}
 	for code, want := range cases {
@@ -151,6 +154,24 @@ func TestLangMeta(t *testing.T) {
 		if Name(l) == l || Short(l) == "" {
 			t.Errorf("%s: no native name or short label", l)
 		}
+	}
+}
+
+func TestPolishLanguageRegistration(t *testing.T) {
+	if got, want := len(Supported), 17; got != want {
+		t.Fatalf("Supported has %d languages, want %d", got, want)
+	}
+	if Supported[6] != "pl" {
+		t.Fatalf("Polish should immediately follow Italian, got %q at index 6", Supported[6])
+	}
+	if !IsSupported("pl") || Name("pl") != "Polski" || Short("pl") != "PL" {
+		t.Fatal("Polish UI language metadata is not registered")
+	}
+	if !Has("pl", "home.title") || T("pl", "home.title") == T("en", "home.title") {
+		t.Fatal("Polish UI strings are missing or falling back to English")
+	}
+	if T("pl", "no.such.key") != "no.such.key" {
+		t.Fatal("missing Polish key should use the existing key fallback")
 	}
 }
 

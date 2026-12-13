@@ -1,0 +1,44 @@
+id: cba-q-0039
+exam: cba
+objective_ids:
+- cba-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company models a payment service, its public API, and the business system that groups several related
+  components. Search results need to show these as related records without merging their meanings.
+question: Which modeling choice best preserves the distinctions between these records?
+options:
+- id: a
+  text: Put the API definition, team roster, and all components in one Component entity.
+- id: b
+  text: Represent every record as a Resource because each exists in production.
+- id: c
+  text: Model the service as a Component, the interface as an API, and the grouping as a System, then link them
+    with references.
+- id: d
+  text: Use annotations as substitutes for entity kinds and entity references.
+answer:
+- c
+explanation:
+  correct: Distinct entity kinds express different roles, while references connect related records.
+  wrong:
+    a: Combining unrelated records weakens identity and makes each entity difficult to maintain.
+    b: A Resource has a different modeling purpose and is not a generic replacement for components, APIs, and systems.
+    d: Annotations carry metadata often consumed by integrations; they do not replace entity kinds or references.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/descriptor-format/
+  title: Descriptor Format of Catalog Entities
+  checked: '2026-12-13'
+  expect:
+  - The perhaps most central kind of entity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

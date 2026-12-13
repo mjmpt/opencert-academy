@@ -1,0 +1,21 @@
+id: ghactions-q-0010
+exam: github-actions
+lang: pt-br
+scenario: Uma etapa Bash calcula `RELEASE_CHANNEL=stable`. A etapa seguinte no mesmo job precisa lê-lo.
+question: Qual ação a primeira etapa deve realizar?
+options:
+- id: a
+  text: Atribua o valor somente a uma variável do shell na primeira etapa.
+- id: b
+  text: Acrescente `RELEASE_CHANNEL=stable` ao arquivo indicado por `GITHUB_ENV`.
+- id: c
+  text: Grave-o em `GITHUB_OUTPUT` sem atribuir um ID à etapa e, em seguida, use `$RELEASE_CHANNEL` em qualquer
+    job.
+- id: d
+  text: Adicione-o manualmente ao perfil da máquina do runner.
+explanation:
+  correct: Gravar a entrada em `GITHUB_ENV` a torna disponível para as etapas seguintes desse job.
+  wrong:
+    a: Uma variável do shell em uma etapa é local àquele processo. A etapa seguinte inicia um novo shell.
+    c: GITHUB_OUTPUT define uma saída da etapa. Ele não define uma variável do shell para outros jobs.
+    d: Alterar manualmente um perfil do runner é desnecessário e não é um método de comunicação no escopo do workflow.

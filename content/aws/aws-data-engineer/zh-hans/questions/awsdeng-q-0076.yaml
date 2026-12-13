@@ -1,0 +1,20 @@
+id: awsdeng-q-0076
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 一个分析项目需要查询共享数据湖表，但不得看到其直接标识符列。查询服务角色已获准运行查询。
+question: 工程师应为该表配置哪种数据治理控制？
+options:
+- id: a
+  text: 为标识符列配置 Glue 爬网程序分类器
+- id: b
+  text: 为该表配置 CloudTrail 数据事件选择器
+- id: c
+  text: 为标识符模式配置 Macie 允许列表
+- id: d
+  text: 在 Lake Formation 中授予列级权限，并排除标识符列
+explanation:
+  correct: Lake Formation 支持精细权限，包括对受治理数据进行列级访问控制。
+  wrong:
+    a: 爬网程序分类器有助于推断数据结构，但不会强制执行列权限。
+    b: CloudTrail 选择器决定记录哪些活动，而不决定角色可以查询表中的哪些列。
+    c: Macie 允许列表会更改发现匹配规则，但不会授权或拒绝查询访问。

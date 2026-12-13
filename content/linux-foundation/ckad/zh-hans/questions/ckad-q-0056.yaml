@@ -1,0 +1,20 @@
+id: ckad-q-0056
+exam: ckad
+lang: zh-hans
+scenario: 运维人员看到 Secret 数据值以等号结尾，便认为它已加密。
+question: 这个看起来像 base64 的 Secret 值能说明它受到何种保护？
+options:
+- id: a
+  text: 该值受 base64 保护，因为 Kubernetes 无法对其解码
+- id: b
+  text: 只有挂载为卷的 Secret 值才需要 RBAC 保护
+- id: c
+  text: Base64 是一种编码；应保护读取权限，并酌情配置静态加密
+- id: d
+  text: Secret 类型会自动使用唯一密钥加密每个值
+explanation:
+  correct: Secret 数据以 base64 形式表示，这种表示可逆。RBAC 和集群加密设置仍然很重要。
+  wrong:
+    a: Base64 很容易解码，不提供机密性保护。
+    b: 无论 Pod 以何种方式使用 Secret，API 读取者都可能访问其数据。
+    d: Secret 类型本身不会加密存储的值。

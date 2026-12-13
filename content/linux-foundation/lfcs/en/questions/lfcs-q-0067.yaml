@@ -1,0 +1,45 @@
+id: lfcs-q-0067
+exam: lfcs
+objective_ids:
+- lfcs-storage-7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A database host shows billions of completed reads in /sys/block/vda/stat after months of operation. The
+  service is currently idle, and the administrator wants to determine present read activity.
+question: Which observation provides the most useful rate for the current period?
+options:
+- id: a
+  text: Divide the lifetime read count by the server's configured disk capacity.
+- id: b
+  text: Compare the read count with the number of mounted filesystems.
+- id: c
+  text: Compare read counters from two timestamped snapshots over a known interval.
+- id: d
+  text: Treat the current read counter as reads completed per second.
+answer:
+- c
+explanation:
+  correct: The kernel counters are cumulative, so a delta over elapsed time gives the period's completed-read rate,
+    provided the counter did not reset.
+  wrong:
+    a: Capacity is not elapsed time and cannot convert a cumulative count into an I/O rate.
+    b: The count of mounts has no relationship to how many read requests completed during this interval.
+    d: A lifetime counter does not represent a per-second value without a baseline and timestamp.
+sources:
+- url: https://docs.kernel.org/admin-guide/iostats.html
+  title: I/O statistics fields (Linux kernel)
+  checked: '2026-12-13'
+  expect:
+  - All fields are cumulative
+  - monotonic counters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

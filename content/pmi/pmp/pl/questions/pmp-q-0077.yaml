@@ -1,0 +1,15 @@
+id: pmp-q-0077
+exam: pmp
+lang: pl
+scenario: "Zintegrowany plan powstał przez zszycie osobnych planów zespołów. Zależności między zespołami są sprzeczne, a wartość biznesowa jest deklarowana, lecz nigdy nie została sprawdzona."
+question: "Które dwa działania naprawią tę sytuację? (Wybierz dwa.)"
+options:
+  - { id: a, text: "Oszacować nakład pracy i wymagania dotyczące zasobów dla poszczególnych komponentów w odniesieniu do skonsolidowanego harmonogramu" }
+  - { id: b, text: "Opublikować osobno plan każdego zespołu, aby zachować jego autonomię" }
+  - { id: c, text: "Usunąć skonsolidowany plan i pozwolić zespołom samodzielnie koordynować działania" }
+  - { id: d, text: "Ocenić skonsolidowane plany pod kątem zależności, luk i utrzymującej się wartości biznesowej" }
+explanation:
+  correct: "Zintegrowane planowanie polega na skonsolidowanej ocenie zależności, luk i wartości, popartej szacunkami nakładu pracy i zasobów. Osobna publikacja planów i samodzielna koordynacja odtwarzają problem planów jedynie zszytych ze sobą."
+  wrong:
+    b: "Osobne plany zachowują dokładnie te sprzeczności, które wykryto."
+    c: "Samodzielna koordynacja bez integracji powtarza wcześniejsze niepowodzenie."

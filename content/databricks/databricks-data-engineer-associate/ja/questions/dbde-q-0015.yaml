@@ -1,0 +1,20 @@
+id: dbde-q-0015
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: スキーマが指定されていますが、作成者はデフォルトでaddNewColumnsの動作になると想定しています。
+question: レビュー担当者は何を修正すべきですか？
+options:
+- id: a
+  text: 指定されたスキーマでは、既存のすべての型が常に自動的に拡張される。
+- id: b
+  text: スキーマ進化はチェックポイントの保存場所だけで制御される。
+- id: c
+  text: 指定されたスキーマのデフォルトはnoneであり、指定されたスキーマではaddNewColumnsは使用できない。
+- id: d
+  text: スキーマを指定すると、Auto LoaderはJSONを処理できない。
+explanation:
+  correct: スキーマが指定されている場合、デフォルトの進化モードはnoneです。指定されたスキーマではaddNewColumnsを使用できませんが、スキーマヒントで推論をガイドできます。
+  wrong:
+    a: addNewColumnsを使用しても、既存の型は自動的に拡張されません。
+    b: チェックポイントの状態は進捗を追跡しますが、スキーマ進化は別途設定します。
+    d: JSONはサポートされています。スキーマの指定によって、この形式が禁止されることはありません。

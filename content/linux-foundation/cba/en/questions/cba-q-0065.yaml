@@ -1,0 +1,45 @@
+id: cba-q-0065
+objective_ids:
+- cba-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A catalog plugin exposes a documented backend extension point for entity providers. The team needs to
+  add a provider while keeping the upstream plugin package unchanged.
+question: Which approach matches the backend system model?
+options:
+- id: a
+  text: Patch the installed catalog plugin files and preserve the patch manually.
+- id: b
+  text: Replace the shared logging service to register the provider.
+- id: c
+  text: Create a frontend extension and register it in the browser navigation.
+- id: d
+  text: Create a backend module that uses the extension point and deploy it with the catalog plugin.
+answer:
+- d
+explanation:
+  correct: Backend modules use a plugin’s extension points and must be deployed with the plugin they extend in the
+    same backend instance.
+  wrong:
+    a: Patching installed implementation files bypasses the documented extension surface and complicates upgrades.
+    b: A logging service is unrelated to the catalog provider extension point.
+    c: A frontend extension handles browser features, not a backend entity provider.
+sources:
+- url: https://backstage.io/docs/backend-system/architecture/index/
+  title: Backend System Architecture (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Plugins provide the actual features
+  - There can be no direct communication between plugins through code
+exam: cba
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

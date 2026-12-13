@@ -1,0 +1,45 @@
+id: otca-q-0019
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A checkout backend sends a request to an inventory service. In the collected data, the inventory server
+  span has trace ID T and parent span ID B, but span B is absent from the query result.
+question: What is the most accurate interpretation of the inventory span?
+options:
+- id: a
+  text: Its trace identity is invalid unless the parent arrives first.
+- id: b
+  text: It is necessarily a root span because no parent record was returned.
+- id: c
+  text: It belongs to a different trace because its parent span is missing.
+- id: d
+  text: It may be part of an incomplete trace, with its referenced parent not currently available.
+answer:
+- d
+explanation:
+  correct: The trace ID and parent span ID retain the known relationship. Sampling, loss, filtering, or query scope
+    can make the parent record unavailable.
+  wrong:
+    a: Spans can be received out of order, and a trace consumer can assemble relationships as records become available.
+    b: A root has no parent. An absent parent record does not change the span's recorded parent ID.
+    c: Trace membership is indicated by the trace ID. A missing parent does not establish a different trace.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/trace/data-model/
+  title: Traces Data Model (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - A distributed trace describes the path of a logical operation
+  - A Span represents one operation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

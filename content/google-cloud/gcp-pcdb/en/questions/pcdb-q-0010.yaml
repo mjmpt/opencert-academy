@@ -1,0 +1,45 @@
+id: pcdb-q-0010
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Cloud SQL cross-region read replica is current enough to promote, but asynchronous replication may leave
+  some recent primary writes absent. The business owner accepts limited data loss to meet the recovery time target.
+question: Which measure should the incident lead use to discuss the possible missing writes?
+options:
+- id: a
+  text: Recovery time objective, because it measures how much data may be lost.
+- id: b
+  text: Maintenance window, because it determines the replica's write delay.
+- id: c
+  text: Recovery point objective, because it describes the acceptable data-loss interval.
+- id: d
+  text: Availability target, because it proves all transactions reached both regions.
+answer:
+- c
+explanation:
+  correct: RPO is the recovery point objective and expresses the amount of recent data the business can tolerate
+    losing. Replica lag informs the actual exposure.
+  wrong:
+    a: RTO measures the time to restore service, not the amount of data that may be missing.
+    b: A maintenance window schedules planned maintenance. It does not define replication freshness.
+    d: An availability target concerns service availability and does not prove asynchronous replication has zero
+      lag.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/intro-to-cloud-sql-disaster-recovery
+  title: About disaster recovery in Cloud SQL
+  checked: '2026-12-13'
+  expect:
+  - cross-region read replica RPO is likely non-zero
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

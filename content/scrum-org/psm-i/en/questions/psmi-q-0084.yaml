@@ -1,0 +1,45 @@
+id: psmi-q-0084
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Product Owner delegates writing backlog descriptions to an analyst. A stakeholder asks who remains answerable
+  for clear items and ordering.
+question: What is the best response?
+options:
+- id: a
+  text: The Developers become accountable because they size selected items.
+- id: b
+  text: The analyst becomes accountable once the writing is delegated.
+- id: c
+  text: The Product Owner remains accountable even when backlog work is delegated.
+- id: d
+  text: The stakeholder group shares accountability by consensus.
+answer:
+- c
+explanation:
+  correct: The Product Owner remains accountable for effective Product Backlog management, including clear items
+    and ordering, even when work is delegated.
+  wrong:
+    a: Developers size work, but that does not make them accountable for Product Backlog clarity or ordering.
+    b: Delegating item writing does not transfer the Product Owner’s accountability.
+    d: Stakeholders may provide input, but accountability remains with the Product Owner.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Product Owner may do the above work or may delegate
+  - Regardless, the Product Owner remains accountable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

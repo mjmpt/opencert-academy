@@ -1,0 +1,44 @@
+id: kcsa-q-0097
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release manager must ensure the checkout Deployment runs the same image
+  bytes that passed review, even if a registry tag is later moved.
+question: Which image reference best identifies the approved content?
+options:
+- id: a
+  text: registry.example.org/checkout
+- id: b
+  text: registry.example.org/checkout@sha256:approved_digest
+- id: c
+  text: registry.example.org/checkout:latest
+- id: d
+  text: registry.example.org/checkout:stable
+answer:
+- b
+explanation:
+  correct: A digest identifies image content and does not change when a tag is reassigned.
+  wrong:
+    d: A stable tag is still a registry-managed name that can be moved.
+    c: The latest tag is also mutable and does not bind the workload to approved bytes.
+    a: Omitting a tag selects default tag behavior and does not name the reviewed
+      digest.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  checked: '2026-12-13'
+  expect:
+  - imagePullPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

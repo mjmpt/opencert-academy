@@ -1,0 +1,45 @@
+id: kcsa-q-0109
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A managed Kubernetes cluster uses a private CA for its API endpoint. A newly provisioned administrator
+  workstation rejects the endpoint certificate, while an existing workstation connects successfully.
+question: What should the administrator add to the new workstation's trusted Kubernetes client configuration?
+options:
+- id: a
+  text: A service account token copied from a Pod in the cluster.
+- id: b
+  text: The API server private key so the workstation can reproduce its certificate.
+- id: c
+  text: A RoleBinding granting the workstation permission to trust the endpoint.
+- id: d
+  text: The private CA certificate used to verify the API server's certificate chain.
+answer:
+- d
+explanation:
+  correct: A client needs the private CA certificate as a trust anchor to validate a server certificate signed by
+    that CA.
+  wrong:
+    a: A service account token is an authentication credential and does not provide the CA trust needed to verify
+      the server.
+    b: The API server private key is secret server material and must not be copied to clients.
+    c: A RoleBinding authorizes API actions after authentication; it does not establish TLS trust.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Transport security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

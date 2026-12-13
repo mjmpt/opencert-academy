@@ -1,0 +1,20 @@
+id: awsdop-q-0059
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某组织的 AWS Backup 作业均成功完成，但从未测试过恢复的资源能否启动。
+question: 哪种流程能定期提供恢复可行性的证据，并记录恢复所需时间？
+options:
+- id: a
+  text: 提高备份频率，并根据作业完成情况推断恢复时长
+- id: b
+  text: 对备份库运行 Route 53 运行状况检查
+- id: c
+  text: 将备份计划复制到恢复区域，但不恢复资源
+- id: d
+  text: 为所选资源和恢复点创建 AWS Backup 恢复测试计划
+explanation:
+  correct: AWS Backup 恢复测试计划会定期从恢复点恢复所选资源，并记录测试结果，包括恢复时长。
+  wrong:
+    a: 更频繁地备份无法证明恢复的资源能够启动，也无法得知恢复时长。
+    b: Route 53 运行状况检查无法恢复资源，也无法验证恢复点是否可用。
+    c: 将计划复制到另一个区域，并不能测试任何资源是否可以恢复并启动。

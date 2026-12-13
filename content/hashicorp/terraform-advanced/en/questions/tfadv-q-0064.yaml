@@ -1,0 +1,45 @@
+id: tfadv-q-0064
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-5c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer committed an AWS provider block with a static access key. The repository is visible to several
+  teams, and the next run will happen on a managed runner.
+question: What change best reduces credential exposure while preserving provider authentication?
+options:
+- id: a
+  text: Move the key to a Terraform variable marked sensitive and keep its value in the repository.
+- id: b
+  text: Put the key in a local value and rely on Terraform to encrypt configuration files.
+- id: c
+  text: Supply credentials through a provider-supported runner identity or external credential source.
+- id: d
+  text: Pass the key as a command-line provider argument during every plan.
+answer:
+- c
+explanation:
+  correct: Provider-supported external credential sources keep long-lived secrets out of version-controlled configuration.
+    The exact mechanism depends on the provider and runner.
+  wrong:
+    a: Sensitive marking affects display behavior and does not make a committed secret safe.
+    b: Local values remain part of configuration and are not an authentication vault.
+    d: Command-line arguments can be exposed through process or job records and still distribute a static key.
+sources:
+- url: https://developer.hashicorp.com/terraform/tutorials/configuration-language/configure-providers
+  title: Configure Terraform providers
+  checked: '2026-12-13'
+  expect:
+  - We do not recommend setting your provider's credentials as parameters in your provider configuration
+  - Environment variables (recommended for local development)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

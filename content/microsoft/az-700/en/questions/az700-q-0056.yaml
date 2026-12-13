@@ -1,0 +1,45 @@
+id: az700-q-0056
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team associates an Azure Firewall policy with a secured Virtual WAN hub, but branch internet traffic
+  still exits locally.
+question: What should the engineer verify first?
+options:
+- id: a
+  text: The firewall policy has a network rule for every public destination
+- id: b
+  text: The hub security and routing configuration sends internet traffic through Azure Firewall
+- id: c
+  text: The workload subnet is renamed AzureFirewallSubnet
+- id: d
+  text: The WAF policy is set to prevention
+answer:
+- b
+explanation:
+  correct: A policy association does not itself prove the intended traffic is routed through the firewall. Verify
+    secured hub routing configuration.
+  wrong:
+    a: The missing behavior described is traffic steering, not a blanket rule for all public destinations.
+    c: AzureFirewallSubnet is a VNet firewall deployment subnet, not a fix for Virtual WAN branch routing.
+    d: WAF controls HTTP application traffic and does not steer Virtual WAN branch internet traffic.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall-manager/secure-cloud-network
+  title: 'Tutorial: Secure your virtual hub using Azure Firewall Manager (Microsoft Learn)'
+  checked: '2026-12-13'
+  expect:
+  - Using Azure Firewall Manager, you can create secured virtual hubs
+  - Traffic routing to the firewall is automated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

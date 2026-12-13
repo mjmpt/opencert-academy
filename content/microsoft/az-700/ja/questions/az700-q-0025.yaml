@@ -1,0 +1,20 @@
+id: az700-q-0025
+exam: az-700
+lang: ja
+scenario: ある病院は、地政学的境界を越えて Azure にアクセスする必要があり、Microsoft のネットワークを介して 2 つのオンプレミス データセンターを接続します。
+question: 設計者が評価すべき回線層と機能はどれですか。
+options:
+- id: a
+  text: Standard 層と FastPath
+- id: b
+  text: Local 層とプライベート ピアリング
+- id: c
+  text: Premium 層と Global Reach
+- id: d
+  text: ExpressRoute Direct と Microsoft ピアリング
+explanation:
+  correct: Premium は地政学的境界を越えて回線の到達範囲を拡張します。Global Reach は、ExpressRoute 回線を介してオンプレミス拠点間のトラフィックを交換する機能です。
+  wrong:
+    a: Standard では地政学的境界を越えて到達範囲を拡張できず、FastPath も 2 つの顧客拠点を接続しません。
+    b: Local は近隣リージョン間の接続を想定しており、地理的な境界を越える到達範囲は提供しません。
+    d: ExpressRoute Direct は物理ハンドオフの方式です。Microsoft ピアリングは、この設計ではなく、サポート対象のパブリック サービス向けです。

@@ -1,0 +1,45 @@
+id: gcd-q-0031
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A CI provider outside Google Cloud needs permission to deploy one application. Its current service account
+  key is long-lived and grants project-wide editor access.
+question: Which design most directly reduces credential exposure and access scope?
+options:
+- id: a
+  text: Create another service account key with the same role and store it in a different CI variable.
+- id: b
+  text: Use Workload Identity Federation with conditions for the approved CI job and narrowly scoped resource permissions.
+- id: c
+  text: Allow every identity from the CI provider to impersonate a shared project administrator.
+- id: d
+  text: Put a one-hour token in the source repository and rotate it each month.
+answer:
+- b
+explanation:
+  correct: Workload Identity Federation avoids distributing a long-lived key, while attribute conditions and narrow
+    IAM permissions restrict which job can deploy and what it can access.
+  wrong:
+    a: A second long-lived key with project-wide Editor access preserves both the exposure risk and excessive permissions.
+    c: Allowing all provider identities to impersonate an administrator grants far broader access than one approved
+      job needs.
+    d: A token committed to source remains exposed and persists much longer than a short-lived federated credential.
+sources:
+- url: https://docs.cloud.google.com/iam/docs/workload-identity-federation
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - instead of service account keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: lfcs-q-0064
+exam: lfcs
+lang: de
+scenario: Eine Arbeitsstation muss /srv/docs nur dann einhängen, wenn ein Benutzer das Verzeichnis öffnet. Eine
+  passende .mount-Unit definiert bereits das Remote-Dateisystem.
+question: Welche Unit sollte der Administrator starten, damit der Zugriff das Einhängen auslöst?
+options:
+- id: a
+  text: local-fs.target starten, das die passende Netzwerkeinhänge-Unit erstellt.
+- id: b
+  text: srv-docs.mount starten, das wartet, bis auf den Pfad zugegriffen wird.
+- id: c
+  text: remote-fs.target starten, das einzelne Pfade überwacht.
+- id: d
+  text: srv-docs.automount starten, das den Einhängepfad überwacht.
+explanation:
+  correct: Die Automount-Unit überwacht den Pfad und aktiviert die passende Mount-Unit, wenn auf diesen Pfad zugegriffen
+    wird.
+  wrong:
+    a: local-fs.target betrifft die Reihenfolge lokaler Dateisysteme und richtet diesen Auslöser für einen Netzwerkpfad
+      nicht ein.
+    b: Das Starten der Mount-Unit aktiviert das Dateisystem direkt, statt den Auslöser für das bedarfsgesteuerte
+      Einhängen einzurichten.
+    c: remote-fs.target ist ein Target für die Reihenfolge entfernter Dateisysteme und kein pfadspezifischer Automount-Überwacher.

@@ -1,0 +1,24 @@
+id: awsscs-q-0023
+exam: aws-security-specialty
+lang: es
+scenario: GuardDuty informa de una clave de acceso de IAM que comienza con ASIA en una sesión de API no autorizada.
+  CloudTrail identifica al emisor de la sesión como un rol de IAM.
+question: ¿Qué respuesta aborda mejor las credenciales de rol emitidas actualmente?
+options:
+- id: a
+  text: Elimine el rol de IAM porque no se pueden investigar las credenciales temporales.
+- id: b
+  text: Revoque las sesiones activas del rol implicado e investigue el emisor de la sesión y su actividad.
+- id: c
+  text: Agregue el valor ASIA a la lista de claves de acceso de un usuario de IAM y desactívelo allí.
+- id: d
+  text: Cambie el nombre visible del rol para que las credenciales anteriores ya no coincidan con él.
+explanation:
+  correct: Las credenciales con el prefijo ASIA son credenciales temporales de STS. El rol y el emisor de la sesión
+    proporcionan la vía de investigación, y revocar las sesiones activas del rol puede denegar sesiones anteriores.
+  wrong:
+    a: Eliminar el rol es innecesariamente destructivo y elimina un registro de identidad útil. El equipo puede
+      investigar la sesión y contenerla directamente.
+    c: Las credenciales temporales de rol no se administran como una clave de acceso de larga duración de un usuario
+      de IAM, por lo que esa acción de la consola no revoca la sesión.
+    d: Cambiar el nombre de un rol no invalida las credenciales ya emitidas ni aborda la actividad de API no autorizada.

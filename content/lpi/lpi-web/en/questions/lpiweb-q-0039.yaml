@@ -1,0 +1,46 @@
+id: lpiweb-q-0039
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A three-column support dashboard works on a desktop but develops a horizontal scrollbar when viewed on
+  a narrow phone. The team wants cards to stack when three readable columns no longer fit.
+question: Which approach most directly adapts the column count to the available viewport width?
+options:
+- id: a
+  text: 'Add overflow: hidden to the body at every viewport width.'
+- id: b
+  text: Use a media query at a content-tested breakpoint to set one grid column.
+- id: c
+  text: Position every card absolutely at fixed pixel coordinates.
+- id: d
+  text: Set a fixed height on each card so its width is reduced automatically.
+answer:
+- b
+explanation:
+  correct: A media query can apply a one-column grid rule when the viewport becomes too narrow for the three-column
+    layout. The breakpoint should be checked against the actual content.
+  wrong:
+    a: Hiding overflow conceals the symptom and may make cards inaccessible without changing the layout.
+    c: Absolute positioning removes cards from normal flow and fixed coordinates do not adapt naturally to available
+      width.
+    d: A fixed height does not control the grid's column widths or respond to the viewport.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using
+  title: Using media queries (MDN)
+  checked: '2026-12-13'
+  expect:
+  - media query
+  - viewport
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

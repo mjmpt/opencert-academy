@@ -1,0 +1,25 @@
+id: ghactions-q-0122
+exam: github-actions
+lang: es
+scenario: Un trabajo de compilación crea un archivo firmado y un informe de pruebas. Un trabajo posterior de revisión
+  del lanzamiento debe descargar esos mismos archivos exactos una vez que termine el trabajo de compilación.
+question: ¿Qué función de GitHub Actions satisface este requisito de transferencia y conservación?
+options:
+- id: a
+  text: Artefactos del flujo de trabajo cargados por el trabajo de compilación y descargados por el trabajo de revisión.
+- id: b
+  text: Una caché de dependencias cuya clave se basa solo en el nombre de la rama.
+- id: c
+  text: Una variable del repositorio que contiene el archivo como una cadena.
+- id: d
+  text: El espacio de trabajo del ejecutor, porque los trabajos dependientes comparten un sistema de archivos.
+explanation:
+  correct: Los artefactos conservan los archivos generados por un trabajo y pueden transferirlos a otro trabajo
+    del flujo de trabajo.
+  wrong:
+    b: Las cachés reutilizan archivos entre ejecuciones cuando corresponde. No son un registro duradero de la salida
+      específica generada por esta ejecución de compilación.
+    c: Las variables del repositorio contienen valores de configuración, no son un medio de transporte adecuado
+      para archivos binarios y reportes.
+    d: Los trabajos no comparten automáticamente el sistema de archivos de sus ejecutores. Una dependencia ordena
+      los trabajos, pero no transfiere los archivos generados.

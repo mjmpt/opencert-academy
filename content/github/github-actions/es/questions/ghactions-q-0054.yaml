@@ -1,0 +1,25 @@
+id: ghactions-q-0054
+exam: github-actions
+lang: es
+scenario: Un equipo repite los mismos pasos de instalación y configuración de herramientas en varios trabajos. Cada
+  trabajo debe conservar el control de su propio ejecutor y de las dependencias del trabajo, mientras que la configuración
+  compartida permanece empaquetada.
+question: ¿Qué componente se ajusta mejor a este diseño?
+options:
+- id: a
+  text: Una plantilla de flujo de trabajo de la organización que se copia en el repositorio de cada trabajo
+- id: b
+  text: Una acción compuesta invocada como paso en cada trabajo
+- id: c
+  text: Un flujo de trabajo reutilizable que administra todas las definiciones de trabajos del llamador
+- id: d
+  text: Un evento workflow_dispatch que repite la configuración en tiempo de ejecución
+explanation:
+  correct: Una acción compuesta agrupa pasos del flujo de trabajo y se invoca como un solo paso, mientras cada trabajo
+    llamador conserva su ejecutor y estructura circundante.
+  wrong:
+    a: Una plantilla de flujo de trabajo ayuda a crear un archivo de flujo de trabajo y no empaqueta pasos para
+      que los trabajos existentes los invoquen.
+    c: Un flujo de trabajo reutilizable es adecuado para trabajos compartidos, pero no conserva la estructura de
+      trabajos controlada por el llamador que se describe aquí.
+    d: workflow_dispatch controla cómo se inicia un flujo de trabajo; no empaqueta pasos de configuración reutilizables.

@@ -1,0 +1,20 @@
+id: awsdop-q-0004
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 工具账户中的管道调用生产账户的部署操作。尝试代入部署角色时，该操作因 AccessDenied 而失败。平台运维人员正在检查信任配置。
+question: 应首先检查哪组配置？
+options:
+- id: a
+  text: 管道角色代入目标角色的权限，以及目标角色的信任策略
+- id: b
+  text: 目标账户存储桶的生命周期规则和源分支名称
+- id: c
+  text: CodeBuild 软件构件路径和部署运行状况警报
+- id: d
+  text: 生产角色的控制台密码和管道类型
+explanation:
+  correct: 角色代入需要调用方具备相应权限，并且目标角色的信任关系允许该调用方代入。
+  wrong:
+    b: 存储桶生命周期和分支选择不会授权 STS 角色代入。
+    c: 软件构件路径和运行状况警报可能影响后续阶段，但不会授予角色代入权限。
+    d: IAM 角色不需要控制台密码，管道类型也不会建立信任关系。

@@ -1,0 +1,20 @@
+id: az700-q-0053
+exam: az-700
+lang: zh-hans
+scenario: API 层每周都会横向扩展，导致专用 IP 地址发生变化。NSG 规则应继续仅允许 Web 层接口通过 TCP 8443 访问 API 接口。
+question: 管理员应使用什么？
+options:
+- id: a
+  text: 在 NSG 规则中引用源和目标应用程序安全组。
+- id: b
+  text: 将 Internet 服务标记用作源，并且只限制端口。
+- id: c
+  text: 将 API 虚拟机放入公共负载均衡器后端池。
+- id: d
+  text: 为每台 API 虚拟机创建单独的 NSG。
+explanation:
+  correct: ASG 允许 NSG 规则按应用程序角色引用网络接口，从而减少对不断变化的显式地址的依赖。
+  wrong:
+    b: Internet 源的范围大于 Web 层，违反了题目所述限制。
+    c: 表达层与层之间的 NSG 策略不需要公共负载均衡器。
+    d: 为每台虚拟机配置 NSG 无法解决成员变动问题，还会增加策略管理的复杂度。

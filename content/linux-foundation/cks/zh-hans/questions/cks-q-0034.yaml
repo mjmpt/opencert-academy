@@ -1,0 +1,20 @@
+id: cks-q-0034
+exam: cks
+lang: zh-hans
+scenario: 某团队添加了一个仅控制出站流量的 NetworkPolicy，选择命名空间中的每个 Pod。该策略将 policyTypes 列为 Egress，且没有出站规则。CNI 支持 Kubernetes NetworkPolicy。
+question: 对于被选中的 Pod，团队应预期会有怎样的出站行为？
+options:
+- id: a
+  text: 只有到其他命名空间的连接会被拒绝，而互联网访问仍然开放。
+- id: b
+  text: 新的出站连接会被拒绝，包括 DNS，除非另有规则允许。
+- id: c
+  text: 该策略会更改入站访问，但所有出站连接保持不变。
+- id: d
+  text: 在创建匹配的入站策略之前，出站连接均可通过。
+explanation:
+  correct: 出站隔离只允许匹配适用出站规则的流量。没有出站条目时，不允许连接到任何新的出站目标；DNS 需要单独放行。
+  wrong:
+    a: 应用出站隔离后，NetworkPolicy 默认不会保留互联网访问。
+    c: policyTypes 明确规定该策略适用于出站流量，而非入站流量。
+    d: 入站和出站隔离的方向彼此独立。

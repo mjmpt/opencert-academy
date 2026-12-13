@@ -1,0 +1,46 @@
+id: tfadv-q-0065
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-5c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An HCP Terraform workspace successfully starts runs but an AWS provider cannot find credentials. The organization
+  has configured an AWS role trust relationship for workload identity.
+question: Which workspace setting is necessary for HCP Terraform to request dynamic AWS provider credentials?
+options:
+- id: a
+  text: Set TFC_AWS_PROVIDER_AUTH to true and configure the required run role variables.
+- id: b
+  text: Add the AWS role ARN as a Terraform output so the provider can discover it after apply.
+- id: c
+  text: Set TF_LOG_PROVIDER to TRACE so Terraform exchanges credentials with AWS.
+- id: d
+  text: Add static AWS keys to the provider block and mark the block sensitive.
+answer:
+- a
+explanation:
+  correct: HCP Terraform dynamic AWS authentication uses workspace or variable-set environment settings, including
+    the provider-auth switch and role details.
+  wrong:
+    b: Terraform outputs do not establish the workload identity trust or supply run credentials.
+    c: Logging collects diagnostics and does not authenticate the provider.
+    d: Sensitivity is not an authentication mechanism, and static secrets in configuration are not the intended
+      dynamic flow.
+sources:
+- url: https://developer.hashicorp.com/terraform/tutorials/cloud/dynamic-credentials
+  title: Authenticate providers with dynamic credentials
+  checked: '2026-12-13'
+  expect:
+  - TFC_AWS_PROVIDER_AUTH
+  - unique, short-lived credentials for each Terraform run
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

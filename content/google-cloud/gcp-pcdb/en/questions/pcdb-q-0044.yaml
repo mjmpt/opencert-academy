@@ -1,0 +1,49 @@
+id: pcdb-q-0044
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A billing application wrote incorrect tax categories for several minutes. Its Cloud SQL for MySQL primary
+  remains available. The incident lead needs a clean database copy from just before the first incorrect transaction
+  and wants to preserve the primary for evidence.
+question: Which recovery approach fits these requirements?
+options:
+- id: a
+  text: Restore the latest scheduled backup over the production primary and resume writes immediately.
+- id: b
+  text: Export the current primary and import that file into the same instance under its original name.
+- id: c
+  text: Promote the read replica because it does not receive committed transactions from the primary.
+- id: d
+  text: Create a new instance with PITR at a verified timestamp before the first incorrect write, then validate
+    it.
+answer:
+- d
+explanation:
+  correct: Timestamp-based PITR can recover to a point before the bad write and creates a new instance, which preserves
+    the original for investigation.
+  wrong:
+    a: A scheduled backup may be older than necessary, and restoring over the primary removes the clean separation
+      requested by the incident lead.
+    b: An export of the current primary captures the incorrect state and does not provide a precise historical recovery
+      point.
+    c: A read replica normally receives the primary's changes, including the unwanted transaction, so promotion
+      does not roll back logical corruption.
+sources:
+- url: https://cloud.google.com/sql/docs/mysql/backup-recovery/pitr
+  title: Perform point-in-time recovery
+  checked: '2026-12-13'
+  expect:
+  - A point-in-time recovery always creates a new instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

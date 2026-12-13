@@ -1,0 +1,25 @@
+id: ghf-q-0104
+exam: github-foundations
+lang: pt-br
+scenario: Uma biblioteca compartilhada fica visível para os membros da empresa, mas somente os mantenedores devem
+  poder integrar alterações.
+question: Qual organização melhor atende a esse objetivo?
+options:
+- id: a
+  text: Mantenha o repositório não descoberto e envie arquivos compactados com o código a quem os solicitar.
+- id: b
+  text: Conceda a todos os membros acesso de administração ao repositório e peça que se restrinjam por conta própria.
+- id: c
+  text: Mova o repositório para uma conta pessoal pertencente ao desenvolvedor líder.
+- id: d
+  text: Use amplo acesso de leitura e conceda acesso de escrita à equipe de mantenedores.
+explanation:
+  correct: O amplo acesso de leitura facilita a descoberta, enquanto o acesso de escrita restrito aos mantenedores
+    controla quem pode integrar alterações.
+  wrong:
+    a: Não permitir a descoberta e enviar arquivos compactados com o código impedem que os membros da empresa encontrem
+      facilmente a biblioteca e colaborem nela.
+    b: O acesso de administração ao repositório concede privilégios excessivos a todos os membros e não restringe
+      a integração de alterações aos mantenedores.
+    c: Uma conta pessoal vincula a propriedade a um único desenvolvedor e não oferece o acesso compartilhado adequado
+      em toda a empresa.

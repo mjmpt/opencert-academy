@@ -1,0 +1,42 @@
+id: dbde-q-0004
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-plat-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Analysts run short SQL queries at irregular times. The workspace supports serverless SQL for their configuration.
+question: Which resource is the most direct fit to evaluate first?
+options:
+- id: a
+  text: A long-lived all-purpose cluster reserved for one notebook.
+- id: b
+  text: A serverless SQL warehouse for the variable SQL analytics workload.
+- id: c
+  text: A classic job cluster that runs once each night.
+- id: d
+  text: A storage location with a larger Delta transaction log.
+answer:
+- b
+explanation:
+  correct: SQL warehouses serve SQL analytics, and serverless can suit variable eligible demand.
+  wrong:
+    a: An all-purpose cluster is not the direct SQL analytics resource and may remain idle.
+    c: A nightly job cluster does not serve interactive queries throughout the day.
+    d: Storage and transaction-log size are not compute resources for executing SQL.
+sources:
+- url: https://docs.databricks.com/en/compute/index.html
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - serverless compute for on-demand scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

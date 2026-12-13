@@ -1,0 +1,45 @@
+id: ghactions-q-0067
+exam: github-actions
+objective_ids:
+- gha-actions-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A composite action computes a checksum in one step and the next step must print it. The action should
+  expose the value as an explicit result.
+question: Which runner-provided mechanism should the computing step write to?
+options:
+- id: a
+  text: The GITHUB_ENV file, which configures later steps in the job
+- id: b
+  text: The GITHUB_OUTPUT file, which records an output for the step
+- id: c
+  text: The workflow log, which the next step reads as an output
+- id: d
+  text: The action metadata file, which stores runtime values
+answer:
+- b
+explanation:
+  correct: GITHUB_OUTPUT records named step outputs that can be mapped through action metadata. GitHub documents
+    environment files for outputs.
+  wrong:
+    a: GITHUB_ENV makes environment variables available to later steps, but it does not define the explicit action
+      output requested.
+    c: Logs are diagnostic text and are not an output interface for a following step.
+    d: Metadata declares the output mapping, but it is not a runtime value store.
+sources:
+- url: https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions
+  title: Workflow commands for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - GITHUB_OUTPUT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

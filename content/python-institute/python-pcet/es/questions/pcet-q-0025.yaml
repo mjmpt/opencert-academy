@@ -1,0 +1,23 @@
+id: pcet-q-0025
+exam: python-pcet
+lang: es
+scenario: Un analista de pruebas de una utilidad está preparando evidencia para un nuevo analizador de fechas de
+  medidores. El requisito establece que deben rechazarse las fechas de calendario imposibles, y el analista necesita
+  una comprobación repetible antes de la revisión de la versión.
+question: ¿Qué registro de caso de prueba ofrece la base más clara para repetir la comprobación?
+options:
+- id: a
+  text: Una nota que indique que dos desarrolladores revisaron el analizador el mes pasado.
+- id: b
+  text: Una captura de pantalla del panel de versiones del equipo con el recuento general de aprobaciones.
+- id: c
+  text: Un identificador de caso, la fecha de entrada, la acción y la excepción esperada.
+- id: d
+  text: Una prioridad de defecto copiada de un problema similar, sin detalles para reproducirlo.
+explanation:
+  correct: Una entrada concreta, una acción y un resultado observable esperado permiten que otro analista repita
+    la condición.
+  wrong:
+    a: El historial de revisiones puede aportar contexto útil, pero no define un caso de prueba ejecutable.
+    b: Un recuento resumido no explica la entrada probada ni el comportamiento esperado.
+    d: Una prioridad no describe los pasos ni el resultado necesarios para reproducir el comportamiento.

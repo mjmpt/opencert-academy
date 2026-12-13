@@ -1,0 +1,46 @@
+id: cnpa-q-0097
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team reports 900 portal visits after releasing a database template. Application teams still
+  submit manual tickets for database creation.
+question: Which additional measure best tests whether the template improved developer productivity?
+options:
+- id: a
+  text: Count how many developers opened the portal landing page.
+- id: b
+  text: Count the total number of database resources in production.
+- id: c
+  text: Measure the share of eligible database requests completed successfully without manual assistance.
+- id: d
+  text: Record how many commits the platform team made to the template repository.
+answer:
+- c
+explanation:
+  correct: Successful self-service completion measures whether users can finish the intended task without the former
+    manual handoff.
+  wrong:
+    a: A visit is activity and does not show that the user completed the database workflow.
+    b: Resource inventory says nothing about whether the template reduced effort or supported the right request.
+    d: Platform commit volume measures team activity, not the result for application developers.
+sources:
+- url: https://dora.dev/capabilities/
+  title: DORA capabilities catalog
+  checked: '2026-12-13'
+  expect:
+  - Make it easy for developers to find
+  - reuse
+  - and change code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

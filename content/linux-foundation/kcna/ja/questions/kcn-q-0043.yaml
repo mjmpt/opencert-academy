@@ -1,0 +1,20 @@
+id: kcn-q-0043
+exam: kcna
+lang: ja
+scenario: バッチ Pod は再生成可能な中間サムネイルを書き込みます。Pod の実行中はこのディレクトリをサイドカーと共有する必要がありますが、Pod の削除後まで保持する必要はありません。
+question: このライフサイクルに最も適したボリュームの種類はどれですか？
+options:
+- id: a
+  text: バッチ実行ごとに保持される PV を持つ PVC
+- id: b
+  text: ワーカーノード間で共有する hostPath ディレクトリ
+- id: c
+  text: 両方のコンテナーにマウントする emptyDir ボリューム
+- id: d
+  text: バッチ Pod 用の StatefulSet クレームテンプレート
+explanation:
+  correct: emptyDir は Pod 単位の一時ストレージであり、その Pod 内の複数のコンテナーからマウントできます。
+  wrong:
+    a: 保持される PV では永続的なライフサイクルとクリーンアップ作業が追加されますが、再生成可能なファイルには必要ありません。
+    b: hostPath は特定のノードを参照するため、ノード間でポータブルに共有できるストレージにはなりません。
+    d: StatefulSet クレームテンプレートは StatefulSet Pod 用にレプリカごとのクレームを作成します。この短期間のバッチ Pod 用ではありません。

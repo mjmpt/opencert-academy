@@ -1,0 +1,31 @@
+id: az700-q-0010
+exam: az-700
+lang: pt-br
+scenario: Uma sub-rede de carga de trabalho precisa enviar o tráfego IPv4 de 0.0.0.0/0
+  para uma NVA de inspeção. A tabela de rotas contém a rota, mas a VM ainda usa um
+  caminho diferente.
+question: Qual é a melhor primeira verificação?
+options:
+- id: a
+  text: Adicionar um endereço IP público à VM para que a tabela de rotas possa ser
+    aplicada ao tráfego da Internet.
+- id: b
+  text: Habilitar a propagação de rotas em todas as sub-redes e remover da tabela
+    a rota para a NVA.
+- id: c
+  text: Alterar o tipo de próximo salto da rota para Internet, mantendo o endereço
+    privado da NVA como próximo salto.
+- id: d
+  text: Confirmar que a tabela de rotas está associada à sub-rede da VM e, em seguida,
+    inspecionar as rotas efetivas da NIC e o caminho de encaminhamento da NVA.
+explanation:
+  correct: Uma UDR afeta o tráfego de uma sub-rede somente quando a tabela está associada
+    a essa sub-rede. As rotas efetivas mostram o resultado aplicado à interface da
+    VM; o encaminhamento da NVA é uma verificação separada.
+  wrong:
+    a: Um IP público não é necessário para que uma UDR selecione uma NVA como próximo
+      salto e não corrige a ausência de associação da sub-rede.
+    b: A propagação de rotas é uma configuração separada. Habilitá-la em todos os
+      lugares não corrige uma tabela de rotas não associada.
+    c: O tipo de próximo salto Virtual appliance é a forma apropriada de UDR ao direcionar
+      para um IP privado de NVA.

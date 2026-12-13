@@ -1,0 +1,45 @@
+id: cnpa-q-0063
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-3.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an outage, an operator changes production replicas directly in the cluster. The production overlay
+  still declares the earlier replica count, and reconciliation remains active.
+question: What is the soundest operational response after service pressure eases?
+options:
+- id: a
+  text: Confirm the intended value, update source through incident review, then verify convergence.
+- id: b
+  text: Delete the production overlay so the controller has no desired state.
+- id: c
+  text: Disable all controllers permanently to preserve the manual change.
+- id: d
+  text: Assume the repository automatically records the live replica count.
+answer:
+- a
+explanation:
+  correct: The team should decide whether the temporary change remains desired, record accepted configuration in
+    the reviewed source, and verify reconciliation.
+  wrong:
+    b: Removing the overlay discards controlled configuration and can leave the workload unmanaged.
+    c: Permanently disabling controllers removes the ongoing desired-state control loop.
+    d: A reconciler normally applies source state to live resources rather than rewriting the repository from manual
+      changes.
+sources:
+- url: https://fluxcd.io/flux/concepts/
+  title: Flux core concepts
+  checked: '2026-12-13'
+  expect:
+  - Reconciliation refers to ensuring that a given state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

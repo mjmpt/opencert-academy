@@ -1,0 +1,23 @@
+id: ghactions-q-0084
+exam: github-actions
+lang: pt-br
+scenario: Um engenheiro de segurança adiciona a lista completa de intervalos de IP do Actions hospedado a uma lista
+  de permissões de um fabricante. O fabricante pergunta se isso identifica somente os jobs desta organização.
+question: Qual é a melhor resposta?
+options:
+- id: a
+  text: Não, os intervalos são compartilhados e mudam, então use saída estática dedicada ou NAT controlado para
+    executores auto-hospedados
+- id: b
+  text: Sim, o intervalo está vinculado criptograficamente ao repositório
+- id: c
+  text: Não, mas a filtragem de IP pode substituir as permissões do ambiente
+- id: d
+  text: Sim, cada repositório recebe um intervalo separado
+explanation:
+  correct: Correto. Os intervalos compartilhados de hospedagem não fornecem uma identidade restrita da carga de
+    trabalho.
+  wrong:
+    b: Um endereço IP não atesta a identidade do repositório.
+    c: Filtros de rede não substituem a autorização de grupo, ambiente ou token.
+    d: A lista publicada não é dividida por repositório.

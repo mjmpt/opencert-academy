@@ -1,0 +1,20 @@
+id: lfcs-q-0080
+exam: lfcs
+lang: zh-hans
+scenario: '`reports` 账户的新 SSH 登录所获得的打开文件限制低于应用团队的预期。主机使用 PAM 进行 SSH 身份验证。'
+question: 哪种配置机制旨在为适用的登录会话设置资源限制？
+options:
+- id: a
+  text: '`pam_limits` 中的一条规则，位于 `/etc/security/limits.conf` 或 limits 配置片段文件中。'
+- id: b
+  text: 用户 shell 配置文件中的 `df` 命令。
+- id: c
+  text: 应用程序数据目录的 `du` 摘要。
+- id: d
+  text: 在单独的管理员终端中运行一次 `prlimit` 命令。
+explanation:
+  correct: 当身份验证堆栈调用 PAM limits 模块时，该模块会将配置的资源限制应用于会话。其规则可以位于主文件或配置片段文件中。
+  wrong:
+    b: 无论在哪里调用，`df` 都用于测量文件系统空间，无法设置进程文件描述符上限。
+    c: '`du` 用于估算文件空间消耗。它不会配置登录策略或继承的限制。'
+    d: 在另一个终端中运行的一次性命令只会影响该命令或指定进程。它不会为未来的 SSH 会话定义策略。

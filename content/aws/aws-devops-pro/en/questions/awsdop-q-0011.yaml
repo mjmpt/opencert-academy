@@ -1,0 +1,44 @@
+id: awsdop-q-0011
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A test script pipes its output through a formatter, and a failed assertion still allows deployment.
+question: Which change should the team make first?
+options:
+- id: a
+  text: Configure the required test command so its failure exit status reaches the build action, then verify a failing
+    test blocks promotion.
+- id: b
+  text: Increase the CodeBuild timeout so the formatter has more time.
+- id: c
+  text: Move the test report to an S3 bucket and leave the command unchanged.
+- id: d
+  text: Add a second deployment action that retries after the first deployment.
+answer:
+- a
+explanation:
+  correct: Pipeline health depends on the command result. The team must preserve a nonzero test status and verify
+    that the failed build prevents promotion.
+  wrong:
+    b: A longer timeout does not correct a masked failure status.
+    c: A report destination preserves evidence but does not make a successful exit code fail the action.
+    d: Retrying deployment can increase impact while leaving the faulty gate intact.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - measuring application health based on application exit codes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

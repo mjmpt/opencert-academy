@@ -1,0 +1,44 @@
+id: ghactions-q-0045
+exam: github-actions
+objective_ids:
+- gha-consume-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pull request run from commit `abc123` failed only on macOS with runtime 22. A fix was committed later
+  as `def456`, but the release manager wants to repeat the failed job from the original run for comparison.
+question: What will a failed-job rerun test?
+options:
+- id: a
+  text: The latest commit on the default branch, regardless of the run event.
+- id: b
+  text: The original run's workflow and commit context for that matrix job.
+- id: c
+  text: Every matrix combination using the changed workflow file.
+- id: d
+  text: Only the step that failed, with all earlier setup omitted.
+answer:
+- b
+explanation:
+  correct: Rerunning the selected job repeats work from the existing workflow run and does not update its tested
+    commit to a later change.
+  wrong:
+    a: The branch's current head is not substituted into an older run's execution context.
+    c: A failed-job rerun targets failed work, not every matrix expansion or a newer workflow definition.
+    d: The job rerun executes the job again; it is not limited to resuming at the failed step.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs
+  title: Re-running workflows and jobs
+  checked: '2026-12-13'
+  expect:
+  - "Re-runs use the privileges of the actor who initially triggered the workflow"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

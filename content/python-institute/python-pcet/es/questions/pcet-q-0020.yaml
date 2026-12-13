@@ -1,0 +1,24 @@
+id: pcet-q-0020
+exam: python-pcet
+lang: es
+scenario: Un servicio de importación de bibliotecas supera pruebas acotadas, pero una versión reciente asignó el campo de
+  la base de datos member_status a una clave JSON distinta de la que acepta el adaptador de notificaciones. El equipo puede
+  ejecutar ambos componentes con una base de datos temporal y un receptor local.
+question: ¿Qué comprobación adicional se dirige de forma más directa a este fallo?
+options:
+- id: a
+  text: Añadir otra prueba unitaria únicamente para el auxiliar de formato de cadenas.
+- id: b
+  text: Aumentar el número de pruebas de navegador para páginas de cuentas no relacionadas.
+- id: c
+  text: Revisar la cobertura de sentencias del modelo de base de datos sin ejercitar el adaptador.
+- id: d
+  text: Añadir una prueba de integración que importe un registro e inspeccione la carga útil del receptor.
+explanation:
+  correct: El defecto está en el límite entre componentes reales. Una comprobación de integración puede verificar que el campo
+    llegue a la carga útil del receptor.
+  wrong:
+    a: Una prueba del auxiliar puede verificar el formato local, pero no ejercita la asignación entre la base de datos y el
+      adaptador, donde se produjo la discrepancia.
+    b: Más pruebas de páginas no relacionadas no aportan evidencia sobre este contrato de importación.
+    c: Ejecutar las sentencias del modelo no demuestra que el adaptador reciba la clave o el valor esperados.

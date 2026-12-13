@@ -1,0 +1,45 @@
+id: ica-q-0049
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-security-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The finance API in namespace ledger must accept calls only from the report service account. Other callers
+  must be rejected, including callers using a different HTTP path.
+question: Which control should the operator configure?
+options:
+- id: a
+  text: An ALLOW AuthorizationPolicy selecting the API and matching the report principal and allowed operation
+- id: b
+  text: A PeerAuthentication policy in PERMISSIVE mode, which filters callers by service account
+- id: c
+  text: A RequestAuthentication policy with no JWT rules, which permits one workload identity
+- id: d
+  text: A DestinationRule with a TLS mode, which denies requests from other service accounts
+answer:
+- a
+explanation:
+  correct: An ALLOW policy can match source principal and operation on the selected workload. With applicable allow
+    rules, unmatched requests are denied.
+  wrong:
+    b: PERMISSIVE controls whether inbound connections use mTLS. It does not choose authorized callers.
+    c: RequestAuthentication validates JWTs, not workload principals by itself, and an empty rule does not provide
+      this allowlist.
+    d: DestinationRule configures client side traffic behavior such as TLS, not request authorization.
+sources:
+- url: https://istio.io/latest/docs/reference/config/security/authorization-policy/
+  title: Istio security documentation
+  checked: '2026-12-13'
+  expect:
+  - authorizationpolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

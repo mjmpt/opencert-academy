@@ -1,0 +1,28 @@
+id: ghactions-q-0036
+exam: github-actions
+lang: es
+scenario: Un trabajo de despliegue en producción usa una credencial que solo debería estar disponible después de
+  que un revisor autorizado apruebe el despliegue. El repositorio tiene configurado un entorno de producción con
+  revisores obligatorios.
+question: ¿Qué cambio en el flujo de trabajo coloca la aprobación como requisito previo para el trabajo que usa
+  la credencial?
+options:
+- id: a
+  text: 'Añada una referencia `environment: production` al trabajo que realiza el despliegue y usa el secreto del
+    entorno.'
+- id: b
+  text: Cambie el nombre del trabajo a `production` y mantenga la credencial en los secretos del repositorio.
+- id: c
+  text: Añada un resumen de Markdown que indique que un revisor debería aprobar antes del despliegue.
+- id: d
+  text: Añada una dependencia `needs` en el trabajo de pruebas y almacene la credencial en una salida de paso.
+explanation:
+  correct: Un trabajo que hace referencia al entorno configurado debe cumplir sus reglas de protección antes de
+    ejecutarse o acceder a los secretos de ese entorno.
+  wrong:
+    b: El nombre de un trabajo es solo descriptivo. No asocia el trabajo con la protección del entorno ni limita
+      el alcance de los secretos del repositorio.
+    c: Un resumen informa a los lectores, pero no bloquea la ejecución ni controla el acceso a las credenciales
+      de despliegue.
+    d: needs establece el orden de los trabajos, pero no crea un requisito de aprobación. Los secretos no deben
+      pasarse mediante salidas de pasos o trabajos.

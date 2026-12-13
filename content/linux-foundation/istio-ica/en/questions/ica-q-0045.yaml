@@ -1,0 +1,45 @@
+id: ica-q-0045
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-7
+type: single
+origin: ai-draft
+lang: en
+difficulty_target: easy
+scenario: A retail team wants synthetic checkout calls to experience a two-second delay while other requests remain
+  normal. The test client can send a dedicated header.
+question: Where should the engineer configure the delay and request match?
+options:
+- id: a
+  text: In an HTTP route of a VirtualService with a header match and delay fault.
+- id: b
+  text: In a DestinationRule subset that changes the inventory connection pool.
+- id: c
+  text: In a PeerAuthentication resource that delays workload handshakes.
+- id: d
+  text: In a ServiceEntry that marks the checkout host as external.
+answer:
+- a
+explanation:
+  correct: A VirtualService HTTP route combines request matching with HTTP fault behavior. A dedicated header can
+    scope the exercise, while the delay is configured under the route fault action.
+  wrong:
+    b: DestinationRule configures policies for routed destinations and subsets, not the HTTP request match and fault
+      action described here.
+    c: PeerAuthentication controls workload mTLS behavior. It does not inject application response delay.
+    d: ServiceEntry adds or configures service registry entries. It does not provide this HTTP route delay.
+sources:
+- url: https://istio.io/v1.26/docs/tasks/traffic-management/fault-injection/
+  title: Fault Injection (Istio v1.26)
+  checked: '2026-12-13'
+  expect:
+  - delay
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,50 @@
+id: az700-q-0039
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Unternehmen hostet mehrere HTTPS-Websites auf einem Application Gateway-Frontend.
+  Jede Website hat einen eigenen Hostnamen und ein eigenes Zertifikat. `/api/*` einer
+  Website muss an einen separaten Pool geleitet werden.
+question: Welche zwei Konfigurationsentscheidungen unterstützen diesen Entwurf? Wählen
+  Sie zwei aus.
+options:
+- id: a
+  text: Einen einzelnen einfachen Listener verwenden und davon ausgehen, dass er das
+    hostnamenspezifische Zertifikat auswählt.
+- id: b
+  text: Hostbasierte Listener mit Zertifikaten verwenden, die die zugehörigen Namen
+    abdecken.
+- id: c
+  text: Für `/api/*` auf dem betreffenden Listener eine pfadbasierte Regel verwenden.
+- id: d
+  text: Eine Load Balancer-Regel verwenden, um den HTTPS-URL-Pfad zu untersuchen.
+answer:
+- b
+- c
+explanation:
+  correct: Hostbasierte Listener unterscheiden die Websitenamen und verwenden passende
+    Zertifikate. Eine Pfadzuordnung kann `/api/*` an ein eigenes Backend leiten.
+  wrong:
+    a: Ein einfacher Listener bietet nicht die erforderliche hostnamenspezifische
+      Auswahl der Website und Zuordnung des Zertifikats.
+    d: Azure Load Balancer arbeitet auf Layer 4 und untersucht keine HTTPS-URL-Pfade.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/how-application-gateway-works
+  title: How an application gateway works (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - accepts incoming traffic on one or more listeners
+  - route requests to different backend pools based on the URL path
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

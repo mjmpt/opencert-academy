@@ -1,0 +1,44 @@
+id: gcd-q-0035
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An audit requires operators to prove which source revision and build parameters produced a deployed container.
+  It does not ask whether a security review approved that container.
+question: Which evidence is designed to answer the audit question?
+options:
+- id: a
+  text: A Binary Authorization policy listing permitted deployment environments.
+- id: b
+  text: A Cloud Monitoring SLO tracking successful release requests.
+- id: c
+  text: Cloud Build provenance containing artifact digest and build input information.
+- id: d
+  text: A vulnerability occurrence report for the container packages.
+answer:
+- c
+explanation:
+  correct: Build provenance provides verifiable build details, including artifact digests and input source information.
+  wrong:
+    a: A deployment policy describes enforcement rules, not the source and build details for a particular output.
+    b: An SLO measures service performance, not artifact origin.
+    d: A scan report identifies package findings, not the full build inputs.
+sources:
+- url: https://docs.cloud.google.com/build/docs/securing-builds/generate-validate-build-provenance
+  title: Generate and validate build provenance
+  checked: '2026-12-13'
+  expect:
+  - Build provenance is a collection of verifiable data about a build
+  - input source locations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

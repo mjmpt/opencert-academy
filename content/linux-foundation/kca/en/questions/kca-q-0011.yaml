@@ -1,0 +1,43 @@
+id: kca-q-0011
+exam: kca
+objective_ids:
+- kca-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release directory contains several Kyverno policy files. The team wants to publish them together as
+  one registry artifact and has already authenticated its CI identity to the registry.
+question: Which command form is documented for pushing the current directory to an OCI image reference?
+options:
+- id: a
+  text: kyverno oci push . -i registry.example.org/team/baseline:reviewed
+- id: b
+  text: kyverno oci pull . -i registry.example.org/team/baseline:reviewed
+- id: c
+  text: kyverno apply . -i registry.example.org/team/baseline:reviewed
+- id: d
+  text: kubectl apply -f registry.example.org/team/baseline:reviewed
+answer:
+- a
+explanation:
+  correct: The oci push command accepts a directory and an image reference supplied with -i.
+  wrong:
+    b: Pull retrieves an existing image into a directory. It does not publish the local files.
+    c: Apply is not the OCI push subcommand and does not use this publishing form.
+    d: kubectl apply reads Kubernetes manifests and does not push an OCI artifact.
+sources:
+- url: https://main.kyverno.io/docs/kyverno-cli/reference/kyverno_oci_push/
+  title: kyverno oci push (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - kyverno oci push . -i <imgref>
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

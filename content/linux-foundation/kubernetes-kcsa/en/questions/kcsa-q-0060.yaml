@@ -1,0 +1,44 @@
+id: kcsa-q-0060
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization uses LDAP for workforce identity. Its kubectl client must exchange user credentials for
+  a short-lived token, and the API server must validate that token through the organization's identity service.
+question: Which design provides the required client and server authentication components?
+options:
+- id: a
+  text: Put LDAP passwords in the Pod Security Admission namespace labels.
+- id: b
+  text: Configure a client-go exec credential plugin and a compatible webhook token authenticator.
+- id: c
+  text: Install an exec plugin on the workstation and rely on it to authorize API requests.
+- id: d
+  text: Create a ServiceAccount for every engineer and store its token in each kubeconfig.
+answer:
+- b
+explanation:
+  correct: An exec credential plugin can implement the client-side exchange, while a webhook token authenticator
+    lets the API server validate the returned token and identity.
+  wrong:
+    a: Pod Security Admission labels select Pod policy and are not an authentication mechanism.
+    c: The plugin supplies credentials but does not decide authorization or configure a server-side authenticator.
+    d: ServiceAccounts represent workloads and do not implement the stated human LDAP federation design.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+  title: Authenticating
+  checked: '2026-12-13'
+  expect:
+  - objects which represent normal user accounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,21 @@
+id: ghactions-q-0081
+exam: github-actions
+lang: pt-br
+scenario: Um job solicita os rótulos self-hosted, linux, arm64 e release. Um executor ocioso tem os rótulos self-hosted, linux,
+  x64 e release.
+question: O que o administrador deve investigar primeiro?
+options:
+- id: a
+  text: A incompatibilidade do rótulo de arquitetura
+- id: b
+  text: Se o grupo de executores tem mais jobs simultâneos habilitados
+- id: c
+  text: Se o token do fluxo de trabalho tem permissão de gravação no repositório
+- id: d
+  text: Se um intervalo de IP estático foi configurado
+explanation:
+  correct: Correto. O executor x64 não pode atender ao rótulo arm64 solicitado.
+  wrong:
+    b: A simultaneidade pode ser relevante quando a capacidade se esgota, mas este executor não é elegível.
+    c: As permissões do token afetam o acesso à API após o agendamento.
+    d: A configuração de IP estático afeta a saída de rede, não o agendamento.

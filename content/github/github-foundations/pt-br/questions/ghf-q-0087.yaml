@@ -1,0 +1,24 @@
+id: ghf-q-0087
+exam: github-foundations
+lang: pt-br
+scenario: Um repositório tem um conjunto de regras ativo da organização que exige commits assinados e uma regra
+  de proteção de branch que exige duas aprovações. O conjunto de regras também exige uma verificação de status,
+  e ambos os controles se aplicam ao branch padrão.
+question: Como um mantenedor deve determinar quais requisitos se aplicam antes de fazer o merge?
+options:
+- id: a
+  text: Aplicar apenas o conjunto de regras da organização porque seu escopo é mais amplo
+- id: b
+  text: Aplicar apenas a proteção de branch porque ela tem como alvo o branch exato
+- id: c
+  text: Revisar todas as regras aplicáveis em conjunto e atender a todas elas
+- id: d
+  text: Escolher o requisito que foi editado mais recentemente
+explanation:
+  correct: Conjuntos de regras podem ser combinados com a proteção de branch, e os requisitos aplicáveis são agregados.
+    Versões conflitantes da mesma regra são resolvidas pela versão mais restritiva.
+  wrong:
+    a: Um escopo mais amplo não cancela uma regra de proteção de branch do repositório que também se aplica.
+    b: O direcionamento exato não torna a proteção de branch o único controle aplicável.
+    d: A combinação de conjuntos de regras não estabelece uma prioridade geral baseada na última edição que remova
+      outras regras aplicáveis.

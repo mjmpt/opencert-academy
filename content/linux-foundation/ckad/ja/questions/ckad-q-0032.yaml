@@ -1,0 +1,21 @@
+id: ckad-q-0032
+exam: ckad
+lang: ja
+scenario: 複数コンテナ Pod で、メモリアラートの原因として `worker` コンテナが疑われています。オペレーターは、その Pod のコンテナ単位のメトリクスを確認する必要があります。
+question: Pod 内の各コンテナのメトリクスを表示するフラグを使って、`kubectl top pod catalog-6d75c7d9d4-q7w5n
+  -n shop ____` を完成させてください。
+options:
+- id: a
+  text: --containers
+- id: b
+  text: --sum
+- id: c
+  text: --no-headers
+- id: d
+  text: --use-protocol-buffers
+explanation:
+  correct: '`--containers` フラグは、Pod 内のコンテナごとのメトリクスを表示します。'
+  wrong:
+    b: '`--sum` は報告されたメトリクスを集計するため、各コンテナを個別には表示しません。'
+    c: '`--no-headers` はヘッダー行を除去しますが、メトリクスの粒度は変わりません。'
+    d: この出力エンコードオプションは、コンテナ単位のメトリクスを選択しません。

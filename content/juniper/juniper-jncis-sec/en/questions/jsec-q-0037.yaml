@@ -1,0 +1,45 @@
+id: jsec-q-0037
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An ATP Cloud host record identifies a workstation as compromised. The SOC expects the branch SRX to quarantine
+  it, but the workstation's address is absent from the firewall's infected-host category.
+question: Which configuration dependency should the network engineer check first?
+options:
+- id: a
+  text: Whether a DNS sinkhole is configured for every host in the branch.
+- id: b
+  text: Whether the SRX has an enabled infected-host profile in a firewall policy.
+- id: c
+  text: Whether the host uses TCP for all of its application traffic.
+- id: d
+  text: Whether the C&C destination feed is replaced by a custom IP list.
+answer:
+- b
+explanation:
+  correct: Juniper states that the infected-host feed is downloaded to the SRX only when the infected-host profile
+    is configured and enabled in a firewall policy.
+  wrong:
+    a: A DNS sinkhole is a different control path and is not the documented dependency for downloading the infected-host
+      feed.
+    c: TCP behavior affects block-close handling, not whether an infected-host feed is downloaded to the SRX.
+    d: Replacing a C&C destination list does not enable the infected-host profile or deliver the local-host feed.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-admin-guide/topics/task/atp-cloud-infected-host-configuring.html
+  title: Configure the SRX Series Firewall to Block Infected Hosts (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - only when the infected host profile is configured and enabled in a firewall policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

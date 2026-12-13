@@ -1,0 +1,25 @@
+id: ghf-q-0040
+exam: github-foundations
+lang: es
+scenario: El pull request de un desarrollador contiene la solución completa para el issue 42 en el mismo repositorio.
+  El revisor confirma que el PR debe cerrar el issue solo si el cambio se integra en la rama predeterminada.
+question: ¿Qué referencia debe usar el desarrollador en la descripción del PR para vincular la solución con el issue
+  42 y solicitar que se cierre al integrarse?
+options:
+- id: a
+  text: 'Related to #42, que marca el issue como completado cuando se abre el PR.'
+- id: b
+  text: 'Fixes #42, una referencia de cierre admitida.'
+- id: c
+  text: 'Subscribe #42, que bloquea el issue hasta que se complete la revisión.'
+- id: d
+  text: 'Watch #42, que asigna el issue al autor del PR.'
+explanation:
+  correct: 'Una palabra clave de cierre, como Fixes #42, vincula el pull request con el issue. GitHub cierra el
+    issue vinculado cuando el cambio se integra en la rama predeterminada.'
+  wrong:
+    a: Una referencia simple de relación conecta el contexto, pero no indica que el issue deba cerrarse al integrarse
+      el cambio.
+    c: La opción Subscribe controla las actualizaciones de la conversación y no bloquea ni cierra el issue.
+    d: La opción Watch controla las suscripciones a notificaciones y no sirve para cerrar una referencia de PR ni
+      para asignar el issue.

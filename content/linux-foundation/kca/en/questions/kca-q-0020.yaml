@@ -1,0 +1,49 @@
+id: kca-q-0020
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A monitoring change request increases Kyverno's metrics port. The Helm release is managed from reviewed
+  values, and the team wants the change to survive its next reconciliation.
+question: Which implementation gives the team the most reliable configuration record?
+options:
+- id: a
+  text: Update the supported chart value, review rendered manifests, and coordinate the Service and scrape settings.
+- id: b
+  text: Edit the running pod and record only the new port in the incident ticket.
+- id: c
+  text: Add a similarly named key to any Kyverno ConfigMap and restart all controllers.
+- id: d
+  text: Change the Service port only, because it overrides the container's metrics listener.
+answer:
+- a
+explanation:
+  correct: Reviewed Helm values preserve desired configuration. Rendering verifies the argument, while the Service
+    and scrape path must match the new listener.
+  wrong:
+    b: A direct pod edit is ephemeral and does not update the release's desired state.
+    c: A flag is not automatically a ConfigMap key. Use the chart's documented value for the installed version.
+    d: A Service cannot change the port on which the controller process listens.
+sources:
+- url: https://kyverno.io/docs/installation/installation/
+  title: Installation (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Helm is the recommended and most flexible method
+- url: https://kyverno.io/docs/installation/customization/
+  title: Configuring Kyverno (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Specifies the port to expose prometheus metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

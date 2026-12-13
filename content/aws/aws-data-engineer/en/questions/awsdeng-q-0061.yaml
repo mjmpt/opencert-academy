@@ -1,0 +1,45 @@
+id: awsdeng-q-0061
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data lake administrator was assigned after several Data Catalog databases already existed. The administrator
+  can view resources and grant permissions, but cannot query an older table.
+question: What is the most appropriate explanation and next step?
+options:
+- id: a
+  text: The administrator must wait for permissions to propagate from new databases.
+- id: b
+  text: The administrator should recreate the table so the new role owns it.
+- id: c
+  text: The administrator should attach AdministratorAccess to every analyst.
+- id: d
+  text: The administrator should explicitly grant the required data access on the existing database or table.
+answer:
+- d
+explanation:
+  correct: Becoming a data lake administrator does not automatically grant data access such as SELECT on pre-existing
+    resources. Explicitly grant the required permission.
+  wrong:
+    a: Waiting does not create the missing grant.
+    b: Recreating metadata is unnecessary and risks disrupting the data catalog.
+    c: Broad IAM administration for analysts does not implement least privilege or the specific Lake Formation data
+      grant.
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/permissions-reference.html
+  title: Lake Formation personas and IAM permissions reference
+  checked: '2026-12-13'
+  expect:
+  - don't automatically have data access permissions such as SELECT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

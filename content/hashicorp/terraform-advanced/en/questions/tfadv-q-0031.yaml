@@ -1,0 +1,45 @@
+id: tfadv-q-0031
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2f
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer marks a database password variable sensitive. A reviewer assumes the change means
+  the value cannot appear in Terraform state.
+question: Which statement should the engineer use to correct the review?
+options:
+- id: a
+  text: It encrypts the value before Terraform writes it to state.
+- id: b
+  text: It redacts the value in normal Terraform output, while state may still contain it.
+- id: c
+  text: It removes the value from all saved plan files.
+- id: d
+  text: It prevents providers from receiving the value during resource operations.
+answer:
+- b
+explanation:
+  correct: Sensitivity controls how Terraform presents values in ordinary output. State and saved plans still require
+    protection because they can contain sensitive data.
+  wrong:
+    a: The marker is not an encryption setting for state. Storage access and encryption controls are configured
+      separately.
+    c: A saved plan is a sensitive artifact and may include values needed to perform the planned operation.
+    d: Providers need configured values to perform their work. Sensitivity does not suppress delivery to a provider.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/manage-sensitive-data
+  title: Manage sensitive data in your configuration (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Terraform stores those secrets in its state and plan files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

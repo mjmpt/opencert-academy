@@ -1,0 +1,24 @@
+id: ghf-q-0081
+exam: github-foundations
+lang: es
+scenario: Una pequeña organización de investigación quiere garantizar la continuidad si la única persona propietaria
+  de la organización pierde el acceso. Los demás miembros necesitan acceso a los repositorios, pero no realizan
+  tareas de administración de la organización.
+question: ¿Qué cambio de gobernanza aborda mejor la brecha de continuidad?
+options:
+- id: a
+  text: Asignar el rol de propietario a todas las personas que contribuyen a los repositorios
+- id: b
+  text: Mantener al menos dos propietarios y limitar este rol a las personas que necesiten administrar la organización
+- id: c
+  text: Reemplazar todos los roles de repositorio por el rol de escritura
+- id: d
+  text: Usar una clave de implementación como segundo propietario de la organización
+explanation:
+  correct: GitHub recomienda limitar la cantidad de propietarios, pero mantener al menos dos para garantizar la
+    continuidad de la propiedad.
+  wrong:
+    a: La asignación generalizada del rol de propietario otorga acceso administrativo innecesario a toda la organización.
+    c: El rol de escritura es un rol de repositorio y no garantiza la continuidad de la propiedad de la organización.
+    d: Una clave de implementación proporciona acceso al repositorio para la automatización y no puede administrar
+      una organización.

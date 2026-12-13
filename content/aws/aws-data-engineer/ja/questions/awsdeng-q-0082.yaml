@@ -1,0 +1,20 @@
+id: awsdeng-q-0082
+exam: aws-data-engineer
+lang: ja
+scenario: チームで1つのワークグループを共有していますが、あるユーザーはAthenaコンソールでそれを選択できません。
+question: 最も直接的な説明は何ですか？
+options:
+- id: a
+  text: ユーザーにそのワークグループを使用する権限がない
+- id: b
+  text: S3テーブルのバキュームがまだ実行されていない
+- id: c
+  text: ワークグループはRedshiftで作成する必要がある
+- id: d
+  text: SQLステートメントの列が多すぎる
+explanation:
+  correct: ユーザーには、使用するワークグループでクエリを実行する権限が必要です。
+  wrong:
+    b: バキュームはRedshiftの操作であり、Athenaの認可には関係ありません。
+    c: AthenaのワークグループはRedshiftで作成されません。
+    d: SQLの列数では、ワークグループを選択できない理由を説明できません。

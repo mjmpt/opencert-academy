@@ -1,0 +1,20 @@
+id: ica-q-0062
+exam: istio-ica
+lang: zh-hans
+scenario: 路由更新已发送到一个工作负载代理。`istioctl proxy-status` 将该代理标记为 STALE，而对等代理为 SYNCED。
+question: 接下来哪项调查最有针对性？
+options:
+- id: a
+  text: 检查该代理与 Istiod 之间的连接，并将受影响的 Pod 与正常对等 Pod 进行比较。
+- id: b
+  text: 立即重启 Istiod，因为任何 STALE 代理都证明整个控制平面已宕机。
+- id: c
+  text: 更改路由目标端口，因为 STALE 表示 Service 没有就绪端点。
+- id: d
+  text: 忽略该状态，因为 STALE 表示 Istiod 尚未发送任何配置。
+explanation:
+  correct: STALE 表示已发送更新但未收到确认，只有一个代理受影响说明问题可能局限于连接或代理本身。
+  wrong:
+    b: 一个过期代理不足以证明 Istiod 全局故障；应先收集有针对性的证据。
+    c: 端点是否可用以及路由端口是否正确，并不能定义代理同步状态。
+    d: NOT SENT 可能表示未发送配置；STALE 则明确表示更新未获确认。

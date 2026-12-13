@@ -1,0 +1,51 @@
+id: ghadmin-q-0004
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An organization owner has configured SAML SSO and plans to require it for all members.
+question: What should the owner do before enforcing the requirement?
+options:
+- id: a
+  text: Test the connection and confirm members have authenticated and linked their accounts.
+- id: b
+  text: Delete recovery codes until the rollout is complete.
+- id: c
+  text: Enforce immediately so GitHub identifies all users who need help.
+- id: d
+  text: Replace the IdP certificate with a personal access token.
+answer:
+- a
+explanation:
+  correct: Testing the SAML connection and confirming members have authenticated and linked accounts helps prevent
+    lockouts when enforcement begins.
+  wrong:
+    b: Recovery codes help members regain access; deleting them makes SSO recovery harder and does not prepare the
+      rollout.
+    c: Enforcing before members have authenticated and linked their accounts can lock them out of organization resources.
+    d: A personal access token cannot replace the IdP’s SAML signing certificate.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/enforcing-saml-single-sign-on-for-your-organization
+  title: Enforcing SAML single sign-on for your organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Enforcement removes any members and administrators who have not authenticated via your IdP
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/enabling-and-testing-saml-single-sign-on-for-your-organization
+  title: Enabling and testing SAML single sign-on for your organization (GitHub Docs)
+  checked: 2026-12-13
+  expect:
+  - enable SAML single sign-on to add an extra layer of security to their organization
+  - This test uses Service Provider initiated (SP-initiated) authentication and must be successful before you can
+    save the SAML settings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

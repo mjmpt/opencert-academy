@@ -1,0 +1,44 @@
+id: prom-q-0009
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-tracing
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The payment service appears as a separate trace after checkout calls it. The HTTP client and server are
+  instrumented, but the outgoing request does not carry trace context.
+question: Which change best restores the causal trace relationship?
+options:
+- id: a
+  text: Replace the payment server span with a daily error counter
+- id: b
+  text: Propagate trace context on the outbound request and extract it in the payment service
+- id: c
+  text: Increase Prometheus retention so it can infer missing span parents
+- id: d
+  text: Add a unique trace ID label to every request metric and remove span instrumentation
+answer:
+- b
+explanation:
+  correct: Propagating and extracting trace context lets the payment server span continue the caller's trace.
+  wrong:
+    a: An error counter records aggregate failures and cannot restore the checkout to payment causal relationship.
+    c: Metric retention cannot reconstruct span parentage or missing trace context.
+    d: A trace ID metric label does not create span relationships, and removing spans discards operation timing.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/traces/
+  title: Traces (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - A span represents a unit of work or operation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,25 @@
+id: lfcs-q-0026
+exam: lfcs
+lang: de
+scenario: Ein Server soll nach einem Neustart eine feste IPv4-Adresse erhalten. NetworkManager bezieht die Adressierung
+  derzeit automatisch, und die Änderung muss weiterhin vom aktiven Verbindungsprofil verwaltet werden.
+question: Welche Profilkonfiguration legt eine dauerhafte statische IPv4-Adressierung fest?
+options:
+- id: a
+  text: Setzen Sie ipv4.method auf manual und geben Sie die erforderliche Adresse mit ihrem Präfix an.
+- id: b
+  text: Setzen Sie ipv4.method auf auto und fügen Sie mit ip address eine temporäre Adresse hinzu.
+- id: c
+  text: Setzen Sie ipv4.method auf shared und nutzen Sie den lokalen DHCP-Dienst.
+- id: d
+  text: Setzen Sie ipv4.method auf disabled und fügen Sie eine Standardroute hinzu.
+explanation:
+  correct: Der manuelle Modus von NetworkManager dient der statischen IPv4-Konfiguration und erfordert eine Adresse
+    und ein Präfix im Profil.
+  wrong:
+    b: Das Profil würde weiterhin eine automatische Konfiguration anfordern, und ein ip address-Befehl allein bewirkt
+      nur eine Laufzeitänderung.
+    c: Der Shared-Modus stellt Clients auf dem Host eine Verbindung bereit. Er ist nicht der übliche Modus, um diesem
+      Server seine feste Adresse zuzuweisen.
+    d: Durch das Deaktivieren von IPv4 wird die Konfiguration der angeforderten Adressfamilie verhindert, unabhängig
+      von einem Routeneintrag.

@@ -1,0 +1,43 @@
+id: cnpa-q-0090
+exam: cnpa
+objective_ids:
+- cnpa-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team wants a portal workflow to create a repository, publish it, and register the component
+  in the catalog. The workflow must collect a service name and repository location.
+question: Which Backstage feature is designed to collect parameters and run these creation steps?
+options:
+- id: a
+  text: A catalog processor that derives relationships while ingesting entity descriptors.
+- id: b
+  text: A catalog API that serves entities already ingested from configured sources.
+- id: c
+  text: A software template with parameters and ordered backend steps.
+- id: d
+  text: A component entity that records the service after its repository exists.
+answer:
+- c
+explanation:
+  correct: Software Templates provide a parameterized wizard and execute backend steps such as publishing and registration.
+  wrong:
+    a: A processor handles catalog ingestion and entity processing, not the user-facing creation workflow.
+    b: The catalog API exposes catalog data but does not create repositories through a wizard.
+    d: A Component describes software; it is an output entity rather than the workflow that creates it.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/descriptor-format/
+  title: Descriptor Format of Catalog Entities (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - parameters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

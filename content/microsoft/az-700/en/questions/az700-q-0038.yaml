@@ -1,0 +1,46 @@
+id: az700-q-0038
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Application Gateway marks every server in an API pool unhealthy. The API listens on HTTPS 8443, selects
+  its site by host name, and exposes readiness at `/ready`.
+question: What should the engineer verify first in the custom probe and backend configuration?
+options:
+- id: a
+  text: Probe HTTPS 8443 at `/ready` with the expected host and permitted gateway-subnet traffic
+- id: b
+  text: Probe HTTP 80 at `/` and remove the API host name
+- id: c
+  text: Probe the public listener on port 443 from the client subnet
+- id: d
+  text: Disable probes and increase the listener request timeout
+answer:
+- a
+explanation:
+  correct: The probe must reach the backend's actual HTTPS port and readiness path with the host behavior the application
+    requires.
+  wrong:
+    b: The API does not listen on HTTP 80 and its site selection depends on the expected host.
+    c: The probe evaluates backend health, so checking the public listener does not test the backend endpoint.
+    d: Disabling health checks can send requests to unavailable instances, and the listener timeout does not correct
+      probe mismatch.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-probe-overview
+  title: Health monitoring overview for Azure Application Gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - monitors the health of all the servers
+  - default probe uses the port number from the associated Backend Setting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: cgoa-q-0018
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Flux-managed service was rolled back in Git, but its controller reports an apply failure. The source
+  revision has advanced.
+question: What should the operator inspect first to determine why the rollback did not converge?
+options:
+- id: a
+  text: Whether the team has removed the earlier release commit from branch history.
+- id: b
+  text: Whether restarting application pods clears the controller condition.
+- id: c
+  text: Whether the controller can apply the selected revision and its resources.
+- id: d
+  text: Whether all production reconciliations should be suspended until morning.
+answer:
+- c
+explanation:
+  correct: The revision advanced, so the apply condition and resource errors identify why the controller cannot
+    realize that desired state.
+  wrong:
+    a: Rewriting history is not required for a normal rollback and can damage auditability.
+    b: Restarting pods does not resolve a controller apply error or correct managed resources.
+    d: A broad suspension hides the failure and stops unrelated reconciliation without fixing the cause.
+sources:
+- url: https://fluxcd.io/flux/components/kustomize/kustomizations/
+  title: Flux Kustomization reconciliation
+  checked: '2026-12-13'
+  expect:
+  - reconciliation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: kca-q-0023
+exam: kca
+objective_ids:
+- kca-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team grants the background controller access to ConfigMaps in one application namespace. The permission
+  rules are suitable, but a ClusterRoleBinding would expose the grant across the cluster.
+question: Which binding keeps the ClusterRole grant limited to that namespace?
+options:
+- id: a
+  text: A RoleBinding in the application namespace that references the ClusterRole
+- id: b
+  text: A ClusterRoleBinding in the Kyverno namespace that references the ClusterRole
+- id: c
+  text: A Role in the application namespace with no binding
+- id: d
+  text: A service account annotation on the controller Pod
+answer:
+- a
+explanation:
+  correct: A RoleBinding grants the referenced ClusterRole permissions within the RoleBinding's namespace.
+  wrong:
+    b: A ClusterRoleBinding grants its ClusterRole cluster-wide; placing the binding object in a namespace does
+      not scope that grant.
+    c: A Role alone is not attached to the service account, so it grants no access.
+    d: An annotation does not bind RBAC rules to a service account.
+sources:
+- url: https://kyverno.io/docs/installation/customization/
+  title: Configuring Kyverno
+  checked: '2026-12-13'
+  expect:
+  - Role Based Access Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

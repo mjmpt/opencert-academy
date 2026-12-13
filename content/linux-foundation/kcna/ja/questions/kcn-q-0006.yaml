@@ -1,0 +1,20 @@
+id: kcn-q-0006
+exam: kcna
+lang: ja
+scenario: 受け付けられた object がまだ利用可能になっていない理由を、チームが説明する必要があります。Kubernetes の component の責任に沿う最適な順序はどれですか？
+question: component が責任を担う順序として正しいものはどれですか？
+options:
+- id: a
+  text: API による受け付け、controller が作成する resource、スケジューリング、node での起動、その後に readiness と Service の確認。
+- id: b
+  text: container logs、Service のトラフィックテスト、API authentication、Deployment の作成。
+- id: c
+  text: scheduler による配置、API への保存、node での起動、その後に controller による観測。
+- id: d
+  text: Service endpoint の作成、image pull、manifest の検証、その後に node の選択。
+explanation:
+  correct: この順序は、API による検証と保存から、reconciliation と配置を経て、node 上での実行とアプリケーションの readiness に至るまでの request の流れに沿っています。
+  wrong:
+    b: object が受け付けられたことや workload が作成されたことを確認する前に、logs とトラフィックから始めています。
+    c: API による受け付けと controller による観測は、スケジューリングの後ではなく前に行われます。
+    d: manifest の検証と API による受け付けは、endpoint の作成と node 上での実行より先に行われます。

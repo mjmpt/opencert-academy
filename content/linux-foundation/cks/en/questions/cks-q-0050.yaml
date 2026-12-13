@@ -1,0 +1,45 @@
+id: cks-q-0050
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team enables Cilium WireGuard and confirms that a request between Pods on separate nodes uses the tunnel.
+  A security requirement also covers two Pods placed on the same node.
+question: What should the operator conclude?
+options:
+- id: a
+  text: Increase the NetworkPolicy count until local traffic enters the tunnel.
+- id: b
+  text: Confirm that the WireGuard peer count includes both local Pods.
+- id: c
+  text: Treat the same-node path as outside this WireGuard coverage and select added protection if required.
+- id: d
+  text: Expose the Service as a NodePort to force local packet encryption.
+answer:
+- c
+explanation:
+  correct: Cilium documents that WireGuard does not encrypt packets destined to a Pod on the sending node. The requirement
+    needs another control if this path must be protected.
+  wrong:
+    a: NetworkPolicy filters communication. It does not cause local packets to use WireGuard encryption.
+    b: WireGuard peers represent node relationships, not individual Pods. A peer count does not prove same-node
+      encryption.
+    d: A NodePort changes service exposure and does not guarantee encryption for local traffic.
+sources:
+- url: https://docs.cilium.io/en/stable/security/network/encryption-wireguard/
+  title: WireGuard Transparent Encryption (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - Packets are not encrypted when they are destined to the same node
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

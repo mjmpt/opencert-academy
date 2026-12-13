@@ -1,0 +1,46 @@
+id: kcsa-q-0069
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A policy in namespace `orders` allows ingress from a peer entry containing a namespace selector for `team:
+  payments` and a Pod selector for `role: api`. A payment namespace has the requested namespace label, and only
+  one of its Pods has the requested Pod label.'
+question: Which source Pods match this peer entry?
+options:
+- id: a
+  text: Pods with role api in the policy's orders namespace only.
+- id: b
+  text: Every Pod in the cluster whose role label is api.
+- id: c
+  text: Every Pod in the labeled payments namespace, regardless of Pod labels.
+- id: d
+  text: Pods with role api in namespaces labeled team payments.
+answer:
+- d
+explanation:
+  correct: When both selectors appear in one peer entry, the peer is the intersection, matching Pods within matching
+    namespaces.
+  wrong:
+    a: A peer with both selectors uses the namespace selector to include other namespaces; a Pod-only peer would
+      refer to the policy namespace.
+    b: The namespace selector limits the peer to namespaces carrying the requested label.
+    c: The Pod selector further narrows which Pods in those namespaces match.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

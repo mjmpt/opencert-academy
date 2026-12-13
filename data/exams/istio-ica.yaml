@@ -1,0 +1,62 @@
+# Istio Certified Associate facts verified from current Linux Foundation pages on 2026-12-13.
+exams:
+  - id: istio-ica
+    vendor: Linux Foundation
+    name: Istio Certified Associate
+    code: ICA
+    version: "ICA curriculum released 2025-08-12; exam environment Istio v1.26"
+    target_for_content: true
+    version_notes: "Use the revised domains and competencies published by Linux Foundation. Its program-change page says exams taken on or after 2025-08-12 use the new curriculum and identifies the exam environment as Istio v1.26."
+    exam_languages: [en, zh-hans, ja]
+    language_notes: "The Linux Foundation ICA FAQ explicitly lists English, Simplified Chinese, and Japanese. Polish is not listed as an available exam language. No other exam languages are inferred."
+    question_count: "to confirm (not stated on official pages checked)"
+    question_types: [performance-based, multiple choice]
+    duration_minutes: 120
+    passing_score: "68%"
+    aliases: [ICA, "Istio Certified Associate"]
+    practice: { questions: 60, minutes: 120, scale_min: 0, scale_max: 100, pass: 68, percent: true, estimated: [questions, minutes, pass], note: "All practice values are OCA estimates. The vendor does not publish an exam item count. Practice pass percentage is an OCA target modeled on the vendor's 68% exam threshold, not a claim about exam scoring equivalence." }
+    price_usd: 250
+    retirement: "not stated on the official pages checked"
+    level: associate
+    checked: 2026-12-13
+    notes: "Current active ICA exam. Online and remotely proctored. The current Linux Foundation certification page describes it as performance-based and multiple choice. The Linux Foundation FAQ specifies the duration, passing threshold, and available languages."
+    sources:
+      - https://training.linuxfoundation.org/certification/istio-certified-associate-ica/
+      - https://training.linuxfoundation.org/istio-certified-associate-ica-program-changes/
+      - https://docs.linuxfoundation.org/tc-docs/certification/frequently-asked-questions-ica
+      - https://github.com/cncf/curriculum
+      - https://github.com/cncf/curriculum/blob/main/ICA_Curriculum.pdf
+    domains:
+      - id: istio-ica-domain-installation
+        name: "Installation, Upgrades, and Configuration"
+        weight: "20%"
+        objectives:
+          - { id: istio-ica-installation-1, name: "Install Istio with istioctl or Helm" }
+          - { id: istio-ica-installation-2, name: "Install Istio in sidecar or ambient mode" }
+          - { id: istio-ica-installation-3, name: "Customize an Istio installation" }
+          - { id: istio-ica-installation-4, name: "Upgrade Istio in place or with a canary approach" }
+      - id: istio-ica-domain-traffic
+        name: "Traffic Management"
+        weight: "35%"
+        objectives:
+          - { id: istio-ica-traffic-1, name: "Configure ingress and egress traffic" }
+          - { id: istio-ica-traffic-2, name: "Configure routing within the mesh" }
+          - { id: istio-ica-traffic-3, name: "Define traffic policies with DestinationRule resources" }
+          - { id: istio-ica-traffic-4, name: "Configure traffic shifting" }
+          - { id: istio-ica-traffic-5, name: "Connect in-mesh workloads to external workloads and services" }
+          - { id: istio-ica-traffic-6, name: "Apply resilience features including circuit breaking, failover, outlier detection, timeouts, and retries" }
+          - { id: istio-ica-traffic-7, name: "Configure fault injection" }
+      - id: istio-ica-domain-security
+        name: "Securing Workloads"
+        weight: "25%"
+        objectives:
+          - { id: istio-ica-security-1, name: "Configure authorization" }
+          - { id: istio-ica-security-2, name: "Configure authentication with mTLS or JWT" }
+          - { id: istio-ica-security-3, name: "Secure edge traffic with TLS" }
+      - id: istio-ica-domain-troubleshooting
+        name: "Troubleshooting"
+        weight: "20%"
+        objectives:
+          - { id: istio-ica-troubleshooting-1, name: "Troubleshoot Istio configuration" }
+          - { id: istio-ica-troubleshooting-2, name: "Troubleshoot the mesh control plane" }
+          - { id: istio-ica-troubleshooting-3, name: "Troubleshoot the mesh data plane" }

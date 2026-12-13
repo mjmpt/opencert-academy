@@ -1,0 +1,44 @@
+id: pcdb-q-0042
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application team wants a policy that detects when a large number of warning log entries accumulate
+  across an hour. A simple alert on one warning would page too often.
+question: Which Cloud Monitoring condition type best fits the aggregated pattern?
+options:
+- id: a
+  text: Metric-absence condition on database CPU
+- id: b
+  text: Static threshold on the instance storage metric
+- id: c
+  text: Notification channel with no alerting condition
+- id: d
+  text: SQL-based alert that evaluates aggregated log query results
+answer:
+- d
+explanation:
+  correct: A SQL-based alert can evaluate query results over log data and trigger when an aggregate pattern meets
+    the configured criteria.
+  wrong:
+    a: Metric absence detects a time series that stops reporting, not a count of warning log entries.
+    b: Storage utilization does not represent the desired log-event aggregation.
+    c: A channel delivers notifications but cannot detect or evaluate a condition by itself.
+sources:
+- url: https://docs.cloud.google.com/monitoring/alerts
+  title: Alerting overview
+  checked: '2026-12-13'
+  expect:
+  - SQL-based alerting policy periodically analyzes your log or trace data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

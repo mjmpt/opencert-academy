@@ -1,0 +1,22 @@
+id: dbde-q-0083
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um proprietário da conta habilita a otimização preditiva, mas uma tabela externa recém-registrada não
+  recebe manutenção automática.
+question: O que o engenheiro deve concluir?
+options:
+- id: a
+  text: Aguardar a propagação da configuração da conta, pois as tabelas externas se tornam elegíveis após um atraso.
+- id: b
+  text: A otimização preditiva oferece suporte a tabelas gerenciadas do Unity Catalog, portanto esta tabela externa
+    está fora do escopo compatível.
+- id: c
+  text: Executar OPTIMIZE uma vez porque isso converte uma tabela externa em uma tabela gerenciada.
+- id: d
+  text: Conceder SELECT ao proprietário porque a permissão de consulta ativa a otimização preditiva.
+explanation:
+  correct: A otimização preditiva se aplica a tabelas gerenciadas do Unity Catalog, não a tabelas externas.
+  wrong:
+    a: A configuração da conta não altera o tipo da tabela nem amplia o escopo compatível.
+    c: OPTIMIZE não converte uma tabela externa em uma tabela gerenciada.
+    d: SELECT é um privilégio de acesso a dados, não uma configuração de manutenção.

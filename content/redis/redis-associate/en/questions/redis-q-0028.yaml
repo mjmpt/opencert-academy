@@ -1,0 +1,44 @@
+id: redis-q-0028
+exam: redis-associate
+objective_ids:
+- redis-associate-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python service uses redis-py and lets support staff search for ticket records by tenant. The team is
+  reviewing its new key builder.
+question: Which implementation choice most reduces inconsistent keys across service code paths?
+options:
+- id: a
+  text: Construct the colon-delimited key independently in every endpoint.
+- id: b
+  text: Centralize validated components and normalization in a shared helper.
+- id: c
+  text: Use the ticket subject as the key so staff can read it directly.
+- id: d
+  text: Let redis-py infer the tenant from the Hash value.
+answer:
+- b
+explanation:
+  correct: A shared helper applies one delimiter, validation, and normalization policy wherever the application
+    builds the key.
+  wrong:
+    a: Independent string construction tends to drift in component order and normalization.
+    c: Subjects can change, contain arbitrary delimiters, and expose business text in operational output.
+    d: The client sends commands and does not infer a key from fields stored in a value.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/
+  title: redis-py guide (Redis)
+  checked: '2026-12-13'
+  expect:
+  - redis-py is the Python client for Redis
+status: draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13

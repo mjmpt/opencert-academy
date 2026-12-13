@@ -1,0 +1,20 @@
+id: awsdeng-q-0003
+exam: aws-data-engineer
+lang: ko
+scenario: 데이터 레이크 팀은 수신 레코드를 S3 객체로 일괄 처리하는 관리형 경로를 원합니다. 다른 애플리케이션이 이벤트 스트림을 독립적으로 읽을 필요는 없습니다.
+question: 이 전송 요구 사항에 가장 적합한 서비스는 무엇입니까?
+options:
+- id: a
+  text: 객체를 기록하는 사용자 지정 소비자를 사용하는 Amazon Kinesis Data Streams
+- id: b
+  text: S3 소스 테이블과 함께 사용하는 AWS Glue 작업 북마크
+- id: c
+  text: S3 대상을 구성하고 버퍼링 설정을 지정한 Amazon Data Firehose
+- id: d
+  text: 생산자 호스트에서 크롤러를 실행하는 AWS Glue Data Catalog
+explanation:
+  correct: Firehose는 수신 레코드를 버퍼링한 뒤 선택한 S3 대상에 객체로 전송합니다.
+  wrong:
+    a: 이 방법도 사용할 수 있지만 사용자 지정 소비자가 필요하며, 요청한 관리형 전송 경로에 가장 적합한 선택은 아닙니다.
+    b: 북마크는 Glue 작업에서 지원되는 소스 처리 상태를 추적합니다. 생산자 레코드를 실시간으로 S3에 전송하지는 않습니다.
+    d: Data Catalog는 데이터를 설명하며 생산자로부터 레코드를 전송하지 않습니다.

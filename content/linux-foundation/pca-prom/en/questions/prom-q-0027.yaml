@@ -1,0 +1,46 @@
+id: prom-q-0027
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-limitations
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an outage, the monitoring team sees that one application target has stopped returning metrics.
+  Prometheus runs on an independent host and other targets remain available.
+question: Which property most directly explains why the remaining monitoring can continue without a separate storage
+  service?
+options:
+- id: a
+  text: Each Prometheus server is autonomous and does not depend on network storage
+- id: b
+  text: Every target stores a replicated copy of all scraped series
+- id: c
+  text: Prometheus converts failed scrape attempts into log records
+- id: d
+  text: Pushgateway automatically takes over all failed application targets
+answer:
+- a
+explanation:
+  correct: The Prometheus overview describes standalone servers that do not depend on network storage or other remote
+    services.
+  wrong:
+    b: Targets expose metrics; they are not described as replicas of the server's full stored dataset.
+    c: Scrape failures do not transform monitoring samples into a log collection system.
+    d: Pushgateway supports selected short-lived job metrics and is not an automatic replacement for failed targets.
+sources:
+- url: https://prometheus.io/docs/introduction/overview/
+  title: Prometheus overview
+  checked: '2026-12-13'
+  expect:
+  - each Prometheus server is standalone
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

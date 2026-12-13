@@ -1,0 +1,21 @@
+id: awsdop-q-0033
+exam: aws-devops-pro
+lang: ko
+scenario: 한 회사가 AWS Organizations에 멤버 계정을 추가하고, 나중에 추가되는 계정에도 CloudFormation StackSets가 기준 구성을 자동으로 배포하기를 원합니다.
+  필요한 StackSets 역할은 AWS가 생성하기를 원합니다.
+question: 어떤 구성이 요구 사항을 충족합니까?
+options:
+- id: a
+  text: 대상 계정 역할이 없는 자체 관리형 권한
+- id: b
+  text: 자동 배포를 활성화한 서비스 관리형 StackSet 권한
+- id: c
+  text: 관리 계정에서만 배포되는 CDK 구성 요소
+- id: d
+  text: CloudFormation 작업을 허용하는 SCP
+explanation:
+  correct: 서비스 관리형 권한은 Organizations와 통합되고 필요한 역할을 생성하며 조직에 새로 추가된 계정으로의 자동 배포를 지원합니다.
+  wrong:
+    a: 자체 관리형 권한을 사용하려면 운영자가 필요한 역할을 생성하고 유지 관리해야 합니다.
+    c: CDK 구성 요소는 작성 추상화이며 자동 StackSet 배포를 직접 구성하지는 않습니다.
+    d: SCP는 최대 권한을 제어하며 스택을 배포하거나 서비스 역할을 생성하지 않습니다.

@@ -1,0 +1,22 @@
+id: ckad-q-0027
+exam: ckad
+lang: zh-hans
+scenario: 团队安装的 operator 拥有 `Widget` 种类。某清单被拒绝，响应人员需要区分 API 发现中缺少资源与授权问题。
+question: 使用按 API 组 `apps.example.io` 筛选发现结果的选项，补全 `kubectl api-resources ____`。
+options:
+- id: a
+  text: --api-group=apps.example.io
+- id: b
+  text: --namespaced=apps.example.io
+- id: c
+  text: --verbs=apps.example.io
+- id: d
+  text: --api-version=apps.example.io
+explanation:
+  correct: '`--api-group` 会将 API 发现结果筛选到指定的 API 组。'
+  wrong:
+    b: '`--namespaced` 接受布尔值范围设置，不接受 API 组名称。'
+    c: '`--verbs` 按支持的动词筛选，而不是按 API 组筛选。'
+    d: '`--api-version` 不是 api-resources 的组筛选选项。'
+accept:
+- --api-group=apps.example.io

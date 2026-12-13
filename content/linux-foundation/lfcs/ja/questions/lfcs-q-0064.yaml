@@ -1,0 +1,20 @@
+id: lfcs-q-0064
+exam: lfcs
+lang: ja
+scenario: ワークステーションでは、ユーザーがディレクトリを開いたときにのみ /srv/docs をマウントする必要があります。一致する .mount ユニットでリモートファイルシステムがすでに定義されています。
+question: アクセスをトリガーとしてマウントするには、管理者はどのユニットを起動すべきですか？
+options:
+- id: a
+  text: 一致するネットワークマウントユニットを作成する local-fs.target を起動します。
+- id: b
+  text: パスにアクセスされるまで待機する srv-docs.mount を起動します。
+- id: c
+  text: 個々のパスを監視する remote-fs.target を起動します。
+- id: d
+  text: マウントパスを監視する srv-docs.automount を起動します。
+explanation:
+  correct: automount ユニットはパスを監視し、そのパスにアクセスされたときに一致する mount ユニットを有効化します。
+  wrong:
+    a: local-fs.target はローカルファイルシステムの順序付けに関するもので、ネットワークパス向けのこのトリガーは作成しません。
+    b: mount ユニットを起動するとファイルシステムが直接有効になり、オンデマンドのトリガーは設定されません。
+    c: remote-fs.target はリモートファイルシステムの順序付けに使うターゲットであり、パス固有の automount 監視ユニットではありません。

@@ -1,0 +1,44 @@
+id: gcpnet-q-0049
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A network team is attaching two HA VPN tunnels and one Interconnect VLAN attachment to a single NCC hybrid
+  spoke. All three resources use the same VPC and region.
+question: What change should the team make before creating the spokes?
+options:
+- id: a
+  text: Put all resources in the global hub and omit hybrid spokes
+- id: b
+  text: Create separate hybrid spokes for the VPN and Interconnect resources
+- id: c
+  text: Convert the Interconnect attachment into a VPC spoke
+- id: d
+  text: Place each tunnel in a different routing VPC
+answer:
+- b
+explanation:
+  correct: A hybrid spoke groups connectivity resources of the same type, so the VPN tunnels and Interconnect attachment
+    need separate spokes.
+  wrong:
+    a: Hybrid connectivity is represented by spokes attached to the hub.
+    c: A VLAN attachment is a hybrid connectivity resource, not a VPC network.
+    d: The described design uses a common VPC, and splitting it would not fix the mixed resource types.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+  title: NCC overview
+  checked: '2026-12-13'
+  expect:
+  - All connectivity resources must be the same type
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

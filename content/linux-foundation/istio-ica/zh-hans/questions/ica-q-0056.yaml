@@ -1,0 +1,20 @@
+id: ica-q-0056
+exam: istio-ica
+lang: zh-hans
+scenario: 一个有效签名的令牌到达了服务，但要求 `operator` 角色的策略返回了 403。身份提供程序最近将角色声明从字符串改成了数组。
+question: 操作员应首先检查什么？
+options:
+- id: a
+  text: 禁用授权，因为有效签名会自动授予访问权限
+- id: b
+  text: 将 PeerAuthentication 更改为 PERMISSIVE，以便角色声明通过
+- id: c
+  text: 在 RequestAuthentication 中将服务账户添加为 JWT 颁发者
+- id: d
+  text: 检查已验证的 JWT 声明，并根据实际声明结构调整策略键和值的匹配方式
+explanation:
+  correct: 签名可以证明令牌有效，但策略仍必须匹配已验证声明的表示形式。检查代理可见的声明并修正条件。
+  wrong:
+    a: 有效的 JWT 会建立可信属性，但如果没有授权规则，并不会授予应用权限。
+    b: 对等 mTLS 模式不会影响 JWT 声明匹配。
+    c: 工作负载服务账户不是颁发者，添加它也无法修正声明结构。

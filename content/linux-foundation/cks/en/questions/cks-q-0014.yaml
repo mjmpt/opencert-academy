@@ -1,0 +1,47 @@
+id: cks-q-0014
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a maintenance review, a security engineer sees a valid SHA-256 match for a Kubernetes client binary
+  and asks whether that proves the project release team published it.
+question: What additional control best answers the publisher identity question?
+options:
+- id: a
+  text: Run kubectl version --client and compare the reported version with the change ticket.
+- id: b
+  text: Recalculate the SHA-256 digest twice on separate administrator laptops.
+- id: c
+  text: Verify the binary signature with Cosign using the documented certificate identity and OIDC issuer.
+- id: d
+  text: Check that the executable has mode 0755 and is owned by root.
+answer:
+- c
+explanation:
+  correct: A signature check constrained to the expected identity and issuer ties the artifact to the documented
+    Kubernetes release signing process.
+  wrong:
+    a: Version output helps identify a build, but a filename or reported version does not prove who published the
+      bytes.
+    b: Independent digest calculations can detect local inconsistency, but both still rely on the same expected
+      digest and do not authenticate its publisher.
+    d: Ownership and mode are local installation controls. They do not establish the upstream artifact's signer.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/
+  title: Verify Signed Kubernetes Artifacts (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The Kubernetes release process signs all binary artifacts
+  - cosign verify-blob
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

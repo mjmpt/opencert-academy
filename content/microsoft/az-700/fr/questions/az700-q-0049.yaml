@@ -1,0 +1,26 @@
+id: az700-q-0049
+exam: az-700
+lang: fr
+scenario: Un sous-réseau utilise un point de terminaison de service Microsoft.Storage. Son application doit accéder
+  à deux comptes de stockage approuvés tout en bloquant les autres comptes.
+question: Quel contrôle doit limiter le sous-réseau à ces comptes spécifiés ?
+options:
+- id: a
+  text: Ajouter un point de terminaison privé pour chaque compte et continuer à diriger tout le trafic vers le nom
+    d’hôte public.
+- id: b
+  text: Désactiver le pare-feu Storage afin que le point de terminaison de service puisse acheminer le trafic.
+- id: c
+  text: Ajouter une règle NSG qui autorise l’étiquette de service Storage régionale.
+- id: d
+  text: Associer une stratégie de point de terminaison de service qui répertorie les ID de ressource Storage approuvés.
+explanation:
+  correct: Une stratégie de point de terminaison de service peut limiter le trafic sortant du sous-réseau aux ressources
+    Azure Storage spécifiées. Un point de terminaison de service seul ne définit pas de liste d’autorisations de
+    comptes.
+  wrong:
+    a: Les points de terminaison privés fournissent un adressage privé, mais cette option ne crée pas la liste d’autorisations
+      demandée dans une stratégie de point de terminaison de service.
+    b: La désactivation du pare-feu supprime un contrôle de destination au lieu de restreindre l’accès.
+    c: Une étiquette de service régionale désigne une large plage d’adresses du service plutôt que les deux comptes
+      spécifiés.

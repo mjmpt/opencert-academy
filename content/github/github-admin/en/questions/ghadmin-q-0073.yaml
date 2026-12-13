@@ -1,0 +1,49 @@
+id: ghadmin-q-0073
+objective_ids:
+- gha-3.9
+type: single
+difficulty_target: easy
+scenario: A build service must publish commit statuses for selected organization repositories after the engineer
+  who configured it leaves.
+question: Which app model best supports this service identity and repository boundary?
+options:
+- id: a
+  text: An OAuth App authorized by each engineer with a broad repository scope.
+- id: b
+  text: A GitHub App installation limited to the required repositories and status permission.
+- id: c
+  text: A personal access token stored in the departing engineer’s profile.
+- id: d
+  text: A deploy key shared across the organization’s repositories.
+answer:
+- b
+explanation:
+  correct: A GitHub App installation can act independently of a user, request targeted permissions, and be limited
+    to selected repositories.
+  wrong:
+    a: An OAuth App acts on behalf of the authorizing user and scopes do not provide the same targeted permission
+      model.
+    c: The credential remains tied to a person and is not an organization-owned app installation.
+    d: A deploy key is a repository access credential and does not provide the app installation identity or commit
+      status permission model.
+sources:
+- url: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps
+  title: Differences between GitHub Apps and OAuth apps
+  checked: '2026-12-13'
+  expect:
+  - GitHub Apps use fine-grained permissions
+  - The installation token from a GitHub App loses access to resources if an admin removes repositories from the
+    installation
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

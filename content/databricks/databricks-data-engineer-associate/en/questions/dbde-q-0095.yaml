@@ -1,0 +1,44 @@
+id: dbde-q-0095
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-gov-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A table owner wants analysts to retain access to a customer table while seeing a redacted email value
+  in query results.
+question: Which control fits this requirement?
+options:
+- id: a
+  text: Attach a column mask function with a compatible return type to the email column.
+- id: b
+  text: Revoke SELECT on the table and grant BROWSE on its catalog.
+- id: c
+  text: Apply a row filter that removes every row containing an email value.
+- id: d
+  text: Grant MANAGE to analysts so they can edit the table schema.
+answer:
+- a
+explanation:
+  correct: A column mask function controls the value returned for a column. Its result must match or be castable
+    to the column type.
+  wrong:
+    b: BROWSE does not grant table data access and does not transform email values.
+    c: A row filter removes records based on a predicate rather than masking one column value.
+    d: MANAGE is administrative and is not required for a user to query a masked table.
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/
+  title: Databricks Unity Catalog documentation
+  checked: '2026-12-13'
+  expect:
+  - row filters and column masks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

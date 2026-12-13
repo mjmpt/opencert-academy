@@ -1,0 +1,53 @@
+id: tfadv-q-0078
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-6c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An HCP Terraform workspace has separate dynamic roles for plans and applies.
+  A provider data query runs during planning and unexpectedly fails because its credentials
+  lack permission to read an inventory endpoint.
+question: Which role configuration should the team inspect for the query run?
+options:
+- id: a
+  text: The apply role, because every provider query uses credentials reserved for
+    resource changes.
+- id: b
+  text: The organization owner role, because queries bypass workspace credentials.
+- id: c
+  text: The plan role, because queries use the plan credential configuration when
+    separate roles are configured.
+- id: d
+  text: The VCS deploy key, because provider queries authenticate through the configuration
+    repository.
+answer:
+- c
+explanation:
+  correct: HCP Terraform documents that query runs use the dynamic credentials configured
+    for plans. With separate roles, the query uses the plan role.
+  wrong:
+    a: The apply role is not the documented credential source for queries when separate
+      plan and apply roles exist.
+    b: Workspace provider queries do not automatically use the organization owner's
+      cloud identity.
+    d: A VCS key permits repository access. It does not authenticate the provider
+      to its cloud API.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials
+  title: Dynamic provider credentials in HCP Terraform
+  checked: '2026-12-13'
+  expect:
+  - Query runs use the dynamic credentials configuration for Terraform plans
+  - when separate roles are configured
+  - query runs use the plan role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

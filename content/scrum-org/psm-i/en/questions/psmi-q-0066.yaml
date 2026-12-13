@@ -1,0 +1,44 @@
+id: psmi-q-0066
+exam: psm-i
+objective_ids:
+- psmi-people-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team has a recurring impediment caused by access approvals outside its control.
+question: What is the Scrum Master’s useful coaching-related action?
+options:
+- id: a
+  text: Promise the team that all approvals will be removed this week.
+- id: b
+  text: Help the team make the impact visible and work with the organization to address the barrier.
+- id: c
+  text: Tell Developers to use a shared administrator account.
+- id: d
+  text: Ask the team to omit blocked work from discussion until access returns.
+answer:
+- b
+explanation:
+  correct: Making the impact visible helps the organization understand the impediment, while collaboration can address
+    a barrier beyond the team’s control.
+  wrong:
+    a: The Scrum Master cannot guarantee an external approval process will change within a week.
+    c: A shared administrator account creates security and accountability risks instead of resolving the approval
+      barrier.
+    d: Omitting blocked work hides useful information and prevents the team and stakeholders from responding.
+sources:
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Coaching, Mentoring and Teaching
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

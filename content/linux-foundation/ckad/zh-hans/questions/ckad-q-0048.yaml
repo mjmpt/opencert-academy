@@ -1,0 +1,20 @@
+id: ckad-q-0048
+exam: ckad
+lang: zh-hans
+scenario: 平台团队在监控中看到 CPU 使用率很低，但创建新的 Service 时因配额信息而失败。命名空间配额中 services 为 12，当前用量也是 12。
+question: 直接原因是什么？
+options:
+- id: a
+  text: 该命名空间已达到 Services 的对象数量上限
+- id: b
+  text: CPU 使用量低于其请求，因此 Service 控制器无法调度它
+- id: c
+  text: Service 需要设置 CPU 限制才能通过配额准入
+- id: d
+  text: Service 对象会自动占用 pods 配额中的一个 Pod
+explanation:
+  correct: services 配额限制对象数量，且其已用值已达到硬上限。CPU 监控数据与此无关。
+  wrong:
+    b: 观测到的 CPU 使用量低，不会改变 Service 对象数量配额。
+    c: 指出的限制是对象数量，而不是容器 CPU 声明。
+    d: Service 是独立的 API 对象，本身不会创建 Pod。

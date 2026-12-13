@@ -1,0 +1,21 @@
+id: kcn-q-0028
+exam: kcna
+lang: ja
+scenario: 'あるポリシーは `app: api` ラベルの Pod を選択し、`policyTypes: [Ingress]` を指定していますが、ingress ルールのリストは空です。他のポリシーはその Pod
+  を選択していません。'
+question: この NetworkPolicy による ingress への影響として、何が想定されますか？
+options:
+- id: a
+  text: ルールリストが空なので、ingress は制限されない
+- id: b
+  text: デフォルトで同じ名前空間からのトラフィックのみが許可される
+- id: c
+  text: 選択された Pod は ingress が分離され、このポリシーでは ingress フローが許可されない
+- id: d
+  text: egress は分離されるが、ingress は開放されたままである
+explanation:
+  correct: ingress 分離の対象に Pod を選択し、ingress を許可するルールがない場合、このポリシーを通じた ingress は許可されません。
+  wrong:
+    a: ルールリストが空であることは、すべて許可するという意味ではありません。
+    b: このポリシーモデルでは、同じ名前空間からの通信がデフォルトで許可されることはありません。
+    d: policyTypes フィールドが指定しているのは Ingress であり、Egress ではありません。

@@ -1,0 +1,29 @@
+id: itil-q-0048
+exam: itil5f
+lang: es
+scenario: Un umbral de riesgo establece que las cartas de clientes generadas por IA
+  pueden enviarse automáticamente solo si la tasa de error está por debajo de un límite
+  definido y se revisa una muestra por personas. Los equipos se quejan de que la gobernanza
+  los ralentiza, aunque los errores disminuyen.
+question: ¿Cómo debería caracterizarse esta gobernanza?
+options:
+- id: a
+  text: Como un obstáculo sin función en el sistema de valor
+- id: b
+  text: 'Como una gobernanza facilitadora: los umbrales claros y las pruebas permiten
+    trabajar con rapidez y seguridad dentro de la tolerancia al riesgo acordada'
+- id: c
+  text: Como un principio guía
+- id: d
+  text: Como una gobernanza eliminada, porque ninguna persona revisó cada carta
+explanation:
+  correct: La gobernanza facilita el trabajo al establecer las condiciones en las
+    que puede avanzar. Los umbrales y el muestreo sustituyen la aprobación de cada
+    elemento por una autonomía controlada.
+  wrong:
+    a: Una gobernanza que establece límites prácticos permite trabajar con rapidez
+      y seguridad. Bloquear el trabajo sería un fallo de diseño, no una característica
+      del concepto.
+    c: Los principios orientan el criterio. La gobernanza formaliza políticas y umbrales.
+    d: El muestreo y los umbrales son mecanismos operativos de gobernanza. Que no
+      se revise cada elemento demuestra que el diseño funciona.

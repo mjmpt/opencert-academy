@@ -1,0 +1,20 @@
+id: pmp-q-0193
+exam: pmp
+lang: pl
+scenario: Projekt nie ma planu zarządzania ryzykiem. Ryzyka omawia się doraźnie i zapomina o nich między spotkaniami.
+question: Który element należy opracować jako pierwszy?
+options:
+- id: a
+  text: Prowadzić rejestr ryzyk
+- id: b
+  text: Natychmiast wdrażać reakcje na ryzyko
+- id: c
+  text: Komunikować status ryzyk
+- id: d
+  text: Opracować plan zarządzania ryzykiem określający podejście, role, budżety, harmonogram i kategorie
+explanation:
+  correct: Opracowanie planu zarządzania ryzykiem stanowi podstawę dalszych działań. Bez ustalonego podejścia i rytmu pracy rejestr oraz reakcje szybko zmieniają się w anegdoty.
+  wrong:
+    a: Rejestr bez planu staje się nieaktualną listą.
+    b: Reakcje bez kryteriów określonych w planie są arbitralne.
+    c: Komunikowanie statusu ryzyk, którymi nikt nie zarządza, to samo opisywanie sytuacji.

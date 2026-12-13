@@ -1,0 +1,25 @@
+id: lfcs-q-0014
+exam: lfcs
+lang: de
+scenario: Nach einem Kernel-Oops läuft ein Überwachungshost weiter, liefert später jedoch inkonsistente Dienstergebnisse.
+  Die Einsatzleitung fragt, ob ein Oops immer bedeutet, dass der Kernel angehalten hat.
+question: Welche Antwort beschreibt den Kernelzustand korrekt?
+options:
+- id: a
+  text: Ein Oops beweist, dass ein Dateisystem ordnungsgemäß ausgehängt wurde.
+- id: b
+  text: Ein Oops ist das Beenden eines Userspace-Prozesses und kann den Kernelbetrieb nicht beeinträchtigen.
+- id: c
+  text: Ein Oops bedeutet, dass der Kernel bereits neu gestartet und alle Dienste wiederhergestellt hat.
+- id: d
+  text: Ein Oops ist insofern behebbar, als der Kernel weiterlaufen kann, auch wenn der Host möglicherweise unzuverlässig
+    ist.
+explanation:
+  correct: Die Kernel-Dokumentation unterscheidet zwischen einem behebbaren Oops und einer Panic, die den Betrieb
+    anhält. Der fortgesetzte Betrieb garantiert keinen gesunden Systemzustand. Sichern Sie daher die Protokolle
+    und bewerten Sie die Auswirkungen.
+  wrong:
+    a: Ein Oops sagt nichts darüber aus, ob ein Dateisystem ordnungsgemäß ausgehängt wurde.
+    b: Ein Oops ist ein Kernel-Fehlerzustand und nicht einfach das Beenden eines Userspace-Prozesses.
+    c: Ein Neustart ist bei einem Oops nicht zwangsläufig. Das automatische Neustartverhalten hängt von der konfigurierten
+      Panic-Behandlung ab.

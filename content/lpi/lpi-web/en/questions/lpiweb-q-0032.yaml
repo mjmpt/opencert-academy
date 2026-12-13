@@ -1,0 +1,45 @@
+id: lpiweb-q-0032
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A staff dashboard has a rule for `#status` and another rule for `.dashboard .notice`. Both match a notice
+  element, and both are ordinary author declarations in the same layer. The dashboard owner wants to predict which
+  color is applied before changing either rule.
+question: Which rule has greater selector specificity for the matching element?
+options:
+- id: a
+  text: '`.dashboard .notice`, because it contains two classes'
+- id: b
+  text: '`#status`, because its selector contains an ID'
+- id: c
+  text: They are equal, so only source order can decide
+- id: d
+  text: Neither selector has specificity because both are author rules
+answer:
+- b
+explanation:
+  correct: The ID contributes to the first specificity column. Comparison proceeds from that column before the class-like
+    column, so the ID selector wins even though the other selector contains two classes.
+  wrong:
+    a: Two classes add weight in the second column, but they do not outweigh a nonzero value in the first column.
+    c: Source order is a later tie-breaker. These selectors are not equal because their ID columns differ.
+    d: Author origin affects the cascade, but selectors still have specificity within that origin.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity
+  title: Specificity (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - specificity weight comes from the matching selector
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,47 @@
+id: ica-q-0022
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Clients reach the company's ingress load balancer, but requests for api.example.test receive no matching
+  route. The Gateway accepts shop.example.test, while the VirtualService and certificate are configured for api.example.test.
+question: Which correction directly addresses the hostname mismatch?
+options:
+- id: a
+  text: Align the Gateway host with api.example.test and keep the route host and certificate name consistent.
+- id: b
+  text: Replace the HTTPS listener with a TCP listener on the same port.
+- id: c
+  text: Add a ServiceEntry for api.example.test in the application namespace.
+- id: d
+  text: Change the VirtualService destination from the service name to a pod IP.
+answer:
+- a
+explanation:
+  correct: The request host must be accepted by the listener and match the route. The certificate should cover the
+    same client hostname so TLS validation succeeds.
+  wrong:
+    b: A TCP listener would remove the intended HTTP host routing behavior and would not correct the hostname configured
+      at the edge.
+    c: ServiceEntry registers an external destination. This API is an internal Kubernetes service, and the reported
+      symptom is the edge host mismatch.
+    d: A pod IP changes backend selection and bypasses stable service discovery. It does not make the listener accept
+      the requested host.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/ingress/ingress-control/
+  title: Istio Ingress Gateways
+  checked: '2026-12-13'
+  expect:
+  - The selector matches the ingress gateway pod labels
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

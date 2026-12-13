@@ -1,0 +1,43 @@
+id: gdp-q-0040
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An analyst has SQL transformations for tables in BigQuery. The production team asks which component is
+  responsible for executing the transformation logic.
+question: Which answer correctly identifies the transformation component?
+options:
+- id: a
+  text: A scheduler, because its trigger automatically supplies transformation semantics.
+- id: b
+  text: IAM, because permissions convert raw columns into curated metrics.
+- id: c
+  text: BigQuery SQL, with Dataform organizing the workflow when dependencies need management.
+- id: d
+  text: Cloud Logging, because log entries are the transformed output tables.
+answer:
+- c
+explanation:
+  correct: BigQuery SQL performs the relational transformation, while Dataform can organize SQL actions and dependencies.
+  wrong:
+    a: A scheduler starts work but does not define the transformation itself.
+    b: IAM controls access; it does not transform records.
+    d: Cloud Logging records operational information and does not build the requested tables.
+sources:
+- url: https://cloud.google.com/dataform/docs/overview
+  title: Dataform overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - data transformation in BigQuery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

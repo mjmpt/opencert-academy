@@ -1,0 +1,20 @@
+id: kcn-q-0037
+exam: kcna
+lang: ja
+scenario: Deployment には 2 つのレプリカがあります。一方の Pod は Pending で、もう一方は Running ですが Ready ではありません。スケジューリングとアプリケーションの健全性を見分けるために、次に行う最善の手順は何ですか？
+question: オペレーターは次に何を調べるべきですか？
+options:
+- id: a
+  text: ロールアウトがレプリカ数に達するまで readiness チェックを無効にする
+- id: b
+  text: 両方の Pod を削除し、Deployment にまとめて再作成させる
+- id: c
+  text: どちらの Pod も調べる前に Deployment のメモリ制限を増やす
+- id: d
+  text: Pending の Pod イベントと Running の Pod の状態を別々に確認する
+explanation:
+  correct: Pending の Pod と、Running だが Ready ではない Pod は、それぞれ異なる段階にあります。Pod イベントはスケジューリングの説明に役立ち、状態は readiness を示します。
+  wrong:
+    a: readiness を無効にすると、健全でないプロセスにトラフィックが送られる可能性があり、調査中の違いも見えなくなります。
+    b: 両方の Pod を削除すると有用な証拠が失われ、どちらの原因も解決しません。
+    c: 症状からメモリ制限の問題とは判断できず、メモリ制限を増やしてもすべてのスケジューリングや readiness の問題が解決するわけではありません。

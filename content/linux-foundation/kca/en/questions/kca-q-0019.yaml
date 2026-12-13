@@ -1,0 +1,45 @@
+id: kca-q-0019
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Kyverno reports controller deployment is being updated. An administrator finds a documented flag marked
+  for the admission and reports controllers and needs to decide where it belongs.
+question: How should the administrator determine whether the flag applies to this workload?
+options:
+- id: a
+  text: Pass it to every Kyverno controller because all pods use the same product image.
+- id: b
+  text: Convert the flag name into a ConfigMap key and add it to the Kyverno ConfigMap.
+- id: c
+  text: Place it on the admission webhook object because webhooks start the policy engine.
+- id: d
+  text: Add it to the reports controller arguments after confirming its applicability in the matching reference.
+answer:
+- d
+explanation:
+  correct: Controller applicability is specified in the flag reference. A flag that applies to reports should be
+    supplied to that controller's container arguments.
+  wrong:
+    a: Shared images do not mean every controller accepts or uses every argument.
+    b: A container flag and a ConfigMap key are separate configuration mechanisms.
+    c: A webhook object configures API server callbacks, not container command-line arguments.
+sources:
+- url: https://kyverno.io/docs/installation/customization/
+  title: Configuring Kyverno (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - set on the main container in the form of arguments
+  - The controller(s) to which a given flag is applicable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: lpidev-q-0053
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Pod has an application container and a logging sidecar. The application container restarted, and the
+  operator needs output from its preceding instance.
+question: Which command requests logs from the previous instance of the application container?
+options:
+- id: a
+  text: kubectl logs api-7d9 -n web -c app --previous
+- id: b
+  text: kubectl describe node worker-2
+- id: c
+  text: kubectl logs api-7d9 -n web -c logging --previous
+- id: d
+  text: kubectl exec api-7d9 -n web -c app -- cat /var/log/app.log
+answer:
+- a
+explanation:
+  correct: The command selects the application container and requests logs from its preceding instance, when available.
+    This gathers evidence without entering or modifying the running container.
+  wrong:
+    b: Node details can help with node-level symptoms but do not retrieve the restarted application container output.
+    c: This selects the logging sidecar, not the application container whose process restarted.
+    d: Exec runs a process in a live container, and the requested file may not exist. Previous container logs are
+      the targeted evidence.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - kubectl logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: kcn-q-0003
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team edits a Pod created by a Deployment to change its image. The old image returns after replacement.
+  Which change makes the repair durable?
+question: Where should the durable image correction be made?
+options:
+- id: a
+  text: Delete the ReplicaSet so the edited Pod becomes unmanaged.
+- id: b
+  text: Update the image in the Deployment Pod template and observe its rollout.
+- id: c
+  text: Change the Service targetPort to the image tag.
+- id: d
+  text: Add the image name as an annotation on the running Pod.
+answer:
+- b
+explanation:
+  correct: The Deployment template is the desired source used to create replacement Pods. Updating it records the
+    change and triggers controller reconciliation.
+  wrong:
+    a: Deleting a ReplicaSet does not make an owned Pod a sound durable configuration source; the Deployment can
+      create another ReplicaSet from its template.
+    c: targetPort maps network traffic to a port and does not choose a container image.
+    d: An annotation does not alter the container image field or controller template.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Working with Kubernetes Objects
+  checked: '2026-12-12'
+  expect:
+  - Deployment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

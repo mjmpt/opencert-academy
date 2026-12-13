@@ -1,0 +1,16 @@
+id: itil-q-0067
+exam: itil5f
+lang: pl
+scenario: "W styczniu zespół świetnie mapuje przepływ pacjentów. W czerwcu ograniczenie przenosi się do apteki, ale środki na usprawnienia nadal trafiają do usuwania dawnego wąskiego gardła."
+question: "Jaka brakująca dyscyplina wyjaśnia tę sytuację?"
+options:
+  - { id: a, text: "Ograniczenia nigdy się nie przesuwają" }
+  - { id: b, text: "Mapy należy aktualizować tylko co pięć lat" }
+  - { id: c, text: "Zarządzanie strumieniem wartości: bieżący przegląd miar przepływu i dostosowywanie działań w miarę przemieszczania się ograniczeń" }
+  - { id: d, text: "Mapowanie było niepotrzebne" }
+explanation:
+  correct: "Zarządzanie polega na regularnym przeglądzie strumienia i przywracaniu równowagi. Sama mapa traci aktualność, gdy zmieniają się popyt i moce przerobowe."
+  wrong:
+    a: "Przesuwanie się ograniczeń jest normalne. Zarządzanie służy właśnie reagowaniu na nie."
+    b: "Częstotliwość przeglądów powinna odpowiadać szybkości zmian przepływu, zwykle znacznie większej niż raz na kilka lat."
+    d: "Mapa ze stycznia była przydatna. Błędem było niezarządzanie na jej podstawie."

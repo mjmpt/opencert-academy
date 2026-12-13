@@ -1,0 +1,43 @@
+id: vault-q-0077
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5f
+lang: en
+difficulty_target: medium
+type: single
+scenario: A vendor system permits only one existing database username. The team cannot create per-job users, but
+  Vault should manage password rotation for that account.
+question: Which database secrets engine configuration is appropriate?
+options:
+- id: a
+  text: A database static role mapped to the existing username.
+- id: b
+  text: A KV v2 value with a long TTL.
+- id: c
+  text: A Transit key that encrypts the database password automatically.
+- id: d
+  text: A database dynamic role that creates a new username on every read.
+answer:
+- a
+explanation:
+  correct: A static role maps Vault to a fixed database username and can manage its password.
+  wrong:
+    b: KV can store a value but does not manage a database account's password lifecycle.
+    c: Transit performs cryptographic operations, not database account rotation.
+    d: A dynamic role creates credentials, which conflicts with the single fixed username constraint.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/databases
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - Static roles are a 1-to-1 mapping of Vault roles to usernames in a database.
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

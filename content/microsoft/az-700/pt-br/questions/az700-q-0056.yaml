@@ -1,0 +1,25 @@
+id: az700-q-0056
+exam: az-700
+lang: pt-br
+scenario: Uma equipe associa uma política do Azure Firewall a um hub seguro da Virtual WAN, mas o tráfego de Internet
+  das filiais continua saindo localmente.
+question: O que o engenheiro deve verificar primeiro?
+options:
+- id: a
+  text: Se a política do firewall tem uma regra de rede para cada destino público
+- id: b
+  text: Se a configuração de segurança e roteamento do hub envia o tráfego de Internet pelo Azure Firewall
+- id: c
+  text: Se a sub-rede da carga de trabalho foi renomeada para AzureFirewallSubnet
+- id: d
+  text: Se a política do WAF está definida como prevenção
+explanation:
+  correct: A associação de uma política não comprova, por si só, que o tráfego pretendido está sendo roteado pelo
+    firewall. Verifique a configuração de roteamento do hub seguro.
+  wrong:
+    a: O comportamento ausente descrito é o direcionamento do tráfego, não uma regra abrangente para todos os destinos
+      públicos.
+    c: AzureFirewallSubnet é uma sub-rede de implantação do firewall em uma VNet, não uma solução para o roteamento
+      de filiais na Virtual WAN.
+    d: O WAF controla o tráfego de aplicativos HTTP e não direciona o tráfego de Internet das filiais da Virtual
+      WAN.

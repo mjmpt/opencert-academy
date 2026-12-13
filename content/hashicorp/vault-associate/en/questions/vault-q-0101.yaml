@@ -1,0 +1,45 @@
+id: vault-q-0101
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8a
+type: single
+difficulty_target: medium
+sources:
+- url: https://developer.hashicorp.com/vault/cloud
+  title: HCP Vault Dedicated overview | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - Customers are responsible for configuring and operating Vault within their environment
+  - Authentication and access policies
+origin: ai-draft
+lang: en
+scenario: A company selects a hosted Vault service to reduce server maintenance.
+question: Which responsibility must the customer still plan to own?
+options:
+- id: a
+  text: The provider’s physical server replacement schedule.
+- id: b
+  text: The host operating system kernel patching for service nodes.
+- id: c
+  text: Customer identity management, authentication, policies, and Vault configuration.
+- id: d
+  text: The provider’s internal storage replication implementation.
+answer:
+- c
+explanation:
+  correct: The documentation assigns customers responsibility for Vault configuration,
+    authentication and access policies, and identity management.
+  wrong:
+    a: Physical server replacement belongs to the hosted infrastructure operator.
+    b: The hosted service operator manages its host operating system lifecycle.
+    d: Customers configure Vault and access controls; provider internal replication
+      is an implementation responsibility.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

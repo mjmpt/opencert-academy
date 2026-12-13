@@ -1,0 +1,43 @@
+id: ckad-q-0053
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A report process expects a configuration file. The Pod should expose only application.yaml from a ConfigMap
+  as /etc/report/app.yaml.
+question: Which Pod configuration fits this requirement?
+options:
+- id: a
+  text: Set envFrom.configMapRef and name the key application.yaml
+- id: b
+  text: Set command to kubectl get configmap and redirect its output
+- id: c
+  text: Put the file content in the image pull Secret
+- id: d
+  text: Define a ConfigMap volume with items mapping application.yaml to app.yaml, then mount it at /etc/report
+answer:
+- d
+explanation:
+  correct: A ConfigMap volume projects keys as files, and items maps the selected key to a chosen path.
+  wrong:
+    a: envFrom imports values into the process environment, not as a file.
+    b: A workload should consume an API object through its Pod specification, not shell out to kubectl.
+    c: Image pull Secrets serve registry authentication and are not configuration files.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+  title: Configure a Pod to Use a ConfigMap
+  checked: '2026-12-12'
+  expect:
+  - volume
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

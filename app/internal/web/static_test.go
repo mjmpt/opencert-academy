@@ -8,7 +8,6 @@ import (
 	"strings"
 	"testing"
 
-	"opencertacademy.com/oca/internal/content"
 	"opencertacademy.com/oca/internal/i18n"
 	"opencertacademy.com/oca/internal/store"
 )
@@ -49,6 +48,12 @@ func TestStaticPages(t *testing.T) {
 		if strings.Contains(body, "/login/") || strings.Contains(body, "/contact/") {
 			t.Errorf("%s: links to login or contact", path)
 		}
+	}
+	resp, missing := c.get("/en/exams/no-such-course/")
+	if resp.StatusCode != 404 || strings.Contains(missing, "/login/") ||
+		!strings.Contains(missing, `href="/en/"`) || !strings.Contains(missing, `class="disclaimer"`) ||
+		!strings.Contains(missing, "Content-Security-Policy") {
+		t.Error("static 404 must link to the catalog and include the disclaimer and CSP")
 	}
 	// The practice page asks for questions in the page language only where the
 	// course has that language.
@@ -141,10 +146,9 @@ func TestStaticExport(t *testing.T) {
 	if os.Getenv("OCA_TEST_EXPORT") != "1" {
 		t.Skip("set OCA_TEST_EXPORT=1 to run the full export")
 	}
-	root, _ := filepath.Abs(filepath.Join("..", "..", ".."))
-	lib, err := content.Load(root)
+	lib, err := testLibrary()
 	if err != nil {
-		t.Skip("project content not available:", err)
+		t.Fatal(err)
 	}
 	st, err := store.Open(filepath.Join(t.TempDir(), "s.db"))
 	if err != nil {
@@ -170,8 +174,29 @@ func TestStaticExport(t *testing.T) {
 			t.Errorf("missing %s", f)
 		}
 	}
+	for _, file := range []string{"index.html", "404.html"} {
+		page, err := os.ReadFile(filepath.Join(out, file))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(string(page), "Content-Security-Policy") || !strings.Contains(string(page), `class="disclaimer"`) {
+			t.Errorf("%s missing CSP or trademark disclaimer", file)
+		}
+	}
 	sw, _ := os.ReadFile(filepath.Join(out, "sw.js"))
 	if strings.Contains(string(sw), "__BASE__") {
 		t.Error("sw.js still has the base placeholder")
+	}
+}
+
+func TestStaticPalette(t *testing.T) {
+	c := staticEnv(t).client()
+	_, body := c.get("/en/exams/az-900/")
+	if !strings.Contains(body, `data-course-root="/en/exams/"`) || strings.Contains(body, "data-pal-item") {
+		t.Fatal("static page should reference the shared catalog")
+	}
+	_, script := c.get("/static/app.js")
+	if !strings.Contains(script, `"ID":"az-900"`) || strings.Contains(script, "/*OCA_PALETTE*/") {
+		t.Fatal("missing exported palette")
 	}
 }

@@ -1,0 +1,48 @@
+id: jsec-q-0098
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-sd-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security team assigns a standard policy to a domain and receives a validation warning. The policy is
+  intended for that domain, but the team has not checked whether another policy is already assigned.
+question: What is the best next action?
+options:
+- id: a
+  text: Select Ignore immediately because warnings do not affect policy assignment
+- id: b
+  text: Publish the policy to every managed device, then inspect the warning afterward
+- id: c
+  text: Convert the policy to a device policy to bypass domain validation
+- id: d
+  text: Review the domain and existing assignment, resolve the conflict, and continue only when the assignment is
+    valid
+answer:
+- d
+explanation:
+  correct: Security Director validates standard-policy domain assignment and displays a warning when the assignment
+    is not acceptable. The operator should resolve the scope issue before continuing.
+  wrong:
+    a: The interface may offer an Ignore choice, but using it without understanding the validation warning can leave
+      the intended scope incorrect.
+    b: Publishing before resolving a scope warning risks deploying an unintended policy set.
+    c: Changing policy type does not establish that the domain assignment is correct and changes the intended management
+      model.
+sources:
+- url: https://www.juniper.net/documentation/us/en/quick-start/security-director/sd-quick-start/topics/topic-map/id-step-2-up-and-running.html
+  title: 'Step 2: Up and Running, Security Director Quick Start'
+  checked: '2026-12-13'
+  expect:
+  - Security Director validates the domain assignment
+  - displays a warning message
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

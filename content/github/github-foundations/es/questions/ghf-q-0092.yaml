@@ -1,0 +1,25 @@
+id: ghf-q-0092
+exam: github-foundations
+lang: es
+scenario: Una organización sin fines de lucro patrocina a una persona responsable del mantenimiento y espera que
+  el pago garantice una respuesta ante un error de producción.
+question: ¿Qué debe aclarar la persona responsable del servicio antes de aprobar el pago?
+options:
+- id: a
+  text: El patrocinio reemplaza el proceso interno de gestión de incidentes de la organización sin fines de lucro.
+- id: b
+  text: Un patrocinador recibe automáticamente acceso de escritura al repositorio del proyecto.
+- id: c
+  text: El patrocinio proporciona apoyo financiero, mientras que los compromisos de respuesta requieren un acuerdo
+    aparte.
+- id: d
+  text: Un nivel de patrocinio exige que quienes mantienen el proyecto fusionen las solicitudes de incorporación
+    de cambios correspondientes.
+explanation:
+  correct: GitHub Sponsors proporciona apoyo financiero; una respuesta garantizada requiere un acuerdo aparte con
+    la persona responsable del mantenimiento.
+  wrong:
+    a: El patrocinio no reemplaza el proceso de respuesta a incidentes de la organización sin fines de lucro.
+    b: El patrocinio no concede automáticamente acceso de escritura al repositorio.
+    d: Un nivel de patrocinio no exige que quienes mantienen el proyecto fusionen solicitudes de incorporación de
+      cambios.

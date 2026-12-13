@@ -1,0 +1,43 @@
+id: cnpa-q-0077
+exam: cnpa
+objective_ids:
+- cnpa-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team installs a CRD for a database kind. Applying an instance succeeds, but no database resources are
+  created and no status changes appear.
+question: Which missing part most directly explains the lack of behavior?
+options:
+- id: a
+  text: A second API server that stores a duplicate copy of the object
+- id: b
+  text: A controller that watches the custom resource and reconciles it
+- id: c
+  text: A Service object with a selector matching the CRD name
+- id: d
+  text: A scheduler plugin that changes the custom resource schema
+answer:
+- b
+explanation:
+  correct: A CRD registers an API kind, while a controller implements behavior by watching and reconciling its instances.
+  wrong:
+    a: A duplicate API server is not how Kubernetes custom-resource behavior is implemented.
+    c: A Service routes network traffic and does not supply a custom-resource controller.
+    d: The scheduler places Pods and does not reconcile database custom resources.
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+  title: Operator pattern
+  checked: '2026-12-13'
+  expect:
+  - linking controllers to one or more custom resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

@@ -1,0 +1,20 @@
+id: ckad-q-0001
+exam: ckad
+lang: zh-hans
+scenario: 构建已在预发布环境通过。生产环境必须运行完全相同的字节，而发布标签可以被重新分配。
+question: 哪种镜像引用最能保持已测试制品的身份？
+options:
+- id: a
+  text: 使用相同源代码提交重新构建的镜像
+- id: b
+  text: 同一仓库中的 latest 标签
+- id: c
+  text: 作为镜像值传入的分支名称
+- id: d
+  text: 记录自预发布注册表的摘要引用
+explanation:
+  correct: 摘要标识通过预发布验证的镜像内容。晋级时可以保留该确切制品。
+  wrong:
+    a: 即使源代码提交相同，重新构建也可能产生不同的字节。
+    b: latest 标签可能会移动。
+    c: 分支名称不是镜像身份标识。

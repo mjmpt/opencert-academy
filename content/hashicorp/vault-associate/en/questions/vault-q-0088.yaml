@@ -1,0 +1,45 @@
+id: vault-q-0088
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-6b
+lang: en
+difficulty_target: easy
+type: single
+scenario: After a Transit key rotation, a records application expects ciphertext already stored in its external
+  database to change automatically.
+question: What should the operator explain?
+options:
+- id: a
+  text: Rotation deletes all ciphertext made with prior key versions.
+- id: b
+  text: Rotation changes the key version used for future encryption; stored ciphertext needs a separate migration
+    or rewrap.
+- id: c
+  text: Rotation converts the records into KV v2 values.
+- id: d
+  text: Rotation changes policy so older ciphertext cannot be read.
+answer:
+- b
+explanation:
+  correct: Rotation does not rewrite external records. Rewrap or another application migration is a separate data
+    operation.
+  wrong:
+    a: Rotation alone does not delete ciphertext or its older key versions.
+    c: Transit rotation does not move data into KV.
+    d: Key rotation does not itself change policy or impose a minimum decryption version.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/transit
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - existing values can then be rewrapped against the new key version
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ckad-q-0061
+exam: ckad
+lang: zh-hans
+scenario: 一个转换器会在 /tmp 下写入临时文件。镜像根文件系统必须不可变。哪种设置能同时满足这两项要求？
+question: 哪种根文件系统和 /tmp 配置能满足转换器的这两项要求？
+options:
+- id: a
+  text: 只读根文件系统，并在 /tmp 挂载可写的 emptyDir
+- id: b
+  text: 使用特权模式并允许写入镜像根文件系统
+- id: c
+  text: 设置 runAsNonRoot，不更改文件系统或卷
+- id: d
+  text: 删除所有 capabilities，并假定 /tmp 可写
+explanation:
+  correct: 在 /tmp 挂载可写卷可提供临时存储路径，同时保持根文件系统只读。特权、UID 和 capabilities 都不会配置该挂载。
+  wrong:
+    b: 特权模式和可写的镜像根文件系统都直接违反根文件系统不可变的要求。
+    c: runAsNonRoot 只约束进程 UID，根文件系统仍可写，也没有为 /tmp 提供可写卷。
+    d: 删除 capabilities 不会创建可写的 /tmp 挂载；临时文件需要使用 emptyDir 卷。

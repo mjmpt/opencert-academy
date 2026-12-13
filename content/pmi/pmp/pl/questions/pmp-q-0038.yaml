@@ -1,0 +1,20 @@
+id: pmp-q-0038
+exam: pmp
+lang: pl
+scenario: Regulator przyjmuje pakiety dowodowe, ale zespół projektu nadal traktuje ich złożenie jako koniec zaangażowania. Nieformalne zastrzeżenia regulatora zgłaszane w późnej fazie wielokrotnie opóźniają uzyskanie zgody.
+question: Jakie usprawnienie będzie odpowiednie?
+options:
+- id: a
+  text: Poprosić regulatora, by przestał zgłaszać nieformalne zastrzeżenia
+- id: b
+  text: Kierować całą komunikację przez radcę prawnego
+- id: c
+  text: Szybciej składać pakiety
+- id: d
+  text: Analizować regulatora jako interesariusza o stałych potrzebach i kontaktować się z prowadzącymi sprawę między złożeniami, aby omawiać pojawiające się problemy
+explanation:
+  correct: Zaangażowanie interesariuszy jest ciągłym, dostosowanym do potrzeb udziałem. Omawianie pojawiających się problemów z prowadzącymi sprawę zapobiega niespodziankom, których nie da się uwzględnić w formalnych pakietach.
+  wrong:
+    a: Tłumienie zastrzeżeń sprawia, że przerodzą się w formalne sprzeciwy.
+    b: Kontakt wyłącznie przez dział prawny spowalnia roboczą komunikację, która zapobiega opóźnieniom.
+    c: Szybsze składanie pakietów nie rozwiązuje problemu niewypowiedzianych zastrzeżeń.

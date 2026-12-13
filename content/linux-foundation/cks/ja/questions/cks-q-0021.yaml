@@ -1,0 +1,20 @@
+id: cks-q-0021
+exam: cks
+lang: ja
+scenario: 認証情報のレビュー中、運用担当者は、Kubernetes v1.37上のPodが使用するServiceAccountトークンを含む、手動で作成されたSecretを発見しました。アプリケーションはクラスター内で実行され、自身のAPIアイデンティティのみを必要としています。
+question: 現在のKubernetes認証情報ガイダンスに最も従った移行方法はどれですか？
+options:
+- id: a
+  text: Secretを維持し、安定してアクセスできるように、そのトークンをコンテナイメージにコピーする。
+- id: b
+  text: Secretを、すべてのAPI動詞を含むClusterRoleBindingに置き換える。
+- id: c
+  text: ServiceAccountを削除し、各Podに独自のトークンSecretを作成させる。
+- id: d
+  text: Podに投影され、自動管理されるServiceAccountトークンを使用し、古いSecret経路を削除する。
+explanation:
+  correct: KubernetesはTokenRequestを通じて有効期間の短いPod認証情報を取得し、投影ボリュームを使用してマウントします。古いSecret経路を削除すると、静的な認証情報が引き続き使用されるのを防げます。
+  wrong:
+    a: イメージは永続的なBearerトークンを置く場所として安全ではなく、この方法では従来の認証情報が残ります。
+    b: バインディングが変更するのは認可であり、トークンのライフサイクルではありません。また、すべての動詞を付与することは最小権限の原則に反します。
+    c: この手順では、Podがそれぞれ独立して適切なPod単位のトークンSecretを作成することはありません。また、アカウントを削除するとワークロードのアイデンティティも損なわれます。

@@ -1,0 +1,22 @@
+id: dbde-q-0061
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um engenheiro de dados não pode enviar alterações diretamente para a branch padrão protegida e tem uma
+  pequena alteração em um notebook pronta para revisão.
+question: O que o engenheiro deve fazer em seguida nas pastas Git do Databricks?
+options:
+- id: a
+  text: Salvar a saída do notebook e pedir a um administrador que a copie para produção
+- id: b
+  text: Redefinir a branch padrão para o estado local do notebook
+- id: c
+  text: Criar uma branch de recurso, fazer commit e enviá-la, depois abrir uma solicitação de pull
+- id: d
+  text: Usar a pasta compartilhada de um colega de equipe e alternar a branch durante a revisão
+explanation:
+  correct: Uma branch de recurso permite trabalhar de forma isolada, e uma branch enviada pode ser revisada por
+    meio de uma solicitação de pull no provedor Git.
+  wrong:
+    a: A saída do notebook não substitui o código-fonte versionado nem uma alteração aprovada.
+    b: A redefinição pode descartar alterações e não oferece o fluxo de revisão solicitado.
+    d: Operações em uma branch compartilhada podem alterar a visualização do workspace para os colaboradores.

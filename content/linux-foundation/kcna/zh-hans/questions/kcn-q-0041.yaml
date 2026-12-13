@@ -1,0 +1,20 @@
+id: kcn-q-0041
+exam: kcna
+lang: zh-hans
+scenario: 客户端 Pod 将 `ledger.reporting.svc.cluster.local` 解析为 Service 地址，但连接到端口 8443 时超时。该 Service 有就绪的端点。操作员接下来应检查什么？
+question: 确认 DNS 和就绪端点正常后，接下来应检查哪些 Service 路径？
+options:
+- id: a
+  text: 删除 EndpointSlices，让控制器创建新路由
+- id: b
+  text: 将 Service 替换为无头 Service，以绕过 DNS
+- id: c
+  text: 增加 API server 的 CPU 请求，以改善数据包转发
+- id: d
+  text: 将 Service 的 port 和 targetPort 与应用监听器进行比较，然后检查策略和客户端路径
+explanation:
+  correct: DNS 和端点均已就绪，因此应比较端口映射与监听器行为，然后评估网络路径及适用策略。
+  wrong:
+    a: EndpointSlices 是由控制器管理的证据。删除它们会造成干扰，也没有针对已显示的问题层面。
+    b: 无头 Service 会改变发现行为，但无法说明当前连接超时的原因。
+    c: API server 通常不在每个 Service 连接的数据路径上。

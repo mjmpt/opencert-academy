@@ -1,0 +1,50 @@
+id: psmi-q-0057
+exam: psm-i
+objective_ids:
+- psmi-people-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team wants unanimous agreement on a technical option, but discussion is consuming the entire timebox.
+question: What should the facilitator do?
+options:
+- id: a
+  text: Extend the meeting until every participant supports one option.
+- id: b
+  text: Remove dissenting participants from the discussion.
+- id: c
+  text: Declare consensus because no one has formally objected.
+- id: d
+  text: Make the disagreement and decision boundary visible, then identify the next accountable decision or evidence
+    needed.
+answer:
+- d
+explanation:
+  correct: Making the disagreement and decision boundary explicit helps the group determine who is accountable and
+    what evidence or next step is needed.
+  wrong:
+    a: Unanimity is not always necessary, and extending the timebox without clarifying the issue may consume more
+      time without progress.
+    b: Removing dissent hides relevant information and prevents the group from making an informed decision.
+    c: Silence does not establish consensus, especially when participants may not have had a chance to raise concerns.
+sources:
+- url: https://www.scrum.org/pathway/scrum-master/developing-people-and-teams/facilitating
+  title: 'Scrum Master Learning Path: Facilitation'
+  checked: '2026-12-13'
+  expect:
+  - facilitation principles
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Sprint Review is a working session
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

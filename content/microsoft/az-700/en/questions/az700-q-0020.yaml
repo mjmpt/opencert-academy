@@ -1,0 +1,50 @@
+id: az700-q-0020
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company is configuring P2S RADIUS authentication for a new gateway. The
+  design review requires two checks before user testing.
+question: Which two conditions must the team validate for the gateway to authenticate
+  through RADIUS?
+options:
+- id: a
+  text: The RADIUS server has a public IP address even when a private routed path
+    is available
+- id: b
+  text: The gateway can reach the configured RADIUS server over the intended network
+    path
+- id: c
+  text: The gateway and RADIUS server use matching shared-secret configuration
+- id: d
+  text: An NSG contains the user name as a service tag
+answer:
+- b
+- c
+explanation:
+  correct: The gateway must reach the RADIUS endpoint, and the gateway and server
+    configuration must share the correct secret. Both are part of the RADIUS connection
+    setup.
+  wrong:
+    a: A public address is not required when the gateway has a supported private routed
+      path to the server.
+    d: NSG service tags represent service network ranges, not user identities.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-radius-gateway
+  title: RADIUS authentication for point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - create a point-to-site (P2S) connection that uses RADIUS authentication
+  - The steps in this article work for both active-active mode VPN gateways
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

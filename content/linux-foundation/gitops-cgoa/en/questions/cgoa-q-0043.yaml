@@ -1,0 +1,44 @@
+id: cgoa-q-0043
+exam: gitops-cgoa
+objective_ids:
+- gitops-cgoa-related-practices-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A software team wants every pull request tested and an image published, while keeping production cluster
+  access limited to its platform controller.
+question: Which responsibility should the CI pipeline primarily perform?
+options:
+- id: a
+  text: Decide that each passing image must immediately reach users.
+- id: b
+  text: Continuously correct all production drift from cluster objects.
+- id: c
+  text: Run validation and publish an identified candidate image.
+- id: d
+  text: Replace the production controller's desired-state repository.
+answer:
+- c
+explanation:
+  correct: CI validates source and creates candidate artifacts. A later controlled delivery step decides how an
+    approved artifact reaches an environment.
+  wrong:
+    a: Passing checks do not automatically define a production release policy.
+    b: Continuous drift correction belongs to a reconciler responsible for desired state.
+    d: The repository remains the versioned source of deployment intent.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - Software agents automatically pull the desired state declarations from the source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CGOA outline checked 2026-12-13

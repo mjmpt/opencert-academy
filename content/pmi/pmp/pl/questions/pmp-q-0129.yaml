@@ -1,0 +1,23 @@
+id: pmp-q-0129
+exam: pmp
+lang: pl
+scenario: Plan jakości istnieje i odbywają się audyty, ale ta sama kategoria defektów
+  powraca co miesiąc, ponieważ ustalenia nie prowadzą do zmiany procesu.
+question: Który element umożliwiający działanie domyka tę pętlę?
+options:
+- id: a
+  text: Prowadzić bieżące przeglądy jakości dokładniej
+- id: b
+  text: Przepisać wymagania
+- id: c
+  text: Dodać więcej audytów
+- id: d
+  text: Wdrożyć ciągłe doskonalenie na podstawie przeglądów jakości i danych o defektach
+explanation:
+  correct: Przeglądy jakości zasilają ciągłe doskonalenie. Wielokrotne audytowanie
+    tej samej kategorii defektów bez zmiany procesu jest działaniem pozornym.
+  wrong:
+    a: Dokładniejsze przeglądy bez wprowadzania zmian prowadzą do powtarzania tych
+      samych ustaleń.
+    b: Wymagania mogą być prawidłowe. Brakuje uczenia się na poziomie procesu.
+    c: Więcej audytów tylko zwielokrotni działania pozorne.

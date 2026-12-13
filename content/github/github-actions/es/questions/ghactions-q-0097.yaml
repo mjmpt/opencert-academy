@@ -1,0 +1,23 @@
+id: ghactions-q-0097
+exam: github-actions
+lang: es
+scenario: Un ingeniero de versiones inicia un flujo de trabajo de implementación en producción y también figura
+  como revisor del entorno. La política de la empresa exige que otra persona autorice la implementación.
+question: ¿Qué configuración del entorno aplica esa separación para quien inicia la ejecución?
+options:
+- id: a
+  text: Establezca un temporizador de espera para que quien inicia la ejecución tenga tiempo de reconsiderarlo.
+- id: b
+  text: Habilite Prevent self-review en el entorno de producción.
+- id: c
+  text: Permita implementaciones solo desde ramas protegidas.
+- id: d
+  text: Almacene el token de versión como secreto del repositorio.
+explanation:
+  correct: Prevent self-review impide que el usuario que inició la implementación la apruebe, aunque sea un revisor
+    obligatorio.
+  wrong:
+    a: Un temporizador retrasa el trabajo, pero no impide que quien lo inició lo apruebe una vez transcurrido el
+      tiempo de espera.
+    c: Una regla de rama protegida restringe las referencias aptas y no especifica quién puede aprobar una implementación.
+    d: Un secreto del repositorio cambia el alcance de las credenciales, no la aptitud de los revisores.

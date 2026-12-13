@@ -1,0 +1,47 @@
+id: pcpp1-q-0029
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.10
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python 3 change tool makes `candidate = live.copy()` where `live` is a dictionary containing a nested
+  list of notification targets. An operator appends a test target through `candidate` and sees it in `live` as well.
+question: Which explanation best accounts for this result?
+options:
+- id: a
+  text: The list is immutable, so Python redirects both lookups to the same value.
+- id: b
+  text: '`dict.copy()` creates a recursive copy but preserves the original list identity.'
+- id: c
+  text: The outer dictionary is new, but its nested list reference is shared.
+- id: d
+  text: The two dictionaries are identical objects because their values compare equal.
+answer:
+- c
+explanation:
+  correct: A shallow copy builds a new outer mapping and reuses references to contained objects, so the mutable
+    nested list remains shared.
+  wrong:
+    a: Lists are mutable. The append is visible because both dictionaries refer to the same list, not because the
+      list is immutable.
+    b: A recursive copy would copy nested objects where supported. `dict.copy()` is shallow and does not recursively
+      copy the list.
+    d: Value equality does not imply identity. The copied outer dictionary is a new object even if its contents
+      compare equal.
+sources:
+- url: https://docs.python.org/3/library/copy.html
+  title: copy module (Python)
+  checked: '2026-12-13'
+  expect:
+  - inserts references into it to the objects found in the original
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,23 @@
+id: ghactions-q-0034
+exam: github-actions
+lang: es
+scenario: Un equipo quiere que quienes consulten una ejecución del flujo de trabajo vean un breve resumen de las
+  pruebas en Markdown sin abrir los registros sin procesar. Un paso genera el resumen durante el trabajo.
+question: ¿Dónde debe añadir el paso el Markdown?
+options:
+- id: a
+  text: En el archivo de registro de la ejecución del flujo de trabajo, dentro del directorio temporal del ejecutor.
+- id: b
+  text: En el archivo GITHUB_OUTPUT del flujo de trabajo, usando una clave de resumen.
+- id: c
+  text: En el archivo README del repositorio, dentro del espacio de trabajo extraído.
+- id: d
+  text: En la ruta de archivo GITHUB_STEP_SUMMARY del trabajo.
+explanation:
+  correct: GITHUB_STEP_SUMMARY es el archivo proporcionado por el ejecutor para mostrar Markdown como resumen del
+    trabajo actual en la página de ejecución del flujo de trabajo.
+  wrong:
+    a: Los registros capturan la salida de los comandos y los diagnósticos. No se muestran en el área de resumen
+      del trabajo en formato Markdown.
+    b: GITHUB_OUTPUT define salidas de paso para las expresiones. No muestra Markdown como resumen de una ejecución.
+    c: Editar README cambia el contenido del repositorio y no rellena el panel de resumen de la ejecución.

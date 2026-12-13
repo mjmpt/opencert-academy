@@ -1,0 +1,43 @@
+id: ckad-q-0003
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team wants its compiler and package manager absent from the production runtime image.
+question: Which build design directly addresses that requirement?
+options:
+- id: a
+  text: Use a builder stage, then copy only runtime outputs into a separate final stage
+- id: b
+  text: Mount the source repository into every production Pod
+- id: c
+  text: Install the compiler in the final stage and remove its command from PATH
+- id: d
+  text: Use a mutable image tag and rely on registry cleanup
+answer:
+- a
+explanation:
+  correct: A multi-stage build allows build tools to remain in the builder while selected outputs enter the runtime
+    stage.
+  wrong:
+    b: Mounting source adds build inputs at runtime
+    c: Hiding a compiler from PATH leaves it in the image
+    d: Tag mutability and cleanup do not remove tools.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A container image represents binary data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

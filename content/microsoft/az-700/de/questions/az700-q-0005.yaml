@@ -1,0 +1,22 @@
+id: az700-q-0005
+exam: az-700
+lang: de
+scenario: Eine Anwendungs-VM verwendet den von Azure bereitgestellten DNS-Dienst. Der private Datenbankname ist
+  in einer Azure Private DNS-Zone vorhanden, doch die Abfrage liefert keine private Adresse.
+question: Welche Konfiguration sollte der Ingenieur zuerst überprüfen?
+options:
+- id: a
+  text: Ob das Datenbank-Subnetz ein Public-IP-Präfix hat
+- id: b
+  text: Ob die Private DNS-Zone den richtigen Eintrag enthält und mit dem VNet der VM verknüpft ist
+- id: c
+  text: Ob die private Zone beim Registrar der öffentlichen Domäne delegiert ist
+- id: d
+  text: Ob die VM eine Standardroute ins Internet hat
+explanation:
+  correct: Der von Azure bereitgestellte DNS-Dienst löst Einträge privater Zonen für ein VNet auf, wenn die Zone
+    mit diesem VNet verknüpft ist und der Eintrag vorhanden ist.
+  wrong:
+    a: Ein Public-IP-Präfix hat keinen Einfluss auf die Sichtbarkeit einer privaten DNS-Zone.
+    c: Private DNS-Zonen werden nicht über den Registrar der öffentlichen Domäne delegiert.
+    d: Die Abfrage des privaten Eintrags hängt nicht von einer Standardroute ins Internet ab.

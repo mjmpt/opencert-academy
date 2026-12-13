@@ -1,0 +1,26 @@
+id: ghactions-q-0065
+exam: github-actions
+lang: es
+scenario: Un repositorio almacena una acción compuesta en `.github/actions/report`. El trabajo que la invoca falla
+  porque GitHub no puede cargar el directorio de la acción. El trabajo no tiene ningún paso de extracción.
+question: ¿Qué debería añadir la persona responsable del mantenimiento antes de invocar la acción local?
+options:
+- id: a
+  text: Un paso que habilite ACTIONS_STEP_DEBUG, porque las acciones locales requieren registros detallados antes
+    de cargarse.
+- id: b
+  text: Un evento `workflow_dispatch` que copie los archivos de la acción en la imagen del ejecutor.
+- id: c
+  text: Un paso de extracción que coloque los archivos del repositorio en el espacio de trabajo del trabajo.
+- id: d
+  text: Una declaración de salida en el trabajo que haga disponible la ruta de la acción local.
+explanation:
+  correct: Una acción local se carga desde el espacio de trabajo del repositorio, por lo que el trabajo debe extraer
+    el repositorio antes de hacer referencia al directorio de la acción.
+  wrong:
+    a: El registro de depuración de los pasos cambia el nivel de detalle de los registros. No coloca el contenido
+      del repositorio en el ejecutor.
+    b: '`workflow_dispatch` controla cómo se inicia un flujo de trabajo. No copia archivos en el espacio de trabajo
+      ni en la imagen del ejecutor.'
+    d: Una salida del trabajo pasa un valor entre trabajos. No puede proporcionar un directorio de acción que no
+      se haya extraído.

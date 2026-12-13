@@ -1,0 +1,43 @@
+id: ckad-q-0064
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team selects API pods with an ingress NetworkPolicy.
+question: What happens to traffic from a source when no ingress rule allows it?
+options:
+- id: a
+  text: The policy isolates only egress, because the selector names destination pods.
+- id: b
+  text: The Service automatically permits the source when it has a matching endpoint.
+- id: c
+  text: The selected pods are ingress-isolated and that source is denied, if the network plugin enforces policy.
+- id: d
+  text: The policy object is rejected unless every namespace pod is selected.
+answer:
+- c
+explanation:
+  correct: Selecting pods for ingress makes them ingress-isolated; allowed ingress rules define exceptions. A Service
+    endpoint does not bypass policy.
+  wrong:
+    a: An ingress policy selects pods to be protected from incoming traffic; it makes those selected pods ingress-isolated.
+    b: A Service routes traffic to endpoints but does not bypass NetworkPolicy rules for selected pods.
+    d: A NetworkPolicy may select only the pods it governs; it need not select every pod in the namespace.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - NetworkPolicies allow you to specify rules for traffic flow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

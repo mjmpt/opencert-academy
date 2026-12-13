@@ -1,0 +1,45 @@
+id: tf-q-0062
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4g
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A provider returns a database endpoint only after creating the instance.
+  The module must confirm TLS is enabled before downstream resources use it.
+question: Which mechanism best checks this returned guarantee?
+options:
+- id: a
+  text: A validation rule on the region input
+- id: b
+  text: A precondition on an unrelated output
+- id: c
+  text: A postcondition on the database resource
+- id: d
+  text: A check block that must block all operations
+answer:
+- c
+explanation:
+  correct: A postcondition checks a property of the resource result when that result
+    is available, and failure blocks dependent work.
+  wrong:
+    a: The region input does not describe the returned database endpoint.
+    b: An unrelated output does not own the database guarantee.
+    d: A check block is warning-only and does not provide the required blocking behavior.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/validate
+  title: Validate your infrastructure in Terraform’s configuration language
+  checked: '2026-12-12'
+  expect:
+  - Validation helps you verify that your Terraform configuration works as you intend
+  - preconditions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

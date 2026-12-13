@@ -1,0 +1,44 @@
+id: cgoa-q-0045
+exam: gitops-cgoa
+objective_ids:
+- gitops-cgoa-related-practices-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization automatically deploys every change that passes checks, but a release manager can hold
+  a production promotion for a change window.
+question: How should this release model be described?
+options:
+- id: a
+  text: Continuous delivery, because a release decision remains before production.
+- id: b
+  text: Continuous integration only, because a change window exists.
+- id: c
+  text: Continuous deployment, because all changes reach production without a gate.
+- id: d
+  text: Reconciliation is disabled, because promotion needs approval.
+answer:
+- a
+explanation:
+  correct: Continuous delivery can keep changes ready for release while retaining a human or policy decision for
+    production.
+  wrong:
+    b: The workflow includes release preparation and promotion, beyond integration checks.
+    c: A production promotion gate means deployment is not automatic for every passing change.
+    d: Approval and reconciliation can coexist. Reconciliation follows the approved desired state.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - Software agents continuously observe actual system state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CGOA outline checked 2026-12-13

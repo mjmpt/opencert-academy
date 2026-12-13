@@ -1,0 +1,44 @@
+id: cnpa-q-0034
+exam: cnpa
+objective_ids:
+- cnpa-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cluster administrator wants teams to learn about policy violations before deployment is blocked.
+question: What rollout approach best meets this need?
+options:
+- id: a
+  text: Enable blocking immediately and ask teams to report failed deployments.
+- id: b
+  text: Bind the policy in audit or warning mode, review findings, then enable enforcement.
+- id: c
+  text: Grant all developers cluster-admin until manifests are fixed.
+- id: d
+  text: Disable admission and rely on a quarterly manual review.
+answer:
+- b
+explanation:
+  correct: Kubernetes policy mechanisms can report findings through audit or warning behavior before blocking is
+    introduced. This gives owners time to correct manifests.
+  wrong:
+    a: Immediate blocking makes teams encounter violations through failed deployments, which is the rollout experience
+      the administrator wants to avoid.
+    c: Broad administrative privileges do not correct object compliance and increase risk.
+    d: Manual review does not give consistent admission-time feedback.
+sources:
+- url: https://kubernetes.io/docs/concepts/policy/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - can be used to block, audit, and warn users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

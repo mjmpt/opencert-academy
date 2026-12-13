@@ -1,0 +1,25 @@
+id: ghactions-q-0039
+exam: github-actions
+lang: pt-br
+scenario: Um operador seleciona o branch hotfix/2.1 usando o controle Run workflow. O arquivo do workflow já está
+  no branch padrão, e a execução resultante informa a referência selecionada.
+question: Qual revisão o operador deve esperar que a execução disparada avalie?
+options:
+- id: a
+  text: Sempre o commit mais recente no branch padrão do repositório.
+- id: b
+  text: O commit de mesclagem da solicitação de pull aberta mais recentemente.
+- id: c
+  text: O commit que alterou o arquivo do workflow por último, independentemente da referência.
+- id: d
+  text: O último commit no branch selecionado hotfix/2.1.
+explanation:
+  correct: Para workflow_dispatch, o GitHub associa a execução ao último commit no branch ou na tag GITHUB_REF selecionado.
+    Neste caso, a referência selecionada é hotfix/2.1.
+  wrong:
+    a: O branch padrão deve conter o arquivo do workflow para que o acionador manual esteja disponível, mas o dispatch
+      pode ter como destino um branch ou uma tag selecionado.
+    b: Um commit de mesclagem de uma solicitação de pull está associado a um contexto diferente e não é implícito
+      na seleção manual de um branch.
+    c: A definição do workflow pode vir do requisito do branch padrão, mas, neste caso, a referência selecionada
+      da execução determina a revisão usada pelo dispatch.

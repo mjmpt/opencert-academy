@@ -1,0 +1,44 @@
+id: jsec-q-0023
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payroll analyst authenticates successfully to Juniper Secure Connect, but cannot open the payroll application
+  after a policy change. The SRX administrator confirms that the user received a current client configuration.
+question: Which check best isolates the remaining access decision?
+options:
+- id: a
+  text: Replace the gateway certificate because application traffic is denied.
+- id: b
+  text: Reissue the user's credentials before reviewing the effective access policy.
+- id: c
+  text: Remove device match criteria so every endpoint receives the same access.
+- id: d
+  text: Inspect the SRX policy and routing for the application's source and destination flow.
+answer:
+- d
+explanation:
+  correct: Authentication and profile delivery have succeeded. The requested resource still needs a valid route
+    and an allowing traffic policy.
+  wrong:
+    a: A certificate issue would affect gateway validation, which has already completed for this session.
+    b: Reissuing credentials does not explain an application-specific failure after successful authentication.
+    c: Removing device criteria broadens access without evidence that device assessment caused this resource failure.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/secure-connect/secure-connect-user-guide/topics/concept/how-juniper-secure-connect-works.html
+  title: How Juniper Secure Connect Works
+  checked: '2026-12-13'
+  expect:
+  - downloads and installs the latest configuration policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

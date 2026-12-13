@@ -1,0 +1,24 @@
+id: ghf-q-0102
+exam: github-foundations
+lang: pt-br
+scenario: Uma integração piloto solicita acesso a todos os repositórios, embora apenas dois precisem do recurso
+  de relatórios.
+question: Qual é a próxima etapa administrativa mais adequada?
+options:
+- id: a
+  text: Peça ao proprietário que justifique as permissões mais amplas e limite o escopo do piloto quando possível.
+- id: b
+  text: Instale-a em toda a organização para que as equipes futuras evitem outra análise.
+- id: c
+  text: Rejeite-a somente porque todo aplicativo do Marketplace é inseguro.
+- id: d
+  text: Autorize-a como usuário para contornar a análise da organização.
+explanation:
+  correct: O proprietário deve explicar o acesso solicitado, e o piloto deve usar o escopo de repositórios mais
+    restrito disponível.
+  wrong:
+    b: Instalá-la em toda a organização concede um acesso mais amplo do que o necessário para o piloto e evita a
+      análise necessária.
+    c: Uma solicitação ampla merece análise, mas a disponibilidade no Marketplace, por si só, não prova que todos
+      os aplicativos sejam inseguros.
+    d: A autorização do usuário não contorna a análise da organização nem reduz o escopo de repositórios do aplicativo.

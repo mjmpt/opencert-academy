@@ -1,0 +1,28 @@
+id: az700-q-0008
+exam: az-700
+lang: fr
+scenario: Une zone DNS privée contient l’enregistrement de base de données correct et est liée au réseau virtuel
+  de l’application. Une machine virtuelle d’application utilise un serveur DNS personnalisé configuré directement
+  sur le réseau virtuel et ne parvient pas à résoudre le nom.
+question: Quelle est la meilleure vérification de conception à effectuer ensuite ?
+options:
+- id: a
+  text: Configure the custom resolver to forward the private suffix through an Azure DNS Private Resolver inbound
+    endpoint
+- id: b
+  text: Replace the private zone with a public DNS zone
+- id: c
+  text: Confirm the VM has an Internet-facing public IP address
+- id: d
+  text: Peer the VNet with itself so the private zone link is applied
+explanation:
+  correct: La machine virtuelle envoie les requêtes à son résolveur personnalisé. Ce résolveur a besoin d’un chemin
+    de transfert vers Azure DNS, par exemple un redirecteur conditionnel qui cible le point de terminaison entrant
+    du résolveur.
+  wrong:
+    b: Rendre la zone publique exposerait un espace de noms et ne corrigerait toujours pas le chemin des requêtes
+      DNS personnalisées.
+    c: Une adresse accessible depuis Internet n’a aucun lien avec la résolution de la zone privée et ne corrigerait
+      pas le chemin passant par le résolveur personnalisé.
+    d: La liaison d’une zone DNS privée et l’appairage de réseaux virtuels répondent à des objectifs différents.
+      L’appairage d’un réseau virtuel avec lui-même ne résout pas le problème DNS.

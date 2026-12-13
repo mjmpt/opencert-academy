@@ -1,0 +1,20 @@
+id: dbde-q-0037
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: チケット管理プラットフォームでは、ネットワークの再試行後に同一のイベント行が再送されます。ソース契約では、transaction_idの一意性はtenant_id内に限られると保証されています。
+question: 別々のテナントを統合せずに完全一致する再試行を削除するには、エンジニアはどのキーを使用すべきですか？
+options:
+- id: a
+  text: transaction_idのみ
+- id: b
+  text: event_timeとamount
+- id: c
+  text: tenant_idとtransaction_id
+- id: d
+  text: 取り込み時刻を含むすべてのペイロード列
+explanation:
+  correct: ソースが一意性を保証するのはテナント内に限られるため、tenant_idとtransaction_idの組み合わせによって、別のテナントのイベントを統合せずに再試行を識別できます。
+  wrong:
+    a: 指定された契約ではtransaction_idのみではグローバルに一意ではないため、異なるテナントのイベントが統合される可能性があります。
+    b: event_timeとamountは、一意性が保証された識別フィールドではありません。再試行時に異なる場合や、無関係なイベントと一致する場合があります。
+    d: 再送時には取り込み時刻が変わる可能性があるため、これを含めると同一のソースイベントが一致しなくなります。

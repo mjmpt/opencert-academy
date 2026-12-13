@@ -1,0 +1,19 @@
+id: pmp-q-0210
+exam: pmp
+lang: pl
+scenario: Wdrożenie systemu związane z fuzją obejmuje dwie kultury organizacyjne, w których używa się różnych narzędzi i żargonu.
+question: Które dwa działania najlepiej wspierają zmianę organizacyjną? (Wybierz dwie odpowiedzi).
+options:
+- id: a
+  text: Narzucić wszędzie identyczny przepływ pracy centrali od pierwszego dnia
+- id: b
+  text: Komunikować się wyłącznie za pośrednictwem biura programu, używając terminologii centrali
+- id: c
+  text: Ocenić każdą kulturę i dostosować tempo wdrożenia, język oraz dobór ambasadorów zmiany do poszczególnych lokalizacji
+- id: d
+  text: Ocenić wpływ w każdej lokalizacji i sfinansować tamtejsze wsparcie, jeśli obciążenie jest większe
+explanation:
+  correct: Ocena kultury w każdej lokalizacji i wsparcie dostosowane do wpływu zmiany umożliwiają jej wdrożenie. Jednolite narzucenie rozwiązania i komunikacja wyłącznie językiem centrali pomijają rozpoznane różnice.
+  wrong:
+    a: Jednolite narzucenie rozwiązania od pierwszego dnia maksymalizuje różnice w poziomie oporu.
+    b: Terminologia centrali pomija lokalne znaczenia i zaufanie.

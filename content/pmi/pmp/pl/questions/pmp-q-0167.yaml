@@ -1,0 +1,20 @@
+id: pmp-q-0167
+exam: pmp
+lang: pl
+scenario: Ustalono progi eskalacji, ale przekroczenie kosztów dwukrotnie wyższe od progu jest przez miesiące obsługiwane lokalnie, bo nikt nie chce zwołać forum.
+question: Jaką wadę zasad zarządzania ujawnia ta sytuacja?
+options:
+- id: a
+  text: Sponsorzy wolą być zaskakiwani
+- id: b
+  text: Progi bez kultury ich egzekwowania i obowiązków raportowania nie zapewniają skutecznego zarządzania
+- id: c
+  text: Progi są zbyt precyzyjne
+- id: d
+  text: Lokalne rozstrzyganie zawsze oznacza prawidłową decentralizację
+explanation:
+  correct: Zasady zarządzania to struktura, reguły oraz obowiązki w zakresie raportowania i etyki, które nadają progom moc. Nieegzekwowane progi są tylko ozdobą.
+  wrong:
+    a: Niespodzianki niszczą zaufanie sponsora i wartość prognoz.
+    c: Problemem nie jest precyzja, lecz nieprzestrzeganie progów.
+    d: Ukrywanie przekroczenia nie oznacza przekazania uprawnień.

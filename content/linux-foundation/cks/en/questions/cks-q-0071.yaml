@@ -1,0 +1,43 @@
+id: cks-q-0071
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A responder can patch ordinary Pods but receives a forbidden response when adding an approved diagnostic
+  container to a running workload.
+question: Which permission should the cluster administrator review for this operation?
+options:
+- id: a
+  text: get on services in the workload namespace.
+- id: b
+  text: create on deployments in the workload namespace.
+- id: c
+  text: patch and update on pods/ephemeralcontainers.
+- id: d
+  text: list on nodes in the cluster.
+answer:
+- c
+explanation:
+  correct: Adding an ephemeral container uses the pods/ephemeralcontainers subresource and requires explicit authorization.
+  wrong:
+    a: Reading Services does not authorize an update to a Pod's ephemeral container subresource.
+    b: Creating Deployments does not grant the distinct ephemeralcontainers operation.
+    d: Node listing provides inventory access but does not authorize the Pod subresource request.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/
+  title: Ephemeral Containers (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - pods/ephemeralcontainers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

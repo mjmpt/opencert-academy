@@ -1,0 +1,49 @@
+id: pcpp1-q-0005
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A device-reading class can add readings only when both operands are the same supported type. Another library
+  may later supply its own reflected addition method for mixed operands.
+question: What should __add__ return when the other operand is a type this class does not support?
+options:
+- id: a
+  text: Return NotImplemented so Python can consider the reflected operation or fallback.
+- id: b
+  text: Return None to mark that no numeric value was produced.
+- id: c
+  text: Raise NotImplementedError so Python retries the operation on the other operand.
+- id: d
+  text: Return False so the expression can be used in a condition.
+answer:
+- a
+explanation:
+  correct: NotImplemented signals that this method does not handle the operand pairing. Python may then try a reflected
+    method or apply its operator fallback.
+  wrong:
+    b: None is an ordinary return value and does not request the operator dispatch protocol.
+    c: NotImplementedError is an exception and does not tell Python to perform reflected numeric dispatch.
+    d: False is a Boolean value, not a signal that the method declines this operand type.
+sources:
+- url: https://docs.python.org/3/reference/datamodel.html#emulating-numeric-types
+  title: 'Python Data Model: Emulating Numeric Types'
+  checked: '2026-12-13'
+  expect:
+  - return NotImplemented
+- url: https://pythoninstitute.org/pcpp1-32-101-exam-syllabus
+  title: PCPP1-32-101 Exam Syllabus
+  checked: '2026-12-13'
+  expect:
+  - numeric
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

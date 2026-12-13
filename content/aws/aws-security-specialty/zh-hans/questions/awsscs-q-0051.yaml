@@ -1,0 +1,20 @@
+id: awsscs-q-0051
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 数据管道向 Amazon S3 存储桶发送对象请求。审查发现有一个客户端使用 HTTP，团队希望存储桶本身拒绝明文请求，即使身份策略允许访问也是如此。
+question: 哪种存储桶策略条件最适合强制使用 HTTPS，同时不指定最低 TLS 版本？
+options:
+- id: a
+  text: 要求每个 PutObject 请求都使用服务器端加密。
+- id: b
+  text: 当 s3:TlsVersion 大于 1.2 时拒绝请求。
+- id: c
+  text: 仅当源 IP 位于 VPC CIDR 范围内时允许请求。
+- id: d
+  text: 当 aws:SecureTransport 为 false 时拒绝请求。
+explanation:
+  correct: aws:SecureTransport 用于评估请求是否使用了 HTTPS。针对 false 设置显式拒绝可阻止明文传输，同时不限制具体的 TLS 版本。
+  wrong:
+    a: 服务器端加密可保护接收后存储的对象，但不能阻止请求负载通过 HTTP 到达。
+    b: 对 TLS 版本使用大于比较并不能表达仅允许 HTTPS 的行为，而且对于最低版本要求而言，限制的版本方向也不正确。
+    c: 源 IP 条件会限制网络来源，但不能确定请求是否使用了加密传输。

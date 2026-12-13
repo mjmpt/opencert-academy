@@ -1,0 +1,43 @@
+id: gcd-q-0038
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service has a request-based objective of 99.9% successful requests. During a compliance period it receives
+  500,000 eligible requests.
+question: How many bad requests fit within the objective’s nominal error budget?
+options:
+- id: a
+  text: '500'
+- id: b
+  text: 5,000
+- id: c
+  text: '50'
+- id: d
+  text: 499,500
+answer:
+- a
+explanation:
+  correct: The budget is (1 minus 0.999) multiplied by 500,000, which equals 500 bad requests.
+  wrong:
+    b: This uses a 1% allowance, equivalent to a 99% goal.
+    c: This uses 0.01% rather than the 0.1% allowance.
+    d: This counts the good-request target rather than the permitted bad requests.
+sources:
+- url: https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring
+  title: Concepts in service monitoring
+  checked: '2026-12-13'
+  expect:
+  - Error budgets let you track how many bad individual events
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

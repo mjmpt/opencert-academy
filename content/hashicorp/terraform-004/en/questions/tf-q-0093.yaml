@@ -1,0 +1,47 @@
+---
+id: tf-q-0093
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-7a
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An existing object should be attached to a configured resource address through the Terraform CLI.
+question: 'Which subcommand completes the import operation: `terraform ____ aws_s3_bucket.archive archive-prod-42`?'
+options:
+- id: a
+  text: plan
+- id: c
+  text: import
+- id: b
+  text: state show
+- id: d
+  text: apply
+answer:
+- c
+explanation:
+  correct: Use the import subcommand to associate the provider object with the configured resource address.
+  wrong:
+    a: plan previews proposed changes and does not create the import binding.
+    b: state show inspects an existing binding.
+    d: apply is not the import subcommand.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/import
+  title: terraform import command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform import command reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- import
+fold_case: true
+---

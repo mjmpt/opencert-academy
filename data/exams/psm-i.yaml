@@ -1,0 +1,52 @@
+# Professional Scrum Master I (PSM I). Official Scrum.org assessment page and
+# Professional Scrum Competencies checked 2026-12-12. Objective labels are
+# concise paraphrases of the exam page's published focus areas.
+exams:
+  - id: psm-i
+    vendor: Scrum.org
+    name: "Professional Scrum Master I (PSM I)"
+    code: PSM I
+    version: "Current PSM I assessment, based on the most recent English Scrum Guide"
+    target_for_content: true
+    version_notes: "Scrum.org's current assessment page defines the assessment by three Professional Scrum Competencies and their listed focus areas. Scrum.org states assessments use the most recent English Scrum Guide. The official Scrum Guide page currently provides the 2020 Guide; the competency page is the assessment outline used here."
+    exam_languages: [en, ja, zh-hans]
+    language_notes: "Scrum.org lists English and Japanese. Simplified Chinese is available through scrum.org.cn. Polish is not listed as an assessment language. Google Translate is an optional browser translation method, not an official exam-language offer."
+    question_count: "80"
+    question_types: [multiple choice, multiple answer, true/false]
+    duration_minutes: 60
+    passing_score: "85%"
+    aliases: ["PSM I", "Professional Scrum Master I"]
+    practice: { questions: 80, minutes: 60, scale_min: 0, scale_max: 100, pass: 85, percent: true, estimated: [], note: "Practice count, duration and threshold match the published assessment facts." }
+    price_usd: "$200 per attempt"
+    retirement: "not stated; lifetime certification"
+    level: fundamentals
+    checked: 2026-12-12
+    notes: "Course attendance is not a prerequisite. Scrum.org provides competency performance breakdowns but publishes no fixed passing score for each competency."
+    sources:
+      - https://www.scrum.org/assessments/professional-scrum-master-i-certification
+      - https://www.scrum.org/professional-scrum-competencies
+      - https://www.scrum.org/support/are-professional-level-assessments-available-other-languages
+      - https://www.scrum.org/resources/scrum-guide
+    domains:
+      - id: psmi-framework
+        name: "Understanding and Applying the Scrum Framework"
+        objectives:
+          - { id: psmi-framework-1, name: "Explain how empiricism supports transparency, inspection and adaptation" }
+          - { id: psmi-framework-2, name: "Apply Scrum values when making team decisions" }
+          - { id: psmi-framework-3, name: "Explain Scrum Team accountabilities and team operation" }
+          - { id: psmi-framework-4, name: "Apply Scrum events and understand their purposes" }
+          - { id: psmi-framework-5, name: "Explain Scrum artifacts and their commitments" }
+          - { id: psmi-framework-6, name: "Use the Definition of Done to support quality and transparency" }
+      - id: psmi-people
+        name: "Developing People and Teams"
+        objectives:
+          - { id: psmi-people-1, name: "Support teams in managing their own work" }
+          - { id: psmi-people-2, name: "Facilitate effective collaboration" }
+          - { id: psmi-people-3, name: "Use coaching to help people and teams improve" }
+      - id: psmi-products
+        name: "Managing Products with Agility"
+        objectives:
+          - { id: psmi-products-1, name: "Forecast product outcomes and plan releases" }
+          - { id: psmi-products-2, name: "Manage product value" }
+          - { id: psmi-products-3, name: "Manage the Product Backlog" }
+          - { id: psmi-products-4, name: "Engage stakeholders and customers" }

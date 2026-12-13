@@ -1,0 +1,45 @@
+id: kcsa-q-0085
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment service runs an image-processing container that only needs to read requests and write temporary
+  files under /work. The security review finds that its root filesystem is writable.
+question: Which change most directly limits writes to the image filesystem while preserving its required scratch
+  path?
+options:
+- id: a
+  text: Set allowPrivilegeEscalation to true and retain the current filesystem.
+- id: b
+  text: Enable hostNetwork and mount the container root at /work.
+- id: c
+  text: Add a NetworkPolicy that permits ingress only from the gateway.
+- id: d
+  text: Set readOnlyRootFilesystem to true and mount a writable volume at /work.
+answer:
+- d
+explanation:
+  correct: A read-only root filesystem restricts writes to the image layer, while a separate writable mount can
+    provide the application’s required scratch space.
+  wrong:
+    a: Allowing privilege escalation increases process authority and does not make the root filesystem read-only.
+    b: Host networking changes network namespace use and is unrelated to writable container files.
+    c: NetworkPolicy restricts selected network flows and does not control filesystem writes.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Configure a Security Context for a Pod or Container (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Set the security context for a Pod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

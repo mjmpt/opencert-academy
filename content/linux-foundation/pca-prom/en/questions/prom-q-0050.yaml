@@ -1,0 +1,45 @@
+id: prom-q-0050
+exam: pca-prom
+objective_ids:
+- pca-prom-promql-histograms
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A canary emits native histogram samples for RPC duration. The team wants a p90 by cluster.
+question: Which query shape matches the native representation?
+options:
+- id: a
+  text: histogram_quantile(0.9, sum by (cluster, le) (rate(rpc_duration_seconds_bucket[5m])))
+- id: b
+  text: histogram_quantile(0.9, sum by (le) (rate(rpc_duration_seconds[5m])))
+- id: c
+  text: histogram_quantile(0.9, sum by (cluster) (rate(rpc_duration_seconds[5m])))
+- id: d
+  text: quantile_over_time(0.9, rpc_duration_seconds[5m])
+answer:
+- c
+explanation:
+  correct: Native histogram samples contain their bucket data in a composite sample, so rate and aggregate by cluster
+    without selecting _bucket or preserving le.
+  wrong:
+    a: This assumes classic bucket series, which are not the described native samples.
+    b: le is not the native histogram grouping requirement.
+    d: quantile_over_time is a different range aggregation.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: Query functions (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - histogram_quantile(φ scalar, b instant-vector) calculates the φ-quantile
+  - Use the rate() function to specify the time window for the quantile calculation.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

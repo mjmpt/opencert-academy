@@ -1,0 +1,16 @@
+id: pmp-q-0092
+exam: pmp
+lang: pl
+scenario: 'Przy zatwierdzaniu prognozowano korzyści w postaci skrócenia czasu obsługi o 20 procent. Nikt nie przygotował sposobu pomiaru czasu obsługi przed wdrożeniem ani po nim.'
+question: 'Którego mechanizmu brakuje?'
+options:
+  - { id: a, text: 'Verify a measurement system is in place to track benefits' }
+  - { id: b, text: 'Identify value components' }
+  - { id: c, text: 'Assess opportunities to deliver value incrementally' }
+  - { id: d, text: 'Examine business value throughout' }
+explanation:
+  correct: 'Wyraźnym mechanizmem jest weryfikacja, czy istnieje system pomiaru korzyści. Bez wartości bazowych i narzędzi pomiarowych nie można zweryfikować prognozowanych korzyści.'
+  wrong:
+    b: 'Składniki wartości mogły zostać zidentyfikowane. Brakuje pomiaru.'
+    c: 'Możliwości realizacji etapowej wymagają pomiaru, który potwierdzi ich wartość.'
+    d: 'Analiza wartości przez cały projekt wymaga narzędzi pomiarowych.'

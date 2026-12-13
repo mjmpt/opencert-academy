@@ -1,0 +1,46 @@
+id: kcsa-q-0122
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A response team has telemetry for a Kubernetes cluster and needs to compare detected behavior with a shared
+  knowledge base of adversary tactics and techniques. It is not redesigning the application architecture.
+question: Which resource should the team use for that mapping?
+options:
+- id: a
+  text: An SBOM, as a record of tactics and techniques.
+- id: b
+  text: The Kubernetes Security Checklist, as a complete adversary behavior catalog.
+- id: c
+  text: MITRE ATT&CK, as a knowledge base for adversary behavior.
+- id: d
+  text: STRIDE, as a source of observed attacker procedures.
+answer:
+- c
+explanation:
+  correct: ATT&CK provides a knowledge base of adversary tactics and techniques and can help structure detection
+    coverage.
+  wrong:
+    a: An SBOM lists software components and relationships, not adversary tactics.
+    b: The checklist covers Kubernetes security practices, not a catalog of adversary behaviors.
+    d: STRIDE is a set of threat categories for analysis, not a database of observed procedures.
+sources:
+- url: https://attack.mitre.org/resources/
+  title: Get Started with ATT&CK (MITRE)
+  checked: '2026-12-13'
+  expect:
+  - knowledge base of adversarial techniques
+  - tactics
+  - techniques
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsdeng-q-0079
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 分析师有权查询某个表，但在运维工作组中启动查询时收到访问错误。
+question: 管理员应首先检查什么？
+options:
+- id: a
+  text: 分析师使用该工作组的权限
+- id: b
+  text: 该表是否具有 Redshift 排序键
+- id: c
+  text: S3 存储桶是否已启用网站托管
+- id: d
+  text: Athena 控制台是否正在使用已保存的查询
+explanation:
+  correct: Athena 除了要求具备相关数据访问权限外，还要求拥有对所选工作组的权限。
+  wrong:
+    b: Redshift 表设计不决定 Athena 工作组授权。
+    c: 网站托管不会授予查询访问权限。
+    d: 已保存查询的状态不能证明拥有工作组权限。

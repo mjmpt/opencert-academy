@@ -1,0 +1,46 @@
+id: ghactions-q-0048
+exam: github-actions
+objective_ids:
+- gha-consume-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A release manager cannot find yesterday's package in a run's Artifacts section. The workflow uploaded
+  artifacts, but this repository uses a shorter retention period than the documented default.
+question: Which check best distinguishes expiration from a failed upload?
+options:
+- id: a
+  text: Check only whether the run result was successful.
+- id: b
+  text: Compare the run age and retention setting, then inspect whether upload completed.
+- id: c
+  text: Search the source branch for a file with the same package name.
+- id: d
+  text: Rerun the workflow and assume the earlier artifact is restored.
+answer:
+- b
+explanation:
+  correct: Retention controls how long an uploaded artifact remains available, while the job and step record shows
+    whether the upload actually ran.
+  wrong:
+    a: A successful workflow can omit an artifact or skip its upload step, and success alone does not establish
+      retention status.
+    c: A source file in the branch is not the uploaded artifact associated with this workflow run.
+    d: A new run can produce a new artifact, but it does not prove whether the prior artifact expired or failed
+      to upload.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts
+  title: Downloading workflow artifacts
+  checked: '2026-12-13'
+  expect:
+  - You can download archived artifacts before they automatically expire
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

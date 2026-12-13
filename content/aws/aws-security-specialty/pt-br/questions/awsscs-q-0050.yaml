@@ -1,0 +1,23 @@
+id: awsscs-q-0050
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um analista de segurança descobre que uma política de bucket do S3 concede acesso a uma conta externa. A empresa
+  confirma que uma função específica do fabricante precisa baixar um prefixo específico de relatórios.
+question: Qual é a melhor próxima ação para reduzir o acesso não intencional e manter o uso aprovado?
+options:
+- id: a
+  text: Remover toda a política do bucket e pedir ao fabricante que tente novamente
+- id: b
+  text: Manter a concessão para toda a conta porque o fabricante tem um contrato comercial
+- id: c
+  text: Adicionar AdministratorAccess à função do fabricante para evitar futuras negações
+- id: d
+  text: Restringir a entidade principal, as ações e os recursos à função e ao prefixo aprovados e, em seguida, testar o acesso
+explanation:
+  correct: O caso de uso confirmado justifica uma concessão externa restrita. Limite a entidade principal e o escopo dos objetos
+    e, em seguida, verifique as solicitações permitidas e negadas.
+  wrong:
+    a: Remover todo o acesso pode interromper o fluxo de trabalho aprovado e não preserva a necessidade comercial documentada.
+    b: Um contrato não justifica acesso para toda a conta quando uma função e um prefixo específicos são suficientes.
+    c: AdministratorAccess excede em muito o necessário para baixar relatórios e não corrige a concessão excessivamente ampla
+      ao recurso.

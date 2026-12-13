@@ -1,0 +1,48 @@
+id: awsscs-q-0007
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An incident reviewer must determine whether CloudTrail files already delivered to S3 were altered or removed.
+  The trail is configured to create digest files, but no validation process has been run.
+question: What should the reviewer do to test the delivered files?
+options:
+- id: a
+  text: Query the digest files with CloudWatch Logs Insights and treat a successful query as validation.
+- id: b
+  text: Turn on log file integrity validation again, which automatically validates every stored object.
+- id: c
+  text: Enable S3 server access logging, which retrospectively verifies existing CloudTrail objects.
+- id: d
+  text: Use the AWS CLI integrity validation operation against the location where CloudTrail delivered the files.
+answer:
+- d
+explanation:
+  correct: CloudTrail integrity validation must be performed with the AWS CLI or a suitable implementation. The
+    CLI validates files at their delivery location.
+  wrong:
+    a: CloudWatch Logs Insights searches ingested log events. It does not verify CloudTrail digest signatures or
+      file hashes.
+    b: Enabling the feature causes digest delivery, but AWS explicitly distinguishes enabling it from validating
+      the files.
+    c: S3 server access logging records requests to a bucket. It does not retrospectively validate CloudTrail object
+      integrity.
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
+  title: Validating CloudTrail log file integrity (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - use the AWS CLI to validate the files
+  - does not validate the integrity of the files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

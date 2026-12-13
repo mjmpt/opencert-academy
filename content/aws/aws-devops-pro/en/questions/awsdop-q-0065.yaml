@@ -1,0 +1,43 @@
+id: awsdop-q-0065
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reviewer finds that a new production log group has no expiration configured.
+question: What should the administrator expect unless a retention policy is set?
+options:
+- id: a
+  text: Events are automatically deleted after seven days
+- id: b
+  text: Events are retained indefinitely by default
+- id: c
+  text: The group is archived to S3 automatically
+- id: d
+  text: Events are deleted when the source EC2 instance terminates
+answer:
+- b
+explanation:
+  correct: CloudWatch Logs keeps log data indefinitely by default. It does not automatically choose seven days,
+    export every group to S3, or tie log retention to an EC2 instance lifecycle.
+  wrong:
+    a: Seven days is not the default. The group needs an explicit retention setting for automatic expiration.
+    c: CloudWatch Logs does not automatically archive each group to S3. An export or subscription path must be configured.
+    d: Log retention is a log group setting, independent of whether the source EC2 instance still exists.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - By default, logs are kept indefinitely and never expire
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

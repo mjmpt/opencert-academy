@@ -1,0 +1,46 @@
+id: kcsa-q-0098
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team has a signed image, but an audit asks whether it came from
+  the reviewed source revision and approved builder.
+question: Which evidence most directly supports that production claim?
+options:
+- id: a
+  text: A vulnerability scan report without an artifact identifier
+- id: b
+  text: A successful readiness probe from one running Pod
+- id: c
+  text: A validated signed provenance statement linking source, builder, and artifact
+    digest
+- id: d
+  text: A registry tag named after the release date
+answer:
+- c
+explanation:
+  correct: Validated provenance connects the artifact to its source and build process,
+    while the signature protects the statement's integrity under a trusted identity.
+  wrong:
+    b: Readiness reports application availability, not build origin.
+    d: A tag is a convenient label and may be reassigned.
+    a: A scan may identify findings but without the digest it cannot reliably be tied
+      to the deployed artifact.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/
+  title: Verify Signed Kubernetes Artifacts
+  checked: '2026-12-13'
+  expect:
+  - Verify the SHA256 sum
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

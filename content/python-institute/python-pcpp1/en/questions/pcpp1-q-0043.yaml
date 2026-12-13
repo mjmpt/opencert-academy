@@ -1,0 +1,45 @@
+id: pcpp1-q-0043
+exam: python-pcpp1
+objective_ids:
+- python-pcpp1-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A maintenance team reviews a public function that writes failed import rows to a report. Callers need
+  to know that the function creates a file and returns the number of rows written.
+question: Where should the function document these caller-visible behaviors so Python inspection tools can retrieve
+  them?
+options:
+- id: a
+  text: In a triple-quoted string as the function's first statement.
+- id: b
+  text: In a comment immediately above the function definition.
+- id: c
+  text: In a string assigned after the function's first executable statement.
+- id: d
+  text: In a module-level variable named after the function.
+answer:
+- a
+explanation:
+  correct: A string literal in the first statement position is the function docstring and is available through its
+    documentation attribute.
+  wrong:
+    b: A comment helps a source reader but is not stored as the function's docstring.
+    c: A later string expression is not the first statement and does not become the function docstring.
+    d: A separate module variable is not attached as the function's documentation.
+sources:
+- url: https://peps.python.org/pep-0257/
+  title: PEP 257 Docstring Conventions
+  checked: '2026-12-13'
+  expect:
+  - A docstring is a string literal that occurs as the first statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101

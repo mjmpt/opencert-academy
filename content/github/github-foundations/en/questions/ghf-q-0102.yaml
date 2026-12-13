@@ -1,0 +1,44 @@
+id: ghf-q-0102
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pilot integration requests access to every repository although only two repositories need its reporting
+  feature.
+question: What is the soundest next administrative step?
+options:
+- id: a
+  text: Ask the owner to justify the broader permissions and limit scope for the pilot where available.
+- id: b
+  text: Install it organization-wide so future teams avoid another review.
+- id: c
+  text: Reject it solely because every Marketplace app is unsafe.
+- id: d
+  text: Authorize it as a user to bypass organization review.
+answer:
+- a
+explanation:
+  correct: The owner should explain the requested access, and the pilot should use the narrowest available repository
+    scope.
+  wrong:
+    b: Installing across the organization grants broader access than the pilot needs and avoids the needed review.
+    c: A broad request merits scrutiny, but Marketplace availability alone is not evidence that every app is unsafe.
+    d: User authorization does not bypass organization review or reduce the app’s repository scope.
+sources:
+- url: https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-github-marketplace-for-your-organizations
+  title: Installing a GitHub App from GitHub Marketplace for your organizations
+  checked: '2026-12-13'
+  expect:
+  - select All repositories or Only select repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

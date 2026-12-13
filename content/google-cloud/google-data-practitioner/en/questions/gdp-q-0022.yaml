@@ -1,0 +1,45 @@
+id: gdp-q-0022
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A sales analyst builds a dashboard from an Explore but cannot save it in the team folder.
+question: The analyst can use the Explore but lacks the folder’s Manage Access, Edit level. What should the administrator
+  do?
+options:
+- id: a
+  text: Give the analyst database owner rights
+- id: b
+  text: Grant the analyst the required folder access or choose an approved folder
+- id: c
+  text: Make the dashboard public to all users
+- id: d
+  text: Move the Explore into the analyst’s personal folder
+answer:
+- b
+explanation:
+  correct: Saving content requires the appropriate folder access and Looker permissions. Database owner rights do
+    not grant folder editing, public access is excessive, and relocating the Explore does not resolve dashboard
+    folder authorization.
+  wrong:
+    a: Database ownership is unrelated to Looker folder content permissions and grants excessive data authority.
+    c: Public access bypasses the intended audience boundary and does not resolve the missing approved folder permission.
+    d: Moving an Explore does not grant the analyst edit access to the dashboard’s destination folder.
+sources:
+- url: https://docs.cloud.google.com/looker/docs/creating-user-defined-dashboards?hl=en
+  title: Dashboard folder access (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Manage Access, Edit access level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

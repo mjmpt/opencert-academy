@@ -1,0 +1,20 @@
+id: ica-q-0024
+exam: istio-ica
+lang: zh-hans
+scenario: 一家公司通过 Istio 出站网关路由一个已获批准的 HTTPS 合作伙伴主机名。Gateway 日志显示请求已到达，但审计人员要求证明工作负载无法绕过网关，直接从工作节点发出流量。
+question: 哪项额外控制最能满足该要求？
+options:
+- id: a
+  text: 为该合作伙伴主机名添加 DestinationRule 重试策略。
+- id: b
+  text: 实施网络策略或防火墙规则，禁止绕过网关路径的直接出站流量。
+- id: c
+  text: 为每个公共域添加通配符 ServiceEntry。
+- id: d
+  text: 将 VirtualService 中出站网关目标的权重改为 100。
+explanation:
+  correct: 通过 sidecar 代理进行 Istio 路由本身无法阻止绕过。必须使用网络层控制阻止其他出站路径，并允许流量通过获准的网关出口。
+  wrong:
+    a: 重试会影响重复连接尝试，不会改变绕过代理的工作负载可用的网络路径。
+    c: 通配符注册条目会扩大网格的识别范围，但不会阻止数据包。它会削弱目标范围限制，且无法强制实施边界。
+    d: 权重为 100 的路由会为遵循已配置路由的流量选择网关，但无法阻止流量绕过代理。

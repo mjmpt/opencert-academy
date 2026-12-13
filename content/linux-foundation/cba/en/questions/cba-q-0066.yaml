@@ -1,0 +1,51 @@
+id: cba-q-0066
+objective_ids:
+- cba-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An app team needs to change the rendering of one existing frontend extension supplied by a plugin. The
+  plugin otherwise meets requirements, and the current frontend system documents an override for that extension.
+question: Which mechanism best matches the stated replacement requirement?
+options:
+- id: a
+  text: Provide a focused frontend extension override and review its upgrade compatibility.
+- id: b
+  text: Change a service implementation shared by backend plugins.
+- id: c
+  text: Configure an unrelated route to point at the same page.
+- id: d
+  text: Add a second backend plugin and expect it to replace the browser extension.
+answer:
+- a
+explanation:
+  correct: An extension override replaces an existing frontend extension; the team should test that focused override
+    as the app evolves.
+  wrong:
+    b: A backend service implementation does not control frontend rendering.
+    c: Route configuration may change navigation but does not replace the target extension’s rendering.
+    d: A backend plugin does not replace a frontend extension.
+sources:
+- url: https://backstage.io/docs/overview/architecture-overview/
+  title: Architecture overview (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - The frontend includes the core Backstage UI
+  - The backend includes the backend plugins
+- url: https://backstage.io/docs/frontend-system/architecture/plugins/
+  title: Frontend Plugins (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Frontend plugins are a foundational building block
+  - Each plugin is typically shipped in a separate NPM package
+exam: cba
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

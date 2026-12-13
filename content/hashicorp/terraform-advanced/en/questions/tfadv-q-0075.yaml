@@ -1,0 +1,46 @@
+id: tfadv-q-0075
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-6b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A growing company is splitting a monolithic HCP Terraform configuration among networking, application,
+  and monitoring teams with separate release schedules.
+question: Which design decision best supports independent ownership while keeping workspace dependencies explicit?
+options:
+- id: a
+  text: Keep all components in one workspace and grant every team Manage all workspaces.
+- id: b
+  text: Create a workspace for every resource and duplicate all configuration values.
+- id: c
+  text: Split by owned component, then define and permission a narrow interface for shared values.
+- id: d
+  text: Create separate projects and assume they automatically share state between workspaces.
+answer:
+- c
+explanation:
+  correct: Component workspaces can align with team ownership and lifecycle. Dependencies across state boundaries
+    need an explicit, permissioned sharing contract.
+  wrong:
+    a: A shared workspace retains common state and run context while broad permissions defeat independent ownership.
+    b: One workspace per resource adds needless administration and duplicated values without a useful ownership
+      boundary.
+    d: Projects organize workspaces but do not merge or share their state automatically.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/workspaces
+  title: Workspaces (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - break down large monolithic Terraform configurations into smaller ones
+  - assign each one to its own workspace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

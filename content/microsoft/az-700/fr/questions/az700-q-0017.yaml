@@ -1,0 +1,28 @@
+id: az700-q-0017
+exam: az-700
+lang: fr
+scenario: Un ingénieur réseau crée un VPN S2S Azure vers une succursale. Le point
+  de terminaison public de la succursale est 203.0.113.40 et son réseau local accessible
+  est 10.44.0.0/16. Le VNet Azure utilise 10.70.0.0/16.
+question: Quelle ressource Azure doit décrire le point de terminaison de la succursale
+  et les préfixes de son réseau local ?
+options:
+- id: a
+  text: A route table associated with the branch subnet
+- id: b
+  text: An Azure VPN client profile for each branch router
+- id: c
+  text: A local network gateway containing the public endpoint and remote prefixes
+- id: d
+  text: A network security group with the remote network as a service tag
+explanation:
+  correct: La passerelle de réseau local représente l’équipement VPN distant dans
+    la configuration Azure et enregistre son adresse publique ainsi que les préfixes
+    accessibles.
+  wrong:
+    a: Une table de routage contrôle le routage des sous-réseaux Azure et ne représente
+      pas le pair VPN distant.
+    b: Les profils clients P2S sont destinés aux clients individuels et ne définissent
+      pas un site distant S2S.
+    d: Un NSG filtre le trafic et ne peut pas définir le point de terminaison VPN
+      distant ni les préfixes de routes.

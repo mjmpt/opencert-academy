@@ -1,0 +1,22 @@
+id: ghactions-q-0008
+exam: github-actions
+lang: es
+scenario: 'Un trabajo de compilación crea un binario en su ejecutor. Un trabajo de despliegue tiene `needs: build`,
+  pero se inicia en otro ejecutor hospedado y no encuentra el archivo.'
+question: ¿Qué debería agregar el administrador?
+options:
+- id: a
+  text: Una salida de trabajo que contenga todos los bytes del binario.
+- id: b
+  text: 'Una condición `if: always()` en deploy.'
+- id: c
+  text: Una entrada `needs` para el nombre del flujo de trabajo.
+- id: d
+  text: Carga de artefactos en build y descarga de artefactos en deploy.
+explanation:
+  correct: Una dependencia de trabajo controla el orden y expone metadatos, no el sistema de archivos del ejecutor.
+    Transfiera el binario como artefacto.
+  wrong:
+    a: Las salidas están pensadas para valores pequeños, no para transferir un archivo de compilación.
+    b: Esto cambia las condiciones de ejecución y no transfiere ningún archivo.
+    c: '`needs` indica los ID de los trabajos, y una dependencia por sí sola tampoco compartiría los archivos.'

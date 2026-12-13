@@ -1,0 +1,20 @@
+id: kcn-q-0032
+exam: kcna
+lang: zh-hans
+scenario: 某个有效的 ServiceAccount 令牌在尝试列出其命名空间中的 ConfigMap 时收到 Forbidden 响应。这表示什么？
+question: 请求处理的哪个阶段可以解释此响应？
+options:
+- id: a
+  text: Pod Security Admission 拒绝了 API 列表请求
+- id: b
+  text: API server 完全无法解析该令牌
+- id: c
+  text: 该命名空间中没有 ConfigMap 对象
+- id: d
+  text: 身份已通过身份验证，但授权阶段拒绝了请求
+explanation:
+  correct: Forbidden 响应表示请求已到达授权阶段，且该身份没有适用的权限。
+  wrong:
+    a: Pod Security Admission 评估的是 Pod 准入，不负责普通 ConfigMap 列表操作的授权。
+    b: 无效或无法识别的凭据会在身份验证阶段失败，而不是产生此授权结果。
+    c: 如果调用方已获授权且没有匹配对象，通常会返回空集合。

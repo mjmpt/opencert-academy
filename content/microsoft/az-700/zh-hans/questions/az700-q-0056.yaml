@@ -1,0 +1,20 @@
+id: az700-q-0056
+exam: az-700
+lang: zh-hans
+scenario: 团队将 Azure Firewall 策略关联到已启用安全功能的 Virtual WAN 中心，但分支机构的 Internet 流量仍从本地出口流出。
+question: 工程师首先应检查什么？
+options:
+- id: a
+  text: 防火墙策略是否为每个公共目标都配置了网络规则
+- id: b
+  text: 中心的安全和路由配置是否会将 Internet 流量发送经过 Azure Firewall
+- id: c
+  text: 工作负载子网是否已重命名为 AzureFirewallSubnet
+- id: d
+  text: WAF 策略是否设置为 prevention 模式
+explanation:
+  correct: 关联策略本身并不能证明流量已按预期通过防火墙路由。请检查已启用安全功能的中心路由配置。
+  wrong:
+    a: 题目描述的问题是流量转发，而不是缺少允许所有公共目标的通用规则。
+    c: AzureFirewallSubnet 是在 VNet 中部署防火墙时使用的子网，并不能修复 Virtual WAN 分支机构路由。
+    d: WAF 控制 HTTP 应用程序流量，不负责转发 Virtual WAN 分支机构的 Internet 流量。

@@ -1,0 +1,42 @@
+id: ghf-q-0097
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer wants public activity from a particular maintainer to appear on their personal dashboard.
+question: Which action fits this goal?
+options:
+- id: a
+  text: Fork the maintainer’s repository.
+- id: b
+  text: Subscribe the entire company to the user’s profile.
+- id: c
+  text: Star the maintainer’s organization repository.
+- id: d
+  text: Follow the maintainer’s user account.
+answer:
+- d
+explanation:
+  correct: Following a user makes their public activity appear on your personal dashboard.
+  wrong:
+    a: Forking creates a copy of the repository; it does not add the maintainer’s activity to your dashboard.
+    b: GitHub profiles cannot be subscribed to on behalf of an entire company this way.
+    c: Starring a repository saves that repository but does not follow the maintainer’s activity.
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github/following-people
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - public activity on your personal dashboard
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: itil-q-0001
+exam: itil5f
+lang: es
+scenario: Un nuevo analista escribe que la aplicación de pagos es el servicio, que
+  la sala de servidores es el servicio y que el tiempo de actividad por sí solo demuestra
+  el valor. El responsable del servicio pide definiciones corregidas antes de un taller.
+question: ¿Qué conjunto de definiciones es correcto?
+options:
+- id: a
+  text: Un servicio aporta valor al facilitar resultados, la utilidad describe lo
+    que permite hacer y la garantía abarca cómo funciona
+- id: b
+  text: La utilidad sustituye a la garantía cuando el rendimiento es lo más importante
+- id: c
+  text: La aplicación en sí es el servicio, las instalaciones son el servicio y el
+    tiempo de actividad demuestra el valor
+- id: d
+  text: Un producto es un resultado, un servicio es una herramienta y el valor no
+    necesita un consumidor
+explanation:
+  correct: Un servicio facilita resultados. La utilidad abarca la adecuación al propósito
+    y la garantía asegura el rendimiento.
+  wrong:
+    b: Tanto la utilidad como la garantía son importantes. Un rendimiento sólido sin
+      una función útil sigue sin satisfacer al consumidor.
+    c: Una aplicación es un producto o recurso que respalda un servicio. No es el
+      servicio en sí, y el tiempo de actividad se refiere a la garantía, pero no demuestra
+      por sí solo el valor.
+    d: Los resultados corresponden a los consumidores. Los productos agrupan recursos
+      para prestar un servicio, y el valor siempre implica que un consumidor evalúe
+      el resultado.

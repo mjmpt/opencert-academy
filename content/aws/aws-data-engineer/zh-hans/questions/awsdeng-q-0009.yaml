@@ -1,0 +1,20 @@
+id: awsdeng-q-0009
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 基于脚本的 Glue 作业启用了书签，但由于脚本缺少文档所述的状态调用，每次重新运行都会扫描相同的输入。
+question: 要初始化并保存书签状态，需要进行哪项更改？
+options:
+- id: a
+  text: 每次写入输出后调用爬网程序。
+- id: b
+  text: 在启动时调用 job.init，并在处理成功后调用 job.commit。
+- id: c
+  text: 在读取源之前调用 job.commit，然后省略 job.init。
+- id: d
+  text: 仅将作业名称放入每个输出文件名中。
+explanation:
+  correct: Glue 书签脚本需要调用 job.init 来获取状态，并调用 job.commit 来保存状态更改。
+  wrong:
+    a: 爬网程序会更新目录元数据，但不会初始化书签状态。
+    c: 文档所述的顺序是在开始时初始化，并在结束时提交。
+    d: 输出命名不会加载或持久化书签状态。

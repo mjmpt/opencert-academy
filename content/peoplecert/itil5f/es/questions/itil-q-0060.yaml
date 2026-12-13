@@ -1,0 +1,20 @@
+id: itil-q-0060
+exam: itil5f
+lang: es
+scenario: Un servicio mejora la rapidez de resolución de tickets tras una sesión intensiva de formación, pero vuelve a empeorar en un trimestre porque no se conservaron las medidas y ningún responsable continuó el trabajo.
+question: ¿Qué principio de mejora explica el retroceso?
+options:
+- id: a
+  text: Las medidas provocan el retroceso
+- id: b
+  text: La mejora como componente permanente del sistema, con responsables, medidas y una cadencia regular, en lugar de acciones intensivas anuales
+- id: c
+  text: Los proyectos siempre producen mejoras permanentes
+- id: d
+  text: La formación intensiva es el modelo y se aplicó correctamente
+explanation:
+  correct: La mejora continua debe integrarse con responsables y una frecuencia de revisión. Las acciones intensivas sin medidas ni responsables pierden efecto cuando cambian las condiciones.
+  wrong:
+    a: La medición permite detectar el deterioro. No lo provoca.
+    c: Los proyectos terminan. Si la mejora no se integra, los avances dependen de la atención al proyecto, que acaba desviándose a otras tareas.
+    d: Una acción intensiva puede iniciar un cambio. El modelo exige comprobarlo y mantenerlo.

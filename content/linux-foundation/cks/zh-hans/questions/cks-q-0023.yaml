@@ -1,0 +1,20 @@
+id: cks-q-0023
+exam: cks
+lang: zh-hans
+scenario: 一个支持团队需要检查某个命名空间中的 Pod。管理员有一个可复用的 ClusterRole，其中仅包含针对 Pod 的读取动词。
+question: 哪种绑定能将此授权限制在所请求的命名空间内？
+options:
+- id: a
+  text: 创建一个将支持团队指定为主体的 ClusterRoleBinding。
+- id: b
+  text: 在目标命名空间中创建一个引用该 ClusterRole 的 RoleBinding。
+- id: c
+  text: 创建第二个 ClusterRole，并在其元数据中添加命名空间标签。
+- id: d
+  text: 在 kube-system 命名空间中创建一个引用该 ClusterRole 的 RoleBinding。
+explanation:
+  correct: RoleBinding 会在创建它的命名空间内授予所引用的权限，即使它引用的是 ClusterRole 也是如此。
+  wrong:
+    a: ClusterRoleBinding 会在整个集群范围内授予其 ClusterRole 权限。
+    c: ClusterRole 定义不会因元数据标签而变成命名空间级别。
+    d: 绑定的命名空间决定其范围，因此在 kube-system 中创建的绑定不会在目标命名空间中授予访问权限。

@@ -1,0 +1,44 @@
+id: cba-q-0042
+exam: cba
+objective_ids:
+- cba-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production Backstage deployment uses a static catalog location for a central descriptor. An operator
+  wants to remove that source without changing the deployed configuration.
+question: Which statement describes how this location must be removed?
+options:
+- id: a
+  text: Delete the resulting component through the catalog API, which also removes the static source.
+- id: b
+  text: Wait for the catalog processor to expire the static location automatically.
+- id: c
+  text: Remove the location from configuration and deploy that configuration change.
+- id: d
+  text: Rename the entity so the old location becomes invalid.
+answer:
+- c
+explanation:
+  correct: Static locations are controlled by configuration and cannot be removed through the catalog locations
+    API.
+  wrong:
+    a: The API cannot remove the static location itself; the configuration remains its source.
+    b: The documented behavior does not describe automatic expiration of static locations.
+    d: Renaming an entity does not remove its configured location and can introduce a second identity problem.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/configuration/
+  title: Catalog Configuration
+  checked: '2026-12-13'
+  expect:
+  - cannot be removed through the catalog locations API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

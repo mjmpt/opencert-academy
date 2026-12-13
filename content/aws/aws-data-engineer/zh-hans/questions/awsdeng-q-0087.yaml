@@ -1,0 +1,20 @@
+id: awsdeng-q-0087
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 审计员要求提供针对某个集群运行的所有 SQL 语句，包括由 BI 工具提交的语句。
+question: Query Editor v2 的历史记录是否足够？
+options:
+- id: a
+  text: 是，它会自动导入所有客户端的查询历史记录
+- id: b
+  text: 否，它显示的是通过 Query Editor v2 运行的查询，而非所有客户端的查询
+- id: c
+  text: 否，因为 Query Editor v2 从不存储查询历史记录
+- id: d
+  text: 是，如果禁用 Limit 100
+explanation:
+  correct: 文档说明，历史记录的范围是使用 Query Editor v2 运行的查询。
+  wrong:
+    a: 编辑器并未声称会导入所有客户端的查询。
+    c: Query Editor v2 确实会为其自身的编辑器和笔记本选项卡提供查询历史记录。
+    d: 结果数量限制不会改变历史记录的范围。

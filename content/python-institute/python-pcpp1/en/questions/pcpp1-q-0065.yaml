@@ -1,0 +1,47 @@
+id: pcpp1-q-0065
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A Python client calls `urlopen` for a REST API. The API returns HTTP 409 with a JSON error body indicating
+  that an operator changed the record concurrently.
+
+  '
+question: Which exception should the client inspect for the HTTP status and response headers?
+options:
+- id: a
+  text: '`json.JSONDecodeError`'
+- id: b
+  text: '`xml.etree.ElementTree.ParseError`'
+- id: c
+  text: '`urllib.error.HTTPError`'
+- id: d
+  text: '`KeyError`'
+answer:
+- c
+explanation:
+  correct: '`HTTPError` represents an HTTP error response and exposes its code, headers, and file-like response
+    body.'
+  wrong:
+    a: '`JSONDecodeError` indicates malformed JSON text. The 409 response is an HTTP outcome that should be classified
+      first.'
+    b: '`ParseError` reports malformed XML, but the stated issue is the HTTP status.'
+    d: '`KeyError` is raised for a missing dictionary key and does not represent an HTTP response.'
+sources:
+- url: https://docs.python.org/3/library/urllib.error.html
+  title: urllib.error, Exception classes raised by urllib.request
+  checked: '2026-12-13'
+  expect:
+  - An HTTP status code as defined
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

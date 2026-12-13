@@ -1,0 +1,36 @@
+id: az700-q-0021
+exam: az-700
+objective_ids:
+- az700-connectivity-1
+type: single
+difficulty_target: medium
+lang: de
+scenario: Ein neuer regionaler Hub benötigt ein zonenredundantes VPN-Gateway. Die
+  Kapazitätsplanung sieht über alle Verbindungen hinweg einen aggregierten VPN-Durchsatz
+  von etwa 4 Gbit/s vor. Das Team vergleicht aktuelle Azure VPN Gateway-SKUs für eine
+  neue Bereitstellung.
+question: Welche SKU sollte das Team angesichts der Arbeitslast und regionalen Verfügbarkeit
+  zuerst prüfen?
+options:
+- id: a
+  text: VpnGw1AZ, weil die Zonenredundanz die Durchsatzgrenze aufhebt
+- id: b
+  text: VpnGw2AZ, weil der Richtwert von 1.25 Gbit/s für ein Ziel von 4 Gbit/s nahe
+    genug liegt
+- id: c
+  text: Basic, weil der Durchsatz mit zusätzlichen Tunneln automatisch skaliert
+- id: d
+  text: VpnGw4AZ, weil der veröffentlichte Richtwert für den aggregierten Durchsatz
+    5 Gbit/s beträgt
+explanation:
+  correct: VpnGw4AZ ist die aufgeführte zonenredundante Option mit einem Richtwert
+    von 5 Gbit/s für den aggregierten Durchsatz und damit ein geeigneter Kandidat,
+    der für eine Anforderung von 4 Gbit/s geprüft werden sollte. Richtwerte sind keine
+    Garantien. Das Team sollte das tatsächliche Verkehrsprofil testen.
+  wrong:
+    a: VpnGw1AZ hat einen Richtwert von 650 Mbit/s für den aggregierten Durchsatz.
+      Zonenredundanz hebt die Kapazitätsgrenzen der SKU nicht auf.
+    b: VpnGw2AZ hat einen Richtwert von 1.25 Gbit/s für den aggregierten Durchsatz
+      und liegt damit unter dem angegebenen Ziel.
+    c: Basic skaliert nicht automatisch und erfüllt die angegebene Kapazitätsanforderung
+      nicht.

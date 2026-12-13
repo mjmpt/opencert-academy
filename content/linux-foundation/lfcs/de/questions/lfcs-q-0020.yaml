@@ -1,0 +1,25 @@
+id: lfcs-q-0020
+exam: lfcs
+lang: de
+scenario: Ein Rootless-Podman-Dienst muss für einen Reverseproxy auf demselben Host erreichbar sein. Die Anwendung
+  lauscht auf Containerport 8080, und der Proxy verbindet sich über Loopback.
+question: Welche Portzuordnung erfüllt die Anforderung, ohne den Port auf allen Hostschnittstellen freizugeben?
+options:
+- id: a
+  text: --network=host
+- id: b
+  text: --publish 127.0.0.1:8080:8080
+- id: c
+  text: --publish 8080:8080
+- id: d
+  text: --publish 0.0.0.0:8080:8080
+explanation:
+  correct: Wird der veröffentlichte Hostport an 127.0.0.1 gebunden, ist der Dienst über Loopback für den lokalen
+    Proxy verfügbar.
+  wrong:
+    a: Beim Hostnetzwerk entfällt der separate Netzwerk-Namespace des Containers. Die angeforderte gezielte Portzuordnung
+      wird dadurch nicht bereitgestellt.
+    c: Bei dieser Zuordnung ist keine Hostadresse explizit angegeben. Sie drückt daher die Anforderung aus, nur
+      Loopback zu verwenden.
+    d: Die Bindung an 0.0.0.0 sorgt ausdrücklich dafür, dass der veröffentlichte Port auf allen IPv4-Schnittstellen
+      lauscht.

@@ -1,0 +1,20 @@
+id: ica-q-0053
+exam: istio-ica
+lang: zh-hans
+scenario: 服务团队需要其选定 Pod 的入站连接使用 Istio 双向 TLS。本次变更不需要检查用户令牌。
+question: 应使用哪种资源？
+options:
+- id: a
+  text: 配置带有颁发者且不要求令牌的 RequestAuthentication
+- id: b
+  text: 配置带有空 ALLOW 规则的 AuthorizationPolicy
+- id: c
+  text: 为选定工作负载配置 STRICT 模式的 PeerAuthentication
+- id: d
+  text: 在服务器上配置带有出站 TLS 设置的 DestinationRule
+explanation:
+  correct: PeerAuthentication 控制入站工作负载的 mTLS 模式。STRICT 要求指定范围使用双向 TLS。
+  wrong:
+    a: RequestAuthentication 验证 JWT，不设置工作负载的入站 mTLS 要求。
+    b: AuthorizationPolicy 根据属性决定访问权限，不建立 mTLS 传输。
+    d: DestinationRule 会影响客户端的流量策略，不负责服务器端的入站强制执行。

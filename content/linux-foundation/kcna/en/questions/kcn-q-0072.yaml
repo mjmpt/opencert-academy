@@ -1,0 +1,46 @@
+id: kcn-q-0072
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A project issue contains a proposed fix, but the fix has not appeared in a release. What should an operator
+  conclude?
+question: What must an operator verify between an upstream fix and production rollout?
+options:
+- id: a
+  text: The operator can skip regression testing because upstream tests passed.
+- id: b
+  text: The issue closure means every user has received the change automatically.
+- id: c
+  text: The foundation will deploy the patch to all clusters after review.
+- id: d
+  text: The operator must track the release, test the change against its deployment, and plan rollout separately.
+answer:
+- d
+explanation:
+  correct: A merged change is not the same as a deployed release. Operators identify the release containing it,
+    test compatibility, and control rollout.
+  wrong:
+    a: Upstream tests provide evidence but do not cover every local configuration or integration.
+    b: Closing an issue does not update software installations.
+    c: A foundation does not operate users’ clusters or deploy project changes to them.
+sources:
+- url: https://kubernetes.io/community/
+  title: Kubernetes Community
+  expect:
+  - Join the Kubernetes community
+  - Develop and Contribute
+  - Contribution Guidelines
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

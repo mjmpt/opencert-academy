@@ -1,0 +1,25 @@
+id: lfcs-q-0097
+exam: lfcs
+lang: de
+scenario: Das Datensatzteam gewährt einem Prüfer über eine benannte Benutzer-ACL Lesezugriff auf eine Datei. `getfacl` zeigt
+  `user:lee:r--` an, meldet für diesen Eintrag aber auch `effective:---`.
+question: Was sollte der Administrator zuerst prüfen?
+options:
+- id: a
+  text: Ob die ACL-Maske den Eintrag für den benannten Benutzer begrenzt
+- id: b
+  text: Ob das Verzeichnis eine Standard-ACL hat
+- id: c
+  text: Ob der Dateieigentümer eine andere UID hat
+- id: d
+  text: Ob das Dateisystem einen Einhängepunkt hat
+explanation:
+  correct: Die ACL-Maske begrenzt die effektiven Rechte für Einträge benannter Benutzer. Prüfen und ändern Sie sie erst, nachdem
+    Sie die Auswirkungen auf andere benannte Einträge beurteilt haben.
+  wrong:
+    b: Eine Standard-ACL gilt für das Erstellen von untergeordneten Objekten und erklärt nicht, warum der aktuelle Dateieintrag
+      durch die Maske begrenzt wird.
+    c: Der Eigentümereintrag ist eine eigene ACL-Klasse. Er erklärt nicht, warum Lees benannter Eintrag als unwirksam markiert
+      ist.
+    d: Ein Einhängepunkt kann beeinflussen, welches Dateisystem die Datei enthält, erklärt aber nicht das angezeigte Ergebnis
+      der ACL-Maske.

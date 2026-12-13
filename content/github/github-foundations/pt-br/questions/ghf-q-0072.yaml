@@ -1,0 +1,21 @@
+id: ghf-q-0072
+exam: github-foundations
+lang: pt-br
+scenario: Um mantenedor quer que um problema mostre quem é responsável por investigá-lo. Uma parte interessada presume que
+  atribuir o problema a um engenheiro também registra a aprovação formal da alteração resultante.
+question: Qual afirmação o mantenedor deve usar para esclarecer a função desse recurso?
+options:
+- id: a
+  text: A atribuição identifica quem está trabalhando, enquanto a aprovação continua sendo uma decisão de revisão separada
+- id: b
+  text: A atribuição aprova automaticamente a próxima solicitação de pull desse usuário
+- id: c
+  text: A atribuição elimina a necessidade de acompanhar o problema no projeto
+- id: d
+  text: A atribuição garante que o problema será concluído até a data de vencimento do marco
+explanation:
+  correct: Os responsáveis esclarecem quem é responsável pelo trabalho, mas a atribuição, por si só, não representa aprovação.
+  wrong:
+    b: Atribuir um problema não aprova futuras solicitações de pull nem alterações.
+    c: Um problema ainda pode ser acompanhado em um projeto; atribuição e acompanhamento do projeto têm finalidades diferentes.
+    d: A atribuição não garante a conclusão nem torna certa uma data de vencimento.

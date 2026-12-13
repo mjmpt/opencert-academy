@@ -1,0 +1,43 @@
+id: lpiweb-q-0053
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-035.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A records application needs a formatting package when it runs in production. The team also uses a separate
+  linter only during development.
+question: How should the team classify the application formatting package when adding it with npm?
+options:
+- id: a
+  text: Add it only to devDependencies because npm never installs runtime libraries
+- id: b
+  text: Add it as a production dependency with npm install package-name
+- id: c
+  text: Install it globally so the application can load it from any directory
+- id: d
+  text: Put its name in a script without adding a package dependency
+answer:
+- b
+explanation:
+  correct: npm install package-name saves the package to dependencies by default, which describes a runtime requirement.
+  wrong:
+    a: A runtime package belongs in dependencies, not only in the development tool list.
+    c: A global installation is not the project's declared application dependency.
+    d: A script declaration does not install or declare a library needed by application code.
+sources:
+- url: https://docs.npmjs.com/cli/v11/commands/npm-install/
+  title: npm install (npm Docs)
+  checked: '2026-12-13'
+  expect:
+  - npm install will install all modules listed as dependencies in package.json
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

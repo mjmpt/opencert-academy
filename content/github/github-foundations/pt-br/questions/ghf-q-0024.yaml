@@ -1,0 +1,24 @@
+id: ghf-q-0024
+exam: github-foundations
+lang: pt-br
+scenario: Um pesquisador encontra uma vulnerabilidade que ainda não foi corrigida. Os mantenedores querem receber os relatos
+  em privado, em vez de publicar detalhes da exploração em uma issue pública.
+question: Qual arquivo deve explicar o canal de comunicação?
+options:
+- id: a
+  text: SECURITY.md
+- id: b
+  text: Somente README.md
+- id: c
+  text: CODEOWNERS
+- id: d
+  text: Um aviso de licença
+explanation:
+  correct: Uma política de segurança informa como relatar vulnerabilidades do projeto e pode direcionar as pessoas a um canal
+    privado. O README pode conter um link para ela, mas não substitui uma política clara. CODEOWNERS direciona revisões de
+    código, e uma licença define os termos de reutilização.
+  wrong:
+    b: Um README pode conter um link para as instruções de comunicação, mas confiar somente nele não estabelece uma política
+      clara para relatar vulnerabilidades.
+    c: CODEOWNERS direciona solicitações de revisão de código e não explica como relatar vulnerabilidades de forma confidencial.
+    d: Uma licença define os termos de reutilização, não um meio de comunicar vulnerabilidades.

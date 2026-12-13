@@ -1,0 +1,42 @@
+id: psmi-q-0026
+exam: psm-i
+objective_ids:
+- psmi-framework-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A one-month Sprint team asks for the maximum timebox for its Sprint Review.
+question: What is correct?
+options:
+- id: a
+  text: Four hours
+- id: b
+  text: One hour
+- id: c
+  text: Three hours
+- id: d
+  text: Eight hours
+answer:
+- a
+explanation:
+  correct: A Sprint Review is timeboxed to a maximum of four hours for a one-month Sprint.
+  wrong:
+    b: One hour is not the maximum timebox for a one-month Sprint Review.
+    c: Three hours is shorter than the prescribed maximum timebox.
+    d: Eight hours exceeds the four-hour maximum for a one-month Sprint.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - maximum of four hours
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

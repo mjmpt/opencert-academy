@@ -1,0 +1,21 @@
+id: cks-q-0033
+exam: cks
+lang: ja
+scenario: アクセスレビュー中、あるエンジニアが、ワークロードが namespace のデフォルトサービスアカウントを使用していることを発見しました。そのアカウントには ConfigMap の読み取りアクセスを許可する
+  RoleBinding がありますが、別の ClusterRoleBinding にも同じサービスアカウントが指定されています。
+question: ワークロードのアクセスが namespace 内の読み取りのみに限られていると結論付ける前に、エンジニアは何を確認すべきですか？
+options:
+- id: a
+  text: Deployment のレプリカ数と、ノードの Linux ディストリビューションのリリース。
+- id: b
+  text: ClusterRole の実効権限と、そのサービスアカウントに適用されるすべてのバインディング。
+- id: c
+  text: 暗号化によって他の RBAC バインディングが上書きされるため、ConfigMap データが暗号化されているかどうか。
+- id: d
+  text: サービスアカウント名に default という語が含まれるかどうか。デフォルトアカウントにはクラスタ権限を付与できないため。
+explanation:
+  correct: RBAC の権限付与は累積されます。別の ClusterRoleBinding によってクラスタ全体に及ぶ権限が追加されている可能性があるため、参照先の ClusterRole と適用されるすべてのバインディングを確認してください。
+  wrong:
+    a: レプリカ数とノードのディストリビューションは、サービスアカウントの API 認可を決定しません。
+    c: 保存時の暗号化は RBAC 認可を上書きせず、バインディングによって付与された権限を取り消しません。
+    d: デフォルトサービスアカウントは、RoleBinding や ClusterRoleBinding の主体として指定できます。その名前によって権限の付与が妨げられることはありません。

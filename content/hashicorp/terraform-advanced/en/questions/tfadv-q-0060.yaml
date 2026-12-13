@@ -1,0 +1,50 @@
+id: tfadv-q-0060
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-5a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company adds a private provider mirror for an isolated CI network. The configuration still declares
+  `examplecorp/network` as its provider source, and the mirror serves the approved package and checksums for that
+  address.
+question: What role does the mirror play in this design?
+options:
+- id: a
+  text: It supplies an installation location while Terraform keeps resolving the declared provider identity
+- id: b
+  text: It changes the provider's source identity to the mirror hostname
+- id: c
+  text: It replaces Terraform Core and performs dependency graph evaluation
+- id: d
+  text: It stores the remote state and supplies cloud credentials to the provider
+answer:
+- a
+explanation:
+  correct: A mirror is an installation source for packages; the configuration still declares the provider source
+    address and version requirements.
+  wrong:
+    b: The installation location does not by itself rewrite the provider identity declared in configuration.
+    c: The mirror does not replace Core or perform Terraform graph evaluation.
+    d: Provider distribution, state storage, and runtime credentials are separate concerns.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/providers/requirements
+  title: Provider Requirements
+  checked: '2026-12-13'
+  expect:
+  - source address
+- url: https://developer.hashicorp.com/terraform/cli/commands/init
+  title: terraform init command
+  checked: '2026-12-13'
+  expect:
+  - initializes a working directory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

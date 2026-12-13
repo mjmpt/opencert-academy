@@ -1,0 +1,44 @@
+id: kcsa-q-0040
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A cluster audit finds that a shared support subnet can connect to the etcd client endpoint. The API servers
+  already use TLS client credentials.
+question: Which change most directly reduces unnecessary connection paths?
+options:
+- id: a
+  text: Permit the entire corporate network and rely on the TLS handshake to block every unwanted route.
+- id: b
+  text: Restrict the etcd client endpoint to API server hosts and retain certificate authentication.
+- id: c
+  text: Publish the etcd client endpoint through the cluster ingress controller.
+- id: d
+  text: Replace the etcd endpoint with an unencrypted address on the same subnet.
+answer:
+- b
+explanation:
+  correct: Network isolation limits which systems can reach etcd, while TLS client authentication verifies intended
+    clients. The controls work together.
+  wrong:
+    a: TLS is valuable, but a broad route exposes more systems to connection attempts than necessary.
+    c: An ingress route would widen exposure and is not an appropriate access path for the datastore.
+    d: Removing TLS weakens transport protection and identity verification.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/
+  title: Securing a Cluster (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Restrict access to etcd
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: pmp-q-0068
+exam: pmp
+lang: pl
+scenario: "Przejrzystość deklaruje się jako wartość, ale podwykonawcy dowiadują się o zmianach harmonogramu kilka tygodni po zespołach wewnętrznych. Wielokrotnie uniemożliwia im to właściwe planowanie."
+question: "Który mechanizm nie jest realizowany?"
+options:
+  - { id: a, text: "Wspieranie przejrzystości i współpracy między wszystkimi partnerami realizującymi projekt" }
+  - { id: b, text: "Określenie strategii komunikacji" }
+  - { id: c, text: "Tworzenie raportów dla sponsorów" }
+  - { id: d, text: "Ustanowienie pętli informacji zwrotnej" }
+explanation:
+  correct: "Przejrzystość musi obejmować cały system realizacji projektu. Późne powiadamianie partnerów bezpośrednio narusza ten mechanizm."
+  wrong:
+    b: "Dokument strategii nie rozwiązuje problemu faktycznego wykluczania partnerów."
+    c: "Raporty dla sponsorów dotyczą innej grupy odbiorców."
+    d: "Pętle informacji zwrotnej są ważne, ale w tej sytuacji chodzi o jednostronne wstrzymywanie informacji."

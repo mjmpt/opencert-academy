@@ -1,0 +1,43 @@
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+type: single
+origin: ai-draft
+lang: en
+status: draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+id: awsdeng-q-0036
+objective_ids:
+- awsdeng-store-4
+difficulty_target: easy
+scenario: A Kinesis producer team proposes an optional field in an Avro record. The consumer team has upgraded its
+  application and must continue reading records produced before the change.
+question: Which AWS Glue Schema Registry compatibility mode matches this consumer requirement for adjacent versions?
+options:
+- id: a
+  text: NONE, because it guarantees compatibility checks against prior versions.
+- id: b
+  text: FORWARD, because an older consumer must read every older record only.
+- id: c
+  text: DISABLED, because it allows registration while skipping versioning.
+- id: d
+  text: BACKWARD, because the newer consumer must read data from the previous schema version.
+answer:
+- d
+explanation:
+  correct: BACKWARD is the mode for consumers using the newer schema to read the current and previous schema versions.
+  wrong:
+    a: NONE accepts versions without a compatibility check and does not guarantee compatibility.
+    b: FORWARD addresses the ability of a previous consumer to read data written with a subsequent schema.
+    c: DISABLED prevents adding new versions for that schema.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html
+  title: AWS Glue Schema Registry
+  checked: '2026-12-13'
+  expect:
+  - allows consumers to read both the current and the previous schema version

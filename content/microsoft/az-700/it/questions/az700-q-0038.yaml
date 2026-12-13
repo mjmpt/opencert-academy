@@ -1,0 +1,24 @@
+id: az700-q-0038
+exam: az-700
+lang: it
+scenario: Application Gateway contrassegna come non integri tutti i server di un pool API. L’API è in ascolto su
+  HTTPS 8443, seleziona il sito in base al nome host e rende disponibile la verifica di disponibilità in `/ready`.
+question: Che cosa deve verificare per primo il tecnico nella probe personalizzata e nella configurazione backend?
+options:
+- id: a
+  text: Eseguire la probe su HTTPS 8443 al percorso `/ready` con l’host previsto e il traffico dalla subnet del
+    gateway consentito
+- id: b
+  text: Eseguire la probe su HTTP 80 al percorso `/` e rimuovere il nome host dell’API
+- id: c
+  text: Eseguire la probe sul listener pubblico alla porta 443 dalla subnet client
+- id: d
+  text: Disabilitare le probe e aumentare il timeout delle richieste del listener
+explanation:
+  correct: La probe deve raggiungere la porta HTTPS effettiva del backend e il percorso di verifica di disponibilità,
+    usando il comportamento host richiesto dall’applicazione.
+  wrong:
+    b: L’API non è in ascolto su HTTP 80 e la selezione del sito dipende dall’host previsto.
+    c: La probe valuta lo stato del backend, quindi controllare il listener pubblico non verifica l’endpoint backend.
+    d: Disabilitare i controlli di integrità può inviare richieste a istanze non disponibili. Il timeout del listener
+      non corregge la mancata corrispondenza della probe.

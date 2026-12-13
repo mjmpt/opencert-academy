@@ -1,0 +1,20 @@
+id: ghf-q-0062
+exam: github-foundations
+lang: ko
+scenario: 개발자가 github.dev에서 소스 파일을 편집했으며, 풀 리퀘스트를 열기 전에 파일을 컴파일하고 테스트 모음을 실행해야 합니다.
+question: 필요한 기능을 제공하는 환경은 무엇인가요?
+options:
+- id: a
+  text: github.dev. 항상 프로젝트 터미널이 포함되어 있기 때문입니다
+- id: b
+  text: GitHub Wiki. 저장소 코드를 실행할 수 있기 때문입니다
+- id: c
+  text: GitHub Codespaces. 가상 머신과 터미널을 제공하기 때문입니다
+- id: d
+  text: Gist. 전체 저장소를 복제하기 때문입니다
+explanation:
+  correct: Codespaces는 개발자가 코드를 빌드하고 실행할 수 있는 원격 컴퓨팅 환경과 터미널을 제공합니다.
+  wrong:
+    a: 웹 편집기에는 프로젝트를 실행할 컴퓨팅 리소스나 통합 터미널이 연결되어 있지 않습니다.
+    b: Wiki는 문서용이며 저장소의 테스트 모음을 실행하지 않습니다.
+    d: Gist는 완전한 Codespaces 개발 환경이 아닙니다.

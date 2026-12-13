@@ -1,0 +1,22 @@
+id: ckad-q-0025
+exam: ckad
+lang: ja
+scenario: クラスターのアップグレード後、API バージョンのエラーで apply が失敗しました。まず、サーバーが現在提供している API バージョン文字列を確認します。
+question: '`kubectl api-____` を完成させてください。クラスターが提供する API バージョン文字列を出力するコマンドを入力します。'
+options:
+- id: a
+  text: versions
+- id: b
+  text: resources
+- id: c
+  text: groups
+- id: d
+  text: objects
+answer:
+- a
+explanation:
+  correct: '`api-versions` は、サーバーが提供する API グループとバージョンの文字列を一覧表示します。'
+  wrong:
+    b: '`api-resources` はリソースの種類と API グループを一覧表示します。ここで求められているバージョン一覧ではありません。'
+    c: '`api-groups` は、提供されている API バージョン文字列を一覧表示する kubectl サブコマンドではありません。'
+    d: '`api-objects` は、提供されている API バージョン文字列を一覧表示する kubectl サブコマンドではありません。'

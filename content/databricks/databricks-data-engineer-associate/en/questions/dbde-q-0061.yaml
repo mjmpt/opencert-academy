@@ -1,0 +1,44 @@
+id: dbde-q-0061
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-cicd-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data engineer cannot push directly to the protected default branch and has a small notebook change ready
+  for review.
+question: What should the engineer do next in Databricks Git folders?
+options:
+- id: a
+  text: Save the notebook output and ask an admin to copy it to production
+- id: b
+  text: Reset the default branch to the local notebook state
+- id: c
+  text: Create a feature branch, commit and push it, then open a pull request
+- id: d
+  text: Use a shared teammate folder and switch its branch during review
+answer:
+- c
+explanation:
+  correct: A feature branch enables isolated work, and a pushed branch can be reviewed through a pull request in
+    the Git provider.
+  wrong:
+    a: Notebook output is not a substitute for versioned source and an approved change.
+    b: Reset can discard changes and does not provide the requested review path.
+    d: Shared branch operations can change the workspace view for collaborators.
+sources:
+- url: https://docs.databricks.com/aws/en/repos/git-operations-with-repos
+  title: Create and manage Git folders (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - create a new branch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

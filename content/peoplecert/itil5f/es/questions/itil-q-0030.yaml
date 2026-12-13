@@ -1,0 +1,28 @@
+id: itil-q-0030
+exam: itil5f
+lang: es
+scenario: El descubrimiento genera un informe detallado con hallazgos, pero el diseño
+  parte de una demostración de un proveedor en lugar de basarse en ellos. Seis meses
+  después, el servicio resuelve un problema que los usuarios nunca habían comunicado.
+question: ¿Qué disciplina del ciclo de vida se incumplió?
+options:
+- id: a
+  text: Los resultados del descubrimiento deben orientar el diseño. Si se omite esa
+    conexión, se resuelven problemas supuestos en lugar de buscar resultados basados
+    en lo descubierto
+- id: b
+  text: La calidad del diseño es independiente de los hallazgos del descubrimiento
+- id: c
+  text: Los informes de los usuarios son irrelevantes para las actividades del ciclo
+    de vida
+- id: d
+  text: La construcción siempre debe preceder al descubrimiento
+explanation:
+  correct: El descubrimiento alimenta el diseño. Cuando se rompe esa conexión, el
+    esfuerzo se dirige a problemas inventados y los resultados decepcionan.
+  wrong:
+    b: El diseño depende de la evidencia obtenida durante el descubrimiento, aunque
+      las actividades sean iterativas.
+    c: La evidencia de los usuarios es una aportación fundamental para el descubrimiento
+      y el diseño.
+    d: Construir antes de comprender la demanda invierte la lógica del ciclo de vida.

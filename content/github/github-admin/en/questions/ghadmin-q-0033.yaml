@@ -1,0 +1,46 @@
+id: ghadmin-q-0033
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Support requests a longer log history from a production GHES instance. The administrator has confirmed
+  the patch requirements and sufficient temporary space.
+question: What is the next responsible action?
+options:
+- id: a
+  text: Use the documented extended collection method, associate it with the case, and monitor the instance during
+    an approved window.
+- id: b
+  text: Upload the archive to a public issue so multiple engineers can inspect it.
+- id: c
+  text: Generate an extended bundle during peak traffic because collection always has no impact.
+- id: d
+  text: Delete current logs first to reduce the size of the archive.
+answer:
+- a
+explanation:
+  correct: The documented extended collection method gathers the requested history; linking it to the case and monitoring
+    during an approved window manages handling and operational risk.
+  wrong:
+    b: A public issue exposes a production support archive beyond the case team and may reveal sensitive instance
+      data.
+    c: Extended collection can affect instance performance, so it should not be assumed harmless during peak traffic.
+    d: Deleting current logs risks losing useful evidence and is not required when temporary space is sufficient.
+sources:
+- url: https://docs.github.com/en/enterprise-server@3.19/admin/monitoring-and-managing-your-instance/monitoring-your-instance/about-support-bundles
+  title: About support bundles for GitHub Enterprise Server
+  checked: '2026-12-13'
+  expect:
+  - Large support bundles may affect instance performance during generation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

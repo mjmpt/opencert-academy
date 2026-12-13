@@ -1,0 +1,20 @@
+id: gdp-q-0040
+exam: google-data-practitioner
+lang: ja
+scenario: アナリストがBigQuery内のテーブルに対するSQL変換を用意しました。運用チームは、変換ロジックの実行を担当するコンポーネントを尋ねています。
+question: 変換コンポーネントを正しく特定している回答はどれですか？
+options:
+- id: a
+  text: スケジューラ。トリガーが変換の意味を自動的に提供するためです。
+- id: b
+  text: IAM。権限によって生の列が精選済みの指標に変わるためです。
+- id: c
+  text: BigQuery SQL。依存関係の管理が必要な場合は、Dataformがワークフローを整理します。
+- id: d
+  text: Cloud Logging。ログエントリが変換後の出力テーブルであるためです。
+explanation:
+  correct: BigQuery SQLがリレーショナル変換を実行し、DataformはSQLアクションと依存関係を整理できます。
+  wrong:
+    a: スケジューラは処理を開始しますが、変換自体を定義するわけではありません。
+    b: IAMはアクセスを制御するものであり、レコードを変換しません。
+    d: Cloud Loggingは運用情報を記録するものであり、求められているテーブルを作成しません。

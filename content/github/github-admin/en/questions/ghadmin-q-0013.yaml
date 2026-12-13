@@ -1,0 +1,46 @@
+id: ghadmin-q-0013
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'Design consultancy: A developer can browse a private organization repository after IdP sign-in, but an
+  HTTPS Git operation using a fine-grained token fails. The account has repository read access.'
+question: Which check is most specific to this SAML-protected Git request?
+options:
+- id: a
+  text: Replace the token with the developer’s GitHub account password.
+- id: b
+  text: Confirm that the token is authorized for the organization for SAML SSO.
+- id: c
+  text: Promote the developer to organization owner before testing again.
+- id: d
+  text: Disable repository permissions because a browser session already proved access.
+answer:
+- b
+explanation:
+  correct: In a SAML organization, Git and API credentials may need explicit SSO authorization. The user’s role
+    and token permissions still matter, but the stated account read access makes SSO credential authorization the
+    targeted next check.
+  wrong:
+    a: Password-based authentication for Git operations has been removed; use an approved credential flow.
+    c: Organization ownership is far broader than needed and does not substitute for authorizing the credential.
+    d: A browser session and a Git credential are separate authentication paths; disabling permissions would remove
+      authorization rather than fix it.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/authentication/keeping-your-account-and-data-secure/about-authentication-to-github
+  title: About authentication to GitHub (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - you must also authorize the personal token or SSH key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

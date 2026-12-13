@@ -1,0 +1,54 @@
+id: ica-q-0014
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A change reviewer receives a Helm values file and a rendered manifest produced from a different chart
+  version and namespace than the planned maintenance command. The reviewer must decide whether this is adequate
+  evidence for the proposed update.
+question: What is the best next step before approving the change?
+options:
+- id: a
+  text: Approve because a manifest from any Istio chart release shows the same intended resource names.
+- id: b
+  text: Replace the values file with `helm status` output, which contains all future rendered resources.
+- id: c
+  text: Apply the current manifest with kubectl and use the Helm command only if the cluster reports an error.
+- id: d
+  text: Run `helm template` with the exact chart, namespace, and values file planned for the release update.
+answer:
+- d
+explanation:
+  correct: A useful preview must render the same chart and values planned for the change. The namespace also affects
+    the rendered resources, so the review inputs should match the upgrade.
+  wrong:
+    a: Chart versions can have different defaults and templates. A rendering from a different chart version does
+      not show the resources planned for this update.
+    b: '`helm status` reports information about an installed release. It does not replace a values file or render
+      the proposed future resources.'
+    c: Applying a separately generated manifest bypasses the intended Helm release workflow and can create drift
+      between the release record and cluster resources.
+sources:
+- url: https://istio.io/latest/docs/setup/install/helm/
+  title: Install with Helm (Istio)
+  checked: '2026-12-13'
+  expect:
+  - helm template
+  - inspect what exactly is installed
+- url: https://istio.io/latest/docs/setup/additional-setup/customize-installation/
+  title: Customizing the installation configuration (Istio)
+  checked: '2026-12-13'
+  expect:
+  - complete API for customizing the configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: tfadv-q-0077
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-6c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company configures dynamic credentials for a production workspace. A plan succeeds, but a cloud audit
+  shows the role can also modify unrelated development accounts.
+question: What should the administrator change first?
+options:
+- id: a
+  text: Increase the token lifetime so the production run can complete before the credentials expire.
+- id: b
+  text: Narrow the cloud role permissions and constrain the trust relationship to the intended workspace claims.
+- id: c
+  text: Mark the HCP Terraform variables sensitive to prevent the role from reaching other accounts.
+- id: d
+  text: Remove the workspace name from the trust claims so all production runs share one identity.
+answer:
+- b
+explanation:
+  correct: Dynamic credentials do not make a role least-privilege by themselves. Restrict both the cloud role's
+    permissions and which workspace identity can assume it.
+  wrong:
+    a: Credential duration does not reduce the actions the role is allowed to perform.
+    c: Sensitive variable handling controls value visibility. It does not change cloud authorization.
+    d: Removing workspace context weakens attribution and can broaden which runs match the trust rule.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials
+  title: Dynamic provider credentials in HCP Terraform
+  checked: '2026-12-13'
+  expect:
+  - define rules that let HCP Terraform workspaces and runs access specific resources
+  - use the cloud platform’s authentication and authorization tools
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

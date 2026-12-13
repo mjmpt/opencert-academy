@@ -1,0 +1,20 @@
+id: ica-q-0045
+exam: istio-ica
+lang: ja
+scenario: ある小売チームは、合成チェックアウト呼び出しに 2 秒の遅延を発生させる一方で、他のリクエストは通常どおりにしたいと考えています。テストクライアントは専用のヘッダーを送信できます。
+question: エンジニアは、遅延とリクエストのマッチ条件をどこに設定すべきですか？
+options:
+- id: a
+  text: ヘッダーマッチ条件と遅延フォールトを持つ VirtualService の HTTP ルート。
+- id: b
+  text: 在庫の接続プールを変更する DestinationRule のサブセット。
+- id: c
+  text: ワークロードのハンドシェイクを遅延させる PeerAuthentication リソース。
+- id: d
+  text: チェックアウトホストを外部としてマークする ServiceEntry。
+explanation:
+  correct: VirtualService の HTTP ルートでは、リクエストのマッチ条件と HTTP フォールト動作を組み合わせられます。専用ヘッダーでテスト対象を限定でき、遅延はルートのフォールトアクション内に設定します。
+  wrong:
+    b: DestinationRule は、ルーティング先とサブセットのポリシーを設定するもので、ここで説明している HTTP リクエストのマッチ条件やフォールトアクションを設定するものではありません。
+    c: PeerAuthentication はワークロードの mTLS 動作を制御します。アプリケーションのレスポンスに遅延を注入するものではありません。
+    d: ServiceEntry はサービスレジストリのエントリーを追加または設定します。この HTTP ルートの遅延機能は提供しません。

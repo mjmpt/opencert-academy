@@ -1,0 +1,46 @@
+id: cgoa-q-0056
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-patterns-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform group manages six isolated application clusters. Their Kubernetes APIs remain reachable through
+  a private management network when application workloads fail. The team wants one controller service to observe
+  all six clusters.
+question: Which design tradeoff should the team accept when centralizing reconciliation outside those clusters?
+options:
+- id: a
+  text: It removes the need to issue identities that the target APIs accept
+- id: b
+  text: It guarantees reconciliation during a network partition to a target
+- id: c
+  text: It makes each cluster's live resources the only configuration source
+- id: d
+  text: It requires managed API reachability and scoped credentials for each target
+answer:
+- d
+explanation:
+  correct: A controller outside the workload clusters must connect to each target API and authenticate with credentials
+    authorized for its intended actions.
+  wrong:
+    a: External placement does not remove authentication; the remote API must accept the controller's identity.
+    b: A network partition can prevent observation and corrective action even if the target cluster is otherwise
+      healthy.
+    c: Controller placement does not change the distinction between declared configuration and live resources.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+  title: Argo CD Architectural Overview
+  checked: '2026-12-13'
+  expect:
+  - compares the current, live state against the desired target state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

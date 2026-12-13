@@ -1,0 +1,20 @@
+id: pmp-q-0199
+exam: pmp
+lang: pl
+scenario: Ryzyko dotyczące bezpieczeństwa, związane z niewystarczającym poziomem zabezpieczeń IT u dostawcy, znajduje się w rejestrze, ale nie przypisano do niego osoby odpowiedzialnej za reakcję. W planie założono, że bezpieczeństwem zajmie się dostawca.
+question: Jakie działanie w ramach zarządzania ryzykiem jest prawidłowe?
+options:
+- id: a
+  text: Komunikować status raz w roku
+- id: b
+  text: Realizować reakcje na zagrożenia dla bezpieczeństwa, uwzględniając w planie wymagania wobec dostawcy i monitorowane mechanizmy kontrolne
+- id: c
+  text: Pozostawić dostawcy pełną odpowiedzialność za jego ryzyka
+- id: d
+  text: Usunąć ryzyko, ponieważ działanie zlecono na zewnątrz
+explanation:
+  correct: Realizacja planu obejmuje ryzyka związane z bezpieczeństwem niezależnie od tego, gdzie powstają. Zlecenie działania na zewnątrz nie przenosi odpowiedzialności za narażenie.
+  wrong:
+    a: Coroczne informowanie nie pozwala zarządzać aktywnym zagrożeniem dla bezpieczeństwa.
+    c: Poleganie na działaniach dostawcy bez monitorowania jest tylko nadzieją.
+    d: Usunięcie ryzyka ukrywa narażenie, które nadal pozostaje po stronie projektu.

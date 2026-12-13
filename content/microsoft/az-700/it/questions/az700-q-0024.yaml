@@ -1,0 +1,25 @@
+id: az700-q-0024
+exam: az-700
+lang: it
+scenario: Dopo una modifica che aggiunge una subnet applicativa privata alle route P2S approvate, un dipendente
+  riesce ancora a connettersi alla VPN ma non può raggiungere tale subnet. Il pacchetto client importato è precedente
+  alla modifica, mentre un pacchetto generato di recente include la configurazione aggiornata.
+question: Qual è il passo successivo migliore per il team degli endpoint?
+options:
+- id: a
+  text: Aumentare le dimensioni del pool di indirizzi P2S lasciando invariato il profilo importato
+- id: b
+  text: Sostituire il gateway VPN con un NSG affinché il client apprenda la nuova route
+- id: c
+  text: Modificare l’autenticazione dell’utente da certificato a RADIUS per aggiornare le route
+- id: d
+  text: Distribuire e importare il profilo VPN corrente, quindi verificare la route nel dispositivo
+explanation:
+  correct: Il profilo corrente contiene la configurazione client aggiornata. Importarlo e verificare la route risultante
+    nel dispositivo consente di verificare se il pacchetto obsoleto ha causato il problema di raggiungibilità.
+  wrong:
+    a: Aumentare il pool di indirizzi modifica gli indirizzi client disponibili, non le route contenute nel pacchetto
+      precedente.
+    b: Un NSG filtra il traffico e non sostituisce un gateway VPN né distribuisce la configurazione delle route
+      client.
+    c: Modificare l’autenticazione non aggiorna un profilo client obsoleto né installa la route mancante.

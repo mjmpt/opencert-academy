@@ -1,0 +1,43 @@
+id: vault-q-0091
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-7a
+type: single
+difficulty_target: easy
+sources:
+- url: https://developer.hashicorp.com/vault/docs/internals/architecture
+  title: Vault Architecture | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - Vault’s encryption layer
+  - encrypting and decrypting Vault data
+origin: ai-draft
+lang: en
+scenario: A storage administrator can inspect backend files but cannot call the Vault API.
+question: What does the barrier primarily protect?
+options:
+- id: a
+  text: Application data is encrypted before a client submits it.
+- id: b
+  text: The administrator cannot delete backend records or snapshots.
+- id: c
+  text: Every person on the storage network is authenticated by Vault.
+- id: d
+  text: Vault data is encrypted before it is written to the storage backend.
+answer:
+- d
+explanation:
+  correct: Vault encrypts stored data at the barrier before persisting it outside the barrier.
+  wrong:
+    a: This describes client-side encryption before a request, not Vault barrier encryption at rest.
+    b: Barrier encryption does not prevent an operator from deleting backend records.
+    c: The barrier protects Vault storage writes; it does not authenticate every person on the storage network.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

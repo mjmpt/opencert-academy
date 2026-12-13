@@ -1,0 +1,50 @@
+id: tf-q-0020
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-2d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Terraform configuration marks a value sensitive, but the backend retains state for later operations.
+question: Why must the team still protect the state file?
+options:
+- id: a
+  text: Sensitive values are always omitted from state.
+- id: b
+  text: State contains only resource names and no attributes.
+- id: c
+  text: Sensitivity marking affects display behavior, while state may still store values needed for management.
+- id: d
+  text: Remote backends make state public by design.
+answer:
+- c
+explanation:
+  correct: Sensitive marking redacts ordinary CLI display, but values can remain in plan and state data.
+  wrong:
+    a: The sensitive marker redacts ordinary display, but values needed by Terraform may still be stored in state.
+    b: State can include resource attributes and values required to map and manage remote objects, not only resource
+      names.
+    d: A remote backend is not inherently public, but it can still store sensitive values and needs access controls
+      and encryption protections.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state
+  title: State
+  checked: '2026-12-12'
+  expect:
+  - mapping between configured resource instances and remote objects
+  - state
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Overview of the core Terraform workflow
+  checked: '2026-12-12'
+  expect:
+  - core Terraform workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

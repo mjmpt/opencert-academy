@@ -1,0 +1,52 @@
+id: cnpe-q-0009
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a capacity review, a team's Pods use little CPU on average but several remain Pending after a deployment.
+  Their CPU requests are high, the node pool is nearly fully requested, and no quota rejection appears in the events.
+question: Which investigation best distinguishes a request and placement issue from a namespace quota rejection?
+options:
+- id: a
+  text: Raise the namespace quota and restart every workload without checking usage.
+- id: b
+  text: Compare Pod requests with node allocatable capacity and inspect scheduling events.
+- id: c
+  text: Remove CPU limits because they are the scheduler's placement input.
+- id: d
+  text: Delete the namespace because low average use proves its accounting is invalid.
+answer:
+- b
+explanation:
+  correct: Requests influence scheduler fit. Comparing them with allocatable capacity and reading Pod events helps
+    diagnose placement constraints, while the absence of a quota rejection points away from admission accounting.
+  wrong:
+    a: Raising quota does not create node capacity, and restarting without evidence can disrupt healthy workloads.
+    c: CPU limits are runtime ceilings and are not the scheduler's primary fit input. Removing them does not resolve
+      an oversized request against available node capacity.
+    d: Low average use alone does not invalidate accounting. Namespace deletion is destructive and does not diagnose
+      a Pending Pod.
+sources:
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/
+  title: Scheduling, Preemption and Eviction (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - scheduling
+  - requests and limits
+- url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+  title: Resource Quotas (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - resource quotas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+id: ghadmin-q-0008
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team mapped to an IdP group has a nested parent-child structure.
+question: What should the administrator do before connecting the group?
+options:
+- id: a
+  text: Keep the hierarchy because SCIM preserves all GitHub team nesting.
+- id: b
+  text: Assign a team maintainer to preserve the nested structure.
+- id: c
+  text: Restructure the team so the mapped team is not a parent or child team.
+- id: d
+  text: Map the group to a repository instead of a GitHub team.
+answer:
+- c
+explanation:
+  correct: The team structure must meet synchronization constraints before linking.
+  wrong:
+    a: GitHub documents that teams connected to IdP groups cannot be parent or child teams.
+    b: A maintainer role does not remove the mapped-team nesting limitation.
+    d: The stated feature connects IdP groups with GitHub teams, not directly with a repository.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/provisioning-user-accounts-with-scim/managing-team-memberships-with-identity-provider-groups
+  title: Managing team memberships with identity provider groups (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - a daily reconciliation job to synchronize team membership
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: gdp-q-0046
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team has SQL models with dependencies and wants scheduled runs plus action-level status.
+question: Which service is the closest fit?
+options:
+- id: a
+  text: Cloud Storage lifecycle rules.
+- id: b
+  text: Dataform workflow configurations using a release configuration.
+- id: c
+  text: A Pub/Sub push subscription.
+- id: d
+  text: Cloud Scheduler alone, storing SQL in its job description.
+answer:
+- b
+explanation:
+  correct: Dataform workflow configurations schedule selected workflow actions from a release configuration and
+    expose workflow execution status.
+  wrong:
+    a: Lifecycle rules govern object storage behavior, not SQL orchestration.
+    c: Push subscriptions deliver messages to an endpoint and do not model SQL dependencies.
+    d: Cloud Scheduler can start a job, but it does not manage SQL model dependencies or action-level workflow status.
+sources:
+- url: https://docs.cloud.google.com/dataform/docs/schedule-runs
+  title: create workflow configurations
+  checked: '2026-12-13'
+  expect:
+  - Schedule runs | Dataform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

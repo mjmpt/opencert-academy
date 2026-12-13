@@ -1,0 +1,45 @@
+id: gcd-q-0028
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a canary, the metrics query returns no samples because the new revision has received very little
+  traffic. The release system is configured to advance when the error ratio is zero.
+question: What is the safest rollout decision?
+options:
+- id: a
+  text: Advance because no samples means there were no errors.
+- id: b
+  text: Replace the metric query with deployment count and continue.
+- id: c
+  text: Mark the phase inconclusive and hold for sufficient telemetry or human review.
+- id: d
+  text: Disable verification because the canary is already running.
+answer:
+- c
+explanation:
+  correct: With too little telemetry, the result is inconclusive; hold the rollout until there is enough data or
+    a reviewer can assess it.
+  wrong:
+    a: No samples means the error ratio cannot be measured; treating missing telemetry as zero errors can approve
+      an unsafe revision.
+    b: Deployment count does not measure application health, so it cannot validate the canary.
+    d: Skipping verification removes the safety check while the canary has insufficient evidence.
+sources:
+- url: https://docs.cloud.google.com/deploy/docs/deployment-strategies/canary
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - deploy analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

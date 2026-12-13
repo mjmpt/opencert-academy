@@ -1,0 +1,46 @@
+id: psmi-q-0042
+exam: psm-i
+objective_ids:
+- psmi-framework-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization sets a minimum Definition of Done for all product teams. A Scrum Team wants to remove
+  one required verification to finish faster.
+question: What should it do?
+options:
+- id: a
+  text: Ask the Product Owner to waive it for high-value backlog items.
+- id: b
+  text: Remove it for one Sprint and restore it afterward.
+- id: c
+  text: Follow the organizational minimum; a team definition cannot be weaker.
+- id: d
+  text: Count the item as done but exclude it from the review.
+answer:
+- c
+explanation:
+  correct: An organizational Definition of Done is a minimum standard all teams must follow.
+  wrong:
+    a: The Product Owner does not waive Developers conformance.
+    b: A temporary waiver still weakens the required minimum.
+    d: Mislabeling completion would damage transparency and still violate the standard.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: '2026-12-13'
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - The Product Backlog is an emergent, ordered list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

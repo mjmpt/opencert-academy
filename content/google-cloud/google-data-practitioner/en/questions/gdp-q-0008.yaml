@@ -1,0 +1,43 @@
+id: gdp-q-0008
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data platform team receives a flat daily CSV export with one header row. The BigQuery target should
+  be created from the file and queried repeatedly.
+question: Which ingestion choice best fits this requirement?
+options:
+- id: a
+  text: Configure Datastream because every daily file is a change stream.
+- id: b
+  text: Create an external table and assume it copies the file into BigQuery storage.
+- id: c
+  text: Create a BigQuery load job and define the flat destination schema.
+- id: d
+  text: Convert the file to newline-delimited JSON even though no nested fields exist.
+answer:
+- c
+explanation:
+  correct: A load job is the requested path for creating a managed table from this flat file.
+  wrong:
+    a: Datastream handles supported change streams, not a daily file by itself.
+    b: An external table references the source and does not create a managed copy.
+    d: Renaming or converting formats without a data need adds work and does not improve the stated flat schema.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/loading-data
+  title: Introduction to loading data (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Batch load
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,47 @@
+id: lpidev-q-0034
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A web container and an API container run on one Docker host. The API should resolve the web service by
+  name, and the host should not publish an additional port for this internal connection.
+question: What should the administrator configure for these containers?
+options:
+- id: a
+  text: Place both containers on the host network and assign fixed IPs
+- id: b
+  text: Publish the API port on every host interface
+- id: c
+  text: Attach both containers to the same user-defined bridge network
+- id: d
+  text: Add the containers to separate user-defined networks
+answer:
+- c
+explanation:
+  correct: A shared user-defined bridge network supports container-to-container communication using container names
+    without requiring a host port publication for that path.
+  wrong:
+    a: Host networking removes the intended network separation and fixed addresses are unnecessary for this name-based
+      design.
+    b: Publishing a host port exposes a service through the host and is not required for communication on a shared
+      network.
+    d: Separate networks do not provide the requested shared communication path unless additional routing and attachments
+      are configured.
+sources:
+- url: https://docs.docker.com/engine/network/
+  title: Networking overview (Docker Docs)
+  checked: '2026-12-13'
+  expect:
+  - containers can communicate with each other using container IP addresses or container names
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

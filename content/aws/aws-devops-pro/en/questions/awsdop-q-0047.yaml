@@ -1,0 +1,43 @@
+id: awsdop-q-0047
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service owner wants Route 53 to direct traffic away from an unhealthy web resource to a healthy equivalent.
+question: What must be configured?
+options:
+- id: a
+  text: An Inventory association that scans the web server every 30 minutes
+- id: b
+  text: An RDS Multi-AZ DB cluster with reader instances
+- id: c
+  text: A Route 53 health check and DNS failover records for the resources
+- id: d
+  text: An ALB listener rule with no target group
+answer:
+- c
+explanation:
+  correct: Route 53 health checks can support DNS failover between resources that perform the same function.
+  wrong:
+    a: Inventory collects metadata; it does not configure DNS failover.
+    b: RDS cluster topology is unrelated to routing web traffic between resources.
+    d: An ALB listener rule requires routing targets and is not Route 53 DNS failover.
+sources:
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - you can configure DNS failover so that Route 53 routes your traffic from an unhealthy resource to a healthy
+    resource
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: cca-q-0004
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-architecture-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster has working Pod communication on each node. Cross-node communication fails after the team selects
+  native routing mode, while no overlay tunnel is configured.
+question: Which infrastructure condition should the team verify first?
+options:
+- id: a
+  text: That each Pod has an application readiness probe.
+- id: b
+  text: That Hubble UI is exposed through an Ingress resource.
+- id: c
+  text: That the network routes Pod addresses and provides a return path.
+- id: d
+  text: That every Service uses a NodePort.
+answer:
+- c
+explanation:
+  correct: Native routing uses the host routing table, so the surrounding network must route workload addresses
+    and return traffic.
+  wrong:
+    a: A readiness probe does not establish routes between nodes.
+    b: Hubble UI exposure is unrelated to forwarding Pod packets between nodes.
+    d: NodePort is not required for Pod-to-Pod routing in native mode.
+sources:
+- url: https://docs.cilium.io/en/stable/overview/intro/
+  title: Introduction to Cilium and Hubble
+  checked: '2026-12-13'
+  expect:
+  - network must be capable of routing the IP addresses of the application containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

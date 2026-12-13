@@ -1,0 +1,45 @@
+id: gcd-q-0001
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A healthcare company needs separate production and sandbox projects. A location rule should cover only
+  regulated production resources, while project ownership remains with the company.
+question: Which hierarchy change best supports this requirement?
+options:
+- id: a
+  text: Create a second organization for each application and copy the same rule to every project.
+- id: b
+  text: Apply the rule separately to each resource and leave all projects outside the organization.
+- id: c
+  text: Create a regulated production folder under the organization and place its projects there.
+- id: d
+  text: Add a residency label to production projects and use it as the enforcement mechanism.
+answer:
+- c
+explanation:
+  correct: A production folder lets the organization apply the location policy to production projects through inheritance
+    while keeping sandbox projects separate.
+  wrong:
+    a: A second organization adds unnecessary ownership boundaries and requires duplicating policy.
+    b: Per-resource rules do not provide the requested project-level organization ownership or centralized policy
+      inheritance.
+    d: Labels classify resources but do not enforce location constraints.
+sources:
+- url: https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+  title: About resource hierarchy
+  checked: '2026-12-13'
+  expect:
+  - The Google Cloud resource hierarchy lets you organize your cloud resources into a parent-child structure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

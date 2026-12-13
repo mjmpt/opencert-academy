@@ -1,0 +1,29 @@
+id: itil-q-0008
+exam: itil5f
+lang: es
+scenario: Un servicio de nóminas ofrece en un solo paquete acceso a las nóminas, ayuda
+  para presentar impuestos y una línea de asesoramiento. A veces, los empleados solo
+  utilizan el acceso a las nóminas.
+question: ¿Cómo se denomina el paquete y cómo se denominan sus partes?
+options:
+- id: a
+  text: Las partes son servicios y el paquete es una licencia de producto
+- id: b
+  text: El acceso a recursos no está relacionado con las ofertas de servicios
+- id: c
+  text: El paquete es una oferta de servicio y sus componentes se consumen mediante
+    interacciones de servicio que incluyen acciones, transferencia de bienes y acceso
+    a recursos
+- id: d
+  text: Una oferta de servicio solo existe cuando todas sus partes se utilizan conjuntamente
+explanation:
+  correct: Una oferta de servicio reúne uno o más servicios para satisfacer una necesidad
+    del consumidor. Las interacciones combinan acciones, transferencias de bienes
+    y acceso a recursos.
+  wrong:
+    a: Las condiciones de licencia describen derechos comerciales. No definen la oferta
+      ni sus interacciones.
+    b: El acceso a recursos, como el portal de nóminas, es una forma esencial de interacción
+      de servicio.
+    d: Los consumidores pueden utilizar partes de una oferta. El empaquetado no obliga
+      a consumirlo todo o nada.

@@ -1,0 +1,45 @@
+id: kcn-q-0007
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operator applies a Pod manifest, then sees a Pending Pod with an empty nodeName. Which check is most
+  useful next?
+question: Which evidence should the operator use to explain why no node was assigned?
+options:
+- id: a
+  text: Read the container’s application log for startup errors.
+- id: b
+  text: Check whether the Service has a ClusterIP.
+- id: c
+  text: Inspect whether a ConfigMap has a recent resourceVersion.
+- id: d
+  text: Read the Pod events and inspect eligible node capacity and constraints.
+answer:
+- d
+explanation:
+  correct: An unassigned Pending Pod has not reached node execution. Pod events and scheduling constraints are the
+    relevant next evidence.
+  wrong:
+    a: There is no running container to emit application startup logs.
+    b: A Service address does not determine whether the scheduler can assign this Pod.
+    c: A ConfigMap revision may matter if the Pod starts and consumes it, but it does not answer why no node was
+      selected.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/components/
+  title: Kubernetes Components
+  checked: '2026-12-12'
+  expect:
+  - Node Components
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

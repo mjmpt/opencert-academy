@@ -1,0 +1,27 @@
+id: lfcs-q-0021
+exam: lfcs
+lang: de
+scenario: Ein Administrator findet einen Containerprozess, der innerhalb eines Rootless-Podman-Containers als root
+  ausgeführt wird, und nimmt an, dass er uneingeschränkten Root-Zugriff auf den Host hat. Für das Hostkonto ist
+  ein User-Namespace konfiguriert.
+question: Welche Aussage beschreibt die Privilegiengrenze am besten?
+options:
+- id: a
+  text: Root im Container hat immer dieselben Berechtigungen wie root auf dem Host, da beide UID 0 verwenden.
+- id: b
+  text: Bei der Rootless-Ausführung ist garantiert, dass jede eingebundene Hostdatei schreibgeschützt ist.
+- id: c
+  text: Bei der Rootless-Ausführung werden SELinux-Prüfungen für alle Containerprozesse deaktiviert.
+- id: d
+  text: Bei der Rootless-Ausführung wird ein User-Namespace verwendet. Daher wird root im Container innerhalb dieses
+    Namespace abgebildet und ist nicht automatisch root auf dem Host.
+explanation:
+  correct: Im Rootless-Betrieb ordnet der User-Namespace Containeridentitäten Hostidentitäten zu. UID 0 im Container
+    verleiht für sich genommen keine uneingeschränkten Root-Berechtigungen auf dem Host.
+  wrong:
+    a: Die Zuordnung im Namespace ist der entscheidende Unterschied. Eine übereinstimmende angezeigte numerische
+      UID belegt daher keine identischen Berechtigungen auf dem Host.
+    b: Der Einbindungszugriff hängt von den Einbindungsoptionen, den Hostberechtigungen und den Labels ab. Der Rootless-Modus
+      macht nicht jede Einbindung schreibgeschützt.
+    c: User-Namespaces und SELinux sind separate Kontrollen. Der Rootless-Betrieb schaltet die SELinux-Richtlinie
+      nicht aus.

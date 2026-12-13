@@ -1,0 +1,44 @@
+id: redis-q-0034
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A parts API caches warehouse searches in Redis. Two requests have the same category and warehouse but
+  request different pages. The cached responses must remain distinct.
+question: Which cache-key design best preserves the identity of each query?
+options:
+- id: a
+  text: Include normalized category, warehouse, sort, page, and page size in a canonical key.
+- id: b
+  text: Use only the warehouse name because all pages come from that location.
+- id: c
+  text: Use one key per API route and overwrite it after every search.
+- id: d
+  text: Use the request timestamp so every search always gets a unique cache entry.
+answer:
+- a
+explanation:
+  correct: Each filter and pagination input that changes returned rows belongs in the key. Canonical encoding avoids
+    collisions between different query shapes.
+  wrong:
+    b: Omitting category and page lets different results collide.
+    c: One route key makes concurrent filters and pages overwrite one another.
+    d: A timestamp prevents reuse, so repeated equivalent requests never hit the cached result.
+sources:
+- url: https://redis.io/docs/latest/develop/use-cases/cache-aside/
+  title: Redis cache-aside (Redis)
+  checked: '2026-12-13'
+  expect:
+  - caching only the data that is actually requested
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: prom-q-0054
+exam: pca-prom
+objective_ids:
+- pca-prom-promql-timestamps
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An analyst wants to inspect the timestamp of a metric sample selected at a fixed historical evaluation
+  time.
+question: Which approach reports the sample timestamp rather than only pinning selection time?
+options:
+- id: a
+  text: Use time() with the fixed epoch value as its argument.
+- id: b
+  text: Use the @ modifier alone and interpret its literal as the sample timestamp.
+- id: c
+  text: Apply timestamp() to the instant vector selector evaluated with the @ modifier.
+- id: d
+  text: Apply timestamp() directly to metric[15m] to receive every sample timestamp.
+answer:
+- c
+explanation:
+  correct: The @ modifier chooses the selector evaluation time, while timestamp() reports the timestamp of the sample
+    selected by that instant vector.
+  wrong:
+    a: time takes no argument and reports evaluation time.
+    b: '@ alone does not reveal the selected sample timestamp.'
+    d: timestamp expects an instant vector, not a range vector.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: Query functions (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - timestamp(v instant-vector) returns the timestamp of each of the samples
+  - time() returns the number of seconds since January 1, 1970 UTC.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

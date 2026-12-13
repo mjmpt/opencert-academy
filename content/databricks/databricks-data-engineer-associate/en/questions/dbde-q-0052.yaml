@@ -1,0 +1,45 @@
+id: dbde-q-0052
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-jobs-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data team has an existing Lakeflow pipeline that updates a streaming table.
+  A scheduled job must run that pipeline as one step before its SQL reporting task.
+question: Which task type should the team use for the pipeline step?
+options:
+- id: a
+  text: A Pipeline task that references the existing pipeline
+- id: b
+  text: A For each task with a notebook nested inside it
+- id: c
+  text: A SQL task that selects from the target table
+- id: d
+  text: A Run if condition with no upstream task
+answer:
+- a
+explanation:
+  correct: A Pipeline task runs an existing Lakeflow pipeline as a job task.
+  wrong:
+    b: A For each task is intended to repeat a nested task for multiple inputs, not
+      invoke the pipeline directly.
+    c: A query against the output table does not run the pipeline that produces it.
+    d: Run if controls whether a downstream task runs based on outcomes; it does not
+      execute a pipeline.
+sources:
+- url: https://docs.databricks.com/gcp/en/jobs
+  title: Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - tasks in a job and their dependencies form a directed acyclic graph
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam guide effective May 4, 2026

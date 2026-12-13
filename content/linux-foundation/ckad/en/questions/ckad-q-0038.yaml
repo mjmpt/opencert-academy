@@ -1,0 +1,46 @@
+id: ckad-q-0038
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.5
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A test Pod can reach Service `web` by ClusterIP, but the service owner suspects no ready backend
+  addresses are published.
+question: 'Complete `kubectl get endpointslices -n shop ____` with the label selector that identifies
+  EndpointSlices associated with Service `web`.'
+options:
+- id: a
+  text: -l kubernetes.io/service-name=web
+- id: b
+  text: -l app=web
+- id: c
+  text: --field-selector=metadata.name=web
+- id: d
+  text: --show-labels
+answer:
+- a
+explanation:
+  correct: The `kubernetes.io/service-name` label associates an EndpointSlice with its Service.
+  wrong:
+    b: This selects objects labeled for an application named `web`, which is not the Service association label.
+    c: This field selector tests an object's own name, not its associated Service.
+    d: This displays labels but does not filter to the Service's EndpointSlices.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/
+  title: EndpointSlices (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - kubernetes.io/service-name
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- -l kubernetes.io/service-name=web

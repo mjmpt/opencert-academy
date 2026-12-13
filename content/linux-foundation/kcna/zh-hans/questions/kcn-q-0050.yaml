@@ -1,0 +1,20 @@
+id: kcn-q-0050
+exam: kcna
+lang: zh-hans
+scenario: 某服务有六个副本，更新期间最多只能容忍一个副本不可用。团队还希望临时多出一个 Pod，以加快替换速度。哪些设置可以表达这一计划？
+question: 哪些 Deployment 设置可以表达该可用性计划？
+options:
+- id: a
+  text: '设置 `maxUnavailable: 2` 和 `maxSurge: 0`'
+- id: b
+  text: '设置 `maxUnavailable: 0` 和 `maxSurge: 0`'
+- id: c
+  text: '设置 `maxUnavailable: 1` 和 `maxSurge: 1`'
+- id: d
+  text: 将策略设为 `Recreate`，并保留六个副本
+explanation:
+  correct: 这些值允许一个副本不可用，并在 RollingUpdate 期间额外创建一个 Pod。
+  wrong:
+    a: 这允许两个副本不可用，且不提供额外容量。
+    b: 这不允许副本不可用，也不提供额外容量，可能会限制更新进度。
+    d: Recreate 会先移除旧 Pod，再创建替代 Pod，这与计划中的渐进式更新相悖。

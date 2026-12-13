@@ -1,0 +1,20 @@
+id: ica-q-0055
+exam: istio-ica
+lang: zh-hans
+scenario: 网关应验证来自公司身份提供方的 JWT。没有令牌的请求可以访问公开文档，但不得访问 `/admin`。
+question: 哪种设计正确？
+options:
+- id: a
+  text: 配置 PeerAuthentication STRICT，并假设它会验证承载令牌
+- id: b
+  text: 只配置 RequestAuthentication，因为它会拒绝所有不带令牌的请求
+- id: c
+  text: 配置一个匹配 JWT 颁发者并拒绝 /admin 的 DestinationRule
+- id: d
+  text: 为该颁发者配置 RequestAuthentication，并配置 AuthorizationPolicy，要求访问 /admin 时必须具有已验证的主体
+explanation:
+  correct: RequestAuthentication 会验证所提供的 JWT，而 AuthorizationPolicy 可以要求受保护路径具有经过验证的请求身份。这样可保留公开路径的访问能力。
+  wrong:
+    a: PeerAuthentication 强制实施工作负载 mTLS，而不是验证承载令牌。
+    b: 仅配置 RequestAuthentication 时，不一定会拒绝不带令牌的请求。
+    c: DestinationRule 不会检查 JWT 颁发者声明来授权路径。

@@ -1,0 +1,20 @@
+id: cks-q-0045
+exam: cks
+lang: ja
+scenario: サービスアカウントはアプリケーションの namespace 全体で Secret オブジェクトを一覧表示できますが、そのワークロードが必要とするのは、1 つのコンテナーにマウントされた 1 つの認証情報だけです。
+question: このアカウントの不要な API へのアクセスを最も直接的に減らす変更はどれですか？
+options:
+- id: a
+  text: マウントする前に Secret の値を base64 に変換する。
+- id: b
+  text: サービスアカウントをクラスター全体の reader ロールに追加する。
+- id: c
+  text: namespace のすべての Secret を ConfigMap にコピーする。
+- id: d
+  text: 広範な list アクセスを削除し、必要な範囲に限定してアクセス権を付与する。
+explanation:
+  correct: Secret に対する verb とスコープを限定すると、広範な列挙を防げます。また、Pod には必要な値だけを渡せます。
+  wrong:
+    a: Base64 は暗号化ではなく、API の認可も制限しません。
+    b: クラスター全体の reader ロールを付与すると、ワークロードの要件を超えてアクセス範囲が広がります。
+    c: ConfigMap は機密性のないデータ用です。値をコピーすると、公開範囲が広がります。

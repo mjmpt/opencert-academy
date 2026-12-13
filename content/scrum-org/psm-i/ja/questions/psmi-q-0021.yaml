@@ -1,0 +1,20 @@
+id: psmi-q-0021
+exam: psm-i
+lang: ja
+scenario: ある Scrum Team が必要なテスト環境にアクセスできません。別の部門がアカウントを承認していないためです。
+question: 最も関連性の高い Scrum Master のサービスはどれですか？
+options:
+- id: a
+  text: 障害を基準に Product Backlog を並べ替える
+- id: b
+  text: 承認を迂回するよう Developer に指示する
+- id: c
+  text: チームに代わって Sprint をキャンセルする
+- id: d
+  text: 障害の解消を促す
+explanation:
+  correct: Scrum Master は、アクセス承認の滞りなどの障害の解消を促すことでチームに貢献します。
+  wrong:
+    a: Product Backlog を並べ替えても、テスト環境へのチームのアクセスが妨げられている状況は解消されません。
+    b: 承認を迂回することは Scrum Master のサービスではなく、必須の統制に違反する可能性があります。
+    c: Scrum Master は Sprint をキャンセルしません。キャンセルできるのは Product Owner だけです。

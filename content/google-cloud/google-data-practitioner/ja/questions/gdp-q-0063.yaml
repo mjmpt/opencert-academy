@@ -1,0 +1,20 @@
+id: gdp-q-0063
+exam: google-data-practitioner
+lang: ja
+scenario: サービス所有者は、許容される損失時間は12時間であり、復旧チームは4時間以内にサービスを復旧する必要があると述べています。
+question: 正しい解釈はどれですか？
+options:
+- id: a
+  text: 12時間はRPO、4時間はRTOです。
+- id: b
+  text: 12時間はRTO、4時間はRPOです。
+- id: c
+  text: どちらの値もストレージクラスの最小保存期間です。
+- id: d
+  text: どちらの値もレプリケーション先を表します。
+explanation:
+  correct: RPOは許容されるデータ損失に関する目標であり、RTOはサービス復旧までの時間に関する目標です。
+  wrong:
+    b: これらの定義は逆です。
+    c: 最小保存期間とは関係ありません。
+    d: これらの値は復旧目標を表します。

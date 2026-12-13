@@ -1,0 +1,26 @@
+id: awsscs-q-0052
+exam: aws-security-specialty
+lang: es
+scenario: Un equipo de aplicaciones estandariza un listener HTTPS de ALB mediante plantillas de infraestructura.
+  El equipo de seguridad exige una configuración explícita del protocolo y los cifrados, y quiere evaluar la compatibilidad
+  con clientes antiguos antes del despliegue.
+question: ¿Qué acción selecciona directamente el comportamiento del protocolo TLS y los cifrados del listener?
+options:
+- id: a
+  text: Agregar un VPC Flow Log a la subred del ALB y usarlo como política del listener.
+- id: b
+  text: Agregar una política de bucket de S3 que deniegue las solicitudes sin aws:SecureTransport.
+- id: c
+  text: Seleccionar una política de seguridad de ALB compatible en el listener HTTPS.
+- id: d
+  text: Habilitar el registro de acceso en cada instancia de destino sin cambiar el listener.
+explanation:
+  correct: La política de seguridad de ALB define los protocolos y cifrados disponibles durante la negociación entre
+    el cliente y el balanceador de carga. Configurarla explícitamente evita depender de los valores predeterminados
+    del método de creación.
+  wrong:
+    a: Los Flow Logs capturan metadatos del tráfico IP y no configuran la negociación TLS en un listener de ALB.
+    b: Una política de recursos de S3 controla las solicitudes a ese bucket, no los protocolos aceptados por el
+      listener del portal.
+    d: Los registros de destino pueden ayudar a diagnosticar la aplicación, pero no seleccionan la política TLS
+      de frontend.

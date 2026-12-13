@@ -1,0 +1,44 @@
+id: cgoa-q-0048
+exam: gitops-cgoa
+objective_ids:
+- gitops-cgoa-patterns-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A new application version is deployed to production, but a feature flag keeps its new payment option unavailable
+  until support staff validate the workflow.
+question: Which distinction does this design demonstrate?
+options:
+- id: a
+  text: Reconciliation and desired state are unrelated practices.
+- id: b
+  text: Deployment and user release can occur at different times.
+- id: c
+  text: Canary traffic always follows the replica count exactly.
+- id: d
+  text: A passing build is equivalent to production approval.
+answer:
+- b
+explanation:
+  correct: The workload is deployed, while the feature remains unreleased to users until the flag is changed.
+  wrong:
+    a: Desired state and reconciliation remain related; the example separates workload rollout from capability exposure.
+    c: Replica count does not itself define user traffic distribution.
+    d: The team still requires operational validation after deployment. A successful build alone does not grant
+      release approval.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-app-configuration/concept-feature-management
+  title: Feature management in Azure App Configuration (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - decouples feature release from code deployment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CGOA outline checked 2026-12-13

@@ -1,0 +1,20 @@
+id: awsdop-q-0041
+exam: aws-devops-pro
+lang: ko
+scenario: State Manager 연결을 생성할 때 프로덕션 변경이 실행되면 안 됩니다. 팀은 다음 cron 발생 시점까지 실행을 기다리려고 합니다.
+question: 어떤 설정을 사용해야 합니까?
+options:
+- id: a
+  text: 다음 유지 관리 시간까지 SSM Agent 비활성화
+- id: b
+  text: 인벤토리 수집 간격을 30분으로 설정
+- id: c
+  text: ALB 정상 임계값을 1로 설정
+- id: d
+  text: 지정된 다음 Cron 간격에만 연결 적용
+explanation:
+  correct: 지정된 다음 Cron 간격에만 적용하는 연결 옵션을 사용하면 해당 예약 시점까지 실행이 연기됩니다.
+  wrong:
+    a: SSM Agent를 비활성화하면 관리 통신이 중단될 뿐, 다음 cron 발생 시점에 연결이 예약되는 것은 아닙니다.
+    b: 인벤토리 수집 빈도는 State Manager 연결이 처음 실행되는 시점을 제어하지 않습니다.
+    c: ALB 정상 임계값은 대상 상태 평가를 제어하며, State Manager 실행 시점은 제어하지 않습니다.

@@ -1,0 +1,45 @@
+id: tf-q-0067
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4h
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator marks a database password variable sensitive, but the provider stores the ordinary password
+  argument in state.
+question: What control remains necessary?
+options:
+- id: a
+  text: Rely on CLI redaction as encryption
+- id: b
+  text: Disable all Terraform outputs
+- id: c
+  text: Move the state file to a developer laptop
+- id: d
+  text: Protect access to state and plan artifacts
+answer:
+- d
+explanation:
+  correct: Sensitive display marking does not remove a persistent resource argument from state, so state and plans
+    need access controls.
+  wrong:
+    a: Redaction is not encryption and does not protect stored artifacts.
+    b: Outputs do not determine whether the provider argument is persisted.
+    c: A laptop state copy can increase exposure and lacks shared controls.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/manage-sensitive-data
+  title: Manage sensitive data in your configuration
+  checked: '2026-12-12'
+  expect:
+  - sensitive argument
+  - ephemeral argument
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

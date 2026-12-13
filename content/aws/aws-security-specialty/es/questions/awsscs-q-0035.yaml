@@ -1,0 +1,28 @@
+id: awsscs-q-0035
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa implementa un asistente de IA generativa que puede recuperar registros de soporte e invocar
+  una herramienta de reembolsos. Una inyección de instrucciones en un documento recuperado persuade al modelo para
+  que solicite reembolsos para cuentas no relacionadas.
+question: ¿Qué cambio limita con mayor eficacia el impacto de este ataque?
+options:
+- id: a
+  text: Aplicar la autorización del usuario y las restricciones de reembolso en el código de la herramienta del
+    servidor.
+- id: b
+  text: Conceder al modelo un rol más amplio para que pueda verificar más datos de los clientes.
+- id: c
+  text: Añadir una instrucción del sistema más estricta que indique que las solicitudes de reembolso deben ser seguras.
+- id: d
+  text: Almacenar todos los registros recuperados en la instrucción para que el modelo tenga más contexto.
+explanation:
+  correct: La aplicación debe aplicar la identidad, el alcance de la cuenta y las reglas de negocio antes de ejecutar
+    una herramienta que modifique el estado. El texto generado por el modelo no es confiable y no puede servir como
+    límite de autorización.
+  wrong:
+    b: Los permisos más amplios aumentan el daño posible si una solicitud es manipulada o queda comprometida, y
+      aun así no determinan a qué cliente puede afectar el usuario.
+    c: Una instrucción puede orientar el comportamiento, pero no impide de manera fiable que contenido malicioso
+      influya en un modelo ni proporciona controles de acceso aplicables.
+    d: Añadir más registros puede exponer información confidencial y no limita en absoluto la autoridad de la operación
+      de reembolso.

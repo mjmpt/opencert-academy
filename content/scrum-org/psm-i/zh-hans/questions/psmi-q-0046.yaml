@@ -1,0 +1,20 @@
+id: psmi-q-0046
+exam: psm-i
+lang: zh-hans
+scenario: 两个 Scrum 团队共同开发一款产品。其中一个团队的本地检查清单不如组织的最低标准严格。
+question: 适用哪项约束？
+options:
+- id: a
+  text: 团队可以在 Sprint 评审会上合并检查清单。
+- id: b
+  text: 只要增量可用，每个团队就只需遵循自己的检查清单。
+- id: c
+  text: Product Owner 在每个 Sprint 结束后选择一份检查清单。
+- id: d
+  text: 他们必须共同定义并遵守相同的完成定义，且组织标准仍是最低要求。
+explanation:
+  correct: 共同开发一款产品的团队要共同定义一份完成定义，组织标准则是最低要求。
+  wrong:
+    a: 等到评审时才处理，会导致 Sprint 期间出现互不兼容的质量声明。
+    b: 仅仅可用并不能取代必须共同遵守的承诺。
+    c: Product Owner 不能单方面制定完成定义。

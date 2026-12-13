@@ -1,0 +1,45 @@
+id: otca-q-0048
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Collector configuration is split across a local file and a second provider source. A reviewer validates
+  only the local file, while production starts the process with both sources.
+question: What is the most reliable validation approach before rollout?
+options:
+- id: a
+  text: Validate only the file with the most component definitions
+- id: b
+  text: Skip validation because providers are merged automatically
+- id: c
+  text: Validate the same complete configuration sources used by production
+- id: d
+  text: Validate each source separately and assume the combination is complete
+answer:
+- c
+explanation:
+  correct: The merged configuration must form a complete valid configuration, so validation should use the same
+    sources production loads.
+  wrong:
+    a: One file may not contain the full configuration or the production merge behavior.
+    b: Merging sources does not guarantee that required components are present.
+    d: Individually valid fragments may still combine into an incomplete or conflicting configuration.
+sources:
+- url: https://opentelemetry.io/docs/collector/configuration/
+  title: Collector configuration
+  checked: '2026-12-13'
+  expect:
+  - Each file can be a full or partial configuration
+  - the user receives an error since required components are not added by default
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsdop-q-0009
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 管道必须保留原始测试结果，供审计使用的期限要长于 CodeBuild 报告的查看期限。
+question: 哪种设计能满足要求？
+options:
+- id: a
+  text: 仅保留 CodeBuild 报告组，因为报告始终可以查看。
+- id: b
+  text: 每周将整个 CodeBuild 环境复制到第二个账户。
+- id: c
+  text: 将报告导出配置到获批的 S3 存储桶，并授予 CodeBuild 服务角色受限的上传权限。
+- id: d
+  text: 在每次管道运行时，将测试输出存储在明文环境变量中。
+explanation:
+  correct: CodeBuild 报告的查看期限为 30 天；原始结果可以导出到 S3 以延长保留时间，上传权限由服务角色提供。
+  wrong:
+    a: 报告视图会在创建 30 天后过期。
+    b: 复制构建环境无法提供受控的测试结果保留设计。
+    d: 环境变量不适合保留文件，而且可能暴露敏感值。

@@ -1,0 +1,47 @@
+id: ica-q-0039
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A compliance review requires outbound requests to tax.example.org to leave through a dedicated Istio egress
+  gateway. A ServiceEntry already registers the host, but gateway metrics show no requests while application calls
+  succeed.
+question: What should the administrator inspect next?
+options:
+- id: a
+  text: Whether route configuration selects the egress gateway for the tax host and forwards traffic onward.
+- id: b
+  text: Whether the ServiceEntry is in the same namespace as every destination pod.
+- id: c
+  text: Whether WorkloadEntry objects exist for every public IP behind the tax hostname.
+- id: d
+  text: Whether the ServiceEntry changes the gateway deployment into a Kubernetes Ingress resource.
+answer:
+- a
+explanation:
+  correct: Registering a host does not route requests through a gateway. The route must select the gateway and provide
+    the onward path to the external destination.
+  wrong:
+    b: Namespace visibility can affect configuration scope, but a working call and registered host point first to
+      the missing gateway route when gateway metrics remain empty.
+    c: A DNS-hosted public service usually does not need each changing public address represented as a WorkloadEntry.
+    d: ServiceEntry and Kubernetes Ingress are different resources. Registration does not transform or install an
+      ingress resource.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/egress/egress-gateway/
+  title: Egress Gateways
+  checked: '2026-12-13'
+  expect:
+  - edition.cnn.com
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

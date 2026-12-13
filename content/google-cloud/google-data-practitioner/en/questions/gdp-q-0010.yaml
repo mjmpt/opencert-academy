@@ -1,0 +1,43 @@
+id: gdp-q-0010
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A research group needs to inspect a rarely used set of Parquet files in Cloud Storage today and does not
+  need a managed copy.
+question: Which option best matches the stated need?
+options:
+- id: a
+  text: Run a recurring Datastream stream into a merge destination.
+- id: b
+  text: Create a permanent table by copying all files into BigQuery storage.
+- id: c
+  text: Change the filename extension to CSV and load it with automatic schema detection.
+- id: d
+  text: Define an external table over the files and verify source permissions and location compatibility.
+answer:
+- d
+explanation:
+  correct: An external table queries the files in place, subject to permissions and location rules.
+  wrong:
+    a: Datastream is intended for ongoing change replication, not occasional file exploration.
+    b: Copying creates a managed copy, contrary to the request to query without loading yet.
+    c: A file suffix does not convert Parquet data into CSV.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/external-tables
+  title: Introduction to external tables (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - without loading it into BigQuery storage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

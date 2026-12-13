@@ -1,0 +1,49 @@
+id: psmi-q-0055
+exam: psm-i
+objective_ids:
+- psmi-people-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: At a Sprint Review, senior operations staff answer every question before customer support can speak.
+question: What should the Scrum Master do?
+options:
+- id: a
+  text: End the Review and ask the Product Owner to decide without stakeholder input.
+- id: b
+  text: Invite the less-heard participants to share evidence relevant to the Review objective.
+- id: c
+  text: Let the most senior person summarize all perspectives for efficiency.
+- id: d
+  text: Require each participant to support the leading proposal before continuing.
+answer:
+- b
+explanation:
+  correct: The Scrum Master can facilitate balanced participation by inviting relevant evidence from people who
+    have not yet been heard.
+  wrong:
+    a: The Sprint Review is a collaborative inspection of outcomes and future adaptations, so excluding stakeholders
+      undermines its purpose.
+    c: Seniority does not ensure that one person represents others’ perspectives or evidence.
+    d: Requiring agreement suppresses useful dissent and turns discussion into conformity rather than inspection.
+sources:
+- url: https://www.scrum.org/pathway/scrum-master/developing-people-and-teams/facilitating
+  title: 'Scrum Master Learning Path: Facilitation'
+  checked: '2026-12-13'
+  expect:
+  - facilitation principles
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Sprint Review is a working session
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

@@ -1,0 +1,17 @@
+id: pmp-q-0003
+exam: pmp
+lang: pl
+scenario: "Dwa działy twierdzą, że wizja projektu uzasadnia przeciwne decyzje dotyczące obsady. Rozmowy pokazują, że podczas spotkania inauguracyjnego każda grupa usłyszała inną obietnicę dotyczącą czasu przeznaczonego na rozwijanie specjalizacji."
+question: "Jaką pierwotną przyczynę powinien rozpoznać kierownik projektu i się nią zająć?"
+options:
+  - { id: a, text: "Niewystarczającą motywację zespołu" }
+  - { id: b, text: "Awarię narzędzia komunikacyjnego" }
+  - { id: c, text: "Niezrozumienie wizji wynikające z różnych obietnic złożonych podczas spotkania inauguracyjnego. Trzeba je rozłożyć na konkretne ustalenia i ponownie uzgodnić" }
+  - { id: d, text: "Opór obu działów wobec zmian" }
+explanation:
+  correct: "Zadanie z ECO obejmuje analizowanie sytuacji w celu znalezienia pierwotnej przyczyny niezrozumienia wizji. Różne obietnice złożone podczas spotkania inauguracyjnego stanowią taką przyczynę."
+  wrong:
+    a: "W tym przypadku motywacja zależy od jasności ustaleń. Rozbieżność dotyczy znaczenia i zobowiązań, a nie nakładu pracy."
+    b: "Narzędzia przekazują komunikaty. Problemem jest rozbieżność ich treści, a nie sposób dostarczenia."
+    d: "Nazwanie obu stron opornymi na zmiany pozwala uniknąć zbadania, co każdej z nich faktycznie obiecano."
+---

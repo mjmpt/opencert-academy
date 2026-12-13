@@ -1,0 +1,45 @@
+id: ica-q-0031
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A destination rule defines a service-level load balancer. A port-level policy then sets a different load
+  balancer for port 8443 but omits connection pool fields. The operator expects the service-level connection pool
+  to remain active on that port.
+question: What should the operator expect from the documented port override behavior?
+options:
+- id: a
+  text: They are always copied from the service-level policy before applying the port policy
+- id: b
+  text: They are inherited only when the port belongs to an HTTP service
+- id: c
+  text: They are rejected because every port policy must repeat the complete DestinationRule
+- id: d
+  text: They use default values when the port-level policy overrides destination-level settings
+answer:
+- d
+explanation:
+  correct: The reference states that destination-level traffic settings are not inherited when overridden by port-level
+    settings, and omitted fields receive defaults.
+  wrong:
+    a: This assumes a merge behavior that the reference explicitly warns against for port-level overrides.
+    b: Protocol does not change the documented rule that omitted fields in an overriding port policy receive defaults.
+    c: The policy is not invalid merely because it omits fields. The operational risk is the resulting default behavior.
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/destination-rule/
+  title: DestinationRule reference (Istio)
+  checked: '2026-12-13'
+  expect:
+  - Traffic settings specified at the destination-level will not be inherited when overridden by port-level settings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

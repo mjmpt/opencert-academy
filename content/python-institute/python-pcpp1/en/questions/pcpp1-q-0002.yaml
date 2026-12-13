@@ -1,0 +1,45 @@
+id: pcpp1-q-0002
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A ticketing tool receives a valid Ticket instance in a helper function. The helper calls ticket.close('sensor
+  replaced'), and the close method needs to update that same ticket.
+question: Which method signature lets the instance call bind itself while accepting the note?
+options:
+- id: a
+  text: 'def close(note):'
+- id: b
+  text: 'def close(self, note):'
+- id: c
+  text: 'def close(cls, note):'
+- id: d
+  text: 'def close(self, ticket, note):'
+answer:
+- b
+explanation:
+  correct: An instance method uses its first parameter for the instance, conventionally named self. The bound call
+    supplies ticket automatically, and the caller supplies the note.
+  wrong:
+    a: The bound call supplies the instance in addition to the note, so this signature has too few parameters.
+    c: cls is the conventional first parameter name for a class method, but no classmethod behavior was requested
+      here.
+    d: The bound call supplies one instance, not both a self parameter and a second ticket parameter.
+sources:
+- url: https://docs.python.org/3/tutorial/classes.html
+  title: Python Tutorial, Classes
+  checked: '2026-12-13'
+  expect:
+  - the method function is declared with an explicit first argument representing the object
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

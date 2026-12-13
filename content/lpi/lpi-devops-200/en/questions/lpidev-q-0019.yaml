@@ -1,0 +1,44 @@
+id: lpidev-q-0019
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment service runs lint and unit tests after each merge request. The package job sometimes starts
+  even when lint fails because the team configured each job independently.
+question: Which pipeline relationship should the team add so packaging waits for both checks to succeed?
+options:
+- id: a
+  text: Make packaging depend on the successful completion of both verification jobs.
+- id: b
+  text: Mark lint as advisory and inspect its output after packaging.
+- id: c
+  text: Run the package job on a schedule unrelated to the merge request.
+- id: d
+  text: Combine the test report and package into a single artifact name.
+answer:
+- a
+explanation:
+  correct: A dependency or later stage gate ensures the package job follows both required checks. GitLab documents
+    sequential stages and parallel jobs within a stage.
+  wrong:
+    b: An advisory lint result does not prevent packaging when lint is a required control.
+    c: A schedule does not express a dependency on the current change's checks.
+    d: Artifact naming does not control job ordering or success conditions.
+sources:
+- url: https://docs.gitlab.com/ci/pipelines/
+  title: CI/CD pipelines (GitLab)
+  checked: '2026-12-13'
+  expect:
+  - If all jobs in a stage succeed, the pipeline moves on to the next stage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

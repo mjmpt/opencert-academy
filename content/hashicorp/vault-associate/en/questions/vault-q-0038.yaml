@@ -1,0 +1,47 @@
+id: vault-q-0038
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service request is denied, and an operator proposes replacing its credential with a root token
+  to see whether the request succeeds.
+question: Why is that a poor diagnostic?
+options:
+- id: a
+  text: It proves the existing policy already grants the request.
+- id: b
+  text: It hides whether the workload identity has the required narrow policy grant.
+- id: c
+  text: Root tokens cannot access secrets engine paths.
+- id: d
+  text: Root tokens do not authenticate API requests.
+answer:
+- b
+explanation:
+  correct: A root token can make the request succeed while bypassing the workload’s intended policy boundary,
+    so it does not diagnose the narrow grant.
+  wrong:
+    a: Root success would not prove the existing workload policy grants access; root has broader authority.
+    c: Root tokens can access secrets-engine paths, which is exactly why the result would mask the policy
+      issue.
+    d: Root tokens can authenticate API requests; the problem is their excessive privilege for this diagnostic.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/tokens
+  title: Tokens (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - service tokens
+  - batch tokens
+  - time-to-live
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: kcsa-q-0059
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer presents a valid credential to the API server but receives a denial when attempting to list
+  Pods in namespace media. The response identifies the authenticated engineer, but the action is not permitted.
+question: Which control should the administrator investigate first?
+options:
+- id: a
+  text: The certificate authority used to sign the API server certificate.
+- id: b
+  text: The ServiceAccount token projection settings for unrelated Pods.
+- id: c
+  text: The RoleBindings and Roles relevant to the engineer and namespace.
+- id: d
+  text: The kubelet client certificate rotation interval on each node.
+answer:
+- c
+explanation:
+  correct: The credential established the engineer's identity. A denial for a specific API operation points to authorization,
+    so inspect the applicable RBAC rules and bindings.
+  wrong:
+    a: The API server certificate establishes server trust for the client and does not grant the authenticated engineer
+      permission to list Pods.
+    b: The scenario concerns a human engineer, not a workload ServiceAccount token.
+    d: Kubelet credentials identify nodes and are unrelated to this engineer's namespace permission check.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+  title: Authenticating
+  checked: '2026-12-13'
+  expect:
+  - objects which represent normal user accounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

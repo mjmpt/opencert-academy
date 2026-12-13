@@ -1,0 +1,47 @@
+id: jsec-q-0018
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A route-based VPN has an active IKE relationship. A route lookup for a newly added remote subnet points
+  through st0, but outbound SA counters stay unchanged when a permitted test flow is sent.
+question: Which next check most directly tests whether the flow is reaching the expected forwarding and policy path?
+options:
+- id: a
+  text: Replace the VPN with transport mode because the route uses st0.
+- id: b
+  text: Inspect the matching flow session and security policy decision for the test addresses.
+- id: c
+  text: Clear all SAs on both peers before recording any state.
+- id: d
+  text: Increase the peer gateway's public MTU without checking the packet path.
+answer:
+- b
+explanation:
+  correct: The route is present and the tunnel is route-based, so inspect the actual flow and policy match before
+    changing tunnel state. Flat outbound counters make this a focused next check.
+  wrong:
+    a: Juniper gateway VPN traffic uses tunnel mode. The existence of st0 is not a reason to switch modes.
+    c: Clearing SAs disrupts traffic and removes useful evidence. It does not determine why this test flow was not
+      selected.
+    d: MTU issues can affect packet delivery, especially larger packets, but flat outbound SA counters first call
+      for verifying flow selection and policy.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-route-based-ipsec-vpns.html
+  title: Route-Based IPsec VPNs (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - route through a secure tunnel interface
+  - policy action is permit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

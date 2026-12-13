@@ -1,0 +1,31 @@
+id: az700-q-0055
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Una red spoke de reclamaciones debe acceder por nombre a una API HTTPS de
+  un proveedor. Su ruta ya apunta a Azure Firewall.
+question: ¿Qué tipo de regla expresa mejor el requisito de destino?
+options:
+- id: a
+  text: A network rule for all outbound TCP ports
+- id: b
+  text: An application rule for the approved FQDN and HTTPS
+- id: c
+  text: A NAT rule translating the spoke source address
+- id: d
+  text: A custom DNS rule in Firewall Manager
+explanation:
+  correct: Una regla de aplicación expresa un protocolo de aplicación compatible y
+    un destino con nombre.
+  wrong:
+    a: Una regla de red amplia es menos específica y no expresa un destino de aplicación
+      FQDN.
+    c: Las reglas NAT traducen direcciones o puertos y no definen este permiso de
+      salida de aplicación.
+    d: Firewall Manager administra directivas y enrutamiento, pero no ofrece un tipo
+      de regla DNS.

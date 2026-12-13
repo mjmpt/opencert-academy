@@ -1,0 +1,26 @@
+id: pmp-q-0131
+exam: pmp
+lang: pl
+scenario: Przegląd jakości prowadzi do przeprojektowania zapewniania jakości na platformie
+  płatniczej.
+question: Które dwa działania najlepiej wspierają planowanie jakości i jej optymalizację?
+  (Wybierz dwa.)
+options:
+- id: a
+  text: Sprawdzać wyłącznie wyniki końcowe
+- id: b
+  text: Ustalić poziom bazowy odsetka defektów, które przedostały się dalej, oraz
+    kosztu jakości przed zmianą procesów
+- id: c
+  text: Przenieść wykrywanie problemów na wcześniejszy etap, stosując zautomatyzowane
+    kontrole podczas kompilacji, i zachować niezależne bramki wydania
+- id: d
+  text: Usunąć bramki wydania, aby przyspieszyć dostarczanie
+explanation:
+  correct: Ustalenie poziomu bazowego kosztu i odsetka defektów, które przedostały
+    się dalej, wraz z automatycznym wykrywaniem na wcześniejszym etapie i niezależnymi
+    bramkami optymalizuje ekonomię jakości. Usunięcie bramek i kontrola wyłącznie
+    końcowych wyników maksymalizują koszt defektów, które przedostały się dalej.
+  wrong:
+    a: Kontrola wyłącznie na końcu wykrywa defekty w najdroższym momencie.
+    d: Usunięcie bramek przenosi defekty do klientów.

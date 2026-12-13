@@ -1,0 +1,16 @@
+id: itil-q-0014
+exam: itil5f
+lang: pl
+scenario: "Dostawca podnosi poziomy usług, dodaje funkcje i informuje o rosnącej wartości. Sześć miesięcy później użytkownicy unikają usługi i wolą arkusze kalkulacyjne. Wskazują na nieczytelne ekrany i utratę zaufania po dwóch awariach."
+question: "Dlaczego wartość spadła, mimo że przybyło funkcji i wzrosły poziomy usług?"
+options:
+  - { id: a, text: "Wartość zawsze rośnie wraz z liczbą funkcji i poziomami usług" }
+  - { id: b, text: "Wartość jest współtworzona w ramach rzeczywistych doświadczeń. Złe doświadczenie i słabe warranty, o czym świadczą awarie, obniżają wartość nawet przy wzroście utility" }
+  - { id: c, text: "Zaufanie i doświadczenie to kwestie marketingowe, niezwiązane z wartością" }
+  - { id: d, text: "Użytkownicy unikający usługi nadal współtworzą pełną wartość" }
+explanation:
+  correct: "Współtworzenie wartości zależy od doświadczanych rezultatów, utility, warranty, doświadczenia i zaufania. Nieczytelny projekt i awarie mogą przeważyć nad dodatkowymi funkcjami."
+  wrong:
+    a: "Większa liczba funkcji może nawet obniżyć wartość, jeśli komplikuje osiągnięcie rezultatu, którego chcą konsumenci."
+    c: "W ITIL (Version 5) doświadczenie i zaufanie są podstawowymi składnikami wartości, a nie ozdobnikami."
+    d: "Unikanie usługi wskazuje, że współtworzenie wartości załamało się. Konsumenci wyrażają swoją ocenę zachowaniem."

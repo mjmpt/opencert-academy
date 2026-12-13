@@ -1,0 +1,25 @@
+id: lfcs-q-0025
+exam: lfcs
+lang: de
+scenario: Eine Debian-Workstation verfügt über eine gültige IPv4-Adresse und kann ihr Gateway erreichen. Nach einer
+  Änderung des Netzwerkprofils können Anwendungen interne Hostnamen nicht mehr auflösen.
+question: Welche Prüfung grenzt am besten ein, ob der Resolver des Betriebssystems den betroffenen Namen auflösen
+  kann?
+options:
+- id: a
+  text: Die Schnittstellenadresse durch eine Link-Local-Adresse ersetzen.
+- id: b
+  text: Eine zweite Standardroute mit einer niedrigeren Metrik hinzufügen.
+- id: c
+  text: getent ahosts mit dem vollqualifizierten internen Hostnamen ausführen.
+- id: d
+  text: IPv6 im Verbindungsprofil deaktivieren.
+explanation:
+  correct: getent verwendet den System-Namensdienstpfad, den Anwendungen nutzen. Der vollqualifizierte Name vermeidet
+    Mehrdeutigkeiten durch Suchlisten.
+  wrong:
+    a: Eine Link-Local-Adresse stellt weder die vorgesehene geroutete Verbindung bereit noch diagnostiziert sie
+      den Resolver.
+    b: Eine konkurrierende Standardroute ändert die Weiterleitung und prüft die Namensauflösung nicht direkt.
+    d: Das Deaktivieren von IPv6 grenzt einen Fehler des Namensdienstes nicht ein und kann eine gültige IPv6-Verbindung
+      unterbrechen.

@@ -1,0 +1,39 @@
+id: cks-q-0026
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+status: draft
+lang: en
+scenario: A three-node kubeadm control plane is scheduled for a patch upgrade. The first control-plane node has
+  the target kubeadm package installed, and the change lead wants to check upgradeability and available versions
+  before applying the change.
+question: Which command should the lead run for that check?
+options:
+- id: a
+  text: Run kubeadm upgrade plan on the first control-plane node.
+- id: b
+  text: Run kubectl uncordon on the first control-plane node.
+- id: c
+  text: Run kubeadm upgrade node on the first control-plane node.
+- id: d
+  text: Run kubeadm reset on the first control-plane node.
+answer:
+- a
+explanation:
+  correct: The kubeadm procedure uses `kubeadm upgrade plan` to check whether the cluster can be upgraded and show
+    available versions and component configuration states.
+  wrong:
+    b: Uncordon makes a node schedulable after maintenance; it does not inspect an upgrade plan.
+    c: '`kubeadm upgrade node` is used for additional control-plane nodes and node configuration, after the first
+      control-plane upgrade path.'
+    d: Reset removes local kubeadm-managed cluster state and is not an upgrade planning command.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/
+  title: Upgrading kubeadm clusters (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - sudo kubeadm upgrade plan

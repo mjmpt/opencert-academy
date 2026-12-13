@@ -1,0 +1,47 @@
+id: awsscs-q-0066
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company has separate workload accounts and wants its security team to administer an organization-integrated
+  detection service from a dedicated account. The service supports delegated administration.
+question: Which account should the organization designate for this service administration?
+options:
+- id: a
+  text: The management account, because only it can administer organization services.
+- id: b
+  text: Each workload account, because organization integrations cannot use a central account.
+- id: c
+  text: A dedicated member account in the security OU, designated as delegated administrator.
+- id: d
+  text: The payer account outside the organization, to avoid member-account restrictions.
+answer:
+- c
+explanation:
+  correct: A supported service can use a delegated administrator in a member account, keeping routine service administration
+    separate from organization ownership.
+  wrong:
+    a: The management account owns the organization, but delegation exists so a supported service can be administered
+      from a member account.
+    b: Delegation centralizes service administration. Workload accounts remain members and need not each administer
+      the organization integration.
+    d: An account outside the organization cannot serve as its delegated administrator, and payment ownership is
+      not the relevant criterion.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: Security Foundations and Governance (AWS Certification)
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

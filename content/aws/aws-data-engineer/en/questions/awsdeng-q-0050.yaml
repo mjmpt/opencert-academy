@@ -1,0 +1,43 @@
+id: awsdeng-q-0050
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A synchronous Glue task is stopped by an operator and the workflow role lacks the permission to stop the
+  downstream job.
+question: Which action is associated with the documented .sync policy template?
+options:
+- id: a
+  text: states:DeleteStateMachine
+- id: b
+  text: glue:DeleteTable
+- id: c
+  text: glue:BatchStopJobRun
+- id: d
+  text: events:PutTargets
+answer:
+- c
+explanation:
+  correct: The Glue .sync IAM template includes BatchStopJobRun alongside start and monitoring permissions.
+  wrong:
+    a: Deleting the state machine does not stop the Glue run.
+    b: Deleting a table is not task cancellation.
+    d: EventBridge target management is not the Glue job stop permission.
+sources:
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-glue.html
+  title: Start an AWS Glue job with Step Functions
+  checked: '2026-12-13'
+  expect:
+  - glue:BatchStopJobRun
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

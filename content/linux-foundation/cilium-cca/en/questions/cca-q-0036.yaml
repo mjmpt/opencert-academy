@@ -1,0 +1,45 @@
+id: cca-q-0036
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-network-observability-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an incident, an operator sees no HTTP events for a frontend request. A node-local query shows a
+  dropped TCP SYN from the frontend identity to the API workload, while a Relay-backed query was not attempted.
+question: What is the most defensible next step before changing policy?
+options:
+- id: a
+  text: Investigate the observed transport drop and verify identity, policy, and cluster-wide scope.
+- id: b
+  text: Treat the missing HTTP event as proof that no request was generated.
+- id: c
+  text: Disable Hubble and use the service map as the only evidence.
+- id: d
+  text: Add an allow-all HTTP rule because the empty HTTP result proves a Layer 7 denial.
+answer:
+- a
+explanation:
+  correct: A dropped SYN is transport-level evidence that the connection may fail before HTTP is observable. Validate
+    identity and policy, and use Relay if cluster-wide scope matters.
+  wrong:
+    b: The SYN shows an attempted connection, and missing HTTP data does not establish that no request was generated.
+    c: Disabling the observation path removes useful evidence, and a service map does not replace inspection of
+      the specific flow.
+    d: The evidence is a transport drop, not proof of a Layer 7 denial. An allow-all rule is also broader than justified.
+sources:
+- url: https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/
+  title: Inspecting Network Flows with the CLI (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - 'Policy denied DROPPED (TCP Flags: SYN)'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

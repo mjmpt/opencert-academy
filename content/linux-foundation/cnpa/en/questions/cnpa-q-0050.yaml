@@ -1,0 +1,43 @@
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: cnpa-q-0050
+objective_ids:
+- cnpa-3.2
+difficulty_target: easy
+scenario: A cluster dashboard is green after an emergency deployment, but customer checkout errors remain above
+  baseline.
+question: Which evidence should the incident lead use to decide whether service has recovered?
+options:
+- id: a
+  text: The deployment controller accepted every object
+- id: b
+  text: Checkout success returns to baseline and a synthetic purchase succeeds
+- id: c
+  text: The on-call engineer confirms that no new alert fired
+- id: d
+  text: The change request is marked complete
+answer:
+- b
+explanation:
+  correct: Recovery should be checked against user-facing service indicators and a functional test.
+  wrong:
+    a: Accepted objects do not prove the application serves requests.
+    c: No alert can reflect alert delay or missing coverage.
+    d: Administrative completion is not a service health signal.
+sources:
+- url: https://sre.google/sre-book/managing-incidents/
+  title: Official operational guidance
+  checked: '2026-12-13'
+  expect:
+  - incident response

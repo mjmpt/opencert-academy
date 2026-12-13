@@ -1,0 +1,20 @@
+id: az700-q-0040
+exam: az-700
+lang: zh-hant
+scenario: 舊版用戶端要求 `/old/catalog?region=eu`。後端預期收到 `/catalog?region=eu`，但瀏覽器應繼續顯示原始網址。
+question: 哪項 Application Gateway 動作符合此需求？
+options:
+- id: a
+  text: 將用戶端重新導向至新 URL，並結束目前的要求
+- id: b
+  text: 套用 URL 重寫以變更路徑並保留查詢字串
+- id: c
+  text: 將接聽程式憑證改為後端憑證
+- id: d
+  text: 將新路徑新增為後端的 DNS 別名
+explanation:
+  correct: URL 重寫會變更經由閘道轉送的要求，同時保留用戶端可見的 URL；查詢字串也可以保留。
+  wrong:
+    a: 重新導向會要求用戶端提出新要求，並變更用戶端可見的導覽目標。
+    c: 憑證選取用於保護 TLS，不會變更要求 URL 的內容。
+    d: DNS 別名會將名稱解析至端點，不會轉換 HTTP URL 路徑。

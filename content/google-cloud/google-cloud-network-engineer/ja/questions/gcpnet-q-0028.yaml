@@ -1,0 +1,20 @@
+id: gcpnet-q-0028
+exam: google-cloud-network-engineer
+lang: ja
+scenario: プラットフォームチームがVPCネイティブGKEクラスタを作成します。ネットワークチームは、ノードとPod用のアドレス範囲を確保する必要があります。
+question: IPv4クラスタでは、どの割り当てが正しいですか？
+options:
+- id: a
+  text: ノードとPodはサブネットのプライマリ範囲のみを共有する
+- id: b
+  text: ノードはサブネットのプライマリ範囲を使用し、Podはサブネットのセカンダリ範囲を使用する
+- id: c
+  text: PodはCloud NATのアドレスを使用し、ノードはセカンダリ範囲を使用する
+- id: d
+  text: PodにはパブリックIPが割り当てられ、ノードはService範囲を使用する
+explanation:
+  correct: GKEはノードアドレスをプライマリ範囲から割り当て、Podアドレスをセカンダリ範囲から割り当てます。
+  wrong:
+    a: VPCネイティブのPodアドレスには、ノードアドレスとは別のセカンダリ範囲が使用されます。
+    c: Cloud NATは送信トラフィックの変換を行うものであり、Podアドレスは割り当てません。
+    d: Podアドレスは設定されたPod範囲から割り当てられ、パブリックアドレスやService範囲からは割り当てられません。

@@ -1,0 +1,44 @@
+id: cnpa-q-0081
+exam: cnpa
+objective_ids:
+- cnpa-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A product team repeatedly opens tickets to request a repository and standard build pipeline. The platform
+  team has already approved a template for this common development workflow.
+question: Which platform capability best gives developers a consistent self-service path for that approved workflow?
+options:
+- id: a
+  text: A validated portal template that collects required inputs and runs the approved steps
+- id: b
+  text: A shared administrator account that lets each developer create resources directly
+- id: c
+  text: A static page listing commands that each team executes in its own order
+- id: d
+  text: A central catalog entry that grants every viewer permission to change the service
+answer:
+- a
+explanation:
+  correct: A template can expose an approved workflow through guided inputs and repeatable steps, reducing repeated
+    ticket handling.
+  wrong:
+    b: Shared privileged credentials remove individual accountability and bypass the bounded platform workflow.
+    c: Documentation may help users, but it does not provide a consistent automated request and execution path.
+    d: Catalog discovery does not itself grant change authorization or create the requested resources.
+sources:
+- url: https://backstage.io/docs/features/software-templates/
+  title: Backstage Software Templates
+  checked: '2026-12-13'
+  expect:
+  - Each template can ask for different input variables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

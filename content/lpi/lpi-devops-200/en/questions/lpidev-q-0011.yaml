@@ -1,0 +1,43 @@
+id: lpidev-q-0011
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team deploys a containerized web service and wants multiple instances to receive traffic through a stable
+  endpoint as Pods are replaced.
+question: Which Kubernetes resource provides a stable network endpoint for a changing set of Pods?
+options:
+- id: a
+  text: A ConfigMap containing the current Pod IP addresses.
+- id: b
+  text: A Service selecting the intended Pods.
+- id: c
+  text: A container image tag pointing to the latest build.
+- id: d
+  text: A persistent volume holding the endpoint configuration.
+answer:
+- b
+explanation:
+  correct: A Service selects matching Pods and provides a stable way for clients to reach the selected workload.
+  wrong:
+    a: A ConfigMap stores configuration and does not provide service discovery or traffic routing by itself.
+    c: An image tag identifies an image reference, not a network endpoint.
+    d: A volume provides storage, not a network endpoint for application traffic.
+sources:
+- url: https://kubernetes.io/docs/tutorials/
+  title: Kubernetes Tutorials
+  checked: '2026-12-13'
+  expect:
+  - Expose Your App Publicly
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: lpidev-q-0062
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A release named `inventory` exists in namespace `retail`. A reviewed deployment package pins chart version
+  `4.2.1`, but automation must also support creating the release when absent.
+question: Which Helm command applies that pinned chart version to the existing release or installs it if needed?
+options:
+- id: a
+  text: helm install inventory warehouse/inventory --namespace retail --version 4.2.1
+- id: b
+  text: helm upgrade inventory warehouse/inventory --namespace retail --version 4.2.1
+- id: c
+  text: helm upgrade --install inventory warehouse/inventory --namespace retail --version 4.2.1
+- id: d
+  text: helm upgrade --install warehouse/inventory inventory --namespace retail --version 4.2.1
+answer:
+- c
+explanation:
+  correct: '`helm upgrade --install` upgrades the named release when present and installs it when absent. The chart
+    reference follows the release name, and `--version` pins the selected chart version.'
+  wrong:
+    a: Install does not provide the requested upgrade behavior for an already existing release.
+    b: Upgrade alone does not request installation when the release is missing.
+    d: The command reverses the release and chart arguments. The release name must precede the chart reference.
+sources:
+- url: https://helm.sh/docs/helm/helm_upgrade/
+  title: helm upgrade (Helm)
+  checked: '2026-12-13'
+  expect:
+  - upgrades a release to a new version of a chart
+  - latest version will be specified unless the '--version' flag is set
+  - if --install is set
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

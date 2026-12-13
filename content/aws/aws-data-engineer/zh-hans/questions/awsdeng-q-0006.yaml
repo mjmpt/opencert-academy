@@ -1,0 +1,20 @@
+id: awsdeng-q-0006
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 定时 Glue 作业读取受支持的 S3 源对象，并且在正常运行时应避免反复处理未更改的对象。
+question: 团队应评估哪项功能来跟踪此前已处理的输入？
+options:
+- id: a
+  text: 为受支持的源模式启用 Glue 作业书签。
+- id: b
+  text: 发现后删除源对象的 Data Catalog 爬网程序。
+- id: c
+  text: 禁用了所有保留设置的 Firehose 备份存储桶。
+- id: d
+  text: 应用于每个 S3 对象的 JDBC 书签键。
+explanation:
+  correct: Glue 作业书签会跟踪受支持源的已处理状态，包括某些 S3 源模式。
+  wrong:
+    b: 爬网程序用于发现元数据；它不是源清理机制，也不是书签机制。
+    c: Firehose 备份与 Glue 作业的源进度无关。
+    d: JDBC 书签键用于 JDBC 输入，而非 S3 对象。

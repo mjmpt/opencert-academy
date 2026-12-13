@@ -1,0 +1,50 @@
+id: kcsa-q-0022
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Deployment has three desired replicas but only two matching Pods. The
+  API server is reachable, and no policy rejection appears in the events.
+question: Which component runs the core reconciliation loop that attempts to align
+  the Deployment's current state with its desired state?
+options:
+- id: a
+  text: The controller manager, which runs the Deployment and ReplicaSet control loops.
+- id: b
+  text: The API server, which independently maintains each workload's requested replica
+    count.
+- id: c
+  text: The kubelet, which selects cluster-wide desired replica counts from API objects.
+- id: d
+  text: The scheduler, which continuously creates replacement ReplicaSets for every
+    Deployment.
+answer:
+- a
+explanation:
+  correct: Core controllers in the controller manager reconcile resources, including
+    Deployment and ReplicaSet state.
+  wrong:
+    d: The scheduler assigns eligible Pods to nodes. It does not create ReplicaSets
+      or reconcile Deployment replica counts.
+    b: The API server serves and validates API operations. Controllers implement the
+      ongoing workload reconciliation.
+    c: A kubelet manages Pods assigned to its node. It does not choose a Deployment's
+      cluster-wide replica count.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/controller/
+  title: Kubernetes Controllers
+  checked: '2026-12-13'
+  expect:
+  - control loops
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

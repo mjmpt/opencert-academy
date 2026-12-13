@@ -1,0 +1,20 @@
+id: kcn-q-0038
+exam: kcna
+lang: zh-hans
+scenario: 某个 API 容器每隔几分钟就会重启。Pod 显示重启次数不断增加并处于 CrashLoopBackOff 状态，但最新日志只显示启动输出。接下来最有用的命令是什么？
+question: 操作员应获取哪项证据？
+options:
+- id: a
+  text: kubectl get nodes -o wide
+- id: b
+  text: kubectl logs api-pod -n orders --previous
+- id: c
+  text: kubectl get services -n orders -o yaml
+- id: d
+  text: kubectl rollout restart deployment/api -n orders
+explanation:
+  correct: 上一个容器实例可能在终止前输出了故障详情。应在再次重启替换这项证据之前将其取回。
+  wrong:
+    a: 仅凭节点清单无法解释先前进程为何终止。
+    c: Service 配置与流量路由有关，但此处的症状是容器反复退出。
+    d: 重启会造成更多干扰，还可能抹去现有的前一容器上下文。

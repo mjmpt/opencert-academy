@@ -1,0 +1,24 @@
+id: az700-q-0028
+exam: az-700
+lang: pt-br
+scenario: Uma organização quer que o tráfego entre seus dois sites locais use a rede
+  da Microsoft.
+question: Quais DOIS itens a equipe de projeto deve identificar antes da implementação?
+options:
+- id: a
+  text: Habilitar Global Reach em circuitos ExpressRoute compatíveis
+- id: b
+  text: Configurar o emparelhamento privado do Azure para o caminho entre sites
+- id: c
+  text: Confirmar que cada circuito e local é compatível com a conectividade pretendida
+- id: d
+  text: Implantar FastPath nos dois roteadores de borda do cliente
+explanation:
+  correct: Global Reach conecta sites locais por meio de seus circuitos ExpressRoute.
+    O projeto deve confirmar se o circuito e o local pertinentes são compatíveis com
+    a conectividade escolhida.
+  wrong:
+    b: O emparelhamento privado conecta VNets do Azure a rotas locais por meio de
+      um gateway. Esse não é o recurso que vincula sites do cliente.
+    d: FastPath não é implantado nos roteadores de borda do cliente e não conecta
+      sites do cliente.

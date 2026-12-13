@@ -1,0 +1,43 @@
+id: gdp-q-0021
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A neighborhood report shows total water use. Neighborhood populations differ substantially, and the conservation
+  team wants to compare typical household use rather than total demand.
+question: What should the analyst change to make the comparison meaningful?
+options:
+- id: a
+  text: Use a truncated vertical axis to make the totals look closer.
+- id: b
+  text: Keep total usage and sort neighborhoods alphabetically.
+- id: c
+  text: Calculate usage per valid household using a consistent period and denominator.
+- id: d
+  text: Replace missing household counts with the average count from another neighborhood.
+answer:
+- c
+explanation:
+  correct: A per-household measure addresses population size if the denominator is valid and aligned to the period.
+  wrong:
+    a: A truncated axis changes appearance but does not correct the total comparison.
+    b: Alphabetical sorting does not account for different neighborhood sizes.
+    d: Borrowing another neighborhood’s household count invents a denominator and distorts the rate.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/visualize-data-colab
+  title: Visualize query results (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Generate and customize vertical bar charts without writing code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

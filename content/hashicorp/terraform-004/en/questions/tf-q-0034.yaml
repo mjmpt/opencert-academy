@@ -1,0 +1,49 @@
+---
+id: tf-q-0034
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operator runs terraform apply with no plan file in a terminal.
+question: What should the operator expect before Terraform performs the proposed operations?
+options:
+- id: a
+  text: Terraform executes immediately because apply always suppresses approval.
+- id: b
+  text: Terraform only validates syntax and exits.
+- id: c
+  text: Terraform destroys all objects in the current state.
+- id: d
+  text: Terraform creates a plan, displays it, and requests approval.
+answer:
+- d
+explanation:
+  correct: Automatic plan mode creates and presents a plan, then prompts for approval.
+  wrong:
+    a: Approval is suppressed only when explicitly using auto approval or applying a saved plan.
+    b: Validation is a different command.
+    c: Destroy mode is explicit.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/apply
+  title: Terraform apply command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform apply command executes the operations proposed in a Terraform plan
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: Terraform plan command reference
+  checked: '2026-12-12'
+  expect:
+  - You can use the optional -out=FILE option to save the generated plan to a file on disk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

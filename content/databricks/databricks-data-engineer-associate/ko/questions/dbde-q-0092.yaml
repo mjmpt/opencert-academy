@@ -1,0 +1,20 @@
+id: dbde-q-0092
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 플랫폼 운영자는 스키마의 권한을 관리할 수 있지만 스키마의 테이블은 쿼리할 수 없습니다. 데이터 소유자는 이것이 운영자의 현재 액세스 권한에 대해 무엇을 보여 주는지 묻습니다.
+question: 정확한 설명은 무엇인가요?
+options:
+- id: a
+  text: 정의상 MANAGE에는 모든 하위 테이블에 대한 SELECT 권한이 포함됩니다.
+- id: b
+  text: 운영자는 테이블 읽기에 필요한 별도의 데이터 권한 없이 MANAGE 권한을 보유할 수 있습니다.
+- id: c
+  text: 스키마 소유권이 반드시 운영자에게 이전되었어야 합니다.
+- id: d
+  text: SHOW GRANTS 명령을 성공적으로 실행하면 자동으로 데이터 액세스 권한이 부여됩니다.
+explanation:
+  correct: MANAGE는 권한 관리를 지원하며 SELECT와 같은 데이터 읽기 권한과는 별개입니다.
+  wrong:
+    a: MANAGE는 관리용 권한이며 테이블 행을 읽는 데 필요한 SELECT 권한이 아닙니다.
+    c: 이 시나리오에서 확인되는 것은 관리 권한 부여이지 스키마 소유권 이전이 아닙니다.
+    d: SHOW GRANTS는 권한 상태를 보여 주며 데이터 액세스 권한을 부여하지 않습니다.

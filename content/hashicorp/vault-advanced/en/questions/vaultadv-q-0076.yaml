@@ -1,0 +1,43 @@
+id: vaultadv-q-0076
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production read is permitted by ACL, but a second operations identity must approve before the caller
+  receives the secret. The policy should require one member of the release-approvers group.
+question: What should the control group return while that approval is pending?
+options:
+- id: a
+  text: A new root token for the authorizer
+- id: b
+  text: The secret data and an audit warning
+- id: c
+  text: A response wrapping token for the pending request
+- id: d
+  text: An ACL policy attached to the requestor
+answer:
+- c
+explanation:
+  correct: Vault returns a limited duration response wrapping token while the required control group factor is unsatisfied.
+  wrong:
+    a: Approval does not issue privileged tokens; it satisfies a factor on the pending request.
+    b: Returning the data immediately would bypass the configured additional authorization step.
+    d: A control group response does not rewrite ACL policy attachment for the requester.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/control-groups
+  title: Use control groups for authorization
+  checked: '2026-12-13'
+  expect:
+  - response wrapping token
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

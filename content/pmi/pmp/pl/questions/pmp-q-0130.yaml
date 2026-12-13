@@ -1,0 +1,25 @@
+id: pmp-q-0130
+exam: pmp
+lang: pl
+scenario: Wydanie przechodzi testy wewnętrzne, ale nie spełnia obowiązkowego standardu
+  dostępności. Pojawia się ryzyko prawne.
+question: Który element umożliwiający działanie w obszarze jakości dotyczy zgodności
+  ze standardami?
+options:
+- id: a
+  text: Prowadzić bieżące przeglądy
+- id: b
+  text: Wdrożyć ciągłe doskonalenie
+- id: c
+  text: Zapewnić zgodność z przepisami w ramach planu jakości
+- id: d
+  text: Zarządzać kosztem jakości
+explanation:
+  correct: Zapewnienie zgodności z przepisami jest wyraźnie wskazanym elementem umożliwiającym
+    działanie w obszarze jakości. Obowiązkowe wymogi dostępności są wymogami zgodności,
+    a nie kwestią preferencji.
+  wrong:
+    a: Przeglądy pozwalają wykrywać problemy. Zapewnienie zgodności wymaga uwzględnienia
+      standardów w planie.
+    b: Cykle doskonalenia następują po naruszeniach zgodności i mogą być kosztowne.
+    d: Śledzenie kosztów nie zapewnia zgodności.

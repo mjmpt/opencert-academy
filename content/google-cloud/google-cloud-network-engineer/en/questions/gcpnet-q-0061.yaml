@@ -1,0 +1,47 @@
+id: gcpnet-q-0061
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retail team enables a Cloud Armor policy with a preconfigured SQL injection rule. During a review, an
+  engineer confirms the policy exists but has not checked its backend association. The public application is served
+  by an external Application Load Balancer.
+question: What should the engineer verify to ensure requests to the application are evaluated by the policy?
+options:
+- id: a
+  text: Attach the policy to the relevant backend service and confirm all production backends are covered.
+- id: b
+  text: Add the policy name as a VPC network tag on every backend VM.
+- id: c
+  text: Associate the policy with a Cloud NAT gateway in the same region.
+- id: d
+  text: Create a hierarchical firewall policy at the organization root.
+answer:
+- a
+explanation:
+  correct: A Cloud Armor policy protects requests when associated with the backend service used by the load balancer.
+    Coverage must include each relevant backend.
+  wrong:
+    b: Cloud Armor attachment is configured on the backend service, not by labeling VM network tags.
+    c: Cloud NAT translates outbound traffic and does not attach an inbound application security policy.
+    d: Hierarchical firewall policies govern network flows at organization or folder scope, not this Cloud Armor
+      backend association.
+sources:
+- url: https://cloud.google.com/armor/docs/security-policy-overview
+  title: Security policy overview (Google Cloud Armor)
+  checked: '2026-12-13'
+  expect:
+  - Layer 7 filtering
+  - allow, deny, rate-limit, or redirect requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

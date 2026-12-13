@@ -1,0 +1,16 @@
+id: itil-q-0053
+exam: itil5f
+lang: pl
+scenario: "Szablon rekordu zmiany pyta o termin określający zapis przyczyny źródłowej wraz z obejściem, odrębny od każdego przypadku awarii zgłoszonego przez użytkownika."
+question: "Wpisz ten termin: ____"
+options:
+  - { id: a, text: "Incident" }
+  - { id: b, text: "Known error" }
+  - { id: c, text: "Release" }
+  - { id: d, text: "Event" }
+explanation:
+  correct: "Znany błąd zapisuje przyczynę źródłową problemu oraz obejście oczekujące na trwałe rozwiązanie."
+  wrong:
+    a: "Incydent to pojedyncze nieplanowane przerwanie usługi lub obniżenie jej jakości."
+    c: "Wydanie to wersja udostępniona do użycia."
+    d: "Zdarzenie to istotna zmiana stanu wykryta przez monitorowanie lub narzędzia."

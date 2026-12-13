@@ -1,0 +1,25 @@
+id: ghf-q-0026
+exam: github-foundations
+lang: es
+scenario: Un equipo tiene la intención de contribuir una corrección a un proyecto público existente y abrir una
+  solicitud de incorporación de cambios dirigida a su repositorio original.
+question: ¿Qué punto de partida conserva esa relación de colaboración?
+options:
+- id: a
+  text: Un repositorio generado a partir de una plantilla
+- id: b
+  text: Un repositorio nuevo y sin relación, con archivos copiados
+- id: c
+  text: Una rama nueva en un repositorio sin relación
+- id: d
+  text: Una bifurcación del repositorio de origen
+explanation:
+  correct: Una bifurcación comparte una relación con el repositorio de origen y es adecuada cuando se contribuyen
+    cambios al proyecto original. Los repositorios generados a partir de plantillas tienen historiales sin relación,
+    mientras que los archivos copiados o las ramas sin relación no establecen la relación necesaria.
+  wrong:
+    a: Un repositorio generado a partir de una plantilla tiene un historial sin relación, por lo que no es el punto
+      de partida vinculado al repositorio de origen para una contribución.
+    b: Los archivos copiados en un repositorio nuevo y sin relación no conservan la relación de bifurcación con
+      el repositorio de origen.
+    c: Una rama en un repositorio sin relación sigue sin tener ninguna relación con el proyecto original.

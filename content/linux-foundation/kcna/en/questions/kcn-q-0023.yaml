@@ -1,0 +1,48 @@
+id: kcn-q-0023
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A worker container starts successfully, then exits repeatedly during a rollout.
+question: What evidence is most useful for diagnosing the process failure?
+options:
+- id: a
+  text: Node topology labels only
+- id: b
+  text: Registry DNS alone
+- id: c
+  text: Previous container logs and termination details
+- id: d
+  text: The Service selector only
+answer:
+- c
+explanation:
+  correct: Previous logs and termination data help diagnose a process failure after
+    startup.
+  wrong:
+    a: Node topology labels concern placement, not an already-started process exit.
+    b: Registry DNS is less relevant once the container has already run.
+    d: A Service selector affects traffic routing, not why a process exits.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/
+  title: Containers
+  checked: '2026-12-12'
+  expect:
+  - container runtime
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  checked: '2026-12-12'
+  expect:
+  - ImagePullBackOff
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

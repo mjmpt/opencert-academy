@@ -1,0 +1,43 @@
+id: gdp-q-0041
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A manufacturer needs to normalize measurements in continuous sensor events before writing them to its
+  analytics store. The transformation requires reusable code rather than a warehouse-only SQL model.
+question: Which option best matches the processing requirement?
+options:
+- id: a
+  text: An Apache Beam pipeline on Dataflow, because the need is continuous code based processing.
+- id: b
+  text: A BigQuery static view, because it executes arbitrary code on each incoming event.
+- id: c
+  text: A Cloud Storage retention policy, because it rewrites measurement values.
+- id: d
+  text: A Dataform scheduled workflow, because all events are already bounded daily tables.
+answer:
+- a
+explanation:
+  correct: Dataflow runs Beam pipelines and is suited to coded streaming processing.
+  wrong:
+    b: A view is a SQL abstraction and does not provide the described stream processing runtime.
+    c: A retention policy manages object lifecycle and does not normalize measurements.
+    d: The scenario explicitly describes continuous events and code based processing, not a daily table workflow.
+sources:
+- url: https://cloud.google.com/dataflow/docs/overview
+  title: Dataflow overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Apache Beam
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

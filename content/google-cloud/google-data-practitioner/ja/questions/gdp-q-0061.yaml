@@ -1,0 +1,20 @@
+id: gdp-q-0061
+exam: google-data-practitioner
+lang: ja
+scenario: アーカイブへの移行ルールと削除ルールが、同じオブジェクトに同時に一致します。
+question: レビュアーはどの動作を考慮すべきですか？
+options:
+- id: a
+  text: オブジェクトには、一覧に記載された順序で両方のアクションが適用されます。
+- id: b
+  text: 削除はSetStorageClassアクションより優先されます。
+- id: c
+  text: SetStorageClassは元に戻せるため、常に優先されます。
+- id: d
+  text: Cloud Storageは、ルールが重複するバケットをすべて拒否します。
+explanation:
+  correct: 複数のルールが同時に一致する場合、Googleのドキュメントでは削除が優先されるとされています。
+  wrong:
+    a: 同時に一致するルールに対して選択されるアクションは1つだけです。
+    c: ドキュメントに記載された優先順位は、元に戻せるかどうかに左右されません。
+    d: ルールの重複は許可されており、動作も定義されています。

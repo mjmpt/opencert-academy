@@ -1,0 +1,45 @@
+id: cca-q-0026
+exam: cilium-cca
+objective_ids:
+- cilium-cca-service-mesh-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security review finds that pod packets crossing between worker nodes could be observed on the underlay.
+  The team wants transparent protection for Cilium-managed endpoint traffic.
+question: Which control most directly addresses this finding?
+options:
+- id: a
+  text: Enable Cilium WireGuard transparent encryption and verify node peers
+- id: b
+  text: Add a Kubernetes Service and rely on DNS name obscurity
+- id: c
+  text: Enable an HTTP path rule in the application proxy
+- id: d
+  text: Add an ingress TLS certificate for external client connections
+answer:
+- a
+explanation:
+  correct: Cilium WireGuard establishes encrypted tunnels among known nodes for traffic to and from Cilium-managed
+    endpoints, matching the inter-node underlay threat.
+  wrong:
+    b: DNS naming provides neither confidentiality nor an access control boundary.
+    c: An HTTP path rule controls application-layer traffic and does not encrypt the node-to-node packet path.
+    d: Ingress TLS protects a client connection to the ingress endpoint, not the stated pod-to-pod underlay path.
+sources:
+- url: https://docs.cilium.io/en/stable/security/network/encryption-wireguard/
+  title: WireGuard Transparent Encryption (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - secure WireGuard tunnel between it and all other known nodes
+  - Cilium-managed endpoints
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

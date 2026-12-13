@@ -1,0 +1,42 @@
+id: jsec-q-0073
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-identity-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: a JIMS collector queries Active Directory using the secure directory transport.
+question: Which protocol and destination port should be allowed?
+options:
+- id: a
+  text: TCP 389 LDAP.
+- id: b
+  text: UDP 514 syslog.
+- id: c
+  text: TCP 636 LDAPS.
+- id: d
+  text: TCP 443 HTTPS to JIMS.
+answer:
+- c
+explanation:
+  correct: Juniper documents LDAPS over TCP 636 for directory communication.
+  wrong:
+    a: TCP 389 is the LDAP alternative.
+    b: UDP 514 is a syslog transport.
+    d: TCP 443 serves a different JIMS communication path.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/jims/JIMS/topics/topic-map/how-jims-works.html
+  title: Juniper JIMS User Guide
+  checked: '2026-12-13'
+  expect:
+  - TCP port 636
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: gcpnet-q-0040
+exam: google-cloud-network-engineer
+lang: ja
+scenario: サービスオーナーは、設定した比率で正常な 2 つのエンドポイントに応答を分散したいと考えています。
+question: どの Cloud DNS ポリシーを検討すべきですか？
+options:
+- id: a
+  text: 地理位置情報ルーティング
+- id: b
+  text: 重み付きラウンドロビンルーティング
+- id: c
+  text: DNS ピアリング
+- id: d
+  text: アウトバウンド転送
+explanation:
+  correct: 重み付きラウンドロビンは、応答の分散に DNS ターゲットの重みを割り当てます。
+  wrong:
+    a: 地理位置情報ルーティングは、クエリ元の地理的位置に基づいてルーティングします。
+    c: ピアリングは、VPC の DNS 名前解決順序を共有します。
+    d: アウトバウンド転送は、クエリを外部リゾルバに送信します。

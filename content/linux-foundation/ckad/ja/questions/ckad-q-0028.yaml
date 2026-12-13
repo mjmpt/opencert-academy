@@ -1,0 +1,22 @@
+id: ckad-q-0028
+exam: ckad
+lang: ja
+scenario: 決済 API は再起動後、ルールの読み込みに 80 秒かかります。短い liveness チェックによって、読み込み中にプロセスが終了させられます。
+question: その後の健全性チェックを弱めずに起動時の問題に対処する変更はどれですか？
+options:
+- id: a
+  text: liveness probe を削除し、コンテナの再起動ポリシーに頼る。
+- id: b
+  text: 上限を設けた猶予時間で startup probe を追加し、readiness probe と liveness probe は別々に維持する。
+- id: c
+  text: 常に成功する readiness を設定し、Service が直ちにトラフィックをルーティングするようにする。
+- id: d
+  text: readiness を追加せず、liveness の `failureThreshold` を増やす。
+answer:
+- b
+explanation:
+  correct: startup probe は初期化が成功するまで他の probe を保留します。一方、readiness と liveness はそれぞれ異なる役割を保ちます。
+  wrong:
+    a: 再起動ポリシーでは、実行中のまま停止しているプロセスを検出できません。
+    c: 常に成功する readiness チェックでは、プロセスがリクエストを処理できるようになる前にトラフィックが送られます。
+    d: liveness のしきい値を増やすと検出が遅れる場合はありますが、起動と readiness を別々に扱うことにはなりません。

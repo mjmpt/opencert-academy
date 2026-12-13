@@ -1,0 +1,43 @@
+id: cnpa-q-0047
+exam: cnpa
+objective_ids:
+- cnpa-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A required test job is pending because no runner is available. The merge queue is blocked.
+question: What should the release owner conclude?
+options:
+- id: a
+  text: The pending job can be marked successful because no test failed.
+- id: b
+  text: The change is not yet validated, so the required status should remain unresolved until the job runs or an
+    approved recovery is used.
+- id: c
+  text: The package stage should proceed because lint already passed.
+- id: d
+  text: The runner outage proves the code is correct.
+answer:
+- b
+explanation:
+  correct: A required check that did not execute provides no test evidence.
+  wrong:
+    a: No failure is not equivalent to a passing test.
+    c: A required test remains a dependency even when another check passed.
+    d: Infrastructure availability says nothing about code correctness.
+sources:
+- url: https://docs.gitlab.com/ci/pipelines/
+  title: CI/CD pipelines (GitLab Docs)
+  checked: '2026-12-13'
+  expect:
+  - stages run in sequence
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

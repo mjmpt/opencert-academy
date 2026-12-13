@@ -1,0 +1,50 @@
+---
+id: tf-q-0022
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reviewer needs to see proposed infrastructure actions before execution.
+question: Which workflow stage provides that view?
+options:
+- id: a
+  text: Formatting
+- id: b
+  text: Planning
+- id: c
+  text: Applying
+- id: d
+  text: Initialization
+answer:
+- b
+explanation:
+  correct: Planning compares configuration and refreshed state to show proposed actions before apply.
+  wrong:
+    a: Formatting normalizes configuration text; it does not calculate proposed infrastructure actions.
+    c: Applying performs approved operations. Planning is the stage that displays the proposal before execution.
+    d: Initialization installs dependencies and prepares the directory; it does not show resource changes.
+sources:
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Overview of the core Terraform workflow
+  checked: '2026-12-12'
+  expect:
+  - core Terraform workflow
+- url: https://developer.hashicorp.com/terraform/cli/init
+  title: Initialize the Terraform working directory
+  checked: '2026-12-12'
+  expect:
+  - downloading and installing provider plugins
+  - downloading modules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

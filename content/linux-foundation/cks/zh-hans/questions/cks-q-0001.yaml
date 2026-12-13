@@ -1,0 +1,20 @@
+id: cks-q-0001
+exam: cks
+lang: zh-hans
+scenario: 平台团队应用了一项选择 payment Pod 的 NetworkPolicy，但一项受控测试显示流量仍未受限制。团队已确认 API 服务器存储了该对象。
+question: 管理员应首先核实什么？
+options:
+- id: a
+  text: 是否有支持 NetworkPolicy 的网络插件处于活动状态。
+- id: b
+  text: 所选 Pod 是否配置了就绪探针。
+- id: c
+  text: 命名空间是否设置了默认 ResourceQuota。
+- id: d
+  text: 该策略是否包含 Pod 级安全上下文。
+explanation:
+  correct: Kubernetes 通过其 API 存储 NetworkPolicy 对象，但策略的执行取决于实现了策略 API 的网络插件。请确认插件是否具备相应能力，并验证数据包行为。
+  wrong:
+    b: 就绪探针用于报告应用是否就绪，不会执行网络策略规则。
+    c: ResourceQuota 用于限制所选资源的消耗，不会实现数据包过滤。
+    d: 安全上下文用于控制进程和容器的安全设置，不负责执行 NetworkPolicy。

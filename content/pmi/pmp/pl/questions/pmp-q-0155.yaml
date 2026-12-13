@@ -1,0 +1,20 @@
+id: pmp-q-0155
+exam: pmp
+lang: pl
+scenario: Projekt zostaje zamknięty w zaplanowanym terminie, mimo że kryteria odbioru nie są spełnione. Sponsor podpisuje zatwierdzenie pod presją terminu.
+question: Która zasada zamykania projektu została naruszona?
+options:
+- id: a
+  text: Uzyskać zatwierdzenie zainteresowanych stron, co się stało
+- id: b
+  text: Określić kryteria pomyślnego zamknięcia projektu lub etapu przed zakończeniem działań zamykających
+- id: c
+  text: Zakończyć sprawy związane z zamówieniami i finansami
+- id: d
+  text: Przeprowadzić retrospektywę
+explanation:
+  correct: Określenie kryteriów zamknięcia jest wyraźnie wymagane i musi nastąpić wcześniej. Zamknięcie wyznaczone datą, bez uwzględnienia kryteriów, zamienia presję harmonogramu w pozorne ukończenie.
+  wrong:
+    a: Zatwierdzenie bez znajomości kryteriów jest jedynie podpisem, a nie nadzorem nad zamknięciem.
+    c: Zamknięcie finansowe nieodebranego etapu utrwala straty.
+    d: Retrospektywa nie zastępuje kryteriów odbioru.

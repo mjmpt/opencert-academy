@@ -1,0 +1,20 @@
+id: awsdop-q-0108
+exam: aws-devops-pro
+lang: zh-hans
+scenario: GuardDuty 调查结果指出某个 EC2 实例存在可疑 API 活动。
+question: 哪种证据组合最有助于响应人员同时确定是谁发出了相关 AWS API 请求，以及配置状态发生了哪些变化？
+options:
+- id: a
+  text: 将指定身份和时间范围内的 CloudTrail 事件与 AWS Config 资源历史记录相关联
+- id: b
+  text: 仅使用 GuardDuty 严重性和调查结果数量
+- id: c
+  text: 将 AWS Config 聚合器用作请求身份日志
+- id: d
+  text: 使用 CloudWatch CPU 指标和 EventBridge 规则历史记录
+explanation:
+  correct: CloudTrail 事件可识别请求身份和 API 活动，而 AWS Config 资源历史记录则显示配置随时间发生的变化。
+  wrong:
+    b: 严重性和调查结果数量无法识别 API 调用方，也无法揭示资源配置变化。
+    c: Config 聚合器汇总配置和合规数据；它不是 API 请求身份日志。
+    d: CPU 指标显示工作负载行为，而 EventBridge 规则历史记录不提供所需的身份和配置变更证据。

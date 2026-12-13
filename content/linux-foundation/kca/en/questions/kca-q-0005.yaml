@@ -1,0 +1,43 @@
+id: kca-q-0005
+exam: kca
+objective_ids:
+- kca-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A policy matches Namespace resources, but its validation pattern checks spec.template.metadata.labels.
+  The sample request is a Namespace object with labels under metadata.labels.
+question: What should the reviewer change to check the Namespace label at the correct location?
+options:
+- id: a
+  text: Change the policy kind from ClusterPolicy to Namespace.
+- id: b
+  text: Move the pattern path to metadata.labels under the validation block.
+- id: c
+  text: Put the pattern under metadata.annotations on the policy.
+- id: d
+  text: Replace the resource kind with PodTemplate.
+answer:
+- b
+explanation:
+  correct: Namespace labels are found at metadata.labels, so the pattern should follow that resource path.
+  wrong:
+    a: A policy kind defines policy scope and is not changed to the target resource kind.
+    c: Policy metadata annotations are unrelated to the requested object's label path.
+    d: The rule is intended to select Namespace objects, not a Pod template resource.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/validate/
+  title: Kyverno validation rules
+  checked: '2026-12-13'
+  expect:
+  - The `match` statement sets the scope
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

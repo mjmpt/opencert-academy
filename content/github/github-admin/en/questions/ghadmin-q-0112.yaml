@@ -1,0 +1,42 @@
+id: ghadmin-q-0112
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A billing report row shows gross_amount 12.00 and discount_amount 4.00.
+question: Which value represents the billable net amount for that row?
+options:
+- id: a
+  text: '16.00'
+- id: b
+  text: '12.00'
+- id: c
+  text: '4.00'
+- id: d
+  text: '8.00'
+answer:
+- d
+explanation:
+  correct: The report defines net amount as gross amount minus discount amount. Here, 12.00 minus 4.00 equals 8.00.
+  wrong:
+    a: This adds the discount rather than subtracting it.
+    b: This is the gross amount before discounts.
+    c: This is only the discount amount, not the net amount.
+sources:
+- url: https://docs.github.com/en/billing/reference/billing-reports
+  title: Billing reports reference
+  checked: '2026-12-13'
+  expect:
+  - The billable amount of usage after applying
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

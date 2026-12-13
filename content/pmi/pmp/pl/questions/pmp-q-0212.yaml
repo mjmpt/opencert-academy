@@ -1,0 +1,20 @@
+id: pmp-q-0212
+exam: pmp
+lang: pl
+scenario: Ogólne wskaźniki wdrożenia wyglądają dobrze, ale jeden dział bojkotuje system, stosując obejścia. Średnie wyniki ukrywają lokalny opór.
+question: Jak należy zareagować, aby wesprzeć zmianę?
+options:
+- id: a
+  text: Ponownie ocenić kulturę i wpływ zmiany w tej grupie, określić ukierunkowane działania i sprawdzić lokalny poziom wdrożenia
+- id: b
+  text: Świętować średni poziom wdrożenia
+- id: c
+  text: Nakazać współpracę działowi bojkotującemu system
+- id: d
+  text: Poczekać, aż pracownicy sami zaczną korzystać z systemu
+explanation:
+  correct: Ocena zmiany organizacyjnej powinna obejmować poziom, na którym występują różnice kulturowe i skutki zmiany. Średnie ukrywają lokalne problemy wymagające ukierunkowanego wsparcia.
+  wrong:
+    b: Średnie ukrywają dokładnie ten problem, któremu ma zaradzić wsparcie zmiany.
+    c: Nakazy wobec niezbadanego oporu zaostrzają konflikt.
+    d: Spontaniczne przejście na nowy system to nadzieja, a nie zarządzanie zmianą.

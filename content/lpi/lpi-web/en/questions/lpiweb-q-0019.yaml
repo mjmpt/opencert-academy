@@ -1,0 +1,44 @@
+id: lpiweb-q-0019
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A municipal website shows a list of independent boil-water notices. Each notice has a title, affected
+  area, and update history. The notices may also be linked individually from email alerts.
+question: Which element is the best fit for each notice as a self-contained composition?
+options:
+- id: a
+  text: nav
+- id: b
+  text: article
+- id: c
+  text: div
+- id: d
+  text: footer
+answer:
+- b
+explanation:
+  correct: An article represents a complete or self-contained composition, which matches an independently useful
+    notice.
+  wrong:
+    a: A nav element is for a section of links used to navigate, not for the notice content itself.
+    c: A div is generic and has no specific meaning for a self-contained notice.
+    d: A footer provides footer information for its page or enclosing section.
+sources:
+- url: https://html.spec.whatwg.org/multipage/sections.html
+  title: HTML Standard, Sections
+  checked: '2026-12-13'
+  expect:
+  - The article element represents a complete, or self-contained, composition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

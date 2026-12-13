@@ -1,0 +1,20 @@
+id: awsdop-q-0102
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 数据库密钥存储在 Secrets Manager 中，并使用客户管理的 KMS 密钥加密。应用程序角色可以调用 GetSecretValue，但在收紧密钥策略后，密钥检索失败。
+question: 操作员应验证哪些访问权限？
+options:
+- id: a
+  text: 验证密钥操作所需的 Secrets Manager 访问权限和 KMS 密钥权限。
+- id: b
+  text: 向应用程序角色授予对密钥底层存储桶的 s3:GetObject 权限。
+- id: c
+  text: 向 SCP 添加 kms:Decrypt，因为 SCP 会授予所需的加密操作权限。
+- id: d
+  text: 禁用密钥加密，这样仅凭 IAM 权限即可检索密钥。
+explanation:
+  correct: 检索密钥需要有权访问该密钥；对于客户管理的密钥，还需要获得使用该 KMS 密钥进行解密的授权；请验证这两种策略及适用条件。
+  wrong:
+    b: Secrets Manager 不要求应用程序读取底层 S3 存储桶来检索密钥。
+    c: SCP 设置权限上限，无法向该角色授予 kms:Decrypt 权限。
+    d: 无需禁用加密；这样做会移除重要保护，而不是修复缺失的授权。

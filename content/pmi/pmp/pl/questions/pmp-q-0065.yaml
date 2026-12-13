@@ -1,0 +1,16 @@
+id: pmp-q-0065
+exam: pmp
+lang: pl
+scenario: "Brakuje pętli informacji zwrotnej: zespół publikuje plany, interesariusze po cichu zaczynają działać inaczej, a rozbieżności wychodzą na jaw dopiero podczas odbioru, gdy rezultaty zostają odrzucone."
+question: "Jaki mechanizm komunikacyjny należy wdrożyć?"
+options:
+  - { id: a, text: "Publikować plany w bardziej formalny sposób" }
+  - { id: b, text: "Zwiększyć liczbę zatwierdzeń w ramach ładu projektu" }
+  - { id: c, text: "Skupić całą komunikację w rękach kierownika projektu" }
+  - { id: d, text: "Ustanowić pętlę informacji zwrotnej, dzięki której odpowiedzi interesariuszy będą widocznie wpływać na plany i raporty" }
+explanation:
+  correct: "Ustanowienie pętli informacji zwrotnej jest wyraźnie wskazanym mechanizmem. Jeśli odpowiedzi nie wpływają na plany, rozbieżności pozostają ukryte aż do niepowodzenia przy odbiorze."
+  wrong:
+    a: "Formalna publikacja bez informacji zwrotnej powiela dotychczasowe milczenie."
+    b: "Więcej zatwierdzeń spowalnia pracę, ale nie pomaga słuchać."
+    c: "Centralizacja tworzy wąskie gardło i nadal nie zapewnia słuchania."

@@ -1,0 +1,43 @@
+id: gdp-q-0033
+exam: google-data-practitioner
+objective_ids:
+- gdp-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An analyst creates a BigQuery ML model for a weekly forecast and plans to use it on next week’s records.
+question: What should happen before inference?
+options:
+- id: a
+  text: Evaluate only on the exact training rows and treat that as future performance.
+- id: b
+  text: Run inference first and use its outputs as evaluation truth.
+- id: c
+  text: Skip evaluation if the SQL statement completed successfully.
+- id: d
+  text: Evaluate the trained model on suitable held-out data before running inference on new records.
+answer:
+- d
+explanation:
+  correct: Evaluation assesses likely behavior beyond training data, while inference applies the model to records
+    for analysis. Successful training is not evidence of performance, and training-only evaluation can be optimistic.
+  wrong:
+    a: Training rows alone do not provide a reliable estimate of future performance.
+    b: Inference outputs are predictions, not ground-truth labels for evaluation.
+    c: Successful SQL execution confirms completion, not predictive quality.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/model-overview
+  title: Google Cloud BigQuery documentation
+  checked: '2026-12-13'
+  expect:
+  - Evaluate the model to assess how it might perform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0

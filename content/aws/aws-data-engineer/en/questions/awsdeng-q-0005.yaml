@@ -1,0 +1,43 @@
+id: awsdeng-q-0005
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An S3 analytics destination receives many tiny objects. The team can accept some additional delivery delay
+  and wants fewer, larger files.
+question: Which Firehose setting should the team evaluate first?
+options:
+- id: a
+  text: Reduce the buffer interval to its smallest value.
+- id: b
+  text: Disable the stream's CloudWatch metrics.
+- id: c
+  text: Replace the S3 destination with an AWS Glue crawler.
+- id: d
+  text: Increase destination buffering hints within the destination guidance.
+answer:
+- d
+explanation:
+  correct: Buffering configuration controls aggregation before delivery and can trade latency for object size.
+  wrong:
+    a: A smaller interval generally favors lower delay rather than fewer, larger objects.
+    b: Metrics visibility does not control object aggregation.
+    c: A crawler catalogs data and is not a Firehose delivery destination.
+sources:
+- url: https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html
+  title: Understand data delivery in Amazon Data Firehose (AWS)
+  checked: '2026-12-13'
+  expect:
+  - based on the buffering configuration of your Firehose stream
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

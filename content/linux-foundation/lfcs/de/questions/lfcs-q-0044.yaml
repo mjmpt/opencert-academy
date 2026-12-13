@@ -1,0 +1,25 @@
+id: lfcs-q-0044
+exam: lfcs
+lang: de
+scenario: Ein Linux-Server hat zwei NICs, die mit Switch-Ports verbunden sind, welche das Netzwerteam als eine kompatible
+  802.3ad-Aggregationsgruppe konfiguriert hat. Die Verbindungen sollen für die Verkehrsverteilung als eine logische
+  Schnittstelle genutzt werden.
+question: Welche Linux-Funktion entspricht dieser Anforderung?
+options:
+- id: a
+  text: Eine Bridge mit aktiviertem Spanning Tree und beiden NICs als Ports.
+- id: b
+  text: Zwei unabhängige statische Routen mit gleichen Metriken.
+- id: c
+  text: Ein Bond mit einem Aggregationsmodus, der mit dem Switch abgestimmt ist.
+- id: d
+  text: Eine VLAN-Unterschnittstelle auf jeder NIC mit identischen Adressen.
+explanation:
+  correct: Bonding fasst physische Schnittstellen zu einem logischen Gerät zusammen. Ein Aggregationsmodus wie 802.3ad
+    muss mit der Konfiguration auf der Switch-Seite übereinstimmen.
+  wrong:
+    a: Eine Bridge leitet Layer-2-Frames zwischen Ports weiter. Spanning Tree verwaltet Schleifen, handelt aber
+      nicht die vorgesehene Link-Aggregation aus.
+    b: Routen mit gleichen Kosten wählen zwischen Layer-3-Pfaden aus und erstellen keine einzelne aggregierte Ethernet-Schnittstelle.
+    d: Doppelte Layer-3-Adressen auf separaten VLAN-Schnittstellen bergen Konfliktrisiken und bilden keine koordinierte
+      Aggregation.

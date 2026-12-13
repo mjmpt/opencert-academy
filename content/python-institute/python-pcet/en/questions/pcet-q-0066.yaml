@@ -1,0 +1,45 @@
+id: pcet-q-0066
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During exploration, a tester sees an account name displayed with different accents after a save. The requirement
+  says names are preserved, but does not define Unicode normalization. The test account is synthetic.
+question: What is the most responsible next step?
+options:
+- id: a
+  text: File a confirmed defect requiring one chosen normalization form.
+- id: b
+  text: Change the production record manually to see which version persists.
+- id: c
+  text: Ignore the result because only ASCII names belong in exploratory testing.
+- id: d
+  text: Record the exact input and observed display, then ask the requirement owner to clarify expected behavior.
+answer:
+- d
+explanation:
+  correct: The observation is reproducible evidence, but the expected Unicode behavior is not yet specified, so
+    clarification is needed before calling it a confirmed defect.
+  wrong:
+    a: Selecting a normalization rule without an approved requirement invents expected behavior.
+    b: Modifying production data is outside the safe staging investigation and can affect a real account.
+    c: The reported behavior is relevant to name handling, and excluding non-ASCII inputs without a rule would leave
+      a known uncertainty unexplored.
+sources:
+- url: https://docs.python.org/3/library/doctest.html
+  title: doctest, Test interactive Python examples
+  checked: '2026-12-13'
+  expect:
+  - then executes those sessions to verify that they work exactly as shown
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,29 @@
+id: ghactions-q-0105
+exam: github-actions
+lang: es
+scenario: Una solicitud de cambios desde una bifurcación activa un validador de títulos y un flujo de trabajo de
+  despliegue. El validador de títulos solo comprueba que haya un prefijo obligatorio, mientras que el despliegue
+  requiere una credencial de nube y acceso de escritura.
+question: ¿Qué diseño limita mejor el riesgo que representan los datos de solicitudes de cambios controlados por
+  colaboradores?
+options:
+- id: a
+  text: Permitir que el validador escriba contenidos del repositorio para que pueda corregir los títulos automáticamente.
+- id: b
+  text: Poner la credencial de nube en el trabajo de validación, pero enmascararla cuando termine la comprobación
+    del título.
+- id: c
+  text: Ejecutar ambas tareas en `pull_request_target` y extraer la rama principal de la bifurcación en cada trabajo.
+- id: d
+  text: Mantener la validación en un trabajo con pocos permisos y ejecutar el despliegue privilegiado solo en un
+    contexto de confianza separado.
+explanation:
+  correct: El validador de títulos procesa datos no confiables de colaboradores y no necesita credenciales de despliegue.
+    Separarlo del despliegue privilegiado reduce la autoridad disponible para ese trabajo que procesa entradas.
+  wrong:
+    a: Una comprobación del título no necesita permisos de escritura en el contenido del repositorio. Concederlos
+      amplía el impacto de una inyección sin abordar el límite de despliegue.
+    b: Enmascarar la salida de los registros no impide que un paso comprometido o inyectado use una credencial disponible
+      para el trabajo.
+    c: Un activador privilegiado combinado con la extracción de código no confiable de una solicitud de cambios
+      crea un límite de confianza peligroso, aunque el flujo de trabajo incluya una comprobación del título.

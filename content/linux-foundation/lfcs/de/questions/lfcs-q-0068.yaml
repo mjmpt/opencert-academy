@@ -1,0 +1,25 @@
+id: lfcs-q-0068
+exam: lfcs
+lang: de
+scenario: Während eines nächtlichen Exports führt der Operator iostat mit einem Intervall von zwei Sekunden und
+  sechs Berichten aus. Der erste Gerätebericht ist deutlich höher als die folgenden fünf, die mit dem Exportzeitfenster
+  übereinstimmen.
+question: Welche Berichte sollte der Operator verwenden, um die Aktivität während dieses Zeitfensters zu beschreiben?
+options:
+- id: a
+  text: Die späteren Intervallberichte verwenden und den ersten Bericht als Durchschnitt seit dem Systemstart behandeln.
+- id: b
+  text: Den letzten Bericht, weil iostat frühere Intervallmessungen unterdrückt.
+- id: c
+  text: Nur den ersten Bericht, weil er immer die vorhergehenden zwei Sekunden misst.
+- id: d
+  text: Den ersten Bericht und die fünf späteren Berichte ohne Berücksichtigung ihrer Zeiträume mitteln.
+explanation:
+  correct: Der erste Bericht kann Durchschnittswerte seit dem Systemstart enthalten. Die späteren Berichte zeigen
+    die Aktivität in den angeforderten Intervallen und entsprechen dem Vorfallzeitfenster.
+  wrong:
+    b: iostat gibt jeden angeforderten Bericht aus. Die letzte Messung ersetzt die vorherigen Intervalle nicht.
+    c: Der erste Bericht ist nicht zwingend eine Messung über zwei Sekunden und kann die seit dem Systemstart aufgelaufene
+      Aktivität darstellen.
+    d: Die Vermischung eines Durchschnitts seit dem Systemstart mit kurzen Intervallen verschleiert den zeitlichen
+      Ablauf des Ereignisses und gewichtet unterschiedliche Zeiträume falsch.

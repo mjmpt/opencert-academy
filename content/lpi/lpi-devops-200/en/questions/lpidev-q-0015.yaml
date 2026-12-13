@@ -1,0 +1,44 @@
+id: lpidev-q-0015
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer accidentally staged a configuration file but wants to keep its edited contents in the working
+  tree for a later commit.
+question: Which action removes the file from the index while retaining the working-tree edit?
+options:
+- id: a
+  text: Create a commit with the staged file and amend it later.
+- id: b
+  text: Run a hard reset of the current branch to its parent.
+- id: c
+  text: Restore that path in the index from the current commit.
+- id: d
+  text: Delete the repository's entire object database.
+answer:
+- c
+explanation:
+  correct: Restoring the selected path in the index from HEAD unstages it while leaving the working-tree version
+    in place.
+  wrong:
+    a: Committing records the staged content instead of leaving it out of the next snapshot.
+    b: A hard reset can discard tracked working-tree changes and moves the branch reference.
+    d: Removing the object database is destructive and does not perform a selective unstage.
+sources:
+- url: https://git-scm.com/docs/git-restore
+  title: git-restore reference
+  checked: '2026-12-13'
+  expect:
+  - Restore working tree files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

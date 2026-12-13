@@ -1,0 +1,46 @@
+id: gcpnet-q-0063
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-6.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A public API receives normal search requests that occasionally match a newly enabled preconfigured WAF
+  signature. Security wants to retain protection while identifying the specific benign input pattern before enforcement.
+question: What is the safest next action?
+options:
+- id: a
+  text: Raise the priority of a broad allow rule above all Cloud Armor rules.
+- id: b
+  text: Keep the WAF rule in preview, inspect request logs, and narrow the exception or match after testing valid
+    requests.
+- id: c
+  text: Detach Cloud Armor from the backend until the application release is complete.
+- id: d
+  text: Replace the WAF signature with a VPC egress deny rule.
+answer:
+- b
+explanation:
+  correct: Preview mode and request logs let the team inspect matches before enforcing. The team can then tune the
+    narrowest relevant condition while preserving unrelated protections.
+  wrong:
+    a: A broad higher-priority allow can bypass intended protections instead of resolving one false positive.
+    c: Detaching the policy removes all its protections from the backend, which is much broader than necessary.
+    d: A VPC egress rule addresses outbound network flows and does not tune inbound HTTP WAF matching.
+sources:
+- url: https://cloud.google.com/armor/docs/waf-rules
+  title: Preconfigured WAF rules overview (Google Cloud Armor)
+  checked: '2026-12-13'
+  expect:
+  - compiled from open source industry standards
+  - can be tuned
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

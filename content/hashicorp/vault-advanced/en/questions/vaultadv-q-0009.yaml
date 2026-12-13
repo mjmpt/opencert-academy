@@ -1,0 +1,45 @@
+id: vaultadv-q-0009
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Vault team rotates the AWS KMS key used by its seal and plans to disable the former key immediately
+  after updating the alias. Existing Vault data was encrypted under the previous key material.
+question: What should the change reviewer require before approving the disablement?
+options:
+- id: a
+  text: Verify all nodes have submitted recovery shares since those shares retain prior KMS ciphertext.
+- id: b
+  text: Retain the prior key material needed to decrypt existing data and follow the documented KMS rotation behavior.
+- id: c
+  text: Confirm a storage snapshot exists because snapshots can decrypt without the original seal key.
+- id: d
+  text: Replace the Vault storage backend because KMS rotation invalidates all existing state.
+answer:
+- b
+explanation:
+  correct: Existing encrypted data may need old KMS key material for decryption. HashiCorp warns not to disable
+    or delete old keys needed for prior ciphertext.
+  wrong:
+    a: Recovery shares cannot decrypt the Vault root key and do not preserve KMS ciphertext access.
+    c: A backup preserves storage data but does not remove its encryption dependency on the seal key.
+    d: KMS key rotation does not by itself require replacing Vault storage; follow the provider and Vault key lifecycle
+      guidance.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/configuration/seal/awskms
+  title: AWS KMS seal configuration (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Old keys must not be disabled or deleted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

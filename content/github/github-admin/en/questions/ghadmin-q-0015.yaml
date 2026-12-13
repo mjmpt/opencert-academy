@@ -1,0 +1,44 @@
+id: ghadmin-q-0015
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'Integration provider: An integration must act on behalf of an organization across explicitly approved
+  repositories. The administrator wants control over the permissions granted to the integration.'
+question: Which credential model best fits GitHub’s recommendation?
+options:
+- id: a
+  text: Use an employee’s browser session cookie as a permanent API credential.
+- id: b
+  text: Use a GitHub App with explicit permissions and an installation limited to approved repositories.
+- id: c
+  text: Use an OAuth App with every available permission because it is simpler.
+- id: d
+  text: Use a fine-grained personal token belonging to any administrator, without documenting its owner.
+answer:
+- b
+explanation:
+  correct: GitHub recommends a GitHub App for API access on behalf of an organization or another user. Apps provide
+    more control over the access and permissions they receive.
+  wrong:
+    a: A browser session is not an appropriate permanent integration credential.
+    c: GitHub recommends a GitHub App over an OAuth App where possible because app permissions provide more control.
+    d: A personal token is tied to a human account and does not provide the app installation model requested.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/authentication/keeping-your-account-and-data-secure/about-authentication-to-github
+  title: About authentication to GitHub (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - GitHub Apps allow more control over the access and permission that the app has
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

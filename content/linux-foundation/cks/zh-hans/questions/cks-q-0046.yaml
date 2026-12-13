@@ -1,0 +1,20 @@
+id: cks-q-0046
+exam: cks
+lang: zh-hans
+scenario: 两个产品组共用一个集群，并应分别管理各自命名空间中的工作负载。各组的管理员不得更改对方的 API 对象。
+question: 哪种初始控制平面设计最符合这一要求？
+options:
+- id: a
+  text: 将所有工作负载放在一个命名空间中，并依赖对象名称前缀。
+- id: b
+  text: 向两个组都授予 cluster-admin 权限，并记录预期行为。
+- id: c
+  text: 使用不同的命名空间，并仅将每个组绑定到其自身的作用范围。
+- id: d
+  text: 使用不同的 Service 对象，但不更改授权配置。
+explanation:
+  correct: 命名空间限定了许多 API 对象的作用范围，而命名空间级 RBAC 绑定可以将每个组限制在分配给它的作用范围内。
+  wrong:
+    a: 命名约定无法强制实施 API 授权边界。
+    b: cluster-admin 允许执行超出预期租户范围的更改。
+    d: Service 对象负责路由流量，但不会限制 API 访问。

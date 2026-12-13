@@ -1,0 +1,45 @@
+id: pcdb-q-0066
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A database team is migrating PostgreSQL into a new Cloud SQL instance. After application owners approve
+  the change, the team is ready to finalize continuous replication.
+question: Which sequence follows the documented cutover approach?
+options:
+- id: a
+  text: Promote first, keep source writes active, then compare data after the switch.
+- id: b
+  text: Delete the source instance, then wait for the migration job to promote automatically.
+- id: c
+  text: Stop source writes, promote the migration job, switch the application, and verify data and service behavior.
+- id: d
+  text: Enable writes on both instances, then use row counts to select the authoritative copy.
+answer:
+- c
+explanation:
+  correct: The documented finalization sequence stops source writes before promotion; the team then moves application
+    use to the destination and checks the result.
+  wrong:
+    a: Continuing source writes after promotion can leave the destination missing new source transactions.
+    b: Removing the source before finalization destroys the active migration source and is not the documented sequence.
+    d: Concurrent independent writes create conflicts that row counts cannot resolve.
+sources:
+- url: https://docs.cloud.google.com/database-migration/docs/postgres/guide-to-new-instance
+  title: Migrate to a new destination instance
+  checked: '2026-12-13'
+  expect:
+  - Stop all write operations on your source database
+  - Promote the migration job
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

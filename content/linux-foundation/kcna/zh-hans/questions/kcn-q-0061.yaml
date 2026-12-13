@@ -1,0 +1,21 @@
+id: kcn-q-0061
+exam: kcna
+lang: zh-hans
+scenario: 观看者报告播放卡顿，但节点 CPU 使用率仍处于中等水平。哪类证据最有助于定位服务之间的延迟？
+question: 哪些遥测数据可以定位播放延迟背后的慢速调用链？
+options:
+- id: a
+  text: A representative distributed trace with propagated context, compared with service latency and dependency
+    signals.
+- id: b
+  text: The Pod count, because replica count shows time spent in each dependency.
+- id: c
+  text: The current node resource metrics only, because they include request timing by default.
+- id: d
+  text: A cluster-wide CPU average alone, because it identifies the slowest application call.
+explanation:
+  correct: 跟踪可以显示跨服务边界的工作耗时；延迟和依赖项测量则提供相关背景。
+  wrong:
+    b: Pod 数量显示副本数量，不显示在依赖项中耗费的时间。
+    c: Kubernetes 资源指标默认不包含应用请求耗时。
+    d: CPU 平均值无法识别哪个应用调用占用了请求处理时间。

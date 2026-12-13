@@ -1,0 +1,45 @@
+id: pcdb-q-0007
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A workload test passes for a small Spanner instance using a short run and a dataset much smaller than
+  production. The team plans to triple traffic next quarter.
+question: What is the strongest next step before approving the capacity plan?
+options:
+- id: a
+  text: Treat the current pass as proof that any future workload will scale linearly.
+- id: b
+  text: Repeat a representative sustained test with forecast data and observe latency and resource signals.
+- id: c
+  text: Increase capacity to an arbitrary maximum and skip application-level checks.
+- id: d
+  text: Replace the load test with a review of database object names.
+answer:
+- b
+explanation:
+  correct: The existing test does not cover production data scale or sustained forecast traffic; a representative
+    test establishes a clearer operating envelope.
+  wrong:
+    a: Google documents non-linear scaling and possible latency issues for some workloads on instances below 1,000
+      PUs.
+    c: An arbitrary increase is not evidence that the actual request path meets its service objective.
+    d: Naming review cannot reveal the performance behavior of the proposed workload.
+sources:
+- url: https://docs.cloud.google.com/spanner/docs/compute-capacity
+  title: Compute capacity, nodes and processing units (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - non-linear scaling and performance issues
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

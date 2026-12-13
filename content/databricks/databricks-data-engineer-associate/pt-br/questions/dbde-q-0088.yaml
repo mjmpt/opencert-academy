@@ -1,0 +1,23 @@
+id: dbde-q-0088
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um pipeline cria uma nova tabela Delta que o Databricks deve localizar e manter.
+question: Qual tipo de tabela atende ao requisito?
+options:
+- id: a
+  text: Uma tabela externa com um caminho escolhido explicitamente e o ciclo de vida dos arquivos delegado à equipe
+    responsável pelo bucket.
+- id: b
+  text: Uma tabela gerenciada do Unity Catalog no catálogo e no esquema pretendidos.
+- id: c
+  text: Uma tabela estrangeira registrada a partir de outro catálogo, que dá ao Databricks controle dos arquivos
+    de dados.
+- id: d
+  text: Uma tabela registrada apenas pelo caminho na nuvem, sem um objeto do Unity Catalog.
+explanation:
+  correct: Uma tabela gerenciada usa o armazenamento gerenciado e o ciclo de vida do Unity Catalog, enquanto os
+    dados permanecem na conta de nuvem do cliente.
+  wrong:
+    a: Tabelas externas deixam as responsabilidades pelo local e pelo ciclo de vida dos arquivos com a organização.
+    c: Uma tabela estrangeira não transforma os arquivos do sistema externo em uma tabela gerenciada.
+    d: O acesso somente pelo caminho não fornece o objeto gerenciado do Unity Catalog solicitado.

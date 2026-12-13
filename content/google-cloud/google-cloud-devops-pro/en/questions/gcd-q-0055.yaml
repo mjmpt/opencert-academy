@@ -1,0 +1,43 @@
+id: gcd-q-0055
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A compliance team needs custom retention for selected entries routed from an organization hierarchy.
+question: Which design matches Cloud Logging bucket behavior?
+options:
+- id: a
+  text: Set a custom period directly on the organization-level bucket
+- id: b
+  text: Change retention on the _Required bucket
+- id: c
+  text: Add an exclusion to _Default so matching entries remain longer
+- id: d
+  text: Route entries to a project-level log bucket and configure that bucket retention
+answer:
+- d
+explanation:
+  correct: Custom retention for organization-level entries can be achieved by routing them to a project-level bucket
+    and configuring that bucket.
+  wrong:
+    a: Organization-level buckets do not support the proposed custom retention setting.
+    b: Retention for the _Required bucket cannot be changed.
+    c: An exclusion stops a route from storing matching entries and cannot extend retention.
+sources:
+- url: https://docs.cloud.google.com/logging/docs/buckets
+  title: Configure log buckets (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Configure log buckets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

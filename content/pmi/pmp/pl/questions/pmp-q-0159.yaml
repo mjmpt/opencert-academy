@@ -1,0 +1,20 @@
+id: pmp-q-0159
+exam: pmp
+lang: pl
+scenario: "Projekt nie osiąga zakładanych wyników, ale procesy zamknięcia przeprowadzono bezbłędnie: przejrzano kryteria, zarejestrowano wnioski i zamknięto finanse. Kierownictwo pyta, czy zamknięcie się powiodło."
+question: Które rozróżnienie ma znaczenie?
+options:
+- id: a
+  text: "Wnioski wyciągnięte z doświadczeń automatycznie rekompensują nieosiągnięcie wyników"
+- id: b
+  text: "Prawidłowy przebieg zamknięcia oznacza sukces projektu"
+- id: c
+  text: "Dobre zarządzanie zamknięciem pozwala uczciwie zakończyć nieudany projekt, odnotowując niespełnione kryteria i wnioski na potrzeby przyszłych etapów"
+- id: d
+  text: "Nieudane projekty należy zamykać bez przeprowadzania procesu zamknięcia"
+explanation:
+  correct: Dyscyplina zamknięcia pozwala prawidłowo zakończyć pracę niezależnie od wyniku. Uczciwe odnotowanie niespełnionych kryteriów sprawia, że zamknięcie nieudanego projektu ma wartość.
+  wrong:
+    a: Wnioski pomagają w przyszłych pracach. Nie zmieniają wyniku tego projektu.
+    b: Zakończenie procesu nie zmienia porażki w sukces.
+    d: Pominięcie zamknięcia pozbawia kontroli finansowej i kontraktowej.

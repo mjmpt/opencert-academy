@@ -1,0 +1,43 @@
+id: awsdop-q-0086
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A backup-complete event can be delivered twice. The target should set a tag to a fixed approved value.
+question: Which design best handles the duplicate?
+options:
+- id: a
+  text: Increase the number of retries so the second event completes faster.
+- id: b
+  text: Create a new resource for every event and retain both.
+- id: c
+  text: Append the approved value to the tag on every invocation.
+- id: d
+  text: Read the tag and update only when its value differs from the approved value.
+answer:
+- d
+explanation:
+  correct: Read-before-write comparison makes this fixed-state operation idempotent. A repeated event observes the
+    desired value and does not create another change.
+  wrong:
+    a: More retries do not prevent duplicates and can increase repeated work.
+    b: Creating resources per event multiplies side effects rather than converging on one state.
+    c: Appending repeatedly changes state on every delivery and is not idempotent.
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-working.html
+  title: Running an Automation workflow
+  checked: '2026-12-13'
+  expect:
+  - Run an automated operation powered by Systems Manager Automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: az700-q-0053
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hant
+scenario: API 層每週擴增，導致私人 IP 位址變更。NSG 規則應持續只允許 Web 層介面透過 TCP 8443 連線至 API 介面。
+question: 管理員應使用什麼方式？
+options:
+- id: a
+  text: Reference source and destination application security groups in the NSG rule.
+- id: b
+  text: Use an Internet service tag as the source and restrict only the port.
+- id: c
+  text: Put the API virtual machines in a public load balancer backend pool.
+- id: d
+  text: Create a separate NSG for every API virtual machine.
+answer:
+- a
+explanation:
+  correct: ASG 可讓 NSG 規則依應用程式角色參照網路介面，降低對不斷變動之明確位址的依賴。
+  wrong:
+    b: 以 Internet 作為來源的範圍比 Web 層更廣，違反題目所述的限制。
+    c: 不需要公用負載平衡器即可表達層與層之間的 NSG 原則。
+    d: 每部 VM 各設一個 NSG 無法解決成員異動問題，還會使原則管理更複雜。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups
+  title: Application security groups (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - group virtual machines and define network security policies based on those groups
+  - without manual maintenance of explicit IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: ica-q-0020
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A canary control plane and its test workloads have passed the agreed checks. The old revision still serves
+  several production namespaces, and the change owner wants to delete it now to reduce resource use.
+question: What should happen first?
+options:
+- id: a
+  text: The new control plane must have a higher Helm release revision number.
+- id: b
+  text: Every workload group must be migrated and validated, the rollback window must close, and documented cleanup
+    must be followed.
+- id: c
+  text: The new control plane's pods must be running, even if workloads remain on the old revision.
+- id: d
+  text: The old namespace labels must be changed to the application version currently receiving the most requests.
+answer:
+- b
+explanation:
+  correct: The old control plane is the recovery route while workloads are still being moved or observed. Cleanup
+    follows completed migration and validation under the documented procedure.
+  wrong:
+    a: Helm's release history number does not demonstrate that workloads use or have validated the new Istio control-plane
+      revision.
+    c: Ready control-plane pods establish only control-plane readiness; they do not prove that all proxies or applications
+      have passed the gate.
+    d: Namespace revision association selects control-plane configuration, while application request share is a
+      separate routing decision.
+sources:
+- url: https://istio.io/latest/docs/setup/upgrade/
+  title: Upgrade Istio
+  checked: '2026-12-13'
+  expect:
+  - Upgrade, downgrade, and manage Istio across multiple control plane revisions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

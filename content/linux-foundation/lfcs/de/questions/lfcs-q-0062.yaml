@@ -1,0 +1,24 @@
+id: lfcs-q-0062
+exam: lfcs
+lang: de
+scenario: Ein Server verwendet heute /dev/vdc2 als Swap-Bereich, aber die Reihenfolge der Datenträgererkennung kann
+  sich nach Wartungsarbeiten an der Hardware ändern. Der Administrator fügt einen dauerhaften fstab-Eintrag hinzu.
+question: Welcher Bezeichner ist die beste Wahl, wenn für die Partition eine verifizierte Swap-UUID vorliegt?
+options:
+- id: a
+  text: /dev/vdc2 verwenden, da Kernel-Gerätenamen demselben Datenträger zugewiesen bleiben.
+- id: b
+  text: UUID=<verified-swap-uuid> mit none und swap in den fstab-Feldern verwenden.
+- id: c
+  text: Das aktuelle Einhängeverzeichnis der Partition als Swap-Ziel verwenden.
+- id: d
+  text: LABEL=<filesystem-label> verwenden und das Typfeld auf ext4 setzen.
+explanation:
+  correct: Eine verifizierte UUID identifiziert den vorgesehenen Bereich unabhängig von der Reihenfolge der Erkennung.
+    Swap-Einträge verwenden none als Ziel und swap als Typ.
+  wrong:
+    a: Gerätenamen können sich ändern, wenn sich die Reihenfolge der Hardwareerkennung ändert. Genau darin besteht
+      das genannte Risiko.
+    c: Ein Swap-Eintrag hängt kein Dateisystem in einem Verzeichnis ein. Sein Zielfeld ist none.
+    d: Der Eintragstyp muss Swap beschreiben, und ein Dateisystemlabel ist in diesem Fall nicht die verifizierte
+      Swap-UUID.

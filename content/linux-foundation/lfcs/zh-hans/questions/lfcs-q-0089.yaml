@@ -1,0 +1,20 @@
+id: lfcs-q-0089
+exam: lfcs
+lang: zh-hans
+scenario: 现有帐户 `jpatel` 属于 `deploy` 和 `monitoring`。一张变更单要求添加 `backup-read`，并要求保留当前的两个组成员身份。
+question: 哪个 `usermod` 调用会追加所需的组，而不替换现有的附加组列表？
+options:
+- id: a
+  text: '`usermod -G backup-read jpatel`'
+- id: b
+  text: '`usermod -aG backup-read jpatel`'
+- id: c
+  text: '`usermod -g backup-read jpatel`'
+- id: d
+  text: '`useradd -G backup-read jpatel`'
+explanation:
+  correct: '`-aG` 会将用户追加到指定的附加组，同时保留现有的附加组成员身份。'
+  wrong:
+    a: 不带追加选项的 `-G` 会将附加组列表设为所提供的列表，可能会移除 deploy 和 monitoring。
+    c: '`-g` 会更改主组，这不是所需的附加组成员身份变更。'
+    d: '`useradd` 会创建新帐户，不是用于修改现有登录帐户的命令。'

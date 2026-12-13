@@ -1,0 +1,24 @@
+id: az700-q-0038
+exam: az-700
+lang: es
+scenario: Application Gateway marca todos los servidores de un grupo de API como no disponibles. La API escucha
+  por HTTPS en el puerto 8443, selecciona su sitio por nombre de host y expone el estado de disponibilidad en `/ready`.
+question: ¿Qué debería comprobar primero el ingeniero en la sonda personalizada y la configuración del backend?
+options:
+- id: a
+  text: Sondear HTTPS 8443 en `/ready` con el host esperado y permitir el tráfico desde la subred de Gateway
+- id: b
+  text: Sondear HTTP 80 en `/` y quitar el nombre de host de la API
+- id: c
+  text: Sondear el agente de escucha público en el puerto 443 desde la subred del cliente
+- id: d
+  text: Deshabilitar las sondas y aumentar el tiempo de espera de las solicitudes del agente de escucha
+explanation:
+  correct: La sonda debe llegar al puerto HTTPS real del backend y a la ruta de disponibilidad con el comportamiento
+    de host que requiere la aplicación.
+  wrong:
+    b: La API no escucha en HTTP 80 y la selección del sitio depende del host esperado.
+    c: La sonda evalúa el estado del backend, por lo que comprobar el agente de escucha público no prueba el endpoint
+      del backend.
+    d: Deshabilitar las comprobaciones de estado puede enviar solicitudes a instancias no disponibles, y el tiempo
+      de espera del agente de escucha no corrige una discrepancia de sonda.

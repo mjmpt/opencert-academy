@@ -1,0 +1,28 @@
+id: awsscs-q-0016
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa invitó una cuenta de AWS existente a su organización. Durante un simulacro de respuesta, el
+  equipo central de seguridad descubre que falta el rol de cuenta miembro que esperaba.
+question: ¿Qué debería hacer el equipo de la cuenta antes de declarar que el flujo de trabajo de respuesta está
+  listo?
+options:
+- id: a
+  text: Pedir a AWS Support que vuelva a crear la organización desde la cuenta de administración.
+- id: b
+  text: Esperar a que la organización cree el rol predeterminado durante la próxima actualización de políticas.
+- id: c
+  text: Crear y probar un rol de respuesta entre cuentas aprobado en la cuenta invitada y, luego, registrar sus
+    límites de confianza y permisos.
+- id: d
+  text: Crear claves de acceso permanentes para el equipo de seguridad y guardarlas en su manual de procedimientos
+    compartido.
+explanation:
+  correct: AWS indica que las cuentas invitadas no reciben automáticamente OrganizationAccountAccessRole. El equipo
+    necesita una vía de acceso intencional y probada.
+  wrong:
+    a: Volver a crear la organización no guarda relación con el problema y sería una respuesta disruptiva ante la
+      falta de un rol de cuenta.
+    b: La creación del rol predeterminado no es un comportamiento que se produzca tras una actualización demorada
+      de las políticas de la organización. No se aplica a las cuentas invitadas.
+    d: Las claves de acceso compartidas de larga duración debilitan el control de identidad y no son un sustituto
+      adecuado de la asunción de roles probada.

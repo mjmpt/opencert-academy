@@ -1,0 +1,25 @@
+id: ghactions-q-0017
+exam: github-actions
+lang: pt-br
+scenario: 'Uma matriz de builds para Linux e Windows tem os valores de compilador `clang` e `msvc`. Uma nova entrada
+  include especifica `os: macos-latest` e `compiler: clang`, que entram em conflito com os valores originais do
+  eixo de sistemas operacionais.'
+question: O que a pessoa responsável pela manutenção deve esperar que include faça com essa entrada?
+options:
+- id: a
+  text: Substituir todas as configurações de Linux por macOS e preservar os valores de compilador correspondentes.
+- id: b
+  text: Ignorar a entrada porque include não pode adicionar sistemas operacionais.
+- id: c
+  text: Adicionar uma nova configuração de macOS e clang, pois ela não pode ser mesclada sem sobrescrever um valor
+    de eixo original.
+- id: d
+  text: Converter a entrada em uma regra exclude para Linux e Windows.
+explanation:
+  correct: Um objeto include que não pode ser adicionado a uma combinação original sem sobrescrever um valor de
+    matriz existente se torna uma configuração adicional.
+  wrong:
+    a: Include não substitui globalmente o eixo original nem reescreve todos os jobs correspondentes.
+    b: Include permite adicionar configurações à matriz, inclusive valores que não estão presentes nos eixos originais.
+    d: As exclusões são declaradas em exclude e removem as configurações correspondentes; include não muda de função
+      devido a um conflito.

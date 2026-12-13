@@ -1,0 +1,45 @@
+id: pcpp1-q-0020
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A monitoring library uses one validator descriptor for several configuration fields. It must keep values
+  separate on each configuration instance and know whether it is handling endpoint or region.
+question: Which design meets both requirements?
+options:
+- id: a
+  text: Record the declared name in __set_name__ and store under a derived name on each managed instance.
+- id: b
+  text: Use a property on each instance and share one mutable class-level value.
+- id: c
+  text: Store the latest assigned value on the descriptor and infer the field from its value.
+- id: d
+  text: Store values in the owner class dictionary using one key for all instances.
+answer:
+- a
+explanation:
+  correct: __set_name__ supplies the declared attribute name, while per-instance storage keeps objects independent
+    when the descriptor itself is shared.
+  wrong:
+    b: A class-level mutable value remains shared and does not provide distinct per-instance state.
+    c: The descriptor object is shared by instances, so a single value stored there would be overwritten by later
+      assignments.
+    d: A single owner-class key also mixes values from separate instances and fields.
+sources:
+- url: https://docs.python.org/3/howto/descriptor.html
+  title: Descriptor guide (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - __set_name__()
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

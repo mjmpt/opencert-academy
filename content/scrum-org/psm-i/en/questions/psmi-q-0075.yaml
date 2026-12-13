@@ -1,0 +1,43 @@
+id: psmi-q-0075
+exam: psm-i
+objective_ids:
+- psmi-products-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release forecast assumed a stable team, but two Developers are reassigned for urgent support.
+question: What is the best next step?
+options:
+- id: a
+  text: Keep the old forecast to avoid unsettling stakeholders.
+- id: b
+  text: Update the forecast using current information and communicate the changed assumption.
+- id: c
+  text: Remove the Definition of Done checks to compensate.
+- id: d
+  text: Ask the team to work overtime until the original date is met.
+answer:
+- b
+explanation:
+  correct: Reassignment changes the forecast's staffing assumption, so use current information and communicate the
+    resulting change.
+  wrong:
+    a: Keeping a forecast based on a known false assumption misleads stakeholders.
+    c: Definition of Done checks protect quality and should not be dropped to meet a forecast.
+    d: Overtime does not reliably restore capacity and is not a sound basis for a forecast.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

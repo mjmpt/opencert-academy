@@ -1,0 +1,43 @@
+id: ghactions-q-0021
+exam: github-actions
+objective_ids:
+- gha-author-7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pull request workflow is rerun after a failure. The incident record needs to distinguish this attempt
+  from the initial attempt while retaining the same workflow run identity.
+question: Which pair of context properties expresses those two facts?
+options:
+- id: a
+  text: github.run_id for the attempt and github.sha for the stable run identity
+- id: b
+  text: github.run_id for the stable workflow run and github.run_attempt for the rerun attempt
+- id: c
+  text: github.sha for the attempt and github.run_attempt for the stable run identity
+- id: d
+  text: github.run_number for the attempt and github.ref for the stable run identity
+answer:
+- b
+explanation:
+  correct: run_id remains the identifier for that workflow run, while run_attempt increments for each rerun attempt.
+  wrong:
+    a: github.sha identifies a commit and does not count reruns.
+    c: github.sha is not an attempt counter, and run_attempt is not the stable run ID.
+    d: run_number counts runs of a workflow, while ref identifies a branch or tag.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+  title: Contexts reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A unique number for each attempt of a particular workflow run in a repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

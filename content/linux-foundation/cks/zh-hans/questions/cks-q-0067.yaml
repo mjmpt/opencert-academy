@@ -1,0 +1,20 @@
+id: cks-q-0067
+exam: cks
+lang: zh-hans
+scenario: 节点修复期间，一个支付 Pod 被驱逐，事件团队需要在该节点不再拥有此容器后仍能获取记录。
+question: 哪种日志设计最能在 Pod 和节点的生命周期结束后保留应用程序日志？
+options:
+- id: a
+  text: 将所有输出仅保留在容器的可写层中。
+- id: b
+  text: 仅将日志存储在附加到 Pod 的 Kubernetes Events 中。
+- id: c
+  text: 提高 Pod 的重启策略，以便旧容器保持可用。
+- id: d
+  text: 将记录转发到具有独立存储和保留期限的集群级后端。
+explanation:
+  correct: 独立后端使日志的生命周期不受 Pod 和节点影响，从而支持后续搜索和保留。
+  wrong:
+    a: 可写层与容器绑定，无法提供持久的集中式保留。
+    b: Events 提供对象活动的高级信息，不能替代应用程序日志存储。
+    c: 重启行为无法保留被驱逐的容器或其节点本地日志。

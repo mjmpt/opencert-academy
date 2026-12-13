@@ -1,0 +1,20 @@
+id: cks-q-0045
+exam: cks
+lang: zh-hans
+scenario: 某服务账户可以列出其应用命名空间中的 Secret 对象，但其工作负载只需要将一个凭据挂载到一个容器中。
+question: 哪项更改最能直接减少该账户不必要的 API 暴露？
+options:
+- id: a
+  text: 在挂载前将 Secret 值转换为 base64。
+- id: b
+  text: 将该服务账户添加到集群范围的读取者角色。
+- id: c
+  text: 将命名空间中的所有 Secret 复制到 ConfigMap。
+- id: d
+  text: 移除宽泛的 list 访问权限，仅授予所需范围内的访问权限。
+explanation:
+  correct: 缩小 Secret 操作动词的范围并限制访问范围，可防止广泛枚举，同时 Pod 也只会收到所需的值。
+  wrong:
+    a: Base64 不是加密，也不会减少 API 授权范围。
+    b: 集群范围的读取者角色会使访问范围超出工作负载需求。
+    c: ConfigMap 用于非机密数据，复制值会扩大暴露范围。

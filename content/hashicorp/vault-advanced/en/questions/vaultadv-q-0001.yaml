@@ -1,0 +1,45 @@
+id: vaultadv-q-0001
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A software team needs to keep an administrator-managed vendor API key and recover an earlier value after
+  a faulty rotation. The Vault team is selecting a secrets engine.
+question: Which engine choice best supports versioned static values and recovery of a retained prior value?
+options:
+- id: a
+  text: KV v2, because it can retain configurable versions and supports reading older versions.
+- id: b
+  text: KV v1, because each write preserves the previous key value for rollback.
+- id: c
+  text: Database, because it stores static values and automatically versions every password.
+- id: d
+  text: PKI, because certificate issuance provides history for arbitrary API keys.
+answer:
+- a
+explanation:
+  correct: KV v2 supports a configurable number of versions and allows older retained versions to be retrieved,
+    subject to access policy.
+  wrong:
+    b: KV v1 stores the latest value and does not provide recoverable version history.
+    c: The database engine is used for database integrations and dynamic credentials, not general versioned static
+      key storage.
+    d: PKI issues certificates. It is not a general key-value engine for arbitrary API keys.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/kv
+  title: KV secrets engine (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - configurable number of versions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

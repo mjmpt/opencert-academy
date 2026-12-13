@@ -1,0 +1,23 @@
+id: az700-q-0050
+exam: az-700
+lang: de
+scenario: Ein Team aktiviert einen Storage-Dienstendpunkt in einem Subnetz. Anfragen an ein genehmigtes Konto schlagen
+  weiterhin fehl, weil die Subnetzregel in der Firewall des Kontos fehlt.
+question: Was sollte der Administrator ändern?
+options:
+- id: a
+  text: Das virtuelle Netzwerk oder Subnetz zu den Netzwerkzugriffsregeln des Storage-Kontos hinzufügen
+- id: b
+  text: Eine ausgehende NSG-Zulassungsregel für die öffentliche Storage-IP-Adresse erstellen
+- id: c
+  text: Den Dienstendpunkt in eine Anwendungssicherheitsgruppe umwandeln
+- id: d
+  text: Der Workload die Rolle Storage Blob Data Contributor zuweisen und die Firewall unverändert lassen
+explanation:
+  correct: Die Storage-Firewall am Ziel muss das Subnetz für den beabsichtigten Zugriff über den Dienstendpunkt
+    zulassen. Identitätsberechtigungen heben diese Netzwerkeinschränkung nicht auf.
+  wrong:
+    b: Eine NSG-Regel allein fügt das Subnetz nicht der Netzwerkkonfiguration des Storage-Kontos hinzu.
+    c: Eine Anwendungssicherheitsgruppe gruppiert VM-Schnittstellen für NSG-Regeln und hat keinen Bezug zur Konfiguration
+      von Dienstendpunkten.
+    d: Die Autorisierung auf der Datenebene setzt die Netzwerkfirewall des Kontos nicht außer Kraft.

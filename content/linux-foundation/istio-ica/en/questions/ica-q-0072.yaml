@@ -1,0 +1,45 @@
+id: ica-q-0072
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-troubleshooting-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support engineer can reproduce a failure from one client replica but not another. Both use the same
+  service name, and a change was rolled out during the hour.
+question: What is the most useful first comparison?
+options:
+- id: a
+  text: Compare the laptop browser versions used by the two support engineers.
+- id: b
+  text: Increase the destination application's replica count before inspecting either path.
+- id: c
+  text: Rotate every workload certificate to make the proxy configurations converge.
+- id: d
+  text: Compare the exact client proxies' synchronization and installed routes, clusters, and endpoints.
+answer:
+- d
+explanation:
+  correct: A replica-specific failure after a rollout calls for a comparison of the actual proxy state on the failing
+    and healthy source pods.
+  wrong:
+    a: Browser versions do not explain different in-cluster request paths from application replicas.
+    b: Adding replicas changes capacity but does not explain why two clients with the same destination see different
+      results.
+    c: Certificate rotation is not justified by the evidence and may add a second change during diagnosis.
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  title: Debugging Envoy and Istiod (Istio)
+  checked: '2026-12-13'
+  expect:
+  - proxy-status and proxy-config commands
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: pmp-q-0108
+exam: pmp
+lang: pl
+scenario: "Wymagania często się zmieniają, a dostawca nie zna ostatecznych ilości. Kierownik proponuje umowę o stałej cenie na cały zakres."
+question: "Jaka logika doboru umowy ma zastosowanie?"
+options:
+  - { id: a, text: "Zawsze wybierać stałą cenę, aby przenieść całe ryzyko" }
+  - { id: b, text: "Dobierać rodzaje umów do poziomu niepewności: stałą cenę przy stabilnym zakresie, a umowy czasowo-materiałowe lub rozliczane według kosztów, gdy ilości się zmieniają, stosując kontrole odpowiednie dla każdego rodzaju" }
+  - { id: c, text: "Wybrać umowę koszt plus zysk bez górnego limitu" }
+  - { id: d, text: "Unikać umów i kupować doraźnie" }
+explanation:
+  correct: "Wybór preferowanych rodzajów umów oznacza dopasowanie podziału ryzyka do pewności co do zakresu. Stała cena przy zmiennym zakresie prowadzi do sporów lub zawyżonych cen."
+  wrong:
+    a: "Całkowite przeniesienie ryzyka przy niestabilnym zakresie skutkuje zaporową ceną albo sporami prawnymi."
+    c: "Umowa koszt plus zysk bez limitu pozbawia kosztów dyscypliny."
+    d: "Zakupy doraźne pozbawiają zamawiającego siły negocjacyjnej i ochrony."

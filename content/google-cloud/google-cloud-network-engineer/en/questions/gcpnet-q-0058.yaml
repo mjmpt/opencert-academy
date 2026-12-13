@@ -1,0 +1,45 @@
+id: gcpnet-q-0058
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A worker VM cannot connect to a private service on TCP port 443. The engineer knows the exact source VM
+  and destination address and wants to inspect the expected forwarding path.
+question: Which Network Intelligence Center tool is designed to simulate the expected path for this defined flow?
+options:
+- id: a
+  text: Performance Dashboard
+- id: b
+  text: Flow Analyzer
+- id: c
+  text: Firewall Insights
+- id: d
+  text: Connectivity Tests
+answer:
+- d
+explanation:
+  correct: Connectivity Tests simulates expected packet forwarding for a defined path through supported VPC and
+    hybrid resources.
+  wrong:
+    a: Performance Dashboard provides performance observations such as latency and packet loss, not the expected
+      forwarding trace.
+    b: Flow Analyzer helps analyze observed traffic from VPC Flow Logs rather than simulate a defined path.
+    c: Firewall Insights provides information about firewall rule usage and related recommendations.
+sources:
+- url: https://cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/overview
+  title: Connectivity Tests overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - simulates the expected forwarding path of a packet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

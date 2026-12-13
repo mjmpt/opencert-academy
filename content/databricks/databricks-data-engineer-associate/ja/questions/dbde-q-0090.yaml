@@ -1,0 +1,20 @@
+id: dbde-q-0090
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: 分析チームがカタログエントリを廃止した後、運用担当者が Unity Catalog の外部テーブルを削除します。
+question: ストレージチームはどうなると想定すべきですか？
+options:
+- id: a
+  text: Unity Catalog は復旧期間の終了後に外部ファイルを削除する。
+- id: b
+  text: テーブル所有者が手動で消去するまで、Unity Catalog はメタデータとファイルの両方を保持する。
+- id: c
+  text: Unity Catalog はテーブルを削除する前に、ファイルを管理対象ストレージに移動する。
+- id: d
+  text: Unity Catalog はテーブルのメタデータを削除するが、基盤となるファイルは別途ライフサイクル管理されるまで残る。
+explanation:
+  correct: 外部テーブルを削除するとメタデータは削除されますが、基盤となるファイルは残ります。
+  wrong:
+    a: これは外部テーブルではなく、管理対象テーブルの動作を説明しています。
+    b: 削除時にメタデータは削除され、後で消去するために保持されることはありません。
+    c: 外部テーブルを削除しても、ファイルは移行されません。

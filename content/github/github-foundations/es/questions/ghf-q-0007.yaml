@@ -1,0 +1,22 @@
+id: ghf-q-0007
+exam: github-foundations
+lang: es
+scenario: Una persona responsable del mantenimiento necesita un lugar donde encontrar los archivos de un proyecto
+  e inspeccionar cómo han cambiado con el tiempo.
+question: ¿Qué concepto de Git contiene los archivos del proyecto junto con su historial de revisiones?
+options:
+- id: a
+  text: Una rama, que es un debate de revisión asociado a una implementación.
+- id: b
+  text: Un repositorio, que agrupa los archivos del proyecto y su historial registrado.
+- id: c
+  text: Un commit, que es todo el proyecto alojado y cada configuración de acceso.
+- id: d
+  text: Un pull request, que almacena la única copia de cada archivo del proyecto.
+explanation:
+  correct: Un repositorio contiene los archivos de un proyecto y su historial de revisiones. Las ramas y los commits
+    organizan líneas de desarrollo y capturas dentro de ese historial.
+  wrong:
+    a: Una rama es una línea de desarrollo dentro de un repositorio, no un debate de revisión.
+    c: Un commit es una captura de los cambios, no todo el proyecto ni su configuración de acceso.
+    d: Un pull request propone cambios entre ramas y no reemplaza el repositorio.

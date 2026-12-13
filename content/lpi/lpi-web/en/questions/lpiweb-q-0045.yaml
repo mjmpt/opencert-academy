@@ -1,0 +1,43 @@
+id: lpiweb-q-0045
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application stores an approved maintenance count in a const binding named limit. A later step must
+  update one host object already stored in a const array named hosts.
+question: Which statement describes what const permits in this case?
+options:
+- id: a
+  text: It permits reassignment of limit but freezes every host object.
+- id: b
+  text: It prevents rebinding hosts but does not automatically freeze its contents.
+- id: c
+  text: It prevents both reassignment of limit and mutation of hosts.
+- id: d
+  text: It makes the values of limit and hosts strings.
+answer:
+- b
+explanation:
+  correct: Const prevents reassignment of the binding, but referenced objects and arrays can still be mutated.
+  wrong:
+    a: Const does not permit reassignment of the binding.
+    c: Const does not make an array or its elements immutable.
+    d: Const affects reassignment rules and does not change value types.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types
+  title: Grammar and types (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - properties of objects assigned to constants are not protected
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

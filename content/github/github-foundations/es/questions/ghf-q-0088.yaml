@@ -1,0 +1,23 @@
+id: ghf-q-0088
+exam: github-foundations
+lang: es
+scenario: Un equipo de documentación necesita gestionar incidencias y solicitudes de extracción en un repositorio de la organización,
+  pero no debe poder enviar cambios de código.
+question: ¿Qué rol del repositorio se ajusta más directamente a esta responsabilidad?
+options:
+- id: a
+  text: Lectura
+- id: b
+  text: Clasificación
+- id: c
+  text: Escritura
+- id: d
+  text: Administración
+explanation:
+  correct: El rol de clasificación está pensado para gestionar de forma proactiva incidencias, debates y solicitudes de extracción
+    sin acceso de escritura al código.
+  wrong:
+    a: El rol de lectura permite ver y participar en debates, pero no la gestión activa necesaria.
+    c: El rol de escritura permite contribuir al código, lo que excede la necesidad indicada.
+    d: El rol de administración concede controles sensibles del repositorio que van mucho más allá de gestionar incidencias
+      y solicitudes de extracción.

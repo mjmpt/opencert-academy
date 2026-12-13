@@ -1,0 +1,21 @@
+id: awsscs-q-0062
+exam: aws-security-specialty
+lang: ko
+scenario: 애플리케이션 역할은 고객 관리형 KMS 키로 암호화된 보안 암호에 대해 GetSecretValue를 호출할 수 있지만, 값을 가져오면 액세스 거부 오류가 반환됩니다. 보안 암호 정책은
+  해당 역할을 허용하며 키도 활성화되어 있습니다.
+question: 다음 단계로 가장 적절한 조사 항목은 무엇입니까?
+options:
+- id: a
+  text: KMS를 거치지 않도록 보안 암호를 String 파라미터로 바꿉니다.
+- id: b
+  text: 역할에 적용되는 KMS 권한 부여와 필요한 복호화 경로를 위한 키 정책을 확인합니다.
+- id: c
+  text: 애플리케이션 역할에 secretsmanager:PutSecretValue를 추가합니다.
+- id: d
+  text: 계정에서 CloudTrail을 비활성화하고 요청을 다시 시도합니다.
+explanation:
+  correct: Secrets Manager는 데이터 키를 복호화하기 위해 KMS에 의존합니다. 고객 관리형 키 권한은 호출자가 관련 서비스를 사용할 수 있도록 허용해야 합니다.
+  wrong:
+    a: String 파라미터는 일반 텍스트 구성 값이므로 권한 부여 체인을 바로잡는 대신 자격 증명을 노출하게 됩니다.
+    c: PutSecretValue는 기존 값을 KMS로 복호화하는 권한이 아니라 보안 암호 자료를 변경하는 권한입니다.
+    d: CloudTrail은 요청을 진단하는 데 유용합니다. CloudTrail을 비활성화해도 KMS 액세스 권한이 부여되지 않으며 거부 문제도 해결되지 않습니다.

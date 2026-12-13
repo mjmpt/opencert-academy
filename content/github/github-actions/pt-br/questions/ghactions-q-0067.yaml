@@ -1,0 +1,23 @@
+id: ghactions-q-0067
+exam: github-actions
+lang: pt-br
+scenario: Uma composite action calcula uma soma de verificação em uma etapa, e a etapa seguinte precisa imprimi-la. A action
+  deve expor o valor como um resultado explícito.
+question: Em qual mecanismo fornecido pelo runner a etapa de cálculo deve gravar?
+options:
+- id: a
+  text: O arquivo GITHUB_ENV, que configura etapas posteriores no job
+- id: b
+  text: O arquivo GITHUB_OUTPUT, que registra uma saída para a etapa
+- id: c
+  text: O log do workflow, que a próxima etapa lê como uma saída
+- id: d
+  text: O arquivo de metadados da action, que armazena valores em tempo de execução
+explanation:
+  correct: GITHUB_OUTPUT registra saídas nomeadas de etapas, que podem ser mapeadas por meio dos metadados da action. O GitHub
+    documenta arquivos de ambiente para saídas.
+  wrong:
+    a: GITHUB_ENV disponibiliza variáveis de ambiente para etapas posteriores, mas não define a saída explícita solicitada
+      para a action.
+    c: Logs são textos de diagnóstico e não constituem uma interface de saída para uma etapa seguinte.
+    d: Os metadados declaram o mapeamento da saída, mas não armazenam valores em tempo de execução.

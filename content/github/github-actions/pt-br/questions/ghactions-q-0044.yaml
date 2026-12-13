@@ -1,0 +1,25 @@
+id: ghactions-q-0044
+exam: github-actions
+lang: pt-br
+scenario: 'Uma matriz de seis configurações exclui `os: windows-latest` juntamente com `runtime: 20`. Os outros
+  valores dos eixos são Ubuntu e os runtimes 20, 22 e 24.'
+question: Quantos jobs da matriz base restam após essa exclusão?
+options:
+- id: a
+  text: Quatro, porque ambas as combinações do Windows com runtimes mais recentes são removidas.
+- id: b
+  text: Cinco, porque apenas o par Windows 20 é removido.
+- id: c
+  text: Três, porque excluir o Windows remove esse valor inteiro do eixo.
+- id: d
+  text: Dois, porque ambos os valores mencionados na entrada são removidos por completo.
+explanation:
+  correct: O produto cartesiano base tem seis pares e a entrada corresponde exatamente a um par, restando cinco
+    configurações.
+  wrong:
+    a: A exclusão remove apenas Windows com runtime 20, então as duas combinações mais recentes do Windows ainda
+      são executadas.
+    c: A exclusão especifica um sistema operacional e um runtime, então ela não remove todas as configurações do
+      Windows.
+    d: A exclusão da matriz remove combinações correspondentes, em vez de excluir globalmente os valores de eixo
+      mencionados.

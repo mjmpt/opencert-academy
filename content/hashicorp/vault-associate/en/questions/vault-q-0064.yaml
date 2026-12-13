@@ -1,0 +1,43 @@
+id: vault-q-0064
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A legacy appliance accepts one fixed password. An operator enters that value in Vault and follows a separate
+  approved rotation procedure.
+question: How should the stored credential be classified?
+options:
+- id: a
+  text: Dynamic, because Vault returns it through an API.
+- id: b
+  text: A static secret, because an operator supplies and manages the value.
+- id: c
+  text: A lease, because a Vault value can have versions.
+- id: d
+  text: A Transit key, because the appliance uses it to authenticate.
+answer:
+- b
+explanation:
+  correct: The value is static because Vault does not generate a new external credential for each request.
+  wrong:
+    a: API delivery does not make an operator-supplied credential dynamically generated.
+    c: KV versions track value history; a lease is lifecycle metadata for leased secrets.
+    d: Transit keys support cryptographic operations. This is an appliance password stored as a value.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/databases
+  title: Database Secrets Engine | Vault
+  checked: '2026-12-12'
+  expect:
+  - Static roles are a 1-to-1 mapping of Vault roles to usernames in a database.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

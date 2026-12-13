@@ -1,0 +1,45 @@
+id: kca-q-0037
+exam: kca
+objective_ids:
+- kca-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer uses a macOS workstation with Homebrew already approved by the company. The developer needs
+  the standalone Kyverno command for local policy checks.
+question: Which documented command installs the Kyverno CLI through Homebrew?
+options:
+- id: a
+  text: helm install kyverno kyverno/kyverno
+- id: b
+  text: brew install kyverno
+- id: c
+  text: go install kyverno
+- id: d
+  text: kubectl apply -f kyverno-cli.yaml
+answer:
+- b
+explanation:
+  correct: The Kyverno CLI documentation gives brew install kyverno as the Homebrew installation command.
+  wrong:
+    a: This resembles a Helm installation of cluster components, not installation of the workstation CLI through
+      Homebrew.
+    c: The documented source build uses the Kyverno repository and its build target; this is not the listed Go install
+      command.
+    d: Applying a Kubernetes manifest is not the documented Homebrew CLI installation method.
+sources:
+- url: https://kyverno.io/docs/subprojects/kyverno-cli/
+  title: Kyverno CLI
+  checked: '2026-12-13'
+  expect:
+  - brew install kyverno
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

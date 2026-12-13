@@ -1,0 +1,26 @@
+id: az700-q-0026
+exam: az-700
+lang: it
+scenario: Una piattaforma di pagamento deve continuare a funzionare se la sede primaria di peering ExpressRoute
+  diventa indisponibile. Il provider può fornire un secondo circuito in un’altra sede tramite un percorso fisico
+  indipendente.
+question: Quale progettazione soddisfa meglio il requisito?
+options:
+- id: a
+  text: Usare due sessioni BGP su un unico circuito e mantenerle entrambe nella sede primaria
+- id: b
+  text: Abilitare FastPath sul gateway esistente e aumentare la larghezza di banda del circuito
+- id: c
+  text: Distribuire un secondo circuito nella sede di peering separata e testare il failover
+- id: d
+  text: Aggiungere un secondo peering privato sullo stesso circuito nella sede primaria
+explanation:
+  correct: Circuiti separati in sedi di peering distinte rispondono a un’interruzione della sede. Il percorso fisico
+    indipendente migliora la diversità dei domini di errore e un test di failover controllato verifica il percorso
+    di ripristino.
+  wrong:
+    a: Il circuito dispone già di connessioni edge ridondanti, ma una seconda sessione nella stessa sede non protegge
+      dall’interruzione di quella sede.
+    b: FastPath riguarda i percorsi dati del gateway idonei e la larghezza di banda non offre resilienza rispetto
+      all’interruzione di una sede.
+    d: Un secondo peering nella stessa sede non protegge dall’interruzione della sede.

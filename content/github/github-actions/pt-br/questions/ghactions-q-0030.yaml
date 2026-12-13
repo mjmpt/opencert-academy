@@ -1,0 +1,22 @@
+id: ghactions-q-0030
+exam: github-actions
+lang: pt-br
+scenario: Um repositório público solicita 30 dias para um artefato do workflow, enquanto uma política da organização
+  limita os artefatos a 10 dias.
+question: Por quanto tempo a equipe deve esperar que o artefato permaneça disponível?
+options:
+- id: a
+  text: Até que a remoção do cache o elimine, pois caches e artefatos têm a mesma retenção.
+- id: b
+  text: Exatamente 30 dias, pois uma configuração de artefato sempre prevalece sobre a política da organização.
+- id: c
+  text: Indefinidamente, se o artefato tiver um nome exclusivo.
+- id: d
+  text: No máximo 10 dias, pois a política da organização limita a solicitação de envio.
+explanation:
+  correct: A retenção específica do artefato continua sujeita aos limites da organização e do repositório.
+  wrong:
+    a: Os caches de dependências e os artefatos do workflow têm regras de retenção separadas. A remoção do cache
+      não define o prazo de disponibilidade de um artefato.
+    b: Uma solicitação de envio não pode substituir uma política governante mais restritiva.
+    c: Um nome exclusivo de artefato não desativa a expiração nem a política.

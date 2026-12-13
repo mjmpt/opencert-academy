@@ -1,0 +1,20 @@
+id: lfcs-q-0062
+exam: lfcs
+lang: zh-hans
+scenario: 某台服务器目前使用 /dev/vdc2 作为交换分区，但硬件维护后，磁盘发现顺序可能会改变。管理员正在添加持久化的 fstab 记录。
+question: 如果已验证该分区的交换 UUID，哪种标识符是最佳选择？
+options:
+- id: a
+  text: 使用 /dev/vdc2，因为内核设备名称始终分配给同一磁盘。
+- id: b
+  text: 在 fstab 字段中使用 UUID=<verified-swap-uuid>，并将目标和类型分别设为 none 和 swap。
+- id: c
+  text: 使用该分区当前的挂载目录作为交换目标。
+- id: d
+  text: 使用 LABEL=<filesystem-label>，并将类型字段设为 ext4。
+explanation:
+  correct: 已验证的 UUID 可在不受枚举顺序影响的情况下标识目标区域；交换条目的目标字段使用 none，类型字段使用 swap。
+  wrong:
+    a: 硬件发现顺序改变时，设备名称可能会改变，这正是题目所述的风险。
+    c: 交换条目不会将文件系统挂载到目录；其目标字段为 none。
+    d: 条目类型必须表示交换分区，而且在此情形下，文件系统标签并不是已验证的交换 UUID。

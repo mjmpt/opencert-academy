@@ -1,0 +1,45 @@
+id: cnpa-q-0101
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Over a month, 4 of a service's 40 production deployments required an immediate rollback or hotfix. The
+  team separately records unplanned deployments made to address production incidents.
+question: Which metric and value describe the deployments requiring immediate intervention?
+options:
+- id: a
+  text: Deployment rework rate, 10 percent.
+- id: b
+  text: Deployment frequency, 4 deployments.
+- id: c
+  text: Failed deployment recovery time, 10 percent.
+- id: d
+  text: Change fail rate, 10 percent.
+answer:
+- d
+explanation:
+  correct: Change fail rate is the proportion of deployments requiring immediate intervention. Four divided by forty
+    is 10 percent.
+  wrong:
+    a: Deployment rework rate concerns unplanned deployments caused by production incidents, a separately tracked
+      event here.
+    b: Deployment frequency measures deployments over a period, not the share that needed intervention.
+    c: Failed deployment recovery time measures elapsed time to recover, not a proportion of deployments.
+sources:
+- url: https://dora.dev/guides/dora-metrics/
+  title: DORA software delivery performance metrics
+  checked: '2026-12-13'
+  expect:
+  - Change fail rate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

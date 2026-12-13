@@ -1,0 +1,46 @@
+id: ica-q-0029
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'A shop namespace has a DestinationRule subset named preview with labels version: preview. The release
+  engineer needs requests carrying a test header to use that subset.'
+question: Which resource should the engineer update to select the preview subset for matching requests?
+options:
+- id: a
+  text: The DestinationRule metadata name for the service
+- id: b
+  text: The Kubernetes Service selector for the whole application
+- id: c
+  text: The PeerAuthentication policy for the shop namespace
+- id: d
+  text: The VirtualService route destination for the matching request
+answer:
+- d
+explanation:
+  correct: A VirtualService route selects a destination and may name the subset that the DestinationRule defines.
+    The subset policy applies when routing selects it.
+  wrong:
+    a: The DestinationRule metadata name identifies the Kubernetes object. Renaming it does not make a route select
+      its subset.
+    b: A Kubernetes Service selector determines backing endpoints at the service layer. It does not choose a named
+      Istio subset for a request match.
+    c: PeerAuthentication controls workload mTLS behavior, not request routing to a version subset.
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/destination-rule/
+  title: DestinationRule reference (Istio)
+  checked: '2026-12-13'
+  expect:
+  - Policies specified for subsets will not take effect until a route rule explicitly sends traffic to this subset
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

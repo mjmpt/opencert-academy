@@ -1,0 +1,53 @@
+id: awsscs-q-0010
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security operations team needs interactive searches over recent service
+  logs and a durable archive for later investigations. The teams want to avoid granting
+  broad access to raw records.
+question: Which design best separates these needs?
+options:
+- id: a
+  text: Keep all records only in CloudWatch metric values and remove the source log
+    events after alerting.
+- id: b
+  text: Use CloudWatch Logs for configured operational search and retain selected
+    raw logs in a controlled S3 archive.
+- id: c
+  text: Store every record only in an EC2 instance file and share its SSH key with
+    investigators.
+- id: d
+  text: Send all log records to an SNS topic and use notification history as the long-term
+    searchable archive.
+answer:
+- b
+explanation:
+  correct: CloudWatch Logs supports centralized search and analysis, while S3 can
+    hold a durable archive with separately governed access.
+  wrong:
+    a: Metrics summarize selected patterns and cannot preserve the original event
+      context needed for later investigation.
+    c: A single instance creates an avoidable availability and access-control dependency
+      and does not provide the managed log search described.
+    d: SNS distributes notifications. It is not a log archive or a query engine for
+      raw event records.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is Amazon CloudWatch Logs? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - monitor, store, and access your log files
+  - centralize the logs from all of your systems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

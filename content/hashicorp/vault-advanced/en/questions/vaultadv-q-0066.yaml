@@ -1,0 +1,46 @@
+id: vaultadv-q-0066
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-6d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Vault Enterprise primary has an allow filter for a secondary. The operator adds `finance/` to the allow
+  list, but clients routed to that secondary still cannot read the mount. The mount is confirmed shared, and the
+  secondary reports a healthy replication connection.
+question: Which next check most directly tests whether the filter targets the intended cluster?
+options:
+- id: a
+  text: Change the filter to deny mode while keeping `finance/` in its path list.
+- id: b
+  text: Confirm that the API request used the secondary ID from replication status, not a deployment label.
+- id: c
+  text: Confirm that the secondary has a token issued by the primary cluster.
+- id: d
+  text: Convert the shared mount to local on the primary so the secondary owns its data.
+answer:
+- b
+explanation:
+  correct: The paths-filter endpoint requires the unique secondary ID reported by that cluster's replication status.
+  wrong:
+    a: Deny mode excludes paths in the list, which would further prevent `finance/` from replicating.
+    c: Tokens and leases are cluster-local in performance replication; a primary token is not how mount replication
+      is targeted.
+    d: A primary local mount does not replicate to performance secondaries and cannot solve this path-filter targeting
+      issue.
+sources:
+- url: https://developer.hashicorp.com/vault/api-docs/system/replication/replication-performance
+  title: Performance replication API (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - unique performance secondary identifier
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

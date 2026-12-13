@@ -1,0 +1,46 @@
+id: cks-q-0024
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator is validating a proposed access reduction for an engineer. The engineer should read Deployments
+  in staging but must not delete Pods there.
+question: Which verification gives the most direct authorization evidence for both requirements?
+options:
+- id: a
+  text: Inspect the user's kubeconfig context and confirm it names staging.
+- id: b
+  text: Submit a Deployment and rely on admission to reject unsafe changes.
+- id: c
+  text: Review the ClusterRole name and infer its permissions from the name.
+- id: d
+  text: Query `kubectl auth can-i` for reading Deployments and deleting Pods in staging.
+answer:
+- d
+explanation:
+  correct: '`kubectl auth can-i` queries whether a specified identity may perform each action, so checking the allowed
+    and denied verbs tests the intended authorization boundary.'
+  wrong:
+    a: A context selects connection details and a namespace default; it does not demonstrate which actions authorization
+      permits.
+    b: Admission is not the direct mechanism for checking whether the caller is authorized for each requested action.
+    c: Role names are descriptive labels; the rules and binding scope determine effective access.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+  title: Authorization
+  checked: '2026-12-13'
+  expect:
+  - kubectl provides the auth can-i subcommand
+  - access is denied by default
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

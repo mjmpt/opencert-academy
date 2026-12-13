@@ -1,0 +1,20 @@
+id: ica-q-0033
+exam: istio-ica
+lang: zh-hans
+scenario: 某服务团队在一条 HTTP 规则中将流量路由到 stable 和 candidate 子集。它们的权重分别为 90 和 10，并且请求匹配该规则。
+question: 匹配请求中有多少比例被配置为发送到 candidate 子集？
+options:
+- id: a
+  text: 约十分之一，因为它的权重是总权重的十分之一。
+- id: b
+  text: 恰好十个请求，因为 candidate 权重设定了固定的请求数量。
+- id: c
+  text: 一半请求，因为两个目标共享这条路由。
+- id: d
+  text: 所有请求，因为 candidate 是列出的第二个目标。
+explanation:
+  correct: Istio 通过某目标的权重除以权重总和来计算其流量占比。十除以一百等于百分之十。
+  wrong:
+    b: 权重表示相对占比，而不是固定的请求数量。实际观察到的请求数可能随流量总量而变化。
+    c: 目标数量不会使它们的占比相等。它们的配置权重决定了比例。
+    d: 列表中的位置不会覆盖权重设置。根据此路由，candidate 会获得其相对占比的流量。

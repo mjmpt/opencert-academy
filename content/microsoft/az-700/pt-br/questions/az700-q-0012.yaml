@@ -1,0 +1,31 @@
+id: az700-q-0012
+exam: az-700
+lang: pt-br
+scenario: Um fornecedor exige que todas as conexões de saída de uma sub-rede de aplicativo
+  tenham origem em um endereço IP público conhecido. O fornecedor não inicia conexões
+  para o Azure.
+question: Qual serviço atende melhor a esse requisito?
+options:
+- id: a
+  text: Azure Route Server, porque o BGP atribui um endereço IP público estável a
+    cada VM.
+- id: b
+  text: Um gateway VPN site a site, porque ele traduz todo o tráfego da Internet para
+    um endereço fixo.
+- id: c
+  text: Azure NAT Gateway associado à sub-rede do aplicativo e configurado com o recurso
+    de IP público aprovado.
+- id: d
+  text: Uma zona DNS privada vinculada à VNet, porque controla o endereço de origem
+    visível para o fornecedor.
+explanation:
+  correct: O NAT Gateway fornece tradução gerenciada de endereços de origem para tráfego
+    de saída de uma sub-rede associada. O recurso de IP público anexado fornece o
+    endereço de origem de saída que deve ser combinado com o fornecedor.
+  wrong:
+    a: O Route Server troca rotas com NVAs. Ele não executa a tradução de endereços
+      de origem.
+    b: Um gateway VPN fornece conectividade privada com um site. Ele não é o serviço
+      de SNAT de saída da sub-rede solicitado aqui.
+    d: O DNS privado controla a resolução de nomes e não altera os endereços de origem
+      dos pacotes.

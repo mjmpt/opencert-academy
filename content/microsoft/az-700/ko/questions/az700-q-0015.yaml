@@ -1,0 +1,20 @@
+id: az700-q-0015
+exam: az-700
+lang: ko
+scenario: 인터넷에 공개된 서비스가 VNet의 공용 IP 리소스에서 호스팅됩니다. 보안 팀은 분산 서비스 거부 공격에 대한 네트워크 계층 보호를 요구합니다.
+question: 명시된 가용성 요구 사항을 충족하는 조치는 무엇입니까?
+options:
+- id: a
+  text: Enable a WAF policy and treat its HTTP rule set as network-layer DDoS mitigation.
+- id: b
+  text: Configure DDoS Network Protection for the VNet and verify that the public resources are in scope.
+- id: c
+  text: Add an NSG deny rule for all inbound traffic from unfamiliar source addresses.
+- id: d
+  text: Create a private DNS zone and link it to the VNet containing the public service.
+explanation:
+  correct: DDoS Network Protection은 연결된 VNet 범위 내의 적격 공용 리소스에 네트워크 계층 DDoS 보호를 제공하는 Azure 제어 기능입니다.
+  wrong:
+    a: WAF는 애플리케이션 계층 HTTP 트래픽을 처리하며 네트워크 계층 DDoS 보호와는 다릅니다.
+    c: 광범위한 소스 차단 규칙은 관리형 DDoS 완화와 같지 않으며 정상 사용자를 차단할 수 있습니다.
+    d: 프라이빗 DNS는 프라이빗 이름 확인을 지원하며 공용 엔드포인트에 대한 대량 공격을 완화하지 않습니다.

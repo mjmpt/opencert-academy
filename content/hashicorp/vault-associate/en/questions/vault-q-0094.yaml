@@ -1,0 +1,46 @@
+id: vault-q-0094
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-7b
+type: single
+difficulty_target: easy
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/seal
+  title: Seal/Unseal | HashiCorp Developer
+  checked: '2026-12-13'
+  expect:
+  - When you start a Vault server, it starts in a sealed state.
+  - In this state, Vault can access the physical storage, but it cannot decrypt any of the data on it.
+origin: ai-draft
+lang: en
+scenario: 'A Vault server process has restarted during a maintenance window. The storage backend is reachable, and
+  the status response reports `Initialized: true` and `Sealed: true`.'
+question: What does the status indicate about client readiness?
+options:
+- id: a
+  text: The backend has been erased, so the operator must initialize a new cluster.
+- id: b
+  text: The existing Vault is initialized but must be unsealed before normal data operations can proceed.
+- id: c
+  text: The server is ready for secret reads because storage connectivity is healthy.
+- id: d
+  text: The seal status proves that the configured storage backend is unavailable.
+answer:
+- b
+explanation:
+  correct: A Vault server starts sealed. It can reach storage, but it cannot decrypt stored data for normal operations
+    until the configured unseal process succeeds.
+  wrong:
+    a: '`Initialized: true` means Vault already has initialized state. Initialization is not the step for making
+      an existing sealed server ready.'
+    c: Backend connectivity does not supply the key material needed to decrypt barrier-protected data.
+    d: The status explicitly reports sealed state. That is distinct from a storage connectivity failure.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

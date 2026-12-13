@@ -1,0 +1,20 @@
+id: az700-q-0043
+exam: az-700
+lang: zh-hans
+scenario: 某客户门户使用同一个 Front Door 配置文件处理带版本号的 JavaScript 文件和经过身份验证的帐户 API 响应。安全审查人员担心某位用户的响应可能会提供给其他用户。
+question: 哪种路由设计最安全？
+options:
+- id: a
+  text: Enable caching for both routes and add the user ID to the query string
+- id: b
+  text: Disable caching for both routes and rely on browser cache headers
+- id: c
+  text: Cache API responses only when the origin group has one healthy backend
+- id: d
+  text: Use a cache-enabled route for static versioned assets and disable caching for authenticated API traffic
+explanation:
+  correct: Microsoft 建议为静态资源和动态资源设置不同的路由，并提醒不要缓存经过身份验证的 API 终结点。
+  wrong:
+    a: 仅使用查询字符串不能安全地替代经过审查的缓存键和个性化响应策略。
+    b: 禁用所有缓存虽然可以避免风险，但无法满足需求中安全使用静态资源缓存的情形。
+    c: 运行正常的源站数量并不能使包含用户专属内容的响应适合缓存。

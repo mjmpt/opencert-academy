@@ -1,0 +1,43 @@
+id: dbde-q-0042
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A job became slower after a release. The team has baseline and current stage metrics, but has not identified
+  whether the regression comes from skew, input volume, or compute contention.
+question: What is the best next tuning step?
+options:
+- id: a
+  text: Increase executor memory and shuffle partitions in one change
+- id: b
+  text: Compare the same workload and inspect slow-stage task distribution and shuffle metrics
+- id: c
+  text: Disable AQE and compare a different date range
+- id: d
+  text: Cache every intermediate DataFrame before rerunning
+answer:
+- b
+explanation:
+  correct: A comparable run and stage-level evidence isolate likely bottlenecks before selecting a setting.
+  wrong:
+    a: Changing multiple settings together obscures which change mattered and may not address the measured cause.
+    c: Changing both AQE and the input range makes the comparison uncontrolled.
+    d: Caching can consume memory and does not diagnose the regression.
+sources:
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices
+  title: Performance efficiency best practices
+  checked: '2026-12-13'
+  expect:
+  - Use adaptive query execution
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

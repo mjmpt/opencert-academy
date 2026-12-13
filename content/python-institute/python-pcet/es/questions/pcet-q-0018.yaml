@@ -1,0 +1,26 @@
+id: pcet-q-0018
+exam: python-pcet
+lang: es
+scenario: El servicio de recordatorios configurado para una clínica supera sus comprobaciones técnicas de extremo
+  a extremo. Ahora el personal de recepción debe decidir si la programación, la redacción de los mensajes y la gestión
+  de excepciones se ajustan al flujo de trabajo diario acordado.
+question: ¿Qué actividad aporta las pruebas más pertinentes para tomar esa decisión antes de la publicación?
+options:
+- id: a
+  text: Una prueba unitaria únicamente del auxiliar de formato de mensajes
+- id: b
+  text: Una ejecución de doctest con ejemplos de la documentación para desarrolladores
+- id: c
+  text: Una prueba de integración del esquema de la base de datos y el adaptador
+- id: d
+  text: Pruebas de aceptación con criterios acordados con el personal de recepción
+explanation:
+  correct: La pregunta es si el servicio es adecuado para el flujo de trabajo empresarial previsto, que es el propósito
+    de las pruebas de aceptación realizadas por usuarios autorizados o sus representantes.
+  wrong:
+    a: La prueba del auxiliar comprueba una regla de implementación limitada, no el flujo de trabajo empresarial
+      completo.
+    b: doctest comprueba ejemplos ejecutables de la documentación y no establece la aceptación del servicio por
+      parte de las partes interesadas.
+    c: Las pruebas de integración comprueban la interacción entre componentes, pero no determinan si el flujo de
+      trabajo satisface las necesidades de los usuarios.

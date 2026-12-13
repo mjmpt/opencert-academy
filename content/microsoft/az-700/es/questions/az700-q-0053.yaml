@@ -1,0 +1,28 @@
+id: az700-q-0053
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Una capa de API se amplía semanalmente y las direcciones IP privadas cambian. Las reglas de NSG deben
+  seguir permitiendo que solo las interfaces de la capa web lleguen a las interfaces de API por TCP 8443.
+question: ¿Qué debería usar el administrador?
+options:
+- id: a
+  text: Reference source and destination application security groups in the NSG rule.
+- id: b
+  text: Use an Internet service tag as the source and restrict only the port.
+- id: c
+  text: Put the API virtual machines in a public load balancer backend pool.
+- id: d
+  text: Create a separate NSG for every API virtual machine.
+explanation:
+  correct: Los ASG permiten que las reglas de NSG hagan referencia a interfaces de red por función de aplicación,
+    lo que reduce la dependencia de direcciones explícitas que cambian.
+  wrong:
+    b: Un origen Internet es más amplio que la capa web e incumple la restricción indicada.
+    c: No se necesita un equilibrador de carga público para expresar una directiva NSG entre capas.
+    d: Una NSG por máquina virtual no resuelve los cambios de pertenencia y complica la administración de directivas.

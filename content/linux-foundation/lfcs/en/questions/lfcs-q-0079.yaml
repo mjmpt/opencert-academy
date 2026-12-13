@@ -1,0 +1,46 @@
+id: lfcs-q-0079
+exam: lfcs
+objective_ids:
+- lfcs-essential-commands-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A systemd service reports that it cannot open more files. The administrator's interactive shell has a
+  higher limit, so the team needs evidence from the running daemon.
+question: Which check directly reports the daemon process's current resource limits?
+options:
+- id: a
+  text: Run `ulimit -n` in the administrator's interactive shell.
+- id: b
+  text: Read `/etc/security/limits.conf` without inspecting the process.
+- id: c
+  text: Run `prlimit --pid 2480` for the daemon's current PID.
+- id: d
+  text: Run `df -h /var/log` to display the daemon's open-file ceiling.
+answer:
+- c
+explanation:
+  correct: '`prlimit` can retrieve limits for a specified PID, so it measures the process named in the incident
+    rather than a different shell.'
+  wrong:
+    a: The shell's limit applies to that shell and its children. It does not establish what an already running system
+      service inherited.
+    b: The file may describe PAM session policy, but it does not prove which launcher started this daemon or what
+      values its live process has.
+    d: '`df` reports filesystem capacity. It does not show process resource limits or open descriptor counts.'
+sources:
+- url: https://www.man7.org/linux/man-pages/man1/prlimit.1.html
+  title: prlimit(1) Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - Given a process ID and one or more resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

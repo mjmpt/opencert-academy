@@ -1,0 +1,46 @@
+id: awsdeng-q-0027
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team receives regular JSON files under a dedicated S3 prefix. It wants recurring schema discovery and
+  table definitions, with human review before analysts use changes.
+question: What should the team configure?
+options:
+- id: a
+  text: A crawler over every account bucket that treats discovery as data-quality approval.
+- id: b
+  text: A Redshift cluster that infers and governs all S3 schemas without catalog metadata.
+- id: c
+  text: An IAM role that converts each JSON object into a catalog table during every query.
+- id: d
+  text: A Glue crawler scoped to the source prefix, with its catalog output reviewed before use.
+answer:
+- d
+explanation:
+  correct: A crawler scans configured data sources, identifies metadata, and creates table definitions. Scoping
+    and review reduce unrelated or unexpected discovery.
+  wrong:
+    a: A broad target can sweep in unrelated data, and crawler output is not data-quality approval.
+    b: Redshift does not replace the catalog discovery workflow described.
+    c: IAM roles authorize actions; they do not infer schema or create table definitions.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/define-crawler.html
+  title: Configuring a crawler
+  checked: '2026-12-13'
+  expect:
+  - accesses your data store
+  - creates table definitions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

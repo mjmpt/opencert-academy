@@ -1,0 +1,44 @@
+id: lpidev-q-0032
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A build host must retrieve an internal image before a maintenance window. The image is published in the
+  company's private registry, and the operator has an authorized account.
+question: Which command retrieves the selected image into the local image store without creating a container?
+options:
+- id: a
+  text: docker pull registry.example.net/ops/worker:3.2
+- id: b
+  text: docker start registry.example.net/ops/worker:3.2
+- id: c
+  text: docker exec registry.example.net/ops/worker:3.2 sh
+- id: d
+  text: docker network create registry.example.net/ops/worker:3.2
+answer:
+- a
+explanation:
+  correct: The pull operation retrieves an image reference from a registry into local storage. It does not create
+    a running instance.
+  wrong:
+    b: Start acts on an existing stopped container, not on a registry image reference.
+    c: Exec runs a process inside an already running container and cannot retrieve an image.
+    d: Network create defines a network object; its argument is not treated as an image reference.
+sources:
+- url: https://docs.docker.com/reference/cli/docker/image/pull/
+  title: docker image pull reference
+  checked: '2026-12-13'
+  expect:
+  - Download an image from a registry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

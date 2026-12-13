@@ -1,0 +1,21 @@
+id: ghf-q-0020
+exam: github-foundations
+lang: ja
+scenario: Windows を使う開発者が、リポジトリをクローンし、ローカルの差分を確認し、選択した行をステージして、コミットをプッシュする必要があります。
+question: チームはどのツールを推奨すべきですか？
+options:
+- id: a
+  text: コード検索に対応している GitHub Mobile
+- id: b
+  text: ローカルの Git 変更を視覚化できる GitHub Desktop
+- id: c
+  text: コミット履歴を保存する GitHub Discussions
+- id: d
+  text: リポジトリのファイルをホストする GitHub Pages
+explanation:
+  correct: GitHub Desktop では、リポジトリをダウンロードし、ブランチで作業して、変更をコミットおよびプッシュできます。Mobile はリモートでの共同作業と検索に対応しますが、このようなワークステーション中心のローカルワークフローには対応していません。Discussions
+    は会話用であり、Pages はサイトを公開します。
+  wrong:
+    a: モバイルでのコード検索は、リモートからコードを見つけるのに役立ちますが、求められているローカルの差分確認や行のステージ作業には対応していません。
+    c: Discussions はプロジェクトに関する会話の場であり、ローカルの Git コミットや履歴を扱うものではありません。
+    d: GitHub Pages はリポジトリからウェブサイトを公開するもので、ローカルのコミットをステージする機能はありません。

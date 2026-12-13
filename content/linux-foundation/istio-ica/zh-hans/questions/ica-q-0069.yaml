@@ -1,0 +1,20 @@
+id: ica-q-0069
+exam: istio-ica
+lang: zh-hans
+scenario: 客户端向某个服务发送请求时失败。团队需要确认客户端代理是否存在指向该目标主机的出站路由。
+question: 使用哪条命令可以检查该客户端代理上生成的路由配置？
+options:
+- id: a
+  text: istioctl analyze --all-namespaces
+- id: b
+  text: istioctl proxy-config routes CLIENT_POD -n CLIENT_NAMESPACE
+- id: c
+  text: kubectl get nodes -o wide
+- id: d
+  text: istioctl proxy-status --refresh
+explanation:
+  correct: proxy-config routes 会检查所选 Envoy 代理中安装的路由，可用于确认该客户端是否有匹配的路由。
+  wrong:
+    a: analyze 可以检测已知的配置问题，但不会显示所选代理生成的路由。
+    c: 节点清单无法显示 Envoy 的主机和路由配置。
+    d: proxy-status 汇总同步情况，没有用于打印路由配置的 refresh 选项。

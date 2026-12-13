@@ -1,0 +1,43 @@
+id: ghadmin-q-0064
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A secret scanning alert identifies a credential in a repository.
+question: What should the response lead do first to manage the exposure safely?
+options:
+- id: a
+  text: Disable all organization access until every repository has been reviewed.
+- id: b
+  text: Delete the alert and wait for the next scan to confirm it is gone.
+- id: c
+  text: Rewrite repository history before contacting the credential owner.
+- id: d
+  text: Assign a credential owner to revoke or rotate it, then coordinate consumer checks.
+answer:
+- d
+explanation:
+  correct: Revocation or rotation limits future use. The team should also identify consumers and preserve safe evidence.
+  wrong:
+    a: A blanket shutdown is not a scoped first response and may cause avoidable service impact.
+    b: Closing an alert does not invalidate a credential.
+    c: History cleanup alone does not revoke a credential and can destroy useful evidence.
+sources:
+- url: https://docs.github.com/en/code-security/reference/security-incident-response/investigation-tools
+  title: Investigation tools for security incidents
+  checked: '2026-12-13'
+  expect:
+  - Triage what GitHub has already detected
+  - identify which repositories are affected
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

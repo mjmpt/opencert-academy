@@ -1,0 +1,46 @@
+id: psmi-q-0093
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Mid-Sprint, a user interview reveals that the current change may undermine the Sprint Goal.
+question: What should the team do first?
+options:
+- id: a
+  text: Ignore the evidence until the Sprint Review.
+- id: b
+  text: Inspect the new information and discuss scope with the Product Owner while protecting the Sprint Goal.
+- id: c
+  text: Allow the stakeholder to replace the Sprint Goal immediately.
+- id: d
+  text: Ask the Scrum Master to cancel the Sprint.
+answer:
+- b
+explanation:
+  correct: The Scrum Team can adapt the scope with the Product Owner as it learns, while maintaining the Sprint
+    Goal as the commitment.
+  wrong:
+    a: New information can warrant adaptation during the Sprint; waiting may waste the opportunity to respond.
+    c: Stakeholders cannot unilaterally replace the Sprint Goal; the Sprint Goal guides the team's work for the
+      Sprint.
+    d: The Scrum Master does not cancel a Sprint; only the Product Owner may cancel it if the Sprint Goal becomes
+      obsolete.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - No changes are made that would endanger the Sprint Goal
+  - Scope may be clarified and renegotiated with the Product Owner
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

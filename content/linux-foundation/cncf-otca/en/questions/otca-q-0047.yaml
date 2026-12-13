@@ -1,0 +1,44 @@
+id: otca-q-0047
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release engineer wants to catch Collector configuration errors before deploying a new local YAML file.
+  Backend connectivity will be checked later in a test environment.
+question: Which command is intended for the configuration check?
+options:
+- id: a
+  text: otelcol export --config=collector.yaml
+- id: b
+  text: otelcol validate --config=collector.yaml
+- id: c
+  text: otelcol trace --config=collector.yaml
+- id: d
+  text: otelcol receiver --config=collector.yaml
+answer:
+- b
+explanation:
+  correct: The Collector documentation gives `otelcol validate --config=customconfig.yaml` as the configuration
+    validation command.
+  wrong:
+    a: '`export` is not the documented configuration validation command.'
+    c: '`trace` is not the documented configuration validation command.'
+    d: '`receiver` is not the documented configuration validation command.'
+sources:
+- url: https://opentelemetry.io/docs/collector/configuration/
+  title: Collector configuration
+  checked: '2026-12-13'
+  expect:
+  - To validate a configuration file, use the validate command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

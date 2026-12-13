@@ -1,0 +1,25 @@
+id: ghactions-q-0038
+exam: github-actions
+lang: pt-br
+scenario: Um mantenedor espera uma execução de pull_request após uma edição na documentação. O workflow tem um filtro
+  paths para src/**, a alteração tem como destino main e nenhuma execução aparece.
+question: Qual é a explicação mais direta a verificar primeiro?
+options:
+- id: a
+  text: A dependência needs do job impediu o GitHub de criar uma execução.
+- id: b
+  text: Uma falha do executor removeu a execução antes que ela entrasse no histórico.
+- id: c
+  text: O GitHub exige que toda solicitação de pull use workflow_dispatch.
+- id: d
+  text: Os arquivos alterados não correspondem ao filtro de caminhos configurado.
+explanation:
+  correct: O workflow exige um caminho alterado sob src/. Alterações somente na documentação não satisfazem esse
+    filtro, então primeiro compare os caminhos alterados com a configuração do evento.
+  wrong:
+    a: As dependências de jobs são avaliadas dentro de uma execução de workflow. Elas não explicam por que nenhuma
+      execução foi criada para um caminho que não corresponde ao filtro.
+    b: Uma falha do executor ocorre depois que o GitHub cria uma execução e agenda um job. Não é a primeira explicação
+      para a ausência de registros no histórico.
+    c: pull_request é um acionador válido por si só. workflow_dispatch é um evento manual separado e não é obrigatório
+      neste caso.

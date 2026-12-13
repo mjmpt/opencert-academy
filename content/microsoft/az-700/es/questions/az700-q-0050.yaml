@@ -1,0 +1,23 @@
+id: az700-q-0050
+exam: az-700
+lang: es
+scenario: Un equipo habilita un punto de conexión de servicio de Storage en una subred. Las solicitudes a una cuenta
+  aprobada siguen fallando porque el firewall de la cuenta no incluye la subred.
+question: ¿Qué debe cambiar el administrador?
+options:
+- id: a
+  text: Agregar la red virtual o la subred a las reglas de acceso a la red de la cuenta de Storage.
+- id: b
+  text: Crear una regla de salida que permita la IP pública de Storage en el NSG.
+- id: c
+  text: Convertir el punto de conexión de servicio en un grupo de seguridad de aplicaciones.
+- id: d
+  text: Conceder al recurso la función Colaborador de datos de Storage Blob y dejar el firewall sin cambios.
+explanation:
+  correct: El firewall de Storage de destino debe permitir la subred para el acceso previsto mediante el punto de
+    conexión de servicio. Los permisos de identidad no eliminan esa restricción de red.
+  wrong:
+    b: Una regla de NSG por sí sola no agrega la subred a la configuración de acceso a la red de la cuenta de Storage.
+    c: Un ASG agrupa interfaces de máquina virtual para reglas de NSG y no está relacionado con la configuración
+      de puntos de conexión de servicio.
+    d: La autorización del plano de datos no anula el firewall de red de la cuenta.

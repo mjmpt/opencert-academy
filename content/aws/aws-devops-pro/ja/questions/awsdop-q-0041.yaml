@@ -1,0 +1,20 @@
+id: awsdop-q-0041
+exam: aws-devops-pro
+lang: ja
+scenario: State Manager の関連付けを作成したときに、本番環境への変更を実行してはなりません。チームは次回の cron 実行時刻まで待機させたいと考えています。
+question: どの設定を使用すべきですか？
+options:
+- id: a
+  text: 次の実行時間枠まで SSM Agent を無効にする
+- id: b
+  text: インベントリ収集間隔を 30 分に設定する
+- id: c
+  text: ALB の正常しきい値を 1 に設定する
+- id: d
+  text: 次に指定された Cron 間隔でのみ関連付けを適用する
+explanation:
+  correct: 次に指定された Cron 間隔でのみ適用する関連付けオプションを使うと、実行はそのスケジュールされた時刻まで延期されます。
+  wrong:
+    a: SSM Agent を無効にすると管理通信が妨げられます。関連付けを次回の cron 実行時刻にスケジュールすることにはなりません。
+    b: インベントリ収集頻度は、State Manager の関連付けが最初に実行されるタイミングを制御しません。
+    c: ALB の正常しきい値はターゲットの正常性評価を制御するものであり、State Manager の実行タイミングは制御しません。

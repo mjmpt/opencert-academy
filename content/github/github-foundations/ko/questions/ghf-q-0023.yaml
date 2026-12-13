@@ -1,0 +1,21 @@
+id: ghf-q-0023
+exam: github-foundations
+lang: ko
+scenario: 관리자가 `/deploy/`를 건드리는 풀 리퀘스트에서 플랫폼 팀에 검토를 요청하도록 하려 합니다.
+question: 이러한 검토 요청 전달을 지원하는 저장소 파일은 무엇인가요?
+options:
+- id: a
+  text: CODEOWNERS
+- id: b
+  text: CONTRIBUTING.md
+- id: c
+  text: LICENSE
+- id: d
+  text: README.md
+explanation:
+  correct: CODEOWNERS는 경로를 담당자와 연결하여 GitHub가 해당 경로와 일치하는 풀 리퀘스트에서 담당자에게 검토를 요청할 수 있게 합니다. CONTRIBUTING은 기여 방법을 설명하고,
+    LICENSE는 재사용 조건을 제공하며, README는 프로젝트를 소개합니다.
+  wrong:
+    b: CONTRIBUTING은 기여 절차를 설명하며, 파일 경로를 검토 담당자와 연결하지 않습니다.
+    c: LICENSE는 재사용 조건을 제공하며 플랫폼 팀에 검토를 요청할 수 없습니다.
+    d: README는 프로젝트를 소개하지만 경로별 검토 요청을 전달하지 않습니다.

@@ -1,0 +1,25 @@
+id: ghactions-q-0094
+exam: github-actions
+lang: pt-br
+scenario: Uma etapa do fluxo de trabalho publica um pacote e precisa de um token do repositório para um comando.
+  O restante do job apenas executa testes e formata relatórios.
+question: Como o fluxo de trabalho deve disponibilizar o token?
+options:
+- id: a
+  text: Passe o token como um valor de ambiente da etapa usando `${{ secrets.PUBLISH_TOKEN }}` somente na etapa
+    de publicação.
+- id: b
+  text: Coloque o token diretamente na string do comando de publicação como uma expressão.
+- id: c
+  text: Adicione o token ao mapeamento `env` do job para que todas as etapas o herdem.
+- id: d
+  text: Escreva o token em um resumo do job após a etapa de publicação para que as etapas seguintes possam recuperá-lo.
+explanation:
+  correct: Um mapeamento de ambiente no nível da etapa limita qual etapa recebe o segredo. A etapa de publicação
+    pode lê-lo sem disponibilizá-lo às etapas não relacionadas de teste e geração de relatórios.
+  wrong:
+    b: Incorporar uma credencial no texto de um comando aumenta a chance de ela aparecer nos registros ou ser tratada
+      incorretamente pela avaliação do shell.
+    c: Os valores de ambiente no nível do job são herdados por mais etapas do que o necessário, incluindo as etapas
+      de teste e geração de relatórios.
+    d: Um resumo do job é uma superfície de saída, não um armazenamento de segredos, e escrever o token nele o divulgaria.

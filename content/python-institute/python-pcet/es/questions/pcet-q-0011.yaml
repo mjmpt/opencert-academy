@@ -1,0 +1,22 @@
+id: pcet-q-0011
+exam: python-pcet
+lang: es
+scenario: Una clínica está probando un cambio en la programación que puede asignar citas superpuestas a la misma sala. El
+  equipo ha identificado un impacto grave en el servicio si esto ocurre.
+question: ¿Qué plan de pruebas aborda mejor el riesgo indicado?
+options:
+- id: a
+  text: Comprobar únicamente que el título de la página de citas esté visible.
+- id: b
+  text: Probar intervalos de citas superpuestos y contiguos, y luego verificar el comportamiento de las reservas.
+- id: c
+  text: Ejecutar una prueba de un informe no relacionado porque tiene datos de prueba estables.
+- id: d
+  text: Contar todas las líneas de código fuente de Python sin ejecutar el código de programación.
+explanation:
+  correct: Los casos se centran en la condición de superposición y su límite, y luego verifican el comportamiento que protege
+    las asignaciones de salas.
+  wrong:
+    a: La visibilidad del título de la página no pone a prueba los intervalos de citas en conflicto.
+    c: Los datos estables son convenientes, pero el informe no aborda el fallo de programación identificado.
+    d: El recuento de líneas de código fuente no aporta evidencia de comportamiento sobre si se impiden las reservas en conflicto.

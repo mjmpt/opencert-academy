@@ -1,0 +1,20 @@
+id: awsdeng-q-0042
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 数据管道会收到同一对象的重复通知，必须避免重复计数行。
+question: 哪项设计决策可以应对这种情况？
+options:
+- id: a
+  text: 假设 Glue 会自动抑制重复事件
+- id: b
+  text: 将事件规则替换为定时爬网程序
+- id: c
+  text: 增加 EventBridge 规则的重试次数，直到只剩一个事件
+- id: d
+  text: 添加稳定的源键，并使输出写入具备幂等性
+explanation:
+  correct: Glue 不会对 EventBridge 消息去重，因此处理设计必须能够识别重复的工作。
+  wrong:
+    a: Glue 工作流文档明确规定，应由具体用例负责去重。
+    b: 定时爬网程序无法使转换写入具备幂等性。
+    c: 重试不会消除重复项，还可能增加重复尝试。

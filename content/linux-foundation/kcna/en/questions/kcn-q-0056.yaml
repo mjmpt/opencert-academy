@@ -1,0 +1,47 @@
+id: kcn-q-0056
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A client Pod in namespace `shipping` resolves `inventory-api.fulfillment`
+  to an address, but its HTTP request times out. The same request succeeds from a
+  Pod in `fulfillment`.
+question: Which investigation best distinguishes likely causes?
+options:
+- id: a
+  text: Replace the application image before collecting more evidence
+- id: b
+  text: Verify the DNS record repeatedly from the administrator workstation
+- id: c
+  text: Increase liveness probe failureThreshold on all backend Pods
+- id: d
+  text: Compare namespace-specific NetworkPolicy and client path behavior
+answer:
+- d
+explanation:
+  correct: The name resolves, and the same Service works from another namespace. Compare
+    policies and the exact client path from shipping before changing the backend image.
+  wrong:
+    a: The existing evidence does not implicate the image, and replacing it risks
+      adding another variable.
+    b: Resolution already succeeded in the failing client context.
+    c: A timeout from one namespace does not establish that backend liveness is failing.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+  title: Kubernetes documentation
+  expect:
+  - nslookup
+  - NetworkPolicy
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

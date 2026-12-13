@@ -1,0 +1,45 @@
+id: redis-q-0040
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operator checks a cache key with redis-py and receives -1 from ttl. The application can still read
+  the key.
+question: What does this result indicate?
+options:
+- id: a
+  text: The key expired exactly one second ago.
+- id: b
+  text: The key exists but has no associated expiration.
+- id: c
+  text: The key does not exist in the selected database.
+- id: d
+  text: The key has a remaining lifetime of negative one millisecond.
+answer:
+- b
+explanation:
+  correct: TTL uses -1 for an existing key without expiry. -2 means the key is absent. A millisecond reading would
+    use PTTL, which has the same negative meanings.
+  wrong:
+    a: An expired or absent key returns -2 in current Redis behavior.
+    c: A missing key returns -2, not -1.
+    d: TTL reports seconds, and -1 is a sentinel rather than a negative millisecond duration.
+sources:
+- url: https://redis.io/docs/latest/commands/ttl/
+  title: TTL command reference (Redis)
+  checked: '2026-12-13'
+  expect:
+  - -1 if the key exists but has no associated expire
+  - -2 if the key does not exist
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

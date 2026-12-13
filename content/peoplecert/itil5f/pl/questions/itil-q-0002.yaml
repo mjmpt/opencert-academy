@@ -1,0 +1,16 @@
+id: itil-q-0002
+exam: itil5f
+lang: pl
+scenario: "Portal przychodni pozwala pacjentom rezerwować wizyty, ale w godzinach szczytu rezerwacja nadal się nie udaje, ponieważ działający w tle mechanizm weryfikacji tożsamości przekracza limit czasu. Raport obwinia zespół portalu o niską utility."
+question: "Dlaczego ta diagnoza jest błędna?"
+options:
+  - { id: a, text: "Utility określa, co usługa umożliwia konsumentowi, więc zależny mechanizm, który blokuje rezerwację, obniża utility całej oferty usługowej" }
+  - { id: b, text: "Utility dotyczy wyłącznie wyglądu, więc weryfikacja tożsamości nie ma znaczenia" }
+  - { id: c, text: "Utility oznacza czas działania, więc za awarię odpowiada zespół portalu" }
+  - { id: d, text: "Awarie warranty nigdy nie wpływają na utility" }
+explanation:
+  correct: "Utility dotyczy przydatności do osiągnięcia rezultatu konsumenta. Mechanizm pomocniczy, który blokuje osiągnięcie tego rezultatu, obniża utility, nawet jeśli ekrany portalu wyglądają poprawnie."
+  wrong:
+    b: "Utility oznacza praktyczną przydatność, a nie wygląd. Zablokowana weryfikacja bezpośrednio ogranicza to, co mogą zrobić konsumenci."
+    c: "Czas działania należy do warranty. Utility dotyczy tego, czy konsument może osiągnąć rezultat."
+    d: "Niewystarczające zapewnienie (warranty) ogranicza rzeczywistą utility, ponieważ rezultatu nie można osiągać niezawodnie."

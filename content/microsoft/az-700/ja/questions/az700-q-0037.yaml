@@ -1,0 +1,21 @@
+id: az700-q-0037
+exam: az-700
+lang: ja
+scenario: ある小売サイトでは、ストアフロントに 1 つのホスト名を使用し、`/orders/` 配下の要求には別のバックエンド プールを使用しています。両方のサービスが同じ Application
+  Gateway フロントエンドを使用します。
+question: 要件を満たすルーティング構成はどれですか。
+options:
+- id: a
+  text: 一致するパス マップとバックエンド プールを使用したパスベースのルール
+- id: b
+  text: クエリ文字列によってプールを選択する基本ルール
+- id: c
+  text: 2 つの URL パスに対する Traffic Manager の Weighted プロファイル
+- id: d
+  text: orders バックエンド用のインバウンド NAT 規則
+explanation:
+  correct: パスベースの Application Gateway ルールを使用すると、リスナー経由で URL パスごとに異なるバックエンド プールへ転送できます。
+  wrong:
+    b: 基本ルールはリスナーの要求を 1 つのバックエンド動作に転送します。また、Application Gateway のパス マップはクエリ文字列ではなくパスに一致します。
+    c: Traffic Manager は DNS エンドポイントの応答を返すものであり、HTTP URL パスに基づいてバックエンドを選択することはできません。
+    d: インバウンド NAT はフロントエンド ポートを特定のインスタンスにマッピングします。プール間で HTTP パスをルーティングするものではありません。

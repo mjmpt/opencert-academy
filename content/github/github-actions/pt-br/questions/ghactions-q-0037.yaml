@@ -1,0 +1,25 @@
+id: ghactions-q-0037
+exam: github-actions
+lang: pt-br
+scenario: Um workflow do repositório declara push apenas para tags que correspondam a v*. A página da execução mostra o evento
+  push e a referência refs/tags/v3.1.0.
+question: Qual detalhe da configuração explica melhor por que essa execução estava qualificada para começar?
+options:
+- id: a
+  text: O push atualizou uma tag que corresponde ao filtro v* do workflow.
+- id: b
+  text: A página da execução inferiu uma solicitação de pull a partir da mensagem do commit.
+- id: c
+  text: Todo evento push inicia um workflow, independentemente dos filtros.
+- id: d
+  text: Uma condição de job converteu uma atualização de branch em um evento de tag.
+explanation:
+  correct: O evento registrado é um push e a referência é uma tag de versão que corresponde a v*. O filtro explica por que
+    a execução estava qualificada.
+  wrong:
+    b: Uma mensagem de commit não altera o tipo de evento mostrado na execução nem o transforma em um evento de solicitação
+      de pull.
+    c: O filtro de tags do workflow restringe as referências de push que correspondem a ele, então um push comum de branch
+      não corresponderia a essa declaração.
+    d: Uma condição de job controla a execução do job depois que uma execução de workflow começa. Ela não converte o evento
+      ou a referência que a acionou.

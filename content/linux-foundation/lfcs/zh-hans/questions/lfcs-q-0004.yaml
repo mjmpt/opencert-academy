@@ -1,0 +1,20 @@
+id: lfcs-q-0004
+exam: lfcs
+lang: zh-hans
+scenario: 系统报告数据库服务失败，值班管理员需要简要查看该服务最近的状态及相关诊断消息。
+question: 首先使用哪条命令检查该单元及其近期状态详情最合适？
+options:
+- id: a
+  text: ps -ef，因为它会报告单元结果和日志消息。
+- id: b
+  text: systemctl status database.service，因为它会汇总该单元及其近期详情。
+- id: c
+  text: systemctl enable database.service，因为启用服务会显示其当前故障原因。
+- id: d
+  text: killall database，因为停止进程会显示单元状态。
+explanation:
+  correct: systemctl status 用于检查单元，并显示其当前状态及有用的近期诊断信息。
+  wrong:
+    a: ps 可以显示进程，但不会报告 systemd 的单元结果，也不提供该单元的日志上下文。
+    c: enable 用于配置单元是否通过启动关系在开机时启动；它不是诊断检查命令。
+    d: killall 会更改进程状态，可能会破坏证据，却无法指出记录的服务故障。

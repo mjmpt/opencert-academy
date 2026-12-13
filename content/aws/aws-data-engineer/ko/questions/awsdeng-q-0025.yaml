@@ -1,0 +1,20 @@
+id: awsdeng-q-0025
+exam: aws-data-engineer
+lang: ko
+scenario: 보고서는 요청마다 고객, 인보이스, 제품 레코드를 조인하고 수개월에 걸친 기록을 필터링합니다. 제품 관리자가 DynamoDB 사용을 제안합니다.
+question: 이 불일치를 가장 잘 짚는 답변은 무엇입니까?
+options:
+- id: a
+  text: 워크로드와 데이터 모델을 재검토하고 조인과 광범위한 쿼리를 지원하는 분석 또는 관계형 설계를 사용합니다.
+- id: b
+  text: DynamoDB 용량을 늘립니다. 처리량이 많아지면 관계형 JOIN 지원이 추가되기 때문입니다.
+- id: c
+  text: Glue 크롤러를 생성합니다. DynamoDB 테이블에 JOIN 작업이 추가되기 때문입니다.
+- id: d
+  text: 객체가 자동으로 조인되도록 보고서를 S3 Intelligent-Tiering으로 옮깁니다.
+explanation:
+  correct: DynamoDB는 키 중심의 운영 액세스에 최적화되어 있으며 관계형 JOIN을 지원하지 않습니다. 광범위한 과거 데이터 보고에는 분석 또는 관계형 쿼리 설계가 적합합니다.
+  wrong:
+    b: 용량을 늘려도 지원되지 않는 관계형 연산자가 추가되지는 않습니다.
+    c: 크롤러는 메타데이터를 카탈로그에 등록하며 DynamoDB의 쿼리 기능을 변경하지 않습니다.
+    d: S3 스토리지 클래스는 객체 액세스 계층을 관리하며 관계형 쿼리 작업을 수행하지 않습니다.

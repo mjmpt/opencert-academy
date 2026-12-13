@@ -1,0 +1,45 @@
+id: kcsa-q-0123
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A design review finds that a deployment Pod reads a namespace Secret through its service account. Reviewers
+  need to determine whether the access path is actually allowed and what boundary or control permits it.
+question: What should the threat model record first to make this concern testable?
+options:
+- id: a
+  text: A compliance framework name without a control or evidence link.
+- id: b
+  text: An ATT&CK technique selected before checking cluster telemetry.
+- id: c
+  text: A STRIDE label alone, with no component or flow details.
+- id: d
+  text: The asset, identity, API data flow, relevant trust boundary, and authorization assumption.
+answer:
+- d
+explanation:
+  correct: A useful model identifies the protected Secret, the service account identity, the Pod to API path, the
+    relevant boundary, and the assumption to validate against authorization configuration.
+  wrong:
+    a: A framework label does not explain the suspected access or the verification needed.
+    b: ATT&CK can support behavior and detection mapping, but it does not replace modeling this system-specific
+      access path.
+    c: A category can prompt analysis, but alone it does not identify the path or establish that access exists.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/
+  title: Security (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Concepts for keeping your cloud-native workload secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

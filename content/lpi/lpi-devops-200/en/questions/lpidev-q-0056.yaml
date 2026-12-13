@@ -1,0 +1,44 @@
+id: lpidev-q-0056
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team updates the image in a Deployment manifest, applies it, and sees the new Pods remain unready. The
+  old replicas still serve requests, and the rollout has stopped progressing.
+question: What is the most useful next step before deciding whether to roll back?
+options:
+- id: a
+  text: Delete the Deployment so Kubernetes can recreate its history.
+- id: b
+  text: Increase the replica count until the new Pods become ready.
+- id: c
+  text: Delete the old ReplicaSet to force traffic to the new Pods.
+- id: d
+  text: Inspect Pod events, container logs, and readiness behavior for the new template.
+answer:
+- d
+explanation:
+  correct: Events, logs, and readiness conditions help locate scheduling, startup, configuration, or health-check
+    failures before a recovery decision.
+  wrong:
+    a: Deleting the Deployment removes the controller and does not diagnose the failing rollout.
+    b: Extra replicas do not repair an image, configuration, or readiness defect and may consume capacity.
+    c: Removing the prior ReplicaSet can reduce availability while leaving the new Pods unhealthy.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Use the status of the Deployment as an indicator that a rollout has stuck
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

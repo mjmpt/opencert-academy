@@ -1,0 +1,46 @@
+id: jsec-q-0087
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ssl-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An inbound policy references a server-protection profile, and the outside client completes TLS with the
+  SRX. The internal application then rejects the SRX's connection because its TLS settings differ.
+question: What should the administrator conclude about this test result?
+options:
+- id: a
+  text: The successful public handshake proves both proxy legs and the application path are healthy.
+- id: b
+  text: The SRX must send the external client's private key to the internal application.
+- id: c
+  text: The server-protection profile should be replaced by a client-protection profile for inbound traffic.
+- id: d
+  text: The client-facing TLS leg succeeded, but the separate SRX-to-server leg still needs troubleshooting.
+answer:
+- d
+explanation:
+  correct: SSL proxy terminates the client session and initiates a separate server-side session, so each leg can
+    succeed or fail independently.
+  wrong:
+    a: A successful handshake with the SRX only tests the client-facing leg; the application rejection shows the
+      second leg is not healthy.
+    b: Client private keys are not transferred by the proxy; this is also not a remedy for a server-side TLS negotiation
+      issue.
+    c: Server protection is the reverse-proxy mode for externally initiated sessions to a local service.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/application-identification/topics/topic-map/security-ssl-proxy.html
+  title: SSL Proxy
+  checked: '2026-12-13'
+  expect:
+  - SRX acts as the server from the client’s perspective and it acts as the client from the server’s perspective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

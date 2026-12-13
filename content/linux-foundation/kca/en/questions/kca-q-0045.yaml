@@ -1,0 +1,43 @@
+id: kca-q-0045
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A rule positively matches all Pods for a create request. Security review requires omitting Pods in one
+  dedicated namespace from this already selected set.
+question: Which configuration approach expresses this narrower target set?
+options:
+- id: a
+  text: Add an `exclude` condition for the dedicated namespace.
+- id: b
+  text: Add the dedicated namespace as another kind in the match block.
+- id: c
+  text: Replace the positive match with an `any` block containing only the namespace.
+- id: d
+  text: Add a resource selector for a label that is absent from every Pod.
+answer:
+- a
+explanation:
+  correct: An exclusion removes a subset from the positive match set, which directly expresses the stated carve-out.
+  wrong:
+    b: A namespace is not a Kubernetes resource kind, and this would not exclude the intended Pods.
+    c: That would remove the original positive Pod selection rather than narrowly carve out one namespace.
+    d: A selector on an absent label would likely exclude all Pods, not only those in the dedicated namespace.
+sources:
+- url: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/match-exclude/
+  title: Selecting Resources
+  checked: '2026-12-13'
+  expect:
+  - An exclude block must therefore be a subset of the match block
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

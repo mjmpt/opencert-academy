@@ -1,0 +1,25 @@
+id: dbde-q-0019
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: A equipe financeira precisa de um notebook para ler uma tabela PostgreSQL externa. Os revisores devem
+  controlar o acesso à credencial de banco de dados armazenada, e os notebooks não devem conter a URL ou a senha.
+question: Qual projeto atende melhor a esses requisitos?
+options:
+- id: a
+  text: Armazenar a senha em um widget de notebook e conceder acesso ao notebook aos analistas.
+- id: b
+  text: Criar uma conexão JDBC do Unity Catalog e conceder ao principal do trabalho permissão para usá-la.
+- id: c
+  text: Colocar a URL e a senha JDBC em uma configuração Spark de cluster compartilhada por todos os usuários.
+- id: d
+  text: Usar um DSN ODBC do Databricks no driver do notebook e confirmar suas credenciais no repositório.
+explanation:
+  correct: Uma conexão JDBC do Unity Catalog é um objeto protegível que contém detalhes de conexão e credenciais,
+    permitindo governar o acesso separadamente do código do notebook.
+  wrong:
+    a: Um widget ainda é uma entrada do notebook e pode expor uma credencial a usuários que podem executar ou inspecionar
+      o notebook.
+    c: Uma configuração de cluster compartilhada pode expor segredos a um público mais amplo e não oferece a governança
+      do objeto de conexão descrita aqui.
+    d: Um DSN ODBC é um padrão de configuração do cliente, não a conexão JDBC governada entre o notebook e a origem
+      solicitada.

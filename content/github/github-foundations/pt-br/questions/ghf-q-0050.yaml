@@ -1,0 +1,21 @@
+id: ghf-q-0050
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe quer que os testes de unidade sejam executados automaticamente sempre que uma solicitação de
+  pull tiver como destino sua ramificação principal.
+question: Qual componente do fluxo de trabalho especifica a atividade do repositório que inicia a execução?
+options:
+- id: a
+  text: Executor
+- id: b
+  text: Artefato
+- id: c
+  text: Etapa
+- id: d
+  text: Evento de gatilho
+explanation:
+  correct: Um evento de gatilho define a atividade que faz o fluxo de trabalho ser executado.
+  wrong:
+    a: Um executor fornece o ambiente de execução depois que uma execução é iniciada.
+    b: Um artefato é uma saída de um fluxo de trabalho, não seu evento inicial.
+    c: Uma etapa realiza o trabalho dentro de um job.

@@ -1,0 +1,45 @@
+id: awsdop-q-0056
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workload can tolerate recovery in tens of minutes. Its recovery Region should keep core data services
+  synchronized, while application capacity can be provisioned during an incident.
+question: Which disaster recovery pattern matches the described prepared state?
+options:
+- id: a
+  text: Backup and restore
+- id: b
+  text: Warm standby
+- id: c
+  text: Pilot light
+- id: d
+  text: Multi-site active-active
+answer:
+- c
+explanation:
+  correct: Pilot light keeps core data services replicated in the recovery Region while application resources are
+    provisioned during recovery.
+  wrong:
+    a: Backup and restore typically requires restoring data and provisioning the recovery environment, rather than
+      keeping core data services synchronized.
+    b: Warm standby keeps a scaled-down but functional copy of the full workload ready, including application capacity.
+    d: Multi-site active-active runs the workload in multiple Regions and serves traffic from them concurrently.
+sources:
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-database-disaster-recovery/defining.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - Pilot light
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

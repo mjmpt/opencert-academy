@@ -1,0 +1,49 @@
+id: ica-q-0040
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations team registers a hostname for an external database provider with a ServiceEntry. The object
+  is accepted by the API, but calls from the meshed application fail with connection timeouts. Proxy configuration
+  lists the service and its DNS address.
+question: Which diagnostic conclusion is best supported by these observations?
+options:
+- id: a
+  text: The service is registered and resolved, so the team should test network reachability and the remote listener
+    separately.
+- id: b
+  text: The ServiceEntry must be replaced with a DestinationRule because registry entries cannot describe external
+    hosts.
+- id: c
+  text: The mesh has automatically created a Kubernetes pod for the external database.
+- id: d
+  text: The timeout proves that the mesh control plane rejected the ServiceEntry configuration.
+answer:
+- a
+explanation:
+  correct: The proxy's service and resolved address show that registration and name resolution occurred. A timeout
+    still requires checking the route, network path, firewall, and remote service listener.
+  wrong:
+    b: ServiceEntry is specifically used to add external services to Istio's registry. A DestinationRule may add
+      policies but does not replace service registration.
+    c: Registration describes traffic metadata; Istio does not provision a pod for an external database provider.
+    d: A rejected configuration would not be consistent with the proxy showing the registered service and resolved
+      address. The timeout alone does not identify a control-plane rejection.
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/service-entry/
+  title: Service Entry
+  checked: '2026-12-13'
+  expect:
+  - ServiceEntry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

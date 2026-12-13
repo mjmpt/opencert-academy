@@ -1,0 +1,46 @@
+id: cca-q-0008
+exam: cilium-cca
+objective_ids:
+- cilium-cca-architecture-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a reviewed migration, an administrator proposes changing a live cluster from cluster-scope IPAM
+  to a different allocation mode because one pool is nearly exhausted. The team has not checked whether a documented
+  migration path exists.
+question: What is the safest next action before changing the cluster configuration?
+options:
+- id: a
+  text: Change the mode on one node first, then let Kubernetes reconcile all existing endpoint addresses.
+- id: b
+  text: Disable policy enforcement so existing addresses can be reused during the change.
+- id: c
+  text: Stop the change, assess capacity separately, and follow a documented migration procedure for the specific
+    mode transition.
+- id: d
+  text: Restart the operator, since a restart converts existing allocations to any new mode automatically.
+answer:
+- c
+explanation:
+  correct: Cilium warns that changing IPAM mode on a live cluster can disrupt existing connectivity. The team should
+    use a documented migration procedure; the online migration path is mode-specific.
+  wrong:
+    a: A one-node trial does not make an unsupported live mode transition safe or guarantee address reconciliation.
+    b: Disabling policy does not solve allocation migration and can weaken workload isolation.
+    d: Restarting the operator does not automatically migrate existing endpoint allocations between modes.
+sources:
+- url: https://docs.cilium.io/en/stable/network/concepts/ipam/
+  title: IP Address Management (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - Don’t change the IPAM mode of an existing cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

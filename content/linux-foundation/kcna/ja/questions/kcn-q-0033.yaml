@@ -1,0 +1,20 @@
+id: kcn-q-0033
+exam: kcna
+lang: ja
+scenario: チームは、現在の Pod の送信をブロックせずに Restricted プロファイル違反を収集したいと考えています。どの名前空間モードを使うべきですか？
+question: Pod Security Admission のどのモードが、この段階的な導入目標に合いますか？
+options:
+- id: a
+  text: Restricted を enforce に設定する
+- id: b
+  text: Privileged を enforce に設定し、ほかのラベルを削除する
+- id: c
+  text: その名前空間の ClusterRoleBinding を作成する
+- id: d
+  text: 検出結果を評価する間、Restricted を audit または warn に設定する
+explanation:
+  correct: audit は違反を記録し、warn はリクエストを拒否せずに API クライアントへ違反を通知します。
+  wrong:
+    a: enforce は要件に適合しない Pod リクエストを拒否するため、示された目標と矛盾します。
+    b: このモードでは、設定された強制レベルのもとで Admission を許可的に保ちながら、可視性を得られます。
+    c: RBAC バインディングは API 権限を付与するもので、Pod Security Standard 違反を報告しません。

@@ -1,0 +1,43 @@
+id: otca-q-0043
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company added agents to several hundred application hosts. Each agent has a separately maintained configuration,
+  and upgrades are increasingly inconsistent.
+question: Which operational trade-off should the team recognize first?
+options:
+- id: a
+  text: Agents cannot forward data to a second Collector tier
+- id: b
+  text: A large fleet increases the work of configuration and lifecycle management
+- id: c
+  text: Agents eliminate the need to monitor Collector health
+- id: d
+  text: Agents require every application to implement a custom protocol
+answer:
+- b
+explanation:
+  correct: Many agent instances introduce fleet-wide configuration, upgrade, and health-management work.
+  wrong:
+    a: An agent can export telemetry onward, including to another Collector endpoint.
+    c: Running an agent does not remove the need to monitor its health and delivery.
+    d: The pattern commonly uses OpenTelemetry SDKs and OTLP rather than requiring a custom protocol.
+sources:
+- url: https://opentelemetry.io/docs/collector/deploy/agent/
+  title: Agent deployment pattern
+  checked: '2026-12-13'
+  expect:
+  - Limited scalability for teams and infrastructure resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

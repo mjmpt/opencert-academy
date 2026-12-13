@@ -1,0 +1,48 @@
+id: tfadv-q-0022
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team receives service names with inconsistent capitalization and whitespace. It uses normalized
+  names as keys in a Terraform object, so duplicate normalized names must stop the run instead of silently colliding.
+question: Which approach detects that conflict before constructing the keyed object?
+options:
+- id: a
+  text: Compare the length of the input list with the length of distinct normalized names.
+- id: b
+  text: Convert the names to a set and assume its iteration order identifies duplicates.
+- id: c
+  text: Merge the input records and let the later record replace the earlier one.
+- id: d
+  text: Apply sort to the raw names and compare only the first and last values.
+answer:
+- a
+explanation:
+  correct: Normalize each name in a for expression, then compare the list length with distinct output length. A
+    shorter distinct result proves a normalized duplicate exists.
+  wrong:
+    b: A set removes duplicates but does not preserve a useful order, and relying on its order does not provide
+      the explicit validation condition required here.
+    c: Merge is for maps or objects and later values win on duplicate keys, which would conceal the collision rather
+      than reject it.
+    d: Sorting does not normalize case or whitespace, and comparing only endpoints misses duplicates elsewhere in
+      the collection.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/functions
+  title: Terraform built-in functions reference
+  checked: '2026-12-13'
+  expect:
+  - transform and combine values
+  - distinct
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

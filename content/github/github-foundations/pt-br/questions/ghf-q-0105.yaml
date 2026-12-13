@@ -1,0 +1,21 @@
+id: ghf-q-0105
+exam: github-foundations
+lang: pt-br
+scenario: Várias equipes usam uma Action interna, mas ninguém sabe quem cuida dos problemas após uma alteração.
+question: O que o grupo responsável deve adicionar primeiro?
+options:
+- id: a
+  text: Uma cópia separada da Action para cada consumidor.
+- id: b
+  text: Acesso de escrita em toda a organização para agilizar as correções.
+- id: c
+  text: Um modelo de suporte e uma equipe de mantenedores claramente definida.
+- id: d
+  text: Uma configuração de visibilidade pública para aumentar o número de usuários.
+explanation:
+  correct: Uma equipe de mantenedores e um modelo de suporte definidos esclarecem quem é responsável por problemas
+    e solicitações dos usuários.
+  wrong:
+    a: Cópias separadas fragmentam o uso e deixam cada consumidor responsável pela própria versão.
+    b: O acesso de escrita em toda a organização aumenta o risco e não identifica quem é responsável pelo suporte.
+    d: A visibilidade pública expõe a Action a um público mais amplo, mas não define quem presta suporte.

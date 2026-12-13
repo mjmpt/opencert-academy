@@ -1,0 +1,23 @@
+id: dbde-q-0011
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um fluxo mensal controlado contém vários milhares de arquivos, e um arquivo precisa ser reprocessado após
+  uma correção na origem.
+question: Qual recurso permite executar um lote direcionado?
+options:
+- id: a
+  text: Execute um COPY INTO simultâneo para cada arquivo.
+- id: b
+  text: Altere o esquema do catálogo para forçar a descoberta.
+- id: c
+  text: Use FILES para selecionar o objeto de origem desejado.
+- id: d
+  text: Renomeie todos os arquivos anteriores para que o comando os carregue novamente.
+explanation:
+  correct: A cláusula FILES pode identificar um subconjunto para uma carga controlada. Comandos simultâneos para
+    um único arquivo não são recomendados como estratégia de desempenho, e renomear arquivos antigos pode duplicar
+    dados.
+  wrong:
+    a: Chamadas simultâneas de COPY INTO não são a forma recomendada de melhorar o desempenho.
+    b: Alterar um esquema de destino não seleciona arquivos de origem.
+    d: Renomear arquivos carregados anteriormente faz com que pareçam novos e pode duplicar suas linhas.

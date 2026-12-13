@@ -1,0 +1,43 @@
+id: gcd-q-0057
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A checkout dashboard needs one view of request latency, database connections, alert status, and related
+  log entries across several Google Cloud services.
+question: Which dashboard type best fits this cross-service investigation?
+options:
+- id: a
+  text: A Google Cloud managed dashboard for one service
+- id: b
+  text: A Metrics Explorer chart saved only in the browser
+- id: c
+  text: A custom Cloud Monitoring dashboard
+- id: d
+  text: A notification channel with several recipients
+answer:
+- c
+explanation:
+  correct: A custom dashboard can combine metrics, logs, alert information, and other data in one context.
+  wrong:
+    a: Managed dashboards focus on a single service and are not the team’s combined editable view.
+    b: Metrics Explorer is useful for exploration, but a saved custom dashboard is the shareable multi-signal view.
+    d: A notification channel routes messages; it does not visualize or correlate telemetry.
+sources:
+- url: https://docs.cloud.google.com/monitoring/dashboards
+  title: Dashboards
+  checked: '2026-12-13'
+  expect:
+  - custom dashboards let you view and analyze data from different sources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.6
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+sources:
+- url: https://docs.python.org/3/library/abc.html
+  title: abc, Abstract Base Classes (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - A helper class that has ABCMeta as its metaclass
+  - Register subclass as a “virtual subclass” of this ABC
+id: pcpp1-q-0018
+difficulty_target: hard
+scenario: An adapter subclasses `Store`, overrides an abstract `read` method, and calls `super().read(key)` to reuse
+  the base method body. The base method is marked abstract but contains an implementation.
+question: Which statement describes this design?
+answer:
+- d
+options:
+- id: a
+  text: The adapter remains abstract because an abstract method can never have a body.
+- id: b
+  text: The adapter is concrete only if `Store.register(Adapter)` is also called.
+- id: c
+  text: The adapter is concrete only if the base method returns an annotation-compatible value at class creation.
+- id: d
+  text: The override satisfies the abstract requirement and may call the base implementation through `super()`.
+explanation:
+  correct: Python allows an abstract method to contain reusable code. A concrete override fulfills the name requirement
+    and can call that implementation using normal `super()` lookup.
+  wrong:
+    a: An abstract method may have an implementation, and the override can make the subclass concrete.
+    b: Registration is for unrelated virtual subclasses and is unnecessary for normal inheritance.
+    c: Return annotations are not used by ABCMeta to enforce return values at class creation.

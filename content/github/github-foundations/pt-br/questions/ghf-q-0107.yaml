@@ -1,0 +1,23 @@
+id: ghf-q-0107
+exam: github-foundations
+lang: pt-br
+scenario: Um colaborador não pode gravar no repositório upstream e precisa propor uma correção a partir de um espaço
+  de trabalho separado.
+question: Qual caminho de colaboração é adequado?
+options:
+- id: a
+  text: Criar um tópico e anexar um patch à descrição dele.
+- id: b
+  text: Criar um fork e propor a alteração ao repositório upstream.
+- id: c
+  text: Criar uma branch no repositório upstream sem ter acesso.
+- id: d
+  text: Criar um modelo e pedir ao mantenedor que copie as alterações.
+explanation:
+  correct: Um fork oferece ao colaborador um espaço de trabalho separado, onde ele pode fazer commits das alterações
+    e propô-las ao repositório upstream por meio de um pull request.
+  wrong:
+    a: Tópicos categorizam repositórios e não podem conter nem propor alterações de código.
+    c: Criar uma branch no repositório upstream exige permissão de gravação, que o colaborador não tem.
+    d: Um modelo serve para gerar repositórios a partir de conteúdo inicial, não para enviar uma alteração a um
+      projeto upstream.

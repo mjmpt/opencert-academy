@@ -1,0 +1,46 @@
+id: cnpe-q-0036
+exam: cnpe
+objective_ids:
+- cnpe-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service's median latency is unchanged after right-sizing, but its 99th percentile latency breaches the
+  service objective during evening load.
+question: Which review best determines whether the capacity change reduced platform efficiency for users?
+options:
+- id: a
+  text: Compare monthly node cost alone because it captures the effect of right-sizing.
+- id: b
+  text: Compare the median CPU reading from one quiet hour before and after the change.
+- id: c
+  text: Count all namespaces' pod restarts since the cluster was created.
+- id: d
+  text: Compare peak-period latency percentiles, errors, resource use, and workload output against the baseline.
+answer:
+- d
+explanation:
+  correct: A comparable peak window and paired service and resource signals show whether lower allocation preserved
+    user-facing performance and useful output.
+  wrong:
+    a: Cost alone cannot show whether the service objective was breached or workload output declined.
+    b: A quiet-hour median excludes the peak that exposes the tail-latency regression and does not represent the
+      baseline workload.
+    c: A lifetime cluster-wide restart total lacks a comparable time window and does not isolate this service or
+      change.
+sources:
+- url: https://sre.google/workbook/monitoring/
+  title: Google SRE Workbook, Monitoring
+  checked: '2026-12-13'
+  expect:
+  - percentiles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

@@ -1,0 +1,16 @@
+id: pmp-q-0101
+exam: pmp
+lang: pl
+scenario: "Rzadki zasób, recenzent ds. bezpieczeństwa, jest potrzebny pięciu projektom w tym samym dwutygodniowym okresie. Żaden z nich nie może przesunąć terminów zgodności."
+question: "Które działanie dotyczące zarządzania zasobami jest najlepsze?"
+options:
+  - { id: a, text: "Jawnie zoptymalizować dostępność: ustalić priorytety według krytyczności terminów, uporządkować przeglądy i zwiększyć przepustowość lub rozdzielić zakres, jeśli terminów nie można przesunąć" }
+  - { id: b, text: "Polecić wszystkim pięciu projektom przeprowadzenie samooceny" }
+  - { id: c, text: "Przekazać wszystkie pięć spraw sponsorowi do głosowania" }
+  - { id: d, text: "Przyjąć kolejność zgłoszeń według czasu otrzymania wiadomości e-mail" }
+explanation:
+  correct: "Optymalizacja ograniczonej dostępności wymaga jawnego ustalenia priorytetów i kolejności, a także dostosowania przepustowości lub zakresu tam, gdzie ograniczeń czasowych nie da się zmienić."
+  wrong:
+    b: "Samoocena narusza cel niezależnego zapewnienia jakości."
+    c: "Głosowanie sponsora nie zwiększy liczby godzin pracy recenzenta."
+    d: "Kolejność wiadomości e-mail oznacza przypadkowy przydział."

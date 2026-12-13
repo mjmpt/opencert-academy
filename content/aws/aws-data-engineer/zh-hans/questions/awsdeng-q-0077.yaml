@@ -1,0 +1,20 @@
+id: awsdeng-q-0077
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 公司必须检测备份资源是否配置为将受监管数据复制到不允许的区域。合规团队还需要配置更改记录。
+question: 哪项服务最适合直接根据此要求评估资源配置？
+options:
+- id: a
+  text: Amazon Macie
+- id: b
+  text: AWS CloudTrail Lake
+- id: c
+  text: Amazon Athena
+- id: d
+  text: AWS Config
+explanation:
+  correct: AWS Config 会记录资源配置历史，并可通过规则评估资源是否合规。
+  wrong:
+    a: Macie 侧重于 S3 安全状况和敏感数据发现，而非对备份资源进行通用配置评估。
+    b: CloudTrail Lake 可查询已记录的账户活动，但其本身不会根据合规规则评估资源配置。
+    c: Athena 可查询受支持数据源中的数据，但不提供 AWS 资源配置评估功能。

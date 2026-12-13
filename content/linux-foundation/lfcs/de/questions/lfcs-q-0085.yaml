@@ -1,0 +1,21 @@
+id: lfcs-q-0085
+exam: lfcs
+lang: de
+scenario: Ein Bereitstellungsticket nennt `reports.example.org`, aber die Betreiber vermuten, dass das erneuerte
+  Zertifikat nur für einen anderen virtuellen Host ausgestellt wurde.
+question: Welcher OpenSSL-Befehl prüft direkt, ob das Zertifikat zum Hostnamen im Ticket passt?
+options:
+- id: a
+  text: '`openssl x509 -in report.pem -noout -issuer`'
+- id: b
+  text: '`openssl x509 -in report.pem -noout -checkend 86400`'
+- id: c
+  text: '`openssl verify -CAfile roots.pem report.pem`'
+- id: d
+  text: '`openssl x509 -in report.pem -noout -checkhost reports.example.org`'
+explanation:
+  correct: Die Option `-checkhost` prüft das Zertifikat anhand des angeforderten DNS-Hostnamens.
+  wrong:
+    a: Das Ausstellerfeld identifiziert die Zertifizierungsstelle, die das Zertifikat signiert hat, nicht den Dienstnamen.
+    b: '`-checkend` prüft ein Ablaufzeitfenster und sagt nichts über den Identitätsnamen aus.'
+    c: Die Kettenprüfung mit einer CA-Datei fordert für sich genommen diesen Hostnamenvergleich nicht an.

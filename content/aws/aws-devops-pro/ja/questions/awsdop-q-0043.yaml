@@ -1,0 +1,20 @@
+id: awsdop-q-0043
+exam: aws-devops-pro
+lang: ja
+scenario: API が、有効化された 2 つの Availability Zone にある EC2 ターゲットで実行され、Application Load Balancer の背後に配置されています。
+question: ターゲットグループのヘルスチェックに合格したターゲットに対して、ロードバランサーは何をしますか？
+options:
+- id: a
+  text: アプリケーションデータベースを別のリージョンに複製する
+- id: b
+  text: RDS のスタンバイを自動的にリーダーに昇格させる
+- id: c
+  text: すべてのゾーンにピーク需要をまかなうのに十分な容量があることを保証する
+- id: d
+  text: 正常な登録済みターゲットにリクエストをルーティングする
+explanation:
+  correct: ALB は、有効化された Availability Zone 内の正常な登録済みターゲットにリクエストをルーティングします。
+  wrong:
+    a: ALB はデータベースのデータを複製しません。
+    b: RDS のデプロイ動作は、ターゲットグループのルーティングとは別のものです。
+    c: 容量計画は引き続き運用担当者の責任です。

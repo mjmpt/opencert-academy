@@ -1,0 +1,48 @@
+id: awsscs-q-0067
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company that manages its multi-account environment with AWS Control Tower
+  needs a new production account with the landing zone's configured controls and enrollment.
+question: What is the recommended way to create the account?
+options:
+- id: a
+  text: Use Account Factory in Control Tower or its supported APIs.
+- id: b
+  text: Create it directly with Organizations and assume it enrolls automatically.
+- id: c
+  text: Create it as an IAM user inside the management account.
+- id: d
+  text: Add a new OU and treat it as an AWS account.
+answer:
+- a
+explanation:
+  correct: AWS recommends Account Factory or Control Tower APIs for member accounts
+    in a Control Tower-managed organization so provisioning follows that governance
+    workflow.
+  wrong:
+    b: A directly created Organizations account is not automatically enrolled with
+      Control Tower.
+    c: An IAM user is an identity within an account, not a separate AWS account for
+      workload isolation.
+    d: An OU groups accounts for policy organization; it does not contain AWS resources
+      as an account does.
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html
+  title: Creating a member account in an organization with AWS Organizations (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Account Factory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

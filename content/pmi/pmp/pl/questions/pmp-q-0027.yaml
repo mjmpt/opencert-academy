@@ -1,0 +1,16 @@
+id: pmp-q-0027
+exam: pmp
+lang: pl
+scenario: "Jakość wydań poprawia się, gdy kierownik zaczyna osobiście rozwiązywać każdy problem techniczny. Zespół traci jednak zdolność samodzielnego rozwiązywania problemów, a nieobecność kierownika wstrzymuje pracę."
+question: "Który czynnik wspierający został pominięty?"
+options:
+  - { id: a, text: "Wspieranie różnorodnych perspektyw" }
+  - { id: b, text: "Przyznanie zespołowi uprawnień do rozwiązywania problemów w jasno określonych granicach" }
+  - { id: c, text: "Reprezentowanie głosu zespołu" }
+  - { id: d, text: "Ustalenie oczekiwań na poziomie zespołu" }
+explanation:
+  correct: "Osobiste ratowanie sytuacji osłabia uprawnienia zespołu. Zespół powinien samodzielnie rozwiązywać problemy w uzgodnionych granicach, a kierownik powinien go wspierać zamiast go zastępować."
+  wrong:
+    a: "Różne perspektywy były obecne. Zachowanie polegające na ratowaniu sytuacji pomijało je."
+    c: "Reprezentowanie głosu zespołu dotyczy komunikacji z przełożonymi. Problemem jest tu wewnętrzna zależność."
+    d: "Oczekiwania zostały ustalone. Pominiętym działaniem było przyznanie zespołowi uprawnień do realizacji zadań."

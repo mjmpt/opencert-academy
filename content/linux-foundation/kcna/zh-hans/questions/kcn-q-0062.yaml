@@ -1,0 +1,21 @@
+id: kcn-q-0062
+exam: kcna
+lang: zh-hans
+scenario: 流式 API 的 CPU 短暂升高时总会触发告警，即使播放延迟和错误率仍然正常。最佳调整是什么？
+question: 团队应如何减少无害 CPU 峰值引起的页面告警？
+options:
+- id: a
+  text: Use a user-facing symptom such as sustained latency or failure against a defined
+    service target for paging, and retain CPU as supporting evidence.
+- id: b
+  text: Page more often so operators can observe every CPU fluctuation.
+- id: c
+  text: Remove all service metrics and alert only when a Pod is deleted.
+- id: d
+  text: Set the CPU alert threshold to zero so it cannot miss saturation.
+explanation:
+  correct: 基于症状的告警将页面告警与用户影响关联起来。资源指标可以帮助解释这种影响，同时避免因无害波动产生噪声。
+  wrong:
+    b: 即使客户没有感受到服务影响，对每次短暂的 CPU 升高都触发页面告警也会增加噪声。
+    c: 即使 Pod 仍然存在，删除 Pod 也无法反映延迟或请求失败。
+    d: CPU 阈值设为零会导致持续告警，而不是反映有意义的饱和状态。

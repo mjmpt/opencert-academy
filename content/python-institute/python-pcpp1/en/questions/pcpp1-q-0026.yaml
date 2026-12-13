@@ -1,0 +1,46 @@
+id: pcpp1-q-0026
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.9
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A scheduled reconciliation job catches an exception and must send the traceback to an existing text-based
+  incident collector. The collector accepts a string, and the handler is still active.
+question: Which call returns formatted traceback text for this active exception?
+options:
+- id: a
+  text: traceback.print_exc()
+- id: b
+  text: traceback.format_exc()
+- id: c
+  text: sys.exc_info()
+- id: d
+  text: str.__traceback__()
+answer:
+- b
+explanation:
+  correct: traceback.format_exc() returns the formatted traceback as text while handling the exception, which fits
+    a collector that accepts a string.
+  wrong:
+    a: print_exc() prints traceback information to a stream. It does not return the formatted report string the
+      collector requires.
+    c: sys.exc_info() returns the exception type, value, and traceback object, not formatted traceback text.
+    d: __traceback__ is associated with an exception instance, not a formatting method on str.
+sources:
+- url: https://docs.python.org/3/library/traceback.html
+  title: traceback, Python Library Reference
+  checked: '2026-12-13'
+  expect:
+  - format_exception
+  - Print exception information and stack trace entries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

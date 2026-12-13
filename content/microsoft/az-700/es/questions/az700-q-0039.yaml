@@ -1,0 +1,24 @@
+id: az700-q-0039
+exam: az-700
+lang: es
+scenario: Una empresa aloja varios sitios HTTPS en un frontend de Application Gateway. Cada sitio tiene
+  un nombre de host y un certificado distintos, y `/api/*` de uno de los sitios debe llegar a un grupo
+  independiente.
+question: ¿Qué dos decisiones de configuración admiten este diseño? Seleccione dos.
+options:
+- id: a
+  text: Usar un único agente de escucha básico y suponer que selecciona el certificado específico del
+    nombre de host.
+- id: b
+  text: Usar agentes de escucha basados en host con certificados que cubran sus nombres correspondientes.
+- id: c
+  text: Usar una regla basada en rutas para `/api/*` en el agente de escucha pertinente.
+- id: d
+  text: Usar una regla de Load Balancer para inspeccionar la ruta URL HTTPS.
+explanation:
+  correct: Los agentes de escucha basados en host distinguen los nombres de sitio y asocian los certificados
+    adecuados; un mapa de rutas puede dirigir `/api/*` a su propio backend.
+  wrong:
+    a: Un agente de escucha básico no proporciona la selección de sitio por host ni la asignación de certificados
+      requeridas.
+    d: Azure Load Balancer opera en la capa 4 y no inspecciona las rutas URL HTTPS.

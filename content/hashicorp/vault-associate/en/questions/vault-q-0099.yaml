@@ -1,0 +1,50 @@
+id: vault-q-0099
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-7c
+type: single
+difficulty_target: hard
+sources:
+- url: https://developer.hashicorp.com/vault/docs/configuration/storage/raft
+  title: Integrated storage configuration parameters
+  checked: '2026-12-13'
+  expect:
+  - VAULT_RAFT_PATH
+- url: https://developer.hashicorp.com/vault/docs/configuration/storage
+  title: Storage | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - The storage stanza configures the storage backend, which represents the location for the durable storage of
+    Vault's information.
+origin: ai-draft
+lang: en
+scenario: A Vault service reads a Raft path from its config file, but starts with another path after a deployment
+  change.
+question: Which documented cause should the administrator check first?
+options:
+- id: a
+  text: VAULT_ADDR rewrote the server’s storage directory.
+- id: b
+  text: The operator’s interactive shell history changed the Raft node ID.
+- id: c
+  text: A stale CLI command flag changed server storage settings.
+- id: d
+  text: The service process inherited VAULT_RAFT_PATH, which overrides the file value.
+answer:
+- d
+explanation:
+  correct: The Raft documentation identifies VAULT_RAFT_PATH as an environment override, and matching environment
+    settings take precedence over file values.
+  wrong:
+    a: VAULT_ADDR selects a client API endpoint; it does not set a server data path.
+    b: Shell history does not set the environment inherited by the Vault server service.
+    c: A client CLI flag does not change the server process storage configuration.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

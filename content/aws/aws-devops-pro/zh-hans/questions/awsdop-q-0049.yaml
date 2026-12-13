@@ -1,0 +1,20 @@
+id: awsdop-q-0049
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某零售 API 通过 EC2 Auto Scaling 进行扩缩。活动期间，平均 CPU 使用率持续偏低，但每个运行状况良好的目标收到的请求量是正常水平的两倍，且延迟上升。
+question: 团队应为应用程序层设置哪项扩缩指标？
+options:
+- id: a
+  text: Auto Scaling 组中的实例数
+- id: b
+  text: Auto Scaling 组的平均 CPU 使用率
+- id: c
+  text: 负载均衡器收到的请求总数
+- id: d
+  text: 每个目标的 Application Load Balancer 请求数
+explanation:
+  correct: 每个目标的请求数反映了每个运行状况良好的目标所处理的负载，因此即使 CPU 使用率保持较低，扩缩也能在每个目标的流量上升时作出响应。
+  wrong:
+    a: 实例数表示容量，而不是可用于触发适当扩缩的需求指标。
+    b: 即使延迟上升而使用率仍然偏低，CPU 指标也可能无法发现由请求驱动的瓶颈。
+    c: 负载均衡器的请求总数没有考虑分担流量的目标数量。

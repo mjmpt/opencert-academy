@@ -1,0 +1,46 @@
+id: awsdop-q-0072
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A central monitoring account must view metrics and logs from linked workload accounts to troubleshoot
+  a cross-account application.
+question: Which CloudWatch capability addresses this need?
+options:
+- id: a
+  text: CloudWatch metric filters
+- id: b
+  text: CloudWatch Logs retention policies
+- id: c
+  text: CloudWatch cross-account observability
+- id: d
+  text: CloudTrail event history
+answer:
+- c
+explanation:
+  correct: Cross-account observability lets a central monitoring account view metrics, logs, and traces from linked
+    source accounts. Metric filters derive metrics from logs, retention controls data lifetime, and event history
+    is an API audit view.
+  wrong:
+    a: Metric filters derive metrics from matching log events, but do not establish cross-account visibility on
+      their own.
+    b: Retention policies set log lifetime and do not link workload accounts to a monitoring account.
+    d: CloudTrail event history is an API audit source, not a combined cross-account CloudWatch view.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - central monitoring account to monitor and troubleshoot applications that span multiple accounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

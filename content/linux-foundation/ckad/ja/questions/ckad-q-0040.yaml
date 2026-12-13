@@ -1,0 +1,20 @@
+id: ckad-q-0040
+exam: ckad
+lang: ja
+scenario: マニフェストでカスタム kind `InvoicePlan` を参照していますが、API サーバーはスキーマ検証の前にこれを拒否します。
+question: API ディスカバリーで公開されているリソース種別を出力するコマンドを使って、`kubectl ____` を完成させてください。
+options:
+- id: a
+  text: api-resources
+- id: b
+  text: api-versions
+- id: c
+  text: api-objects
+- id: d
+  text: resources
+explanation:
+  correct: '`api-resources` は、API サーバーで利用可能なリソース種別を一覧表示します。'
+  wrong:
+    b: '`api-versions` は提供されている API グループとバージョンの文字列を一覧表示します。リソース種別ではありません。'
+    c: '`api-objects` は kubectl のサブコマンドではありません。'
+    d: '`resources` 単独では API ディスカバリーのサブコマンドになりません。'

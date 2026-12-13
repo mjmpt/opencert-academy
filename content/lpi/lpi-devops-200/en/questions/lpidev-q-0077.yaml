@@ -1,0 +1,45 @@
+id: lpidev-q-0077
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service exposes its current in-memory queue depth as a gauge. During normal operation the value rises
+  when work arrives and falls when workers complete jobs.
+question: How should an operator interpret this metric when building a current queue panel?
+options:
+- id: a
+  text: As a label value that cannot be queried numerically.
+- id: b
+  text: As a cumulative counter that must be reset at each scrape.
+- id: c
+  text: As a histogram that requires bucket quantiles.
+- id: d
+  text: As a current gauge value that may increase or decrease.
+answer:
+- d
+explanation:
+  correct: Queue depth is a current quantity that can move in both directions, which is the defining use of a gauge.
+  wrong:
+    a: A numeric sample is a metric value, while labels describe dimensions used to identify series.
+    b: A counter accumulates events and normally does not decrease except on process reset; current queue depth
+      is not cumulative.
+    c: A histogram records observations in buckets; the described metric is one current queue quantity.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/basics/
+  title: Querying basics (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - float sample
+  - rate function to gauge floats
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

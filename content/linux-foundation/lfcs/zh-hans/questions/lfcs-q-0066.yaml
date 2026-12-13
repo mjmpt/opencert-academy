@@ -1,0 +1,20 @@
+id: lfcs-q-0066
+exam: lfcs
+lang: zh-hans
+scenario: 团队添加了一个 NFS 自动挂载单元，并希望它等待网络就绪。他们提议在 .automount 单元上设置 After=network-online.target。
+question: 哪种配置决策最稳妥？
+options:
+- id: a
+  text: 在 .automount 上保留此排序，因为它负责执行网络挂载本身。
+- id: b
+  text: 在 .automount 上设置 User=nfs，以便远程服务器能够建立就绪状态。
+- id: c
+  text: 将特定于网络的挂载排序放在配对的 mount 单元上，并避免在 .automount 上设置此排序。
+- id: d
+  text: 在第一个自动挂载单元下再嵌套一个，以隔离网络排序。
+explanation:
+  correct: mount 单元处理文件系统操作，systemd 会在那里提供网络依赖项；systemd 警告说，将自动挂载单元排序在 network-online 之后可能会造成循环依赖。
+  wrong:
+    a: automount 单元负责监控路径访问；它不会执行文件系统挂载，而且提议的排序可能形成循环依赖。
+    b: User= 不是有用的挂载单元设置，将其分配给 automount 单元也无法表达网络就绪状态。
+    d: 不建议嵌套自动挂载单元，因为建立内层挂载点会固定外层挂载，从而违背其用途。

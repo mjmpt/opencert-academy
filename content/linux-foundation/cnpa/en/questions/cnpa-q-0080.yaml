@@ -1,0 +1,44 @@
+id: cnpa-q-0080
+exam: cnpa
+objective_ids:
+- cnpa-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A custom resource update requests a database version change. The Operator reports that a prerequisite
+  backup is incomplete and has not changed the workload yet.
+question: What is the safest next action for the platform administrator?
+options:
+- id: a
+  text: Remove the finalizer and force-delete the custom resource
+- id: b
+  text: Review the Operator's status and documented upgrade procedure, then resolve the backup prerequisite
+- id: c
+  text: Edit child StatefulSet fields directly to bypass the Operator
+- id: d
+  text: Scale the controller to zero so it cannot report further conditions
+answer:
+- b
+explanation:
+  correct: The controller's status indicates a service-specific prerequisite; follow its documented upgrade and
+    recovery procedure before proceeding.
+  wrong:
+    a: Finalizers govern deletion and force deletion can leave external or child state inconsistent.
+    c: Direct edits to controller-owned resources can be overwritten and bypass the safe upgrade sequence.
+    d: Stopping the controller does not satisfy the backup requirement and removes reconciliation.
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+  title: Operator pattern
+  checked: '2026-12-13'
+  expect:
+  - automate a task beyond what Kubernetes itself provides
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

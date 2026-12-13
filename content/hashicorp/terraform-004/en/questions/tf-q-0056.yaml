@@ -1,0 +1,42 @@
+id: tf-q-0056
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A configuration must create resources only for service records whose `enabled` field is true.
+question: Which construct filters the input collection before producing a transformed map?
+options:
+- id: a
+  text: A type constraint converting booleans to strings
+- id: b
+  text: A `depends_on` list referencing each record
+- id: c
+  text: An output block with a sensitive flag
+- id: d
+  text: A `for` expression with an `if` clause
+answer:
+- d
+explanation:
+  correct: A for expression can transform a collection and filter elements with an if clause.
+  wrong:
+    a: String conversion does not express a selection rule.
+    b: depends_on controls graph ordering and is not a collection filter.
+    c: Outputs publish values and do not filter input for resource creation.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/expressions/for
+  title: For Expressions
+  checked: '2026-12-12'
+  expect:
+  - For Expressions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

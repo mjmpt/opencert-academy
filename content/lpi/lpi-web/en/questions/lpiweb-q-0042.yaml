@@ -1,0 +1,45 @@
+id: lpiweb-q-0042
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A support engineer has fixed a syntax error in a browser script and wants to confirm that the page now
+  executes the intended check. The engineer needs temporary diagnostic output visible during a reload.
+question: Which action provides that output in the browser's developer tools console?
+options:
+- id: a
+  text: Add console.log("script loaded") to the JavaScript and reload the page.
+- id: b
+  text: Add a CSS comment containing the message and reload the page.
+- id: c
+  text: Rename the script file and assume the browser will display its source.
+- id: d
+  text: Add the message as a document title and inspect the Network panel.
+answer:
+- a
+explanation:
+  correct: '`console.log()` writes a diagnostic message to the browser console when execution reaches that statement.'
+  wrong:
+    b: CSS comments are ignored by JavaScript execution and do not write messages to the console.
+    c: Renaming a file does not create console output and may cause the script request to fail.
+    d: A document title is page metadata, and the Network panel reports resource activity rather than JavaScript
+      log messages.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/API/console
+  title: console (MDN)
+  checked: '2026-12-13'
+  expect:
+  - debugging console
+  - console.log
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

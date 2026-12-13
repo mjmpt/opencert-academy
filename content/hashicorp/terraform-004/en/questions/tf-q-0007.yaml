@@ -1,0 +1,49 @@
+id: tf-q-0007
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-1c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A configuration manages a cloud network and a SaaS identity group.
+question: What role lets Terraform communicate with each service API?
+options:
+- id: a
+  text: A module source that replaces provider authentication and schemas.
+- id: b
+  text: A Terraform Core resource that embeds both service APIs.
+- id: c
+  text: A single state file that authenticates to both APIs automatically.
+- id: d
+  text: A provider plugin for each service, configured with its supported settings.
+answer:
+- d
+explanation:
+  correct: Providers implement service-specific schemas and API operations. Core coordinates execution, state does
+    not authenticate, and modules compose configuration but still need providers.
+  wrong:
+    a: A module groups configuration, but its resources still require provider plugins and configured credentials.
+    b: Terraform Core coordinates the workflow; service-specific schemas and API calls are implemented by provider
+      plugins.
+    c: State maps resource instances to remote objects. It does not authenticate to service APIs.
+sources:
+- url: https://developer.hashicorp.com/terraform/intro
+  title: Terraform Overview (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - terraform is an infrastructure as code tool
+- url: https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004
+  title: Terraform Associate review (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - terraform associate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: az700-q-0024
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After a change adds a private application subnet to the approved P2S routes, an employee can still connect
+  to the VPN but cannot reach that subnet. Their imported client package predates the change, while a newly generated
+  package includes the updated configuration.
+question: What is the best next step for the endpoint team?
+options:
+- id: a
+  text: Increase the P2S address pool size while leaving the imported profile unchanged
+- id: b
+  text: Replace the VPN gateway with an NSG so the client learns the new route
+- id: c
+  text: Change the user's authentication from certificate to RADIUS to refresh routes
+- id: d
+  text: Distribute and import the current VPN client profile, then verify the route on the device
+answer:
+- d
+explanation:
+  correct: The current profile contains the updated client configuration. Importing it and checking the resulting
+    device route tests whether the stale package caused the reachability failure.
+  wrong:
+    a: Increasing the address pool changes available client addresses, not the routes contained in the old package.
+    b: An NSG filters traffic and does not replace a VPN gateway or distribute client route configuration.
+    c: Changing authentication does not update a stale client profile or install the missing route.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About Point-to-Site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - proper settings available in the VPN client profile configuration files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

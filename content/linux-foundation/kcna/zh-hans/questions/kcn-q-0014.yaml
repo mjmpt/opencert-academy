@@ -1,0 +1,20 @@
+id: kcn-q-0014
+exam: kcna
+lang: zh-hans
+scenario: 一个批处理 Pod 容忍了优惠节点上的污点，但最终被调度到了通用节点。
+question: 操作员应添加什么，才能要求 Pod 使用优惠节点池？
+options:
+- id: a
+  text: 一个指定节点池的就绪探针
+- id: b
+  text: 针对节点池标签的节点选择器或必需亲和性
+- id: c
+  text: 一个优先级更高的第二个容忍度
+- id: d
+  text: 适用于批处理工作负载的 PodDisruptionBudget
+explanation:
+  correct: 选择器或必需亲和性可将 Pod 定向到带有目标标签的节点。
+  wrong:
+    a: 就绪状态决定流量是否可以发送到 Pod，不控制节点放置。
+    c: 容忍度没有用于选择节点的优先级。
+    d: PodDisruptionBudget 控制自愿中断，不控制放置。

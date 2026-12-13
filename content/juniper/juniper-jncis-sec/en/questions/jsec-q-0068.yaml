@@ -1,0 +1,45 @@
+id: jsec-q-0068
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An SRX cluster repeatedly moves RG1 after a monitored uplink fails. The team needs evidence about monitored
+  interface state and the group's resulting health before proposing a change.
+question: Which command pair is most useful for this first check?
+options:
+- id: a
+  text: show chassis cluster status and show chassis cluster interfaces
+- id: b
+  text: show system users and show system uptime
+- id: c
+  text: show security policies and show configuration
+- id: d
+  text: show route summary and show version
+answer:
+- a
+explanation:
+  correct: Status shows redundancy-group role and failure information; the interface view reports cluster and monitored-interface
+    state.
+  wrong:
+    b: User sessions and uptime do not reveal which monitored interface caused the group transition.
+    c: Policies and configuration can be relevant later, but do not directly report live cluster interface health
+      and group status.
+    d: Routing and software version are useful context, but they omit the immediate monitor and role evidence requested.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/topic-map/security-chassis-cluster-interface-monitoring.html
+  title: Monitor Chassis Cluster Interfaces (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - show chassis cluster interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

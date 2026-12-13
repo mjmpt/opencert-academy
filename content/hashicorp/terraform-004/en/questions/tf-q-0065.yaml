@@ -1,0 +1,45 @@
+id: tf-q-0065
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4h
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reviewer sees a password redacted in terraform plan output and asks whether
+  the saved binary plan can be emailed to a broad distribution list.
+question: What is the safest conclusion?
+options:
+- id: a
+  text: Redaction proves the value is absent from the saved plan
+- id: b
+  text: The plan should still be treated as sensitive because values may persist
+- id: c
+  text: Only local state can contain secret values
+- id: d
+  text: The value is safe once its variable is marked sensitive
+answer:
+- b
+explanation:
+  correct: Sensitive marking primarily redacts normal display. Values used by persistent
+    resource arguments can still be present in plan or state data.
+  wrong:
+    a: CLI redaction does not establish that the saved plan omits the underlying value.
+    c: Plan files as well as state can contain sensitive values.
+    d: Marking a variable sensitive does not guarantee non-persistence.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/manage-sensitive-data
+  title: Manage sensitive data in your configuration
+  checked: '2026-12-12'
+  expect:
+  - sensitive argument
+  - ephemeral argument
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

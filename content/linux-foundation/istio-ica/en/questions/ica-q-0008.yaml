@@ -1,0 +1,48 @@
+id: ica-q-0008
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An ambient cluster's enrolled services lose connectivity after an operator removes the CNI and ztunnel
+  releases during cleanup. The workloads still have ambient enrollment labels.
+question: Which cleanup ordering would have prevented this interruption?
+options:
+- id: a
+  text: Unenroll workloads, verify their traffic path, then remove ambient charts
+- id: b
+  text: Remove waypoint deployments, then delete ztunnel and CNI immediately
+- id: c
+  text: Delete the base chart first so Kubernetes removes traffic redirection
+- id: d
+  text: Retain the namespace label and delete only the Istio control plane
+answer:
+- a
+explanation:
+  correct: The workloads should leave the ambient data plane and their connectivity should be checked before the
+    node proxy and CNI components are removed.
+  wrong:
+    b: Removing waypoints does not unenroll workloads from ambient mode. Deleting ztunnel and CNI while they remain
+      enrolled can leave redirection rules without their required components.
+    c: Deleting the base chart is not the documented way to clear redirection from enrolled pods. It also removes
+      foundational resources without first protecting workload traffic.
+    d: A retained ambient label leaves workloads selected for ambient mode. Removing istiod alone does not provide
+      a safe traffic transition.
+sources:
+- url: https://istio.io/latest/docs/ambient/install/helm/
+  title: Install ambient mode with Helm
+  checked: '2026-12-13'
+  expect:
+  - does not remove existing traffic redirection rules
+  - remove all workloads from the ambient data plane
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

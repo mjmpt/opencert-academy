@@ -1,0 +1,45 @@
+id: cgoa-q-0014
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retail platform stores production manifests in Git and reconciles them to a cluster. A reviewer wants
+  to prove both which configuration was approved and whether the cluster applied it.
+question: Which evidence pair best answers both parts of the review?
+options:
+- id: a
+  text: The reviewed source revision and the reconciler status for that revision.
+- id: b
+  text: The current pod logs and a screenshot of the repository homepage.
+- id: c
+  text: The cluster node list and the team's deployment calendar.
+- id: d
+  text: The container image name and the namespace creation timestamp.
+answer:
+- a
+explanation:
+  correct: Source history identifies reviewed intent, and reconciler status links that intent to an operational
+    result.
+  wrong:
+    b: Pod logs can aid troubleshooting, but a homepage screenshot does not identify a reviewed revision or application
+      result.
+    c: Nodes and calendars provide context but do not establish which configuration was applied.
+    d: An image and namespace timestamp do not prove the approved source revision or reconciliation outcome.
+sources:
+- url: https://fluxcd.io/flux/concepts/
+  title: Flux Core Concepts
+  checked: '2026-12-13'
+  expect:
+  - Source Controller
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

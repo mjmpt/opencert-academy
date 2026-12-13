@@ -1,0 +1,20 @@
+id: lfcs-q-0004
+exam: lfcs
+lang: ja
+scenario: データベースサービスが失敗したと報告され、オンコールの管理者は、最近の状態と関連する診断メッセージを簡潔に確認する必要があります。
+question: ユニットと最近の状態の詳細を最初に確認するのに最適なコマンドはどれですか？
+options:
+- id: a
+  text: ps -ef。ユニットの結果とジャーナルメッセージが表示されるためです。
+- id: b
+  text: systemctl status database.service。ユニットの概要と最近の詳細が表示されるためです。
+- id: c
+  text: systemctl enable database.service。有効化すると現在の失敗理由が表示されるためです。
+- id: d
+  text: killall database。プロセスを停止するとユニットの状態が表示されるためです。
+explanation:
+  correct: systemctl statusはユニットの確認を目的としており、現在の状態と役立つ最近の診断情報を表示します。
+  wrong:
+    a: psでプロセスは確認できますが、systemdのユニット結果や、そのユニットに関するジャーナル情報は表示されません。
+    c: enableは起動時の依存関係を通じてユニットを起動するかどうかを設定するもので、診断用の確認コマンドではありません。
+    d: killallはプロセスの状態を変更し、記録されたサービス障害を特定できないまま証拠を損なうおそれがあります。

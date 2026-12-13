@@ -1,0 +1,20 @@
+id: ica-q-0008
+exam: istio-ica
+lang: ja
+scenario: オペレーターがクリーンアップ中にCNIとztunnelのリリースを削除した後、ambientクラスタに登録済みのサービスが接続できなくなりました。ワークロードには引き続きambient登録ラベルが付いています。
+question: どのような順序でクリーンアップすれば、この中断を防げましたか？
+options:
+- id: a
+  text: ワークロードの登録を解除し、トラフィック経路を確認してからambient chartを削除する
+- id: b
+  text: waypointデプロイメントを削除した後、直ちにztunnelとCNIを削除する
+- id: c
+  text: トラフィックリダイレクトをKubernetesに削除させるため、最初にbase chartを削除する
+- id: d
+  text: namespaceラベルを残し、Istioコントロールプレーンだけを削除する
+explanation:
+  correct: ワークロードをambientデータプレーンから外し、ノードプロキシとCNIコンポーネントを削除する前に接続性を確認する必要があります。
+  wrong:
+    b: waypointを削除しても、ワークロードはambientモードから登録解除されません。登録されたままztunnelとCNIを削除すると、必要なコンポーネントがない状態でリダイレクトルールが残る可能性があります。
+    c: base chartの削除は、登録済みPodからリダイレクトを解除するためのドキュメント記載の方法ではありません。また、ワークロードのトラフィックを先に保護せず、基盤となるリソースも削除してしまいます。
+    d: ambientラベルが残っていると、ワークロードは引き続きambientモードの対象として選択されます。istiodだけを削除しても、安全にトラフィックを移行できません。

@@ -1,0 +1,24 @@
+id: lfcs-q-0033
+exam: lfcs
+lang: de
+scenario: Ein Linux-Host kann sein Gateway erreichen, aber der Datenverkehr zu einem entfernten Dienst schlägt zeitweise fehl.
+  Zum Zeitpunkt des Fehlers meldet `ip neigh show dev enp1s0` das direkt verbundene Gateway als `FAILED`.
+question: Was lässt sich durch diesen Nachbarstatus am unmittelbarsten feststellen?
+options:
+- id: a
+  text: Die entfernte Anwendung hat die TCP-Verbindung abgelehnt.
+- id: b
+  text: Der Host hat keine Route zu irgendeinem Ziel.
+- id: c
+  text: Die Nachbarvalidierung hat alle Sendeversuche ohne Erfolg ausgeschöpft.
+- id: d
+  text: Der Schnittstellentreiber hat die Übertragung dauerhaft eingestellt.
+explanation:
+  correct: Der Nachbarstatus `FAILED` bedeutet, dass die Nachbarvalidierung die Sendeversuche ohne Erfolg ausgeschöpft hat.
+    Er grenzt die Untersuchung auf die Auflösung des nächsten Hops ein, identifiziert aber nicht die zugrunde liegende Störung.
+  wrong:
+    a: Ein Nachbareintrag gibt Auskunft über die Adressauflösung im lokalen Netz, nicht über die TCP-Antwort oder -Ablehnung
+      einer Anwendung.
+    b: Ein ausgefallener Nachbar entfernt nicht alle Routen. Routingtabelle und Zielabfrage müssen getrennt geprüft werden.
+    d: Der Status beweist keinen dauerhaften Treiberausfall. VLAN-, Peer-, Adress- und vorübergehende Linkbedingungen kommen
+      weiterhin als Ursachen infrage.

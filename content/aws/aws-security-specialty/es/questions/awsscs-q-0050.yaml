@@ -1,0 +1,23 @@
+id: awsscs-q-0050
+exam: aws-security-specialty
+lang: es
+scenario: Un analista de seguridad descubre que una política de bucket de S3 concede acceso a una cuenta externa. La empresa
+  confirma que un rol específico de un proveedor debe descargar un prefijo de informes concreto.
+question: ¿Cuál es la mejor acción siguiente para reducir el acceso no deseado y conservar el uso aprobado?
+options:
+- id: a
+  text: Eliminar toda la política del bucket y pedir al proveedor que vuelva a intentarlo
+- id: b
+  text: Mantener la concesión para toda la cuenta porque el proveedor tiene un contrato comercial
+- id: c
+  text: Agregar AdministratorAccess al rol del proveedor para evitar futuras denegaciones
+- id: d
+  text: Restringir el principal, las acciones y los recursos al rol y al prefijo aprobados, y luego probar el acceso
+explanation:
+  correct: El caso de uso confirmado justifica una concesión externa limitada. Restrinja su principal y el alcance de los
+    objetos; luego verifique tanto las solicitudes permitidas como las denegadas.
+  wrong:
+    a: Eliminar todo el acceso puede interrumpir el flujo de trabajo aprobado y no conserva la necesidad comercial documentada.
+    b: Un contrato no justifica el acceso a toda la cuenta cuando basta con un rol y un prefijo específicos.
+    c: AdministratorAccess excede ampliamente lo necesario para descargar informes y no corrige la concesión de recursos demasiado
+      amplia.

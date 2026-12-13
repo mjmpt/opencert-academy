@@ -1,0 +1,28 @@
+id: awsscs-q-0004
+exam: aws-security-specialty
+lang: es
+scenario: Una alarma de CloudWatch para un volumen de EBS muestra INSUFFICIENT_DATA después de que se desconecta
+  el volumen durante una migración planificada. El propietario de la alarma espera que el volumen publique métricas
+  solo mientras está conectado y quiere distinguir la inactividad normal de una ruta de telemetría fallida.
+question: ¿Cuál es el cambio de diseño de monitoreo más apropiado?
+options:
+- id: a
+  text: Configure el comportamiento de los datos faltantes para reflejar la inactividad esperada y monitoree la
+    salud de la telemetría por separado.
+- id: b
+  text: Deshabilite la alarma porque un volumen desconectado no puede producir evidencia de seguridad.
+- id: c
+  text: Cree una alarma compuesta que ejecute directamente una acción de recuperación de EC2.
+- id: d
+  text: Trate cada punto de datos faltante como una alarma y avise al equipo de seguridad.
+explanation:
+  correct: La gestión de datos faltantes debe reflejar el patrón de publicación esperado de la señal. Un latido
+    independiente o una alarma de salud de la telemetría puede identificar fallos de recopilación sin tratar la
+    inactividad esperada como una infracción.
+  wrong:
+    b: Eliminar la alarma descarta una cobertura útil cuando el volumen vuelva a conectarse y no resuelve los fallos
+      de la ruta de telemetría.
+    c: Las alarmas compuestas combinan estados y no pueden ejecutar acciones de EC2. Tampoco sustituyen una semántica
+      adecuada para los datos faltantes.
+    d: Avisar por cada punto faltante genera falsas alarmas en el caso documentado en el que un volumen de EBS disponible
+      pero desconectado puede no emitir datos de métricas.

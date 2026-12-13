@@ -1,0 +1,46 @@
+id: pcpp1-q-0063
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A device importer calls `json.loads` successfully, but the result is a list. The next line indexes it
+  with the key `"devices"`, because the importer expects an object containing that key.
+
+  '
+question: What should the importer do to report this payload problem accurately?
+options:
+- id: a
+  text: Convert the list to a string and search it for the word `devices`.
+- id: b
+  text: Catch `json.JSONDecodeError`, because a list is never valid JSON.
+- id: c
+  text: Check that the parsed top-level value is a dictionary before looking up `devices`.
+- id: d
+  text: Use `json.dumps` to convert the list into a dictionary automatically.
+answer:
+- c
+explanation:
+  correct: Parsing checks JSON syntax, not the application schema. A top-level type check should reject a valid
+    JSON list when the contract requires an object.
+  wrong:
+    a: Searching serialized text does not validate the structure and can match unrelated text.
+    b: A JSON array is valid JSON, so decoding need not raise a syntax error. The issue is the application contract.
+    d: '`json.dumps` serializes the list; it does not infer a dictionary schema or create the required key.'
+sources:
+- url: https://docs.python.org/3/library/json.html
+  title: json, JSON encoder and decoder
+  checked: '2026-12-13'
+  expect:
+  - The term “object” in the context of JSON processing in Python can be ambiguous
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

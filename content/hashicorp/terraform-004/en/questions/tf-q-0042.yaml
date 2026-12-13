@@ -1,0 +1,43 @@
+id: tf-q-0042
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3g
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A code review flags inconsistent formatting across Terraform configuration files.
+question: What does `terraform fmt` primarily do?
+options:
+- id: a
+  text: Create remote resources from a plan.
+- id: b
+  text: Check provider credentials against an API.
+- id: c
+  text: Apply canonical formatting to Terraform configuration files.
+- id: d
+  text: Import existing objects into state.
+answer:
+- c
+explanation:
+  correct: The formatter normalizes Terraform configuration style.
+  wrong:
+    a: Apply provisions or changes infrastructure.
+    b: Credential checks are not fmt purpose.
+    d: Import is a separate workflow.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/fmt
+  title: terraform fmt command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform fmt command formats Terraform configuration file contents so that it matches the canonical format
+    and style
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: dbde-q-0001
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-plat-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reporting analyst can start a SQL warehouse but receives a permission error when querying `main.sales.orders`.
+  The catalog and schema are governed in Unity Catalog.
+question: Which access review best diagnoses the failure?
+options:
+- id: a
+  text: Grant the analyst direct access to the cloud storage bucket only.
+- id: b
+  text: Increase the SQL warehouse size and retry the query.
+- id: c
+  text: Restart the cluster that last wrote the table.
+- id: d
+  text: Confirm the user or group has catalog and schema use privileges plus SELECT on the table.
+answer:
+- d
+explanation:
+  correct: Unity Catalog authorization applies to governed objects and namespace use, while compute availability
+    is separate.
+  wrong:
+    a: Direct storage access does not substitute for the intended governed table privileges and may bypass the approved
+      access path.
+    b: Warehouse capacity affects execution, not authorization to read a governed table.
+    c: A cluster restart does not change Unity Catalog permissions.
+sources:
+- url: https://docs.databricks.com/en/data-governance/unity-catalog/index.html
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - unified governance layer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

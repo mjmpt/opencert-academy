@@ -1,0 +1,44 @@
+id: redis-q-0037
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A ticketing service sees dozens of simultaneous misses for one expired event summary. A team adds a Redis
+  lock with a short expiration and a random token per loader.
+question: What release behavior prevents an expired loader from deleting a newer caller's lock?
+options:
+- id: a
+  text: Delete the lock unconditionally in a finally block after the query.
+- id: b
+  text: Atomically compare the stored token with the caller token, deleting only on a match.
+- id: c
+  text: Read the token and then delete the key in a separate Redis command.
+- id: d
+  text: Extend the lock TTL whenever a loader reads the primary database.
+answer:
+- b
+explanation:
+  correct: Atomic compare-and-delete ensures that a former owner can remove only its own lock, even if its lease
+    expired and another caller acquired the key.
+  wrong:
+    a: The first loader might finish after its lease expires and delete a different caller's lock.
+    c: Another client can replace the key between the separate read and delete commands.
+    d: Extending a lease does not establish ownership at release and can make a stuck lock last longer.
+sources:
+- url: https://redis.io/docs/latest/develop/use-cases/cache-aside/redis-py/
+  title: Redis cache-aside with redis-py (Redis)
+  checked: '2026-12-13'
+  expect:
+  - only if the caller still owns it
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: pcdb-q-0036
+exam: gcp-pcdb
+lang: ja
+scenario: ある小売業者から、チェックアウトのリクエストが遅いと報告がありました。レイテンシの中央値は安定していますが、リリース後に99パーセンタイルが上昇しています。データベースチームは、影響を受けているクエリグループの集計ビューを必要としています。
+question: クエリレベルのパフォーマンスとアプリケーションへの帰属を調べるために、チームが最初に使用すべき Google Cloud ツールはどれですか？
+options:
+- id: a
+  text: Bigtable Key Visualizer
+- id: b
+  text: Cloud SQL のバックアップ管理
+- id: c
+  text: Cloud Billing のレポート
+- id: d
+  text: Cloud SQL Query Insights
+explanation:
+  correct: Query Insights はクエリパフォーマンス診断を提供し、クエリのアクティビティをアプリケーションのコンテキストに関連付けることができます。
+  wrong:
+    a: Key Visualizer は Bigtable のアクセスパターンを調べるツールであり、Cloud SQL データベースのクエリ診断ビューではありません。
+    b: バックアップ管理は保護と復元のワークフローをサポートしますが、遅いクエリアクティビティの順位付けは行いません。
+    c: Billing のレポートは支出の分析に役立ちますが、このインシデントのクエリ実行診断は提供しません。

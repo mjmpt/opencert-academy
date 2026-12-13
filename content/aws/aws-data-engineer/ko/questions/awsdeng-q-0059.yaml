@@ -1,0 +1,21 @@
+id: awsdeng-q-0059
+exam: aws-data-engineer
+lang: ko
+scenario: 분석가는 Athena 쿼리를 제출할 수 있지만 Lake Formation이 관리하는 테이블에서는 액세스 거부 오류가 발생합니다. 역할에는 필요한 쿼리 작업 권한이 있습니다. 테이블은
+  Data Catalog에 등록되어 있으며, 분석가는 관리형 액세스를 사용해야 합니다.
+question: 관리자는 먼저 Lake Formation에서 무엇을 확인해야 하나요?
+options:
+- id: a
+  text: 분석가 역할을 데이터 레이크 관리자 역할로 교체합니다.
+- id: b
+  text: 분석가 역할에 s3:PutObject 권한을 추가합니다.
+- id: c
+  text: 분석가에게 테이블의 SELECT 권한이 있는지 확인합니다.
+- id: d
+  text: S3 버킷의 암호화를 일시적으로 비활성화합니다.
+explanation:
+  correct: SELECT는 관리형 테이블 데이터를 읽는 데 필요한 Lake Formation 테이블 권한입니다. 해당 권한이 부여되어 있다면 관리자는 다른 계층도 추적해야 합니다.
+  wrong:
+    a: 분석가에게 관리자 역할을 부여하는 것은 과도하며 누락된 권한을 진단하는 방법도 아닙니다.
+    b: PutObject는 쓰기 작업이며 테이블 읽기 권한을 부여하지 않습니다.
+    d: 암호화 비활성화는 적절한 권한 수정 방법이 아니며 노출 위험을 일으킬 수 있습니다.

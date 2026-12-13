@@ -1,0 +1,45 @@
+id: tfadv-q-0035
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-3a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A clean CI runner installs a registry module and an AWS provider. Engineers commit .terraform.lock.hcl,
+  but a reviewer asks whether that file will preserve both dependency selections on future runs.
+question: Which statement accurately describes the lock file's coverage?
+options:
+- id: a
+  text: It records provider selections, while remote module versions need separate control.
+- id: b
+  text: It pins remote modules and providers, but does not record package checksums.
+- id: c
+  text: It records only local modules and the input values passed to them.
+- id: d
+  text: It records Terraform CLI versions, but leaves provider selections unconstrained.
+answer:
+- a
+explanation:
+  correct: Terraform's dependency lock file currently tracks provider dependencies. Remote module version selection
+    is governed by module source constraints and is not stored there.
+  wrong:
+    b: The lock file does not record remote module selections, and provider package checksums are part of its provider
+      information.
+    c: The lock file is not a record of local module contents or module input values.
+    d: The lock file is for dependency selections, not the Terraform CLI version; provider selections are included.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/files/dependency-lock
+  title: Dependency lock file
+  checked: '2026-12-13'
+  expect:
+  - At present, the dependency lock file tracks only provider dependencies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

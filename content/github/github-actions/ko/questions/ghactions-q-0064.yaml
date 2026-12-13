@@ -1,0 +1,20 @@
+id: ghactions-q-0064
+exam: github-actions
+lang: ko
+scenario: 팀이 메타데이터에서 `dist/index.js`을 지정하는 JavaScript 액션을 게시합니다. 사용자가 새 릴리스 태그를 고정한 뒤 액션에서 진입점을 찾을 수 없다고 보고합니다.
+question: 팀은 어떤 메타데이터 및 패키지 확인을 수행해야 하나요?
+options:
+- id: a
+  text: 선택된 ref에 `dist/index.js`이 있는지 확인하고 선언된 Node 런타임과 일치하는지 확인합니다.
+- id: b
+  text: '`action.yml`을 `.github/workflows`로 옮겨 워크플로 작업으로 읽히게 합니다.'
+- id: c
+  text: '`runs` 섹션을 `workflow_dispatch` 이벤트 선언으로 바꿉니다.'
+- id: d
+  text: 출력 설명을 `package.json`에 넣고 액션 메타데이터 파일을 제거합니다.
+explanation:
+  correct: JavaScript 메타데이터는 Node 런타임과 `runs.main` 진입 파일을 모두 식별합니다. 선택된 액션 ref에는 참조된 경로에 해당 파일이 있어야 합니다.
+  wrong:
+    b: 워크플로 파일은 `.github/workflows`에 속합니다. 액션 메타데이터는 액션 패키지에 포함되며 구현을 설명합니다.
+    c: '`workflow_dispatch`은 워크플로 트리거입니다. 액션에 필요한 실행 메타데이터를 대체할 수 없습니다.'
+    d: 패키지 메타데이터는 실행 구성을 포함한 필수 액션 메타데이터 계약을 대체하지 않습니다.

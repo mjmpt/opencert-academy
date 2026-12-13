@@ -1,0 +1,46 @@
+id: kca-q-0016
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A staging cluster rejects a Kyverno policy with “no matches for kind.” The manifest is present in Git,
+  but the administrator has not confirmed that the API server serves its kind.
+question: Which check best determines whether Kubernetes has registered the custom resource API?
+options:
+- id: a
+  text: Create a namespaced Role granting Kyverno access to Deployments.
+- id: b
+  text: Restart every Kyverno controller and retry the same manifest.
+- id: c
+  text: Read the policy file from Git and confirm that it contains YAML.
+- id: d
+  text: List API resources for the policy API group and inspect the matching CRD.
+answer:
+- d
+explanation:
+  correct: API discovery and CRD inspection establish whether the API server knows and serves the kind. They are
+    safe diagnostic steps for an unknown-kind error.
+  wrong:
+    a: Controller RBAC is a separate concern and does not register a custom API kind.
+    b: A controller restart cannot register a missing API definition and may interrupt service without addressing
+      the cause.
+    c: A valid file in Git does not show that the cluster has installed the CRD.
+sources:
+- url: https://kyverno.io/docs/installation/installation/
+  title: Installation (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - CustomResourceDefinitions
+  - define the custom resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

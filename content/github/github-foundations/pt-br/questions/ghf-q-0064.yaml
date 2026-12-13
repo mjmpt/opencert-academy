@@ -1,0 +1,23 @@
+id: ghf-q-0064
+exam: github-foundations
+lang: pt-br
+scenario: Um coordenador de lançamento precisa encontrar todos os issues abertos sem responsável e comparar sua prioridade
+  e data prevista. O projeto já contém esses campos.
+question: Qual layout de projeto atende melhor a essa análise?
+options:
+- id: a
+  text: Uma exibição de tabela com os campos relevantes
+- id: b
+  text: Um quadro agrupado apenas pelo status atual
+- id: c
+  text: Um roteiro que mostra datas sem o campo de prioridade
+- id: d
+  text: Um gráfico que resume os itens concluídos
+explanation:
+  correct: Uma tabela pode exibir e comparar vários campos de itens em uma lista compacta, o que é adequado para a triagem
+    de itens sem responsável.
+  wrong:
+    b: Um quadro agrupado apenas pelo status destaca a etapa do fluxo de trabalho e talvez não mostre todos os campos de comparação
+      juntos.
+    c: Um roteiro destaca a posição na linha do tempo e omite a comparação solicitada de responsáveis e prioridades.
+    d: Um gráfico de itens concluídos não identifica, item por item, o trabalho aberto sem responsável.

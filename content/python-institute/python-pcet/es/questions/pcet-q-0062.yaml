@@ -1,0 +1,25 @@
+id: pcet-q-0062
+exam: python-pcet
+lang: es
+scenario: Un formulario de pedido acepta cantidades de 1 a 50, ambos inclusive. Un probador quiere un valor representativo
+  de cada clase de equivalencia definida por el contrato, incluidos los valores no válidos.
+question: ¿Qué conjunto representa mejor las clases válidas y no válidas, así como sus límites?
+options:
+- id: a
+  text: Solo 10, 20 y 30.
+- id: b
+  text: Solo 0, 25 y 51.
+- id: c
+  text: 1, 25, 50 y 51.
+- id: d
+  text: 1, 10, 25, 40 y 50.
+explanation:
+  correct: El conjunto abarca el límite inferior válido, un valor válido habitual, el límite superior válido y un valor justo
+    fuera del intervalo válido.
+  wrong:
+    a: Los tres son valores válidos habituales, por lo que el conjunto no incluye ninguno de los límites del intervalo ni
+      clases no válidas.
+    b: Comprueba valores dentro y fuera del intervalo, pero omite ambos extremos válidos y el valor inmediatamente superior
+      al límite.
+    d: Esto abarca varias entradas válidas, pero ningún valor no válido, por lo que no permite comprobar el rechazo en el
+      límite del intervalo.

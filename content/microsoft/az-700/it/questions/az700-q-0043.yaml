@@ -1,0 +1,26 @@
+id: az700-q-0043
+exam: az-700
+lang: it
+scenario: Un portale clienti usa lo stesso profilo Front Door per file JavaScript versionati e risposte API di account
+  autenticate. Il responsabile della sicurezza teme che la risposta di un utente possa essere fornita a un altro.
+question: Qual è la progettazione delle route più sicura?
+options:
+- id: a
+  text: Abilitare la cache per entrambe le route e aggiungere l’ID utente alla stringa di query
+- id: b
+  text: Disabilitare la cache per entrambe le route e affidarsi alle intestazioni di cache del browser
+- id: c
+  text: Memorizzare nella cache le risposte API solo quando il gruppo di origini ha un unico backend integro
+- id: d
+  text: Usare una route con cache abilitata per le risorse statiche versionate e disabilitare la cache per il traffico
+    API autenticato
+explanation:
+  correct: Microsoft consiglia route separate per le risorse statiche e dinamiche e sconsiglia la memorizzazione
+    nella cache degli endpoint API autenticati.
+  wrong:
+    a: La sola stringa di query non sostituisce in modo sicuro una chiave di cache verificata e una policy per le
+      risposte personalizzate.
+    b: Disabilitare tutta la cache evita il rischio, ma non soddisfa il requisito di usare in sicurezza la cache
+      per le risorse statiche.
+    c: Il numero di origini integre non rende sicura la memorizzazione nella cache delle risposte specifiche per
+      utente.

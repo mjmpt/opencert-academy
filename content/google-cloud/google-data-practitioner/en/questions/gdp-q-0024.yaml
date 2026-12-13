@@ -1,0 +1,44 @@
+id: gdp-q-0024
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A dashboard tile was added as a query tile from a Look.
+question: The owner later edits and deletes that Look. What should the dashboard owner expect?
+options:
+- id: a
+  text: The tile query remains independent of later Look edits and deletion
+- id: b
+  text: The tile changes only if the dashboard is moved to another folder
+- id: c
+  text: The dashboard tile is deleted with the Look
+- id: d
+  text: The tile becomes a LookML dashboard automatically
+answer:
+- a
+explanation:
+  correct: A query tile created from a Look is independent after creation, so the Look can later change or be deleted
+    without changing that tile. A Look-linked tile would follow the Look. Folder movement and dashboard type do
+    not convert the tile.
+  wrong:
+    b: Folder location does not convert an independent query into a linked tile.
+    c: That behavior applies to a Look-linked tile, not an independent query tile.
+    d: A tile does not become a LookML dashboard because its source Look changed.
+sources:
+- url: https://docs.cloud.google.com/looker/docs/creating-user-defined-dashboards?hl=en
+  title: unaffected by any later changes to that Look (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - query tile
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: kcsa-q-0127
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-6.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release pipeline checks a rendered Deployment before submitting it to
+  the API server.
+question: Which additional control checks a workload write from both the pipeline
+  identity and other API clients before the object is stored?
+options:
+- id: a
+  text: A periodic image scan that reports registry vulnerabilities.
+- id: b
+  text: A repository scanner that examines only the source template.
+- id: c
+  text: A runtime dashboard that reports CPU and memory use.
+- id: d
+  text: An API admission controller that validates create and update requests.
+answer:
+- d
+explanation:
+  correct: Admission controllers intercept modifying API requests before persistence,
+    regardless of which authorized client submits them.
+  wrong:
+    b: A repository scanner only examines the files and rendering supplied to it,
+      not every API writer.
+    c: A resource dashboard observes runtime consumption and does not validate API
+      writes.
+    a: Image scanning can identify image findings but does not enforce admission for
+      all submitted objects.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+  title: Admission Control in Kubernetes
+  checked: '2026-12-13'
+  expect:
+  - after the request is authenticated and authorized
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

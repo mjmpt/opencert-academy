@@ -1,0 +1,20 @@
+id: pcdb-q-0039
+exam: gcp-pcdb
+lang: ja
+scenario: Spanner のオペレーターはデータベースを使用できますが、プロジェクトのクォータ詳細を開くと権限エラーが発生します。クォータ超過の応答は発生していません。
+question: クォータ情報を表示するために、オペレーターはどの権限を確認すべきですか？
+options:
+- id: a
+  text: serviceusage.quotas.update
+- id: b
+  text: serviceusage.services.enable
+- id: c
+  text: spanner.databases.update
+- id: d
+  text: serviceusage.quotas.get
+explanation:
+  correct: Spanner のドキュメントでは、クォータの表示に必要な権限として serviceusage.quotas.get が指定されています。
+  wrong:
+    a: 更新権限はクォータの変更に関連するものであり、ドキュメントで指定されている表示権限ではありません。
+    b: API を有効にするとサービスの利用可否が変わりますが、クォータを表示する権限は付与されません。
+    c: データベースの更新アクセス権は別のリソース操作を制御するものであり、プロジェクトのクォータ検索は許可しません。

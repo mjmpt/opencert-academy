@@ -1,0 +1,22 @@
+id: ghf-q-0092
+exam: github-foundations
+lang: pt-br
+scenario: Uma organização sem fins lucrativos patrocina uma pessoa mantenedora e espera que o pagamento garanta
+  uma resposta a um bug em produção.
+question: O que a pessoa responsável pelo serviço deve esclarecer antes de aprovar o pagamento?
+options:
+- id: a
+  text: O patrocínio substitui o processo interno de incidentes da organização sem fins lucrativos.
+- id: b
+  text: Uma pessoa patrocinadora recebe automaticamente acesso de gravação ao repositório do projeto.
+- id: c
+  text: O patrocínio oferece apoio financeiro, enquanto os compromissos de resposta exigem um acordo separado.
+- id: d
+  text: Um nível de patrocínio exige que os mantenedores mesclem solicitações de pull correspondentes.
+explanation:
+  correct: O GitHub Sponsors oferece apoio financeiro; uma resposta garantida exige um acordo separado com a pessoa
+    mantenedora.
+  wrong:
+    a: O patrocínio não substitui o processo de resposta a incidentes da organização sem fins lucrativos.
+    b: O patrocínio não concede automaticamente acesso de gravação ao repositório.
+    d: Um nível de patrocínio não exige que os mantenedores mesclem solicitações de pull.

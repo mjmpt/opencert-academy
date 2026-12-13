@@ -1,0 +1,44 @@
+id: gcpnet-q-0044
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A site has a Classic VPN tunnel. The team needs to document whether it can exchange routes dynamically
+  before migrating.
+question: Which routing model should the engineer record for the existing gateway?
+options:
+- id: a
+  text: Dynamic BGP is required for every Classic VPN tunnel.
+- id: b
+  text: Cloud Router automatically converts all Classic routes to BGP.
+- id: c
+  text: BGP is supported only when the tunnel uses IPv6.
+- id: d
+  text: Static policy-based or route-based routing is supported.
+answer:
+- d
+explanation:
+  correct: Classic VPN supports static policy-based and route-based routing. Dynamic BGP is the HA VPN model in
+    the documented comparison.
+  wrong:
+    a: Dynamic BGP is required for every Classic VPN tunnel.
+    b: Cloud Router automatically converts all Classic routes to BGP.
+    c: BGP is supported only when the tunnel uses IPv6.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+  title: Cloud VPN overview
+  checked: '2026-12-13'
+  expect:
+  - Only static (policy-based, route-based) routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

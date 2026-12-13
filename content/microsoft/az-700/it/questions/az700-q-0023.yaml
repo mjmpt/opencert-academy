@@ -1,0 +1,26 @@
+id: az700-q-0023
+exam: az-700
+lang: it
+scenario: Un amministratore sta preparando un progetto pilota VPN P2S. IPAM indica che il pool client proposto,
+  10.40.8.0/24, è già assegnato a una filiale remota connessa allo stesso ambiente instradato. La rete virtuale
+  di Azure usa 10.40.0.0/16.
+question: Che cosa dovrebbe fare l’amministratore prima di abilitare il progetto pilota?
+options:
+- id: a
+  text: Mantenere il pool perché gli indirizzi dei client P2S vengono tradotti prima del routing
+- id: b
+  text: Selezionare un pool di indirizzi client non utilizzato e non sovrapposto alle reti connesse
+- id: c
+  text: Aggiungere una route definita dall’utente per 10.40.8.0/24 per risolvere la sovrapposizione
+- id: d
+  text: Modificare la preferenza di route della filiale remota in modo che Azure annunci l’intervallo duplicato
+explanation:
+  correct: Il pool client deve essere univoco nella rete virtuale e nelle reti connesse instradate. Selezionare
+    un intervallo non utilizzato evita route ambigue e conflitti di indirizzi prima della connessione dei client.
+  wrong:
+    a: I client P2S ricevono indirizzi dal pool configurato; la progettazione non rende sicuro un intervallo sovrapposto
+      tramite traduzione automatica.
+    c: Una route definita dall’utente non può rendere raggiungibili in modo univoco due reti che usano lo stesso
+      intervallo di indirizzi.
+    d: La preferenza di route non può distinguere due host che usano indirizzi sovrapposti, e annunciare l’intervallo
+      duplicato aumenta l’ambiguità.

@@ -1,0 +1,22 @@
+id: ghactions-q-0016
+exam: github-actions
+lang: pt-br
+scenario: Um fluxo de trabalho testa três versões de linguagem em dois sistemas operacionais. Ambos os eixos da matriz contêm
+  todos os valores compatíveis, e nenhuma entrada é excluída.
+question: Quantas execuções de job a matriz base cria?
+options:
+- id: a
+  text: Três, uma para cada versão de linguagem.
+- id: b
+  text: Cinco, uma para cada valor distinto dos eixos, exceto o executor padrão.
+- id: c
+  text: Seis, uma para cada combinação de linguagem e sistema operacional.
+- id: d
+  text: Duas, porque apenas um eixo pode controlar a quantidade de jobs.
+explanation:
+  correct: Os eixos da matriz formam um produto cartesiano. Três versões de linguagem multiplicadas por dois sistemas operacionais
+    produzem seis combinações.
+  wrong:
+    a: Isso conta os valores de linguagem, mas deixa de executar cada um nos dois sistemas operacionais.
+    b: Os valores da matriz não são combinados contando valores únicos; cada par é gerado.
+    d: Ambos os eixos contribuem para o produto, portanto nenhum deles é ignorado.

@@ -1,0 +1,28 @@
+id: ghactions-q-0024
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo procesa pull requests externos y también dispone de un token de implementación para
+  una versión protegida. El equipo de seguridad quiere cobertura de pruebas sin exponer ese token a entradas controladas
+  por colaboradores.
+question: ¿Qué diseño separa mejor la ruta de pruebas no confiable de la implementación con privilegios?
+options:
+- id: a
+  text: Dar el token al trabajo de pruebas y confiar en el enmascaramiento de registros para protegerlo
+- id: b
+  text: Ejecutar el código del pull request con pull_request_target y conceder permisos de escritura para simplificar
+    la implementación
+- id: c
+  text: Almacenar el token en una salida del trabajo para que solo los pasos posteriores puedan acceder a él
+- id: d
+  text: Ejecutar la validación del pull request con privilegios mínimos y sin secretos de implementación, y luego
+    condicionar una implementación privilegiada independiente a condiciones protegidas
+explanation:
+  correct: La validación no confiable no debe recibir credenciales de implementación. Un trabajo privilegiado independiente
+    puede usar condiciones protegidas y acceso de alcance limitado después de que se aprueben las comprobaciones.
+  wrong:
+    a: El enmascaramiento afecta la visualización de los registros y no impide que el código malicioso del flujo
+      de trabajo use o transmita el token.
+    b: pull_request_target se ejecuta en un contexto base con privilegios y requiere un aislamiento cuidadoso del
+      código no confiable; los permisos de escritura amplios aumentan el impacto.
+    c: Las salidas de trabajo no son un almacén de secretos y pueden propagar valores confidenciales más allá del
+      paso previsto.

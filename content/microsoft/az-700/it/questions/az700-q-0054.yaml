@@ -1,0 +1,23 @@
+id: az700-q-0054
+exam: az-700
+lang: it
+scenario: Una regola di amministrazione della sicurezza di VNet Manager nega un flusso di gestione. Un amministratore
+  aggiunge una regola NSG di autorizzazione, ma il flusso continua a essere negato.
+question: Come si spiega questo risultato?
+options:
+- id: a
+  text: Le regole NSG vengono valutate prima di quelle di VNet Manager, quindi la regola di autorizzazione ha priorità
+    maggiore.
+- id: b
+  text: Gli ASG prevalgono sempre sia sulle regole di amministrazione della sicurezza sia su quelle NSG.
+- id: c
+  text: Bastion nega automaticamente tutto il traffico di gestione quando è associato un NSG.
+- id: d
+  text: Le regole di amministrazione della sicurezza vengono valutate prima delle regole NSG.
+explanation:
+  correct: Le regole di amministrazione della sicurezza di VNet Manager vengono valutate prima delle regole NSG,
+    quindi un divieto centralizzato non può essere annullato da una regola NSG locale di autorizzazione.
+  wrong:
+    a: L’ordine di valutazione è l’opposto di quanto affermato.
+    b: Gli ASG sono riferimenti usati nelle regole NSG e non prevalgono sui criteri centralizzati o NSG.
+    c: Bastion non nega automaticamente i flussi quando è associato un NSG.

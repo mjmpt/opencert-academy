@@ -1,0 +1,30 @@
+id: az700-q-0047
+exam: az-700
+lang: fr
+scenario: Une entreprise dispose de points de terminaison privés pour deux comptes
+  de stockage du même type de service. L’administrateur souhaite utiliser le DNS privé
+  pour les deux sans perdre l’enregistrement de l’un ou l’autre point de terminaison.
+  Sélectionnez deux actions.
+question: Quelles sont les deux actions que l’administrateur doit effectuer ?
+options:
+- id: a
+  text: Lier la zone DNS privée appropriée aux réseaux virtuels qui doivent effectuer
+    la résolution
+- id: b
+  text: Associer la même zone DNS privée à service unique aux groupes de zones des
+    deux points de terminaison sans vérifier le comportement des enregistrements
+- id: c
+  text: Utiliser la zone DNS privée documentée pour le service concerné et conserver
+    les enregistrements des points de terminaison correctement associés
+- id: d
+  text: Remplacer les noms d’hôte de l’application par l’adresse IP de la carte réseau
+    de chaque point de terminaison
+explanation:
+  correct: Le DNS des points de terminaison privés dépend des zones privées liées
+    et d’une gestion prudente de plusieurs points de terminaison pour des services
+    similaires.
+  wrong:
+    b: Microsoft avertit que l’association d’une même zone à plusieurs points de terminaison
+      pour des services similaires peut supprimer l’enregistrement A initial.
+    d: Les adresses IP codées en dur contournent le DNS et peuvent perturber la validation
+      du nom d’hôte TLS et le comportement du service.

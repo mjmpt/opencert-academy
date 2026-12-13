@@ -1,0 +1,20 @@
+id: ica-q-0057
+exam: istio-ica
+lang: ja
+scenario: パブリックAPIチームは、`api.example.net` にIstio ingress gatewayを使用します。クライアントはHTTPSを確立する必要があり、ゲートウェイはインメッシュのサービスにHTTPリクエストを転送する前にトラフィックを復号する必要があります。
+question: 要件を満たすリスナー設計はどれですか？
+options:
+- id: a
+  text: メッシュ全体のSTRICTワークロードmTLSを構成し、外部HTTPSリスナーは省略する。
+- id: b
+  text: TLSパススルーを使用し、暗号化ストリームを転送した後にゲートウェイがHTTPパスを検査できるようにする。
+- id: c
+  text: Kubernetes TLS Secretだけを作成する。ゲートウェイは同じ名前空間にあるすべてのSecretを自動的に提供する。
+- id: d
+  text: TLSモードSIMPLE、ホストapi.example.netを指定し、サーバー証明書Secretを参照するcredentialNameを設定したHTTPS Gatewayリスナーを構成する。
+explanation:
+  correct: SIMPLEモードのHTTPS終端リスナーはサーバー証明書を提示し、ゲートウェイのルーティングでHTTPを利用できるようにします。
+  wrong:
+    a: STRICTワークロードmTLSはメッシュ内ワークロード間の接続を制御するもので、必要な外部リスナーは作成しません。
+    b: パススルーでは、クライアントのTLSセッションはゲートウェイを通過しても暗号化されたままなので、HTTPパスを検査できません。
+    c: Secretは認証情報を保存しますが、リスナー、ホスト、ルートは定義しません。

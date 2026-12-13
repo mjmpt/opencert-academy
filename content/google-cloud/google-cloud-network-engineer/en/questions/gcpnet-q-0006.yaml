@@ -1,0 +1,46 @@
+id: gcpnet-q-0006
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team is sizing a VPC-native IPv4 GKE cluster for more nodes and Pods. Its address estimate
+  covers only node interfaces.
+question: Which planning correction is most important?
+options:
+- id: a
+  text: Plan only the primary subnet range because Pods share each node address.
+- id: b
+  text: Assign one overlapping secondary range per cluster to conserve addresses.
+- id: c
+  text: Use the VPC's global scope as a substitute for regional subnet capacity.
+- id: d
+  text: Plan the node range, the secondary range for Pods and the address space for Services.
+answer:
+- d
+explanation:
+  correct: Nodes get addresses from the primary subnet range. Pods need addresses from a secondary range. Account
+    for the Service range as well, including whether GKE manages it.
+  wrong:
+    a: The primary node range alone cannot supply the secondary addresses used for Pods.
+    b: Overlapping ranges can prevent useful connectivity and are not a safe capacity plan.
+    c: A global VPC does not remove regional subnet or cluster address capacity needs.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips
+  title: VPC-native clusters in Google Kubernetes Engine
+  checked: '2026-12-13'
+  expect:
+  - VPC-native clusters
+  - For Pods and nodes, GKE allocates both IPv4 and IPv6 addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

@@ -1,0 +1,45 @@
+id: awsdop-q-0033
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company adds member accounts to AWS Organizations and wants CloudFormation StackSets to deploy a baseline
+  automatically to accounts added later. It wants AWS to create the required StackSets roles.
+question: Which configuration meets the need?
+options:
+- id: a
+  text: Self-managed permissions without target account roles
+- id: b
+  text: Service-managed StackSet permissions with automatic deployments enabled
+- id: c
+  text: A CDK construct deployed only from the management account
+- id: d
+  text: An SCP with CloudFormation actions allowed
+answer:
+- b
+explanation:
+  correct: Service-managed permissions integrate with Organizations, create required roles, and support automatic
+    deployment to new organization accounts.
+  wrong:
+    a: Self-managed permissions require the operator to create and maintain necessary roles.
+    c: A CDK construct is an authoring abstraction and does not itself configure automatic StackSet deployment.
+    d: An SCP controls maximum permissions and does not deploy stacks or create service roles.
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: StackSets concepts
+  checked: '2026-12-13'
+  expect:
+  - service-managed permissions
+  - automatic deployments to accounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: az700-q-0060
+exam: az-700
+lang: zh-hans
+scenario: 某项托管规则会阻止合法的搜索请求，因为其中一个查询参数使用了有文档说明的旧格式。
+question: 哪种调整方式最安全？
+options:
+- id: a
+  text: 使用日志确定确切的规则和字段，然后创建范围最小且有依据的排除项
+- id: b
+  text: 禁用托管规则集，并仅依靠 NSG
+- id: c
+  text: 将整个查询字符串从所有托管规则中排除
+- id: d
+  text: 永久保持 detection 模式，使请求永远不会被阻止
+explanation:
+  correct: 使用 WAF 日志确认误报，然后仅针对相关规则排除必要字段。
+  wrong:
+    b: NSG 用于筛选网络流量，不能取代应用层 WAF 检查。
+    c: 范围过大的排除项会使无关查询数据失去检查。
+    d: Detection 模式可以观察流量，但无法提供阻止保护。

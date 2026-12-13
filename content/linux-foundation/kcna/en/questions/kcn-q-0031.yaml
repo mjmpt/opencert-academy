@@ -1,0 +1,45 @@
+id: kcn-q-0031
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment has no Kubernetes API calls, but its Pod mounts an automatically supplied token. What is
+  the narrowest useful change?
+question: Which change best removes the unnecessary credential?
+options:
+- id: a
+  text: Set automountServiceAccountToken to false for the workload
+- id: b
+  text: Grant the account read-only access to all namespaced objects
+- id: c
+  text: Replace the ServiceAccount with the default account
+- id: d
+  text: Create a ClusterRoleBinding with no rules
+answer:
+- a
+explanation:
+  correct: Workloads that do not call the API do not need a mounted API credential; disable automatic mounting at
+    the Pod or ServiceAccount.
+  wrong:
+    b: Granting broad read access increases authority and does not remove an unnecessary credential.
+    c: Disabling the token does not change the account identity or make it a default account.
+    d: An empty binding grants nothing but adds needless policy and does not disable token mounting.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Service Accounts
+  expect:
+  - automountServiceAccountToken
+  - projected volume
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

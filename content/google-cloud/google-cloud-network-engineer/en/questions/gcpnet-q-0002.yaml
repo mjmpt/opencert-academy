@@ -1,0 +1,46 @@
+id: gcpnet-q-0002
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A central network group owns VPC policy, while application teams deploy resources in separate projects.
+  Each team must use approved subnets without administering shared network controls.
+question: Which architecture best separates these responsibilities?
+options:
+- id: a
+  text: Give each application project owner rights on every project in the organization.
+- id: b
+  text: Create a Shared VPC host project and attach approved service projects with deliberate IAM grants.
+- id: c
+  text: Copy the same subnet CIDR into a separate VPC for each application project.
+- id: d
+  text: Place all workloads in one project and use subnet names as access controls.
+answer:
+- b
+explanation:
+  correct: Shared VPC supports centralized network ownership with workloads in attached service projects, subject
+    to IAM configuration.
+  wrong:
+    a: Broad organization-wide ownership exceeds the stated separation requirement.
+    c: Reusing the same ranges across connected networks creates address conflicts and does not centralize policy.
+    d: Names do not enforce permissions, and a single project does not provide the requested project separation.
+sources:
+- url: https://cloud.google.com/vpc/docs/shared-vpc
+  title: Shared VPC overview
+  checked: '2026-12-13'
+  expect:
+  - host project
+  - service project
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

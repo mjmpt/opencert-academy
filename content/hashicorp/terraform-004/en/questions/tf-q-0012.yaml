@@ -1,0 +1,49 @@
+id: tf-q-0012
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-2a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a planned maintenance window, the team wants eligible provider updates considered.
+question: Which command expresses that intent?
+options:
+- id: a
+  text: terraform apply -lock=false
+- id: b
+  text: terraform plan -destroy
+- id: c
+  text: terraform state list -upgrade
+- id: d
+  text: terraform init -upgrade
+answer:
+- d
+explanation:
+  correct: init -upgrade reconsiders provider selections within constraints and can update the lock file. The other
+    commands have unrelated behavior or unsafe flags.
+  wrong:
+    a: '`-lock=false` disables state locking during apply. It neither upgrades providers nor protects concurrent
+      state operations.'
+    b: '`terraform plan -destroy` previews removal of managed objects, not provider upgrades.'
+    c: '`terraform state list` lists state addresses and does not accept `-upgrade` to select provider releases.'
+sources:
+- url: https://developer.hashicorp.com/terraform/language/providers/requirements
+  title: Provider Requirements (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - required_providers
+- url: https://developer.hashicorp.com/terraform/cli/commands/init
+  title: terraform init command (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - the terraform init command initializes a working directory containing terraform configuration files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

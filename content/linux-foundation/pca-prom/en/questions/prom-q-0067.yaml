@@ -1,0 +1,45 @@
+id: prom-q-0067
+exam: pca-prom
+objective_ids:
+- pca-prom-alerting-dashboard-basics
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operator needs to investigate one current PromQL value and then inspect how it changed over the last
+  hour.
+question: Which Prometheus UI views match these two tasks, in order?
+options:
+- id: a
+  text: Graph for the current value, then Table for the hour-long range
+- id: b
+  text: Alerts for the instant value, then Status for the range query
+- id: c
+  text: Table for the instant value, then Graph for the range query
+- id: d
+  text: Targets for the instant value, then Rules for the range query
+answer:
+- c
+explanation:
+  correct: The Table tab shows instant query results, while Graph evaluates a range across repeated steps.
+  wrong:
+    a: 'The views are reversed: Graph is used for range queries and Table for instant queries.'
+    b: Alerts and Status do not represent the two PromQL query modes described.
+    d: Targets and Rules are operational pages, not instant and range query result views.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/basics/
+  title: Querying basics (Prometheus)
+  checked: 2026-12-13
+  expect:
+  - tab is for instant queries
+  - tab is for range queries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

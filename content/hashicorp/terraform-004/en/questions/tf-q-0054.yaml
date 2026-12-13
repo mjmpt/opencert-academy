@@ -1,0 +1,48 @@
+id: tf-q-0054
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A list of three environment names feeds `count`. Removing the first name shifts the remaining numeric
+  positions. Stable names should retain their instance identities.
+question: Which design best addresses the requirement?
+options:
+- id: a
+  text: Keep count and rely on sorted list order
+- id: b
+  text: Use a set and then select numeric positions
+- id: c
+  text: Convert the list to a tuple before using count
+- id: d
+  text: Use `for_each` over a map keyed by stable environment names
+answer:
+- d
+explanation:
+  correct: Sorted order can still shift numeric identities when values change.
+  wrong:
+    a: Stable keys preserve each named instance identity independently of position.
+    b: A set has no meaningful ordering for numeric selection.
+    c: Tuple positions remain numeric slots and are not stable names.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/expressions/type-constraints
+  title: Type Constraints
+  checked: '2026-12-12'
+  expect:
+  - Type Constraints
+- url: https://developer.hashicorp.com/terraform/language/expressions/for
+  title: For Expressions
+  checked: '2026-12-12'
+  expect:
+  - For Expressions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

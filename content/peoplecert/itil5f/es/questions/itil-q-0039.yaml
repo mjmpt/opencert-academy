@@ -1,0 +1,28 @@
+id: itil-q-0039
+exam: itil5f
+lang: es
+scenario: Un proveedor cuenta con prácticas sólidas y una cadena de valor muy activa,
+  pero las decisiones no siguen principios guía y no hay umbrales de gobernanza. Se
+  multiplican las herramientas duplicadas y los riesgos salen a la luz tarde.
+question: ¿Qué componentes del sistema de valor faltan o son débiles?
+options:
+- id: a
+  text: Solo la mejora continua, ya que el aprendizaje es opcional
+- id: b
+  text: Las prácticas de gestión, ya que existen herramientas
+- id: c
+  text: Ninguno. Las prácticas por sí solas forman el sistema de valor
+- id: d
+  text: Los principios guía y la gobernanza, que orientan las decisiones y establecen
+    las reglas y los umbrales dentro de los que opera la cadena
+explanation:
+  correct: Sin principios guía, las decisiones carecen de orientación; sin gobernanza,
+    no hay reglas, umbrales ni vías de escalado acordados. Las prácticas no pueden
+    sustituir a ninguno de estos componentes.
+  wrong:
+    a: El aprendizaje es importante, pero las deficiencias inmediatas son la orientación
+      y el control.
+    b: Las herramientas forman parte de las prácticas y las dimensiones. Su presencia
+      no cubre los principios ni la gobernanza.
+    c: El sistema de valor tiene cinco componentes. Las prácticas son solo uno de
+      ellos.

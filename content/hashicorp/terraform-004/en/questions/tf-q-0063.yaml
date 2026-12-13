@@ -1,0 +1,45 @@
+id: tf-q-0063
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4g
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants an end-of-run warning when an externally managed endpoint stops responding, while allowing
+  infrastructure operations to finish.
+question: Which condition mechanism fits that monitoring behavior?
+options:
+- id: a
+  text: A postcondition on every managed resource
+- id: b
+  text: An input validation on the endpoint URL
+- id: c
+  text: A precondition on the provider block
+- id: d
+  text: A check block assertion
+answer:
+- d
+explanation:
+  correct: A check block evaluates an assertion at the end of plan or apply and reports a warning without stopping
+    the operation.
+  wrong:
+    a: Postconditions block dependent work when their guarantee fails.
+    b: Input validation checks a supplied value, not service health.
+    c: Provider configuration does not accept a precondition block for endpoint monitoring.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/validate
+  title: Validate your infrastructure in Terraform’s configuration language
+  checked: '2026-12-12'
+  expect:
+  - Validation helps you verify that your Terraform configuration works as you intend
+  - preconditions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

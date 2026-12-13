@@ -1,0 +1,20 @@
+id: ckad-q-0068
+exam: ckad
+lang: zh-hans
+scenario: 客户端连接 Service 的 80 端口。应用监听 Pod 的 8080 端口。
+question: Service 应使用哪种端口映射？
+options:
+- id: a
+  text: 将 port 设为 8080，将 targetPort 设为 80。
+- id: b
+  text: 将 targetPort 设为 Service ClusterIP，并省略 port。
+- id: c
+  text: 将 port 和 targetPort 都设为 80；containerPort 会更改监听端口。
+- id: d
+  text: 将 port 设为 80，将 targetPort 设为 8080。
+explanation:
+  correct: Service port 是面向客户端的端口，而 targetPort 是流量要发送到的后端 Pod 端口。
+  wrong:
+    a: 端口映射方向反了。客户端连接 Service 的 80 端口，后端应用则在 targetPort 8080 上监听。
+    b: targetPort 指定后端端口名称或编号，不是 Service ClusterIP；同时还需要指定 Service 的 port。
+    c: 后端监听 8080，因此 targetPort 应指向该端口；containerPort 只是描述信息，不会改变进程监听端口。

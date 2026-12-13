@@ -1,0 +1,44 @@
+id: otca-q-0013
+exam: cncf-otca
+objective_ids:
+- cncf-otca-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A pharmacy API dashboard shows steady request volume while customers report delayed order completion.
+  The on-call engineer wants to locate where a sampled delayed request spent its time.
+question: Which telemetry view is most directly suited to inspect the sequence and duration of operations for that
+  request?
+options:
+- id: a
+  text: A service inventory listing deployed application versions
+- id: b
+  text: A host CPU metric aggregated across the last hour
+- id: c
+  text: A trace showing the request spans and their parent-child timing
+- id: d
+  text: A daily count of all log records without request identifiers
+answer:
+- c
+explanation:
+  correct: A trace records a request path across operations, and span timing helps identify where elapsed time accumulated.
+  wrong:
+    a: A version inventory helps compare deployments but does not expose request-level timing.
+    b: A host metric can reveal resource pressure but does not show the request's operation sequence.
+    d: An uncorrelated count summarizes log volume and cannot reconstruct one request's path.
+sources:
+- url: https://opentelemetry.io/docs/concepts/observability-primer/
+  title: Observability primer (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Distributed tracing lets you observe requests as they propagate through complex
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13

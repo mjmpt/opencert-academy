@@ -1,0 +1,43 @@
+id: lpiweb-q-0015
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A clinic page has the correct visible heading, but the browser tab and bookmark show no useful name. The
+  developer wants to fix the document metadata without changing the visible heading.
+question: Which element supplies the document title used by the browser tab?
+options:
+- id: a
+  text: <title>Clinic services | Northside Health</title>
+- id: b
+  text: <meta name="description" content="Clinic services">
+- id: c
+  text: <h1>Clinic services</h1>
+- id: d
+  text: <body title="Clinic services">
+answer:
+- a
+explanation:
+  correct: The title element represents the document title and commonly supplies the browser tab and bookmark label.
+  wrong:
+    b: A description is separate metadata and does not replace the document title.
+    c: An h1 is visible page content and gives the page a heading, but it does not set the document title metadata.
+    d: A title attribute on body is not the document title element and is not the correct metadata location.
+sources:
+- url: https://html.spec.whatwg.org/multipage/semantics.html
+  title: HTML Living Standard, document metadata
+  checked: '2026-12-13'
+  expect:
+  - The title element represents the document's title or name
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

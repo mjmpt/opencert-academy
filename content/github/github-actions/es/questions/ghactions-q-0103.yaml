@@ -1,0 +1,28 @@
+id: ghactions-q-0103
+exam: github-actions
+lang: es
+scenario: Un paso de Bash comprueba el título de una solicitud de cambios. Actualmente, el flujo de trabajo inserta
+  `github.event.pull_request.title` directamente en el script `run`, y las personas responsables quieren que el
+  valor se trate como datos de entrada.
+question: ¿Qué cambio elimina mejor el título del código shell generado?
+options:
+- id: a
+  text: Definir una variable de entorno a partir de la expresión y luego leer la variable entre comillas en el texto
+    fijo del script.
+- id: b
+  text: Poner la expresión entre comillas simples en el script y dejar el resto del comando sin cambios.
+- id: c
+  text: Codificar la expresión en Base64 dentro del mismo comando run y decodificarla antes de validarla.
+- id: d
+  text: Añadir un comentario que advierta a los colaboradores que no incluyan signos de puntuación shell en los
+    títulos.
+explanation:
+  correct: Pasar el valor mediante `env` lo mantiene fuera del texto del script que se construye antes del análisis
+    sintáctico del shell. Después, el script puede validarlo como datos.
+  wrong:
+    b: La expansión de expresiones ocurre antes de que el shell reciba el script, por lo que poner la expresión
+      entre comillas en ese script no evita de manera fiable la inyección de código fuente.
+    c: Codificar el valor dentro del script ya interpolado no elimina el punto de expansión inseguro. Se necesita
+      un canal de datos independiente.
+    d: Los colaboradores controlan los títulos de las solicitudes de cambios, y un comentario no impone un manejo
+      seguro ni restringe las entradas manipuladas.

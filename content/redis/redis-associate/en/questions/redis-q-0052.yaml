@@ -1,0 +1,44 @@
+id: redis-q-0052
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team sets SCAN COUNT to 200 and finds that some calls return fewer than 200 names. The audit
+  is otherwise completing.
+question: Which interpretation should the team use?
+options:
+- id: a
+  text: Redis guarantees exactly 200 keys and the remaining results are lost.
+- id: b
+  text: The scan ended because a response contained fewer keys than requested.
+- id: c
+  text: COUNT is a work hint, so the operator should keep processing cursors.
+- id: d
+  text: Increase COUNT until each call returns the same number of keys.
+answer:
+- c
+explanation:
+  correct: COUNT is a hint, not a strict response size. Continue the iteration using returned cursors until cursor
+    zero.
+  wrong:
+    a: SCAN does not promise exactly COUNT results in each response.
+    b: Completion is indicated by the returned cursor reaching zero, not by batch length.
+    d: A larger hint does not guarantee fixed response sizes and may increase per-call work.
+sources:
+- url: https://redis.io/docs/latest/commands/scan/
+  title: SCAN command reference
+  checked: '2026-12-13'
+  expect:
+  - COUNT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

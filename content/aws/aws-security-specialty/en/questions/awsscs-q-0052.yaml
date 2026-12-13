@@ -1,0 +1,46 @@
+id: awsscs-q-0052
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application team standardizes an ALB HTTPS listener through infrastructure templates. The security
+  team requires an explicit protocol and cipher configuration, and wants to assess older client compatibility before
+  rollout.
+question: Which action directly selects the listener's TLS protocol and cipher behavior?
+options:
+- id: a
+  text: Add a VPC Flow Log to the ALB subnet and use it as the listener policy.
+- id: b
+  text: Add an S3 bucket policy that denies requests without aws:SecureTransport.
+- id: c
+  text: Select a supported ALB security policy on the HTTPS listener.
+- id: d
+  text: Enable access logging on each target instance without changing the listener.
+answer:
+- c
+explanation:
+  correct: The ALB security policy defines the protocols and ciphers available during client-to-load-balancer negotiation.
+    Setting it explicitly avoids relying on creation-method defaults.
+  wrong:
+    a: Flow Logs capture IP traffic metadata and do not configure TLS negotiation on an ALB listener.
+    b: An S3 resource policy controls requests to that bucket, not the protocols accepted by the portal listener.
+    d: Target logs can help with application diagnosis, but they do not choose the frontend TLS policy.
+sources:
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+  title: Security policies for your Application Load Balancer
+  checked: '2026-12-13'
+  expect:
+  - An HTTPS listener requires a security policy
+  - A security policy is a combination of protocols and ciphers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

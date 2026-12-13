@@ -1,0 +1,20 @@
+id: cks-q-0002
+exam: cks
+lang: zh-hans
+scenario: 一个 API Pod 向一个数据库 Pod 发起 TCP 连接。API Pod 在出站方向处于隔离状态，数据库 Pod 在入站方向处于隔离状态。API 的出站规则匹配数据库，但没有入站规则匹配 API。
+question: 是什么原因导致连接被阻止？
+options:
+- id: a
+  text: 目标端的入站策略也需要允许该连接。
+- id: b
+  text: 每项 NetworkPolicy 都必须在两个端点使用相同的策略名称。
+- id: c
+  text: 数据库必须为响应数据包单独允许一条规则。
+- id: d
+  text: Pod 不能跨越 Service 边界连接到另一个 Pod。
+explanation:
+  correct: 当两个端点在相关方向上都处于隔离状态时，源端出站和目标端入站都必须允许该连接。已允许连接的回复流量会被隐式允许。
+  wrong:
+    b: 源 Pod 和目标 Pod 的策略名称无需相同。每项策略都会选择 Pod，并描述适用的流量。
+    c: 已允许连接的回复流量会被隐式允许，因此响应数据包不需要额外的反向规则。
+    d: NetworkPolicy 适用于涉及 Pod 的连接；Service 不会一概阻止 Pod 之间的通信。

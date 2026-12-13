@@ -1,0 +1,23 @@
+id: lfcs-q-0017
+exam: lfcs
+lang: de
+scenario: Ein Administrator hat eine XML-Datei eines Gasts geprüft und möchte sie registrieren, damit sie auch im
+  gestoppten Zustand im Domaininventar von libvirt bleibt. Der Gast soll erst während eines Wartungsfensters gestartet
+  werden.
+question: Welcher Befehl registriert die persistente Definition, ohne den Gast zu starten?
+options:
+- id: a
+  text: virsh start guest-name
+- id: b
+  text: virsh create guest.xml
+- id: c
+  text: virsh destroy guest-name
+- id: d
+  text: virsh define guest.xml
+explanation:
+  correct: define registriert die Domain-XML als persistente Definition. Das Starten bleibt ein separater Vorgang
+    im Lebenszyklus.
+  wrong:
+    a: start setzt eine libvirt bereits bekannte Domain voraus und ändert ihren Laufzeitzustand auf aktiv.
+    b: create startet sofort eine Domain aus XML und kann einen temporären Laufzeitgast erstellen.
+    c: destroy stoppt einen aktiven Gast sofort. Der Befehl registriert keine XML-Datei.

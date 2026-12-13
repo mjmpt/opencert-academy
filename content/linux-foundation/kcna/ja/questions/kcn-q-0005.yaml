@@ -1,0 +1,21 @@
+id: kcn-q-0005
+exam: kcna
+lang: ja
+scenario: Pod が node に割り当てられず Pending のままです。events には、要求された CPU と affinity の制約を満たす node がないと記録されています。operator は最初にどこを調べるべきですか？
+question: この未スケジュール Pod に該当するレイヤーと証拠はどれですか？
+options:
+- id: a
+  text: container からの readiness probe の応答。
+- id: b
+  text: アプリケーション process の container logs。
+- id: c
+  text: Service の port と targetPort の対応付け。
+- id: d
+  text: scheduler の配置要件と、条件を満たす node の容量。
+explanation:
+  correct: node が割り当てられておらず、scheduling event があることから、resource request と配置制約が原因と考えられます。request と affinity を、条件を満たす
+    node の容量と比較してください。
+  wrong:
+    a: container が実行される前に、その readiness check でアプリケーションの健全性を確認することはできません。
+    b: アプリケーションは node 上でまだ起動していないため、その process の logs からこの配置失敗の原因は分かりません。
+    c: Service の port は、workload が実行され、選択された後のトラフィックに影響します。

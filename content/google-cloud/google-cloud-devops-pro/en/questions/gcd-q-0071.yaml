@@ -1,0 +1,44 @@
+id: gcd-q-0071
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production agent has steady high throughput most of the day and costly queueing at peak. The team is
+  considering Provisioned Throughput.
+question: What analysis best supports the decision?
+options:
+- id: a
+  text: Purchase enough capacity for the single highest observed spike
+- id: b
+  text: Use the lowest historical hour as the sizing target
+- id: c
+  text: Compare sustained demand distribution, reservation utilization, overflow behavior, and fixed cost
+- id: d
+  text: Assume a reservation is free when unused
+answer:
+- c
+explanation:
+  correct: Provisioned Throughput is fixed cost capacity, so use observed demand distribution and utilization while
+    planning for variable traffic.
+  wrong:
+    a: Sizing only for a rare spike can leave reserved capacity underused at other times.
+    b: The lowest historical hour does not represent sustained demand or queueing risk.
+    d: Provisioned capacity has a fixed cost even when workload utilization is low.
+sources:
+- url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - fixed-cost, fixed-term subscription
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

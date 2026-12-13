@@ -1,0 +1,44 @@
+id: lfcs-q-0070
+exam: lfcs
+objective_ids:
+- lfcs-essential-commands-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service configuration repository has one approved unit-file edit and an unrelated modified operations
+  note. The administrator must prepare the unit change for review without including the note.
+question: Which sequence stages and verifies only the approved unit file?
+options:
+- id: a
+  text: Run git add -A, then inspect git status.
+- id: b
+  text: Run git add on the unit path, then inspect git diff --cached and git status.
+- id: c
+  text: Run git commit -a, then inspect the repository log.
+- id: d
+  text: Run git restore on both files, then commit the result.
+answer:
+- b
+explanation:
+  correct: Adding the named path limits the index change, and the cached diff plus status verifies what the next
+    commit would contain.
+  wrong:
+    a: Adding all paths can stage the unrelated note and other files, so it violates the requested scope.
+    c: The -a option stages modifications to tracked files broadly and commits before reviewing the staged patch.
+    d: Restore changes file content rather than preparing the approved edit, and may discard work.
+sources:
+- url: https://git-scm.com/docs/git-status
+  title: git-status documentation
+  checked: '2026-12-13'
+  expect:
+  - The <xy> is a two-letter status code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

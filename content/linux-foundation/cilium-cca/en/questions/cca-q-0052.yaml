@@ -1,0 +1,45 @@
+id: cca-q-0052
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-cluster-mesh-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team wants analytics to reach services from two production clusters, while a test cluster must remain
+  isolated.
+question: Which topology best matches the stated boundary?
+options:
+- id: a
+  text: Enable a single shared Kubernetes API server so both clusters use one control plane.
+- id: b
+  text: Expose every workload through a public load balancer and rely on external DNS only.
+- id: c
+  text: Replace the Cilium datapath with a mandatory application proxy between every pod.
+- id: d
+  text: A partial mesh limits connectivity to selected cluster groups and avoids joining the test cluster to the
+    production trust domain.
+answer:
+- d
+explanation:
+  correct: A partial mesh can connect selected production clusters while leaving the test cluster outside that production
+    trust domain.
+  wrong:
+    a: A shared API server would not provide the stated selective production connectivity boundary.
+    b: Public exposure is unnecessary and does not keep the test cluster outside the production trust domain.
+    c: Mandatory application proxies are not the Cluster Mesh topology for selective cluster connectivity.
+sources:
+- url: https://docs.cilium.io/en/stable/network/clustermesh/intro/
+  title: Multi-Cluster (Cluster Mesh), Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - single trust domain
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

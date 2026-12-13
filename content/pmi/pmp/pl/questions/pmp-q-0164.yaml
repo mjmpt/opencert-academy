@@ -1,0 +1,20 @@
+id: pmp-q-0164
+exam: pmp
+lang: pl
+scenario: Podczas przeglądu zasad zarządzania stwierdzono, że polityki istnieją, ale nikt nie potrafi znaleźć ich aktualnych wersji. Zespoły korzystają z pobranych kopii z różnych okresów.
+question: Który element wspomagający zarządzanie zawiódł?
+options:
+- id: a
+  text: Ustanowienie zasad zarządzania za pomocą kontrolowanych, aktualnych i dostępnych zasobów procesów organizacyjnych
+- id: b
+  text: Określenie mierników sukcesu
+- id: c
+  text: Wyznaczenie progów eskalacji
+- id: d
+  text: Raportowanie stanu projektu
+explanation:
+  correct: Zarządzanie za pomocą zasobów procesów organizacyjnych wymaga, aby były one kontrolowane i aktualne. Nieaktualne kopie oznaczają, że system zarządzania nie istnieje w użytecznej postaci.
+  wrong:
+    b: Mierniki nie pomogą w podejmowaniu decyzji, jeśli zespoły nie mogą ich znaleźć.
+    c: Progi zapisane w zagubionych dokumentach nie uruchamiają eskalacji.
+    d: Raportowanie stanu opisuje odchylenia. Kontrola zasobów im zapobiega.

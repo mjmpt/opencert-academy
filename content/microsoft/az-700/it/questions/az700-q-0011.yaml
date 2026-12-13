@@ -1,0 +1,22 @@
+id: az700-q-0011
+exam: az-700
+lang: it
+scenario: Un’organizzazione gestisce NVA supportate i cui annunci di route cambiano quando vengono aggiunte reti
+  di filiali. Attualmente, gli ingegneri aggiornano gli elenchi di route statiche su ogni appliance.
+question: Quale servizio di Azure è progettato per scambiare route dinamicamente con le appliance?
+options:
+- id: a
+  text: Connection troubleshoot di Network Watcher eseguito secondo una pianificazione.
+- id: b
+  text: Azure NAT Gateway con un prefisso IP pubblico associato.
+- id: c
+  text: Azure Route Server, che usa lo scambio di route BGP con la NVA supportata.
+- id: d
+  text: Una zona DNS pubblica con record per ogni prefisso di filiale.
+explanation:
+  correct: Azure Route Server scambia route tra Azure e le NVA supportate usando BGP, riducendo la manutenzione
+    manuale delle route quando cambiano i prefissi.
+  wrong:
+    a: Connection troubleshoot diagnostica la connettività, non è un servizio di routing dinamico.
+    b: NAT Gateway fornisce la traduzione dell’indirizzo sorgente in uscita. Non scambia route di rete.
+    d: I record DNS associano nomi a indirizzi e non installano route di rete.

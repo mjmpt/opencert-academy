@@ -1,0 +1,45 @@
+id: kcsa-q-0051
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.11
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security review confirms a PVC uses the approved StorageClass, but the auditor asks whether the records
+  are encrypted at rest and whether claim deletion erases them.
+question: Which evidence should the operator gather to answer both concerns?
+options:
+- id: a
+  text: The claim access mode and the Pod's replica count.
+- id: b
+  text: The PVC name and its Bound status alone.
+- id: c
+  text: Backend encryption and key configuration plus tested reclaim and disposal behavior.
+- id: d
+  text: The namespace name and the StorageClass description only.
+answer:
+- c
+explanation:
+  correct: Kubernetes claim state does not establish backend encryption or secure erasure. Verify the storage system,
+    key controls, and lifecycle behavior.
+  wrong:
+    a: Access mode and replica count do not prove encryption or disposal behavior.
+    b: Bound confirms a volume is associated with a claim, not how the backend protects or deletes data.
+    d: A class description is useful context but does not demonstrate effective encryption or deletion behavior.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+  title: Storage Classes
+  checked: '2026-12-13'
+  expect:
+  - provisioner
+  - reclaimPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

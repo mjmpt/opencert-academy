@@ -1,0 +1,42 @@
+id: psmi-q-0006
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A dashboard reports that 18 of 20 pilot users completed a task.
+question: The pilot included only internal staff using a new device model  How should the team present the result?
+options:
+- id: a
+  text: As a guaranteed completion rate for all customers.
+- id: b
+  text: Hide the result because the sample is not statistically conclusive.
+- id: c
+  text: As an observation with the sample and limits stated, then inspect whether broader evidence is needed.
+- id: d
+  text: Replace the result with the team’s forecast.
+answer:
+- c
+explanation:
+  correct: The observation is useful when its scope and limits are visible; it can guide further inspection.
+  wrong:
+    a: The narrow pilot does not warrant a population-wide guarantee.
+    b: Incomplete evidence should be represented with its limitations, not hidden.
+    d: A forecast is different from the observed result.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Transparency enables inspection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

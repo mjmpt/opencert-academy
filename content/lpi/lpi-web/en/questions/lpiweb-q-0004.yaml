@@ -1,0 +1,37 @@
+id: lpiweb-q-0004
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A developer edited a template and a test. They staged only those files, then made another unrelated local
+  edit before committing. The reviewer asks to verify exactly what the commit will contain.
+question: Which Git view should the developer inspect before creating the commit?
+options:
+- id: a
+  text: The diff of staged changes, together with the status of the working tree.
+- id: b
+  text: The most recent commit message from the current branch.
+- id: c
+  text: The unstaged diff alone, because it includes every staged change.
+- id: d
+  text: The list of remote repositories configured for the project.
+answer:
+- a
+explanation:
+  correct: The staged diff shows the content selected for the next commit, while status makes remaining working-tree
+    edits visible.
+  wrong:
+    b: A prior message says nothing about the changes currently staged.
+    c: The unstaged diff omits changes already staged for commit.
+    d: Remote configuration identifies sharing locations but does not show selected file content.
+sources:
+- url: https://git-scm.com/docs/git
+  title: Git reference manual
+  checked: '2026-12-13'
+  expect:
+  - Basic Snapshotting
+status: draft

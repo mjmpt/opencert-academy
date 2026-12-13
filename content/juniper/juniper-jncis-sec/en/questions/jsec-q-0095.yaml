@@ -1,0 +1,45 @@
+id: jsec-q-0095
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-sd-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A newly deployed cloud-ready SRX has a QR code. The operations team has confirmed the correct Security
+  Director Cloud organization and device serial against its deployment record.
+question: Which onboarding route best matches this device state?
+options:
+- id: a
+  text: Use brownfield adoption and manually copy generated CLI commands because every SRX requires it
+- id: b
+  text: Use the greenfield guided flow with the device QR code
+- id: c
+  text: Import the device as a policy object and publish a policy to trigger enrollment
+- id: d
+  text: Wait for an on-prem subscription job because cloud onboarding cannot use QR codes
+answer:
+- b
+explanation:
+  correct: Juniper documents QR code onboarding for new, cloud-ready SRX firewalls as a greenfield method.
+  wrong:
+    a: Brownfield adoption addresses existing in-service devices and is not required for every SRX.
+    c: Policy publication deploys policy to managed devices; it does not enroll a new firewall.
+    d: The cloud quick start expressly describes QR-based onboarding. An on-prem subscription workflow is a different
+      product path.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/sd-cloud/sd-cloud-user-guide/user-guide/topics/task/greenfield-onboarding.html
+  title: Onboard Greenfield SRX Series Firewalls Using QR Code
+  checked: '2026-12-13'
+  expect:
+  - using a QR code
+  - cloud-ready SRX Series Firewalls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

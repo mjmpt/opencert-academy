@@ -1,0 +1,22 @@
+id: lfcs-q-0004
+exam: lfcs
+lang: de
+scenario: Ein Datenbankdienst ist als fehlgeschlagen gemeldet, und der Bereitschaftsadministrator benötigt eine kompakte Übersicht
+  über den jüngsten Zustand und die zugehörigen Diagnosemeldungen.
+question: Welcher Befehl eignet sich am besten, um zuerst die Unit und ihre aktuellen Statusdetails zu prüfen?
+options:
+- id: a
+  text: ps -ef, da es das Unit-Ergebnis und die Journalmeldungen ausgibt.
+- id: b
+  text: systemctl status database.service, da es die Unit und aktuelle Details zusammenfasst.
+- id: c
+  text: systemctl enable database.service, da das Aktivieren den aktuellen Fehlergrund anzeigt.
+- id: d
+  text: killall database, da das Stoppen des Prozesses den Unit-Zustand anzeigt.
+explanation:
+  correct: systemctl status dient zur Prüfung einer Unit und zeigt ihren aktuellen Zustand mit nützlichem aktuellem Diagnosekontext
+    an.
+  wrong:
+    a: ps kann Prozesse anzeigen, meldet aber weder das Unit-Ergebnis von systemd noch den Journal-Kontext der Unit.
+    c: enable konfiguriert über Startbeziehungen, ob eine Unit beim Systemstart gestartet wird. Es ist kein Diagnosebefehl.
+    d: killall ändert den Prozesszustand und kann Beweise beeinträchtigen, ohne den aufgezeichneten Dienstausfall zu ermitteln.

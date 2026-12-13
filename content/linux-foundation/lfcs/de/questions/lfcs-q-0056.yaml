@@ -1,0 +1,24 @@
+id: lfcs-q-0056
+exam: lfcs
+lang: de
+scenario: Ein Server kann unter /var/cache keine neuen kleinen Dateien erstellen. df -h zeigt beträchtlichen freien
+  Speicherplatz, und das Dateisystem ist im Lese-Schreib-Modus eingehängt.
+question: Welche Prüfung testet am besten, ob dem Dateisystem die Einträge für Dateimetadaten ausgegangen sind?
+options:
+- id: a
+  text: Führen Sie lsblk -f aus, um die Größen der Blockgeräte zu vergleichen.
+- id: b
+  text: Führen Sie du -sh /var/cache aus, um den Speicherplatz des Verzeichnisses zu ermitteln.
+- id: c
+  text: Führen Sie df -i für das Dateisystem aus, das /var/cache enthält.
+- id: d
+  text: Führen Sie mount -a aus, um alle konfigurierten Dateisysteme erneut einzuhängen.
+explanation:
+  correct: df -i gibt die Inode-Auslastung aus. Damit lässt sich eine Erschöpfung erkennen, auch wenn noch Datenblöcke
+    frei sind.
+  wrong:
+    a: lsblk gibt das Layout der Blockgeräte und Dateisystemkennungen aus, aber keine verfügbaren Inode-Anzahlen.
+    b: du schätzt den von Verzeichnisinhalten belegten Speicherplatz und gibt den Inode-Pool des Dateisystems nicht
+      aus.
+    d: mount -a versucht, konfigurierte Dateisysteme einzuhängen, und diagnostiziert nicht die Inode-Verfügbarkeit
+      eines bereits eingehängten Dateisystems.

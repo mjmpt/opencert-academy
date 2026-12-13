@@ -1,0 +1,20 @@
+id: awsscs-q-0029
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 某个 CloudFront 分配配置了 AWS WAF Web ACL，但一项受控测试显示，公共 Application Load Balancer 源站会接受直接请求。攻击者可以使用源站 DNS 名称绕过该分配。
+question: 应进行什么更改来消除已发现的绕过途径，同时保留边缘检查设计？
+options:
+- id: a
+  text: 增加 CloudFront 对象 TTL，减少源站收到的缓存未命中请求
+- id: b
+  text: 向分配添加另一条匹配源站 DNS 名称的 WAF 规则
+- id: c
+  text: 从公共 DNS 中删除源站 DNS 记录，但让其侦听器仍可访问
+- id: d
+  text: 将源站的可访问范围限制为预期的 CloudFront 路径和必需的运行状况检查
+explanation:
+  correct: 限制对源站的直接访问，可防止客户端绕过分配及其关联的 Web ACL。
+  wrong:
+    a: 较长的 TTL 可能会减少部分源站请求，但无法阻止直接连接到负载均衡器。
+    b: 分配规则会评估经过 CloudFront 的请求，无法筛选绕过该分配的请求。
+    c: 删除 DNS 记录并不能阻止客户端访问已知或发现的公共侦听器地址。

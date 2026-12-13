@@ -1,0 +1,46 @@
+id: lfcs-q-0075
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-essential-commands-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service starts successfully from a terminal but fails under systemd because its `ExecStart` contains
+  `receiver --watch /data > /var/log/receiver.log`. The administrator needs the application to remain supervised
+  and its output to reach the journal.
+question: What is the best correction to the unit command?
+options:
+- id: a
+  text: Run the receiver directly without shell operators and rely on systemd journal capture.
+- id: b
+  text: Add `After=network.target` so systemd interprets the redirection.
+- id: c
+  text: Keep the command unchanged and set Type=forking.
+- id: d
+  text: Add `RemainAfterExit=yes` so the shell parses the command.
+answer:
+- a
+explanation:
+  correct: systemd executes `ExecStart` without a shell by default. A direct executable invocation is appropriate,
+    and standard output and error can be captured by the service journal.
+  wrong:
+    b: '`After=` expresses ordering between units. It has no effect on command-line interpretation or output redirection.'
+    c: '`Type=forking` changes how systemd detects startup completion. It does not add shell parsing for `>`.'
+    d: '`RemainAfterExit` affects active-state reporting for a process that exits. It neither creates a shell nor
+      redirects output.'
+sources:
+- url: https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
+  title: systemd.service
+  checked: '2026-12-13'
+  expect:
+  - Commands that are executed when this service is started
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

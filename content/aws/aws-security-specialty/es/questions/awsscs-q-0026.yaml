@@ -1,0 +1,25 @@
+id: awsscs-q-0026
+exam: aws-security-specialty
+lang: es
+scenario: Un minorista sirve tráfico HTTPS a través de una distribución de CloudFront y quiere inspeccionar las
+  rutas de las solicitudes y el contenido de las consultas antes de que las solicitudes lleguen a su aplicación.
+  El equipo necesita un control administrado de AWS asociado a ese recurso perimetral.
+question: ¿Qué control debe configurar el ingeniero de seguridad para la coincidencia de solicitudes?
+options:
+- id: a
+  text: Una política de caché de CloudFront que defina la caducidad de los objetos
+- id: b
+  text: Una ACL web de AWS WAF asociada a la distribución de CloudFront
+- id: c
+  text: Una política de bucket de Amazon S3 asociada al bucket de registros de la aplicación
+- id: d
+  text: Un plan de respuesta de AWS Shield sin asociación a una ACL web
+explanation:
+  correct: Las ACL web de AWS WAF inspeccionan los atributos de las solicitudes HTTP(S) y se pueden asociar a recursos
+    de CloudFront.
+  wrong:
+    a: Una política de caché controla el comportamiento del almacenamiento en caché y no proporciona coincidencia
+      de reglas de WAF.
+    c: Una política de bucket controla el acceso a S3, no la evaluación de solicitudes de los espectadores en CloudFront.
+    d: Shield aborda la protección contra DDoS y no sustituye una ACL web para las reglas basadas en condiciones
+      de solicitudes.

@@ -1,0 +1,20 @@
+id: ghf-q-0047
+exam: github-foundations
+lang: ko
+scenario: 엔지니어가 정제된 재현 예제가 담긴 비밀 Gist를 만들고, 해당 URL을 공급업체 담당자에게 보냅니다.
+question: 엔지니어는 해당 Gist에 대해 어떤 접근 권한을 가정해야 하나요?
+options:
+- id: a
+  text: 리포지토리 공동 작업자만 볼 수 있습니다.
+- id: b
+  text: 풀 리퀘스트가 병합된 후에만 표시됩니다.
+- id: c
+  text: URL을 받은 사람은 누구나 볼 수 있습니다.
+- id: d
+  text: 열려면 GitHub Pages 배포가 필요합니다.
+explanation:
+  correct: 비밀 Gist는 목록에 표시되지 않지만, URL을 아는 사람은 볼 수 있습니다.
+  wrong:
+    a: Gist URL은 리포지토리 공동 작업자만 사용할 수 있도록 제한되지 않습니다.
+    b: Gist는 풀 리퀘스트 병합 상태와 별개입니다.
+    d: Gist는 Pages 배포에 의존하지 않습니다.

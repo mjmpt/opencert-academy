@@ -1,0 +1,27 @@
+id: awsscs-q-0018
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um comandante de incidente aprovou o isolamento de uma carga de trabalho EC2 suspeita. A equipe de segurança quer
+  um fluxo de trabalho repetível do Systems Manager Automation.
+question: Qual projeto limita mais diretamente as alterações não intencionais?
+options:
+- id: a
+  text: Receber um ID de instância, verificar as tags de conta e ambiente, registrar os controles atuais, exigir aprovação
+    e, em seguida, aplicar e confirmar o controle de quarentena.
+- id: b
+  text: Permitir que o analista iniciador passe qualquer operação de API como parâmetro para que o runbook possa lidar com
+    casos futuros.
+- id: c
+  text: Conceder acesso de administrador à função de serviço do runbook para que nenhum erro de autorização de API interrompa
+    a contenção.
+- id: d
+  text: Encerrar a instância imediatamente e confiar em uma análise posterior dos logs para determinar se o isolamento era
+    necessário.
+explanation:
+  correct: A validação do alvo, o comportamento limitado, a aprovação e a verificação após a ação restringem tanto o raio
+    de impacto quanto os relatos falsos de sucesso.
+  wrong:
+    b: Operações arbitrárias transformam um fluxo de trabalho controlado em uma interface de execução genérica, com efeitos
+      imprevisíveis.
+    c: O acesso de administrador excede as necessidades de ação do runbook e aumenta o impacto de erros ou uso indevido.
+    d: O encerramento é destrutivo e pode remover o contexto necessário à investigação. O plano prevê o isolamento aprovado.

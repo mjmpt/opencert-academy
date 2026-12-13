@@ -1,0 +1,25 @@
+id: az700-q-0041
+exam: az-700
+lang: es
+scenario: Un minorista necesita que las solicitudes a `/catalog/*` se reenvíen a un origen de almacenamiento, mientras
+  que `/api/*` continúa dirigiéndose al origen de la aplicación. El nombre de host público debe seguir siendo el
+  mismo.
+question: ¿Qué configuración de Front Door debe usar el ingeniero?
+options:
+- id: a
+  text: Crear un segundo punto de conexión de Front Door y pedir a los usuarios que accedan a él para obtener los
+    archivos de catálogo
+- id: b
+  text: Cambiar el registro DNS para que las solicitudes de catálogo se resuelvan en la cuenta de almacenamiento
+- id: c
+  text: Crear una ruta para el patrón de ruta de catálogo y asociarla al grupo de orígenes de almacenamiento
+- id: d
+  text: Establecer el encabezado de host del origen de la aplicación en el nombre de host de la cuenta de almacenamiento
+explanation:
+  correct: La configuración de rutas de Front Door acepta patrones de rutas URL y vincula los dominios a grupos
+    de orígenes.
+  wrong:
+    a: Un segundo punto de conexión requeriría un punto de entrada diferente y no permite seleccionar rutas en el
+      nombre de host existente.
+    b: DNS resuelve nombres de host, no rutas URL, por lo que no puede dirigir estas dos rutas de forma independiente.
+    d: El encabezado de host identifica el host de la solicitud al backend y no implementa la selección de rutas.

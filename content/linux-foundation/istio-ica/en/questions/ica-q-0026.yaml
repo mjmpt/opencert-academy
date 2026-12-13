@@ -1,0 +1,48 @@
+id: ica-q-0026
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A logistics application has `dispatch` pods with labels `track: stable` and `track: candidate`. A VirtualService
+  routes a header-marked request to subset `candidate`, but the request has no usable endpoints.'
+question: Which configuration should the operator verify first to make the named subset resolve to the candidate
+  pods?
+options:
+- id: a
+  text: Add a second Gateway server with a host matching the Kubernetes pod label.
+- id: b
+  text: Confirm a DestinationRule defines subset `candidate` with a selector matching the candidate pod labels.
+- id: c
+  text: Add a URI rewrite to the VirtualService so the candidate subset is created during routing.
+- id: d
+  text: Increase the candidate route weight because weights create endpoints for a subset.
+answer:
+- b
+explanation:
+  correct: A subset is declared by a DestinationRule and selected using workload labels. The name in the route must
+    correspond to that declaration.
+  wrong:
+    a: A Gateway controls traffic entering through a gateway. Its server host does not define workload subsets or
+      select pod labels.
+    c: A rewrite changes request properties before forwarding. It cannot create a subset or make its selector match
+      pods.
+    d: Route weights divide traffic among configured destinations. They cannot supply endpoint membership for an
+      undefined or empty subset.
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/virtual-service/
+  title: Virtual Service reference (Istio)
+  checked: '2026-12-13'
+  expect:
+  - VirtualService
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: lfcs-q-0011
+exam: lfcs
+lang: de
+scenario: Ein systemd-Kalendertimer war während eines Wartungsneustarts inaktiv, und ein geplanter Exportzeitpunkt verstrich.
+  Das Team möchte einen einzelnen Lauf, sobald der Timer wieder aktiviert wird.
+question: Welche Timereinstellung sorgt für diese nachträgliche Aktivierung?
+options:
+- id: a
+  text: Setzen Sie Unit=partner-export.timer in der Service-Unit.
+- id: b
+  text: Setzen Sie Persistent=true für den Kalendertimer.
+- id: c
+  text: Setzen Sie AccuracySec=0 und entfernen Sie den OnCalendar-Ausdruck.
+- id: d
+  text: Setzen Sie OnBootSec=0, damit der Dienst alle verpassten Kalenderereignisse wiederholt.
+explanation:
+  correct: Persistent=true speichert den letzten Auslösezeitpunkt eines Kalendertimers und aktiviert den Dienst bei erneuter
+    Aktivierung, wenn während der Inaktivität ein Ereignis verstrichen ist.
+  wrong:
+    a: Unit= benennt den Dienst, den ein Timer aktiviert, und gehört in die Timerkonfiguration. Ein Verweis auf einen anderen
+      Timer würde kein Nachholverhalten anfordern.
+    c: AccuracySec steuert das Zeitfenster für die Ausführung, während das Entfernen von OnCalendar den benötigten Kalenderauslöser
+      des Teams entfernt.
+    d: OnBootSec ist eine monotone Verzögerung nach dem Systemstart und kein Mechanismus zum Nachholen verpasster Kalenderereignisse.

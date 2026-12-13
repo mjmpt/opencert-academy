@@ -1,0 +1,44 @@
+id: otca-q-0067
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment service remains healthy while its tracing exporter cannot reach the telemetry backend. The team
+  wants to avoid turning the backend outage into failed customer requests.
+question: Which behavior best follows OpenTelemetry error handling guidance?
+options:
+- id: a
+  text: Let an exporter exception fail each request so no trace is lost.
+- id: b
+  text: Retry synchronously until the backend accepts every span.
+- id: c
+  text: Disable all instrumentation permanently after the first failed export.
+- id: d
+  text: Keep application requests independent and report export failures through diagnostics.
+answer:
+- d
+explanation:
+  correct: Export failures should not produce unhandled runtime exceptions that change application behavior. Diagnostics
+    still help operators investigate delivery.
+  wrong:
+    a: Coupling customer requests to telemetry delivery can make an observability outage an application outage.
+    b: Unbounded synchronous retry can add latency and make application availability depend on the backend.
+    c: A temporary destination failure does not justify permanently disabling instrumentation.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/error-handling/
+  title: Error handling in OpenTelemetry
+  checked: '2026-12-13'
+  expect:
+  - MUST NOT throw unhandled exceptions at runtime
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

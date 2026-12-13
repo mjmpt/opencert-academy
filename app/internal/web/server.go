@@ -3,12 +3,14 @@
 package web
 
 import (
+	"bytes"
 	"context"
 	"crypto/hmac"
 	"crypto/rand"
 	"crypto/sha256"
 	"embed"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"html/template"
@@ -79,6 +81,7 @@ type Server struct {
 	legal  map[string]template.HTML // "lang/terms", "lang/privacy"
 	// legalSHA holds the SHA-256 (hex) of each served legal Markdown file.
 	legalSHA map[string]string
+	palette  []paletteItem
 	assets   map[string]string // file name -> content hash for cache busting
 	mux      *http.ServeMux
 	pop      popularCache // "most popular" ranking, refreshed hourly
@@ -94,6 +97,7 @@ func New(cfg Config, lib *content.Library, st *store.Store, m mail.Mailer, breac
 		return nil, err
 	}
 	s.seal = seal
+	s.palette = s.buildPalette()
 	if err := s.loadAssets(); err != nil {
 		return nil, err
 	}
@@ -501,13 +505,31 @@ func (s *Server) allow(w http.ResponseWriter, r *http.Request, key string, limit
 
 // ---- static assets ----
 
+// Hash and export the same bytes so offline caches also update when a
+// course is added or renamed. JSON encoding escapes script delimiters.
+func (s *Server) assetBytes(p string) ([]byte, error) {
+	b, err := staticFS.ReadFile(p)
+	if err != nil || !s.cfg.Static || p != "static/app.js" {
+		return b, err
+	}
+	data, err := json.Marshal(s.palette)
+	if err != nil {
+		return nil, err
+	}
+	const marker = "/*OCA_PALETTE*/[]"
+	if bytes.Count(b, []byte(marker)) != 1 {
+		return nil, errors.New("missing or duplicate palette marker")
+	}
+	return bytes.Replace(b, []byte(marker), data, 1), nil
+}
+
 func (s *Server) loadAssets() error {
 	s.assets = map[string]string{}
 	return fs.WalkDir(staticFS, "static", func(p string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
 			return err
 		}
-		b, err := staticFS.ReadFile(p)
+		b, err := s.assetBytes(p)
 		if err != nil {
 			return err
 		}
@@ -527,6 +549,15 @@ func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 	} else {
 		w.Header().Set("Cache-Control", "public, max-age=300")
+	}
+	if s.cfg.Static && name == "app.js" {
+		b, err := s.assetBytes("static/app.js")
+		if err != nil {
+			http.Error(w, "asset unavailable", http.StatusInternalServerError)
+			return
+		}
+		http.ServeContent(w, r, name, time.Time{}, bytes.NewReader(b))
+		return
 	}
 	http.ServeFileFS(w, r, staticFS, "static/"+name)
 }

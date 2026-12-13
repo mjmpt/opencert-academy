@@ -1,0 +1,44 @@
+id: ghadmin-q-0035
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A repository team has code owner review for sensitive paths and required test checks. A pull request has
+  approval, but tests are still running.
+question: What should the merge standard require?
+options:
+- id: a
+  text: Wait for the required checks to complete successfully as well as required review.
+- id: b
+  text: Merge and disable the checks, since a human has reviewed the diff.
+- id: c
+  text: Merge because approval proves the code passed automated validation.
+- id: d
+  text: Remove code owner review because tests are available.
+answer:
+- a
+explanation:
+  correct: When both review and test checks are required, merge only after the required approval and successful
+    check results are present.
+  wrong:
+    b: Human review does not satisfy required automated checks, and disabling them bypasses a merge safeguard.
+    c: Approval confirms review, not that tests have passed.
+    d: Removing code owner review discards a required path-specific safeguard instead of meeting it.
+sources:
+- url: https://docs.github.com/en/pull-requests/concepts/writing-code-for-a-project
+  title: Writing code for a project
+  checked: '2026-12-13'
+  expect:
+  - GitHub Actions can run continuous integration on every push to your pull request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

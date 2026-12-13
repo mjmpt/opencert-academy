@@ -1,0 +1,43 @@
+id: ghadmin-q-0065
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator sees no secret alerts for a repository during an incident.
+question: Which conclusion is supported by the security overview documentation?
+options:
+- id: a
+  text: The feature may not have been enabled or configured to detect the issue.
+- id: b
+  text: The incident must be outside GitHub because no alert is shown.
+- id: c
+  text: The repository has no exposed credentials because the overview is empty.
+- id: d
+  text: The repository owner has already resolved every possible exposure.
+answer:
+- a
+explanation:
+  correct: An empty view does not prove the absence of undetected issues or that the feature was enabled.
+  wrong:
+    b: The absence of an alert does not establish where an incident originated.
+    c: An empty alert view is not proof of no exposure.
+    d: The view does not establish repository owner actions or complete resolution.
+sources:
+- url: https://docs.github.com/en/code-security/concepts/security-at-scale/security-overview
+  title: Security overview
+  checked: '2026-12-13'
+  expect:
+  - All views show information and metrics for the default branches
+  - If there are no alerts shown in security overview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

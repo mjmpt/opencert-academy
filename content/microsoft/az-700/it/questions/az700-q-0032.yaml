@@ -1,0 +1,22 @@
+id: az700-q-0032
+exam: az-700
+lang: it
+scenario: Un ingegnere della sicurezza deve ispezionare solo il traffico Virtual WAN selezionato tramite una NVA
+  firewall integrata.
+question: Quale approccio limita meglio le modifiche di routing indesiderate?
+options:
+- id: a
+  text: Propagare tutte le route a una singola tabella predefinita e ispezionare tutti i flussi
+- id: b
+  text: Definire una route policy per i prefissi selezionati e convalidare i percorsi di andata e ritorno
+- id: c
+  text: Rimuovere le connessioni VNet per impedire alle filiali di raggiungere le reti spoke
+- id: d
+  text: Distribuire nell’hub una VM qualsiasi del Marketplace e impostarla come hop successivo
+explanation:
+  correct: Una route policy selettiva instrada il traffico previsto attraverso l’ispezione. È necessario verificare
+    entrambe le direzioni, affinché l’ispezione stateful osservi flussi simmetrici.
+  wrong:
+    a: La propagazione ampia di tutte le route può modificare traffico non correlato e non è selettiva.
+    c: Rimuovere le connessioni non implementa un’ispezione selettiva e interrompe la raggiungibilità richiesta.
+    d: Nell’hub si possono distribuire come NVA integrate solo integrazioni qualificate.

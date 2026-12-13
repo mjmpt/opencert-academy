@@ -1,0 +1,47 @@
+id: az700-q-0008
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A private DNS zone contains the correct database record and is linked to the application VNet. An application
+  VM uses a custom DNS server configured directly on the VNet and cannot resolve the name.
+question: What is the best next design check?
+options:
+- id: a
+  text: Configure the custom resolver to forward the private suffix through an Azure DNS Private Resolver inbound
+    endpoint
+- id: b
+  text: Replace the private zone with a public DNS zone
+- id: c
+  text: Confirm the VM has an Internet-facing public IP address
+- id: d
+  text: Peer the VNet with itself so the private zone link is applied
+answer:
+- a
+explanation:
+  correct: The VM sends queries to its custom resolver. That resolver needs a forwarding path to Azure DNS, such
+    as a conditional forwarder targeting the resolver inbound endpoint.
+  wrong:
+    b: Changing the zone to public would expose a namespace and still would not correct the custom DNS query path.
+    c: An Internet-facing address is unrelated to resolution of the private zone and would not fix the custom resolver
+      path.
+    d: A private DNS zone link and VNet peering serve different purposes; peering a VNet with itself is not a DNS
+      solution.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  title: Azure DNS Private Resolver overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure DNS Private Resolver is a fully managed, highly available service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

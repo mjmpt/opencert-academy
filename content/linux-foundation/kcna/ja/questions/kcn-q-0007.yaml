@@ -1,0 +1,20 @@
+id: kcn-q-0007
+exam: kcna
+lang: ja
+scenario: operator が Pod manifest を適用した後、nodeName が空のまま Pending の Pod を確認しました。次に行う確認として最も有用なのはどれですか？
+question: node が割り当てられなかった理由を説明するため、operator はどの証拠を使うべきですか？
+options:
+- id: a
+  text: container の application log を読み、起動エラーを調べる。
+- id: b
+  text: Service に ClusterIP があるか確認する。
+- id: c
+  text: ConfigMap に新しい resourceVersion があるか確認する。
+- id: d
+  text: Pod の events を読み、条件を満たす node の容量と制約を調べる。
+explanation:
+  correct: 割り当て前の Pending Pod は、まだ node 上での実行段階に達していません。次に確認すべき証拠は、Pod の events とスケジューリングの制約です。
+  wrong:
+    a: 実行中の container がないため、application の起動 log は出力されていません。
+    b: Service の address によって、この Pod を scheduler が割り当てられるかどうかは決まりません。
+    c: ConfigMap の revision は、Pod が起動してそれを利用する場合には関係することがありますが、node が選択されなかった理由は説明しません。

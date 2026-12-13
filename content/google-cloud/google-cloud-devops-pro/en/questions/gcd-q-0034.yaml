@@ -1,0 +1,45 @@
+id: gcd-q-0034
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release pipeline pushes an image, then starts promotion immediately. The security team observes that
+  the scan result is sometimes still pending at deployment time.
+question: What should the pipeline do before it authorizes promotion?
+options:
+- id: a
+  text: Assume that a missing finding list means the image has no vulnerabilities.
+- id: b
+  text: Promote the mutable tag and rescan it after production traffic begins.
+- id: c
+  text: Treat the build success status as proof that the image scan passed.
+- id: d
+  text: Wait for analysis for the candidate digest and evaluate its findings against an explicit policy.
+answer:
+- d
+explanation:
+  correct: The scan is associated with an image digest and the pipeline should evaluate available results using
+    a defined policy before promotion.
+  wrong:
+    a: Missing or pending data is not evidence of a clean scan.
+    b: A mutable tag can point to another image and post-deployment scanning delays the control.
+    c: Build success does not establish that the vulnerability policy passed.
+sources:
+- url: https://docs.cloud.google.com/artifact-analysis/docs/scanning-types
+  title: Types of Artifact Analysis scanning
+  checked: '2026-12-13'
+  expect:
+  - Artifact Analysis scans new images when they're uploaded to Artifact Registry
+  - based on the image's digest
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

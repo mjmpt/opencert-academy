@@ -1,0 +1,24 @@
+id: lfcs-q-0098
+exam: lfcs
+lang: de
+scenario: Ein Projektverzeichnis muss der Gruppe `reviewers` Lese- und Suchrechte für neu erstellte untergeordnete
+  Objekte gewähren. Die vorhandenen Dateien sind bereits korrekt eingerichtet.
+question: Welche Änderung entspricht der Anforderung?
+options:
+- id: a
+  text: Allen aktuellen Dateien eine Zugriffs-ACL hinzufügen und die Verzeichnisgruppe entfernen
+- id: b
+  text: Eine ACL für den übergeordneten Dateisystem-Einhängepunkt festlegen
+- id: c
+  text: Den Verzeichniseigentümer in reviewers ändern und den Modus 700 festlegen
+- id: d
+  text: Eine Standard-Gruppen-ACL für das Verzeichnis festlegen und ein neu erstelltes untergeordnetes Objekt überprüfen
+explanation:
+  correct: Eine Verzeichnis-Standard-ACL ist die Vererbungsvorlage für darunter erstellte untergeordnete Objekte.
+    Überprüfen Sie die tatsächlichen Berechtigungen des Objekts, da der Erstellungsmodus die vererbten Rechte einschränkt.
+  wrong:
+    a: Das Ticket betrifft künftige untergeordnete Objekte, während die vorhandenen Dateien bereits korrekt sind.
+      Eine Änderung der Eigentümerschaft ist nicht relevant und zu weitreichend.
+    b: Eine ACL für einen Einhängepunkt ist kein Ersatz für die Standard-ACL-Richtlinie des Verzeichnisses.
+    c: Modus 700 schließt den Gruppenzugriff aus, und eine Änderung des Eigentümers erstellt nicht die angeforderte
+      Vererbungsregel.

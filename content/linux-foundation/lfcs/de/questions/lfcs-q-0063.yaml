@@ -1,0 +1,23 @@
+id: lfcs-q-0063
+exam: lfcs
+lang: de
+scenario: Auf einem systemd-Server wurde eine Swap-Datei zu /etc/fstab hinzugefügt. Die Datei ist gültig, aber der Administrator
+  möchte den Eintrag jetzt testen und bestätigen, dass er aktiviert wurde.
+question: Welche Aktionsfolge testet direkt geeignete fstab-Swap-Einträge und überprüft die aktuelle Aktivierung?
+options:
+- id: a
+  text: systemctl daemon-reload ausführen, dann swapon --show.
+- id: b
+  text: swapoff -a ausführen, dann /etc/fstab prüfen.
+- id: c
+  text: mkswap -a ausführen, dann die Ausgabe von free prüfen.
+- id: d
+  text: systemctl daemon-reload ausführen, dann swapon -a und swapon --show.
+explanation:
+  correct: Nach der Bearbeitung von fstab aktualisiert systemd durch erneutes Laden die generierten Units. swapon -a aktiviert
+    geeignete Einträge, und --show überprüft die aktiven Bereiche.
+  wrong:
+    a: Erneutes Laden allein aktiviert den fstab-Eintrag nicht, daher zeigt die Ausgabe nur den vorherigen aktiven Zustand
+      an.
+    b: swapoff -a deaktiviert bekannte Swap-Bereiche, statt die Aktivierung des neuen Eintrags zu testen.
+    c: mkswap -a ist nicht der Aktivierungsbefehl und würde keine fstab-Einträge einlesen.

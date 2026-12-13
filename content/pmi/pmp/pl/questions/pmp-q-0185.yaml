@@ -1,0 +1,16 @@
+id: pmp-q-0185
+exam: pmp
+lang: pl
+scenario: "Przez trzy tygodnie codziennie pomijano kontrolę zmian przy pilnych poprawkach. Wartość bazowa projektu jest fikcją, a audytorzy nie mogą odtworzyć, co wdrożono."
+question: "Jak przywrócić kontrolę bez wstrzymywania pilnych działań?"
+options:
+- { id: a, text: "Całkowicie zakazać pilnych poprawek" }
+- { id: b, text: "Nadal pomijać kontrolę i odtworzyć dokumentację z pamięci przy zamknięciu projektu" }
+- { id: c, text: "Zatwierdzić z mocą wsteczną wszystkie zmiany bez analizy" }
+- { id: d, text: "Stosować przyspieszoną kontrolę zmian: szybką ocenę wpływu, zatwierdzenie przez upoważnioną osobę i dokumentację tego samego dnia dla pilnych zmian wprowadzanych awaryjnie" }
+explanation:
+  correct: "Ścieżka awaryjna w ramach kontroli zmian pozwala zachować zarówno szybkość działania, jak i możliwość prześledzenia zmian. Zakazy wstrzymują potrzebne poprawki, a odtwarzanie zdarzeń z pamięci nie spełnia wymogów audytu."
+  wrong:
+    a: "Zakaz działań awaryjnych zepchnie obejścia do nieformalnego obiegu."
+    b: "Odtwarzanie zdarzeń z pamięci nie stanowi wiarygodnego dowodu."
+    c: "Zbiorcze zatwierdzenie z mocą wsteczną oznacza pominięcie kontroli zamaskowane dokumentacją."

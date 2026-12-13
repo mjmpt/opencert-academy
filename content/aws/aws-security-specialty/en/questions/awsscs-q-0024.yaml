@@ -1,0 +1,47 @@
+id: awsscs-q-0024
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An incident commander has isolated a compromised workload and restored service from a trusted image. During
+  validation, investigators discover a second account with related activity.
+question: What should the commander do next?
+options:
+- id: a
+  text: Close the incident because the original workload passed its health check.
+- id: b
+  text: Continue recovery without changing the existing incident scope.
+- id: c
+  text: Return to analysis, expand the scope, and apply containment where the evidence warrants it.
+- id: d
+  text: Delete the second account's resources before recording their state.
+answer:
+- c
+explanation:
+  correct: Incident response phases can repeat. Related activity in another account changes scope and requires analysis,
+    with containment based on the threat and impact.
+  wrong:
+    a: Application health does not establish that related resources and identities are safe or that the incident
+      is contained.
+    b: Continuing recovery under a known incomplete scope risks returning affected systems before understanding
+      the broader event.
+    d: Deleting resources before preserving relevant evidence can impair investigation and may cause avoidable service
+      impact.
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: Operations, Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - these phases do not necessarily happen sequentially
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

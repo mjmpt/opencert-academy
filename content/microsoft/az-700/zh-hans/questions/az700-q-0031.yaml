@@ -1,0 +1,20 @@
+id: az700-q-0031
+exam: az-700
+lang: zh-hans
+scenario: 团队提议在与已连接分支网络相同的地址范围内放置中心，因为该中心由 Microsoft 管理。
+question: 正确的设计响应是什么？
+options:
+- id: a
+  text: 预留唯一的中心前缀，并与已连接网络范围进行核对
+- id: b
+  text: 允许地址重叠，因为中心路由器会转换分支地址
+- id: c
+  text: 使用 Basic SKU，因为它接受地址重叠
+- id: d
+  text: 启用 ExpressRoute Direct 以消除地址限制
+explanation:
+  correct: 预留一个未出现在 IPAM 分配中的前缀，确保中心和分支路由明确无歧义。
+  wrong:
+    b: Virtual WAN 不会自动通过地址转换使重叠的地址空间能够被唯一地路由。
+    c: Basic SKU 无法解决地址重叠问题。
+    d: ExpressRoute Direct 与中心地址规划无关。

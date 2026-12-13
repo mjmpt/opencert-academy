@@ -1,0 +1,45 @@
+id: lpiweb-q-0035
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A booking form needs text that can grow when users change their browser's base font size. Its inline labels
+  should remain at the root text scale, and paragraph spacing should stay proportional to each line's font size.
+question: Which declaration set best matches those requirements?
+options:
+- id: a
+  text: '`font-size: 16px; line-height: 24px`'
+- id: b
+  text: '`font-size: 2vw; line-height: 24px`'
+- id: c
+  text: '`font-size: 1rem; line-height: 1.5`'
+- id: d
+  text: '`font-size: 1px; line-height: 150px`'
+answer:
+- c
+explanation:
+  correct: A rem value is relative to the root element's font size. A unitless line-height acts as a multiplier
+    based on the element's font size, keeping the line spacing proportional.
+  wrong:
+    a: Fixed pixel values do not express the requested relationship to the root text size or the current font size.
+    b: Viewport width is not the requested text scaling context, and the fixed line height is not proportional.
+    d: The one-pixel text size is unusable for the requested labels, while the fixed line height creates excessive
+      empty space.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Values_and_units
+  title: CSS values and units (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - Root font-relative length units
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: vaultadv-q-0059
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-6b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A client sends a policy update to a performance standby because its load balancer distributes requests
+  across all healthy nodes.
+question: How does the performance standby handle this storage-changing request?
+options:
+- id: a
+  text: It applies the policy locally and reconciles it with other nodes later
+- id: b
+  text: It rejects the request because standbys accept no client traffic
+- id: c
+  text: It sends the request to every standby for parallel application
+- id: d
+  text: It forwards the request to the active node over the cluster connection
+answer:
+- d
+explanation:
+  correct: A performance standby forwards requests that modify Vault storage to the active node.
+  wrong:
+    a: Shared storage writes are not independently applied and reconciled by each standby.
+    b: Performance standbys serve eligible reads and forward writes.
+    c: Standbys do not coordinate writes by broadcasting them to all nodes.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/performance-standby
+  title: Use performance standby nodes
+  checked: '2026-12-13'
+  expect:
+  - If a storage write is detected the standby will forward the request over the cluster port connection to the
+    active node.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

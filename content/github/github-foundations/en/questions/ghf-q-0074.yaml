@@ -1,0 +1,42 @@
+id: ghf-q-0074
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants a chart showing only open security-labeled work for the next iteration.
+question: Which configuration best matches the request?
+options:
+- id: a
+  text: Historical chart, X-axis Time, no filter
+- id: b
+  text: Current chart, X-axis Iteration, filter to the security label and open status
+- id: c
+  text: Current chart, X-axis Assignee, filter by closed status
+- id: d
+  text: Historical chart, group by repository and archive completed items
+answer:
+- b
+explanation:
+  correct: A current chart with iteration, label, and status filters matches this queue question.
+  wrong:
+    a: A historical time series does not target the current iteration queue.
+    c: Assignee and closed status do not match the request.
+    d: This configuration aligns the current view and filters.
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/configuring-charts
+  title: Configuring charts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - To change the field used for your chart's X-axis, select the X-axis dropdown
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

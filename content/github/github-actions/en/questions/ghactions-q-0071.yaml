@@ -1,0 +1,44 @@
+id: ghactions-q-0071
+exam: github-actions
+objective_ids:
+- gha-actions-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team publishes a public action repository and wants users to discover it through Marketplace's standard
+  automatic listing process.
+question: Where should the action metadata file be located for that listing?
+options:
+- id: a
+  text: In a hidden .github directory only
+- id: b
+  text: In the repository root
+- id: c
+  text: In the workflow caller repository
+- id: d
+  text: In the release archive without repository metadata
+answer:
+- b
+explanation:
+  correct: GitHub's Marketplace publishing guidance says the metadata file must be at the repository root for automatic
+    listing.
+  wrong:
+    a: A nested metadata file does not meet the stated root location for automatic listing.
+    c: The consumer's workflow repository does not host the publisher's action metadata.
+    d: An archive-only file is not the repository-root metadata expected by the publishing flow.
+sources:
+- url: https://docs.github.com/en/actions/creating-actions/publishing-actions-in-github-marketplace
+  title: Publishing actions in GitHub Marketplace
+  checked: '2026-12-13'
+  expect:
+  - action.yml
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

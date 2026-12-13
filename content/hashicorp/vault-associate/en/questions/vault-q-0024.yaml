@@ -1,0 +1,46 @@
+id: vault-q-0024
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A policy uses `kv-app/data/billing/*`, but the KV v2 engine is actually mounted at `kv-apps`. Reads through
+  the application fail.
+question: What correction should be made before changing capabilities?
+options:
+- id: a
+  text: Align the policy path with the actual mount name, then test the exact API request path.
+- id: b
+  text: Change the secret name to include the missing s in the mount.
+- id: c
+  text: Add every capability to kv-app/* to hide the mount mismatch.
+- id: d
+  text: Grant list on the metadata endpoint because it repairs a data path typo.
+answer:
+- a
+explanation:
+  correct: The policy pattern must match the real API path, including the mount name. Broadening conceals rather
+    than fixes the error. Renaming data or granting metadata listing does not correct the policy path.
+  wrong:
+    b: The mount prefix is configuration, not part of the secret name. Correct the policy to the actual API path.
+    c: A broad wildcard conceals the incorrect mount name and grants unrelated paths.
+    d: List on metadata does not fix a mismatched data path prefix.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/policies
+  title: Policies (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - Policies are deny by default
+  - Policies are written in HCL or JSON
+  - describe which paths in Vault a user or machine is allowed to access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

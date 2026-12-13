@@ -1,0 +1,87 @@
+# Facts checked against Databricks official certification page and exam guide on 2026-12-12.
+exams:
+  - id: databricks-data-engineer-associate
+    vendor: Databricks
+    name: "Databricks Certified Data Engineer Associate"
+    code: "Data Engineer Associate"
+    version: "Exam guide effective May 4, 2026"
+    target_for_content: true
+    version_notes: "The guide states that this exam version went live May 4, 2026. Its current exam outline is transcribed below as short paraphrases."
+    exam_languages: [en, ja, pt-br, ko]
+    language_notes: "The official page lists English, Japanese, Brazilian Portuguese and Korean. Polish is not listed."
+    question_count: "45 scored questions; exams may also contain unscored items that do not affect the score"
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: "not published; Databricks sets it through statistical analysis"
+    aliases: ["Data Engineer Associate", "Databricks Certified Data Engineer Associate"]
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass, minutes], note: "OCA practice pool size, duration and 70 percent practice threshold are estimates, not Databricks exam facts. The live exam has 45 scored questions and 90 minutes; its passing score is not published." }
+    price_usd: "200 (plus applicable taxes)"
+    retirement: "not stated; certification validity is 2 years"
+    level: associate
+    checked: 2026-12-13
+    notes: "No prerequisite. Databricks recommends at least six months of hands-on experience. Exams may include unscored items."
+    sources:
+      - https://www.databricks.com/learn/certification/data-engineer-associate
+      - https://www.databricks.com/sites/default/files/2026-03/databricks-certified-data-engineer-associate-exam-guide-may-4-2026.pdf
+    domains:
+      - id: dbde-plat
+        name: "Databricks Intelligence Platform"
+        weight: "6%"
+        objectives:
+          - { id: dbde-plat-1, name: "Explain core platform architecture, Delta Lake and Unity Catalog" }
+          - { id: dbde-plat-2, name: "Select compute by workload characteristics, limits and cost" }
+      - id: dbde-ing
+        name: "Data Ingestion and Loading"
+        weight: "21%"
+        objectives:
+          - { id: dbde-ing-1, name: "Use batch, streaming and incremental ingestion from files and Lakeflow Connect connectors" }
+          - { id: dbde-ing-2, name: "Load cloud object storage files incrementally with COPY INTO" }
+          - { id: dbde-ing-3, name: "Use Auto Loader schema enforcement and evolution in batch modes" }
+          - { id: dbde-ing-4, name: "Configure Lakeflow Connect for enterprise source ingestion" }
+          - { id: dbde-ing-5, name: "Use JDBC, ODBC or REST clients in notebooks to land data in storage or governed tables" }
+          - { id: dbde-ing-6, name: "Choose ingestion methods based on scale, frequency, data type and governance needs" }
+          - { id: dbde-ing-7, name: "Ingest semi-structured and unstructured data into governed Delta tables" }
+      - id: dbde-xform
+        name: "Data Transformation and Modeling"
+        weight: "22%"
+        objectives:
+          - { id: dbde-xform-1, name: "Clean bronze data with PySpark or SQL and write standardized silver tables" }
+          - { id: dbde-xform-2, name: "Combine DataFrames using joins and union operations" }
+          - { id: dbde-xform-3, name: "Change columns, rows and table structures, filter records and explode arrays" }
+          - { id: dbde-xform-4, name: "Deduplicate data and compute aggregations on DataFrames" }
+          - { id: dbde-xform-5, name: "Tune Spark parameters and measure performance again" }
+          - { id: dbde-xform-6, name: "Build and distinguish Gold layer views, materialized views, streaming tables and tables" }
+          - { id: dbde-xform-7, name: "Apply data quality checks and validation to Silver and Gold datasets" }
+      - id: dbde-jobs
+        name: "Working with Lakeflow Jobs"
+        weight: "16%"
+        objectives:
+          - { id: dbde-jobs-1, name: "Orchestrate retries, branching and looping control flow with Lakeflow Jobs" }
+          - { id: dbde-jobs-2, name: "Configure common job task types, dependencies and DAG task graphs" }
+          - { id: dbde-jobs-3, name: "Schedule jobs with scheduled, file-arrival and table-update triggers" }
+          - { id: dbde-jobs-4, name: "Choose time-based or data-driven triggers for pipeline dependencies" }
+      - id: dbde-cicd
+        name: "Implementing CI/CD"
+        weight: "10%"
+        objectives:
+          - { id: dbde-cicd-1, name: "Use Databricks Git integration to branch, commit, push and create pull requests" }
+          - { id: dbde-cicd-2, name: "Configure environment-specific bundle variables and overrides across targets" }
+          - { id: dbde-cicd-3, name: "Deploy Declarative Automation Bundles to promote workspace assets across environments" }
+          - { id: dbde-cicd-4, name: "Use the Databricks CLI to validate and deploy bundles and workspace assets in CI/CD" }
+      - id: dbde-opt
+        name: "Troubleshooting, Monitoring and Optimization"
+        weight: "10%"
+        objectives:
+          - { id: dbde-opt-1, name: "Compare job run durations with historical performance baselines" }
+          - { id: dbde-opt-2, name: "Monitor job status, task graphs, blockers, runtimes and failure rates" }
+          - { id: dbde-opt-3, name: "Diagnose skew, shuffling and disk spill from Spark stage metrics" }
+          - { id: dbde-opt-4, name: "Explain Liquid Clustering and predictive optimization" }
+          - { id: dbde-opt-5, name: "Diagnose cluster startup failures, library conflicts and out-of-memory conditions" }
+      - id: dbde-gov
+        name: "Governance and Security"
+        weight: "15%"
+        objectives:
+          - { id: dbde-gov-1, name: "Distinguish and operate Unity Catalog managed and external tables" }
+          - { id: dbde-gov-2, name: "Set hierarchy-appropriate GRANT, REVOKE and DENY controls for principals" }
+          - { id: dbde-gov-3, name: "Use column masking and row-level security to limit data visibility by group" }
+          - { id: dbde-gov-4, name: "Explain Unity Catalog ABAC policies for centralized row filters and column masks" }

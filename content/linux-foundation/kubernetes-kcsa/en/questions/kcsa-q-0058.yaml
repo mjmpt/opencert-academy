@@ -1,0 +1,43 @@
+id: kcsa-q-0058
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A batch Pod in namespace billing must read a ConfigMap through the Kubernetes API. The operator wants
+  the Pod to use a workload identity rather than a developer's kubeconfig.
+question: Which identity should the operator assign to the Pod?
+options:
+- id: a
+  text: The node's kubelet identity copied into the container.
+- id: b
+  text: A dedicated ServiceAccount in the billing namespace.
+- id: c
+  text: A cluster certificate authority certificate mounted as the Pod identity.
+- id: d
+  text: A normal user account created with a Kubernetes API request.
+answer:
+- b
+explanation:
+  correct: A ServiceAccount is a Kubernetes API object used for workload identity and can be selected in a Pod specification.
+  wrong:
+    a: Reusing the node identity expands the workload's trust and is not the normal per-workload identity pattern.
+    c: A CA certificate verifies certificates in a trust relationship; it is not itself a workload identity credential.
+    d: Normal user accounts are not represented by Kubernetes API objects and are not created with an API call.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+  title: Authenticating
+  checked: '2026-12-13'
+  expect:
+  - objects which represent normal user accounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsscs-q-0009
+exam: aws-security-specialty
+lang: ko
+scenario: 보안 엔지니어는 의심되는 DNS 조회와 일치하는 레코드를 Resolver 쿼리 로그 그룹에서 찾지 못했습니다. 워크로드 VPC에서는 애플리케이션 팀이 사용자 지정 DNS 전달을 구성할 수 있습니다.
+question: 가장 적절한 첫 번째 결론과 후속 조치는 무엇입니까?
+options:
+- id: a
+  text: Resolver 로그는 모든 DNS 경로의 기준 정보이므로 해당 호스트 이름은 조회되지 않았다고 결론 내립니다.
+- id: b
+  text: DNS 조회는 관리 이벤트이므로 CloudTrail 이벤트 기록 보관 기간을 늘립니다.
+- id: c
+  text: 기존 쿼리 결과를 완전하게 만들기 위해 사용자 지정 전달자를 비활성화합니다.
+- id: d
+  text: 빈 결과를 증거로 간주하기 전에 워크로드의 Resolver 경로와 로깅 구성을 확인합니다.
+explanation:
+  correct: Resolver 쿼리 로그는 구성된 Resolver 경로를 다룹니다. 사용자 지정 전달 경로는 다른 Resolver를 사용할 수 있으므로, 결과가 없다는 점을 해석하기 전에 로그 범위를 확인해야 합니다.
+  wrong:
+    a: Resolver 로그 그룹이 있다는 사실만으로 모든 워크로드 쿼리가 로깅된 Resolver 엔드포인트를 통과한다고 볼 수는 없습니다.
+    b: DNS 쿼리 레코드는 CloudTrail 관리 이벤트가 아니며, 이벤트 기록 보관 기간을 늘려도 이 데이터 소스가 추가되지 않습니다.
+    c: 프로덕션 Resolver 경로를 비활성화하면 서비스에 지장을 주며 이전 쿼리 발생 여부도 확인할 수 없습니다. 기존 경로를 먼저 추적하고 계측하십시오.

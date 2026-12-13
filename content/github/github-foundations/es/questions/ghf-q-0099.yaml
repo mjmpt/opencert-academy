@@ -1,0 +1,24 @@
+id: ghf-q-0099
+exam: github-foundations
+lang: es
+scenario: Un equipo necesita alertas confiables sobre avisos de vulnerabilidad que afectan a una dependencia. Un
+  ingeniero sigue al responsable de mantenimiento del proyecto y ve actividad en el panel.
+question: ¿Qué debería hacer el equipo a continuación?
+options:
+- id: a
+  text: Suponga que seguir al proyecto otorga acceso a avisos privados y repositorios de la organización.
+- id: b
+  text: Considere el panel personal como un registro de auditoría completo de todos los eventos del repositorio.
+- id: c
+  text: Mantenga el seguimiento para descubrir actividad y utilice el proceso aprobado de supervisión del repositorio
+    o de seguridad para las alertas requeridas.
+- id: d
+  text: Elimine la dependencia porque seguirla no puede sustituir un proceso de seguridad.
+explanation:
+  correct: Seguir ayuda a descubrir actividad pública, mientras que las alertas de vulnerabilidad requeridas deben
+    provenir de un proceso aprobado de supervisión de seguridad o del repositorio.
+  wrong:
+    a: Seguir no otorga acceso a avisos ni repositorios privados.
+    b: Un flujo del panel no es un registro completo y duradero de todos los eventos del repositorio.
+    d: Seguir no sustituye la supervisión de seguridad, pero eso por sí solo no significa que se deba eliminar la
+      dependencia.

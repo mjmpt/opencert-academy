@@ -1,0 +1,46 @@
+id: otca-q-0016
+exam: cncf-otca
+objective_ids:
+- cncf-otca-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A sampled checkout trace shows most elapsed time in a child span for inventory lookup. The incident lead
+  asks whether this proves the inventory service caused a regional slowdown.
+question: Which conclusion is best supported by the trace alone?
+options:
+- id: a
+  text: Every checkout in the region experienced the same inventory delay.
+- id: b
+  text: The inventory service has a confirmed hardware failure.
+- id: c
+  text: Inventory lookup consumed most elapsed time in this sampled request, so additional evidence is needed to
+    establish the broader cause.
+- id: d
+  text: The checkout user received a successful result because the root span ended.
+answer:
+- c
+explanation:
+  correct: Span timing locates elapsed time for the observed request, but sampling and missing causal evidence limit
+    broader claims.
+  wrong:
+    a: One sampled trace cannot establish how common the behavior was across all checkouts.
+    b: A slow span does not identify a hardware failure without supporting evidence.
+    d: A completed root span does not by itself establish the business outcome seen by the user.
+sources:
+- url: https://opentelemetry.io/docs/concepts/observability-primer/
+  title: Observability primer (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - A span represents a single unit of work or operation
+  - Distributed tracing lets you observe requests as they propagate through complex
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13

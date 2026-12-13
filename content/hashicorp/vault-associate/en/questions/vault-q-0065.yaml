@@ -1,0 +1,44 @@
+id: vault-q-0065
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service reads a database credential from Vault. The response includes a lease ID and renewable metadata,
+  and the service must continue using the credential safely.
+question: What should its client do?
+options:
+- id: a
+  text: Copy the password into KV and ignore the lease metadata.
+- id: b
+  text: Track the lease and renew when appropriate, while handling expiry or renewal failure.
+- id: c
+  text: Rotate the Transit key used by the database connection.
+- id: d
+  text: Renew the database authentication mount instead of the credential lease.
+answer:
+- b
+explanation:
+  correct: A lease-aware client must manage the credential's lifecycle and stop relying on it if renewal fails or
+    it expires.
+  wrong:
+    a: Copying the value does not extend its lease or keep the issued database account valid.
+    c: Transit key rotation concerns cryptographic keys, not a database credential lease.
+    d: The authentication mount handles client authentication. It is not the lease for this issued secret.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/databases
+  title: Database Secrets Engine | Vault
+  checked: '2026-12-12'
+  expect:
+  - lease_duration 1h lease_renewable true
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: lfcs-q-0085
+exam: lfcs
+objective_ids:
+- lfcs-essential-commands-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A deployment ticket names `reports.example.org`, but operators suspect the renewed certificate was issued
+  only for a different virtual host.
+question: Which OpenSSL command directly checks whether the certificate matches the ticket hostname?
+options:
+- id: a
+  text: '`openssl x509 -in report.pem -noout -issuer`'
+- id: b
+  text: '`openssl x509 -in report.pem -noout -checkend 86400`'
+- id: c
+  text: '`openssl verify -CAfile roots.pem report.pem`'
+- id: d
+  text: '`openssl x509 -in report.pem -noout -checkhost reports.example.org`'
+answer:
+- d
+explanation:
+  correct: The `-checkhost` option tests the certificate against the requested DNS host name.
+  wrong:
+    a: The issuer field identifies the signing certificate authority, not the service name.
+    b: '`-checkend` checks an expiration window and says nothing about the identity name.'
+    c: Chain verification with a CA file does not by itself request this hostname comparison.
+sources:
+- url: https://docs.openssl.org/master/man1/openssl-x509/
+  title: openssl-x509, OpenSSL Documentation
+  checked: '2026-12-13'
+  expect:
+  - Check that the certificate matches the specified host
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

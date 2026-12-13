@@ -1,0 +1,25 @@
+id: lfcs-q-0076
+exam: lfcs
+lang: de
+scenario: Ein Datenbankhost weist einen Load Average auf, der höher ist als die Anzahl seiner CPUs, aber `top` zeigt
+  eine erhebliche CPU-Leerlaufzeit. Der Vorfall begann während eines speicherintensiven Berichtsauftrags.
+question: Welche nächste Messung ist am nützlichsten, um zu prüfen, ob Geräte-E/A zur Last beiträgt?
+options:
+- id: a
+  text: '`free -h` einmal ausführen, ohne eine Baseline aufzuzeichnen'
+- id: b
+  text: '`systemctl enable database.service`'
+- id: c
+  text: '`iostat -xz 2 5`'
+- id: d
+  text: '`ps -ef` nach Prozessstartzeit sortiert'
+explanation:
+  correct: Wiederholte erweiterte Gerätestatistiken können zeigen, ob ein Speichergerät während des gemeldeten Zeitraums
+    durchgehend ausgelastet ist, und damit eine E/A-Wartehypothese stützen oder entkräften.
+  wrong:
+    a: Eine einmalige Speicherübersicht zeigt keine Geräteaktivität, und wenig freier Speicher allein ist kein Beleg
+      für eine Überlastung des Speichersystems.
+    b: Die Aktivierung steuert den Start beim Booten und misst weder den Speicher noch diagnostiziert sie die aktuelle
+      Last.
+    d: Eine nach Startzeit sortierte Prozessliste enthält keine Gerätestatistiken und prüft nicht die vermutete
+      E/A-Ursache.

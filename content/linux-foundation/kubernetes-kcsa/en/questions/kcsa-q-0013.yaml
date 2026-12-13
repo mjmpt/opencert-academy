@@ -1,0 +1,43 @@
+id: kcsa-q-0013
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release manager finds that two node pools pulled different contents after a shared image tag was moved.
+question: Which change gives the Deployment a stable reference to the intended artifact?
+options:
+- id: a
+  text: Copy the tag into a Pod annotation for auditing.
+- id: b
+  text: Keep the mutable tag and set imagePullPolicy to Always.
+- id: c
+  text: Set the image to the content digest recorded by the release pipeline.
+- id: d
+  text: Increase replicas so each node receives the same image.
+answer:
+- c
+explanation:
+  correct: A digest identifies the image contents immutably, so all nodes pull the intended artifact even if a tag
+    moves.
+  wrong:
+    a: An annotation records text for auditing but does not control which image the Deployment pulls.
+    b: Always refreshes the mutable tag but does not make its contents stable across pulls.
+    d: More replicas do not ensure nodes pull identical contents from a mutable tag.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - imagePullPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

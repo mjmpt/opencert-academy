@@ -1,0 +1,17 @@
+id: pmp-q-0015
+exam: pmp
+lang: pl
+scenario: "U podstaw konfliktu leży sprzeczność wartości: dział marketingu obiecuje termin uruchomienia, który według dowodów inżynierów nie jest bezpieczny. Podczas spotkania komitetu sterującego narastają emocje."
+question: "Która sekwencja najlepiej pozwoli zarządzić tym konfliktem?"
+options:
+  - { id: a, text: "Przeprowadzić głosowanie bez względu na dowody dotyczące bezpieczeństwa" }
+  - { id: b, text: "Po cichu wybrać termin wskazany przez inżynierów i go ogłosić" }
+  - { id: c, text: "Przeanalizować kontekst, w tym dowody, zobowiązania i tolerancję ryzyka, ułatwić uzgodnienie rozwiązania podczas spotkania i zapisać jego uzasadnienie" }
+  - { id: d, text: "Zakończyć spotkanie do czasu opadnięcia emocji, nie ustalając terminu" }
+explanation:
+  correct: "Konflikt wartości związany z dowodami dotyczącymi bezpieczeństwa wymaga analizy kontekstu, ułatwienia uzgodnienia rozwiązania i zapisania jego podstaw. Potajemny wybór oraz głosowanie bez uwzględnienia dowodów są nieskuteczne."
+  wrong:
+    a: "Głosowanie większościowe nie może unieważnić dowodów dotyczących bezpieczeństwa."
+    b: "Potajemny wybór niszczy zaufanie i może naruszać zobowiązania."
+    d: "Zakończenie spotkania bez wskazania dalszego postępowania jedynie odsuwa moment konfrontacji."
+---

@@ -1,0 +1,20 @@
+id: ghactions-q-0053
+exam: github-actions
+lang: ja
+scenario: 共有ワークフローファイルでは workflow_call が宣言されています。呼び出し元ではチームがそのファイルへの参照を追加しましたが、actions/checkout の隣にあるステップ内に配置しています。
+question: 再利用可能なワークフローへの参照はどこに移動すべきですか？
+options:
+- id: a
+  text: jobs の下にあるジョブレベルの uses キー
+- id: b
+  text: on.pull_request イベントリスト
+- id: c
+  text: checkout ステップの env マップ
+- id: d
+  text: 再利用可能なワークフローの secrets 宣言
+explanation:
+  correct: 再利用可能なワークフローは jobs.<job_id>.uses を使ってジョブ内から直接呼び出すため、参照はジョブレベルに配置します。
+  wrong:
+    b: イベントトリガーはワークフローの開始タイミングを決めるものであり、別のワークフローファイルを呼び出しません。
+    c: 環境変数はステップに値を渡すものであり、ワークフローの呼び出し箇所ではありません。
+    d: secrets 宣言は呼び出されるワークフローが受け取るデータを定義するものであり、呼び出し元からそのワークフローを呼び出すものではありません。

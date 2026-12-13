@@ -1,0 +1,21 @@
+id: ghf-q-0054
+exam: github-foundations
+lang: pt-br
+scenario: Um desenvolvedor revisou uma tarefa delimitada que envolve vários arquivos e quer que o Copilot edite arquivos e
+  execute comandos relevantes no IDE.
+question: Qual recurso do Copilot foi criado para realizar essa tarefa usando ferramentas?
+options:
+- id: a
+  text: Somente conclusão em linha
+- id: b
+  text: Modo Agent
+- id: c
+  text: Somente modo Plan
+- id: d
+  text: Alterar o modelo do chat
+explanation:
+  correct: O modo Agent pode trabalhar de forma autônoma em uma tarefa, usar ferramentas, editar arquivos e executar comandos.
+  wrong:
+    a: A conclusão em linha oferece sugestões de código, mas não executa uma tarefa com várias etapas.
+    c: O modo Plan produz um plano de implementação em vez de executá-lo.
+    d: Alterar o modelo não executa uma tarefa por si só.

@@ -1,0 +1,45 @@
+id: cks-q-0061
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release pipeline scans Kubernetes YAML with Trivy, but reviewers discover the job runs `trivy fs` without
+  selecting misconfiguration checks.
+question: Which change enables that scanner category for the filesystem target?
+options:
+- id: a
+  text: Replace the target with a Kubernetes audit policy.
+- id: b
+  text: Add `--scanners misconfig` to the `trivy fs` command.
+- id: c
+  text: Add a Pod Security label to the scanner's container.
+- id: d
+  text: Run the scan only after applying the files to production.
+answer:
+- b
+explanation:
+  correct: Trivy documents that filesystem scanning needs misconfiguration detection enabled through the scanner
+    selection.
+  wrong:
+    a: Audit policy records selected API activity and does not enable static file analysis.
+    c: A namespace label affects Pod Security Admission, not which Trivy scanners run.
+    d: Applying files is unnecessary for filesystem scanning and raises change risk.
+sources:
+- url: https://trivy.dev/docs/dev/docs/scanner/misconfiguration/
+  title: Misconfiguration Scanning (Trivy)
+  checked: '2026-12-13'
+  expect:
+  - --scanners misconfig
+  - not enabled by default
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

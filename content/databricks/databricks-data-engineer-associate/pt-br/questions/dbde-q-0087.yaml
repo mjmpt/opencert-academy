@@ -1,0 +1,24 @@
+id: dbde-q-0087
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Os executores desaparecem repetidamente durante uma etapa de shuffle. O log de eventos não mostra perda
+  de nós, e as falhas se concentram em torno de um intervalo de chaves com distribuição desigual.
+question: Qual é a melhor próxima etapa de diagnóstico?
+options:
+- id: a
+  text: Desativar as tentativas novamente para que a etapa pare de consumir recursos.
+- id: b
+  text: Aumentar a memória do driver porque toda falha do Spark é coordenada pelo driver.
+- id: c
+  text: Inspecionar as tarefas com falha e as métricas da etapa e, em seguida, testar uma alteração na carga de
+    trabalho que leve em conta a distribuição desigual em uma execução representativa.
+- id: d
+  text: Reinstalar as bibliotecas porque a remoção de executores indica conflito de dependências.
+explanation:
+  correct: As evidências das tarefas e da etapa apontam para uma distribuição desigual dos dados; inspecione-a e
+    teste se a causa está na carga de trabalho.
+  wrong:
+    a: Desativar as tentativas novamente não diagnostica a distribuição desigual e pode fazer problemas transitórios
+      falharem mais rapidamente.
+    b: A memória do driver não é indicada pelas tarefas de executores afetadas pela distribuição desigual.
+    d: A instalação da biblioteca ocorre antes da execução das tarefas e não é indicada pelas evidências desta etapa.

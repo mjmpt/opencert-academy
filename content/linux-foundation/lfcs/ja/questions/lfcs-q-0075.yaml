@@ -1,0 +1,20 @@
+id: lfcs-q-0075
+exam: lfcs
+lang: ja
+scenario: サービスは端末からは正常に起動しますが、`ExecStart` に `receiver --watch /data > /var/log/receiver.log` が含まれているため、systemd のもとでは失敗します。管理者は、アプリケーションを監視下に置いたまま、その出力をジャーナルに送る必要があります。
+question: ユニットのコマンドを修正する最善の方法はどれですか？
+options:
+- id: a
+  text: シェル演算子を使わずに受信プロセスを直接実行し、systemd のジャーナル収集に任せる。
+- id: b
+  text: systemd がリダイレクトを解釈するよう `After=network.target` を追加する。
+- id: c
+  text: コマンドは変更せず、Type=forking を設定する。
+- id: d
+  text: シェルがコマンドを解析するよう `RemainAfterExit=yes` を追加する。
+explanation:
+  correct: systemd はデフォルトでシェルを介さずに `ExecStart` を実行します。実行ファイルを直接呼び出すのが適切であり、標準出力と標準エラーはサービスのジャーナルに記録できます。
+  wrong:
+    b: '`After=` はユニット間の順序関係を指定します。コマンドラインの解釈や出力のリダイレクトには影響しません。'
+    c: '`Type=forking` は、systemd が起動完了を検出する方法を変更します。`>` のシェル解析を追加するものではありません。'
+    d: '`RemainAfterExit` は、プロセスが終了した場合のアクティブ状態の報告に影響します。シェルを作成することも、出力をリダイレクトすることもありません。'

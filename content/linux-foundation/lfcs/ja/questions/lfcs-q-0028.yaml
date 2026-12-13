@@ -1,0 +1,20 @@
+id: lfcs-q-0028
+exam: lfcs
+lang: ja
+scenario: Linuxサーバーでchronyが動作しています。監視ダッシュボードにはデーモンの稼働が表示されていますが、最新のtracking出力ではホストが同期されていないと示されています。
+question: chronyのソースと現在の選択状態を表示するコマンドはどれですか？
+options:
+- id: a
+  text: timedatectl set-timezone UTC
+- id: b
+  text: date --set="now"
+- id: c
+  text: timedatectl timesync-status
+- id: d
+  text: chronyc sources -v
+explanation:
+  correct: chronyc sources -vはchronyの現在の時刻ソースを表示し、詳細なステータス列によって各ソースの状態を解釈できます。
+  wrong:
+    a: タイムゾーンを変更すると現地時刻の表示が変わりますが、chronyのソース選択には関係ありません。
+    b: 時計を手動で設定しても、ソースの選択状態は表示されず、継続的な同期も確立されません。
+    c: このtimedatectlのステータス操作はsystemd-timesyncd用であり、chronyのソース選択を詳細に表示するものではありません。

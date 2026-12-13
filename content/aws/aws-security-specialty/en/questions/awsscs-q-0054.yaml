@@ -1,0 +1,48 @@
+id: awsscs-q-0054
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster migration changes the security configuration for node-to-node traffic. Engineers show that every
+  node sits in private subnets and that Flow Logs record accepted connections. The architect needs evidence that
+  the data exchanged between nodes is encrypted.
+question: Which evidence most directly answers the architect's question?
+options:
+- id: a
+  text: The cluster service's documented inter-node encryption setting and its deployed value.
+- id: b
+  text: A Flow Log record showing accepted traffic between two node interfaces.
+- id: c
+  text: A security group rule allowing only the cluster's node security group.
+- id: d
+  text: A route table showing that the cluster has no route to an internet gateway.
+answer:
+- a
+explanation:
+  correct: Inter-node encryption is service-specific. The documented setting and its deployed value establish whether
+    the cluster configuration enables that protection.
+  wrong:
+    b: Flow Logs show network traffic metadata and acceptance, not TLS negotiation or payload encryption.
+    c: A narrow security group limits which interfaces can connect, but authorization at the network layer does
+      not encrypt the traffic.
+    d: A private route limits network exposure but does not indicate whether payloads are cryptographically protected
+      between nodes.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain5.html
+  title: 'Content Domain 5: Data Protection'
+  checked: '2026-12-13'
+  expect:
+  - inter-resource encryption in transit
+  - inter-node encryption configurations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: tfadv-q-0015
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1e
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team moves a managed database resource into a module and renames its local label. The database must
+  remain the same remote object, and the deployment review should show a state address migration rather than replacement.
+question: Which change best communicates the address transition to Terraform?
+options:
+- id: a
+  text: Remove the old block and accept the planned destroy and create actions.
+- id: b
+  text: Add a moved block from the old address to the new module address.
+- id: c
+  text: Import the database again under the new address without checking state.
+- id: d
+  text: Set refresh to false so the plan skips checking the database.
+answer:
+- b
+explanation:
+  correct: A moved block declares the old and new addresses so Terraform can preserve the existing state binding
+    through a refactor. The plan should be inspected to confirm that the move is recognized.
+  wrong:
+    a: Without an address migration, Terraform can interpret the old object as removed and the new address as an
+      object to create.
+    c: Importing again without checking the current binding risks associating one remote object with multiple resource
+      instances.
+    d: Disabling refresh hides remote changes and does not explain an address transition.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state/refactor
+  title: Refactor state (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - moved block
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

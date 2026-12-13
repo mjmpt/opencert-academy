@@ -1,0 +1,22 @@
+id: az700-q-0044
+exam: az-700
+lang: pt-br
+scenario: Uma empresa está alterando `/old-login` para `/signin`. O endereço no navegador deve ser atualizado para
+  que os favoritos e os links copiados usem o caminho substituto.
+question: Qual comportamento do Front Door atende ao requisito?
+options:
+- id: a
+  text: Uma reescrita de URL de `/old-login` para `/signin`
+- id: b
+  text: Uma regra de cache que armazena a resposta de `/signin` no caminho antigo
+- id: c
+  text: Um caminho de origem que mapeia todas as solicitações para `/signin`
+- id: d
+  text: Um redirecionamento de `/old-login` para a URL HTTPS `/signin`
+explanation:
+  correct: O Front Door usa um redirecionamento para instruir o cliente a solicitar a nova URL HTTPS `/signin`.
+    Uma reescrita altera apenas a solicitação enviada à origem e mantém inalterada a URL exibida ao cliente.
+  wrong:
+    a: Uma reescrita altera a solicitação enviada à origem e mantém inalterada a URL exibida ao cliente.
+    b: O armazenamento em cache altera o reaproveitamento da resposta e não migra a URL visível ao cliente.
+    c: Um caminho de origem altera o encaminhamento para o back-end e não instrui o navegador a atualizar o endereço.

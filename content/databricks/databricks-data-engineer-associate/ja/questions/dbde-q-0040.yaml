@@ -1,0 +1,20 @@
+id: dbde-q-0040
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: 夜間の結合処理では、Sparkのデフォルト設定を使用しています。エンジニアは、実際の入力を読み取った後に適応型クエリ実行がシャッフルパーティションを統合したことを示す証拠を求めています。
+question: 最終プランで、どのシグナルを確認すべきですか？
+options:
+- id: a
+  text: カタログ内のキャッシュされたテーブル
+- id: b
+  text: より大きな初期論理プラン
+- id: c
+  text: ソーステーブルのスキーマの変更
+- id: d
+  text: Coalescedと表示されたCustomShuffleReader
+explanation:
+  correct: Databricksでは、Coalescedプロパティを持つCustomShuffleReaderを、パーティション統合のシグナルとして示しています。
+  wrong:
+    a: カタログキャッシュは、文書化された物理プランの指標ではありません。
+    b: 初期論理プランからは、実行時にAQEがパーティションを統合したことは確認できません。
+    c: スキーマの変更は、このAQE最適化とは関係ありません。

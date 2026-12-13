@@ -1,0 +1,43 @@
+id: redis-q-0011
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A profile reader needs only a customer's display name for a greeting. The profile also stores address,
+  preferences, and support notes.
+question: Which read avoids transferring fields that this request does not use?
+options:
+- id: a
+  text: Use HGETALL and discard every field except display_name.
+- id: b
+  text: Use HGET for the display_name field.
+- id: c
+  text: Use HSET to rewrite display_name before reading it.
+- id: d
+  text: Use HINCRBY on display_name and convert the result to text.
+answer:
+- b
+explanation:
+  correct: HGET retrieves only the requested hash field, avoiding transfer of unused fields.
+  wrong:
+    a: HGETALL transfers every profile field even though the greeting uses only the display name.
+    c: HSET changes the value and does not read it for the greeting.
+    d: HINCRBY treats the field as a number and modifies it, rather than reading the text name.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/compare-data-types/
+  title: Redis hashes
+  checked: '2026-12-13'
+  expect:
+  - store key-value pairs within a single key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

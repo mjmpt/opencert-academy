@@ -1,0 +1,52 @@
+id: tf-q-0024
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An apply failed after some operations completed.
+question: What is the best recovery posture?
+options:
+- id: a
+  text: Inspect active state and remote objects, determine the last successful stage, then make a fresh reviewed
+    plan.
+- id: b
+  text: Delete all local files and start over.
+- id: c
+  text: Assume no changes occurred because the command failed.
+- id: d
+  text: Rerun apply repeatedly without inspection.
+answer:
+- a
+explanation:
+  correct: An apply can partially succeed. Inspect state and remote objects, then create a fresh plan before deciding
+    what to retry.
+  wrong:
+    b: Deleting files does not establish which remote operations succeeded and can remove useful state or plan evidence.
+    c: Terraform may complete some operations before reporting a later error. Treat remote infrastructure and state
+      as potentially changed.
+    d: An apply can partially succeed. Repeated blind runs can duplicate work or worsen the incident. Inspect completed
+      operations first.
+sources:
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Overview of the core Terraform workflow
+  checked: '2026-12-12'
+  expect:
+  - core Terraform workflow
+- url: https://developer.hashicorp.com/terraform/cli/init
+  title: Initialize the Terraform working directory
+  checked: '2026-12-12'
+  expect:
+  - downloading and installing provider plugins
+  - downloading modules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

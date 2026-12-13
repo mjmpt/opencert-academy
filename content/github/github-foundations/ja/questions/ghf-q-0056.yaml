@@ -1,0 +1,20 @@
+id: ghf-q-0056
+exam: github-foundations
+lang: ja
+scenario: ある企業はすでに GitHub Enterprise Cloud を利用しており、Copilot の機能に加えて、さらに多くのエンタープライズ機能を求めています。プランの決定はエンタープライズオーナーが管理します。
+question: オーナーはどのプランを検討すべきですか？
+options:
+- id: a
+  text: Copilot Pro
+- id: b
+  text: Copilot Business のみ
+- id: c
+  text: Copilot Free
+- id: d
+  text: Copilot Enterprise
+explanation:
+  correct: Copilot Enterprise は GitHub Enterprise Cloud を利用する企業向けに設計されており、Business の機能に加えて、さらに多くのエンタープライズ機能を含みます。
+  wrong:
+    a: Pro は個人ユーザー向けに設計されており、エンタープライズのプラン管理には対応していません。
+    b: Business は組織管理に対応していますが、ここで示されているニーズにはエンタープライズ機能も含まれています。
+    c: Free では、エンタープライズ機能の要件を満たせません。

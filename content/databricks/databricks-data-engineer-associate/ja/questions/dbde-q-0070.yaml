@@ -1,0 +1,20 @@
+id: dbde-q-0070
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: リリースワークフローでは、バンドル設定が有効な場合に限り、ステージングにデプロイする必要があります。
+question: デプロイ前のブロッキングステップに使用すべきコマンドはどれですか？
+options:
+- id: a
+  text: databricks bundle validate -t staging
+- id: b
+  text: databricks bundle deploy -t staging
+- id: c
+  text: databricks bundle run -t staging
+- id: d
+  text: databricks bundle destroy -t staging
+explanation:
+  correct: bundle validate はバンドル設定をチェックし、選択されたターゲットとワークスペース ID を報告します。bundle deploy の実行前に、デプロイを制御するゲートとして使用します。
+  wrong:
+    b: これはリソースをデプロイするコマンドであり、デプロイ前の検証ゲートではありません。
+    c: これはリソースを起動するコマンドであり、設定を検証するものではありません。
+    d: これは破壊的なライフサイクルコマンドであり、要求されている検証ではありません。

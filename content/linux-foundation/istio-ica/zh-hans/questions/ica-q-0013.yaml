@@ -1,0 +1,20 @@
+id: ica-q-0013
+exam: istio-ica
+lang: zh-hans
+scenario: 运维工程师需要提高 `istiod` 图表的 CPU 请求值。团队的部署说明中没有拟用的键，而且变更必须与集群当前选用的图表一致。
+question: 在将覆盖值添加到 values 文件之前，工程师应做什么？
+options:
+- id: a
+  text: 将该值添加到 `istio/base` 图表中，因为基础资源负责管理控制平面部署。
+- id: b
+  text: 读取目标 `istio/istiod` 图表的 values，并确认键和值类型。
+- id: c
+  text: 将该值放入 DestinationRule，因为 CPU 请求属于流量策略设置。
+- id: d
+  text: 复制旧版 Istio 中的所有值，并假定键保持不变。
+explanation:
+  correct: '`helm show values` 提供图表可配置的值。工程师应检查目标图表的 values，并在使用前确认所需的键。'
+  wrong:
+    a: base 图表会安装集群范围的 CRD。`istiod` 图表会部署发现服务，因此与其部署设置相关。
+    c: DestinationRule 用于配置服务的流量策略。Kubernetes CPU 请求属于工作负载资源配置。
+    d: 图表值可能会随版本变化。未经检查就复制旧版 values，可能会导致设置过时或不受支持。

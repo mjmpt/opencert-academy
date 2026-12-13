@@ -1,0 +1,16 @@
+id: pmp-q-0188
+exam: pmp
+lang: pl
+scenario: "Opóźnienie dostawcy początkowo zarejestrowano jako ryzyko. Następnie dostawca nie dotrzymał terminu umownego, a zapas czasu zaczął maleć z każdym dniem."
+question: "Który element wspomagający uruchamia działanie?"
+options:
+- { id: a, text: "Rozpoznać, kiedy ryzyko staje się problemem, a następnie wspólnie z odpowiednimi interesariuszami pracować nad jego rozwiązaniem" }
+- { id: b, text: "Nadal traktować to jako ryzyko, które może wystąpić w przyszłości" }
+- { id: c, text: "Poczekać na przegląd ryzyk w następnym kwartale" }
+- { id: d, text: "Ukryć opóźnienie, aby chronić relacje z dostawcą" }
+explanation:
+  correct: "Wyraźnym wymaganiem jest rozpoznanie przejścia od ryzyka do problemu i współpraca nad rozwiązaniem. Zdarzenie, które już wystąpiło i ma wpływ na projekt, jest aktualnym problemem."
+  wrong:
+    b: "Traktowanie bieżącej szkody jako przyszłego zdarzenia marnuje czas na reakcję."
+    c: "Kwartalny cykl przeglądów nie pozwala zarządzać codziennym spadkiem zapasu czasu."
+    d: "Ukrywanie opóźnienia niszczy możliwości naprawy sytuacji."

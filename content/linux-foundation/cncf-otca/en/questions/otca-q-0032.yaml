@@ -1,0 +1,45 @@
+id: otca-q-0032
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application emits structured error logs during failed spans. Operators want to open a log record from
+  a trace and confirm it belongs to the same operation.
+question: What should the instrumentation and logging path preserve for this correlation?
+options:
+- id: a
+  text: The metric aggregation interval and histogram bucket boundaries.
+- id: b
+  text: A copy of the complete trace payload in every log message.
+- id: c
+  text: The resource inventory timestamp without request context.
+- id: d
+  text: The active trace and span identifiers on the related log record.
+answer:
+- d
+explanation:
+  correct: Trace and span identifiers let an operator associate a log record with the trace and specific operation
+    that emitted it.
+  wrong:
+    a: Aggregation settings help interpret metrics, but do not identify the related span in a log.
+    b: Duplicating the full trace in each message is unnecessary and can increase exposure and volume; identifiers
+      support correlation.
+    c: A timestamp and resource context alone may not distinguish concurrent requests or identify a specific span.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/logs/
+  title: Logs (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - OpenTelemetry automatically correlates your logs and traces.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

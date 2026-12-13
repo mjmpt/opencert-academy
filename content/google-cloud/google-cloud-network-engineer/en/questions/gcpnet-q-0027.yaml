@@ -1,0 +1,43 @@
+id: gcpnet-q-0027
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two external sites connect through hybrid spokes and must exchange routes using site-to-site data transfer.
+  Their attachments currently use different routing VPC networks.
+question: What change addresses the NCC placement requirement?
+options:
+- id: a
+  text: Create a separate NCC hub for each site
+- id: b
+  text: Move participating hybrid resources into the same routing VPC network
+- id: c
+  text: Add a VPC firewall rule for every external prefix
+- id: d
+  text: Convert the VLAN attachment into a VPC spoke
+answer:
+- b
+explanation:
+  correct: Site-to-site transfer spokes must use the same routing VPC network.
+  wrong:
+    a: Separate hubs do not enable route transfer between the sites.
+    c: Firewall rules do not satisfy the routing VPC placement constraint.
+    d: A VLAN attachment remains a hybrid backing resource and cannot become a VPC spoke.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - same VPC network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

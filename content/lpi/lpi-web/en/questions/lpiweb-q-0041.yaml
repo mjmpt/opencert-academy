@@ -1,0 +1,46 @@
+id: lpiweb-q-0041
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An external script loads successfully, but the console reports that `shipmentStatus` is undefined. The
+  source declares `const shipmentstatus = "Dispatched";` and later logs `shipmentStatus`.
+question: What is the most direct explanation for the error?
+options:
+- id: a
+  text: The declaration is valid, but the later identifier has different capitalization.
+- id: b
+  text: The browser converts all identifiers to lowercase before execution.
+- id: c
+  text: A const binding is only available in the developer console.
+- id: d
+  text: String values cannot be assigned to const declarations.
+answer:
+- a
+explanation:
+  correct: JavaScript identifiers are case-sensitive. `shipmentstatus` and `shipmentStatus` are different names,
+    so the logged identifier was never declared.
+  wrong:
+    b: The language does not normalize identifiers to lowercase; capitalization is significant.
+    c: A const declaration in a script is not limited to developer tools. Its visibility follows JavaScript scope
+      rules.
+    d: A string is a valid value for a const binding, which prevents reassignment of the binding.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types
+  title: Grammar and types (MDN)
+  checked: '2026-12-13'
+  expect:
+  - case-sensitive
+  - semicolon
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

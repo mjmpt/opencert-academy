@@ -1,0 +1,21 @@
+id: awsscs-q-0015
+exam: aws-security-specialty
+lang: ja
+scenario: 新しく呼び出された Lambda 関数に、想定される反映時間が過ぎてもロググループがありません。その実行ロールには `logs:CreateLogGroup` と `logs:CreateLogStream`
+  が許可されていますが、`logs:PutLogEvents` は許可されていません。
+question: 最小限の修正として可能性が高いのはどれですか？
+options:
+- id: a
+  text: 関数の実行ロールに `cloudtrail:PutEventSelectors` を付与する。
+- id: b
+  text: CloudWatch アラームの欠損データ設定を、データを違反として扱うように変更する。
+- id: c
+  text: Lambda がログストリームを作成できるように `sns:Publish` を追加する。
+- id: d
+  text: 関数に設定されたログリソースに対して `logs:PutLogEvents` を許可する。
+explanation:
+  correct: Lambda がログイベントをアップロードするには `logs:PutLogEvents` が必要です。他の作成アクションはすでに設定されているため、適切なスコープで不足している書き込みアクションを追加してください。
+  wrong:
+    a: CloudTrail のイベントセレクターでは、Lambda のログ配信を認可できません。
+    b: アラームの処理方法を変更しても評価動作が変わるだけで、欠落しているログイベントの生成はできません。
+    c: SNS への発行は、Lambda が CloudWatch Logs への書き込みに使用するアクセス許可ではありません。

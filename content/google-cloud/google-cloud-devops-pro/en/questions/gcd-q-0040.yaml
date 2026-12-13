@@ -1,0 +1,46 @@
+id: gcd-q-0040
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Cloud Monitoring alert shows the service is consuming its error budget much faster than normal, although
+  the objective has not yet been missed. The release manager has a risky feature rollout queued.
+question: What response best uses this signal?
+options:
+- id: a
+  text: Continue unchanged because the SLO is still compliant.
+- id: b
+  text: Raise the SLO target immediately so the budget reflects current reliability.
+- id: c
+  text: Assess the cause and apply the team’s burn-rate policy, which may pause risky feature work while preserving
+    mitigations.
+- id: d
+  text: Disable the alert until the queued release finishes.
+answer:
+- c
+explanation:
+  correct: Burn-rate alerts provide warning before an SLO miss and should trigger the team’s defined reliability
+    and change-risk response.
+  wrong:
+    a: Waiting for a full miss ignores the value of an early warning.
+    b: Changing the target does not remediate rapid degradation.
+    d: Disabling the signal removes visibility during a higher-risk period.
+sources:
+- url: https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring/alerting-on-budget-burn-rate
+  title: Alerting on your burn rate
+  checked: '2026-12-13'
+  expect:
+  - how quickly the error budget is consumed
+  - before an SLO is missed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: dbde-q-0063
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-cicd-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pull request has merged successfully, but the production job still runs the prior notebook version.
+  The team deploys merged commits through a separate automation workflow.
+question: What evidence should the release owner check next?
+options:
+- id: a
+  text: Whether the PR merge automatically changed the job's live workspace files
+- id: b
+  text: Whether the pull request author still has workspace edit permission
+- id: c
+  text: Whether the deployment workflow completed for the merged commit and target
+- id: d
+  text: Whether the feature branch was renamed after its commit was pushed
+answer:
+- c
+explanation:
+  correct: A merge establishes the source branch state, while a separate deployment workflow must promote it to
+    the production target.
+  wrong:
+    a: A merge does not by itself prove a production workspace was updated.
+    b: The author's current workspace permission does not establish deployment completion.
+    d: Renaming the branch does not deploy the merged commit.
+sources:
+- url: https://docs.databricks.com/aws/en/repos/ci-cd
+  title: CI/CD with Databricks Git folders (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - When a PR is merged
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: ghactions-q-0004
+exam: github-actions
+lang: pt-br
+scenario: Um fluxo de trabalho reutilizável de implantação precisa receber um rótulo de versão de cada repositório chamador.
+  O fluxo de trabalho chamado declara o rótulo como uma entrada obrigatória do tipo string.
+question: Como cada chamador deve fornecer esse valor?
+options:
+- id: a
+  text: Adicione o rótulo em permissions para que o trabalho chamado possa lê-lo.
+- id: b
+  text: Defina-o como uma variável de ambiente na etapa de checkout do chamador.
+- id: c
+  text: Declare-o como um segredo no fluxo de trabalho chamado e omita um valor do chamador.
+- id: d
+  text: Passe-o com a palavra-chave with no trabalho do fluxo de trabalho reutilizável.
+explanation:
+  correct: O chamador fornece as entradas declaradas do fluxo de trabalho reutilizável por meio de with no trabalho que chama
+    o fluxo de trabalho.
+  wrong:
+    a: permissions controla os escopos de acesso do token, não os valores no contrato de entrada de um fluxo de trabalho reutilizável.
+    b: Uma variável de ambiente de uma etapa de checkout é local àquela etapa e não é a interface documentada para passar
+      entradas.
+    c: Um rótulo de versão não confidencial é uma configuração comum, e uma entrada obrigatória ainda precisa de um valor
+      fornecido pelo chamador.

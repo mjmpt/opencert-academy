@@ -1,0 +1,44 @@
+id: otca-q-0030
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service dashboard shows a sharp rise in request latency across a region. The on-call engineer
+  wants to identify whether the delay is concentrated in one dependency for a particular request.
+question: Which signal should the engineer inspect first for that request path?
+options:
+- id: a
+  text: A trace with spans that show the request's operations and timing.
+- id: b
+  text: A counter total grouped only by service name.
+- id: c
+  text: A log retention report that lists stored record counts.
+- id: d
+  text: A resource inventory with current deployment labels.
+answer:
+- a
+explanation:
+  correct: Traces connect spans for an individual request and show operation timing, which helps locate
+    a slow dependency.
+  wrong:
+    b: A counter can show aggregate volume but not the detailed path of one request.
+    c: Retention counts describe stored records, not the operations in a request.
+    d: Deployment labels give context but do not show request timing or its path.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/traces/
+  title: Traces (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - The path of a request through your application
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

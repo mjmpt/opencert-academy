@@ -1,0 +1,42 @@
+id: ghadmin-q-0058
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants GitHub to configure routine CodeQL analysis for an eligible repository with a supported language.
+question: Which setup should the administrator start with?
+options:
+- id: a
+  text: Mark all alerts as resolved before the first scan
+- id: b
+  text: Enable default setup, review its generated configuration, and verify the initial analysis
+- id: c
+  text: Enable secret scanning because it performs CodeQL analysis
+- id: d
+  text: Create an advanced workflow and disable all repository security features
+answer:
+- b
+explanation:
+  correct: Default setup is the recommended lower-maintenance starting point, followed by coverage verification.
+  wrong:
+    a: Resolving alerts does not configure or validate analysis.
+    c: Secret scanning detects exposed credentials and is distinct from CodeQL analysis.
+    d: Advanced setup is useful when customization is needed, but is unnecessary for this routine case.
+sources:
+- url: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - We recommend that you start using code scanning with default setup
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

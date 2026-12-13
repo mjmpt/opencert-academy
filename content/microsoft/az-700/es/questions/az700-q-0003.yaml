@@ -1,0 +1,26 @@
+id: az700-q-0003
+exam: az-700
+lang: es
+scenario: Un socio solo acepta conexiones entrantes desde un conjunto documentado de direcciones públicas de la
+  empresa. El servicio de Azure usará seis recursos de IP pública estática Standard en una región.
+question: ¿Qué diseño satisface mejor el requisito de contar con un rango contiguo conocido?
+options:
+- id: a
+  text: Crear seis direcciones IP públicas Basic dinámicas en regiones distintas
+- id: b
+  text: Asignar direcciones IP privadas de una subred de aplicación delegada
+- id: c
+  text: Crear una IP pública y reutilizarla en los seis puntos de conexión
+- id: d
+  text: Crear un prefijo de IP pública Standard con el tamaño necesario y asignar direcciones IP estáticas a partir
+    de él
+explanation:
+  correct: Un prefijo de IP pública reserva un rango contiguo desde el que se pueden crear recursos de IP pública
+    estática Standard, sujeto a la compatibilidad de los recursos y de la región.
+  wrong:
+    a: Las direcciones Basic dinámicas no proporcionan el diseño solicitado de asignación actual de un prefijo estático
+      Standard.
+    b: Las direcciones de una subred privada no son direcciones públicas enrutables por Internet para una lista
+      de permitidos.
+    c: Una dirección no puede servir como seis recursos de IP pública independientes, salvo que la arquitectura
+      del servicio admita específicamente un frontend compartido, algo que no se indica.

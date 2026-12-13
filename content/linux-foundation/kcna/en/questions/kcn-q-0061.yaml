@@ -1,0 +1,46 @@
+id: kcn-q-0061
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Viewers report playback stalls, while node CPU remains moderate. Which evidence is most useful to locate
+  the delay across services?
+question: What telemetry can locate the slow span behind the playback delay?
+options:
+- id: a
+  text: A representative distributed trace with propagated context, compared with service latency and dependency
+    signals.
+- id: b
+  text: The Pod count, because replica count shows time spent in each dependency.
+- id: c
+  text: The current node resource metrics only, because they include request timing by default.
+- id: d
+  text: A cluster-wide CPU average alone, because it identifies the slowest application call.
+answer:
+- a
+explanation:
+  correct: A trace can show the duration of work across service boundaries; latency and dependency measurements
+    provide context.
+  wrong:
+    b: Pod count shows replica quantity, not duration spent in a dependency.
+    c: Kubernetes resource metrics do not include application request timing by default.
+    d: A CPU average cannot identify which application call consumed the request time.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/observability/
+  title: Kubernetes Observability
+  expect:
+  - metrics, logs, and traces
+  - observability
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

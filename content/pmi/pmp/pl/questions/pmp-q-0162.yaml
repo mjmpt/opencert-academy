@@ -1,0 +1,19 @@
+id: pmp-q-0162
+exam: pmp
+lang: pl
+scenario: Zasady zarządzania istnieją na papierze, ale nie określają mierników sukcesu ani progów eskalacji. Podczas przeglądów opisuje się działania, a projekt zbacza z kursu.
+question: Których dwóch elementów zarządzania brakuje? (Wybierz dwie odpowiedzi.)
+options:
+- id: a
+  text: Większego komitetu sterującego
+- id: b
+  text: Bardziej szczegółowych list zadań
+- id: c
+  text: Określonych mierników sukcesu projektu
+- id: d
+  text: Ścieżek eskalacji i progów opartych na zasobach procesów organizacyjnych
+explanation:
+  correct: Mierniki sukcesu i progi eskalacji są wyraźnymi elementami wspomagającymi zarządzanie. Większy komitet i dłuższe listy zadań nie tworzą zasad podejmowania decyzji.
+  wrong:
+    a: Wielkość komitetu nie określa sukcesu ani sposobu eskalacji.
+    b: Szczegółowość zadań dotyczy zarządzania realizacją, a nie projektowania zasad zarządzania.

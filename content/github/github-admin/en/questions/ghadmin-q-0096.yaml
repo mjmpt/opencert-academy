@@ -1,0 +1,46 @@
+id: ghadmin-q-0096
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A maintainer proposes passing a production secret to a workflow triggered by pull requests from forks
+  so those changes can run deployment tests. The organization wants to preserve safe validation without granting
+  untrusted code production access.
+question: Which response best follows the documented secret behavior?
+options:
+- id: a
+  text: Convert the secret to Base64 so the forked workflow can receive it without redaction.
+- id: b
+  text: Keep fork-triggered validation free of production secrets and deploy only from a trusted run.
+- id: c
+  text: Move the value to an organization secret visible to all repositories.
+- id: d
+  text: 'Pass every organization secret to the called workflow using `secrets: inherit`.'
+answer:
+- b
+explanation:
+  correct: Secrets other than `GITHUB_TOKEN` are not passed to fork-triggered workflows, and that restriction should
+    not be bypassed by exposing production credentials.
+  wrong:
+    a: Encoding does not reduce sensitivity and can make automatic redaction less reliable.
+    c: A broader storage scope does not make untrusted pull request code an appropriate credential recipient.
+    d: Passing secrets to another workflow does not make untrusted code safe, and secrets are not automatically
+      inherited by reusable workflows.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - secrets are not passed to the runner when a workflow is triggered from a forked repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

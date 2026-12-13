@@ -1,0 +1,63 @@
+# Microsoft Certified: Azure Network Engineer Associate (AZ-700).
+# Facts and objectives checked against Microsoft's current official pages on 2026-12-12.
+exams:
+  - id: az-700
+    vendor: Microsoft
+    name: "Azure Network Engineer Associate"
+    code: AZ-700
+    version: "Skills measured as of July 27, 2026"
+    target_for_content: true
+    version_notes: "The active Microsoft Learn study guide states skills measured as of July 27, 2026. English updates first; localized versions may follow."
+    exam_languages: [en, de, es, fr, it, ja, ko, pt-br, zh-hans, zh-hant]
+    language_notes: "Microsoft's certification page lists English, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Chinese (Simplified), and Chinese (Traditional). Polish is not listed as an available exam language."
+    question_count: "not published on the official pages checked"
+    question_types: [selected response, interactive components may be included]
+    duration_minutes: 100
+    passing_score: "700 (Microsoft scaled score)"
+    aliases: [AZ-700, "Azure Network Engineer Associate"]
+    practice: { questions: 50, minutes: 100, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "The 50 practice items and 70% practice pass threshold are estimates, not Microsoft exam facts. The 100-minute practice duration matches the published exam duration." }
+    price_usd: "varies by country or region"
+    retirement: "not stated; certification renewal frequency is 12 months"
+    level: associate
+    checked: 2026-12-12
+    notes: "Microsoft does not publish an exam item count on the current certification page or study guide. Exam duration is 100 minutes. Microsoft states a score of 700 or greater is required to pass."
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/azure-network-engineer-associate/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+    domains:
+      - id: az700-core
+        name: "Design and implement core networking infrastructure"
+        weight: "25 to 30%"
+        objectives:
+          - { id: az700-core-1, name: "Plan Azure network address spaces, VNets, subnet layouts and public IP resources" }
+          - { id: az700-core-2, name: "Configure VNet name resolution, DNS zones and Azure DNS Private Resolver" }
+          - { id: az700-core-3, name: "Connect VNets and manage routing, Route Server and NAT Gateway" }
+          - { id: az700-core-4, name: "Monitor network health and diagnostics, DDoS protection and Defender for Cloud network findings" }
+      - id: az700-connectivity
+        name: "Design, implement, and manage connectivity services"
+        weight: "20 to 25%"
+        objectives:
+          - { id: az700-connectivity-1, name: "Design, deploy and troubleshoot site-to-site VPN, gateways and Azure Extended Network" }
+          - { id: az700-connectivity-2, name: "Configure point-to-site VPN tunnels, authentication and client requirements" }
+          - { id: az700-connectivity-3, name: "Design and configure ExpressRoute circuits, peering, gateways, routing and resiliency" }
+          - { id: az700-connectivity-4, name: "Design and operate Virtual WAN hubs, gateways, routing and NVA integration" }
+      - id: az700-delivery
+        name: "Design and implement application delivery services"
+        weight: "15 to 20%"
+        objectives:
+          - { id: az700-delivery-1, name: "Select and configure Azure Load Balancer, Traffic Manager, Gateway Load Balancer and traffic rules" }
+          - { id: az700-delivery-2, name: "Configure Application Gateway backend pools, probes, listeners, routing, TLS and rewrites" }
+          - { id: az700-delivery-3, name: "Configure Front Door tiers, origins, routing, TLS, caching, acceleration, rules and private origins" }
+      - id: az700-private
+        name: "Design and implement private access to Azure services"
+        weight: "10 to 15%"
+        objectives:
+          - { id: az700-private-1, name: "Deploy Private Link services and private endpoints, including DNS and on-premises access" }
+          - { id: az700-private-2, name: "Choose, configure and control access through service endpoints and endpoint policies" }
+      - id: az700-security
+        name: "Design and implement Azure network security services"
+        weight: "15 to 20%"
+        objectives:
+          - { id: az700-security-1, name: "Configure NSGs, ASGs, flow logs, IP flow verification, Bastion and VNet Manager security" }
+          - { id: az700-security-2, name: "Select, deploy and manage Azure Firewall, Firewall Manager and secure Virtual WAN hubs" }
+          - { id: az700-security-3, name: "Design and configure WAF modes, rule sets and policies for Front Door and Application Gateway" }

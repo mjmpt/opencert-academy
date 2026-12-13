@@ -1,0 +1,44 @@
+id: tfadv-q-0042
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-3c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An infrastructure pipeline creates a saved plan on Linux with provider plugins already installed. An apply
+  stage runs on a Windows worker after upgrading the provider package.
+question: Which risk should the platform engineer address before applying the artifact?
+options:
+- id: a
+  text: The artifact is safe because saved plans contain actions but no configuration or state.
+- id: b
+  text: The plan may not be usable because platform and provider selections differ from the planning environment.
+- id: c
+  text: The apply step will ignore the saved plan and use only the workspace name.
+- id: d
+  text: The provider upgrade changes only formatting, so plan interpretation remains identical.
+answer:
+- b
+explanation:
+  correct: HashiCorp documents that plan and apply environments should use the same operating system and architecture,
+    and identical Terraform and provider plugins.
+  wrong:
+    a: A saved plan includes configuration, state, and variable data, so it requires protection.
+    c: Applying a saved plan uses that proposal; workspace context alone does not replace it.
+    d: Provider upgrades can change plugin behavior and invalidate the assumptions used to create the plan.
+sources:
+- url: https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform
+  title: Running Terraform in automation
+  checked: '2026-12-13'
+  expect:
+  - Terraform expects the provider plugins that were used to produce a plan to be available and identical
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

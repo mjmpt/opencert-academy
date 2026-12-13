@@ -1,0 +1,20 @@
+id: kcn-q-0019
+exam: kcna
+lang: zh-hans
+scenario: 发布流水线必须部署与通过预发布测试的镜像字节完全相同的镜像，即使之后某个人类可读标签发生变更。
+question: 哪种镜像引用最适合固定已测试的制品？
+options:
+- id: a
+  text: 可变的 latest 标签
+- id: b
+  text: 摘要引用
+- id: c
+  text: 不带镜像名称的 registry 主机名
+- id: d
+  text: 容器端口号
+explanation:
+  correct: 摘要标识镜像内容，可用于精确引用制品。
+  wrong:
+    a: 可变标签之后可能指向不同的内容。
+    c: 仅有 registry 主机名不足以标识一个可用镜像。
+    d: 容器端口不能标识镜像内容。

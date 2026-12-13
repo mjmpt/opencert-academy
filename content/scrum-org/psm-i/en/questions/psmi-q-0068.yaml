@@ -1,0 +1,42 @@
+id: psmi-q-0068
+exam: psm-i
+objective_ids:
+- psmi-people-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After an experiment to reduce review delays, the team sees no improvement.
+question: What should the Scrum Master encourage next?
+options:
+- id: a
+  text: Record the experiment as a failure by the Developer who proposed it.
+- id: b
+  text: Keep the experiment indefinitely so the team can demonstrate commitment.
+- id: c
+  text: Replace the team’s experiment with a standard workflow from another team.
+- id: d
+  text: Treat the result as evidence, ask what was learned, and support the team in adapting.
+answer:
+- d
+explanation:
+  correct: The lack of improvement is useful evidence; reflecting on it can guide the team’s next adaptation.
+  wrong:
+    a: Blaming the proposer discourages experimentation and treats a result as personal failure.
+    b: Continuing indefinitely without improvement ignores the evidence and prevents learning or adjustment.
+    c: Copying another team’s workflow bypasses the team’s learning and may not fit its context.
+sources:
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Coaching, Mentoring and Teaching
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

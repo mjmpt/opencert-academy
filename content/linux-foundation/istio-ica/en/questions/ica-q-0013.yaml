@@ -1,0 +1,52 @@
+id: ica-q-0013
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operations engineer needs to raise the `istiod` chart's CPU request. The proposed key is not in the
+  team's deployment notes, and the change must match the chart currently selected for the cluster.
+question: What should the engineer do before adding the override to the values file?
+options:
+- id: a
+  text: Add the value under the `istio/base` chart because base resources own the control plane deployment.
+- id: b
+  text: Read the values for the target `istio/istiod` chart and confirm the key and type.
+- id: c
+  text: Put the value in a DestinationRule because CPU requests are traffic policy settings.
+- id: d
+  text: Copy every value from an older Istio release and assume the keys are unchanged.
+answer:
+- b
+explanation:
+  correct: '`helm show values` exposes the chart''s configurable values. The engineer should inspect the target
+    chart''s values and verify the intended key before using it.'
+  wrong:
+    a: The base chart installs cluster-wide CRDs. The `istiod` chart deploys the discovery service and is the relevant
+      chart for its deployment settings.
+    c: A DestinationRule configures traffic policies for a service. Kubernetes CPU requests belong to workload resource
+      configuration.
+    d: Chart values can change between releases. Copying an older values set without checking the selected chart
+      risks stale or unsupported settings.
+sources:
+- url: https://istio.io/latest/docs/setup/install/helm/
+  title: Install with Helm (Istio)
+  checked: '2026-12-13'
+  expect:
+  - helm show values
+- url: https://istio.io/latest/docs/setup/additional-setup/customize-installation/
+  title: Customizing the installation configuration (Istio)
+  checked: '2026-12-13'
+  expect:
+  - Customize Kubernetes settings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

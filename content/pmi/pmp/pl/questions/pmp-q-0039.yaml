@@ -1,0 +1,20 @@
+id: pmp-q-0039
+exam: pmp
+lang: pl
+scenario: Na jednej liście uwzględniono bez podziału pięćdziesięciu interesariuszy. Kierownik musi ustalić priorytety warsztatów na ten miesiąc.
+question: Jaki pierwszy krok pozwoli sprawnie uzgodnić oczekiwania?
+options:
+- id: a
+  text: Zapytać sponsora, kto jest ważny
+- id: b
+  text: Skategoryzować interesariuszy i określić ich oczekiwania
+- id: c
+  text: Zarezerwować największą dostępną salę
+- id: d
+  text: Opublikować plan projektu dla wszystkich
+explanation:
+  correct: Uzgadnianie oczekiwań interesariuszy zaczyna się od ich kategoryzacji i ustalenia, czego oczekuje każda osoba. Dzięki temu działania uzgadniające można skierować na rzeczywiste rozbieżności.
+  wrong:
+    a: Opinia sponsora może uzupełnić analizę, ale nie zastępuje kategoryzacji i pracy nad oczekiwaniami.
+    c: Wielkość sali niczego nie uzgadnia.
+    d: Opublikowanie planu przekazuje informacje, ale nie uzgadnia oczekiwań.

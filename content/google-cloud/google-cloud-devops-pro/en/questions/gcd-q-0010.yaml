@@ -1,0 +1,43 @@
+id: gcd-q-0010
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release passed in staging. Production must receive the same image, and its target requires change approval.
+question: What should the release manager do next?
+options:
+- id: a
+  text: Rebuild the source in the production project and deploy its latest tag.
+- id: b
+  text: Promote the existing Cloud Deploy release to the production target and complete its approval.
+- id: c
+  text: Create a new pipeline with production as its first target.
+- id: d
+  text: Change the staging target name to production and rerun the build.
+answer:
+- b
+explanation:
+  correct: Promotion advances the existing release through its defined sequence, retaining the release artifact
+    reference. A target can require approval before rollout proceeds.
+  wrong:
+    a: Rebuilding can produce a different artifact and bypass the tested release.
+    c: A new pipeline does not promote the existing release and may bypass intended staging history.
+    d: Renaming a target does not provide controlled promotion or preserve the environment boundary.
+sources:
+- url: https://docs.cloud.google.com/deploy/docs/overview
+  title: Overview of Cloud Deploy
+  checked: '2026-12-13'
+  expect:
+  - you call Cloud Deploy to promote it
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

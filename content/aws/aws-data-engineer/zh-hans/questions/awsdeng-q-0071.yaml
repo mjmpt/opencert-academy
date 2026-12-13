@@ -1,0 +1,20 @@
+id: awsdeng-q-0071
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 安全分析师需要查看某个 AWS 区域近期管理活动的可搜索视图，且尚未配置归档。
+question: 分析师应首先使用哪项 CloudTrail 功能？
+options:
+- id: a
+  text: AWS Glue Data Catalog
+- id: b
+  text: Amazon Macie 发现任务
+- id: c
+  text: CloudTrail 事件历史记录
+- id: d
+  text: AWS Config 一致性包
+explanation:
+  correct: 事件历史记录提供某个区域内近期管理事件的可搜索视图。
+  wrong:
+    a: Glue Data Catalog 用于存储和公开数据元数据，而非账户事件历史记录。
+    b: Macie 可发现 S3 中的敏感数据并评估存储桶的安全状况。
+    d: Config 用于评估资源配置并记录配置更改，而非 CloudTrail 管理事件历史记录。

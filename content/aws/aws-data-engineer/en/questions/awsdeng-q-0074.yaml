@@ -1,0 +1,44 @@
+id: awsdeng-q-0074
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A failed ETL run reports a schema mismatch, but the CloudTrail event shows only the service API call and
+  its principal.
+question: Where should the operator look for the pipeline's application-level error context?
+options:
+- id: a
+  text: The CloudTrail Event history filter
+- id: b
+  text: The pipeline's application logs in CloudWatch Logs
+- id: c
+  text: The Lake Formation permissions grant
+- id: d
+  text: The S3 server access log for the data bucket
+answer:
+- b
+explanation:
+  correct: Application logs should carry pipeline-specific errors and run identifiers that account API events may
+    not include.
+  wrong:
+    a: Event history helps inspect management activity but is not the application's detailed execution log.
+    c: Lake Formation grants help explain governed data authorization, not the pipeline's validation failure.
+    d: S3 server access logs are not the right source for an ETL schema validation message.
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: What Is AWS CloudTrail?
+  checked: '2026-12-13'
+  expect:
+  - optional delivery to CloudWatch Logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

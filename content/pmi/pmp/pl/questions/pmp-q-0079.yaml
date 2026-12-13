@@ -1,0 +1,16 @@
+id: pmp-q-0079
+exam: pmp
+lang: pl
+scenario: "Projekt musi wybrać sposób realizacji prac: przez jednego dostawcę, zespoły wewnętrzne albo ich połączenie z etapowym przekazywaniem prac."
+question: "Który mechanizm dotyczy tego wyboru?"
+options:
+  - { id: a, text: "Gromadzenie i analizowanie danych" }
+  - { id: b, text: "Zaproponowanie strategii realizacji projektu" }
+  - { id: c, text: "Ocena potrzeb, złożoności i skali projektu" }
+  - { id: d, text: "Utworzenie harmonogramu" }
+explanation:
+  correct: "Zaproponowanie strategii realizacji to nazwany mechanizm określający sposób organizacji i kolejność dostarczania rezultatów."
+  wrong:
+    a: "Analiza danych wspiera wybór, ale sama nie stanowi decyzji o strategii."
+    c: "Ocena dostarcza informacji potrzebnych do wyboru. Sam wybór dotyczy strategii realizacji."
+    d: "Harmonogram powstaje po ustaleniu strategii."

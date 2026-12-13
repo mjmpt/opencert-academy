@@ -1,0 +1,45 @@
+id: awsdeng-q-0013
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workflow task sometimes fails because a dependent AWS service is temporarily unavailable. The same task
+  also rejects malformed files.
+question: How should the team configure recovery?
+options:
+- id: a
+  text: Treat all failures as success so downstream tasks continue.
+- id: b
+  text: Retry transient service failures with bounded attempts and route malformed input to a visible failure path.
+- id: c
+  text: Restart the complete workflow after every error without checking side effects.
+- id: d
+  text: Retry every error indefinitely until the task succeeds.
+answer:
+- b
+explanation:
+  correct: Bounded retries can recover from temporary service outages, while a visible failure path surfaces malformed
+    input that retries will not fix.
+  wrong:
+    a: Treating errors as success can send invalid or missing output downstream.
+    c: Restarting the whole workflow without checking side effects can repeat completed work or create duplicate
+      effects.
+    d: Indefinite retries can loop on malformed input and consume resources without recovery.
+sources:
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - automate processes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

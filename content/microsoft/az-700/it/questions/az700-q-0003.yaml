@@ -1,0 +1,25 @@
+id: az700-q-0003
+exam: az-700
+lang: it
+scenario: Un partner accetta connessioni in ingresso solo da un insieme documentato di indirizzi pubblici aziendali.
+  Il servizio Azure userà sei risorse di indirizzo IP pubblico Standard statiche in un’unica area.
+question: Quale progettazione soddisfa meglio il requisito di un intervallo contiguo noto?
+options:
+- id: a
+  text: Creare sei indirizzi IP pubblici Basic dinamici in aree separate
+- id: b
+  text: Assegnare IP privati da una subnet applicativa delegata
+- id: c
+  text: Creare un solo IP pubblico e riutilizzarlo per tutti e sei gli endpoint
+- id: d
+  text: Creare un prefisso IP pubblico Standard dimensionato per gli indirizzi necessari e allocare da esso IP statici
+explanation:
+  correct: Un prefisso IP pubblico riserva un intervallo contiguo da cui si possono creare risorse di indirizzo
+    IP pubblico Standard statiche, nel rispetto della compatibilità delle risorse e dell’area.
+  wrong:
+    a: Gli indirizzi Basic dinamici non offrono la progettazione richiesta, basata sull’allocazione attuale di un
+      prefisso Standard statico.
+    b: Gli indirizzi privati della subnet non sono indirizzi pubblici inseribili in un elenco di autorizzazione
+      instradabile da Internet.
+    c: Un indirizzo non può fungere da sei risorse IP pubbliche indipendenti, a meno che l’architettura del servizio
+      supporti specificamente un frontend condiviso, ipotesi non indicata.

@@ -1,0 +1,46 @@
+id: cnpe-q-0046
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A self-managed Kubernetes control plane must capture who changed production Secret objects, when the requests
+  occurred, and which API operations were attempted. The security team wants routine records to avoid storing Secret
+  request and response contents.
+question: Which audit policy level best fits this evidence requirement?
+options:
+- id: a
+  text: Request, because it records metadata and the request body but omits the response body.
+- id: b
+  text: Metadata, because it records identity and request details without request or response bodies.
+- id: c
+  text: RequestResponse, because it records both bodies for applicable resource requests.
+- id: d
+  text: None, because it suppresses matching events while retaining them for export.
+answer:
+- b
+explanation:
+  correct: Metadata captures request metadata such as user, timestamp, resource, and verb without the request and
+    response bodies, matching the stated need while limiting sensitive payload capture.
+  wrong:
+    a: Request includes the request body, which the requirement says to avoid for routine Secret events.
+    c: RequestResponse includes request and response bodies, increasing exposure beyond the requested audit detail.
+    d: None prevents matching events from being logged, so there would be no event trail to export.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - log events with metadata
+  - but not request or response body
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

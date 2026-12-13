@@ -1,0 +1,46 @@
+id: tfadv-q-0043
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-3d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application team needs a subnet ID from a network workspace in HCP Terraform. Security policy prohibits
+  granting the application runner permission to read the entire network state snapshot.
+question: Which approach best meets the data requirement and the access restriction?
+options:
+- id: a
+  text: Read the network workspace with terraform_remote_state and mark its data block sensitive.
+- id: b
+  text: Publish a root output and retrieve it with the HCP Terraform tfe_outputs data source.
+- id: c
+  text: Copy the network workspace's complete state file into the application repository.
+- id: d
+  text: Select the network workspace with terraform workspace select and reuse its state.
+answer:
+- b
+explanation:
+  correct: The tfe_outputs data source retrieves workspace outputs through the HCP Terraform provider without requiring
+    full state access. The provider token still needs appropriate permissions.
+  wrong:
+    a: Marking a remote-state data block sensitive does not narrow its authorization. The reader still requires
+      full snapshot access.
+    c: Copying state into source control broadens exposure and does not create an output-only interface.
+    d: The CLI workspace command selects state for the current configuration. It is not a cross-workspace output
+      API.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state/remote-state-data
+  title: The terraform_remote_state Data Source
+  checked: '2026-12-13'
+  expect:
+  - We recommend using the tfe_outputs data source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

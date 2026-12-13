@@ -1,0 +1,26 @@
+id: awsscs-q-0002
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe de segurança habilitou o Security Hub CSPM em várias regiões e quer que os analistas revisem
+  as descobertas das regiões vinculadas em uma única região escolhida. A equipe também precisa de uma representação
+  comum para as descobertas dos produtos integrados.
+question: Qual design atende diretamente aos dois requisitos?
+options:
+- id: a
+  text: Use o EventBridge Pipes para converter cada descoberta em uma métrica do CloudWatch.
+- id: b
+  text: Exporte o histórico de alarmes do CloudWatch de cada região para um painel compartilhado.
+- id: c
+  text: Configure uma trilha do CloudTrail de uma única região em cada conta membro.
+- id: d
+  text: Habilite a agregação entre regiões e use os campos normalizados de descoberta do ASFF.
+explanation:
+  correct: O Security Hub CSPM normaliza as descobertas integradas no ASFF e pode agregar descobertas novas e atualizadas
+    das regiões vinculadas em uma região de agregação selecionada.
+  wrong:
+    a: O Pipes permite o processamento de eventos ponto a ponto, mas converter descobertas em métricas não fornece
+      a agregação de descobertas entre regiões do Security Hub.
+    b: O histórico de alarmes fornece transições de estado dos alarmes do CloudWatch. Ele não normaliza descobertas
+      de segurança nem agrega registros do Security Hub.
+    c: O CloudTrail registra a atividade da conta, mas trilhas separadas não fornecem o formato comum de descoberta
+      nem a agregação do Security Hub solicitados.

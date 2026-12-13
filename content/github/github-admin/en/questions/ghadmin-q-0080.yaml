@@ -1,0 +1,48 @@
+id: ghadmin-q-0080
+objective_ids:
+- gha-4.1
+type: single
+difficulty_target: medium
+scenario: A reusable workflow needs one deployment credential from its caller. The caller and called workflow are
+  in the same enterprise.
+question: Which configuration passes only the needed credential by name?
+options:
+- id: a
+  text: Assume secrets automatically flow from every repository in the enterprise.
+- id: b
+  text: Put the credential in a workflow-level plaintext `env` value in the called workflow.
+- id: c
+  text: Declare the secret under `on.workflow_call.secrets`, then map it under the caller job’s `secrets` key.
+- id: d
+  text: Add the credential as a typed input under `with`, because inputs and secrets are interchangeable.
+answer:
+- c
+explanation:
+  correct: A called workflow can declare a named secret, and the caller passes the matching secret by name. This
+    keeps the interface explicit.
+  wrong:
+    a: Secrets are not automatically shared across all repositories. The caller must pass them, explicitly or through
+      documented inheritance.
+    b: Sensitive values should not be placed in plaintext workflow files, and workflow-level environment variables
+      do not automatically cross the call boundary.
+    d: Inputs and secrets have different roles. A secret should not be passed as an ordinary input.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows
+  checked: '2026-12-13'
+  expect:
+  - You can define inputs and secrets, which can be passed from the caller workflow
+  - The caller workflow must still pass the secret
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

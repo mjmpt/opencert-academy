@@ -1,0 +1,20 @@
+id: ghf-q-0078
+exam: github-foundations
+lang: ja
+scenario: ある開発者は、2FAを有効にすると、既存のSSH Gitワークフローでプッシュのたびに第2要素を求められるようになると言っています。
+question: 正しい説明はどれですか？
+options:
+- id: a
+  text: 2FAによってSSHキーがパスキーに置き換わる
+- id: b
+  text: 2FAはSSH認証を変更しません。SSHでは引き続き設定済みのキーを使用します
+- id: c
+  text: ブラウザーのパスキーがSSHクライアントにコピーされる
+- id: d
+  text: アカウントで2FAが有効になると、SSHは無効になる
+explanation:
+  correct: 2FAを有効にしても、SSH URLを使用するコマンドライン認証は変わりません。
+  wrong:
+    a: パスキーはSSHキーの代わりにはなりません。
+    c: ブラウザーのパスキーがSSH設定に自動的にコピーされることはありません。
+    d: SSHでは引き続き設定済みのキーを使用できます。

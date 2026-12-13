@@ -1,0 +1,20 @@
+id: kcn-q-0031
+exam: kcna
+lang: ja
+scenario: Deployment から Kubernetes API への呼び出しはありませんが、Pod には自動的に提供されたトークンがマウントされています。不要な認証情報を取り除くために、最も限定的で有効な変更は何ですか？
+question: 不要な認証情報を取り除く変更として、最も適切なものはどれですか？
+options:
+- id: a
+  text: ワークロードで automountServiceAccountToken を false に設定する
+- id: b
+  text: アカウントに、すべての名前空間スコープのオブジェクトに対する読み取り専用アクセス権を付与する
+- id: c
+  text: ServiceAccount を default アカウントに置き換える
+- id: d
+  text: ルールを持たない ClusterRoleBinding を作成する
+explanation:
+  correct: API を呼び出さないワークロードに、マウントされた API 認証情報は不要です。Pod または ServiceAccount で自動マウントを無効にしてください。
+  wrong:
+    b: 広範な読み取り権限を付与すると権限が増えるうえ、不要な認証情報も取り除かれません。
+    c: トークンを無効にしてもアカウントの識別情報は変わらず、default アカウントになるわけではありません。
+    d: 空のバインディングは何の権限も付与しませんが、不要なポリシーを追加するだけで、トークンのマウントも無効にしません。

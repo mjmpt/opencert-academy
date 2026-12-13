@@ -1,0 +1,25 @@
+id: az700-q-0026
+exam: az-700
+lang: pt-br
+scenario: Uma plataforma de pagamentos precisa continuar operando se o local primário de emparelhamento do ExpressRoute
+  falhar. O provedor pode oferecer um segundo circuito em outro local, por uma rota física independente.
+question: Qual projeto atende melhor ao requisito?
+options:
+- id: a
+  text: Usar duas sessões BGP em um circuito e manter ambas no local primário
+- id: b
+  text: Habilitar FastPath no gateway existente e aumentar a largura de banda do circuito
+- id: c
+  text: Implantar um segundo circuito em um local de emparelhamento separado e testar o failover
+- id: d
+  text: Adicionar um segundo emparelhamento privado no mesmo circuito e no local primário
+explanation:
+  correct: Circuitos separados em locais de emparelhamento distintos atendem ao cenário de falha de um local. A
+    rota física independente aumenta a diversidade dos domínios de falha, e um teste controlado de failover verifica
+    o caminho de recuperação.
+  wrong:
+    a: O circuito já tem conexões de borda redundantes, mas uma segunda sessão no mesmo local não protege contra
+      a falha desse local.
+    b: FastPath diz respeito a caminhos de dados de gateway compatíveis, e a largura de banda não oferece resiliência
+      a falhas de local.
+    d: Um segundo emparelhamento no mesmo local não protege contra a interrupção desse local.

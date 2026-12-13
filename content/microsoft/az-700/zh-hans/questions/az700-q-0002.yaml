@@ -1,0 +1,24 @@
+id: az700-q-0002
+exam: az-700
+objective_ids:
+- az700-core-1
+type: single
+difficulty_target: medium
+lang: zh-hans
+scenario: 团队正在为一组固定的 Azure 资源规划 IPv4 子网容量。子网前缀为 /27，且没有适用于特定服务的最小子网大小要求。
+question: 扣除 Azure 在子网中的保留地址后，有多少地址可供分配？
+options:
+- id: a
+  text: 32 个地址
+- id: b
+  text: 27 个地址
+- id: c
+  text: 29 个地址
+- id: d
+  text: 27 个地址，另加首地址和末地址
+explanation:
+  correct: 一个 /27 包含 32 个 IPv4 地址。Azure 在每个子网中保留 5 个地址，因此剩余 27 个可分配地址。
+  wrong:
+    a: 这是 Azure 扣除 5 个保留地址之前，/27 的地址总数。
+    c: 只扣除 3 个保留地址会错误地计算可用容量。
+    d: 首地址和末地址属于 Azure 保留的 5 个地址，不能分配给资源。

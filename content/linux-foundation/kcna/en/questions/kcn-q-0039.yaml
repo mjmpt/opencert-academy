@@ -1,0 +1,45 @@
+id: kcn-q-0039
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Pod remains Running, but the Service stops sending it requests after its readiness probe fails. The
+  application process is still alive. What behavior should the operator expect?
+question: Which probe interpretation is correct?
+options:
+- id: a
+  text: The readiness failure restarts the container after each failed check
+- id: b
+  text: The readiness failure removes the Pod from ready traffic endpoints without itself requiring a restart
+- id: c
+  text: The readiness failure marks the Pod phase as Succeeded
+- id: d
+  text: The readiness failure disables the Service selector for every Pod
+answer:
+- b
+explanation:
+  correct: Readiness indicates whether a Pod should receive Service traffic. A failed readiness probe does not itself
+    restart the container.
+  wrong:
+    a: Restart behavior is associated with a failed liveness or startup probe, not readiness alone.
+    c: A failed health check does not convert an active workload to a successful terminal phase.
+    d: A Pod readiness result does not rewrite the Service selector or affect every selected Pod.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+  title: Kubernetes documentation
+  expect:
+  - readiness probe
+  - Running
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

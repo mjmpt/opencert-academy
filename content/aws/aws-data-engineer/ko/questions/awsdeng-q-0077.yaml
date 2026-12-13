@@ -1,0 +1,20 @@
+id: awsdeng-q-0077
+exam: aws-data-engineer
+lang: ko
+scenario: 회사는 백업 리소스가 규제 대상 데이터를 허용되지 않은 리전으로 복사하도록 구성되었을 때 이를 감지해야 합니다. 규정 준수 팀에는 구성 변경 기록도 필요합니다.
+question: 이 요구 사항에 따라 리소스 구성을 평가하는 데 가장 직접적으로 적합한 서비스는 무엇입니까?
+options:
+- id: a
+  text: Amazon Macie
+- id: b
+  text: AWS CloudTrail Lake
+- id: c
+  text: Amazon Athena
+- id: d
+  text: AWS Config
+explanation:
+  correct: AWS Config는 리소스 구성 기록을 보관하고 규칙을 사용해 리소스의 규정 준수 여부를 평가할 수 있습니다.
+  wrong:
+    a: Macie는 백업 리소스의 일반적인 구성 평가보다 S3 보안 상태와 민감한 데이터 검색에 중점을 둡니다.
+    b: CloudTrail Lake는 기록된 계정 활동을 쿼리하지만, 규정 준수 규칙에 따라 리소스 구성을 직접 평가하지는 않습니다.
+    c: Athena는 지원되는 소스의 데이터를 쿼리하며 AWS 리소스 구성 평가 기능은 제공하지 않습니다.

@@ -1,0 +1,16 @@
+id: itil-q-0022
+exam: itil5f
+lang: pl
+scenario: "Nowe przepisy o danych zwiększają koszt przechowywania dokumentacji klientów za granicą. Podczas przeglądu usługi trzeba sklasyfikować ten wpływ na cztery wymiary."
+question: "Jak klasyfikuje się ten wpływ?"
+options:
+  - { id: a, text: "Nieistotny czynnik, ponieważ przepisami zajmują się dostawcy" }
+  - { id: b, text: "Osobista preferencja zespołu ds. zgodności" }
+  - { id: c, text: "Czynnik wewnętrzny dotyczący wyłącznie wymiaru informacji i technologii" }
+  - { id: d, text: "Zewnętrzny czynnik polityczny i prawny, który może wpływać na kilka wymiarów, w tym partnerów, technologię i procesy" }
+explanation:
+  correct: "Czynniki PESTLE to wpływy zewnętrzne: polityczne, ekonomiczne, społeczne, technologiczne, prawne i środowiskowe. Przepis dotyczący danych jest czynnikiem prawnym i wpływa na różne wymiary."
+  wrong:
+    a: "To, że dostawca zajmuje się obsługą, nie zwalnia organizacji z odpowiedzialności za zgodność z prawem."
+    b: "Przepisy wiążą organizację i ograniczają zarówno dostawców, jak i rozwiązania projektowe."
+    c: "Czynniki zewnętrzne pochodzą spoza organizacji. Nie są elementem jednego wymiaru."

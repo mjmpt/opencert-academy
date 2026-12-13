@@ -1,0 +1,20 @@
+id: awsdeng-q-0009
+exam: aws-data-engineer
+lang: ko
+scenario: 스크립트 기반 Glue 작업에서 북마크를 활성화했지만, 스크립트에 문서화된 상태 호출이 없어 실행할 때마다 동일한 입력을 다시 검색합니다.
+question: 북마크 상태를 초기화하고 저장하려면 어떤 변경이 필요합니까?
+options:
+- id: a
+  text: 출력을 기록할 때마다 크롤러 호출을 추가합니다.
+- id: b
+  text: 시작 시 job.init을 호출하고 성공적으로 처리한 후 job.commit을 호출합니다.
+- id: c
+  text: 원본을 읽기 전에 job.commit을 호출하고 job.init은 생략합니다.
+- id: d
+  text: 각 출력 파일 이름에 작업 이름만 넣습니다.
+explanation:
+  correct: Glue 북마크 스크립트는 상태를 가져오기 위해 job.init을 호출하고 상태 변경 사항을 저장하기 위해 job.commit을 호출해야 합니다.
+  wrong:
+    a: 크롤러는 카탈로그 메타데이터를 업데이트하며 북마크 상태를 초기화하지 않습니다.
+    c: 문서화된 순서는 시작할 때 초기화하고 끝날 때 커밋하는 것입니다.
+    d: 출력 이름 지정은 북마크 상태를 불러오거나 저장하지 않습니다.

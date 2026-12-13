@@ -1,0 +1,22 @@
+id: pcet-q-0053
+exam: python-pcet
+lang: es
+scenario: Una API debe rechazar un importe de transferencia negativo incluso cuando los operadores inician Python
+  con la optimización habilitada. La implementación actual usa assert en el límite de entrada.
+question: ¿Qué cambio hace que el rechazo sea fiable tanto en ejecuciones normales como optimizadas?
+options:
+- id: a
+  text: Conserve assert y agregue un mensaje que explique el importe rechazado.
+- id: b
+  text: Use una aserción de caso de prueba como instrucción de validación en tiempo de ejecución.
+- id: c
+  text: Traslade assert a una función auxiliar llamada por la API.
+- id: d
+  text: Reemplace assert por una condición if que genere una excepción deliberadamente.
+explanation:
+  correct: Una condición explícita y una excepción siguen ejecutándose cuando la optimización elimina las instrucciones
+    assert.
+  wrong:
+    a: Un mensaje no impide que Python omita assert durante la optimización.
+    b: Los métodos de casos de prueba verifican pruebas y no sirven para validar entradas en tiempo de ejecución.
+    c: Trasladar la aserción no cambia su comportamiento con la optimización.

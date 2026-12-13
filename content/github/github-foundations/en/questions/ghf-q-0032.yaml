@@ -1,0 +1,44 @@
+id: ghf-q-0032
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A private repository on GitHub Free does not show the Traffic graph. The manager assumes that no one accessed
+  it.
+question: What is the best next interpretation?
+options:
+- id: a
+  text: The repository has had no visitors since it was created.
+- id: b
+  text: The graph is hidden because the repository has no releases.
+- id: c
+  text: 'Check the graph availability rules: some graphs require a public repository on GitHub Free, while paid
+    plans provide all graphs for private repositories.'
+- id: d
+  text: Traffic is available only after the repository reaches 10,000 commits.
+answer:
+- c
+explanation:
+  correct: GitHub documents graph availability by visibility and plan. Missing display is not proof of no traffic.
+  wrong:
+    a: The data absence cannot establish zero visitors.
+    b: The 10,000-commit note applies to certain contributor, commit, and code frequency insights, not Traffic.
+    d: Releases are not stated as a prerequisite for the graph.
+sources:
+- url: https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/about-repository-graphs
+  title: About repository graphs (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Some repository graphs are available only in public repositories with GitHub Free
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

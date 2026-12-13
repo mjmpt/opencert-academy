@@ -1,0 +1,46 @@
+id: prom-q-0001
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-metrics
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retail API team needs to record the number of requests completed since each process started, then compare
+  activity across a selected time range. The count only increases except when a process restarts.
+question: Which metric type best represents this measurement?
+options:
+- id: a
+  text: A gauge that stores the latest request total
+- id: b
+  text: A histogram that records request duration buckets
+- id: c
+  text: A counter that accumulates completed requests
+- id: d
+  text: A timestamp gauge for the most recent request
+answer:
+- c
+explanation:
+  correct: A counter represents a cumulative quantity that increases and may reset on process restart. A range-based
+    counter query can examine its change over time.
+  wrong:
+    a: A gauge may move up and down and is better for current values such as active requests.
+    b: A histogram represents a distribution of observations, commonly durations or sizes, rather than a simple
+      event total.
+    d: A timestamp can show when an event last occurred, but it does not count all completed requests.
+sources:
+- url: https://prometheus.io/docs/concepts/metric_types/
+  title: Prometheus metric types
+  checked: '2026-12-13'
+  expect:
+  - A counter is a cumulative metric
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

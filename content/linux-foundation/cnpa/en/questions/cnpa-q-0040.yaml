@@ -1,0 +1,44 @@
+id: cnpa-q-0040
+exam: cnpa
+objective_ids:
+- cnpa-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security review finds a Role with narrow permissions and assumes access is limited.
+question: Which additional object must be checked to determine who receives those permissions?
+options:
+- id: a
+  text: The imagePullPolicy field on each container.
+- id: b
+  text: The NetworkPolicy that selects the namespace.
+- id: c
+  text: The PodDisruptionBudget for workloads in the namespace.
+- id: d
+  text: The RoleBinding or ClusterRoleBinding that names the Role and its subjects.
+answer:
+- d
+explanation:
+  correct: A role defines permissions, while a binding associates subjects with that role. Effective access requires
+    reviewing both.
+  wrong:
+    a: Image pull policy affects image retrieval and does not determine API permissions.
+    b: NetworkPolicy governs selected network traffic; it does not show which users or service accounts receive
+      RBAC permissions.
+    c: A PodDisruptionBudget governs availability during voluntary disruption, not RBAC grants.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - Assign permissions at the namespace level where possible
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

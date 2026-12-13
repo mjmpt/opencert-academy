@@ -1,0 +1,46 @@
+id: lpidev-q-0041
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A support vendor supplies a new API image. The Compose file has been updated to the approved version,
+  and the operations team wants Compose to apply that service definition while leaving the already-running database
+  untouched.
+question: Which command best fits this targeted deployment?
+options:
+- id: a
+  text: '`docker compose up --no-deps -d api`'
+- id: b
+  text: '`docker compose restart api`'
+- id: c
+  text: '`docker compose down --volumes`'
+- id: d
+  text: '`docker compose start api`'
+answer:
+- a
+explanation:
+  correct: '`up` applies the changed service image or configuration, and `--no-deps` avoids starting linked dependency
+    services during this targeted update.'
+  wrong:
+    b: '`restart` restarts the existing container and does not apply the new image or changed Compose configuration.'
+    c: '`down --volumes` removes project resources and volumes, risking data loss while taking the whole project
+      down.'
+    d: '`start` starts previously created stopped containers without recreating them from the updated image or configuration.'
+sources:
+- url: https://docs.docker.com/compose/how-tos/production/
+  title: Use Compose in production (Docker)
+  checked: '2026-12-13'
+  expect:
+  - docker compose up --no-deps -d web
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

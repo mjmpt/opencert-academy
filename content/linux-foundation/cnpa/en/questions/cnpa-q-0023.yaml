@@ -1,0 +1,44 @@
+id: cnpa-q-0023
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A payment service pull request has a green CI result. The workflow compiled the code and ran unit tests,
+  but it does not deploy or test the production database migration.
+question: What conclusion should the reviewer draw from the green result?
+options:
+- id: a
+  text: Production approval is automatic because every configured test passed.
+- id: b
+  text: The defined checks passed, while review must still address risks those checks do not cover.
+- id: c
+  text: The production migration is safe because compilation completed.
+- id: d
+  text: The change is proven defect-free if its unit tests passed.
+answer:
+- b
+explanation:
+  correct: CI status reports the result of configured checks. It does not establish that untested production behavior
+    is safe or approved.
+  wrong:
+    a: A green CI result does not itself grant production approval or perform a deployment.
+    c: Compilation does not exercise a production database migration or validate its operational effects.
+    d: Unit tests cover selected behavior and cannot prove that the entire change is defect-free.
+sources:
+- url: https://docs.github.com/en/actions/get-started/continuous-integration
+  title: Continuous integration (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - When all CI tests in a workflow pass
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

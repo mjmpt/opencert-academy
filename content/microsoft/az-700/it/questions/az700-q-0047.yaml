@@ -1,0 +1,19 @@
+id: az700-q-0047
+exam: az-700
+lang: it
+scenario: Un’azienda ha endpoint privati per due account di archiviazione dello stesso tipo di servizio. L’amministratore vuole configurare il DNS privato per entrambi senza perdere i record di nessuno dei due endpoint. Selezionare due azioni.
+question: Quali due azioni deve intraprendere l’amministratore?
+options:
+- id: a
+  text: Collegare la zona DNS privata appropriata alle reti virtuali che devono risolvere i nomi
+- id: b
+  text: Associare la stessa zona DNS privata per un singolo servizio a entrambi i gruppi di zone degli endpoint senza verificare il comportamento dei record
+- id: c
+  text: Usare la zona DNS privata specifica del servizio documentata e mantenere correttamente associate le registrazioni degli endpoint
+- id: d
+  text: Sostituire i nomi host dell’applicazione con gli indirizzi IP delle schede di interfaccia di rete degli endpoint
+explanation:
+  correct: Il DNS degli endpoint privati dipende da zone private collegate e dalla gestione attenta di più endpoint per servizi dello stesso tipo.
+  wrong:
+    b: Microsoft avverte che l’associazione di una zona a più endpoint per servizi dello stesso tipo può rimuovere il record A iniziale.
+    d: Gli IP codificati bypassano il DNS e possono compromettere la convalida del nome host TLS e il comportamento del servizio.

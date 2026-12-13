@@ -1,0 +1,44 @@
+id: awsdop-q-0029
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer refactors a nested CloudFormation template and changes a logical ID while keeping the resource
+  properties the same. The change set shows removal and creation.
+question: What is the safest interpretation?
+options:
+- id: a
+  text: CloudFormation will ignore the new logical ID during updates
+- id: b
+  text: The change set is invalid because properties did not change
+- id: c
+  text: The existing resource will always be imported automatically
+- id: d
+  text: The logical ID change may cause CloudFormation to treat this as a different resource
+answer:
+- d
+explanation:
+  correct: Logical IDs identify resources within a template. Changing one can lead to removal of the old logical
+    resource and creation of a new one, so lifecycle effects need review.
+  wrong:
+    a: CloudFormation uses logical IDs to identify template resources; it does not ignore a changed identifier.
+    b: A logical ID change can alter resource identity even when properties are similar.
+    c: Resource import is deliberate and does not happen automatically because a logical ID changed.
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+  title: CloudFormation change sets
+  checked: '2026-12-13'
+  expect:
+  - change sets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

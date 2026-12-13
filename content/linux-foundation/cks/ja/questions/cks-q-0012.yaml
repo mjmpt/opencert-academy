@@ -1,0 +1,20 @@
+id: cks-q-0012
+exam: cks
+lang: ja
+scenario: GKEのワークロードが1つのGoogle Cloud APIを呼び出す必要があります。チームは、長期間有効なサービスアカウントキーの配布を避け、アプリケーションが無関係なノードIDデータを使用できないようにしたいと考えています。
+question: ワークロードのクラウドアクセスをKubernetesのIDに最も適切に対応させる方法はどれですか？
+options:
+- id: a
+  text: Workload Identity Federationを使用し、マッピングされたワークロードIDに必要なAPIロールのみを付与する。
+- id: b
+  text: JSONキーをマウントしたSecretに格納し、各リリース後に手動でローテーションする。
+- id: c
+  text: Kubernetesノードのサービスアカウントにプロジェクト全体の権限を付与し、名前空間の分離に頼る。
+- id: d
+  text: 制限なしのメタデータアクセスを許可し、NetworkPolicyでGoogle APIの応答をフィルターする。
+explanation:
+  correct: Workload Identity Federationは、サービスアカウントキーを配布せずに、KubernetesワークロードIDをクラウドIAMアクセスにマッピングします。付与するロールのスコープは必要最小限にする必要があります。
+  wrong:
+    b: マウントしたキーは、コピーや漏えいの可能性がある長期間有効な認証情報のままです。ワークロードIDを使えば、そのキーの配布を避けられます。
+    c: ノードIDはマシン境界で共有され、このアプリケーションが必要とする以上のアクセス権を付与する可能性があります。
+    d: NetworkPolicyが制御するのはネットワークフローであり、メタデータ応答がどのクラウドIDを表すか、またAPIが何を許可するかではありません。

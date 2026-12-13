@@ -1,0 +1,20 @@
+id: awsdeng-q-0011
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 零售商必须运行 Glue 转换，然后验证输出，最后才能通知分析人员。
+question: 哪种设计能明确体现这一依赖关系？
+options:
+- id: a
+  text: 设置一个 cron 条目，在相近的时钟时间启动每项服务。
+- id: b
+  text: 使用 Lambda 函数异步启动全部三项服务，然后退出。
+- id: c
+  text: 使用 Step Functions 状态机，按顺序设置任务状态，并在通知前设置验证分支。
+- id: d
+  text: 设置独立于转换任务运行的爬网程序计划。
+explanation:
+  correct: 顺序状态明确规定了任务顺序，分支可以将无效输出转向其他路径，避免发送通知。
+  wrong:
+    a: 在相近时间启动并不能保证验证会等待转换完成，也不能保证通知会等待验证完成。
+    b: 异步启动会让三项服务同时运行，无需等待前面的任务完成。
+    d: 独立的爬网程序计划无法强制执行转换、验证和通知之间的依赖关系。

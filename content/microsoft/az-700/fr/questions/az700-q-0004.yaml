@@ -1,0 +1,27 @@
+id: az700-q-0004
+exam: az-700
+lang: fr
+scenario: Un service de plateforme doit être déployé dans un sous-réseau. Sa documentation
+  exige une délégation de sous-réseau, et l’équipe réseau prévoit une capacité suffisante
+  pour une montée en charge ultérieure.
+question: Quelles sont les deux actions que l’équipe doit effectuer ? Sélectionnez-en
+  deux.
+options:
+- id: a
+  text: Confirm the service's delegation namespace and subnet constraints
+- id: b
+  text: Assume delegation is equivalent to a service endpoint
+- id: c
+  text: Reserve enough nonoverlapping subnet capacity for expected service growth
+- id: d
+  text: Place unrelated network appliances in the subnet without checking service
+    rules
+explanation:
+  correct: Les exigences de délégation et de dimensionnement dépendent du service.
+    La capacité du sous-réseau doit tenir compte de la croissance prévue.
+  wrong:
+    b: La délégation et les points de terminaison de service sont des mécanismes réseau
+      différents, qui ont des objectifs distincts.
+    d: Les sous-réseaux délégués peuvent être soumis à des restrictions propres au
+      service concernant les ressources qui peuvent y être placées. Il faut vérifier
+      dans la documentation du service si le partage est autorisé.

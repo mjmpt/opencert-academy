@@ -1,0 +1,20 @@
+id: awsdop-q-0098
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 在 Amazon EC2 上运行的构建服务需要读取一个构件存储桶。一名开发人员提议将自己的访问密钥放入实例配置中。
+question: 平台团队应采用哪种身份模式？
+options:
+- id: a
+  text: 添加一条允许账户中所有身份访问 S3 的 SCP。
+- id: b
+  text: 创建一个共享 IAM 用户，并通过计划运行的 shell 脚本轮换其访问密钥。
+- id: c
+  text: 为 EC2 进程使用员工权限集，并将其登录密码存储在本地。
+- id: d
+  text: 通过实例配置文件附加专用 IAM 角色，并将其策略范围限定为构件存储桶。
+explanation:
+  correct: EC2 实例配置文件提供临时角色凭证，范围受限的策略可以将读取权限限制在构件存储桶内。
+  wrong:
+    a: SCP 不会授予 S3 访问权限，而且会广泛适用于账户中的各类身份。
+    b: 共享 IAM 用户密钥是长期有效的，并会在实例上暴露可重复使用的凭证。
+    c: 权限集用于通过 IAM Identity Center 进行员工访问，不是用于 EC2 工作负载的凭证。

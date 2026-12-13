@@ -1,0 +1,45 @@
+id: cnpe-q-0020
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team installs a CRD for a database request and expects Kubernetes to create the external database. The
+  API object is accepted, but no database appears and its status never changes.
+question: What platform component is missing to reconcile the requested database and report observed state?
+options:
+- id: a
+  text: A second CRD that duplicates the database request as a cluster-scoped object.
+- id: b
+  text: A custom controller that watches the resource and performs reconciliation.
+- id: c
+  text: A ConfigMap that stores the resource schema for kubectl to load.
+- id: d
+  text: A StorageClass that converts the custom resource into a database instance.
+answer:
+- b
+explanation:
+  correct: A CRD defines and stores the API type. A custom controller observes custom resources, performs work,
+    and can update status with observed conditions.
+  wrong:
+    a: A second definition does not provide reconciliation and creates a confusing duplicate interface.
+    c: The CRD schema belongs in the CRD object. A ConfigMap does not make a controller act on the request.
+    d: A StorageClass is used in persistent volume provisioning. It does not reconcile an arbitrary database custom
+      resource.
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+  title: Custom Resources
+  checked: '2026-12-13'
+  expect:
+  - Custom Resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

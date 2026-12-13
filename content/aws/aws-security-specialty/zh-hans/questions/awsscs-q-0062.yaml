@@ -1,0 +1,20 @@
+id: awsscs-q-0062
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 应用程序角色可以对使用客户管理型 KMS 密钥加密的密钥调用 GetSecretValue，但检索时返回访问被拒绝错误。密钥策略允许该角色访问，且该密钥已启用。
+question: 下一步最适合进行哪项调查？
+options:
+- id: a
+  text: 将密钥替换为 String 参数，这样就不会涉及 KMS。
+- id: b
+  text: 检查该角色适用的 KMS 授权，以及密钥策略是否允许所需的解密路径。
+- id: c
+  text: 向应用程序角色添加 secretsmanager:PutSecretValue。
+- id: d
+  text: 为该账户禁用 CloudTrail，然后重试请求。
+explanation:
+  correct: Secrets Manager 依赖 KMS 解密数据密钥。客户管理型密钥的授权必须允许调用方通过相关服务使用该密钥。
+  wrong:
+    a: String 参数是明文配置，会暴露凭证，无法修正授权链。
+    c: PutSecretValue 允许更改密钥材料，但不允许使用 KMS 解密现有值。
+    d: CloudTrail 有助于诊断请求。禁用它既不会授予 KMS 访问权限，也无法解决拒绝访问的问题。

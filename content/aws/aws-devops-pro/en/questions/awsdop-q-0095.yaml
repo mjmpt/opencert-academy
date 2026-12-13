@@ -1,0 +1,45 @@
+id: awsdop-q-0095
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A central identity team assigns a deployment permission set to a new production account. Provisioning
+  fails because the permission set references a customer managed policy that does not exist in that account.
+question: What should the account vending workflow do before retrying the assignment?
+options:
+- id: a
+  text: Create the matching customer managed policy in the target account, then provision the assignment.
+- id: b
+  text: Create the managed policy only in the IAM Identity Center administrator account.
+- id: c
+  text: Remove the customer managed policy reference and rely on the SCP to grant deployment actions.
+- id: d
+  text: Replace the missing policy with AdministratorAccess so the account can be provisioned.
+answer:
+- a
+explanation:
+  correct: Creating the matching customer managed policy in the target account satisfies the permission set reference
+    before provisioning.
+  wrong:
+    b: The referenced customer managed policy must exist in the target account where the permission set is provisioned.
+    c: An SCP limits permissions and does not grant deployment actions or replace the referenced policy.
+    d: AdministratorAccess is overbroad and does not resolve the missing customer managed policy reference.
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/howtocmp.html
+  title: Use IAM policies in permission sets
+  checked: '2026-12-13'
+  expect:
+  - doesn't create a policy in any AWS accounts
+  - must instead create those policies in advance in each account
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

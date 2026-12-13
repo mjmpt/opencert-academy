@@ -1,0 +1,25 @@
+id: awsscs-q-0062
+exam: aws-security-specialty
+lang: es
+scenario: Un rol de aplicación puede llamar a GetSecretValue para obtener un secreto cifrado con una clave KMS administrada
+  por el cliente, pero la recuperación devuelve un error de acceso denegado. La política del secreto permite el
+  acceso al rol y la clave está habilitada.
+question: ¿Cuál es el siguiente paso de investigación más adecuado?
+options:
+- id: a
+  text: Reemplazar el secreto por un parámetro String para que KMS no intervenga.
+- id: b
+  text: Verificar las autorizaciones KMS aplicables al rol y la política de la clave para la ruta de descifrado
+    requerida.
+- id: c
+  text: Agregar secretsmanager:PutSecretValue al rol de aplicación.
+- id: d
+  text: Deshabilitar CloudTrail para la cuenta y volver a intentar la solicitud.
+explanation:
+  correct: Secrets Manager depende de KMS para descifrar la clave de datos. La autorización de la clave administrada
+    por el cliente debe permitir el uso pertinente del servicio por parte del solicitante.
+  wrong:
+    a: Un parámetro String es una configuración de texto sin formato y expondría la credencial en lugar de corregir
+      la cadena de autorización.
+    c: PutSecretValue permite cambiar el material del secreto, no descifrar con KMS el valor existente.
+    d: CloudTrail es útil para diagnosticar solicitudes. Deshabilitarlo no concede acceso a KMS ni resuelve la denegación.

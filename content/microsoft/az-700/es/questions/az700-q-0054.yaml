@@ -1,0 +1,29 @@
+id: az700-q-0054
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Una regla de administrador de seguridad de VNet Manager deniega un flujo de administración. Un administrador
+  agrega una regla de permiso de NSG, pero el flujo sigue denegado.
+question: ¿Qué explica este resultado?
+options:
+- id: a
+  text: NSG rules are evaluated before VNet Manager rules, so the allow has a higher priority.
+- id: b
+  text: ASGs always override both security admin rules and NSG rules.
+- id: c
+  text: Bastion automatically denies all management traffic when an NSG is attached.
+- id: d
+  text: Security admin rules are evaluated before NSG rules.
+explanation:
+  correct: Las reglas de administrador de seguridad de VNet Manager se evalúan antes que las reglas de NSG, por
+    lo que un rechazo central no se puede revertir con un permiso local de NSG.
+  wrong:
+    a: El orden de evaluación es el inverso de lo que afirma esta explicación.
+    b: Los ASG son referencias usadas en reglas de NSG y no prevalecen sobre las directivas centrales ni las de
+      NSG.
+    c: Bastion no deniega flujos automáticamente porque haya una NSG asociada.

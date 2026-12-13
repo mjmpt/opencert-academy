@@ -1,0 +1,28 @@
+id: lfcs-q-0009
+exam: lfcs
+lang: de
+scenario: Ein Fedora-Buildserver benötigt eine Paketaktualisierung. Außerdem muss ein Administrator die aktivierten
+  Softwarequellen überprüfen und die Paketverfügbarkeit untersuchen, bevor eine Transaktion zugelassen wird.
+question: Welcher Ablauf verwendet für diese Aufgabe die Paket- und Repository-Steuerungsmöglichkeiten von DNF?
+options:
+- id: a
+  text: Den APT-Index aktualisieren und anschließend mit dpkg-query das Paket installieren.
+- id: b
+  text: Ein RPM von einem beliebigen Spiegelserver herunterladen und die Signaturprüfung deaktivieren, falls die
+    Installation fehlschlägt.
+- id: c
+  text: Die Ergebnisse von dnf repolist und repoquery untersuchen und anschließend die dnf upgrade-Transaktion prüfen.
+- id: d
+  text: Repository-Dateien entfernen und anschließend dnf install aus dem Paketcache ausführen.
+explanation:
+  correct: repolist zeigt aktivierte Repositorys an, repoquery untersucht verfügbare Paketmetadaten und upgrade
+    berechnet eine DNF-Transaktion. Durch die Prüfung der Transaktion kann der Administrator unerwartete Quellen
+    oder Entfernungen erkennen.
+  wrong:
+    a: APT und dpkg-query sind Werkzeuge für Debian-basierte Systeme. Dieser Ablauf untersucht daher weder die konfigurierten
+      DNF-Quellen von Fedora noch führt er eine RPM-Transaktion aus.
+    b: Für einen beliebigen Spiegelserver ist keine Vertrauenswürdigkeit belegt. Das Deaktivieren der Signaturprüfung
+      entfernt einen wichtigen Validierungsschritt, statt den Fehler zu untersuchen.
+    d: Durch das Entfernen der Repository-Konfiguration gehen Quelldefinitionen verloren, und die angeforderte Prüfung
+      verfügbarer Kandidaten wird nicht ermöglicht. Möglicherweise enthält der Paketcache auch nicht die benötigte
+      Version und ihre Abhängigkeiten.

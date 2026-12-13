@@ -1,0 +1,44 @@
+id: otca-q-0024
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A staging service shows log records in its backend, but the records lack links to request traces. The
+  logging bridge is attached and export is working.
+question: Which investigation is the most targeted next step?
+options:
+- id: a
+  text: Check whether the bridge can access active context through supported framework integration.
+- id: b
+  text: Create a new exporter for every request so it can discover the active span.
+- id: c
+  text: Disable the logging framework and infer traces from message bodies.
+- id: d
+  text: Rename the service resource to include the current trace identifier.
+answer:
+- a
+explanation:
+  correct: Log and trace correlation depends on the bridge observing the active context; successful log export alone
+    does not establish correlation.
+  wrong:
+    b: Exporter creation does not provide active context and adds unnecessary per-request setup.
+    c: Message text is not a reliable context carrier and can associate unrelated concurrent requests.
+    d: Resource identity should remain stable for the service and should not be changed per request.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/logs/api/
+  title: Logs API (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - LoggerProvider
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

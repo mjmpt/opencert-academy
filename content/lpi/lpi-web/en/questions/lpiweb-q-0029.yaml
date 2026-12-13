@@ -1,0 +1,43 @@
+id: lpiweb-q-0029
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maintainer adds a visual note to a page and needs to leave a valid explanation in the CSS source without
+  affecting rendered styles.
+question: Which syntax creates a CSS comment around the note?
+options:
+- id: a
+  text: /* Review this spacing after the content update */
+- id: b
+  text: <!-- Review this spacing after the content update -->
+- id: c
+  text: '# Review this spacing after the content update'
+- id: d
+  text: // Review this spacing after the content update
+answer:
+- a
+explanation:
+  correct: CSS comments begin with slash-star and end with star-slash, so the enclosed note is ignored as a declaration.
+  wrong:
+    b: This is HTML comment syntax, not the CSS comment form used in a stylesheet.
+    c: A hash begins an identifier in some CSS contexts and does not delimit a comment.
+    d: Double slash is not the standard CSS comment delimiter.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Comments
+  title: Getting started with CSS (MDN)
+  checked: '2026-12-13'
+  expect:
+  - A CSS comment is used to add explanatory notes to the code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

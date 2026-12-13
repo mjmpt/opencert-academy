@@ -1,0 +1,23 @@
+id: ghf-q-0088
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe de documentação precisa gerenciar issues e pull requests em um repositório da organização, mas não pode
+  enviar alterações de código.
+question: Qual função do repositório atende mais diretamente a essa responsabilidade?
+options:
+- id: a
+  text: Leitura
+- id: b
+  text: Triagem
+- id: c
+  text: Gravação
+- id: d
+  text: Administrador
+explanation:
+  correct: A função de triagem destina-se ao gerenciamento proativo de issues, discussões e pull requests, sem acesso de gravação
+    ao código.
+  wrong:
+    a: A função de leitura permite visualizar e participar de discussões, mas não oferece o gerenciamento ativo necessário.
+    c: A função de gravação permite contribuir com código, o que excede a necessidade informada.
+    d: A função de administrador concede controles confidenciais do repositório muito além do gerenciamento de issues e pull
+      requests.

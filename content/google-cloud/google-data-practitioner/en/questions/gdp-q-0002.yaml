@@ -1,0 +1,43 @@
+id: gdp-q-0002
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An analyst must query files in an external source without creating a persistent BigQuery copy.
+question: Which approach should the team choose?
+options:
+- id: a
+  text: Load the files to a standard BigQuery table every hour
+- id: b
+  text: Create a BigQuery external data source table over the files
+- id: c
+  text: Configure a BigQuery scheduled query to export the source files
+- id: d
+  text: Use Dataflow to write a permanent copy into BigQuery
+answer:
+- b
+explanation:
+  correct: An external data source table lets BigQuery query data that remains in the external source.
+  wrong:
+    a: A standard table creates a BigQuery copy, contrary to the stated requirement.
+    c: A scheduled query processes BigQuery data; it is not the mechanism for exporting source files.
+    d: Dataflow writing to BigQuery also creates a destination copy rather than querying in place.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/external-data-sources
+  title: Introduction to external data sources (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - For extract-load-transform (ELT) workloads
+  - writing the cleaned result into BigQuery storage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

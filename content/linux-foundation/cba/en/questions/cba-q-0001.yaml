@@ -1,0 +1,43 @@
+id: cba-q-0001
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is preparing a disposable Backstage evaluation on a new workstation.
+question: Which first step follows the documented standalone application workflow?
+options:
+- id: a
+  text: Run `npx @backstage/create-app@latest` in a chosen parent directory and complete the prompts.
+- id: b
+  text: Create a production Kubernetes cluster and point the browser at its service address.
+- id: c
+  text: Clone the Catalog plugin repository and treat it as the complete application.
+- id: d
+  text: Write a backend package by hand before installing the Backstage app template.
+answer:
+- a
+explanation:
+  correct: The standalone guide uses the create-app command to generate a customizable local application and prompts
+    for its name.
+  wrong:
+    b: A production cluster is not the documented first step for creating a local evaluation app.
+    c: A plugin adds a feature, but it is not the generated application workflow.
+    d: The wizard generates the app structure, including frontend and backend packages.
+sources:
+- url: https://backstage.io/docs/getting-started/
+  title: Standalone Installation (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - npx @backstage/create-app@latest
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

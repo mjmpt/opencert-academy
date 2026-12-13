@@ -1,0 +1,24 @@
+id: ghactions-q-0045
+exam: github-actions
+lang: es
+scenario: Una ejecución de solicitud de incorporación de cambios del commit `abc123` falló solo en macOS con el tiempo de
+  ejecución 22. Más tarde se confirmó una corrección como `def456`, pero el responsable de versiones quiere repetir el trabajo
+  fallido de la ejecución original para compararlo.
+question: ¿Qué probará una nueva ejecución del trabajo fallido?
+options:
+- id: a
+  text: El commit más reciente de la rama predeterminada, independientemente del evento de la ejecución.
+- id: b
+  text: El contexto del flujo de trabajo y del commit de la ejecución original para ese trabajo de matriz.
+- id: c
+  text: Todas las combinaciones de la matriz que usan el archivo de flujo de trabajo modificado.
+- id: d
+  text: Solo el paso que falló, omitiendo toda la configuración anterior.
+explanation:
+  correct: Volver a ejecutar el trabajo seleccionado repite el trabajo de la ejecución existente del flujo de trabajo y no
+    actualiza el commit probado a un cambio posterior.
+  wrong:
+    a: El encabezado actual de la rama no sustituye el contexto de ejecución de una ejecución anterior.
+    c: Una nueva ejecución de un trabajo fallido apunta al trabajo que falló, no a todas las expansiones de la matriz ni a
+      una definición de flujo de trabajo más reciente.
+    d: El trabajo se vuelve a ejecutar; no se limita a reanudar la ejecución desde el paso fallido.

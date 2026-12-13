@@ -1,0 +1,30 @@
+id: az700-q-0012
+exam: az-700
+lang: de
+scenario: Ein Anbieter verlangt, dass alle ausgehenden Verbindungen aus einem Anwendungs-Subnetz
+  von einer bekannten öffentlichen IP-Adresse stammen. Der Anbieter initiiert keine
+  Verbindungen zu Azure.
+question: Welcher Dienst eignet sich am besten für diese Anforderung?
+options:
+- id: a
+  text: Azure Route Server, da BGP jeder VM eine stabile öffentliche Quelladresse
+    zuweist.
+- id: b
+  text: Ein Site-to-Site-VPN-Gateway, da es jeden Internetdatenverkehr in eine feste
+    Adresse übersetzt.
+- id: c
+  text: Azure NAT Gateway, das dem Anwendungs-Subnetz zugeordnet und mit der genehmigten
+    öffentlichen IP-Ressource konfiguriert ist.
+- id: d
+  text: Eine private DNS-Zone, die mit dem VNet verknüpft ist, da sie die beim Anbieter
+    sichtbare Quelladresse steuert.
+explanation:
+  correct: NAT Gateway bietet eine verwaltete Übersetzung ausgehender Quelladressen
+    für ein zugeordnetes Subnetz. Die angefügte öffentliche IP-Ressource stellt die
+    Egress-Quelladresse bereit, die mit dem Anbieter abgestimmt werden muss.
+  wrong:
+    a: Route Server tauscht Routen mit NVAs aus. Er führt keine Quelladressübersetzung
+      durch.
+    b: Ein VPN-Gateway stellt eine private Verbindung zu einem Standort bereit. Es
+      ist nicht der angeforderte Subnetz-SNAT-Dienst für ausgehenden Datenverkehr.
+    d: Private DNS steuert die Namensauflösung und ändert keine Paketquelladressen.

@@ -1,0 +1,21 @@
+id: ghactions-q-0015
+exam: github-actions
+lang: ko
+scenario: '통합 작업은 `container: node:22`을 선언하고 PostgreSQL이 기본 컨테이너 포트에서 수신 대기하는 `postgres`라는 서비스를 선언합니다. 테스트 프로세스는 Node 작업 컨테이너
+  내부에서 실행됩니다.'
+question: 작업의 컨테이너 네트워크를 올바르게 사용하는 연결 엔드포인트는 무엇인가요?
+options:
+- id: a
+  text: localhost:5432. localhost는 항상 서비스 컨테이너를 가리키기 때문입니다.
+- id: b
+  text: github-hosted:5432. 호스팅 실행기가 모든 서비스 포트를 그곳으로 전달하기 때문입니다.
+- id: c
+  text: 서비스 레이블과 컨테이너 포트를 사용하는 postgres:5432.
+- id: d
+  text: postgres:80. 서비스 포트는 HTTP로 변환되기 때문입니다.
+explanation:
+  correct: 컨테이너 작업과 해당 서비스는 서비스 레이블이 서비스 컨테이너로 확인되는 네트워크를 공유합니다. 데이터베이스는 내부 포트 5432에서 수신 대기합니다.
+  wrong:
+    a: Node 컨테이너 내부에서 localhost는 별도의 PostgreSQL 서비스가 아니라 해당 컨테이너를 가리킵니다.
+    b: 호스팅 실행기의 이름은 작업 네트워크에서 사용할 수 있는 서비스 DNS 이름이 아닙니다.
+    d: 시나리오에는 PostgreSQL이 5432에서 수신 대기한다고 명시되어 있으며 포트 80으로의 HTTP 변환은 없습니다.

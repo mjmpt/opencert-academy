@@ -1,0 +1,45 @@
+id: cnpa-q-0012
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer selects the test cluster context in a terminal, but the release ticket requests a production
+  deployment. Both clusters contain a namespace named orders.
+question: What should the operator verify before running the deployment command?
+options:
+- id: a
+  text: That the current cluster context identifies the approved production target.
+- id: b
+  text: That the local namespace list contains exactly one orders entry.
+- id: c
+  text: That the test Deployment has the same number of replicas as production.
+- id: d
+  text: That the production namespace was created before the test namespace.
+answer:
+- a
+explanation:
+  correct: A namespace name is scoped to a cluster, so the operator must confirm the target context before changing
+    resources.
+  wrong:
+    b: The same namespace name can exist in different clusters; local namespace output does not identify the selected
+      cluster.
+    c: Replica parity is unrelated to selecting the correct deployment target.
+    d: Creation order does not determine which cluster receives a command.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/
+  title: Cluster Administration (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Cluster Administration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

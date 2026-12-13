@@ -1,0 +1,44 @@
+id: lfcs-q-0004
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A database service is reported as failed, and the on-call administrator needs a concise view of its recent
+  state and associated diagnostic messages.
+question: Which command is the best first inspection of the unit and its recent status details?
+options:
+- id: a
+  text: ps -ef, because it reports the unit result and its journal messages.
+- id: b
+  text: systemctl status database.service, because it summarizes the unit and recent details.
+- id: c
+  text: systemctl enable database.service, because enabling shows its current failure reason.
+- id: d
+  text: killall database, because stopping the process displays the unit state.
+answer:
+- b
+explanation:
+  correct: systemctl status is intended to inspect a unit and presents its current state with useful recent diagnostic
+    context.
+  wrong:
+    a: ps can show processes but does not report systemd's unit result or provide the unit's journal context.
+    c: enable configures whether a unit starts through boot relationships; it is not a diagnostic inspection command.
+    d: killall changes process state and may disrupt evidence without identifying the recorded service failure.
+sources:
+- url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+  title: systemctl(1), Linux manual pages
+  checked: '2026-12-13'
+  expect:
+  - Control the systemd system and service manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

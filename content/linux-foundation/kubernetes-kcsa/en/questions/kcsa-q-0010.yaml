@@ -1,0 +1,46 @@
+id: kcsa-q-0010
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data science team runs trusted internal jobs in a shared cluster. The namespace owner proposes relying
+  on namespace separation as the only isolation boundary for a new mutually untrusted tenant.
+question: What is the most accurate security assessment of that proposal?
+options:
+- id: a
+  text: Namespaces create separate kernels, so they provide the same boundary as separate clusters.
+- id: b
+  text: Namespaces group and scope API objects, but they do not create a separate kernel or control plane.
+- id: c
+  text: A namespace disables cluster-scoped permissions for every bound identity.
+- id: d
+  text: A namespace prevents Pods from communicating even when network rules allow traffic.
+answer:
+- b
+explanation:
+  correct: Namespaces provide logical organization and scope for many API objects, but share the cluster's kernel
+    and control plane.
+  wrong:
+    a: Separate kernels are not created by namespace boundaries.
+    c: Cluster-scoped RBAC permissions can still grant access across namespace boundaries.
+    d: Network communication depends on the network implementation and applicable policies, not on namespace existence
+      alone.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+  title: Multi-tenancy (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - dedicated hardware
+  - security boundary
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

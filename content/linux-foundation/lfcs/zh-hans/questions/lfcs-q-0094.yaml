@@ -1,0 +1,20 @@
+id: lfcs-q-0094
+exam: lfcs
+lang: zh-hans
+scenario: 一名服务台用户获得了新的打开文件策略，但现有终端仍显示旧的软限制和硬限制值。自策略更改以来，该用户尚未注销。
+question: 正确的下一步验证是什么？
+options:
+- id: a
+  text: 重启主机，让内核从磁盘重新加载每个用户的进程限制。
+- id: b
+  text: 通过相关的 PAM 服务启动新会话，并使用 ulimit 检查这两个值。
+- id: c
+  text: 运行 systemctl daemon-reload，以便重写现有 shell 进程的限制。
+- id: d
+  text: 将用户的登录 shell 更改为 Bash，以便 PAM 追溯应用该规则。
+explanation:
+  correct: PAM 会话限制在建立会话时应用。通过相同登录路径创建新会话才是相关的测试。
+  wrong:
+    a: 编辑 PAM 限制后不需要重启主机，而且此更改不会重写正在运行的进程的限制。
+    c: daemon-reload 会刷新 systemd 单元定义，不会更改用户当前 shell 的限制。
+    d: 更改 shell 类型不会让现有进程继承新配置的 PAM 限制。

@@ -1,0 +1,20 @@
+id: lpiweb-q-0014
+exam: lpi-web
+lang: ja
+scenario: UTF-8 でエンコードされた診療所のページで、患者名のアクセント付き文字が、あるブラウザーで文字化けして表示されます。ソースファイルが UTF-8 で保存されていることは確認済みです。
+question: 開発者は、文書の先頭付近にどの head 宣言があるか確認する必要がありますか？
+options:
+- id: a
+  text: <meta name="charset" content="utf-8">
+- id: b
+  text: <meta encoding="utf-8">
+- id: c
+  text: <meta charset="utf-8">
+- id: d
+  text: <html charset="utf-8">
+explanation:
+  correct: meta 要素の charset 属性は文書のエンコーディングを宣言し、その値は utf-8 です。
+  wrong:
+    a: name は名前付きメタデータを指定するもので、charset の宣言構文には使用しません。
+    b: HTML の文字エンコーディング宣言に使用する属性は encoding ではありません。
+    d: html 要素の charset 属性では、シリアライズされた文書の文字エンコーディングを宣言できません。

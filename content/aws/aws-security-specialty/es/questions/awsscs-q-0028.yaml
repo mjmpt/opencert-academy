@@ -1,0 +1,23 @@
+id: awsscs-q-0028
+exam: aws-security-specialty
+lang: es
+scenario: Un respondedor de incidentes debe determinar qué regla de AWS WAF coincidió con una solicitud e inspeccionar
+  los detalles de la solicitud para una ACL web. El registro detallado se habilitó antes del incidente y se entrega
+  a un destino aprobado.
+question: ¿Qué fuente de evidencia está diseñada para proporcionar esos detalles?
+options:
+- id: a
+  text: Historial de invalidaciones de caché de CloudFront
+- id: b
+  text: Un registro de acceso al servidor de S3 para un bucket de archivo no relacionado
+- id: c
+  text: Registros de tráfico de la ACL web de AWS WAF
+- id: d
+  text: Historial del estado de comprobación de estado de Route 53
+explanation:
+  correct: El registro de AWS WAF puede incluir detalles de las solicitudes y las reglas que coincidieron con ellas.
+  wrong:
+    a: Un registro de invalidación se refiere a objetos de caché y no informa sobre la evaluación de reglas de WAF.
+    b: Un registro de acceso al bucket informa sobre el acceso a ese bucket, no sobre las decisiones de la ACL web
+      para la aplicación.
+    d: Una comprobación de estado informa del estado del endpoint y no puede identificar la regla de WAF que coincidió.

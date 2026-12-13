@@ -1,0 +1,44 @@
+id: cks-q-0046
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Two product groups share a cluster and should manage separate namespaced workloads. Their administrators
+  must not change each other's API objects.
+question: Which initial control-plane design best fits this requirement?
+options:
+- id: a
+  text: Put all workloads in one namespace and rely on object name prefixes.
+- id: b
+  text: Give both groups cluster-admin and document expected behavior.
+- id: c
+  text: Use separate namespaces and bind each group only to its own scope.
+- id: d
+  text: Use separate Service objects without changing authorization.
+answer:
+- c
+explanation:
+  correct: Namespaces scope many API objects, and namespaced RBAC bindings can limit each group to its assigned
+    scope.
+  wrong:
+    a: Naming conventions do not enforce API authorization boundaries.
+    b: cluster-admin allows changes beyond the intended tenant scope.
+    d: Service objects route traffic but do not restrict API access.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+  title: Multi-tenancy
+  checked: '2026-12-13'
+  expect:
+  - A Namespace provides a mechanism for isolating groups of API resources within a single cluster.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: ghf-q-0043
+exam: github-foundations
+lang: es
+scenario: Una persona ingeniera recibe una actualización sobre una solicitud de incorporación de cambios después
+  de que le pidan directamente que la revise. No sabe por qué GitHub la añadió a la bandeja de entrada de notificaciones.
+question: ¿Qué explica mejor la notificación?
+options:
+- id: a
+  text: Todos los eventos del repositorio se envían a todas las personas usuarias de GitHub.
+- id: b
+  text: Las notificaciones se generan únicamente después de que una persona administradora asigne un rol.
+- id: c
+  text: Las notificaciones son copias de todas las incidencias abiertas de la organización.
+- id: d
+  text: La persona ingeniera está suscrita o participa directamente en la actividad pertinente.
+explanation:
+  correct: Las notificaciones proporcionan actualizaciones sobre la actividad de GitHub a la que la persona está
+    suscrita o que tiene relación directa con ella, como una solicitud de revisión.
+  wrong:
+    a: Las notificaciones de GitHub no son una difusión de todos los eventos a todas las cuentas.
+    b: No es necesario asignar un rol en el repositorio para cada notificación; la participación y las suscripciones
+      pueden generarlas.
+    c: La bandeja de entrada contiene actualizaciones sobre actividad pertinente, no una copia de todas las incidencias
+      abiertas.

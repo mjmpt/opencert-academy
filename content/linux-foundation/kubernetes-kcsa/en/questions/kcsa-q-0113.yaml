@@ -1,0 +1,45 @@
+id: kcsa-q-0113
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Kubernetes Ingress controller terminates browser TLS and forwards requests to a backend Service. The
+  security requirement says traffic must also be protected between the controller and the backend.
+question: Which design change addresses the unprotected controller-to-backend connection?
+options:
+- id: a
+  text: Enable TLS for the upstream connection and validate the backend certificate and name.
+- id: b
+  text: Add a NetworkPolicy that allows all Pods to connect to the backend port.
+- id: c
+  text: Change the backend Service type to NodePort so it encrypts traffic automatically.
+- id: d
+  text: Add the browser certificate to the backend Pod as a trusted root authority.
+answer:
+- a
+explanation:
+  correct: TLS must be configured on the upstream leg, with the backend identity validated by the controller or
+    proxy.
+  wrong:
+    b: NetworkPolicy can restrict reachability, but an allow rule does not encrypt traffic or authenticate the backend.
+    c: A Service type controls exposure and routing behavior, not automatic TLS encryption.
+    d: The browser-facing certificate does not make the backend identity trustworthy. The backend needs an appropriate
+      serving certificate and trust configuration.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: Ingress (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - An API object that manages external access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

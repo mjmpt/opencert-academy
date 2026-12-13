@@ -1,0 +1,20 @@
+id: ghactions-q-0010
+exam: github-actions
+lang: ja
+scenario: Bash ステップが `RELEASE_CHANNEL=stable` を計算します。同じジョブの次のステップでそれを読み取る必要があります。
+question: 最初のステップではどのアクションを実行すべきですか？
+options:
+- id: a
+  text: 最初のステップでシェル変数に値を代入するだけにする。
+- id: b
+  text: '`GITHUB_ENV` で指定されたファイルに `RELEASE_CHANNEL=stable` を追加する。'
+- id: c
+  text: ステップ ID を割り当てずに `GITHUB_OUTPUT` に書き込み、その後、任意のジョブで `$RELEASE_CHANNEL` を使用する。
+- id: d
+  text: ランナーマシンのプロファイルに手動で追加する。
+explanation:
+  correct: '`GITHUB_ENV` にエントリを書き込むと、そのジョブの後続ステップで利用可能になります。'
+  wrong:
+    a: あるステップのシェル変数は、そのプロセス内でのみ有効です。次のステップでは新しいシェルが開始されます。
+    c: GITHUB_OUTPUT はステップ出力を定義します。他のジョブ向けのシェル変数を設定するものではありません。
+    d: ランナープロファイルを手動で変更する必要はなく、ワークフロー内での値の受け渡しにも使えません。

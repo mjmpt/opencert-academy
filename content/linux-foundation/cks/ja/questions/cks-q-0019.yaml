@@ -1,0 +1,21 @@
+id: cks-q-0019
+exam: cks
+lang: ja
+scenario: あるチームが、名前空間内にステートレスな画像処理プログラムをデプロイします。このプロセスはマウントされたボリュームからファイルを処理し、Kubernetes API クライアントを持ちませんが、Pod テンプレートには ServiceAccount
+  が指定されていません。
+question: このワークロードに不要な API 認証情報が公開されるリスクを、最も直接的に低減する変更はどれですか？
+options:
+- id: a
+  text: Pod 仕様で automountServiceAccountToken を false に設定します。
+- id: b
+  text: default ServiceAccount を view ClusterRole にバインドします。
+- id: c
+  text: default ServiceAccount 用の有効期間の長いトークン Secret を作成します。
+- id: d
+  text: Pod を、異なる名前の default アカウントがある名前空間に移動します。
+explanation:
+  correct: Pod レベルの automount 設定によって、その Pod への Kubernetes API 認証情報の自動マウントを防止できます。
+  wrong:
+    b: RoleBinding は認可を追加するものであり、マウント済みの認証情報を削除しません。
+    c: 手動で作成したトークン Secret は、永続的な認証情報の経路を追加するため、API を必要としないワークロードには適しません。
+    d: Pod で ID が省略されている場合、アカウント名にかかわらず、Kubernetes はその名前空間の default ServiceAccount を割り当てます。

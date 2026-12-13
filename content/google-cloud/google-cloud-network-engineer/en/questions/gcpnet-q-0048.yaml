@@ -1,0 +1,44 @@
+id: gcpnet-q-0048
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator wants faster forwarding-path failure detection on a BGP session for a Partner Interconnect
+  VLAN attachment. The attachment uses Dataplane v2.
+question: Which action is supported?
+options:
+- id: a
+  text: Enable multi-hop BFD authentication on the HA VPN gateway.
+- id: b
+  text: Enable BFD on the router appliance session because NCC requires it.
+- id: c
+  text: Configure single-hop BFD on the eligible Cloud Router BGP session and coordinate compatible peer timers.
+- id: d
+  text: Increase MED so the BGP session detects packet loss sooner.
+answer:
+- c
+explanation:
+  correct: Cloud Router supports single-hop BFD for VLAN attachment sessions, with Dataplane v2 required. BFD is
+    not supported on HA VPN or router appliance sessions, and MED affects path selection rather than failure detection.
+  wrong:
+    a: Enable multi-hop BFD authentication on the HA VPN gateway.
+    b: Enable BFD on the router appliance session because NCC requires it.
+    d: Increase MED so the BGP session detects packet loss sooner.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/router/how-to/configuring-bfd
+  title: Configure BFD for Cloud Router
+  checked: '2026-12-13'
+  expect:
+  - Cloud Router supports only BFD single-hop mode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

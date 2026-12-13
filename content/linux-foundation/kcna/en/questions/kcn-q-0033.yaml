@@ -1,0 +1,45 @@
+id: kcn-q-0033
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants to collect Restricted-profile violations without blocking current Pod submissions. Which
+  namespace mode should it use?
+question: Which Pod Security Admission mode meets the rollout goal?
+options:
+- id: a
+  text: Set Restricted as enforce
+- id: b
+  text: Set Privileged as enforce and remove other labels
+- id: c
+  text: Create a ClusterRoleBinding for the namespace
+- id: d
+  text: Set Restricted as audit or warn while assessing findings
+answer:
+- d
+explanation:
+  correct: Audit records violations and warn reports them to API clients without rejecting the request.
+  wrong:
+    a: Enforce rejects nonconforming Pod requests, which conflicts with the stated goal.
+    b: This mode provides visibility while leaving admission permissive under the configured enforcement level.
+    c: RBAC bindings grant API permissions and do not report Pod Security Standard violations.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission
+  expect:
+  - Pod Security Standards
+  - enforce
+  - warn
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

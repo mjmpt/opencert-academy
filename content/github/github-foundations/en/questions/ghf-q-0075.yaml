@@ -1,0 +1,43 @@
+id: ghf-q-0075
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A director sees the open-item trend rise after a new review policy begins and says the policy caused the
+  increase.
+question: What is the best response?
+options:
+- id: a
+  text: Replace the chart with a current assignee view and infer the earlier trend
+- id: b
+  text: Conclude causation because historical charts preserve item states
+- id: c
+  text: Remove archived items so the chart proves the policy had no effect
+- id: d
+  text: Treat the chart as a signal, then compare review delays, incoming volume, and capacity for the same period
+answer:
+- d
+explanation:
+  correct: A trend can guide investigation but does not establish cause. Compare additional evidence over the period.
+  wrong:
+    a: A current view cannot recover an earlier trend.
+    b: This infers cause from a trend alone.
+    c: Archived items are not tracked by insights; removing data proves nothing.
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects
+  title: About insights for Projects (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The default "Burn up" chart allows you to visualize the progress of your issues over time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

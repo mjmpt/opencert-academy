@@ -1,0 +1,47 @@
+id: dbde-q-0050
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-jobs-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A validation notebook sets a task value named `batch_valid` to `true` or
+  `false`. The job must publish only when the value indicates a valid batch and otherwise
+  route to quarantine.
+question: Which control-flow task should choose between these paths?
+options:
+- id: a
+  text: A retry policy with one attempt for each branch
+- id: b
+  text: An If/else task that evaluates the task value
+- id: c
+  text: A For each task that loops over the task graph
+- id: d
+  text: A Run if condition that compares the batch value to task success
+answer:
+- b
+explanation:
+  correct: An If/else task can evaluate a task value and send downstream tasks along
+    true or false dependencies.
+  wrong:
+    a: Retries handle task errors and do not select a path based on a computed value.
+    c: For each repeats a nested task for a collection of parameters; it is not value-based
+      branching.
+    d: Run if conditions depend on upstream task outcomes, while the required decision
+      compares a data value.
+sources:
+- url: https://docs.databricks.com/gcp/en/jobs/tasks/if-else
+  title: Add branching logic to a job with the If/else task
+  checked: '2026-12-13'
+  expect:
+  - Use the If/else condition task to add boolean conditional logic to task graphs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam guide effective May 4, 2026

@@ -1,0 +1,25 @@
+id: ghf-q-0003
+exam: github-foundations
+lang: es
+scenario: Después de un problema en producción, un auditor pide al responsable del servicio que explique qué cambio en el
+  código fuente introdujo el comportamiento y si el cambio realmente se implementó.
+question: ¿Qué combinación de evidencias distingue mejor el historial del código fuente de la evidencia de implementación
+  en el entorno de ejecución?
+options:
+- id: a
+  text: Compare las confirmaciones del repositorio y luego consulte los registros de implementación para identificar la versión
+    en ejecución.
+- id: b
+  text: Lea el mensaje de la confirmación más reciente y suponga que está en ejecución en producción.
+- id: c
+  text: Consulte la cantidad de incidencias del repositorio y considérela una cronología de implementación.
+- id: d
+  text: Inspeccione un archivo local sin confirmar y considérelo la versión publicada.
+explanation:
+  correct: El historial del repositorio ayuda a identificar cambios en el código fuente, mientras que los registros de implementación
+    establecen qué versión se envió a producción. Ninguna de las dos fuentes de evidencia demuestra por sí sola ambos hechos.
+  wrong:
+    b: Un mensaje de confirmación describe el historial registrado del código fuente, pero no demuestra que la confirmación
+      se haya implementado.
+    c: La cantidad de incidencias no permite identificar la versión que se está ejecutando en producción.
+    d: El trabajo local sin confirmar no está registrado en el historial del repositorio y es posible que no se haya implementado.

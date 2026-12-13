@@ -1,0 +1,20 @@
+id: pmp-q-0206
+exam: pmp
+lang: pl
+scenario: Deklaruje się ciągłe doskonalenie, ale rejestr usprawnień nie zawiera żadnych wpisów od dwóch kwartałów, a błędy wciąż się powtarzają.
+question: Który sygnał dotyczący zarządzania ryzykiem i doskonalenia wskazuje na problem?
+options:
+- id: a
+  text: Oczekiwanie na wyniki audytu
+- id: b
+  text: Przekazanie całej odpowiedzialności za doskonalenie audytom jakości
+- id: c
+  text: Ciągłe wykorzystywanie wniosków oraz aktualizowanie procesów i zasobów w miarę pojawiania się dowodów
+- id: d
+  text: Doskonalenie procesów raz w roku
+explanation:
+  correct: Doskonalenie ma charakter ciągły. Pusty rejestr przy powtarzających się błędach wskazuje, że pętla wykorzystywania wniosków nie działa.
+  wrong:
+    a: Audyty odbywają się okresowo i ujawniają problemy z opóźnieniem.
+    b: Audyty jakości mogą wspierać działania, ale nie zastępują wykorzystywania wniosków.
+    d: Coroczny cykl pomija wnioski pojawiające się w trakcie kwartału.

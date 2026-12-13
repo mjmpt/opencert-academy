@@ -1,0 +1,45 @@
+id: prom-q-0017
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-slo-sla-sli
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support portal has an internal goal that 99.9% of valid ticket submissions succeed over a rolling 30-day
+  period. A dashboard shows the measured success fraction, and the customer contract separately defines remedies
+  for a missed commitment.
+question: Which statement correctly classifies the internal goal?
+options:
+- id: a
+  text: It is the SLO because it sets a target for the defined success indicator.
+- id: b
+  text: It is the SLI because the dashboard reports the observed success fraction.
+- id: c
+  text: It is the SLA because any percentage written by the service owner is contractual.
+- id: d
+  text: It is the error budget because it defines the permitted measurement window.
+answer:
+- a
+explanation:
+  correct: The goal sets a threshold for the measured indicator over a stated window, which is an SLO.
+  wrong:
+    b: The SLI is the measured success fraction, not the target value applied to it.
+    c: The scenario identifies a separate contract; an internal engineering goal is not automatically an SLA.
+    d: The error budget is the remaining allowed failure derived from an objective, not the objective itself.
+sources:
+- url: https://sre.google/sre-book/service-level-objectives/
+  title: Service Level Objectives (Google SRE book)
+  checked: '2026-12-13'
+  expect:
+  - target value or range of values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsdeng-q-0049
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某操作员希望执行结果包含稳定的方式来识别 Glue 作业以及运行 ID。
+question: 优化的集成会提供哪种行为？
+options:
+- id: a
+  text: 从请求中提取 JobName 并将其插入响应
+- id: b
+  text: 为每个输出分区创建一个爬网程序
+- id: c
+  text: 将完整的 S3 数据集存储在 Step Functions 历史记录中
+- id: d
+  text: 返回 ETL 作业写入的每一行
+explanation:
+  correct: 优化的集成会提取 JobName 并将其插入响应中；否则响应通常只包含 JobRunID。
+  wrong:
+    b: 不会自动创建爬网程序。
+    c: 大型数据应存储在 S3 中，而不是执行历史记录中。
+    d: 集成返回的是任务元数据，而不是完整数据集。

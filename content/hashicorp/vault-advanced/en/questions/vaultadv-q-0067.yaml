@@ -1,0 +1,44 @@
+id: vaultadv-q-0067
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer signs in to Vault through LDAP and OIDC. The security team wants both logins associated with
+  one Vault identity so that identity policy assignment and audit attribution remain consistent.
+question: Which identity object should represent the consolidated client?
+options:
+- id: a
+  text: A single entity with an alias for each authentication mount.
+- id: b
+  text: A single alias with two entity identifiers, one for each login method.
+- id: c
+  text: A shared token policy whose name matches the engineer's LDAP username.
+- id: d
+  text: A namespace containing the LDAP and OIDC authentication methods.
+answer:
+- a
+explanation:
+  correct: Vault entities consolidate a client's identities, while aliases connect the identities from separate
+    authentication backends.
+  wrong:
+    b: An alias is attached to an entity; it does not hold multiple entity identifiers as the consolidated record.
+    c: A policy grants capabilities but does not associate separate authentication identities with one client.
+    d: A namespace provides a tenancy boundary and does not consolidate a person's login identities.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/identity
+  title: Identity concepts (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - consolidated identity is called an Entity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

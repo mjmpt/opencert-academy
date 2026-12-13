@@ -1,0 +1,20 @@
+id: awsdeng-q-0023
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某财务团队定期对多年来整理后的销售数据运行 SQL 聚合查询。订单服务必须继续处理小型事务更新。
+question: 哪种设计最能将这两类工作负载分开？
+options:
+- id: a
+  text: 在高峰时段直接针对订单服务运行大范围的定期聚合查询。
+- id: b
+  text: 将整理后的分析数据加载到 Amazon Redshift 数据仓库中，并将订单事务保留在其运营型存储中。
+- id: c
+  text: 将 DynamoDB 用作唯一的历史 SQL 数据仓库。
+- id: d
+  text: 将聚合结果记录存储为 Glue Data Catalog 表定义。
+explanation:
+  correct: 数据仓库对整理后的数据提供分析查询服务，同时运营型存储继续负责应用事务。
+  wrong:
+    a: 这会将分析扫描与对延迟敏感的事务服务耦合在一起。
+    c: DynamoDB 不具备此处所需的数据仓库角色，也不提供一般的关系型 SQL 分析功能。
+    d: 目录定义用于描述数据，不存储聚合结果记录。

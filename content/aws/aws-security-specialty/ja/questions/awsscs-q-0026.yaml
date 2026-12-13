@@ -1,0 +1,21 @@
+id: awsscs-q-0026
+exam: aws-security-specialty
+lang: ja
+scenario: 小売業者は CloudFront ディストリビューションを通じて HTTPS トラフィックを配信しており、リクエストがアプリケーションに到達する前にリクエストパスとクエリの内容を検査したいと考えています。チームには、そのエッジリソースに関連付ける
+  AWS マネージドコントロールが必要です。
+question: リクエストのマッチングには、セキュリティエンジニアはどのコントロールを設定すべきですか？
+options:
+- id: a
+  text: オブジェクトの有効期限を定義する CloudFront キャッシュポリシー
+- id: b
+  text: CloudFront ディストリビューションに関連付けた AWS WAF ウェブ ACL
+- id: c
+  text: アプリケーションログ用バケットに適用する Amazon S3 バケットポリシー
+- id: d
+  text: ウェブ ACL との関連付けがない AWS Shield 対応プラン
+explanation:
+  correct: AWS WAF ウェブ ACL は HTTP(S) リクエストの属性を検査し、CloudFront リソースに関連付けることができます。
+  wrong:
+    a: キャッシュポリシーはキャッシュ動作を制御するもので、WAF のルールマッチング機能はありません。
+    c: バケットポリシーは S3 へのアクセスを制御するもので、CloudFront でのビューワーリクエストの評価は行いません。
+    d: Shield は DDoS 保護を担うもので、リクエスト条件のルールに対するウェブ ACL の代わりにはなりません。

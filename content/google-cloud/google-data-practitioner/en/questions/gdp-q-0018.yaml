@@ -1,0 +1,43 @@
+id: gdp-q-0018
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An analyst is exploring why customer wait times rose during two weeks. The work needs a SQL filter, a
+  small Python comparison, notes about a queue-system outage, and a chart for a review meeting.
+question: Which working format best supports this exploratory analysis and its handoff?
+options:
+- id: a
+  text: A screenshot of the final chart with no query or notes.
+- id: b
+  text: A spreadsheet containing a downloaded copy of all raw events.
+- id: c
+  text: A dashboard that hides the outage period to keep the trend continuous.
+- id: d
+  text: A notebook with ordered SQL and Python cells, explanatory notes, and bounded outputs.
+answer:
+- d
+explanation:
+  correct: The notebook can keep executable steps and explanatory context together for review.
+  wrong:
+    a: A screenshot cannot reproduce the analysis or show how the data was filtered.
+    b: Downloading all raw events is unnecessary and may increase privacy exposure.
+    c: Hiding an outage conceals a material limitation and can mislead readers.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/programmatic-analysis
+  title: Notebooks and programmatic analysis tools (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - combine SQL queries with Python code, rich text, and visualizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

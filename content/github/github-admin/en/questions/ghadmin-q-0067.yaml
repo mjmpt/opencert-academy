@@ -1,0 +1,44 @@
+id: ghadmin-q-0067
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A contractor needs a script to read metadata from two private organization repositories.
+question: Which PAT configuration best follows least privilege when the endpoints support it?
+options:
+- id: a
+  text: A classic token with every available scope and no expiration.
+- id: b
+  text: A classic token created by an organization owner and shared among contractors.
+- id: c
+  text: A fine-grained token for every repository with write permissions for future flexibility.
+- id: d
+  text: A fine-grained token limited to the organization, two repositories, and required read permissions.
+answer:
+- d
+explanation:
+  correct: Fine-grained tokens can limit resource owner, repositories, and permissions.
+  wrong:
+    a: Broad classic scopes exceed the stated read task.
+    b: Sharing an individual token weakens accountability and increases exposure.
+    c: Organization-wide write access is excessive for a two-repository read job.
+sources:
+- url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+  title: Managing your personal access tokens
+  checked: '2026-12-13'
+  expect:
+  - Treat your access tokens like passwords
+  - Each token is limited to access resources owned by a single user or organization
+  - You should choose the minimal repository access that meets your needs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

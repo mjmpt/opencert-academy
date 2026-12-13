@@ -1,0 +1,46 @@
+id: cks-q-0017
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment ServiceAccount can update Deployments in `staging`, as intended. A check also shows
+  it can update Deployments in `production`, despite having no production RoleBinding.
+question: What should the administrator inspect first to find the source of the unexpected production
+  permission?
+options:
+- id: a
+  text: The ServiceAccount token's expiration time and projected volume settings.
+- id: b
+  text: All ClusterRoleBindings and their subject groups, then the referenced ClusterRole rules.
+- id: c
+  text: The Pod's readiness probe and the Deployment rollout history.
+- id: d
+  text: The production namespace's ResourceQuota and LimitRange objects.
+answer:
+- b
+explanation:
+  correct: A ClusterRoleBinding can assign namespaced permissions cluster-wide, including production.
+    Its subjects and referenced ClusterRole rules reveal whether the ServiceAccount identity or one of
+    its groups receives the update verb.
+  wrong:
+    a: Token lifetime affects credential validity, not which RBAC rules authorize the identity.
+    c: Probes and rollout history concern workload health and change history, not authorization grants.
+    d: Quotas and limits constrain resource consumption and values, not the RBAC decision to update Deployments.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: ClusterRoleBinding scope
+  checked: '2026-12-13'
+  expect:
+  - To grant permissions across a whole cluster, you can use a ClusterRoleBinding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

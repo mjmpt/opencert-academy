@@ -1,0 +1,23 @@
+id: ckad-q-0058
+exam: ckad
+lang: ja
+scenario: inventory 名前空間にある 1 つの ConfigMap を、inventory サービスが API 経由で読み取ります。どの設計なら、そのアクセスをこの名前空間に限定できますか？
+question: inventory 名前空間の ConfigMap へのアクセスを制限するには、どの範囲の RBAC バインディングを使うべきですか？
+options:
+- id: a
+  text: 人間のユーザーに RoleBinding を設定し、Pod はデフォルトの ID のままにする
+- id: b
+  text: cluster-admin への ClusterRoleBinding を設定し、アプリケーションには inventory 内にとどまるよう指示する
+- id: c
+  text: 専用の ServiceAccount を作成し、inventory 内の RoleBinding で Role にバインドする
+- id: d
+  text: デフォルトのアカウントを、名前空間をまたいでオブジェクトを読み取る ClusterRole にバインドする
+explanation:
+  correct: Pod 専用の ServiceAccount を使い、`inventory` 内の RoleBinding で名前空間スコープの Role を付与します。ClusterRoleBinding でも ServiceAccount
+    を対象にできますが、参照先の権限をクラスター全体に付与します。`cluster-admin` のバインドは広すぎます。アプリケーションが `inventory` 内にとどまることは認可境界になりません。
+  wrong:
+    a: この RoleBinding が権限を付与するのは人間のユーザーであり、Pod ではありません。Pod は設定された ServiceAccount で認証され、人間への権限付与を引き継ぎません。
+    b: ClusterRoleBinding の対象にワークロードの ServiceAccount を指定できますが、`cluster-admin` をバインドするとクラスター全体の管理権限が付与されます。アプリケーションに
+      `inventory` 内にとどまるよう指示しても、権限は制限されません。
+    d: ServiceAccount を ClusterRole にバインドできますが、ClusterRoleBinding で名前空間をまたぐ読み取り権限を付与すると `inventory` の範囲を超えます。この要件には名前空間内の
+      RoleBinding を使います。

@@ -1,0 +1,43 @@
+id: pcpp1-q-0050
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A lab request form accepts a category from a fixed approved list and must prevent operators from entering
+  a new spelling.
+question: Which control configuration best fits that requirement?
+options:
+- id: a
+  text: Use an editable Entry and trim its value after submission
+- id: b
+  text: Use a Button for each category and store no selected value
+- id: c
+  text: Use a Label and ask operators to edit its displayed text
+- id: d
+  text: Use a read-only ttk Combobox populated with approved categories
+answer:
+- d
+explanation:
+  correct: A read-only Combobox presents the supplied choices without accepting free-form edits.
+  wrong:
+    a: Trimming whitespace does not constrain input to approved values.
+    b: Multiple buttons create actions but do not provide a clear selected value.
+    c: A Label displays information and is not an input control.
+sources:
+- url: https://docs.python.org/3/library/tkinter.ttk.html
+  title: ttk widgets
+  checked: '2026-12-13'
+  expect:
+  - Combobox
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

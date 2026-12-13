@@ -1,0 +1,22 @@
+id: dbde-q-0095
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: O proprietário de uma tabela quer que os analistas mantenham acesso a uma tabela de clientes, mas vejam
+  um valor de e-mail redigido nos resultados da consulta.
+question: Qual controle atende a esse requisito?
+options:
+- id: a
+  text: Anexar uma função de máscara de coluna com um tipo de retorno compatível à coluna de e-mail.
+- id: b
+  text: Revogar SELECT na tabela e conceder BROWSE no catálogo dela.
+- id: c
+  text: Aplicar um filtro de linhas que remova todas as linhas que contenham um valor de e-mail.
+- id: d
+  text: Conceder MANAGE aos analistas para que possam editar o esquema da tabela.
+explanation:
+  correct: Uma função de máscara de coluna controla o valor retornado para uma coluna. O resultado deve corresponder
+    ao tipo da coluna ou poder ser convertido para ele.
+  wrong:
+    b: BROWSE não concede acesso aos dados da tabela nem transforma os valores de e-mail.
+    c: Um filtro de linhas remove registros com base em um predicado, em vez de mascarar o valor de uma coluna.
+    d: MANAGE é administrativo e não é necessário para que um usuário consulte uma tabela com máscara.

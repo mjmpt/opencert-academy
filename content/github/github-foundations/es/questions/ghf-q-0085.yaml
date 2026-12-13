@@ -1,0 +1,23 @@
+id: ghf-q-0085
+exam: github-foundations
+lang: es
+scenario: Una persona contratista necesita inspeccionar un repositorio de código fuente durante un encargo de seis
+  semanas. La empresa no quiere que personas ajenas a su lista de acceso aprobada puedan leer el repositorio.
+question: ¿Qué visibilidad del repositorio se ajusta directamente a este requisito?
+options:
+- id: a
+  text: Pública, con una regla de rama que exija revisar los cambios
+- id: b
+  text: Privada, con acceso concedido a la persona contratista
+- id: c
+  text: Interna, aunque la persona contratista no pertenezca a la empresa
+- id: d
+  text: Pública, con el nombre de la rama predeterminada cambiado
+explanation:
+  correct: La visibilidad privada limita el acceso a la persona propietaria, las personas con quienes se compartió
+    explícitamente y determinados miembros de la organización.
+  wrong:
+    a: Las reglas de revisión de ramas regulan los cambios, no quién puede leer el contenido del repositorio.
+    c: La visibilidad interna está destinada al acceso dentro de la empresa y, por sí sola, no permite el acceso
+      de una persona contratista externa.
+    d: El nombre de una rama no afecta quién puede ver el repositorio.

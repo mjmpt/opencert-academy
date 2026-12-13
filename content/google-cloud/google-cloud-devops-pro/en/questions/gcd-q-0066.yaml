@@ -1,0 +1,43 @@
+id: gcd-q-0066
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operator cannot see Active Assist recommendations for a project that has running services.
+question: What is the best first check?
+options:
+- id: a
+  text: Grant project Owner to every operator
+- id: b
+  text: Apply recommendations from another project
+- id: c
+  text: Check Recommender viewing permissions and whether eligible services have generated recommendations
+- id: d
+  text: Assume no recommendations means all services are optimized
+answer:
+- c
+explanation:
+  correct: The console can appear empty when permission is insufficient or eligible services have not generated
+    recommendations.
+  wrong:
+    a: Project Owner grants broad control and is not the least-privilege first check.
+    b: Recommendations from another project may concern different resources and workload context.
+    d: An empty list can reflect access, scope, or eligibility conditions. It does not prove optimization.
+sources:
+- url: https://docs.cloud.google.com/recommender/docs/quickstart-active-assist
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - Recommender Viewer Role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,25 @@
+id: ghactions-q-0057
+exam: github-actions
+lang: es
+scenario: El propietario de un repositorio ha deshabilitado un flujo de trabajo después de una implementación fallida.
+  La corrección se ha combinado y el propietario quiere volver a ejecutar un trabajo fallido de la ejecución anterior
+  para comparar el comportamiento.
+question: ¿Qué debe ocurrir antes de que GitHub permita volver a ejecutar ese trabajo?
+options:
+- id: a
+  text: Volver a habilitar el flujo de trabajo antes de volver a ejecutar la ejecución o el trabajo
+- id: b
+  text: Cambiar el nombre del archivo del flujo de trabajo para que reciba un nuevo identificador de flujo de trabajo
+- id: c
+  text: Eliminar la ejecución anterior del historial de Actions
+- id: d
+  text: Agregar un segundo desencadenador de programación al archivo del flujo de trabajo
+explanation:
+  correct: GitHub no permite volver a ejecutar una ejecución ni sus trabajos mientras el flujo de trabajo esté deshabilitado,
+    por lo que primero debe habilitarlo.
+  wrong:
+    b: Cambiar el nombre no es el requisito previo documentado e introduce un cambio innecesario en el repositorio.
+    c: No es necesario eliminar el historial; la disponibilidad para volver a ejecutar depende del estado habilitado
+      del flujo de trabajo.
+    d: Una programación afecta los desencadenamientos futuros y no satisface el requisito para volver a ejecutar
+      un flujo de trabajo deshabilitado.

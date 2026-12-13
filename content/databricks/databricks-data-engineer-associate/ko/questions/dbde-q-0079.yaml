@@ -1,0 +1,20 @@
+id: dbde-q-0079
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: Spark 스테이지에는 태스크가 200개 있습니다. 태스크 실행 시간의 75번째 백분위수는 42초이고, 최댓값은 110초입니다.
+question: 엔지니어가 우선 조사해야 하는 문제는 무엇입니까?
+options:
+- id: a
+  text: 작업 수준의 일정 중복만
+- id: b
+  text: 스테이지가 시작되기 전의 클러스터 시작 시간
+- id: c
+  text: 소수의 태스크가 느려지는 스큐 가능성
+- id: d
+  text: Lakeflow Jobs에서 누락된 태스크 그래프
+explanation:
+  correct: 최댓값이 75번째 백분위수보다 훨씬 크면 스큐를 나타낼 수 있으며, 데이터 분포를 확인해 이를 검증해야 합니다.
+  wrong:
+    a: 일정 중복은 대기열에 영향을 줄 수 있지만, 스테이지 내 태스크 실행 시간의 긴 꼬리를 설명하지는 않습니다.
+    b: 클러스터 시작은 실행 중인 스테이지의 태스크 실행 시간 분포에 포함되지 않습니다.
+    d: Lakeflow 태스크 그래프 표시 여부와 관계없이 Spark 스테이지는 존재합니다.

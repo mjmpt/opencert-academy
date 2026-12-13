@@ -1,0 +1,50 @@
+id: awsscs-q-0048
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization member account attaches AdministratorAccess to an operator
+  role. The role still receives AccessDenied for a service action, and the organization
+  has an SCP allow list that excludes that service.
+question: Which change would address the organization-level restriction while preserving
+  the need for an identity permission grant?
+options:
+- id: a
+  text: Attach a second administrator policy to the operator role
+- id: b
+  text: Add the required action to the applicable SCP allow list after impact review
+- id: c
+  text: Add the action to the role trust policy
+- id: d
+  text: Create a resource policy on an unrelated resource in the account
+answer:
+- b
+explanation:
+  correct: An SCP sets the maximum available permissions in member accounts. The action
+    must be permitted by it and still granted by the role's IAM policy.
+  wrong:
+    a: Additional identity grants cannot exceed the organization maximum set by the
+      SCP.
+    c: A trust policy controls who assumes the role, not which service actions its
+      session can call.
+    d: A policy on an unrelated resource cannot change the organization policy applied
+      to this action.
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies
+  checked: 2026-12-13
+  expect:
+  - SCPs do not grant permissions
+  - maximum available permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

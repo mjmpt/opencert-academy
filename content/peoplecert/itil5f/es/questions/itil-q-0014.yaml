@@ -1,0 +1,30 @@
+id: itil-q-0014
+exam: itil5f
+lang: es
+scenario: Un proveedor aumenta los niveles de servicio, añade funciones e informa
+  de un incremento del valor. Seis meses después, los usuarios evitan el servicio
+  y prefieren las hojas de cálculo. Alegan que las pantallas son confusas y que perdieron
+  la confianza tras dos interrupciones.
+question: ¿Por qué disminuyó el valor mientras aumentaban las funciones y los niveles?
+options:
+- id: a
+  text: El valor siempre aumenta cuando se añaden funciones y niveles
+- id: b
+  text: El valor se cocrea a partir de la experiencia. Una mala experiencia y una
+    garantía deficiente (recuerde las interrupciones) reducen el valor aunque aumente
+    la utilidad
+- id: c
+  text: La confianza y la experiencia son cuestiones de marketing ajenas al valor
+- id: d
+  text: Los usuarios que evitan un servicio siguen cocreando todo su valor
+explanation:
+  correct: La cocreación de valor depende de los resultados experimentados, la utilidad,
+    la garantía, la experiencia y la confianza. Un diseño confuso y las interrupciones
+    pueden contrarrestar las funciones añadidas.
+  wrong:
+    a: Más funciones pueden incluso reducir el valor si complican el resultado que
+      buscan los consumidores.
+    c: La experiencia y la confianza son componentes centrales del valor en ITIL (Version
+      5), no un adorno.
+    d: Evitar el servicio indica que la cocreación se ha interrumpido. Los consumidores
+      lo muestran con su comportamiento.

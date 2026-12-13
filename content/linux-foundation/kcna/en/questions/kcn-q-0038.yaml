@@ -1,0 +1,48 @@
+id: kcn-q-0038
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An API container restarts every few minutes. The Pod shows a growing restart
+  count and CrashLoopBackOff, but the latest logs only show startup output. What is
+  the most useful next command?
+question: Which evidence should the operator retrieve?
+options:
+- id: a
+  text: kubectl get nodes -o wide
+- id: b
+  text: kubectl logs api-pod -n orders --previous
+- id: c
+  text: kubectl get services -n orders -o yaml
+- id: d
+  text: kubectl rollout restart deployment/api -n orders
+answer:
+- b
+explanation:
+  correct: The previous container instance may have emitted the failure details before
+    termination. Retrieve it before another restart replaces that evidence.
+  wrong:
+    a: Node inventory does not explain the prior process termination by itself.
+    c: Service configuration matters for routing, but the symptom is repeated container
+      exit.
+    d: A restart would create more disruption and may erase the available prior-container
+      context.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
+  title: Kubernetes documentation
+  expect:
+  - kubectl logs
+  - containers
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

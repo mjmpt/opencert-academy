@@ -1,0 +1,23 @@
+id: dbde-q-0069
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um cluster de job tem configurações compartilhadas no nível superior e uma substituição do tipo de nó
+  no target prod. O target repete o job_cluster_key correspondente.
+question: Como a equipe deve interpretar o resultado?
+options:
+- id: a
+  text: A implantação ignora as configurações de cluster nos targets
+- id: b
+  text: O cluster de nível superior substitui completamente todas as configurações do target
+- id: c
+  text: O target só é aplicado quando seu job_cluster_key é exclusivo
+- id: d
+  text: As configurações correspondentes podem ser combinadas, e o valor do target prevalece para um campo definido
+    em ambos os locais
+explanation:
+  correct: As configurações de recursos do target são combinadas com as configurações compartilhadas para identificadores
+    correspondentes. Quando a mesma configuração é definida nos dois locais, prevalece a configuração do target.
+  wrong:
+    a: As configurações de recursos do target são aceitas e participam da resolução.
+    b: As configurações de nível superior não apagam necessariamente as configurações do target.
+    c: São as chaves correspondentes, e não a exclusividade, que permitem aplicar a substituição do target.

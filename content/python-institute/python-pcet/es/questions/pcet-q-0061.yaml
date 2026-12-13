@@ -1,0 +1,22 @@
+id: pcet-q-0061
+exam: python-pcet
+lang: es
+scenario: Una API de nómina paga las horas regulares hasta ocho horas y las horas extra solo por las horas que superen ocho.
+  El contrato aprobado permite centésimas de hora.
+question: ¿Qué conjunto de valores de entrada comprueba mejor la transición alrededor del umbral de horas extra?
+options:
+- id: a
+  text: 2, 4 y 6 horas a la misma tarifa.
+- id: b
+  text: 7.99, 8.00 y 8.01 horas a la misma tarifa.
+- id: c
+  text: 1, 8 y 15 horas con tarifas diferentes.
+- id: d
+  text: Tres valores seleccionados al azar por encima de 10 horas.
+explanation:
+  correct: Estos valores están inmediatamente por debajo, en el límite e inmediatamente por encima del límite de la regla,
+    por lo que permiten detectar un error de comparación en las ocho horas.
+  wrong:
+    a: Estos valores prueban entradas habituales, pero no alcanzan el límite indicado.
+    c: Cambiar las tarifas al mismo tiempo agrega un factor que puede dificultar determinar si el umbral de horas es correcto.
+    d: Los valores solo por encima del umbral no permiten distinguir si el comportamiento en la transición es correcto.

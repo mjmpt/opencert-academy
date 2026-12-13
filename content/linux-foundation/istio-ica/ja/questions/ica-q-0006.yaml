@@ -1,0 +1,20 @@
+id: ica-q-0006
+exam: istio-ica
+lang: ja
+scenario: 決済サービスでは、HTTPヘッダーに基づく認可が必要です。プラットフォームチームはこのサービスをambientモードに登録し、アプリケーションPodにサイドカーコンテナを配置しないようにしたいと考えています。
+question: 必要なLayer 7処理のために、チームが追加すべきambientコンポーネントはどれですか？
+options:
+- id: a
+  text: アプリケーションPodの外部にデプロイするwaypointプロキシ
+- id: b
+  text: 各決済Podに追加するztunnelコンテナ
+- id: c
+  text: アプリケーションのnamespaceに2つ目のIstio base chartリリース
+- id: d
+  text: HTTPヘッダーを解析するように設定されたCNI DaemonSet
+explanation:
+  correct: waypointはambientワークロードにLayer 7機能を提供し、アプリケーションPodの外部で実行されます。これは両方の要件に合致します。
+  wrong:
+    b: ztunnelは、Layer 3およびLayer 4機能を提供するノードごとのambientプロキシです。各アプリケーションPod内のコンテナとしてデプロイされるものではなく、HTTPヘッダーも解析しません。
+    c: base chartはIstio CRDとクラスターロールを提供します。アプリケーションリクエストを処理したり、Layer 7ポリシーを提供したりはしません。
+    d: CNIノードエージェントは、ambientワークロードのトラフィックリダイレクトを設定します。HTTPポリシープロキシとして動作するものではありません。

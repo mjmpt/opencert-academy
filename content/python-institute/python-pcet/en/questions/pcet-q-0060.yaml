@@ -1,0 +1,45 @@
+id: pcet-q-0060
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A billing test suite reports 96 percent statement coverage, but no test checks how inactive accounts are
+  handled. The team must decide how to use the result before release.
+question: What is the best next testing action?
+options:
+- id: a
+  text: Inspect the uncovered decision and add an assertion-backed case for the required inactive-account behavior.
+- id: b
+  text: Treat the percentage as proof that the billing rules are correct.
+- id: c
+  text: Add tests that execute already covered lines until the report reaches 100 percent.
+- id: d
+  text: Disable coverage because a high percentage cannot show defects.
+answer:
+- a
+explanation:
+  correct: Coverage points to unvisited implementation choices. Review expected behavior and risk, then add a focused
+    test with meaningful assertions.
+  wrong:
+    b: Execution percentages do not prove that assertions match requirements or that all important cases are covered.
+    c: Repeating execution of covered lines does not exercise the missing decision or verify its result.
+    d: Coverage has limits but remains useful evidence when interpreted with behavior and risk.
+sources:
+- url: https://docs.python.org/3/library/trace.html
+  title: trace, Trace or track Python statement execution
+  checked: '2026-12-13'
+  expect:
+  - generate annotated statement coverage listings
+  - print caller/callee relationships
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

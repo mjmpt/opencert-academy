@@ -1,0 +1,45 @@
+id: awsdop-q-0108
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A GuardDuty finding identifies an EC2 instance with suspicious API activity.
+question: Which evidence pairing best helps responders determine both who made relevant AWS API requests and what
+  configuration state changed?
+options:
+- id: a
+  text: Correlate CloudTrail events for the identity and time window with AWS Config resource history
+- id: b
+  text: Use only the GuardDuty severity and finding count
+- id: c
+  text: Use an AWS Config aggregator as the request identity log
+- id: d
+  text: Use CloudWatch CPU metrics and an EventBridge rule history
+answer:
+- a
+explanation:
+  correct: CloudTrail events identify the requesting identity and API activity, while AWS Config resource history
+    shows configuration changes over time.
+  wrong:
+    b: Severity and finding counts do not identify the API caller or reveal resource configuration changes.
+    c: A Config aggregator summarizes configuration and compliance data; it is not an API request identity log.
+    d: CPU metrics show workload behavior, and EventBridge rule history does not provide the identity and configuration-change
+      evidence needed.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: 'Content Domain 6: Security and Compliance'
+  checked: '2026-12-13'
+  expect:
+  - Analyzing logs, metrics, and security findings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

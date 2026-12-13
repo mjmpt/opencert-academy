@@ -1,0 +1,25 @@
+id: az700-q-0028
+exam: az-700
+lang: es
+scenario: Una organización quiere que el tráfico entre sus dos sitios locales use
+  la red de Microsoft.
+question: ¿Qué DOS elementos debe identificar el equipo de diseño antes de la implementación?
+options:
+- id: a
+  text: Habilitar Global Reach en circuitos ExpressRoute aptos
+- id: b
+  text: Configurar el emparejamiento privado de Azure para la ruta de sitio a sitio
+- id: c
+  text: Confirmar que cada circuito y ubicación admitan la conectividad prevista
+- id: d
+  text: Implementar FastPath en ambos enrutadores perimetrales del cliente
+explanation:
+  correct: Global Reach conecta sitios locales mediante sus circuitos ExpressRoute.
+    El diseño debe confirmar que el circuito y la ubicación pertinentes admitan la
+    conectividad elegida.
+  wrong:
+    b: El emparejamiento privado conecta redes virtuales de Azure con rutas locales
+      a través de una puerta de enlace. No es la característica que vincula los sitios
+      del cliente.
+    d: FastPath no se implementa en los enrutadores perimetrales del cliente ni conecta
+      sitios del cliente.

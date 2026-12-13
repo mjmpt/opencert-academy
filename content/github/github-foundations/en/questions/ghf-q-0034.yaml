@@ -1,0 +1,43 @@
+id: ghf-q-0034
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A completed project must remain available for reference, but no further changes should be accepted.
+question: Which repository action makes its content read-only while preserving it?
+options:
+- id: a
+  text: Delete every branch and retain the repository settings.
+- id: b
+  text: Archive the repository after updating its status and resolving or routing open work.
+- id: c
+  text: Convert the repository to a template and leave it active.
+- id: d
+  text: Fork the repository and remove the upstream project.
+answer:
+- b
+explanation:
+  correct: Archiving preserves the repository and makes its contents read-only. GitHub recommends updating the README
+    and description and closing issues and pull requests first.
+  wrong:
+    a: Deleting branches does not make all repository content read-only and can remove history.
+    c: A template supports creating new repositories and is not an archival state.
+    d: A fork does not make the upstream repository read-only.
+sources:
+- url: https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories
+  title: Archiving repositories (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can archive a repository to make it read-only for all users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

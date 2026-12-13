@@ -1,0 +1,20 @@
+id: pmp-q-0218
+exam: pmp
+lang: pl
+scenario: Przegląd otoczenia zewnętrznego przeprowadzono na początku projektu i podsumowano w raporcie. Podczas realizacji nikt nie odpowiada za bieżące monitorowanie otoczenia.
+question: Którego elementu wsparcia brakuje po ośmiu miesiącach?
+options:
+- id: a
+  text: Jednorazowej oceny wpływu
+- id: b
+  text: Ustalenia priorytetów rejestru zadań podczas planowania
+- id: c
+  text: Bieżącego przeglądu otoczenia zewnętrznego pod kątem wpływu na zakres i rejestr zadań
+- id: d
+  text: Monitorowania zmian na początku projektu
+explanation:
+  correct: Bieżący przegląd jest działaniem ciągłym. Migawka z początku projektu dezaktualizuje się, co dokładnie pokazuje ten scenariusz.
+  wrong:
+    a: Jednorazowa ocena nie pozwala śledzić zmieniającego się otoczenia.
+    b: Priorytety ustalone podczas planowania przestają być aktualne bez kolejnych przeglądów.
+    d: Monitorowanie na początku projektu już się odbyło. Zabrakło odpowiedzialności za aktualizowanie oceny.

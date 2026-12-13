@@ -1,0 +1,16 @@
+id: pmp-q-0028
+exam: pmp
+lang: pl
+scenario: "Zespół rozproszony pracuje w sześciu strefach czasowych. Codzienne spotkania odbywają się w godzinach dogodnych dla centrali, zdalni członkowie tracą zaangażowanie, a defekty z ich regionów są wykrywane z opóźnieniem."
+question: "Które dostosowanie przywództwa będzie najlepsze?"
+options:
+  - { id: a, text: "Zachować godziny centrali, aby utrzymać kontrolę" }
+  - { id: b, text: "Uwzględniać różne doświadczenia i konteksty pracy, dostosować rytuały zespołu dla równego udziału w poszczególnych lokalizacjach oraz przekazywać przełożonym ograniczenia członków zdalnych" }
+  - { id: c, text: "Wymagać przeprowadzki do centrali" }
+  - { id: d, text: "Zastąpić zdalnych członków osobami zatrudnionymi lokalnie" }
+explanation:
+  correct: "Przywództwo musi uwzględniać różne konteksty i przekazywać przełożonym związane z nimi ograniczenia. Równy udział w rytuałach zespołu to praktyczne działanie przywódcze, a nie dodatkowy przywilej."
+  wrong:
+    a: "Kontrola sprawowana przez centralę jest przyczyną braku zaangażowania."
+    c: "Wymóg przeprowadzki pomija realia rynku pracy i związane z nią koszty."
+    d: "Zastąpienie tych osób niszczy wiedzę regionalną potrzebną projektowi."

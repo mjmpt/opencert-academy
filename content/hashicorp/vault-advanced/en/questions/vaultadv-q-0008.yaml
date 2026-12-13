@@ -1,0 +1,45 @@
+id: vaultadv-q-0008
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security team initializes Vault with AWS KMS auto-unseal and stores the returned recovery shares with
+  separate custodians. During a KMS outage, an operator proposes combining the shares to start a sealed node.
+question: What is the correct operational conclusion about those recovery shares?
+options:
+- id: a
+  text: They can decrypt the root key if the KMS key is temporarily unreachable.
+- id: b
+  text: They allow the operator to restore an older storage snapshot without a seal key.
+- id: c
+  text: They are interchangeable with the AWS role credentials used by Vault.
+- id: d
+  text: They authorize certain quorum operations but cannot replace KMS root-key decryption.
+answer:
+- d
+explanation:
+  correct: Auto-unseal produces recovery keys for quorum-authorized operations. The configured external seal still
+    decrypts the root key at startup.
+  wrong:
+    a: Recovery keys cannot decrypt the root key, even during a temporary service outage.
+    b: A storage snapshot remains protected by the seal dependency and is not decrypted by recovery shares.
+    c: Recovery shares are Vault authorization material, not cloud credentials or a replacement for the Vault instance
+      identity.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/seal
+  title: Seal and unseal concepts (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Recovery keys cannot decrypt the root key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

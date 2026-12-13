@@ -1,0 +1,20 @@
+id: pmp-q-0169
+exam: pmp
+lang: pl
+scenario: Projekt związany z budownictwem musi spełniać wymogi bezpieczeństwa, ochrony danych i zrównoważonego rozwoju. Zespół dowiaduje się o nich dopiero po otrzymaniu pisma od organu nadzoru.
+question: Który element wspomagający zapewnienie zgodności pominięto?
+options:
+- id: a
+  text: Zmierzyć zakres zgodności przy zamknięciu projektu
+- id: b
+  text: Przeanalizować skutki braku zgodności po fakcie
+- id: c
+  text: Sklasyfikować kategorie zgodności w raporcie z audytu
+- id: d
+  text: Potwierdzić wymagania dotyczące zgodności projektu na wczesnym etapie
+explanation:
+  correct: Planowanie i zarządzanie zgodnością zaczyna się od potwierdzenia wymagań. Ich późne wykrycie zmienia możliwe do opanowania obowiązki w ustalenia pokontrolne.
+  wrong:
+    a: Pomiar przy zamknięciu następuje zbyt późno, by zaplanować realizację obowiązków.
+    b: Analiza skutków po naruszeniu to ocena szkód.
+    c: Klasyfikacja w raporcie z audytu dokumentuje niepowodzenie.

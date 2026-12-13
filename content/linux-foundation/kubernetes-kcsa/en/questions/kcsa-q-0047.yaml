@@ -1,0 +1,49 @@
+id: kcsa-q-0047
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.10
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A departing contractor copied a user certificate from a laptop before offboarding.
+  The team has removed the kubeconfig file from the managed device but has not contacted
+  the certificate issuer.
+question: Which action addresses the remaining access risk?
+options:
+- id: a
+  text: Change the local file permissions on the managed device
+- id: b
+  text: Revoke or rotate the credential through the system that issued it
+- id: c
+  text: Delete the contractor's namespace from every cluster
+- id: d
+  text: Rename the context that previously referenced the certificate
+answer:
+- b
+explanation:
+  correct: Removing one local copy does not invalidate another copy. The issuing or
+    accepting system must revoke or rotate the credential, followed by review of authorization
+    and use.
+  wrong:
+    d: A context is local client configuration and changing its name does not invalidate
+      the certificate.
+    c: Namespace deletion is disruptive and does not prevent the credential from authenticating
+      elsewhere.
+    a: File permissions protect a local file but cannot change a certificate already
+      copied off the device.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+  title: Authenticating (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - objects which represent normal user accounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

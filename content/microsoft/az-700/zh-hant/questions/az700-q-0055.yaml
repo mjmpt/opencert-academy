@@ -1,0 +1,42 @@
+id: az700-q-0055
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hant
+scenario: 某個 claims spoke 必須透過名稱存取一個廠商 HTTPS API。其路由已指向 Azure Firewall。
+question: 哪種規則類型最適合表達目的地需求？
+options:
+- id: a
+  text: A network rule for all outbound TCP ports
+- id: b
+  text: An application rule for the approved FQDN and HTTPS
+- id: c
+  text: A NAT rule translating the spoke source address
+- id: d
+  text: A custom DNS rule in Firewall Manager
+answer:
+- b
+explanation:
+  correct: 應用程式規則可表達受支援的應用程式通訊協定和具名目的地。
+  wrong:
+    a: 範圍廣泛的網路規則不夠具體，也無法表達以 FQDN 指定的應用程式目的地。
+    c: NAT 規則會轉譯位址或連接埠，無法定義此輸出應用程式允許規則。
+    d: Firewall Manager 可管理原則與路由，但不提供 DNS 規則類型。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall/overview
+  title: Azure Firewall overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Firewall is a cloud-native, intelligent network firewall security service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

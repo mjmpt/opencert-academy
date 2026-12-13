@@ -1,0 +1,20 @@
+id: kcn-q-0056
+exam: kcna
+lang: ja
+scenario: Namespace `shipping` 内のクライアント Pod は `inventory-api.fulfillment` をアドレスに解決できますが、HTTP リクエストはタイムアウトします。同じリクエストは `fulfillment` 内の Pod からは成功します。
+question: 考えられる原因を最も適切に切り分けられる調査はどれですか。
+options:
+- id: a
+  text: 追加の証拠を集める前にアプリケーション イメージを置き換える
+- id: b
+  text: 管理者のワークステーションから DNS レコードを繰り返し確認する
+- id: c
+  text: すべてのバックエンド Pod で liveness Probe の failureThreshold を増やす
+- id: d
+  text: Namespace ごとの NetworkPolicy とクライアントの通信経路を比較する
+explanation:
+  correct: 名前解決は成功しており、同じ Service が別の Namespace からは機能しています。バックエンド イメージを変更する前に、ポリシーと `shipping` からの実際のクライアント経路を比較します。
+  wrong:
+    a: 現在の証拠からイメージが原因とは判断できず、置き換えると別の変数が加わるおそれがあります。
+    b: 失敗しているクライアントのコンテキストですでに名前解決は成功しています。
+    c: 1 つの Namespace からのタイムアウトだけでは、バックエンドの Liveness が失敗しているとは判断できません。

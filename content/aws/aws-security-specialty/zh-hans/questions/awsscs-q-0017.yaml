@@ -1,0 +1,20 @@
+id: awsscs-q-0017
+exam: aws-security-specialty
+lang: zh-hans
+scenario: CloudWatch 警报报告了异常 API 活动，并创建了一个 OpsCenter 工作项。分析人员尚未评估该事件。
+question: 哪项后续步骤最能维持稳健的事件决策流程？
+options:
+- id: a
+  text: 由于创建了 OpsItem，立即运行实例终止自动化。
+- id: b
+  text: 将 OpsItem 视为已确认的入侵证据，并通知客户。
+- id: c
+  text: 禁用 EventBridge，以免创建重复的 OpsItem。
+- id: d
+  text: 对 OpsItem 来源及相关证据进行分类评估，然后在采取补救措施前判断该事件是否符合事件标准。
+explanation:
+  correct: OpsCenter 可以接收由警报创建的 OpsItem，并提供调查背景信息。分类评估可以区分运维派单与已确认的安全事件。
+  wrong:
+    a: 工作项本身不能证明终止操作合理或安全。
+    b: OpsItem 是运维工作项，本身并非经过验证的安全发现，也不能作为通知客户的依据。
+    c: 禁用事件传递会移除有用的派单能力，也无法解决重复项或信号质量问题。

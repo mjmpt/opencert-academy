@@ -1,0 +1,22 @@
+id: az700-q-0017
+exam: az-700
+lang: ko
+scenario: 네트워크 엔지니어가 지사에 Azure S2S VPN을 구성하고 있습니다. 지사의 공용 엔드포인트는 203.0.113.40이고 연결
+  가능한 LAN은 10.44.0.0/16입니다. Azure VNet은 10.70.0.0/16을 사용합니다.
+question: 지사 엔드포인트와 LAN 프리픽스를 설명하는 데 어떤 Azure 리소스를 사용해야 합니까?
+options:
+- id: a
+  text: A route table associated with the branch subnet
+- id: b
+  text: An Azure VPN client profile for each branch router
+- id: c
+  text: A local network gateway containing the public endpoint and remote prefixes
+- id: d
+  text: A network security group with the remote network as a service tag
+explanation:
+  correct: Local network gateway는 Azure 구성에서 원격 VPN 장치를 나타내며 해당 장치의 공용 주소와 연결 가능한
+    프리픽스를 기록합니다.
+  wrong:
+    a: 경로 테이블은 Azure 서브넷 라우팅을 제어하며 원격 VPN 피어를 나타내지 않습니다.
+    b: P2S 클라이언트 프로필은 개별 클라이언트용이며 S2S 원격 사이트를 정의하지 않습니다.
+    d: NSG는 트래픽을 필터링하며 원격 VPN 엔드포인트나 경로 프리픽스를 정의할 수 없습니다.

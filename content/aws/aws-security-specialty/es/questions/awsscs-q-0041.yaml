@@ -1,0 +1,28 @@
+id: awsscs-q-0041
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa administra el acceso de su personal a ocho cuentas de AWS mediante grupos corporativos. Un empleado
+  cambia de equipo, pero quedan usuarios locales de IAM en varias cuentas. El arquitecto de seguridad quiere un único lugar
+  para asignar el acceso a las cuentas de AWS según la función laboral.
+question: ¿Qué diseño cumple mejor este requisito?
+options:
+- id: a
+  text: Cree un usuario de IAM para cada empleado en cada cuenta y copie la pertenencia a grupos en grupos locales de IAM.
+- id: b
+  text: Utilice una instancia de organización de IAM Identity Center con conjuntos de permisos asignados a grupos del personal
+    y a las cuentas seleccionadas.
+- id: c
+  text: Cree un usuario de IAM compartido por cada función laboral y distribuya su contraseña mediante el directorio corporativo.
+- id: d
+  text: Almacene la clave de acceso de cada empleado en el proveedor de identidad corporativo y permita que los usuarios seleccionen
+    un número de cuenta.
+explanation:
+  correct: Una instancia de organización puede asignar conjuntos de permisos de forma centralizada a usuarios o grupos en
+    varias cuentas de AWS. Esto proporciona una vía administrada para el acceso del personal y reduce la duplicación de identidades
+    locales en las cuentas.
+  wrong:
+    a: Replicar usuarios y grupos de IAM en cada cuenta mantiene el ciclo de vida inconsistente que el diseño pretende eliminar.
+    c: Las identidades compartidas ocultan qué persona realizó una acción y hacen que la revocación afecte a todos los usuarios
+      de la credencial compartida.
+    d: Un proveedor de identidad debe autenticar al personal, no funcionar como almacén de claves de acceso de AWS de larga
+      duración.

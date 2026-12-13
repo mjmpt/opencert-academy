@@ -1,0 +1,28 @@
+id: az700-q-0017
+exam: az-700
+lang: de
+scenario: Ein Netzwerkengineer richtet ein Azure-S2S-VPN zu einer Zweigstelle ein.
+  Der öffentliche Endpunkt der Zweigstelle ist 203.0.113.40, ihr erreichbares LAN
+  ist 10.44.0.0/16. Das Azure-VNet verwendet 10.70.0.0/16.
+question: Welche Azure-Ressource sollte den Endpunkt und die LAN-Präfixe der Zweigstelle
+  beschreiben?
+options:
+- id: a
+  text: Eine der Subnetzroute der Zweigstelle zugeordnete Routentabelle
+- id: b
+  text: Ein Azure-VPN-Clientprofil für jeden Router der Zweigstelle
+- id: c
+  text: Ein lokales Netzwerkgateway mit dem öffentlichen Endpunkt und den Remotepräfixen
+- id: d
+  text: Eine Netzwerksicherheitsgruppe, in der das Remotenetzwerk als Diensttag eingetragen
+    ist
+explanation:
+  correct: Das lokale Netzwerkgateway repräsentiert das Remot-VPN-Gerät in der Azure-Konfiguration
+    und speichert dessen öffentliche Adresse sowie die erreichbaren Präfixe.
+  wrong:
+    a: Eine Routentabelle steuert das Routing von Azure-Subnetzen und repräsentiert
+      keinen Remot-VPN-Peer.
+    b: P2S-Clientprofile sind für einzelne Clients vorgesehen und definieren keinen
+      Remotestandort für S2S.
+    d: Eine NSG filtert Datenverkehr und kann weder den Remot-VPN-Endpunkt noch die
+      Routenpräfixe definieren.

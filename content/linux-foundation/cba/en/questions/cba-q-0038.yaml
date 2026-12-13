@@ -1,0 +1,43 @@
+id: cba-q-0038
+exam: cba
+objective_ids:
+- cba-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance platform has an API entity, its implementation component, a team Group, and a System entity.
+  The owner field on the component currently contains a display name that does not match any catalog entity.
+question: Which change most directly makes ownership navigable and resolvable?
+options:
+- id: a
+  text: Add the team display name as another unstructured tag on the component.
+- id: b
+  text: Set the component owner to a reference for the existing team Group entity.
+- id: c
+  text: Rename the API entity to the team's display name.
+- id: d
+  text: Copy the team's roster into the component description field.
+answer:
+- b
+explanation:
+  correct: A valid owner reference connects the component to the Group entity and supports catalog relationships.
+  wrong:
+    a: A tag can aid classification but does not establish a typed ownership relationship.
+    c: The API identity and team identity represent different entities and should remain separate.
+    d: A description is not a structured ownership reference and can become stale.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/descriptor-format/
+  title: Descriptor Format of Catalog Entities
+  checked: '2026-12-13'
+  expect:
+  - spec
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

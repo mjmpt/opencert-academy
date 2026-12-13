@@ -1,0 +1,20 @@
+id: kcn-q-0001
+exam: kcna
+lang: zh-hans
+scenario: 一次 Deployment 滚动更新显示期望副本数为 3，但只有 2 个 Pod 处于 Ready 状态。哪种解释最符合 API 模型？
+question: 期望副本数与 Ready 副本数之间的差异说明什么？
+options:
+- id: a
+  text: Deployment spec 记录期望数量，status 报告已观察到的进展。
+- id: b
+  text: 尽管 Deployment 已存在，API server 仍拒绝了第三个 Pod。
+- id: c
+  text: scheduler 已确认全部三个容器都在提供流量。
+- id: d
+  text: Service selector 会自动增加 Deployment 的副本数。
+explanation:
+  correct: spec 描述目标，status 报告控制器目前观察到的情况。请检查 Pod 事件，查明第三个副本为何尚未 Ready。
+  wrong:
+    b: Deployment 对象可以已经存在，而其控制器仍在持续协调。对象存在本身并不能证明请求遭到拒绝。
+    c: 报告的 Ready 数量是 2，因此 scheduler 尚未确认三个容器都在提供服务。调度状态也不同于应用流量。
+    d: Service 用 selector 选择端点，不会扩缩 Deployment。

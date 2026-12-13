@@ -1,0 +1,46 @@
+id: otca-q-0010
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reusable payment client library is used by services that export telemetry to different backends. Its
+  maintainers want client-operation spans without taking control of each host application's telemetry pipeline.
+question: Which design best preserves that separation?
+options:
+- id: a
+  text: Emit spans through the OpenTelemetry API and let each application configure its SDK and exporter.
+- id: b
+  text: Initialize a vendor-specific exporter inside the library and replace any existing provider.
+- id: c
+  text: Write span records directly to a local file and require each service to import that file.
+- id: d
+  text: Remove tracing calls and ask each backend to infer client operations from metric totals.
+answer:
+- a
+explanation:
+  correct: Using the API allows the library to emit telemetry while the application owns SDK implementation and
+    export choices.
+  wrong:
+    b: Replacing the host provider can conflict with application configuration and couples the library to one vendor.
+    c: A private file format bypasses the common telemetry API and does not provide normal trace context or pipeline
+      handling.
+    d: Aggregate metrics cannot reconstruct the timing and parent-child relationships of individual client operations.
+sources:
+- url: https://opentelemetry.io/docs/concepts/instrumentation/libraries/
+  title: Instrumentation libraries (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - OpenTelemetry API
+  - Instrumentation libraries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

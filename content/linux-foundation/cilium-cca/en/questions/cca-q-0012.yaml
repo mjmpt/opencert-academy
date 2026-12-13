@@ -1,0 +1,36 @@
+id: cca-q-0012
+exam: cilium-cca
+objective_ids:
+- cilium-cca-network-policy-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform engineer applies a Cilium policy whose endpoint selector matches payment pods, but the resource
+  contains no ingress or egress section. The team expects the policy to isolate the service.
+question: What should the engineer conclude from the rule structure?
+options:
+- id: a
+  text: The endpoints are selected and all ingress is denied, while egress stays open.
+- id: b
+  text: The rule has no effect because it defines neither ingress nor egress behavior.
+- id: c
+  text: The endpoints enter default deny for both directions because the selector is present.
+- id: d
+  text: The selector is treated as an egress rule for every namespace.
+answer:
+- b
+explanation:
+  correct: A selector identifies endpoints, but without an ingress or egress section the rule has no policy effect.
+  wrong:
+    a: No ingress section exists to change ingress enforcement for the selected endpoints.
+    c: Directional default deny is triggered by a rule selecting endpoints with the corresponding direction section.
+    d: An endpoint selector is not an implicit egress rule and does not expand the resource across namespaces.
+sources:
+- url: https://docs.cilium.io/en/stable/security/policy/
+  title: Overview of Network Policy (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - Overview of Network Policy
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

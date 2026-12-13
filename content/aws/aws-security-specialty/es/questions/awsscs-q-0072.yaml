@@ -1,0 +1,29 @@
+id: awsscs-q-0072
+exam: aws-security-specialty
+lang: es
+scenario: Un equipo de seguridad delega la administración de StackSets a una cuenta miembro. El director de seguridad
+  supone que el equipo delegado solo puede realizar implementaciones en la OU de seguridad, mientras que las OU
+  de aplicaciones quedan fuera de su alcance.
+question: ¿Qué afirmación debería orientar la revisión de acceso del director?
+options:
+- id: a
+  text: Los administradores delegados pueden realizar implementaciones en toda la organización, por lo que la cuenta
+    delegada necesita controles sólidos
+- id: b
+  text: Los administradores delegados solo pueden realizar implementaciones en las OU especificadas en su registro
+- id: c
+  text: Los administradores delegados solo pueden realizar implementaciones en cuentas que ya contienen una instancia
+    de StackSet
+- id: d
+  text: Los administradores delegados no pueden usar permisos administrados por el servicio sin credenciales de
+    la cuenta de administración
+explanation:
+  correct: AWS documenta permisos amplios para realizar implementaciones en la organización para los administradores
+    delegados, y la cuenta de administración no puede restringir esa autoridad a OU seleccionadas.
+  wrong:
+    b: El modelo de delegación no impone una lista de permitidos de OU; la configuración de destinos no limita la
+      autoridad general del administrador delegado.
+    c: La existencia de instancias de StackSet no es un requisito previo que limite dónde puede realizar implementaciones
+      un administrador delegado.
+    d: Los administradores delegados pueden crear y administrar StackSets administrados por el servicio explícitamente
+      después del registro y de habilitar el acceso de confianza.

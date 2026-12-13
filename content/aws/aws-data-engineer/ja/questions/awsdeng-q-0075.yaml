@@ -1,0 +1,20 @@
+id: awsdeng-q-0075
+exam: aws-data-engineer
+lang: ja
+scenario: プライバシーチームは、個人識別子を含む可能性のある S3 オブジェクトを特定し、バケットがさらされている可能性を示す検出結果を確認したいと考えています。
+question: この検出作業向けに設計されている AWS サービスはどれですか？
+options:
+- id: a
+  text: AWS CloudTrail
+- id: b
+  text: Amazon Macie
+- id: c
+  text: AWS Lake Formation
+- id: d
+  text: AWS Glue Data Catalog
+explanation:
+  correct: Macie は S3 内の機密データを検出し、確認が必要なセキュリティおよびプライバシー上の問題の可能性を報告します。
+  wrong:
+    a: CloudTrail はアカウントアクティビティと API イベントを記録するものであり、S3 オブジェクト内の機密コンテンツを検出するものではありません。
+    c: Lake Formation はデータへのアクセスと共有を管理しますが、機密データの検出を行うサービスではありません。
+    d: Glue Data Catalog はメタデータとスキーマを管理するものであり、機密識別子をスキャンするものではありません。

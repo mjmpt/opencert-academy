@@ -1,0 +1,44 @@
+id: cba-q-0064
+objective_ids:
+- cba-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer wants to add a new page that shows an internal release calendar in the Backstage browser app.
+  The page does not replace an existing extension.
+question: Which customization is the most direct fit?
+options:
+- id: a
+  text: A backend service override that changes database access.
+- id: b
+  text: A frontend plugin that contributes a page extension.
+- id: c
+  text: A backend module installed without a target plugin.
+- id: d
+  text: An extension override that replaces the catalog backend.
+answer:
+- b
+explanation:
+  correct: A new browser page is a frontend feature and can be contributed through a frontend plugin extension.
+  wrong:
+    a: A database service override changes backend infrastructure and does not provide the requested page.
+    c: A backend module extends a target backend plugin through its extension points.
+    d: The request adds a page and does not call for replacing an existing extension or backend plugin.
+sources:
+- url: https://backstage.io/docs/frontend-system/architecture/plugins/
+  title: Frontend Plugins (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Frontend plugins are a foundational building block
+  - Each plugin is typically shipped in a separate NPM package
+exam: cba
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

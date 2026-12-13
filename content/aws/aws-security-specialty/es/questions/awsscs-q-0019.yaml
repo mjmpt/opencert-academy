@@ -1,0 +1,28 @@
+id: awsscs-q-0019
+exam: aws-security-specialty
+lang: es
+scenario: Un equipo de seguridad necesita verificar el enrutamiento de eventos, el acuse de recibo del equipo de
+  respuesta, la consulta del propietario de la cuenta y el acceso a los registros pertinentes, a la vez que protege
+  las cargas de trabajo de los clientes.
+question: ¿Qué ejercicio se ajusta mejor a este objetivo?
+options:
+- id: a
+  text: Ejecutar un experimento de inyección de fallas contra el servicio de pagos de producción e inferir la preparación
+    del equipo de respuesta a partir del estado del servicio.
+- id: b
+  text: Realizar únicamente un ejercicio de mesa y dar por correctos los permisos del archivo de registros.
+- id: c
+  text: Enviar un evento sintético en una cuenta que no sea de producción y seguir su enrutamiento, acuse de recibo,
+    identificación del propietario y acceso a los registros.
+- id: d
+  text: Generar un evento real de robo de credenciales en producción para que el equipo experimente una presión
+    realista.
+explanation:
+  correct: Un simulacro sintético en un entorno que no sea de producción prueba directamente el enrutamiento y el
+    acceso, y limita el riesgo operativo.
+  wrong:
+    a: Un experimento de fallas de una carga de trabajo puede probar el comportamiento de resiliencia, pero el estado
+      del servicio no demuestra el enrutamiento de eventos ni el acceso de los investigadores.
+    b: Un ejercicio de mesa explora decisiones y traspasos, pero no puede demostrar que los permisos configurados
+      para el archivo funcionen.
+    d: Una vulneración real de credenciales crea un riesgo innecesario y excede el alcance del ejercicio.

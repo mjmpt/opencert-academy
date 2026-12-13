@@ -1,0 +1,44 @@
+id: ghactions-q-0100
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team finds a useful Marketplace action, but the workflow currently refers to its default branch. The
+  security reviewer has approved a specific commit from the action's own repository.
+question: Which workflow reference best preserves the reviewed code revision?
+options:
+- id: a
+  text: Use the repository default branch name in the uses reference.
+- id: b
+  text: Copy the action metadata into the workflow and remove the uses reference.
+- id: c
+  text: Use the latest release tag so updates arrive automatically.
+- id: d
+  text: Use the action's full commit SHA after verifying its repository origin.
+answer:
+- d
+explanation:
+  correct: A verified full commit SHA points to the exact reviewed revision and is not changed by moving a branch
+    or tag.
+  wrong:
+    a: A default branch advances as commits are added, so future runs may use code the reviewer did not inspect.
+    b: Metadata describes action inputs and execution but does not copy or replace the action implementation.
+    c: A release tag can be moved or deleted, so it does not guarantee an immutable revision.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions
+  title: Using pre-written building blocks in your workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - use a commit's full SHA value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

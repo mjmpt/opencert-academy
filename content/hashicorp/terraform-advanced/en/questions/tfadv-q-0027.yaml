@@ -1,0 +1,47 @@
+id: tfadv-q-0027
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A storage service requires a replacement object with a new immutable encryption setting. The platform
+  permits both generations to exist temporarily under distinct names, and the operations team wants to cut over
+  before removing the old object.
+question: Which lifecycle rule requests this replacement order?
+options:
+- id: a
+  text: Set prevent_destroy to true so Terraform creates the replacement first.
+- id: b
+  text: Set create_before_destroy to true after confirming both objects can coexist.
+- id: c
+  text: Set ignore_changes on the encryption setting so Terraform performs replacement.
+- id: d
+  text: Add depends_on to the old object so Terraform retains it until cutover.
+answer:
+- b
+explanation:
+  correct: create_before_destroy requests creation of the replacement before Terraform destroys the existing object,
+    and the scenario confirms overlap is supported.
+  wrong:
+    a: prevent_destroy rejects plans that destroy the protected object. It does not choose replacement ordering.
+    c: ignore_changes suppresses selected differences rather than requesting replacement behavior.
+    d: depends_on adds graph ordering but does not set replacement ordering for one resource instance.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle
+  title: lifecycle meta-argument reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Use the create_before_destroy rule to instruct Terraform to create a replacement resource before destroying
+    the current resource
+  - This is an opt-in behavior
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

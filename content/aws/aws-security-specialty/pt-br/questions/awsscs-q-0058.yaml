@@ -1,0 +1,27 @@
+id: awsscs-q-0058
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe de plataforma anexa uma política do IAM que permite a uma função descriptografar com uma chave
+  gerenciada pelo cliente, mas a função recebe AccessDenied. A política de chave nomeia somente o administrador
+  de segurança e não habilita a delegação do IAM.
+question: Que alteração corrige o caminho de autorização ausente?
+options:
+- id: a
+  text: Adicionar uma regra de criptografia padrão do bucket para conceder à função acesso à chave.
+- id: b
+  text: Atualizar a política de chave para habilitar a delegação do IAM da conta ou autorizar explicitamente a função
+    e, em seguida, manter a permissão de identidade necessária.
+- id: c
+  text: Adicionar a função a um grupo do IAM, pois grupos são entidades principais válidas em uma política de chave.
+- id: d
+  text: Alternar o material da chave para que a política do IAM seja avaliada novamente.
+explanation:
+  correct: As permissões Allow do IAM podem autorizar o uso da chave somente quando a política de chave habilita
+    essa delegação; como alternativa, a política de chave pode conceder acesso diretamente à função. Ambas as camadas
+    de política devem permitir a chamada.
+  wrong:
+    a: A criptografia do bucket seleciona como os objetos são criptografados e não concede autorização do KMS a
+      quem faz a chamada.
+    c: Grupos do IAM não são entidades principais válidas em uma política de chave do KMS. Um grupo pode receber
+      uma política do IAM quando a delegação está habilitada.
+    d: A rotação altera o material da chave, não o caminho de avaliação da política que causou AccessDenied.

@@ -1,0 +1,28 @@
+id: az700-q-0008
+exam: az-700
+lang: es
+scenario: Una zona DNS privada contiene el registro correcto de la base de datos y está vinculada a la VNet de la
+  aplicación. Una máquina virtual de aplicación usa un servidor DNS personalizado configurado directamente en la
+  VNet y no puede resolver el nombre.
+question: ¿Cuál es la mejor comprobación de diseño siguiente?
+options:
+- id: a
+  text: Configurar el solucionador personalizado para que reenvíe el sufijo privado mediante un punto de conexión
+    de entrada de Azure DNS Private Resolver
+- id: b
+  text: Reemplazar la zona privada por una zona DNS pública
+- id: c
+  text: Confirmar que la máquina virtual tenga una dirección IP pública accesible desde Internet
+- id: d
+  text: Emparejar la VNet consigo misma para que se aplique el vínculo de zona privada
+explanation:
+  correct: La máquina virtual envía las consultas a su solucionador personalizado. Ese solucionador necesita una
+    ruta de reenvío a Azure DNS, como un reenviador condicional cuyo destino sea el punto de conexión de entrada
+    del solucionador.
+  wrong:
+    b: Cambiar la zona a pública expondría un espacio de nombres y aun así no corregiría la ruta de consultas DNS
+      personalizada.
+    c: Una dirección accesible desde Internet no está relacionada con la resolución de la zona privada y no corregiría
+      la ruta de consultas del DNS personalizado.
+    d: Un vínculo de zona DNS privada y el emparejamiento de VNet tienen propósitos distintos; emparejar una VNet
+      consigo misma no es una solución DNS.

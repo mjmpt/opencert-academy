@@ -1,0 +1,26 @@
+id: lfcs-q-0066
+exam: lfcs
+lang: de
+scenario: Ein Team fügt eine NFS-Automount-Unit hinzu und möchte, dass sie auf die Netzwerkbereitschaft wartet.
+  Es wird vorgeschlagen, After=network-online.target in der .automount-Unit einzutragen.
+question: Welche Konfigurationsentscheidung ist am sinnvollsten?
+options:
+- id: a
+  text: Diese Reihenfolge in .automount beibehalten, weil die Unit den Netzwerk-Mount selbst ausführt.
+- id: b
+  text: User=nfs in .automount festlegen, damit der Remote-Server die Bereitschaft herstellen kann.
+- id: c
+  text: Die netzwerkspezifische Mount-Reihenfolge in die zugehörige Mount-Unit eintragen und diese Reihenfolge in
+    .automount vermeiden.
+- id: d
+  text: Einen weiteren Automount unter dem ersten verschachteln, um die Netzwerkreihenfolge zu isolieren.
+explanation:
+  correct: Die Mount-Unit führt den Dateisystemvorgang aus, und systemd stellt die Netzwerkabhängigkeiten dort bereit.
+    systemd warnt davor, dass eine Reihenfolge der Automount-Unit nach network-online einen Zyklus erzeugen kann.
+  wrong:
+    a: Die Automount-Unit überwacht den Pfadzugriff. Sie führt den Dateisystem-Mount nicht aus, und die vorgeschlagene
+      Reihenfolge kann einen Zyklus bilden.
+    b: User= ist keine sinnvolle Einstellung für eine Mount-Unit. Die Zuweisung zu Automount drückt die Netzwerkbereitschaft
+      nicht aus.
+    d: Verschachtelte Automounts werden nicht empfohlen, weil das Einrichten des inneren Einhängepunkts den äußeren
+      Mount festhält und seinen Zweck zunichtemacht.

@@ -1,0 +1,29 @@
+id: itil-q-0015
+exam: itil5f
+lang: es
+scenario: En un contrato, la directora financiera firma y financia un servicio, su
+  equipo de nóminas lo utiliza a diario y el proveedor lo opera. Un nuevo analista
+  debe identificar los tres roles de la relación.
+question: ¿Qué denominación es correcta?
+options:
+- id: a
+  text: Patrocinador, cliente y usuario son el mismo rol en todos los contratos
+- id: b
+  text: La directora financiera es la patrocinadora y la autoridad cliente, el equipo
+    de nóminas son los usuarios y el proveedor es el proveedor del servicio
+- id: c
+  text: El operador es el patrocinador, quien financia es el usuario y el equipo es
+    el cliente
+- id: d
+  text: Por definición, el proveedor del servicio también es el usuario
+explanation:
+  correct: Los patrocinadores autorizan y financian. Los clientes especifican y acuerdan
+    los requisitos. Los usuarios consumen el servicio en su actividad diaria. Los
+    proveedores lo suministran.
+  wrong:
+    a: Una persona puede desempeñar varios roles, pero las definiciones de cada rol
+      siguen siendo distintas. El escenario los separa claramente.
+    c: Los roles tienen responsabilidades distintas, aunque una persona desempeñe
+      varios de ellos.
+    d: Los proveedores facilitan el uso. No son los consumidores para quienes existe
+      el servicio.

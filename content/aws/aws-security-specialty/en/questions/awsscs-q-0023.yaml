@@ -1,0 +1,46 @@
+id: awsscs-q-0023
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: GuardDuty reports an IAM access key beginning with ASIA in an unauthorized API session. CloudTrail identifies
+  the session issuer as an IAM role.
+question: Which response best addresses the currently issued role credentials?
+options:
+- id: a
+  text: Delete the IAM role because temporary credentials cannot be investigated.
+- id: b
+  text: Revoke active sessions for the implicated role and investigate its session issuer and activity.
+- id: c
+  text: Add the ASIA value to an IAM user's access key list and deactivate it there.
+- id: d
+  text: Change the role's display name so the old credentials no longer match it.
+answer:
+- b
+explanation:
+  correct: ASIA-prefixed credentials are temporary STS credentials. The role and session issuer provide the investigation
+    path, and revoking active role sessions can deny older sessions.
+  wrong:
+    a: Deleting the role is unnecessarily destructive and removes a useful identity record. The team can investigate
+      the session and contain it directly.
+    c: Temporary role credentials are not managed as an IAM user's long-term access key, so that console action
+      does not revoke the session.
+    d: A role name change does not invalidate already issued credentials or address the unauthorized API activity.
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-creds.html
+  title: Remediating potentially compromised AWS credentials
+  checked: '2026-12-13'
+  expect:
+  - For keys beginning with ASIA
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

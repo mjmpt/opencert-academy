@@ -1,0 +1,16 @@
+id: pmp-q-0085
+exam: pmp
+lang: pl
+scenario: 'Podział zakresu tworzy pakiety prac, ale żaden z nich nie jest powiązany z uzgodnionymi opisami rezultatów. Zespoły dostarczają pakiety, lecz oczekiwane rezultaty nie powstają.'
+question: 'Która zasada zarządzania zakresem zawiodła?'
+options:
+  - { id: a, text: 'Add more packages for coverage' }
+  - { id: b, text: 'Baseline scope faster' }
+  - { id: c, text: 'Expand scope to catch missing outcomes' }
+  - { id: d, text: 'Define scope in outcome terms and break it down so every package traces to agreed scope' }
+explanation:
+  correct: 'Opracowanie zakresu i zarządzanie nim wymaga definicji uzgodnionej z interesariuszami, a następnie takiego podziału, by pakiety można było powiązać z zakresem. Pakiety bez powiązań oznaczają ruch bez rezultatów.'
+  wrong:
+    a: 'Większa liczba pakietów nie zapewnia ich powiązania z zakresem.'
+    b: 'Szybsze ustalenie punktu odniesienia nie naprawi braku powiązań.'
+    c: 'Rozszerzenie zakresu pogłębia lukę w powiązaniach.'

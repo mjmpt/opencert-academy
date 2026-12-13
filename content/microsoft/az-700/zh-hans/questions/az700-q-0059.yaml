@@ -1,0 +1,20 @@
+id: az700-q-0059
+exam: az-700
+lang: zh-hans
+scenario: 某公共应用在全球范围内使用 Front Door，并将区域性 Application Gateway 用作源站。该源站还公开了一个可直接访问的公共侦听器。
+question: 哪项更改最能消除 WAF 绕过风险？
+options:
+- id: a
+  text: 仅使用 Front Door WAF，并保持源站可通过公共网络访问
+- id: b
+  text: 应用所需的网关 WAF 策略，并限制非预期的源站直接访问
+- id: c
+  text: 永久将两项 WAF 策略都设为 detection 模式
+- id: d
+  text: 向 WAF 策略添加 NAT 规则
+explanation:
+  correct: 在要求的位置保护网关执行点，并阻止客户端通过直接访问源站绕过预期路径。
+  wrong:
+    a: 暴露的源站提供了一条可能不会经过预期 WAF 执行点的访问路径。
+    c: 网关策略保护其自身的流量路径；限制绕过路径也是架构的一部分。
+    d: Detection 模式不会阻止匹配的流量，也不是长期有效的绕过风险缓解措施。

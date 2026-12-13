@@ -1,0 +1,46 @@
+id: ghadmin-q-0010
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'Regional manufacturer: A company uses personal GitHub accounts but wants an IdP check before members
+  reach enterprise repositories.'
+question: Which design matches that requirement?
+options:
+- id: a
+  text: Adopt Enterprise Managed Users without reviewing restrictions on public contribution or account lifecycle.
+- id: b
+  text: Enforce enterprise SAML SSO for the personal-account enterprise, test the IdP configuration, and retain
+    recovery codes.
+- id: c
+  text: Configure an OAuth App because OAuth replaces enterprise SAML authentication.
+- id: d
+  text: Require repository owners to create SSH keys, which centrally provisions every user account.
+answer:
+- b
+explanation:
+  correct: For an enterprise using personal accounts, enterprise SAML protects access to enterprise resources while
+    users retain their GitHub accounts. The configuration test and recovery-code steps reduce lockout risk.
+  wrong:
+    a: EMU changes account lifecycle and restricts managed accounts; it is not simply a replacement switch for SAML
+      on personal accounts.
+    c: An OAuth App is an integration credential type, not the enterprise IdP configuration for SAML SSO.
+    d: SSH keys authenticate Git operations and do not provision accounts or centrally enforce browser SSO.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/using-saml-for-enterprise-iam/configuring-saml-single-sign-on-for-your-enterprise
+  title: Configuring SAML single sign-on for your enterprise (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Test SAML configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

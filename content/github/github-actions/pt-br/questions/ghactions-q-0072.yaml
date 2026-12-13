@@ -1,0 +1,22 @@
+id: ghactions-q-0072
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe de segurança encontra uma action desconhecida pelo Marketplace e precisa decidir se a aprova
+  para um workflow de implantação.
+question: Qual abordagem de revisão é adequada antes da adoção?
+options:
+- id: a
+  text: Tratar a listagem como uma certificação de que a action é segura
+- id: b
+  text: Substituir a revisão por uma anotação de aviso no workflow
+- id: c
+  text: Aprová-la se o nome dela no Marketplace corresponder à etapa do workflow
+- id: d
+  text: Revisar o código-fonte, as permissões, os mantenedores, as dependências e o histórico de releases
+explanation:
+  correct: O Marketplace facilita a descoberta, mas os consumidores ainda precisam avaliar a implementação e seus
+    sinais de confiança operacional.
+  wrong:
+    a: Uma listagem não substitui a revisão de segurança da implementação e das permissões.
+    b: Uma anotação informa uma condição do workflow e não consegue avaliar nem restringir código de terceiros.
+    c: Nomes semelhantes não comprovam propriedade, segurança ou comportamento.

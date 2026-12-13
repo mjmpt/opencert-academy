@@ -1,0 +1,45 @@
+id: kcsa-q-0088
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clinic discovers that a compromised reporting Pod can open outbound connections to every address. The
+  cluster CNI is confirmed to enforce Kubernetes NetworkPolicy.
+question: Which policy direction should the team use to restrict destinations initiated by that Pod?
+options:
+- id: a
+  text: Ingress, because it controls packets leaving selected Pods.
+- id: b
+  text: Egress, because it controls connections leaving selected Pods.
+- id: c
+  text: A Service selector, because it denies traffic to unlisted addresses.
+- id: d
+  text: Pod Security Admission, because it filters destination IP addresses.
+answer:
+- b
+explanation:
+  correct: Egress policy applies to outgoing connections from selected Pods and can limit allowed destinations and
+    ports.
+  wrong:
+    a: Ingress concerns incoming traffic to selected Pods, not their outbound connections.
+    c: A Service selector selects endpoints for a Service and is not an egress firewall.
+    d: Pod Security Admission evaluates Pod specifications against security profiles and does not filter network
+      destinations.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

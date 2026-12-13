@@ -1,0 +1,20 @@
+id: ghf-q-0018
+exam: github-foundations
+lang: ja
+scenario: pull request で以前報告された issue の修正を実装するため、明確な引き継ぎ情報を記載する必要があります。
+question: 変更を報告された問題と関連付けて追跡できるようにするには、作成者は何を含めるべきですか？
+options:
+- id: a
+  text: issue のログ全体をタイトルに貼り付ける
+- id: b
+  text: issue へのリンクを記載し、pull request の本文で変更内容を要約する
+- id: c
+  text: 本文には絵文字だけを使う
+- id: d
+  text: issue を wiki ページに置き換え、pull request の背景情報を省略する
+explanation:
+  correct: GitHub Flow のガイダンスでは、pull request の概要を記載し、関連する issue へのリンクを含めることが推奨されています。これにより、関係者は相互に移動できます。
+  wrong:
+    a: タイトルだけでは十分な背景を伝えられず、生のログには機密情報が含まれるおそれがあります。
+    c: 絵文字では変更の範囲を説明できず、記録を関連付けることもできません。
+    d: wiki ページは pull request 内の背景情報の代わりにはなりません。

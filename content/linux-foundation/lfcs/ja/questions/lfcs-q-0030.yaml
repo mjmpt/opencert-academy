@@ -1,0 +1,20 @@
+id: lfcs-q-0030
+exam: lfcs
+lang: ja
+scenario: 管理者はsystemd-timesyncdがアクティブな時刻サービスであることを確認しています。そのサービスの現在の同期状態を人が読みやすい形式で確認する必要があります。
+question: 要求されたステータス表示を提供するコマンドはどれですか？
+options:
+- id: a
+  text: chronyc sources -v
+- id: b
+  text: timedatectl set-ntp falseを実行する。
+- id: c
+  text: ip route get 192.0.2.10を実行する。
+- id: d
+  text: timedatectl timesync-statusを実行する。
+explanation:
+  correct: timedatectl timesync-statusはsystemd-timesyncdの現在の状態を表示し、人が読みやすい形式での確認を目的としています。
+  wrong:
+    a: chronyc sourcesはchronydのピアを報告するものであり、systemd-timesyncdが管理する時計のステータスインターフェースではありません。
+    b: ネットワーク時刻同期を無効化すると、要求された状態が表示されるのではなく、サービス設定が変更されます。
+    c: ルート検索はローカルのパケットルーティングを確認するものであり、時刻同期は報告しません。

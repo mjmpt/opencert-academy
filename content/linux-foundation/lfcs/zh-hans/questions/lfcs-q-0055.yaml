@@ -1,0 +1,20 @@
+id: lfcs-q-0055
+exam: lfcs
+lang: zh-hans
+scenario: 技术人员已确认 /dev/vdc 是经批准的变更中新增的空白磁盘。主机标准要求使用 ext4。
+question: 哪个命令可以在该设备上创建所需的文件系统？
+options:
+- id: a
+  text: sudo mount -t ext4 /dev/vdc /srv/data
+- id: b
+  text: sudo mkfs.ext4 /dev/vdc
+- id: c
+  text: sudo fsck -A /dev/vdc
+- id: d
+  text: sudo blkid /dev/vdc
+explanation:
+  correct: mkfs.ext4 会在已确认的目标设备上调用 ext4 文件系统构建程序。
+  wrong:
+    a: mount 会将现有文件系统挂载到目录上。它不会创建文件系统结构。
+    c: fsck 用于检查文件系统，并非格式化工具。其 -A 行为并不表示要创建 ext4。
+    d: blkid 会报告识别到的块设备属性和签名，不会格式化设备。

@@ -1,0 +1,24 @@
+id: ghactions-q-0046
+exam: github-actions
+lang: pt-br
+scenario: Uma execução de workflow falhou no job `integration`. O resumo mostra uma etapa com falha, e um engenheiro
+  precisa da saída do comando que explica o motivo.
+question: Onde o engenheiro deve ir primeiro?
+options:
+- id: a
+  text: Abra o job `integration` da execução e inspecione os logs da etapa com falha.
+- id: b
+  text: Abra a página Settings do repositório e inspecione o faturamento do Actions.
+- id: c
+  text: Abra o arquivo de origem do workflow e presuma que a última etapa causou a falha.
+- id: d
+  text: Baixe um artefato de outra execução bem-sucedida.
+explanation:
+  correct: Os detalhes do job mostram os status e a saída das etapas, e o GitHub expande as etapas com falha para
+    deixar a mensagem de diagnóstico visível.
+  wrong:
+    b: Os dados de faturamento não mostram a saída do comando de um job específico com falha.
+    c: O código-fonte do workflow descreve as etapas configuradas, mas não revela o erro de execução produzido nesta
+      tentativa.
+    d: O artefato de uma execução bem-sucedida pode ajudar a comparar as saídas, mas não explica o comando que falhou
+      nesta execução.

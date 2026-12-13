@@ -1,0 +1,20 @@
+id: cks-q-0040
+exam: cks
+lang: zh-hans
+scenario: 平台团队正在迁移一个命名空间，其中较旧的 Pod 使用 hostPath 卷。团队希望找出违反 Restricted 策略的情况，同时在所有者进行修复期间不阻止下一次发布。
+question: 哪种 Pod Security Admission 配置最适合此评估？
+options:
+- id: a
+  text: 在 Restricted 级别启用警告和审计，同时保留现有的强制级别。
+- id: b
+  text: 立即强制执行 Restricted，并且只查看发布期间被拒绝的 Pod。
+- id: c
+  text: 豁免该命名空间，并根据集群状态定期生成报告。
+- id: d
+  text: 将命名空间设为 Privileged，并在 Baseline 级别启用审计。
+explanation:
+  correct: 警告模式会向请求者报告违规情况，审计模式会记录注释，同时仍允许请求。这样所有者就能在强制执行 Restricted 之前找出兼容性整改工作。
+  wrong:
+    b: 立即强制执行可能会阻止创建 Pod，也无法提供非阻断的迁移期。
+    c: 豁免会跳过准入控制行为，并隐藏团队需要从这些模式中获取的证据。
+    d: 强制执行 Privileged 无法进行有效的 Restricted 评估，而 Baseline 审计的严格程度低于预期目标。

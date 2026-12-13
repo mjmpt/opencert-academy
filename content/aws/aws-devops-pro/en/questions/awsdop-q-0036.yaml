@@ -1,0 +1,45 @@
+id: awsdop-q-0036
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company has an AWS account that predates its Control Tower landing zone. The team assumes it is governed
+  as soon as Organizations lists it.
+question: What is the best next step?
+options:
+- id: a
+  text: Create a second account with the same email address
+- id: b
+  text: Attach FullAWSAccess and mark onboarding complete
+- id: c
+  text: Enroll the existing account and remediate it to the required landing-zone baseline
+- id: d
+  text: Create a StackSet without reviewing the account configuration
+answer:
+- c
+explanation:
+  correct: Existing accounts can require enrollment and remediation before they conform to Control Tower governance
+    and baseline expectations.
+  wrong:
+    a: Account duplication is not how an existing account is governed and can create confusion.
+    b: A broad SCP policy does not prove enrollment, logging, control status, or workload readiness.
+    d: A StackSet can distribute resources but does not itself enroll an account into Control Tower governance.
+sources:
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html
+  title: What Is AWS Control Tower?
+  checked: '2026-12-13'
+  expect:
+  - enroll your existing accounts
+  - govern an AWS multi-account environment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

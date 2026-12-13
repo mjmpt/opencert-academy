@@ -1,0 +1,20 @@
+id: ghf-q-0047
+exam: github-foundations
+lang: ja
+scenario: エンジニアがサニタイズ済みの再現例を含むシークレット Gist を作成し、その URL をベンダー担当者に送ります。
+question: この Gist のアクセスについて、エンジニアはどのように想定すべきですか？
+options:
+- id: a
+  text: リポジトリのコラボレーターだけが閲覧できます。
+- id: b
+  text: プルリクエストがマージされた後にのみ表示されます。
+- id: c
+  text: URL を受け取った人は誰でも閲覧できます。
+- id: d
+  text: 開くには GitHub Pages へのデプロイが必要です。
+explanation:
+  correct: シークレット Gist は非公開リストですが、URL を知っている人は閲覧できます。
+  wrong:
+    a: Gist の URL はリポジトリのコラボレーターに限定されません。
+    b: Gist はプルリクエストのマージ状態とは別のものです。
+    d: Gist は Pages へのデプロイに依存しません。

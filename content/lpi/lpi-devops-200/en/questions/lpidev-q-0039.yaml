@@ -1,0 +1,45 @@
+id: lpidev-q-0039
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A staging Compose project has a shared `compose.yaml` and a later `compose.staging.yaml`. An engineer
+  adds a bind mount to the staging file and expects its relative path to start from that file's directory. The mount
+  resolves somewhere else during deployment.
+question: How should the engineer determine the base for that relative path?
+options:
+- id: a
+  text: Resolve it from the shell user's home directory.
+- id: b
+  text: Resolve it from the directory of the last file listed with `-f`.
+- id: c
+  text: Resolve it from the directory containing the running container.
+- id: d
+  text: Resolve it from the first Compose file listed with `-f`.
+answer:
+- d
+explanation:
+  correct: Docker documents that paths in a multi-file configuration are evaluated relative to the base file, the
+    first Compose file specified.
+  wrong:
+    a: The shell home directory is not the path base defined for the Compose file set.
+    b: Later files add or override configuration, but they do not reset the shared path base.
+    c: Compose resolves paths while rendering the configuration on the client side, before container execution.
+sources:
+- url: https://docs.docker.com/compose/how-tos/multiple-compose-files/
+  title: Use multiple Compose files (Docker)
+  checked: '2026-12-13'
+  expect:
+  - Using multiple Compose files lets you customize a Compose application for different environments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

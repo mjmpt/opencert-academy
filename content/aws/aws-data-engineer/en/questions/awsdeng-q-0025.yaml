@@ -1,0 +1,47 @@
+id: awsdeng-q-0025
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A report joins customer, invoice, and product records on each request and filters across months of history.
+  A product manager proposes DynamoDB.
+question: Which response best addresses the mismatch?
+options:
+- id: a
+  text: Reassess the workload and model; use an analytical or relational design that supports the joins and broad
+    queries.
+- id: b
+  text: Increase DynamoDB capacity because more throughput adds relational JOIN support.
+- id: c
+  text: Create a Glue crawler because it adds JOIN operations to DynamoDB tables.
+- id: d
+  text: Move the report to S3 Intelligent-Tiering so objects join automatically.
+answer:
+- a
+explanation:
+  correct: DynamoDB is optimized for key-oriented operational access and does not support relational JOIN. Broad
+    historical reporting suggests an analytical or relational query design.
+  wrong:
+    b: Capacity does not add unsupported relational operators.
+    c: A crawler catalogs metadata and does not change DynamoDB query capabilities.
+    d: S3 storage classes manage object access tiers, not relational query operations.
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+  title: What is Amazon DynamoDB?
+  checked: '2026-12-13'
+  expect:
+  - doesn't support a JOIN operator
+  - denormalize your data model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

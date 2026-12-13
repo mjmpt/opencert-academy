@@ -1,0 +1,44 @@
+id: cnpa-q-0025
+exam: cnpa
+objective_ids:
+- cnpa-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform operator sees a rise in checkout latency across hundreds of requests but needs to determine
+  whether the issue is widespread.
+question: Which signal is the best starting point for measuring the fleet-wide latency trend?
+options:
+- id: a
+  text: A single trace from the slowest request
+- id: b
+  text: A metric that records a latency distribution for the service
+- id: c
+  text: A log message from one checkout pod
+- id: d
+  text: A deployment event without request measurements
+answer:
+- b
+explanation:
+  correct: A latency metric summarizes behavior across requests and supports trend analysis. A distribution can
+    show slow tails that a simple average may hide.
+  wrong:
+    a: A trace explains one request path but does not establish the fleet-wide trend.
+    c: One log can explain a particular occurrence but is not an aggregate latency measure.
+    d: A deployment event provides change context, not a latency measurement.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/metrics/
+  title: OpenTelemetry metrics
+  checked: '2026-12-13'
+  expect:
+  - statistical information in aggregate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

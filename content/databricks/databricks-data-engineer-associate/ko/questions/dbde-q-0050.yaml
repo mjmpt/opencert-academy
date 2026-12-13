@@ -1,0 +1,20 @@
+id: dbde-q-0050
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 검증 노트북은 `batch_valid`이라는 태스크 값을 `true` 또는 `false`로 설정합니다. 작업은 해당 값이 유효한 배치를 나타낼 때만 게시하고, 그렇지 않으면 격리로 보내야 합니다.
+question: 이 경로 중 하나를 선택하려면 어떤 제어 흐름 태스크를 사용해야 하나요?
+options:
+- id: a
+  text: 각 분기에 한 번씩 시도하도록 설정한 재시도 정책
+- id: b
+  text: 태스크 값을 평가하는 If/else 태스크
+- id: c
+  text: 태스크 그래프를 반복하는 For each 태스크
+- id: d
+  text: 배치 값과 태스크 성공 여부를 비교하는 Run if 조건
+explanation:
+  correct: If/else 태스크는 태스크 값을 평가하고 다운스트림 태스크를 true 또는 false 종속성으로 보낼 수 있습니다.
+  wrong:
+    a: 재시도는 태스크 오류를 처리하며 계산된 값에 따라 경로를 선택하지 않습니다.
+    c: For each는 매개변수 모음에 대해 중첩된 태스크를 반복합니다. 값 기반 분기에는 사용되지 않습니다.
+    d: Run if 조건은 업스트림 태스크 결과에 따라 결정되지만, 여기서 필요한 판단은 데이터 값을 비교하는 것입니다.

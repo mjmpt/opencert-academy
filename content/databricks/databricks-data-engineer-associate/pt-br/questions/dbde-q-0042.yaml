@@ -1,0 +1,25 @@
+id: dbde-q-0042
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um job ficou mais lento após uma versão nova. A equipe tem métricas de estágio da linha de base e da execução
+  atual, mas ainda não identificou se a regressão é causada por distorção, volume de entrada ou contenção de recursos
+  computacionais.
+question: Qual é a melhor próxima etapa de ajuste?
+options:
+- id: a
+  text: Aumentar a memória dos executores e as partições de shuffle em uma única alteração
+- id: b
+  text: Comparar a mesma carga de trabalho e inspecionar a distribuição de tarefas dos estágios lentos e as métricas
+    de shuffle
+- id: c
+  text: Desabilitar o AQE e comparar um intervalo de datas diferente
+- id: d
+  text: Armazenar em cache cada DataFrame intermediário antes de executar novamente
+explanation:
+  correct: Uma execução comparável e evidências no nível do estágio ajudam a isolar os prováveis gargalos antes
+    de escolher uma configuração.
+  wrong:
+    a: Alterar várias configurações ao mesmo tempo dificulta identificar qual alteração teve efeito e talvez não
+      resolva a causa medida.
+    c: Alterar tanto o AQE quanto o intervalo de entrada torna a comparação não controlada.
+    d: O armazenamento em cache pode consumir memória e não diagnostica a regressão.

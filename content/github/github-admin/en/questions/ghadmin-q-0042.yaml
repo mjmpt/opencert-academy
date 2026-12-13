@@ -1,0 +1,44 @@
+id: ghadmin-q-0042
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A manufacturer wants Cloud service operations but has a documented regional data residency requirement.
+  A project lead says the only compliant option is Enterprise Server.
+question: What should the administrator do first?
+options:
+- id: a
+  text: Move all repositories to Server before compliance reviews the requirement
+- id: b
+  text: Create a second GitHub.com organization and treat it as regional storage
+- id: c
+  text: Enable Enterprise Managed Users and assume that users determine data location
+- id: d
+  text: Evaluate the supported GitHub Enterprise Cloud data residency option on GHE.com
+answer:
+- d
+explanation:
+  correct: Enterprise Cloud supports a GHE.com residency pattern; verify its supported region and scope before deciding
+    Server is required.
+  wrong:
+    a: The stated Cloud residency option should be evaluated before committing to a customer-run instance.
+    b: A separate organization on GitHub.com does not itself establish a regional data location.
+    c: Managed user provisioning does not alone establish where company data is stored.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/overview/about-github-enterprise-cloud
+  title: About GitHub Enterprise Cloud
+  checked: '2026-12-13'
+  expect:
+  - where your company's code and data are stored
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: ghactions-q-0035
+exam: github-actions
+lang: pt-br
+scenario: O README de um repositório público deve mostrar se o workflow de lançamento está passando no branch protegido
+  `main`, mesmo quando branches de funcionalidades executam o mesmo workflow.
+question: Como a equipe deve configurar a URL do selo de status?
+options:
+- id: a
+  text: Use uma URL de ambiente de implantação porque os selos informam o estado de aprovação do ambiente.
+- id: b
+  text: Use a URL do selo do workflow sem filtros, pois os selos sempre mostram main.
+- id: c
+  text: Use a URL da execução mais recente com um parâmetro de consulta `status=success` para forçar um selo verde.
+- id: d
+  text: Use a URL do selo do workflow com o parâmetro de consulta branch definido como main.
+explanation:
+  correct: O parâmetro branch seleciona main para o selo. Sem um filtro, o selo usa o branch padrão, que pode não
+    ser main.
+  wrong:
+    a: Um selo de status informa o status do workflow. Ele não é um indicador de aprovação do ambiente nem uma URL
+      de implantação.
+    b: O branch padrão controla o selo sem filtros. A equipe deve confirmar que ele é main, em vez de presumir isso.
+    c: Um parâmetro de consulta de status não pode forçar o sucesso. O selo informa o status do workflow com base
+      nas execuções dele.

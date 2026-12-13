@@ -1,0 +1,46 @@
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.6
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+sources:
+- url: https://docs.python.org/3/library/abc.html
+  title: abc, Abstract Base Classes (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - A helper class that has ABCMeta as its metaclass
+  - Register subclass as a “virtual subclass” of this ABC
+id: pcpp1-q-0017
+difficulty_target: medium
+scenario: A storage package cannot be edited and has a compatible `read` method. The application wants `isinstance(value,
+  Store)` to recognize it, but it does not need methods implemented by `Store`.
+question: Which mechanism fits this limited purpose?
+answer:
+- d
+options:
+- id: a
+  text: Make the package class inherit from `Store` by changing its bases at runtime.
+- id: b
+  text: Use `abstractmethod` on the external class after it has been imported.
+- id: c
+  text: Override the external object’s `__class__` attribute with `Store`.
+- id: d
+  text: Register the external class with `Store` as a virtual subclass.
+explanation:
+  correct: '`ABCMeta.register` allows the class and its descendants to count as virtual subclasses for `issubclass`
+    and `isinstance`.'
+  wrong:
+    a: Changing bases dynamically is invasive and is not the documented registration mechanism.
+    b: '`abstractmethod` marks declarations in an ABC and does not retrofit requirements onto an unrelated imported
+      class.'
+    c: Changing `__class__` is not a reliable or appropriate way to express ABC membership.

@@ -1,0 +1,50 @@
+id: psmi-q-0049
+exam: psm-i
+objective_ids:
+- psmi-people-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Scrum Team has selected more work than its available capacity can support after two members report planned
+  leave.
+question: Which action best supports self-management?
+options:
+- id: a
+  text: Keep the original forecast and ask the Scrum Master to work overtime.
+- id: b
+  text: Have the manager distribute tasks evenly so everyone stays occupied.
+- id: c
+  text: Let Developers revise their forecast and Sprint plan using the updated availability.
+- id: d
+  text: Remove the Sprint Goal and let each person pick unrelated work.
+answer:
+- c
+explanation:
+  correct: Developers can revise their forecast and plan to reflect actual availability while pursuing the Sprint
+    Goal.
+  wrong:
+    a: Keeping an unrealistic forecast obscures the impact of leave, and the Scrum Master is not there to supply
+      extra capacity.
+    b: Managers do not distribute Developers’ tasks; the Developers self-manage their work.
+    d: The Sprint Goal gives the Sprint focus and is not removed to accommodate a capacity change.
+sources:
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - self-managing
+- url: https://www.scrum.org/resources/professional-scrum-competency-developing-people-and-teams
+  title: Developing People and Teams competency
+  checked: '2026-12-13'
+  expect:
+  - Scrum Teams are self-managing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

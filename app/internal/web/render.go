@@ -37,10 +37,7 @@ type Page struct {
 	Base       string
 	Repo       string
 	D          map[string]any
-	// Palette lists every course with lessons, for the site-wide search
-	// palette in layout.html. It is built from the in-memory registry in
-	// page(), so the palette works the same in the server and static
-	// editions without a separate index file.
+	// Static pages share the palette through the versioned app.js asset.
 	Palette []paletteItem
 }
 
@@ -104,6 +101,22 @@ func Known(v fmt.Stringer) bool {
 	return s != "" && !strings.HasPrefix(s, "not stated") && !strings.HasPrefix(s, "to confirm")
 }
 
+func (s *Server) buildPalette() []paletteItem {
+	items := []paletteItem{}
+	for i := range s.lib.Registry.Exams {
+		e := &s.lib.Registry.Exams[i]
+		if !s.hasCourse(e) {
+			continue
+		}
+		code := strings.ToUpper(e.ID)
+		if Known(e.Code) {
+			code = e.Code.String()
+		}
+		items = append(items, paletteItem{ID: e.ID, Code: code, Name: e.Name, Vendor: e.Vendor})
+	}
+	return items
+}
+
 func (s *Server) page(r *http.Request, titleKey string) *Page {
 	l := langFrom(r)
 	csrf, _ := r.Context().Value(keyCSRF).(string)
@@ -114,17 +127,7 @@ func (s *Server) page(r *http.Request, titleKey string) *Page {
 	}
 	p.Admin = s.isAdmin(p.User)
 	p.Theme = s.themeFor(r)
-	for i := range s.lib.Registry.Exams {
-		e := &s.lib.Registry.Exams[i]
-		if !s.hasCourse(e) {
-			continue
-		}
-		code := strings.ToUpper(e.ID)
-		if Known(e.Code) {
-			code = e.Code.String()
-		}
-		p.Palette = append(p.Palette, paletteItem{ID: e.ID, Code: code, Name: e.Name, Vendor: e.Vendor})
-	}
+	p.Palette = s.palette
 	if titleKey != "" {
 		p.Title = i18n.T(l, titleKey)
 	}

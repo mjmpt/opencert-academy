@@ -1,0 +1,21 @@
+id: ghf-q-0046
+exam: github-foundations
+lang: es
+scenario: Un ingeniero de soporte necesita compartir públicamente un breve ejemplo de shell, y el ejemplo no contiene
+  datos confidenciales.
+question: ¿Qué funcionalidad de GitHub se ajusta mejor a este fragmento específico?
+options:
+- id: a
+  text: Un Gist público
+- id: b
+  text: Un sitio de GitHub Pages
+- id: c
+  text: Una página Wiki del repositorio
+- id: d
+  text: Un entorno de implementación protegido
+explanation:
+  correct: Un Gist está destinado a compartir archivos y fragmentos específicos.
+  wrong:
+    b: Pages publica un sitio web, lo cual ofrece más estructura de la que necesita este fragmento.
+    c: Una Wiki es más adecuada para documentación de proyectos más extensa.
+    d: Un entorno de implementación controla las versiones y no es una funcionalidad para compartir contenido.

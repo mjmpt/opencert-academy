@@ -1,0 +1,24 @@
+id: ghf-q-0042
+exam: github-foundations
+lang: pt-br
+scenario: Durante a triagem, um mantenedor precisa de uma visualização repetível das issues abertas com o rótulo
+  `bug`. A equipe usa um projeto para campos de prioridade, mas a pesquisa imediata deve usar o estado da issue
+  e o rótulo.
+question: Qual abordagem encontra melhor os itens solicitados do repositório?
+options:
+- id: a
+  text: Use qualificadores de pesquisa de issues para o estado aberto e o rótulo `bug`.
+- id: b
+  text: Atribua todos os itens abertos ao mantenedor e, em seguida, classifique-os por título.
+- id: c
+  text: Acompanhe o repositório e aguarde um resumo por e-mail.
+- id: d
+  text: Crie um modelo de pull request com um rótulo de bug no texto.
+explanation:
+  correct: A pesquisa de issues pode combinar qualificadores, como o estado aberto e um rótulo, para filtrar a lista
+    sem alterar os registros subjacentes.
+  wrong:
+    b: Atribuir altera a responsabilidade e classificar altera a ordem de exibição, mas nenhuma das ações filtra
+      com precisão pelo estado e pelo rótulo solicitados.
+    c: Acompanhar afeta as inscrições em notificações e não cria um resultado de pesquisa específico.
+    d: Um modelo de pull request orienta as descrições de PR e não filtra issues existentes.

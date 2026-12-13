@@ -1,0 +1,24 @@
+id: az700-q-0053
+exam: az-700
+lang: fr
+scenario: La couche API effectue une montée en charge chaque semaine, ce qui entraîne la modification des adresses
+  IP privées. Les règles NSG doivent continuer à autoriser uniquement les interfaces de la couche web à accéder
+  aux interfaces API sur TCP 8443.
+question: Que doit utiliser l’administrateur ?
+options:
+- id: a
+  text: Référencer les groupes de sécurité des applications source et destination dans la règle NSG.
+- id: b
+  text: Utiliser une balise de service Internet comme source et limiter uniquement le port.
+- id: c
+  text: Placer les machines virtuelles API dans un pool principal d’équilibreur de charge public.
+- id: d
+  text: Créer un NSG distinct pour chaque machine virtuelle API.
+explanation:
+  correct: Les ASG permettent aux règles NSG de référencer les interfaces réseau par rôle applicatif, ce qui réduit
+    la dépendance aux adresses explicites qui changent.
+  wrong:
+    b: Une source Internet est plus large que la couche web et ne respecte pas la restriction indiquée.
+    c: Un équilibreur de charge public n’est pas nécessaire pour exprimer une stratégie NSG entre couches.
+    d: Un NSG par machine virtuelle ne résout pas les changements d’appartenance et complique l’administration des
+      stratégies.

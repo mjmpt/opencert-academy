@@ -1,0 +1,25 @@
+id: itil-q-0037
+exam: itil5f
+lang: pl
+scenario: Wydanie wycofano po przejściu, ponieważ wolumen danych produkcyjnych przeciąża
+  nową usługę. Zespół ma wyjaśnić wycofanie w kategoriach cyklu życia.
+question: Które wyjaśnienie jest poprawne?
+options:
+- id: a
+  text: Przejście obejmuje kontrole wprowadzania, a wycofanie jest jego możliwym wynikiem,
+    gdy warunki produkcyjne podważają założenia testów
+- id: b
+  text: Wycofanie dowodzi, że model cyklu życia zawiódł
+- id: c
+  text: Decyzję o wycofaniu spowodowały działania eksploatacyjne
+- id: d
+  text: Wsparcie powinno było zapobiec takiemu wolumenowi danych
+explanation:
+  correct: Przejście w kontrolowany sposób sprawdza ofertę w rzeczywistych warunkach.
+    Wycofanie jest uzasadnionym wynikiem przejścia, gdy założenia okazują się błędne.
+  wrong:
+    b: Prawidłowe użycie kontroli nie oznacza porażki modelu. Oznacza, że model działa.
+    c: Decyzja należy do nadzoru nad przejściem i zapada przed rozpoczęciem stabilnej
+      eksploatacji.
+    d: Wsparcie pomaga konsumentom po wprowadzeniu. Projektowanie wolumenu i gotowość
+      należą do wcześniejszych działań.

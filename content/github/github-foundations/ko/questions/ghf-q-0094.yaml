@@ -1,0 +1,20 @@
+id: ghf-q-0094
+exam: github-foundations
+lang: ko
+scenario: 한 개발자가 특정 프로그래밍 프레임워크와 관련된 저장소를 찾고자 합니다.
+question: 특정 주제로 검색 범위를 좁히도록 설계된 GitHub 기능은 무엇인가요?
+options:
+- id: a
+  text: GitHub 검색
+- id: b
+  text: 개인 프로필 팔로워 목록
+- id: c
+  text: 저장소 브랜치 보호 규칙
+- id: d
+  text: GitHub Sponsors 대시보드
+explanation:
+  correct: GitHub 검색은 주제와 기타 검색 조건으로 저장소를 찾아 프레임워크 관련 저장소로 검색 범위를 좁히는 데 도움이 됩니다.
+  wrong:
+    b: 팔로워 목록에는 프로필을 팔로우하는 사람이 표시되며, 특정 주제에 관한 저장소는 표시되지 않습니다.
+    c: 브랜치 보호는 저장소 변경을 제어하며 프로젝트 검색 범위를 좁히지는 않습니다.
+    d: Sponsors 대시보드는 후원 활동을 위한 기능이지, 프레임워크 관련 저장소를 찾는 기능이 아닙니다.

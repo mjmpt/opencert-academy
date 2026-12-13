@@ -1,0 +1,28 @@
+id: az700-q-0043
+exam: az-700
+lang: es
+scenario: Un portal de clientes usa el mismo perfil de Front Door para archivos JavaScript con versiones y respuestas
+  autenticadas de la API de cuentas. Al revisor de seguridad le preocupa que la respuesta de un usuario pueda servirse
+  a otro.
+question: ¿Cuál es el diseño de rutas más seguro?
+options:
+- id: a
+  text: Habilitar el almacenamiento en caché para ambas rutas y agregar el ID de usuario a la cadena de consulta
+- id: b
+  text: Deshabilitar el almacenamiento en caché para ambas rutas y confiar en los encabezados de caché del navegador
+- id: c
+  text: Almacenar en caché las respuestas de la API solo cuando el grupo de orígenes tenga un único backend en buen
+    estado
+- id: d
+  text: Usar una ruta con almacenamiento en caché para los recursos estáticos con versión y deshabilitarlo para
+    el tráfico de la API autenticada
+explanation:
+  correct: Microsoft recomienda rutas separadas para los recursos estáticos y dinámicos, y advierte que no se deben
+    almacenar en caché los puntos de conexión de API autenticados.
+  wrong:
+    a: Una cadena de consulta por sí sola no sustituye una clave de caché revisada ni una política para respuestas
+      personalizadas.
+    b: Deshabilitar todo el almacenamiento en caché evita el riesgo, pero omite el uso seguro de recursos estáticos
+      que exige el requisito.
+    c: La cantidad de orígenes en buen estado no hace que sea seguro almacenar en caché respuestas específicas de
+      cada usuario.

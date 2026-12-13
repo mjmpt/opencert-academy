@@ -1,0 +1,43 @@
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A data center operator can meet Google directly at a colocation facility and needs a physical connection.
+question: Which service is the direct model?
+options:
+- id: a
+  text: Partner Interconnect
+- id: b
+  text: Cloud VPN
+- id: c
+  text: Partner Cross-Cloud Interconnect
+- id: d
+  text: Dedicated Interconnect
+answer:
+- d
+explanation:
+  correct: Dedicated Interconnect provides a direct physical connection from the customer network to Google.
+  wrong:
+    a: Partner uses a supported service provider.
+    b: Cloud VPN is a different connectivity service.
+    c: Partner Cross-Cloud is a provider-mediated cloud-to-cloud option.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-overview
+  title: Partner Interconnect overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Partner Interconnect provides connectivity between your on-premises network and your Virtual Private Cloud (VPC)
+    network through a supported service provider
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: gcpnet-q-0075

@@ -1,0 +1,44 @@
+id: kcsa-q-0056
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A healthcare team needs to learn whether existing Pods comply with Restricted before it schedules an enforcement
+  rollout. The security team wants violations available for centralized review.
+question: Which namespace policy setting best supports that review while allowing the Pod requests?
+options:
+- id: a
+  text: Configure a namespace exemption for all existing and future Pods.
+- id: b
+  text: Set audit to restricted and capture the relevant API audit events.
+- id: c
+  text: Set warn to privileged and use those warnings as audit records.
+- id: d
+  text: Set enforce to restricted and expect rejected Pods to be recorded as warnings.
+answer:
+- b
+explanation:
+  correct: Audit mode permits the request and adds policy violation information to the audit event, which the cluster
+    audit configuration can retain for review.
+  wrong:
+    a: An exemption bypasses Pod Security Admission checks and removes the evidence the team needs.
+    c: Warn returns feedback to the request client, while privileged does not test the stricter Restricted profile.
+    d: Enforce rejects violations. Rejected requests are not the observation-only rollout requested.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission
+  checked: '2026-12-13'
+  expect:
+  - audit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

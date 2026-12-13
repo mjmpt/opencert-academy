@@ -1,0 +1,27 @@
+id: az700-q-0016
+exam: az-700
+lang: it
+scenario: Defender for Cloud individua un percorso modellato da un endpoint di gestione ampiamente esposto a un
+  carico di lavoro sensibile. Il team di sicurezza deve spiegare il significato del risultato.
+question: Come dovrebbe interpretare e utilizzare il team questo risultato?
+options:
+- id: a
+  text: Come prova che un utente malintenzionato ha usato il percorso, dichiarando un incidente senza convalidare
+    la telemetria.
+- id: b
+  text: Come un rapporto di mitigazione DDoS in tempo reale che conferma quale IP pubblico è sotto attacco.
+- id: c
+  text: Come una relazione di rischio modellata da convalidare e correggere intervenendo sulle condizioni che creano
+    il percorso.
+- id: d
+  text: Come un’acquisizione di pacchetti che mostra i comandi esatti eseguiti sul carico di lavoro.
+explanation:
+  correct: L’analisi dei percorsi di attacco modella relazioni e condizioni che possono esporre una risorsa di alto
+    valore. I team devono convalidare le risorse e correggere le condizioni che contribuiscono al rischio; il percorso,
+    da solo, non dimostra una compromissione.
+  wrong:
+    a: Un percorso modellato indica un rischio potenziale, non dimostra che un utente malintenzionato lo abbia seguito.
+      Prima di dichiarare una compromissione, correlare i dati con la telemetria degli incidenti.
+    b: La telemetria DDoS segnala le attività di mitigazione; è distinta dall’analisi dei percorsi di attacco di
+      Defender.
+    d: L’analisi dei percorsi di attacco non è un’acquisizione di pacchetti e non fornisce i comandi eseguiti.

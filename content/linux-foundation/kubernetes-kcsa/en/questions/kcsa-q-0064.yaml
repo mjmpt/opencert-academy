@@ -1,0 +1,42 @@
+id: kcsa-q-0064
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A review finds a Secret value represented as base64 in a manifest.
+question: What should the reviewer conclude?
+options:
+- id: a
+  text: It is encoded and recoverable by a reader
+- id: b
+  text: Pods cannot consume it without copying it into an image
+- id: c
+  text: It is encrypted because the text is unreadable
+- id: d
+  text: The object name protects the data
+answer:
+- a
+explanation:
+  correct: Base64 is reversible encoding, not confidentiality. A Secret reader can decode the value.
+  wrong:
+    b: Pods can consume Secret data through supported references.
+    c: Base64 is not cryptographic protection.
+    d: Names do not prevent authorized reads.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/secret/
+  title: Kubernetes official documentation
+  checked: '2026-12-13'
+  expect:
+  - Secret data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

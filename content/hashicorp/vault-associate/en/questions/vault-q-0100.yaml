@@ -1,0 +1,44 @@
+id: vault-q-0100
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8a
+type: single
+difficulty_target: easy
+sources:
+- url: https://developer.hashicorp.com/vault/cloud
+  title: HCP Vault Dedicated overview | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - HCP Vault Dedicated is a hosted version of Vault Enterprise operated by Hashicorp on your behalf
+origin: ai-draft
+lang: en
+scenario: A small platform team wants provider-operated Vault deployment, upgrades, and backups but already has
+  an identity engineering group.
+question: Which architecture option best fits the stated operational preference?
+options:
+- id: a
+  text: A single self-managed server, because it removes upgrade and backup duties.
+- id: b
+  text: A local development server, because it provides production backups by default.
+- id: c
+  text: A self-managed HA cluster, because HashiCorp operates its nodes automatically.
+- id: d
+  text: HCP Vault Dedicated, while the customer still owns policies, identity, and Vault configuration.
+answer:
+- d
+explanation:
+  correct: HCP Vault Dedicated is hosted and includes managed deployment, upgrades, and backups as documented, while
+    customer configuration and access responsibilities remain.
+  wrong:
+    a: A self-managed server leaves deployment, upgrades, and backups with the customer.
+    b: A local development server is not a production service with managed backups.
+    c: A self-managed HA cluster is still customer-operated; HA does not make HashiCorp its operator.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

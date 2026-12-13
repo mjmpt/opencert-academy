@@ -1,0 +1,44 @@
+id: kcsa-q-0100
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Deployment in namespace checkout must pull an image from a private registry,
+  but its Pod reports an image pull authorization error.
+question: Where must the referenced image pull Secret be available?
+options:
+- id: a
+  text: Only on the administrator's workstation
+- id: b
+  text: In any namespace with the same Secret name
+- id: c
+  text: Only in the kube-system namespace
+- id: d
+  text: In the namespace where the Pod runs
+answer:
+- d
+explanation:
+  correct: The Pod references a Secret in its own namespace, so create the pull Secret
+    there.
+  wrong:
+    c: The kube-system namespace does not provide secrets to unrelated namespaces.
+    b: Kubernetes namespaced objects are not shared by matching names across namespaces.
+    a: A local workstation file is not available as a Pod namespace Secret.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
+  title: Pull an Image from a Private Registry
+  checked: '2026-12-13'
+  expect:
+  - imagePullSecrets field in the configuration file specifies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

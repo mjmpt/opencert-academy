@@ -1,0 +1,45 @@
+id: otca-q-0031
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team adds a metric attribute containing each user's account ID to troubleshoot failed requests.
+  The number of distinct metric series rises rapidly and the SDK uses more aggregation memory.
+question: What change best addresses the metric design problem while retaining useful incident analysis?
+options:
+- id: a
+  text: Add the full error message as a second attribute to make each series easier to search.
+- id: b
+  text: Remove the service attribute and rely on the metric name to identify every component.
+- id: c
+  text: Use bounded dimensions for metrics and inspect individual failures through correlated traces or logs.
+- id: d
+  text: Keep account IDs in metric attributes and increase the export interval.
+answer:
+- c
+explanation:
+  correct: Unique account values create many attribute combinations. Bounded metric dimensions control cardinality,
+    while traces and logs can provide per-event detail.
+  wrong:
+    a: Error messages can vary widely and add more distinct combinations, worsening cardinality.
+    b: Removing useful service identity can make aggregate measurements harder to compare and does not address unbounded
+      values deliberately.
+    d: Changing collection timing does not remove unique attribute combinations from the metric design.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/metrics/
+  title: Metrics (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - cardinality drives the memory cost of metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

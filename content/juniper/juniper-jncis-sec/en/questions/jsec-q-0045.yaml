@@ -1,0 +1,47 @@
+id: jsec-q-0045
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An ETI investigation shows an external server with a malicious threat summary, but the communication status
+  says the session was permitted. The incident commander asks whether the detection itself blocked the flow.
+question: Which interpretation best fits the evidence?
+options:
+- id: a
+  text: The firewall must have decrypted the traffic before permitting it.
+- id: b
+  text: The portal display is inconsistent because every ETI detection blocks sessions.
+- id: c
+  text: A permitted status proves ATP Cloud classified the server as benign.
+- id: d
+  text: ETI detected the threat, while a separate SRX enforcement action must be verified.
+answer:
+- d
+explanation:
+  correct: ETI reports detection context, but blocking is handled by other features such as infected-host controls
+    and customer policy; verify device logs.
+  wrong:
+    a: ETI works without decrypting the encrypted session, and a permit action does not imply TLS interception.
+    b: Juniper documents ETI as detection without direct blocking at that view, so a detection can coexist with
+      a permitted communication.
+    c: The detail view's threat level and communication status are separate fields; permitted status does not mean
+      the classification was benign.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/topics/concept/atp-cloud-encrypted-traffic-analysis-details.html
+  title: Encrypted Traffic Insights Details
+  checked: '2026-12-13'
+  expect:
+  - only detects malicious threats but does not block it
+  - whether it was permitted or blocked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

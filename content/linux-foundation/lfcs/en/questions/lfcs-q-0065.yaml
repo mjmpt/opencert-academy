@@ -1,0 +1,46 @@
+id: lfcs-q-0065
+exam: lfcs
+objective_ids:
+- lfcs-storage-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator creates an automount for /data/archive as a native systemd unit. The mount never activates
+  when the path is accessed.
+question: Which pair names the automount unit first and the matching mount unit second for this path?
+options:
+- id: a
+  text: data-archive.mount and data-archive.automount
+- id: b
+  text: data/archive.mount and data/archive.automount
+- id: c
+  text: data-archive.automount and data-archive.mount
+- id: d
+  text: archive-data.automount and archive-data.mount
+answer:
+- c
+explanation:
+  correct: The path separators become hyphens in the unit name, and the automount and mount share that escaped path
+    name.
+  wrong:
+    a: The names are escaped correctly, but the specified order reverses which suffix supervises access and which
+      performs the mount.
+    b: Slash characters are not retained as separators in the systemd unit filename for this path.
+    d: Reversing the path components refers to a different directory and cannot match /data/archive.
+sources:
+- url: https://www.freedesktop.org/software/systemd/man/latest/systemd.automount.html
+  title: systemd.automount (systemd)
+  checked: '2026-12-13'
+  expect:
+  - must be named after the automount directories they control
+  - a matching mount unit file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

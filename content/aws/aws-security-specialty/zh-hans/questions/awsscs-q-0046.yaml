@@ -1,0 +1,20 @@
+id: awsscs-q-0046
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 数据账户拥有一个 S3 存储桶。独立构建账户中的一个角色具有允许 GetObject 的身份策略，存储桶策略也指定了该角色，但构建服务无法代入该角色。
+question: 管理员应首先检查哪个策略以解决角色代入失败的问题？
+options:
+- id: a
+  text: 针对 GetObject 操作的角色权限策略
+- id: b
+  text: 授予对象读取权限的存储桶策略语句
+- id: c
+  text: 指定允许代入该角色的主体的角色信任策略
+- id: d
+  text: 对象密钥的存储桶加密配置
+explanation:
+  correct: 信任策略控制哪些主体可以调用 AssumeRole。失败发生在会话使用其 S3 权限之前。
+  wrong:
+    a: 身份策略控制已代入角色的会话可执行的操作，而不控制谁可以代入该角色。
+    b: 角色会话存在后，存储桶策略授权对资源的访问。它不会授权代入角色。
+    d: 加密可能影响授权后的对象检索，但不会建立角色信任关系。

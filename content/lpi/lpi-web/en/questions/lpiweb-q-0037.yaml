@@ -1,0 +1,48 @@
+id: lpiweb-q-0037
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'A technician views three ticket cards on a phone. Each card declares width: 320px with 16px
+  of padding on both sides and 1px borders. The cards use the default content-box sizing, and the row
+  extends beyond the viewport.'
+question: Which change makes each declared width include its padding and borders?
+options:
+- id: a
+  text: 'Set box-sizing: border-box on the cards.'
+- id: b
+  text: 'Set position: relative on the cards.'
+- id: c
+  text: 'Set overflow: hidden on the card row.'
+- id: d
+  text: 'Set margin: 0 on the cards.'
+answer:
+- a
+explanation:
+  correct: With border-box, the declared width includes content, padding, and border, so the 320px width
+    describes the card's border box.
+  wrong:
+    b: Relative positioning keeps the element in flow and permits offsets, but does not change the box
+      sizing calculation.
+    c: Hidden overflow can clip content but does not fix the cards' computed outer widths.
+    d: Removing margins reduces outside spacing, but the stated excess comes from padding and borders
+      under content-box.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction
+  title: Introduction to the CSS box model (MDN)
+  checked: '2026-12-13'
+  expect:
+  - content area
+  - padding area
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

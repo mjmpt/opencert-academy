@@ -1,0 +1,46 @@
+id: jsec-q-0020
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two SRX gateways can exchange IKE packets. The local gateway is configured with the remote peer's public
+  address as its expected IKE identity, but logs show the peer asserting vpn-east.example.net. Negotiation stops
+  during identity validation.
+question: Which adjustment addresses the stated mismatch?
+options:
+- id: a
+  text: Configure the expected remote identity to match vpn-east.example.net.
+- id: b
+  text: Add a more specific route for the remote protected subnet.
+- id: c
+  text: Bind another st0 unit to the existing VPN.
+- id: d
+  text: Increase the IPsec replay window on the VPN object.
+answer:
+- a
+explanation:
+  correct: The gateway transport address and the peer's asserted IKE ID can differ. Configure the expected remote
+    identity to match the ID actually sent by the peer.
+  wrong:
+    b: The peer is reachable and the failure occurs during IKE identity validation, before protected-subnet forwarding
+      is relevant.
+    c: An additional tunnel interface does not change peer identity validation.
+    d: Replay-window behavior concerns received IPsec packets, not IKE peer identity.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-ipsec-vpn-configuration-overview.html
+  title: IPsec VPN Configuration Overview
+  checked: '2026-12-13'
+  expect:
+  - remote peer’s IKE ID
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

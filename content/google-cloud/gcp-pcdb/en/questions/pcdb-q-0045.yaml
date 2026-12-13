@@ -1,0 +1,48 @@
+id: pcdb-q-0045
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team plans timestamp-based PITR for a Cloud SQL for MySQL instance after a faulty batch update. Its
+  runbook lists a desired timestamp, but the engineer has not checked whether the required recovery data exists.
+question: What should the engineer confirm before starting the recovery?
+options:
+- id: a
+  text: That a read replica is in the same zone and that its SQL users match the source.
+- id: b
+  text: That the source has enough free disk for a SQL dump of the current state.
+- id: c
+  text: That backups and binary logging are enabled with continuous logs covering the interval, and the timestamp
+    is recoverable.
+- id: d
+  text: That the primary instance can be renamed to the timestamp selected for restoration.
+answer:
+- c
+explanation:
+  correct: Google documents backups, binary logging, continuous binary logs since the preceding backup, and a timestamp
+    in the recovery window as prerequisites for timestamp PITR.
+  wrong:
+    a: Replica placement and user parity do not establish that the logs needed to reconstruct the selected historical
+      point are available.
+    b: Free disk is relevant to some export planning, but a dump of the current state does not supply the historical
+      log sequence for PITR.
+    d: PITR uses a new target instance; changing the source name neither creates logs nor makes an unsupported time
+      recoverable.
+sources:
+- url: https://cloud.google.com/sql/docs/mysql/backup-recovery/pitr
+  title: Perform point-in-time recovery
+  checked: '2026-12-13'
+  expect:
+  - Binary logging and backups enabled for the instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

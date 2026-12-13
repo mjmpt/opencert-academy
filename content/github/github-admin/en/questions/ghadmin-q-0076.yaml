@@ -1,0 +1,45 @@
+id: ghadmin-q-0076
+objective_ids:
+- gha-3.10
+type: single
+difficulty_target: medium
+scenario: An organization member requests that an OAuth App access private organization repositories. OAuth app
+  access restrictions are enabled.
+question: What should the organization owner do before allowing organization access?
+options:
+- id: a
+  text: Approve the request because the member already consented on a personal account.
+- id: b
+  text: Install the OAuth App as a GitHub App on all repositories.
+- id: c
+  text: Review the app and request, then approve or deny its organization access under the policy.
+- id: d
+  text: Disable all organization restrictions so the app can be tested.
+answer:
+- c
+explanation:
+  correct: When restrictions are enabled, organization owners can review and approve or deny requests for OAuth
+    Apps to access organization resources.
+  wrong:
+    a: Personal consent does not grant organization access when the organization restriction requires owner approval.
+    b: An OAuth App is not installed as a GitHub App. These are separate app models.
+    d: Removing restrictions would widen access for other OAuth Apps and is not needed to review this request.
+sources:
+- url: https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data
+  title: Managing OAuth access to your organization’s data
+  checked: '2026-12-13'
+  expect:
+  - organization owners can approve or deny the request
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

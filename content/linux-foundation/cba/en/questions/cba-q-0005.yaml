@@ -1,0 +1,46 @@
+id: cba-q-0005
+exam: cba
+objective_ids:
+- cba-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer needs to reproduce a catalog page defect without altering production. The team has a standard
+  Backstage app and a local demo setup.
+question: Which action is the best first step for a safe local reproduction?
+options:
+- id: a
+  text: Replace the local package manifests with files from a newly generated app.
+- id: b
+  text: Copy production credentials into the local app configuration so every integration behaves identically.
+- id: c
+  text: Edit the production catalog entity and see whether the local page updates.
+- id: d
+  text: Start the app using the repository's documented local workflow and reproduce the issue with non-sensitive
+    data.
+answer:
+- d
+explanation:
+  correct: A local app provides a controlled place to reproduce behavior. Non-sensitive test data avoids production
+    changes and secret exposure.
+  wrong:
+    a: Replacing manifests can discard project-specific work and does not isolate the reported defect.
+    b: Production credentials should not be copied into local tracked configuration. Use an approved test integration
+      only when necessary.
+    c: Editing production is not a local reproduction and creates an operational change outside the review process.
+sources:
+- url: https://backstage.io/docs/getting-started/
+  title: Standalone Installation (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - This is the first step in evaluating, developing on, or demoing Backstage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

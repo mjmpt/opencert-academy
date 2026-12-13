@@ -1,0 +1,22 @@
+id: az700-q-0060
+exam: az-700
+lang: it
+scenario: Una regola gestita blocca una richiesta di ricerca legittima perché un parametro di query usa un formato
+  legacy documentato.
+question: Qual è l’approccio di ottimizzazione più sicuro?
+options:
+- id: a
+  text: Usare i log per identificare la regola e il campo esatti, quindi creare l’esclusione più circoscritta giustificata
+- id: b
+  text: Disabilitare il set di regole gestite e affidarsi solo agli NSG
+- id: c
+  text: Escludere l’intera stringa di query da tutte le regole gestite
+- id: d
+  text: Mantenere per sempre la modalità di rilevamento, così le richieste non vengono mai bloccate
+explanation:
+  correct: Usare i log WAF per confermare il falso positivo, quindi escludere in modo circoscritto solo il campo
+    necessario per la regola pertinente.
+  wrong:
+    b: Gli NSG filtrano i flussi di rete e non sostituiscono l’ispezione WAF a livello applicativo.
+    c: Un’esclusione ampia rimuove l’ispezione da dati di query non correlati.
+    d: La modalità di rilevamento osserva il traffico, ma non offre protezione tramite blocco.

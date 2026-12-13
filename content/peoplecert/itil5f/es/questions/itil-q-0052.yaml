@@ -1,0 +1,20 @@
+id: itil-q-0052
+exam: itil5f
+lang: es
+scenario: Un fallo de impresión recurrente se atribuye a un error del controlador. Se documenta la causa, se publica una solución provisional y la corrección permanente queda pendiente de la próxima versión del proveedor.
+question: ¿Cómo se denomina la causa documentada en este momento?
+options:
+- id: a
+  text: An incident
+- id: b
+  text: A known error
+- id: c
+  text: A disaster
+- id: d
+  text: A problem
+explanation:
+  correct: Cuando se investiga un problem y se documenta su causa junto con una solución provisional, el registro pasa a ser un known error hasta que se aplique la corrección permanente.
+  wrong:
+    a: Cada fallo de impresión es un incident. La causa subyacente documentada es el known error.
+    c: Disaster describe una interrupción extrema. El escenario presenta un fallo recurrente y acotado.
+    d: Problem es la investigación de los incidents. Known error es el estado posterior a registrar la causa raíz.

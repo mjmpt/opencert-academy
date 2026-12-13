@@ -1,0 +1,49 @@
+id: tfadv-q-0058
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-5a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is diagnosing a Terraform run that fails before it can read a cloud resource schema. The
+  Terraform CLI starts, but the required provider package is not installed in the working directory.
+question: Which component supplies the service-specific implementation Terraform needs?
+options:
+- id: a
+  text: Terraform Core, which embeds every cloud API implementation
+- id: b
+  text: The dependency lock file, which executes provider requests
+- id: c
+  text: The provider plugin, which Core starts to implement provider operations
+- id: d
+  text: The state backend, which downloads provider binaries during refresh
+answer:
+- c
+explanation:
+  correct: Terraform Core communicates with provider plugins, which implement integrations for specific services
+    and tools.
+  wrong:
+    a: Core coordinates Terraform behavior but does not embed every provider's service implementation.
+    b: The lock file records selected provider package versions and checksums; it does not execute operations.
+    d: A backend stores state and does not install or run provider plugins.
+sources:
+- url: https://developer.hashicorp.com/terraform/plugin
+  title: Plugin development
+  checked: '2026-12-13'
+  expect:
+  - Terraform Core
+- url: https://developer.hashicorp.com/terraform/language/providers
+  title: Providers
+  checked: '2026-12-13'
+  expect:
+  - Terraform relies on plugins called providers to interact with cloud providers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,26 @@
+id: awsscs-q-0066
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa tem contas de workload separadas e quer que sua equipe de segurança administre um serviço
+  de detecção integrado à organização a partir de uma conta dedicada. O serviço oferece suporte à administração
+  delegada.
+question: Qual conta a organização deve designar para administrar esse serviço?
+options:
+- id: a
+  text: A conta de gerenciamento, porque somente ela pode administrar serviços da organização.
+- id: b
+  text: Cada conta de workload, porque integrações com a organização não podem usar uma conta central.
+- id: c
+  text: Uma conta membro dedicada na OU de segurança, designada como administradora delegada.
+- id: d
+  text: A conta pagadora fora da organização, para evitar restrições de contas membro.
+explanation:
+  correct: Um serviço compatível pode usar uma administradora delegada em uma conta membro, mantendo a administração
+    rotineira do serviço separada da propriedade da organização.
+  wrong:
+    a: A conta de gerenciamento é proprietária da organização, mas a delegação existe para que um serviço compatível
+      possa ser administrado a partir de uma conta membro.
+    b: A delegação centraliza a administração do serviço. As contas de workload continuam sendo membros e não precisam
+      administrar individualmente a integração com a organização.
+    d: Uma conta fora da organização não pode atuar como sua administradora delegada, e a propriedade do pagamento
+      não é o critério relevante.

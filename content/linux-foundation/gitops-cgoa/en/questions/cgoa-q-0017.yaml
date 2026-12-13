@@ -1,0 +1,44 @@
+id: cgoa-q-0017
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retail team deploys a new checkout image from a reviewed Git commit. Error rates rise, and the prior
+  image is still available.
+question: Which response restores a prior desired release through the normal GitOps workflow?
+options:
+- id: a
+  text: Submit a reviewed source change selecting the approved prior image.
+- id: b
+  text: Edit the live Deployment image and leave the repository unchanged.
+- id: c
+  text: Suspend every reconciler in the production cluster.
+- id: d
+  text: Delete the failing pods so the scheduler recreates them.
+answer:
+- a
+explanation:
+  correct: A reviewed source change records the target version, allowing the controller to reconcile the managed
+    workload to it.
+  wrong:
+    b: A live-only edit leaves the declared state unchanged, so reconciliation may overwrite it.
+    c: Suspending all controllers does not select or apply a prior release and affects unrelated workloads.
+    d: Recreated pods use the same declared image and do not address the faulty release.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - Desired state is stored in a way that enforces immutability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

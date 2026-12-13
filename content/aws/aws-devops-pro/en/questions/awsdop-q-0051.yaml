@@ -1,0 +1,45 @@
+id: awsdop-q-0051
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A payment group uses CPU target tracking. New instances take several minutes to initialize, and the aggregate
+  CPU graph briefly drops as instances launch, causing another scale-out.
+question: Which scaling setting should the team adjust to exclude unready instances from aggregated metrics?
+options:
+- id: a
+  text: Health check grace period
+- id: b
+  text: Maximum group capacity
+- id: c
+  text: Cooldown on the load balancer
+- id: d
+  text: Instance warmup time
+answer:
+- d
+explanation:
+  correct: Instance warmup time gives new instances time to initialize and keeps them out of relevant aggregated
+    metrics while they warm up, avoiding premature additional scale-out.
+  wrong:
+    a: The health check grace period delays health-based replacement decisions; it does not exclude initializing
+      instances from scaling metrics.
+    b: Maximum capacity caps scale-out and does not affect how new instances contribute to aggregated metrics.
+    c: A load balancer cooldown is not the Auto Scaling warmup setting used for this behavior.
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - Until its specified warmup time has expired
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: ghf-q-0060
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A multi-language repository offers separate backend and documentation environments. Contributors should
+  choose the appropriate setup when creating a Codespace.
+question: How should the repository structure the configurations?
+options:
+- id: a
+  text: Put several devcontainer.json files at repository root and expect them to merge
+- id: b
+  text: Use personal dotfiles to select each shared runtime
+- id: c
+  text: Store configuration only in a pull request description
+- id: d
+  text: Place alternative configurations in separate subdirectories under `.devcontainer`
+answer:
+- d
+explanation:
+  correct: Alternative configurations can live in their own subdirectories under `.devcontainer`, allowing a user
+    to choose one.
+  wrong:
+    a: Multiple root configurations are not the documented selection structure and configurations do not merge.
+    b: Dotfiles are personal customization, not shared project environment choices.
+    c: A pull request description does not configure Codespaces.
+sources:
+- url: https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers
+  title: Introduction to dev containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - When multiple configurations are available, users can choose their preferred configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

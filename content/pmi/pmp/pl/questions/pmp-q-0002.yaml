@@ -1,0 +1,17 @@
+id: pmp-q-0002
+exam: pmp
+lang: pl
+scenario: "Sześć miesięcy po rozpoczęciu wdrożenia nowy dyrektor kliniki przejmuje dokument z wizją, ale nie wie, jak odnieść ją do sporu o układanie grafików. Od momentu rozpoczęcia projektu nikt nie przeglądał tego dokumentu."
+question: "Które działanie najlepiej pozwoli utrzymać aktualność wizji?"
+options:
+  - { id: a, text: "Poprosić sponsora, aby sam rozstrzygnął sprawę grafików" }
+  - { id: b, text: "Usunąć dokument z wizją, aby uniknąć nieporozumień" }
+  - { id: c, text: "Ponownie rozesłać wszystkim klinikom pierwotne slajdy z prezentacji inauguracyjnej" }
+  - { id: d, text: "Ponownie omówić wizję z kluczowymi interesariuszami, odnieść ją do bieżących decyzji, takich jak układanie grafików, i zaktualizować jej treść, jeśli sytuacja uległa zmianie" }
+explanation:
+  correct: "Wizję trzeba aktualizować. Ponowne omówienie jej z interesariuszami i powiązanie z bieżącymi decyzjami pozwala zachować jej użyteczność."
+  wrong:
+    a: "Samo przekazanie sprawy wyżej nie podtrzymuje wspólnej wizji."
+    b: "Usunięcie wizji pozbawia zespół narzędzia koordynacji zamiast zapewnić jego aktualność."
+    c: "Stare slajdy powielają nieaktualną treść i nie odnoszą jej do obecnego sporu."
+---

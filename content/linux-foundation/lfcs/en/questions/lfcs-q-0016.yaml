@@ -1,0 +1,45 @@
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-operations-deployment-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A test engineer starts a VM from an XML file using virsh create. It runs for the test but is absent from
+  the persistent guest inventory after the host restarts.
+question: Which explanation best fits this behavior?
+options:
+- id: a
+  text: The guest must have been started with virsh autostart, which removes its definition.
+- id: b
+  text: virsh create starts an XML-defined domain that can be transient and disappear after destruction or shutdown.
+- id: c
+  text: virsh create always converts an XML file into a persistent definition.
+- id: d
+  text: The host reboot deleted the guest's virtual disk because the domain was active.
+answer:
+- b
+explanation:
+  correct: The virsh reference describes create as starting a domain from XML and notes that created domains can
+    be transient, whose definitions do not persist after destruction.
+  wrong:
+    a: Autostart is a property of a persistent domain and does not remove its definition.
+    c: Defining a persistent domain is a separate operation; create does not always register one.
+    d: Runtime state does not itself delete a disk image. Definition and storage lifecycle must be managed separately.
+sources:
+- url: https://www.libvirt.org/manpages/virsh.html
+  title: virsh command reference (libvirt)
+  checked: '2026-12-13'
+  expect:
+  - virsh create domain.xml
+  - transient
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: lfcs-q-0016

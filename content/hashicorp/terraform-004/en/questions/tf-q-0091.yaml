@@ -1,0 +1,43 @@
+id: tf-q-0091
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-7a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The team must bring a console-created bucket under Terraform control without creating a replacement.
+question: What does the import operation establish?
+options:
+- id: a
+  text: A complete resource block inferred and committed to configuration
+- id: b
+  text: A binding between the existing remote object and a Terraform resource address
+- id: c
+  text: A provider data source that permanently prevents Terraform changes
+- id: d
+  text: A new bucket whose settings are copied from the old bucket
+answer:
+- b
+explanation:
+  correct: Import records the association in state. Configuration and a reviewed plan are still needed to manage
+    the object safely.
+  wrong:
+    a: Import does not automatically produce a complete configuration file.
+    c: A data source reads an object without managing it.
+    d: Import does not create a replacement object.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/import
+  title: Import resources overview
+  checked: '2026-12-12'
+  expect:
+  - Import resources overview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

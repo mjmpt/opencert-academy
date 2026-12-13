@@ -1,0 +1,26 @@
+id: itil-q-0042
+exam: itil5f
+lang: es
+scenario: Un equipo rediseña un formulario desde cero pese a que ya existe un proceso
+  funcional, porque el nuevo responsable prefiere herramientas nuevas. Los usuarios
+  pierden atajos que habían perfeccionado durante meses.
+question: ¿Qué principio guía se está incumpliendo?
+options:
+- id: a
+  text: Pensar y trabajar de forma holística
+- id: b
+  text: Mantenerlo simple y práctico
+- id: c
+  text: Empezar desde donde se está
+- id: d
+  text: Centrarse en el valor
+explanation:
+  correct: Empezar desde donde se está significa evaluar la realidad y las capacidades
+    actuales, y aprovecharlas en vez de descartarlas por buscar novedades.
+  wrong:
+    a: El pensamiento holístico es importante, pero el incumplimiento directo consiste
+      en ignorar los recursos actuales.
+    b: La simplicidad es pertinente, pero el error concreto es sustituir innecesariamente
+      una base que funciona.
+    d: Centrarse en el valor implica preguntarse qué resultado importa y a quién.
+      El escenario trata de descartar un punto de partida funcional.

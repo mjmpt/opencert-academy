@@ -1,0 +1,21 @@
+id: lfcs-q-0061
+exam: lfcs
+lang: de
+scenario: Ein Host verfügt über eine neu erstellte Swap-Datei unter /var/swap-work. Der Administrator möchte sie
+  sofort verwenden, ohne die Boot-Konfiguration zu ändern.
+question: Welcher Befehl aktiviert die Datei jetzt?
+options:
+- id: a
+  text: swapon /var/swap-work
+- id: b
+  text: mkswap /var/swap-work
+- id: c
+  text: systemctl daemon-reload
+- id: d
+  text: swapoff /var/swap-work
+explanation:
+  correct: swapon aktiviert die vorbereitete Datei für Paging und Swapping.
+  wrong:
+    b: mkswap initialisiert die Metadaten des Swap-Bereichs, aktiviert ihn aber nicht für die aktuelle Verwendung.
+    c: daemon-reload aktualisiert die systemd-Unit-Konfiguration und aktiviert keine Swap-Datei anhand ihres Pfads.
+    d: swapoff deaktiviert einen aktiven Swap-Bereich und bewirkt damit das Gegenteil der angeforderten Aktion.

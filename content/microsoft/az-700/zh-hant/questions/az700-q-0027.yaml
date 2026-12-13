@@ -1,0 +1,20 @@
+id: az700-q-0027
+exam: az-700
+lang: zh-hant
+scenario: 網路架構師正在比較 ExpressRoute Direct 與 Premium。需求是在支援的對等互連網站使用專用連接埠交接。
+question: 哪個選項符合此需求的描述？
+options:
+- id: a
+  text: Premium 電路層級
+- id: b
+  text: ExpressRoute Direct
+- id: c
+  text: FastPath
+- id: d
+  text: Global Reach
+explanation:
+  correct: ExpressRoute Direct 是專用連接埠交接模式。Premium 是可延伸地理連線範圍的電路層級。
+  wrong:
+    a: Premium 會變更連線範圍及相關功能，不會指定專用實體交接。
+    c: FastPath 是適用於符合條件之閘道流量路徑的功能。
+    d: Global Reach 會透過 ExpressRoute 電路連接客戶網站。

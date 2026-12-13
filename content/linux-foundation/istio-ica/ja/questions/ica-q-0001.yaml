@@ -1,0 +1,20 @@
+id: ica-q-0001
+exam: istio-ica
+lang: ja
+scenario: プラットフォームエンジニアがステージング API エンドポイントを確認し、新しいクラスター向けの標準的な Istio 初期設定を必要としています。
+question: アクティブな Kubernetes コンテキストを使用してデフォルトプロファイルをインストールするコマンドはどれですか？
+options:
+- id: a
+  text: istioctl install --set profile=demo
+- id: b
+  text: istioctl install
+- id: c
+  text: istioctl manifest generate
+- id: d
+  text: helm install istiod istio/istiod -n istio-system
+explanation:
+  correct: 直接インストールするコマンドは、現在の Kubernetes 設定内のクラスターにデフォルトプロファイルを適用します。
+  wrong:
+    a: これは demo プロファイルを明示的に選択します。このプロファイルは標準的な初期プロファイルではなく、評価用です。
+    c: マニフェストの生成ではリソースをオフラインでレンダリングします。クラスターへの直接インストールは行いません。
+    d: これは Helm のコントロールプレーンチャートをインストールしますが、その前に必要な base チャートの手順を省略しており、istioctl のデフォルトプロファイルコマンドでもありません。

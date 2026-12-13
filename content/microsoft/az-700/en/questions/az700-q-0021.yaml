@@ -1,0 +1,42 @@
+id: az700-q-0021
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A new regional hub needs a zone-redundant VPN gateway. Capacity planning calls for about 4 Gbps of aggregate VPN throughput across its connections. The team is comparing current Azure VPN Gateway SKUs for a new deployment.
+question: Which SKU is the best fit to evaluate first against the workload and regional availability?
+options:
+- id: a
+  text: VpnGw1AZ, because zone redundancy removes the throughput limit
+- id: b
+  text: VpnGw2AZ, because its 1.25 Gbps benchmark is close enough for a 4 Gbps target
+- id: c
+  text: Basic, because it scales throughput automatically as tunnels are added
+- id: d
+  text: VpnGw4AZ, because its published aggregate throughput benchmark is 5 Gbps
+answer:
+- d
+explanation:
+  correct: VpnGw4AZ is the listed zone-redundant option with a 5 Gbps aggregate throughput benchmark, so it is the appropriate candidate to validate for a 4 Gbps requirement. Benchmarks are not guarantees, and the team should test its actual traffic profile.
+  wrong:
+    a: VpnGw1AZ has a 650 Mbps aggregate benchmark; zone redundancy does not remove SKU capacity limits.
+    b: VpnGw2AZ has a 1.25 Gbps aggregate benchmark, which is below the stated target.
+    c: Basic is not an automatically scaling SKU and does not meet the stated capacity requirement.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus
+  title: About gateway SKUs (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - based on the types of workloads, throughput, features, and SLAs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

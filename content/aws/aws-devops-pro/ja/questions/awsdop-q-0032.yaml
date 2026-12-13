@@ -1,0 +1,20 @@
+id: awsdop-q-0032
+exam: aws-devops-pro
+lang: ja
+scenario: セキュリティエンジニアが CloudFormation アクションを許可する SCP をアタッチしましたが、デプロイロールにはそれらのアクションを許可する IAM ポリシーがありません。
+question: エンジニアはどうなると予想すべきですか？
+options:
+- id: a
+  text: SCP によってロールに CloudFormation へのアクセスが許可される
+- id: b
+  text: SCP はアクセスを許可しないため、ロールには引き続き権限がない
+- id: c
+  text: SCP は管理アカウントにのみ適用される
+- id: d
+  text: ロールにアカウント内の管理者権限が付与される
+explanation:
+  correct: SCP は最大権限を制限しますが、権限を付与するものではありません。ロールには、適用される IAM 権限ポリシーが引き続き必要です。
+  wrong:
+    a: SCP の Allow は、アイデンティティへの権限付与ではありません。
+    c: SCP はメンバーアカウントに影響しますが、管理アカウントのプリンシパルには影響しません。
+    d: SCP は管理者権限を付与しません。ロールには明示的な権限付与が必要です。

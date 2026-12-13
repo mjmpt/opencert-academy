@@ -1,0 +1,22 @@
+id: dbde-q-0034
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um evento de telemetria contém três leituras de sensores em um array. A tabela de destino exige uma linha
+  por leitura.
+question: O que a transformação deve usar?
+options:
+- id: a
+  text: '`distinct` no DataFrame de eventos.'
+- id: b
+  text: '`explode` no array de leituras, mantendo o identificador do evento.'
+- id: c
+  text: Um filtro no carimbo de data e hora do evento.
+- id: d
+  text: Uma conversão do array para uma string.
+explanation:
+  correct: A expansão do array emite linhas para seus elementos. Manter o identificador do evento preserva a linhagem.
+    Distinct, a filtragem e a conversão para string não criam as linhas necessárias no nível da leitura.
+  wrong:
+    a: Esta opção não atende ao requisito de transformação informado. `distinct` no DataFrame de eventos.
+    c: Esta opção não atende ao requisito de transformação informado. Um filtro no carimbo de data e hora do evento.
+    d: Esta opção não atende ao requisito de transformação informado. Uma conversão do array para uma string.

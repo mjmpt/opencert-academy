@@ -1,0 +1,22 @@
+id: ghf-q-0098
+exam: github-foundations
+lang: pt-br
+scenario: Um engenheiro de plataforma quer acompanhar repositórios e discussões públicos de uma organização upstream.
+question: O que o engenheiro deve fazer, se a conta tiver acesso ao recurso?
+options:
+- id: a
+  text: Marque a conta da organização com uma estrela para receber todos os eventos de lançamento privados dela.
+- id: b
+  text: Siga a organização e consulte as atividades no painel pessoal.
+- id: c
+  text: Crie um issue da equipe que altere as configurações de notificação da organização.
+- id: d
+  text: Faça um fork do perfil da organização para espelhar os anúncios dela.
+explanation:
+  correct: Seguir uma organização permite ver as atividades públicas dela no seu painel pessoal, sujeito à disponibilidade
+    do recurso.
+  wrong:
+    a: Marcar com uma estrela não inscreve você em todos os eventos da organização, e isso não permite ver atividades
+      privadas sem acesso.
+    c: Um issue da equipe não configura notificações das atividades da organização.
+    d: Não é possível fazer fork de um perfil de organização para espelhar anúncios.

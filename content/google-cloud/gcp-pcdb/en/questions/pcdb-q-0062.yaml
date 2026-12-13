@@ -1,0 +1,47 @@
+id: pcdb-q-0062
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A migration team changes from Oracle to Cloud SQL for PostgreSQL. Automated schema conversion reports
+  unsupported package constructs, while the initial sample data loads successfully.
+question: What should the team do before approving the production migration?
+options:
+- id: a
+  text: Treat the successful data load as proof that package behavior is equivalent.
+- id: b
+  text: Review conversion output, assign remediation for unsupported behavior, and test application workflows.
+- id: c
+  text: Remove the unsupported constructs and let the application discover the change.
+- id: d
+  text: Repeat the same conversion until all objects appear without warnings.
+answer:
+- b
+explanation:
+  correct: Cross-engine conversion needs review and remediation. Application and data tests establish whether converted
+    behavior meets business requirements.
+  wrong:
+    a: A successful load establishes data movement, not equivalence of stored program behavior.
+    c: Removing used objects can break business rules. Their owners must select and validate a replacement or approve
+      retirement.
+    d: Repeating conversion does not resolve unsupported semantics unless the source, rules, or explicit directives
+      change.
+sources:
+- url: https://docs.cloud.google.com/database-migration/docs/overview
+  title: Database Migration Service overview
+  checked: '2026-12-13'
+  expect:
+  - Heterogeneous migrations
+  - interactive SQL editor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

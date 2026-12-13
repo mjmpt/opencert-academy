@@ -1,0 +1,26 @@
+id: az700-q-0059
+exam: az-700
+lang: it
+scenario: Un’applicazione pubblica usa Front Door a livello globale e un’origine regionale
+  Application Gateway. L’origine dispone anche di un listener pubblico diretto.
+question: Quale modifica riduce meglio il rischio di aggirare il WAF?
+options:
+- id: a
+  text: Usare solo il WAF di Front Door e lasciare pubblica l’origine
+- id: b
+  text: Applicare il criterio WAF richiesto al gateway e limitare l’accesso diretto
+    non previsto all’origine
+- id: c
+  text: Impostare definitivamente entrambi i criteri WAF sulla modalità di rilevamento
+- id: d
+  text: Aggiungere una regola NAT al criterio WAF
+explanation:
+  correct: Proteggere il punto di applicazione sul gateway, dove richiesto, e impedire
+    ai client di aggirare il percorso previsto accedendo direttamente all’origine.
+  wrong:
+    a: L’origine esposta consente un percorso che potrebbe non attraversare il punto
+      di applicazione WAF previsto.
+    c: Un criterio del gateway protegge il proprio percorso del traffico; limitare
+      le route che consentono di aggirarlo fa parte dell’architettura.
+    d: La modalità di rilevamento non blocca il traffico corrispondente e non è una
+      misura duratura contro l’aggiramento.

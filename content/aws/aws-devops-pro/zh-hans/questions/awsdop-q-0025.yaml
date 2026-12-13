@@ -1,0 +1,20 @@
+id: awsdop-q-0025
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某平台团队希望提供一套经批准的 S3 日志记录基线，供多个应用程序堆栈使用，并具有类型化接口和独立版本控制。
+question: 哪项 CloudFormation 功能最适合这种可复用资源模式？
+options:
+- id: a
+  text: Systems Manager 维护时段
+- id: b
+  text: 针对每个账户的 StackSet 操作
+- id: c
+  text: 附加到工作负载 OU 的服务控制策略
+- id: d
+  text: 具有已定义输入的 CloudFormation 模块
+explanation:
+  correct: CloudFormation 模块通过接口封装可复用的资源配置，以供模板使用。它可以进行版本控制，并公开经过明确设计的输入。
+  wrong:
+    a: 维护时段用于安排 Systems Manager 任务，而不是对可复用的 CloudFormation 模式建模。
+    b: StackSet 用于跨账户和区域分发堆栈，而不是为调用方模板定义具有类型的组件。
+    c: SCP 用于限制最大权限，不会封装基础设施资源。

@@ -1,0 +1,20 @@
+id: awsdop-q-0103
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某条 Config 规则报告称，多个 Secrets Manager 密钥缺少所需的轮换配置。运营负责人以为该规则会自动轮换这些密钥。
+question: 团队应配置什么，以同时满足检测和轮换需求？
+options:
+- id: a
+  text: 将 Config 规则用作轮换引擎，并让密钥所有者退出流程。
+- id: b
+  text: 为受支持的密钥类型配置 Secrets Manager 轮换，并保留 Config 评估以检测合规性。
+- id: c
+  text: 用 IAM 用户替代 Secrets Manager，并由 AWS Config 轮换其密钥。
+- id: d
+  text: 为每个密钥值附加 S3 Object Lock 法律保留，直到计划的下次更新。
+explanation:
+  correct: Secrets Manager 会轮换受支持的密钥类型，而 Config 会继续检测轮换配置是否符合策略要求。
+  wrong:
+    a: Config 规则会评估合规性；它不会执行密钥轮换。
+    c: 用 IAM 用户密钥替代托管密钥无法满足轮换要求，而且 Config 不会轮换这些密钥。
+    d: S3 Object Lock 法律保留不适用于密钥轮换或 Secrets Manager 值。

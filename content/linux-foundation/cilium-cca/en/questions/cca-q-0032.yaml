@@ -1,0 +1,46 @@
+id: cca-q-0032
+exam: cilium-cca
+objective_ids:
+- cilium-cca-service-mesh-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a Gateway API rollout, kubectl accepts the Gateway object, but the Gateway has no assigned address
+  and is not programmed. The cluster normally depends on a LoadBalancer Service implementation for external addresses.
+question: Which investigation best separates the likely controller and exposure dependencies?
+options:
+- id: a
+  text: Check only whether the application Deployment has ready replicas.
+- id: b
+  text: Convert the Gateway to an IngressClass object and reuse the same manifest.
+- id: c
+  text: Add a hostname to every backend Service and wait for DNS propagation.
+- id: d
+  text: Confirm Cilium Gateway support and prerequisites, then inspect the Gateway Service and address allocation.
+answer:
+- d
+explanation:
+  correct: Cilium must be configured to process Gateway API and meet its documented prerequisites. The default Gateway
+    exposure uses a LoadBalancer Service, whose address depends on the environment.
+  wrong:
+    a: Backend readiness matters after routing is programmed, but it does not explain an unprogrammed Gateway with
+      no address.
+    b: Gateway and Ingress use distinct API resources and fields, so one manifest cannot be changed by renaming
+      its kind.
+    c: Backend hostnames and DNS propagation do not configure the Gateway controller or allocate its Service address.
+sources:
+- url: https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/
+  title: Gateway API Support (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - By default, the Cilium Gateway API controller creates a service of LoadBalancer type
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

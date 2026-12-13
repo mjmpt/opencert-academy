@@ -1,0 +1,45 @@
+id: jsec-q-0032
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A branch SRX is missing from the ATP Cloud management interface, although other company firewalls send
+  files successfully.
+question: What capability does Juniper say the unlisted firewall lacks?
+options:
+- id: a
+  text: The ability to receive any Junos configuration commit
+- id: b
+  text: The ability to create an administrator account
+- id: c
+  text: The ability to send files to ATP Cloud and receive results
+- id: d
+  text: The ability to receive ordinary routing updates
+answer:
+- c
+explanation:
+  correct: Juniper's configuration overview says only listed SRX firewalls can send files to the cloud and receive
+    results.
+  wrong:
+    a: The ATP Cloud enrollment statement is about cloud inspection communication, not Junos commits.
+    b: Administrator account management is separate from the firewall enrollment requirement.
+    d: Routing updates are not described as an ATP Cloud enrollment function.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/topics/concept/atp-cloud-config-overview.html
+  title: Juniper ATP Cloud Configuration Overview (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - Only those listed in the management interface
+  - send files to the cloud for inspection and receive results
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

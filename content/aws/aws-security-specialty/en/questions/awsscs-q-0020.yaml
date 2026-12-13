@@ -1,0 +1,45 @@
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+type: single
+origin: ai-draft
+lang: en
+id: awsscs-q-0020
+difficulty_target: easy
+scenario: A tabletop reveals an outdated on-call contact and missing archive access for a newly provisioned account.
+question: What should the exercise lead do?
+options:
+- id: a
+  text: Record both as accepted risks because no production incident occurred.
+- id: b
+  text: Expand the central role to administrator in every account to avoid future access gaps.
+- id: c
+  text: Assign owners and due dates, correct the contact and account access configuration, then retest the response
+    path.
+- id: d
+  text: Rewrite the incident severity scale so the missed page no longer counts as a failure.
+answer:
+- c
+explanation:
+  correct: Post-incident activity and exercises should drive owned improvements. A retest confirms that the correction
+    works.
+  wrong:
+    a: An exercise is meant to expose readiness gaps before a real incident. Leaving them unresolved preserves known
+      failures.
+    b: Broad administrator access is not proportionate to stale contact data and a specific archive permission gap.
+    d: Changing severity definitions does not fix routing or evidence access and would hide the defect.
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/aspects-of-aws-incident-response.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - Post-incident activity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

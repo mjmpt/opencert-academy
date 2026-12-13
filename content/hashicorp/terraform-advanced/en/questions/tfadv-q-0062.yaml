@@ -1,0 +1,48 @@
+id: tfadv-q-0062
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-5b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A root module has a default AWS provider for `us-east-1` and an alias named `recovery` for `us-west-2`.
+  One recovery bucket must use the second configuration, while existing resources remain in the primary region.
+question: How should the recovery bucket select its provider configuration?
+options:
+- id: a
+  text: Add `version = "recovery"` to the bucket resource
+- id: b
+  text: Change the default provider region and rely on source file order
+- id: c
+  text: Rename its resource type to `recovery_aws_s3_bucket`
+- id: d
+  text: Set `provider = aws.recovery` on the bucket resource
+answer:
+- d
+explanation:
+  correct: The provider meta-argument selects the aliased provider configuration for that resource.
+  wrong:
+    a: A resource version argument does not select a provider configuration.
+    b: File order does not route resources, and changing the default region would affect resources using that default.
+    c: Resource type names come from provider schemas and are not changed to select an alias.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/providers/configuration
+  title: Provider Configuration
+  checked: '2026-12-13'
+  expect:
+  - alias
+- url: https://developer.hashicorp.com/terraform/language/providers
+  title: Providers
+  checked: '2026-12-13'
+  expect:
+  - some providers require configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

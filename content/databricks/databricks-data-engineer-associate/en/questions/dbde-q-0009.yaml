@@ -1,0 +1,43 @@
+id: dbde-q-0009
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An Auto Loader stream processes each source file once. A partner later reissues the same logical delivery
+  events under a different filename.
+question: What should the data engineer conclude?
+options:
+- id: a
+  text: File-level tracking does not guarantee deduplication of repeated business events across different files.
+- id: b
+  text: The checkpoint should be deleted so the stream can infer which events are duplicates.
+- id: c
+  text: Auto Loader will compare every row with all prior table rows and remove duplicates automatically.
+- id: d
+  text: Changing to COPY INTO will deduplicate records by their business keys automatically.
+answer:
+- a
+explanation:
+  correct: Incremental file ingestion tracks files; business-event deduplication requires explicit downstream logic.
+  wrong:
+    b: Deleting checkpoint state can cause reprocessing and does not define business-key uniqueness.
+    c: File ingestion does not automatically compare every row with all historical table contents.
+    d: COPY INTO tracks loaded files and does not automatically deduplicate logical records across files.
+sources:
+- url: https://docs.databricks.com/en/ingestion/cloud-object-storage/auto-loader/index.html
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - Auto Loader
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

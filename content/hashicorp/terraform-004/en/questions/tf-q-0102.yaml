@@ -1,0 +1,44 @@
+id: tf-q-0102
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-8a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The CLI reports that it queued a remote run, but the service later marks the run failed during policy
+  evaluation.
+question: What should the engineer conclude?
+options:
+- id: a
+  text: The local state file must be manually edited to mark the run complete.
+- id: b
+  text: The infrastructure was applied because the CLI command returned a run identifier.
+- id: c
+  text: A queued or submitted run is not proof of successful apply; inspect the final run status and policy result.
+- id: d
+  text: Remote workspaces skip plan review and all policy checks.
+answer:
+- c
+explanation:
+  correct: Submitting a run starts the workflow; final status and policy checks determine whether it completed and
+    applied.
+  wrong:
+    a: Manual state editing cannot repair a failed run.
+    b: A run identifier only indicates a run was submitted.
+    d: HCP Terraform runs can include policy checks and review.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/manage
+  title: Manage and view runs in HCP Terraform
+  checked: '2026-12-12'
+  expect:
+  - Manage and view runs in HCP Terraform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

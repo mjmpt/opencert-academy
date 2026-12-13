@@ -1,0 +1,44 @@
+id: ghf-q-0037
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A support team confirms that a command-line tool ignores a flag after an upgrade. No code change has been
+  proposed yet, and the team needs a durable place to record reproduction steps and track investigation.
+question: Which GitHub feature should the team use first?
+options:
+- id: a
+  text: An issue with the version and reproduction details.
+- id: b
+  text: A pull request with an empty branch diff.
+- id: c
+  text: A discussion poll about unrelated release preferences.
+- id: d
+  text: A repository star from the support engineer.
+answer:
+- a
+explanation:
+  correct: An issue tracks a bug report or task before a code change exists and can retain reproduction details
+    and status.
+  wrong:
+    b: A pull request proposes a change for review. There is no proposed diff to review yet.
+    c: A poll can gather opinions, but it does not serve as the focused defect record needed here.
+    d: A star bookmarks or signals interest in a repository and does not create a work item.
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues
+  title: About issues (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Issues can track bug reports, new features and ideas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

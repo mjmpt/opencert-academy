@@ -1,0 +1,44 @@
+id: dbde-q-0047
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-xform-7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A billing Gold table must not publish a negative daily invoice total. Any such value indicates a broken
+  upstream calculation that requires investigation before release.
+question: Which expectation action should enforce this publication boundary?
+options:
+- id: a
+  text: Retain the row and record a warning metric
+- id: b
+  text: Fail the flow when the condition is violated
+- id: c
+  text: Drop the row and continue publishing the remaining table
+- id: d
+  text: Disable the expectation after the first successful run
+answer:
+- b
+explanation:
+  correct: A fail policy stops the affected flow when a critical invariant is violated, preventing the unsafe result
+    from proceeding as a successful publication.
+  wrong:
+    a: Retaining and measuring the row does not enforce the required stop condition.
+    c: Dropping conceals a critical aggregate defect while allowing publication to continue.
+    d: Disabling the check removes the protection and is not an enforcement response.
+sources:
+- url: https://docs.databricks.com/aws/en/ldp/best-practices
+  title: Best practices for Lakeflow pipelines
+  checked: '2026-12-13'
+  expect:
+  - expectations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam guide effective May 4, 2026

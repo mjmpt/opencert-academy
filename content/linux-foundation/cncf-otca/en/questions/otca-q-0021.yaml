@@ -1,0 +1,44 @@
+id: otca-q-0021
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service team wants database instrumentation to create spans while allowing the application owner to
+  choose the SDK pipeline and export destination.
+question: Which design best preserves that separation of responsibilities?
+options:
+- id: a
+  text: The backend selects a provider after receiving spans from an unconfigured process.
+- id: b
+  text: The database library creates an exporter for each query and sends spans directly to storage.
+- id: c
+  text: The database library calls the OpenTelemetry API, and the application configures the SDK provider.
+- id: d
+  text: The application removes API instrumentation and configures only resource attributes.
+answer:
+- c
+explanation:
+  correct: Instrumentation code can use API instruments while the application composes the SDK provider and export
+    pipeline.
+  wrong:
+    a: Export configuration is part of the process pipeline, not something a backend installs retroactively.
+    b: A library-owned exporter couples instrumentation to a destination and creates per-query work.
+    d: Resource attributes identify the emitting entity but do not create spans or replace instrumentation.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/trace/api/
+  title: Tracing API (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - TracerProvider
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

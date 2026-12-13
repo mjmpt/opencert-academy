@@ -1,0 +1,20 @@
+id: cks-q-0043
+exam: cks
+lang: ja
+scenario: 監査で、コピーされた etcd スナップショットに認証情報の値が含まれていることが判明した後、クラスター管理者が API サーバーの設定を確認します。
+question: 新しい Secret の書き込みで暗号化プロバイダーが使用されていることを直接確認できるチェックはどれですか？
+options:
+- id: a
+  text: Secret オブジェクトに owner reference があることを確認する。
+- id: b
+  text: Secret の data フィールドに base64 テキストが含まれていることを確認する。
+- id: c
+  text: 各 Pod が Secret をボリュームとしてマウントしていることを確認する。
+- id: d
+  text: secrets に対して設定されたプロバイダーのうち、最初のプロバイダーが identity ではないことを確認する。
+explanation:
+  correct: Kubernetes は新しい書き込みに対して、該当する順序付きリストの最初のプロバイダーを使用します。identity はデータを暗号化しません。
+  wrong:
+    a: Owner reference はオブジェクト間の関係とガベージコレクションに影響しますが、暗号化には影響しません。
+    b: Base64 は元に戻せるエンコード方式であり、機密性を提供しません。
+    c: マウントはワークロードへの受け渡しを制御するもので、etcd のストレージ暗号化は制御しません。

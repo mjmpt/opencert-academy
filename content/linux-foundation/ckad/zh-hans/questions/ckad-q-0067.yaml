@@ -1,0 +1,20 @@
+id: ckad-q-0067
+exam: ckad
+lang: zh-hans
+scenario: 某 Service 只应允许集群内的 Pod 访问。
+question: 通常适合使用哪种类型？
+options:
+- id: a
+  text: ClusterIP，因为它默认提供内部 Service 端点。
+- id: b
+  text: LoadBalancer，因为每个 Service 都需要一个云地址。
+- id: c
+  text: ExternalName，因为它会在集群内创建虚拟 IP。
+- id: d
+  text: NodePort，因为它会为每个后端 Pod 保留一个地址。
+explanation:
+  correct: ClusterIP 是默认的内部 Service 类型。NodePort 和 LoadBalancer 会通过集群网络路径以外的方式提供访问；ExternalName 提供 DNS 别名。
+  wrong:
+    b: "LoadBalancer 用于在受支持的环境中通过外部负载均衡器暴露 Service；集群内访问不需要它。"
+    c: "ExternalName 创建指向外部名称的 DNS 别名，不会在集群内分配虚拟 IP。"
+    d: "NodePort 会在集群节点上暴露端口，不会为每个后端 Pod 保留地址。"

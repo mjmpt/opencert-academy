@@ -1,0 +1,20 @@
+id: az700-q-0014
+exam: az-700
+lang: zh-hant
+scenario: 服務負責人回報 Azure VM 與合作夥伴端點之間偶爾會發生封包遺失。單次測試成功，但營運團隊需要持續取得測量資料。
+question: 哪項功能最適合用來持續監視此連線？
+options:
+- id: a
+  text: 監視 Secure Score，因為它會記錄網路封包遺失。
+- id: b
+  text: 使用目前的來源和目的地組合執行一次 IP flow verify。
+- id: c
+  text: 每次回報故障後檢閱匯出的路由表。
+- id: d
+  text: 在 VM 與合作夥伴端點之間設定 Connection Monitor。
+explanation:
+  correct: Connection Monitor 可持續監視端點，並測量封包遺失和延遲等指標，適合用於調查間歇性問題。
+  wrong:
+    a: Secure Score 描述安全性態勢，而非執行階段的連線效能。
+    b: IP flow verify 會在特定時間點評估特定 NSG 判定，不提供持續的效能監視。
+    c: 匯出路由有助於調查路由問題，但不會持續測量可連線性或封包遺失。

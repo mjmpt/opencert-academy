@@ -1,0 +1,47 @@
+id: vault-q-0102
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8a
+type: single
+difficulty_target: hard
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/ha
+  title: High Availability | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+    - The successful server node then becomes the active node; all other nodes become standby nodes.
+origin: ai-draft
+lang: en
+scenario: A team has three Vault nodes but all depend on the same storage and network
+  failure domain.
+question: What is the best conclusion from this design review?
+options:
+- id: a
+  text: Three nodes guarantee recovery from any regional outage.
+- id: b
+  text: Node count alone proves backups are recoverable.
+- id: c
+  text: A hosted service removes the need to test application readiness.
+- id: d
+  text: HA must be assessed with storage coordination, connectivity, and failure domains;
+    it is not a substitute for disaster recovery.
+answer:
+- d
+explanation:
+  correct: HA design includes how nodes coordinate and access storage; recovery and
+    failure-domain analysis remain separate.
+  wrong:
+    a: Three nodes do not guarantee recovery from a regional event that affects their
+      shared failure domain.
+    b: Node count does not demonstrate that a backup can be restored.
+    c: A hosted service does not remove customer responsibility to validate application
+      readiness.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsdeng-q-0076
+exam: aws-data-engineer
+lang: ko
+scenario: 분석 프로젝트는 공유 레이크 테이블을 쿼리해야 하지만 직접 식별자 열은 볼 수 없어야 합니다. 쿼리 서비스 역할에는 이미 쿼리 실행 권한이 있습니다.
+question: 엔지니어는 테이블에 어떤 데이터 거버넌스 제어를 구성해야 합니까?
+options:
+- id: a
+  text: 식별자 열에 대한 Glue 크롤러 분류자
+- id: b
+  text: 테이블에 대한 CloudTrail 데이터 이벤트 선택기
+- id: c
+  text: 식별자 패턴에 대한 Macie 허용 목록
+- id: d
+  text: 식별자 열을 제외하는 Lake Formation 열 수준 권한 부여
+explanation:
+  correct: Lake Formation은 세분화된 권한을 지원하며, 관리 대상 데이터에 대한 열 수준 액세스 제어도 포함합니다.
+  wrong:
+    a: 크롤러 분류자는 데이터 구조를 추론하는 데 도움을 주며 열 권한을 적용하지 않습니다.
+    b: CloudTrail 선택기는 기록할 활동을 결정할 뿐, 역할이 쿼리할 수 있는 테이블 열을 결정하지 않습니다.
+    c: Macie 허용 목록은 검색 일치 방식을 변경하며 쿼리 액세스를 허용하거나 거부하지 않습니다.

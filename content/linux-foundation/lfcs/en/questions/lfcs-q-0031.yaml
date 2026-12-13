@@ -1,0 +1,47 @@
+id: lfcs-q-0031
+exam: lfcs
+objective_ids:
+- lfcs-networking-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Debian application host briefly loses its default route during a maintenance event. The administrator
+  wants to capture the kernel route transition with a timestamp before it disappears.
+question: Which command is suited to monitor route events with compact timestamps?
+options:
+- id: a
+  text: ip -ts monitor route
+- id: b
+  text: ip route flush cache
+- id: c
+  text: ip neigh show nud reachable
+- id: d
+  text: ip address replace default via 192.0.2.1
+answer:
+- a
+explanation:
+  correct: '`ip monitor route` listens for route changes, and `-ts` adds a compact timestamp to events. This records
+    changes as they occur without modifying the route table.'
+  wrong:
+    b: This is not a route event subscription, and the command changes kernel routing cache state rather than recording
+      a transition.
+    c: This displays neighbor entries in one state. It does not monitor route updates or attach event timestamps.
+    d: '`ip address` manages interface addresses. The proposed default-route syntax also belongs to route management
+      and would change state rather than observe it.'
+sources:
+- url: https://man7.org/linux/man-pages/man8/ip-monitor.8.html
+  title: ip-monitor(8), iproute2
+  checked: '2026-12-13'
+  expect:
+  - Prints short timestamp before the event message on the same line
+  - The ip utility can monitor the state of devices, addresses and routes continuously.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

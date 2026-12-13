@@ -1,0 +1,23 @@
+id: az700-q-0001
+exam: az-700
+lang: de
+scenario: Ein Unternehmen verbindet ein neues Azure-VNet über VPN mit einem vorhandenen Rechenzentrum. Laut IPAM
+  verwendet das Rechenzentrum 10.0.0.0/8, und für das VNet ist der Bereich 10.42.0.0/16 vorgesehen.
+question: Was sollte der Netzwerkingenieur vor der Bereitstellung des VNet tun?
+options:
+- id: a
+  text: Den Bereich beibehalten, da der VPN-Datenverkehr verschlüsselt ist
+- id: b
+  text: Für jede Workload separate Subnetze im selben Bereich erstellen
+- id: c
+  text: Nach Prüfung der verbundenen Netzwerke einen nicht überlappenden Bereich auswählen
+- id: d
+  text: Für den VNet-Adressraum ein Public IP Prefix verwenden
+explanation:
+  correct: Ein verbundenes VNet und ein Rechenzentrum benötigen nicht überlappende Adressräume, damit das Routing
+    eindeutig ist. Verschlüsselung behebt keine Überschneidung von IP-Adressbereichen.
+  wrong:
+    a: VPN-Verschlüsselung schützt den Datenverkehr, sorgt aber nicht dafür, dass sich überlappende private Präfixe
+      eindeutig routen lassen.
+    b: Subnetzgrenzen innerhalb des VNet beseitigen nicht die Überschneidung mit dem Rechenzentrum.
+    d: Ein Public IP Prefix reserviert öffentliche Adressen. Es legt nicht den privaten Adressraum eines VNet fest.

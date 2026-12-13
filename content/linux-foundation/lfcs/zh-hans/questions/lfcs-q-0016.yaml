@@ -1,0 +1,20 @@
+id: lfcs-q-0016
+exam: lfcs
+lang: zh-hans
+scenario: 测试工程师使用 virsh create 从 XML 文件启动一个 VM。它在测试期间运行，但主机重启后，来宾机不再出现在持久化来宾清单中。
+question: 哪种解释最符合这种行为？
+options:
+- id: a
+  text: 来宾机一定是使用 virsh autostart 启动的，该命令会移除其定义。
+- id: b
+  text: virsh create 从 XML 定义启动一个域，该域可以是临时的，并会在销毁或关机后消失。
+- id: c
+  text: virsh create 总是将 XML 文件转换为持久化定义。
+- id: d
+  text: 主机重启时删除了来宾机的虚拟磁盘，因为当时该域处于活动状态。
+explanation:
+  correct: virsh 参考文档将 create 描述为从 XML 启动域，并指出创建的域可以是临时域，其定义在销毁后不会保留。
+  wrong:
+    a: 自动启动是持久化域的一个属性，不会移除其定义。
+    c: 定义持久化域是单独的操作；create 不会总是注册域。
+    d: 运行时状态本身不会删除磁盘映像。必须分别管理定义和存储的生命周期。

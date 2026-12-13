@@ -1,0 +1,44 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0065
+objective_ids:
+- ghf-5.1
+difficulty_target: medium
+scenario: A delivery team wants its daily stand-up to show how many items are in Backlog, Ready, In progress, and
+  Review. Members should discuss bottlenecks by stage.
+question: Which view should the project lead configure?
+options:
+- id: a
+  text: A table sorted alphabetically by title
+- id: b
+  text: A roadmap grouped by target date
+- id: c
+  text: A board grouped by the Status field
+- id: d
+  text: A chart filtered to closed pull requests
+answer:
+- c
+explanation:
+  correct: A board arranges items in columns and grouping by Status makes workflow stages and accumulations visible.
+  wrong:
+    a: Sorting titles in a table does not organize the work into workflow stages.
+    b: A roadmap groups planning around dates rather than current flow through stages.
+    d: A closed-pull-request chart omits active work and does not show the requested stage distribution.
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project
+  title: Customizing views in your project
+  checked: '2026-12-13'
+  expect:
+  - kanban board
+  - customizing the board layout

@@ -1,0 +1,31 @@
+id: az700-q-0030
+exam: az-700
+lang: es
+scenario: Una empresa planea conectar 85 sucursales y una puerta de enlace VPN para
+  usuarios remotos en su concentrador. El equipo ha estimado el tráfico promedio,
+  pero no el pico durante una conmutación por error regional.
+question: ¿Qué debe hacer antes de elegir las unidades de escala de la puerta de enlace?
+options:
+- id: a
+  text: Seleccionar la escala mínima y supervisar después de migrar todas las sucursales
+- id: b
+  text: Basarse únicamente en el número de sucursales porque las unidades de escala
+    representan cantidades de sucursales
+- id: c
+  text: Dimensionar cada puerta de enlace según el rendimiento, los túneles y la demanda
+    de conmutación por error específicos del servicio
+- id: d
+  text: Elegir la misma cantidad de unidades de escala para cada tipo de puerta de
+    enlace
+explanation:
+  correct: El dimensionamiento de la puerta de enlace debe tener en cuenta el rendimiento,
+    la concurrencia, la cantidad de túneles y la carga de conmutación por error. Las
+    recomendaciones de dimensionamiento son específicas para cada tipo de puerta de
+    enlace.
+  wrong:
+    a: Migrar todas las sucursales antes de validar la capacidad máxima crea un riesgo
+      evitable en producción.
+    b: El número de sucursales por sí solo no refleja el rendimiento, la concurrencia
+      de usuarios ni la demanda ante fallos.
+    d: Las unidades de escala no son una medida universal compartida por los distintos
+      tipos de puerta de enlace.

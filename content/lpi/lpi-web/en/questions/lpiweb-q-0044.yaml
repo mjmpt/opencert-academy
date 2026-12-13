@@ -1,0 +1,43 @@
+id: lpiweb-q-0044
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A web agency keeps service records in JavaScript. Each record has a host name, a readiness flag, and a
+  port, and operators need to process the records in their displayed order.
+question: Which data structure best keeps the ordered records and their related fields together?
+options:
+- id: a
+  text: A string containing all fields separated by commas.
+- id: b
+  text: An array of objects with named fields for each record.
+- id: c
+  text: Three separate arrays that share the same indexes.
+- id: d
+  text: A Boolean value for each host and no other fields.
+answer:
+- b
+explanation:
+  correct: An array preserves record order, and each object groups a record's named properties.
+  wrong:
+    a: A delimited string requires parsing and does not directly model fields.
+    c: Parallel arrays can become misaligned when an item is inserted or removed.
+    d: A Boolean can represent one state but cannot represent the complete record.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types
+  title: Grammar and types (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - An array literal is a list of zero or more expressions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

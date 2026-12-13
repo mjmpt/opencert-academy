@@ -1,0 +1,46 @@
+id: ghf-q-0026
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team intends to contribute a fix to an existing public project and open a pull request against its original
+  repository.
+question: Which starting point preserves that collaboration relationship?
+options:
+- id: a
+  text: A repository generated from a template
+- id: b
+  text: A new unrelated repository with copied files
+- id: c
+  text: A new branch in an unrelated repository
+- id: d
+  text: A fork of the upstream repository
+answer:
+- d
+explanation:
+  correct: A fork shares an upstream relationship and is appropriate when contributing changes back to the original
+    project. Template-generated repositories have unrelated histories, while copied files or unrelated branches
+    do not establish the needed relationship.
+  wrong:
+    a: A template-generated repository has unrelated history, so it is not the upstream-linked starting point for
+      a contribution.
+    b: Copied files in a new unrelated repository do not preserve the upstream fork relationship.
+    c: A branch in an unrelated repository still has no relationship to the original project.
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating A Template Repository
+  checked: '2026-12-13'
+  expect:
+  - Branches created from a template have unrelated histories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

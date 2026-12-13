@@ -1,0 +1,46 @@
+id: kcn-q-0068
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A storage team finds a controller regression after a release. It has a minimal reproduction and no security
+  impact. What should it do first?
+question: Which upstream reporting path fits a reproducible defect with no security impact?
+options:
+- id: a
+  text: Wait for the next release and report only if the behavior still occurs.
+- id: b
+  text: Send the production logs to every Kubernetes SIG and ask one to own the controller.
+- id: c
+  text: Open an issue in the owning project with versions, reproduction steps, and actual versus expected behavior.
+- id: d
+  text: Open a public security advisory so maintainers prioritize the regression.
+answer:
+- c
+explanation:
+  correct: A reproducible, non-security defect belongs in the owning repository process with enough context for
+    maintainers to assess it.
+  wrong:
+    a: A known regression should be reported with evidence rather than left untracked until a later release.
+    b: Broadcasting logs is unfocused and can expose sensitive data; identify the owner and sanitize evidence.
+    d: Security channels are for suspected vulnerabilities and public disclosure can create unnecessary risk.
+sources:
+- url: https://kubernetes.io/community/
+  title: Kubernetes Community
+  expect:
+  - Join the Kubernetes community
+  - Develop and Contribute
+  - Contribution Guidelines
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

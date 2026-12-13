@@ -1,0 +1,16 @@
+id: itil-q-0017
+exam: itil5f
+lang: pl
+scenario: "Załącznik do umowy wymaga mierzalnego zobowiązania dla każdego poziomu usługi. Analityk ma wpisać nazwę dokumentu, w którym zapisuje się uzgodnione poziomy usług między dostawcą a odbiorcą."
+question: "Wpisz skrót umowy określającej poziomy usług: ____"
+options:
+  - { id: a, text: "UC" }
+  - { id: b, text: "OLA" }
+  - { id: c, text: "KPI" }
+  - { id: d, text: "SLA" }
+explanation:
+  correct: "SLA zapisuje poziomy usług uzgodnione między dostawcą usług a odbiorcą."
+  wrong:
+    a: "Umowa z dostawcą (underpinning contract) jest zawierana z dostawcą. Wspiera umowę z odbiorcą, ale nią nie jest."
+    b: "Umowa o poziomie operacyjnym (operational level agreement) jest wewnętrzna i obowiązuje między zespołami dostawcy. Pytanie dotyczy umowy z odbiorcą."
+    c: "KPI mierzy wyniki. Dokumentem określającym uzgodnienie jest SLA."

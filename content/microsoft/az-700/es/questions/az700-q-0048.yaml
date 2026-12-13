@@ -1,0 +1,31 @@
+id: az700-q-0048
+exam: az-700
+lang: es
+scenario: Un host de compilación local está conectado a Azure mediante ExpressRoute. Su nombre de host de almacenamiento
+  sigue resolviéndose públicamente, mientras que una máquina virtual de la red virtual del punto de conexión se
+  resuelve en una dirección privada.
+question: ¿Qué debe configurar el equipo de DNS para los clientes híbridos?
+options:
+- id: a
+  text: Un segundo punto de conexión privado en la red local
+- id: b
+  text: Un reenviador condicional para el sufijo DNS de private link del servicio, dirigido a un resolvedor de Azure
+    que pueda consultar la zona privada vinculada
+- id: c
+  text: Un registro A de DNS público que asigne el nombre de host del almacenamiento a la IP privada del punto de
+    conexión
+- id: d
+  text: Un reenviador condicional para la zona DNS pública del servicio de almacenamiento `blob.core.windows.net`,
+    dirigido a un punto de conexión de entrada de Azure Private Resolver que pueda resolver la zona DNS privada
+    vinculada
+explanation:
+  correct: Para los puntos de conexión de blobs de Azure Storage, Microsoft recomienda reenviar condicionalmente
+    la zona DNS pública del servicio `blob.core.windows.net` a Azure Private Resolver. El resolver puede consultar
+    Azure DNS y la zona DNS privada vinculada, de modo que los clientes híbridos resuelvan el nombre de host de
+    almacenamiento a la dirección del punto de conexión privado. ExpressRoute proporciona el transporte de red.
+  wrong:
+    a: Los puntos de conexión privados se implementan en redes virtuales de Azure, no directamente dentro de una
+      red local.
+    b: Una ruta no cambia la resolución DNS. Además, una directiva puede bloquear el punto de conexión público.
+    c: Publicar una IP de punto de conexión privado en DNS público expone el direccionamiento privado y no es el
+      diseño admitido para zonas privadas.

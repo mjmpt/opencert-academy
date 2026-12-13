@@ -1,0 +1,46 @@
+id: kca-q-0002
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team wants a policy rule to reject new Pods that do not meet a requirement. The selector and
+  condition are correct, but the administrator has not checked the policy failure setting.
+question: Which additional review is needed before describing this rule as an admission gate?
+options:
+- id: a
+  text: Confirm the policy object has a generated name in every target namespace.
+- id: b
+  text: Confirm the configured validation failure behavior and admission evaluation.
+- id: c
+  text: Confirm the rule contains both validate and mutate declarations.
+- id: d
+  text: Confirm another policy runs first to convert failures into rejections.
+answer:
+- b
+explanation:
+  correct: A validation rule alone does not establish that failed validation rejects an admission request. Check
+    the configured failure behavior and how the policy is evaluated.
+  wrong:
+    a: A cluster-wide policy is not required to have a separate generated copy in every namespace. Names are not
+      the enforcement setting.
+    c: A rule has one action declaration. Combining validate and mutate is not the way to make validation enforceable.
+    d: There is no general ordering guarantee across separate policies, and another policy is not the switch for
+      this rule failure behavior.
+sources:
+- url: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/overview/
+  title: ClusterPolicy Overview (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Policies with validation rules can be used to block insecure or non-compliant configurations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,28 @@
+id: ghf-q-0027
+exam: github-foundations
+lang: es
+scenario: Un administrador importa un repositorio Git local con historial existente. La página de creación del destino
+  ofrece agregar automáticamente un README y una licencia.
+question: ¿Qué debería hacer el administrador para evitar un conflicto de historial prevenible?
+options:
+- id: a
+  text: Seleccionar ambas opciones para que el destino tenga metadatos completos
+- id: b
+  text: Cambiar el algoritmo hash del repositorio de origen después de la importación
+- id: c
+  text: Crear primero una plantilla e importar al repositorio generado
+- id: d
+  text: Evitar rellenar previamente archivos duplicados durante la importación y luego agregar los archivos necesarios
+    después de importarla
+explanation:
+  correct: GitHub advierte que la inicialización opcional durante la importación puede introducir un conflicto de
+    combinación, por lo que se deben evitar los archivos que ya existen en el historial de origen. Las otras opciones
+    no evitan los conflictos por historiales duplicados, las plantillas son puntos de partida con historiales sin
+    relación y el algoritmo hash no se puede cambiar en el mismo repositorio.
+  wrong:
+    a: Agregar archivos iniciales duplicados durante la importación puede crear un conflicto de combinación con
+      los archivos que ya están presentes en el historial importado.
+    b: Los algoritmos hash de los repositorios Git no se pueden cambiar en el mismo repositorio después de su creación;
+      cambiarlos no es una medida para evitar conflictos.
+    c: Una plantilla genera repositorios con historiales sin relación y no resuelve la importación del historial
+      original del repositorio.

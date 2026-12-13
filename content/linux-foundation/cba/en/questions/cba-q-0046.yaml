@@ -1,0 +1,43 @@
+id: cba-q-0046
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A generated catalog descriptor is fetched from a registered location. An engineer wants to add backstage.io/managed-by-location
+  manually so the entity page shows the expected source.
+question: What should the engineer do?
+options:
+- id: a
+  text: Set the annotation manually and split its value at every colon.
+- id: b
+  text: Leave the annotation to the catalog, which adds it during ingestion.
+- id: c
+  text: Replace the annotation with backstage.io/orphan to preserve provenance.
+- id: d
+  text: Move the value into spec.owner because provenance is an ownership field.
+answer:
+- b
+explanation:
+  correct: The catalog adds managed-by-location while fetching the entity from a registered location.
+  wrong:
+    a: The annotation is normally catalog-maintained, and location targets may contain colons.
+    c: The orphan marker has another meaning and is also maintained by the catalog.
+    d: Ownership and source provenance are separate concepts and fields.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/well-known-annotations/
+  title: Well-known Annotations on Catalog Entities (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - backstage.io/managed-by-location
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

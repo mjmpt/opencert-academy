@@ -1,0 +1,44 @@
+id: lpiweb-q-0030
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A portal's designer removes the browser outline from links to match a mockup. Keyboard users can no longer
+  tell which link has focus.
+question: What is the appropriate CSS correction?
+options:
+- id: a
+  text: Set every link to display none while it is not hovered.
+- id: b
+  text: Move the link destination into a CSS comment.
+- id: c
+  text: Change the link text color only when a pointer hovers over it.
+- id: d
+  text: Restore a clearly visible focus indicator for keyboard navigation.
+answer:
+- d
+explanation:
+  correct: Keyboard users need a perceivable focus location, so the stylesheet should retain or provide a visible
+    focus treatment.
+  wrong:
+    a: Hiding links removes access to the navigation rather than making focus visible.
+    b: A CSS comment has no effect on link behavior or focus visibility.
+    c: Hover styling responds to a pointer and does not identify keyboard focus.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible
+  title: :focus-visible CSS pseudo-class (MDN)
+  checked: '2026-12-13'
+  expect:
+  - This selector is useful to provide a different focus indicator based on the user's input modality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

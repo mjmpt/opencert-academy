@@ -1,0 +1,27 @@
+id: ghactions-q-0014
+exam: github-actions
+lang: es
+scenario: Un trabajo de prueba usa un servicio PostgreSQL. El proceso del contenedor está en ejecución, pero varias
+  ejecuciones fallan porque las pruebas se conectan antes de que finalice la inicialización. El equipo quiere una
+  comprobación explícita de disponibilidad con límites definidos.
+question: ¿Qué configuración aborda mejor la condición de carrera durante el inicio?
+options:
+- id: a
+  text: Configure un comando de comprobación de estado del contenedor con pg_isready, un intervalo, un tiempo de
+    espera y un número de reintentos.
+- id: b
+  text: Agregue una espera fija de 15 minutos antes de cada ejecución de prueba.
+- id: c
+  text: Aumente el valor de max-parallel del trabajo.
+- id: d
+  text: Elimine el servicio e instale PostgreSQL en un trabajo posterior del flujo de trabajo.
+explanation:
+  correct: Una comprobación de estado verifica que la base de datos esté lista y limita los reintentos, de modo
+    que el trabajo dependiente pueda esperar una condición significativa en lugar de una demora estimada.
+  wrong:
+    b: Una espera fija siempre consume todo el tiempo indicado y, aun así, no garantiza que el servicio esté listo
+      si la inicialización tarda más.
+    c: La concurrencia de la matriz afecta cuántos trabajos se ejecutan a la vez; no determina si una base de datos
+      acepta conexiones.
+    d: Un trabajo posterior tiene su propio contexto de ejecución y no resuelve la disponibilidad para el trabajo
+      de prueba original.

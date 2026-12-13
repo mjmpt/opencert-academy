@@ -1,0 +1,22 @@
+id: ghf-q-0073
+exam: github-foundations
+lang: es
+scenario: Una persona líder del proyecto quiere ver si el trabajo completado y el trabajo pendiente han cambiado
+  durante el último ciclo de lanzamiento.
+question: ¿Qué gráfico debería usar?
+options:
+- id: a
+  text: Un gráfico histórico de evolución del trabajo a lo largo del tiempo
+- id: b
+  text: Un gráfico actual agrupado por responsable
+- id: c
+  text: Un gráfico actual filtrado por una etiqueta
+- id: d
+  text: Un gráfico actual agrupado por repositorio
+explanation:
+  correct: Un gráfico histórico de evolución del trabajo muestra el trabajo completado y el pendiente a lo largo
+    del tiempo.
+  wrong:
+    b: Los gráficos actuales muestran los campos presentes, no los cambios anteriores.
+    c: Un filtro de etiqueta reduce los elementos actuales y no muestra una tendencia.
+    d: La agrupación por repositorio no muestra el progreso a lo largo del tiempo.

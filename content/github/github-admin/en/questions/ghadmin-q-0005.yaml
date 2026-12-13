@@ -1,0 +1,48 @@
+id: ghadmin-q-0005
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An owner enables both SAML SSO and a GitHub 2FA requirement.
+question: What must a member generally do to reach organization resources?
+options:
+- id: a
+  text: Complete SSO only because it replaces GitHub account authentication.
+- id: b
+  text: Use a PAT instead of signing in, since tokens bypass both controls.
+- id: c
+  text: Use 2FA for GitHub account sign-in and complete SSO for organization access.
+- id: d
+  text: Enroll a second IdP account and ask GitHub to merge the identities.
+answer:
+- c
+explanation:
+  correct: 'The controls apply to different steps: account sign-in and organization resource access.'
+  wrong:
+    a: SAML does not replace normal GitHub sign-in for personal accounts.
+    b: Tokens may need SSO authorization and do not simply bypass policy.
+    d: A duplicate identity does not resolve the required authentication flow.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/enforcing-saml-single-sign-on-for-your-organization
+  title: Enforcing SAML single sign-on for your organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Enforcement removes any members and administrators who have not authenticated via your IdP
+- url: https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization
+  title: Requiring two-factor authentication in your organization (GitHub Docs)
+  checked: 2026-12-13
+  expect:
+  - require organization members, outside collaborators, and billing managers to enable two-factor authentication
+  - If any outside collaborators are removed from the organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

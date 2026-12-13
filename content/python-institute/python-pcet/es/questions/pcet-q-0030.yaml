@@ -1,0 +1,24 @@
+id: pcet-q-0030
+exam: python-pcet
+lang: es
+scenario: Un servicio de recordatorios reintenta una vez un fallo temporal de entrega. Actualmente, la prueba usa
+  un mock sin restricciones y un nombre de método mal escrito en el mock no provoca un fallo hasta que se despliega
+  en producción.
+question: ¿Qué ajuste permite que el doble de prueba detecte más directamente los errores de interfaz con mayor
+  anticipación?
+options:
+- id: a
+  text: Sustituir el mock por un diccionario estático que almacene los mensajes de prueba.
+- id: b
+  text: Permitir que el mock cree cualquier atributo para que la prueba siga siendo flexible.
+- id: c
+  text: Añadir más atributos encadenados al mock para reflejar la ruta de llamada de producción.
+- id: d
+  text: Configurar el mock con una especificación o autospec basada en la interfaz real.
+explanation:
+  correct: Una especificación o autospec limita los atributos disponibles y puede comprobar las firmas de llamada
+    con respecto al objeto real.
+  wrong:
+    a: Un diccionario puede ser útil para almacenar datos, pero no limita la interfaz del remitente.
+    b: La creación de atributos sin restricciones conserva el comportamiento que permitió que el error pasara inadvertido.
+    c: Añadir más atributos permisivos al mock no detecta errores tipográficos ni firmas de llamada inválidas.

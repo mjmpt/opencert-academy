@@ -1,0 +1,44 @@
+id: ghactions-q-0040
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'A workflow defines env: &shared with REGION: east and LOG_LEVEL: info. A second job contains env: *shared
+  and no local overrides.'
+question: Which environment mapping should the reviewer infer for that job?
+options:
+- id: a
+  text: Only REGION is present because aliases copy the first key.
+- id: b
+  text: A mapping containing REGION east and LOG_LEVEL info.
+- id: c
+  text: An empty mapping until a reusable workflow is called.
+- id: d
+  text: The text *shared is passed as the value of REGION.
+answer:
+- b
+explanation:
+  correct: The alias refers to the anchored mapping, so both key-value entries are reused by the job.
+  wrong:
+    a: An alias references the complete anchored node, not only its first entry.
+    c: YAML alias reuse is resolved within the workflow document and does not require invoking a reusable workflow.
+    d: The alias is a YAML reference to the mapping, not a scalar string assigned to REGION.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - YAML anchors and aliases
+  - repeats that content in another location
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

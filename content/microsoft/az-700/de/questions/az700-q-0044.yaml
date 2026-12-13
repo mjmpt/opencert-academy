@@ -1,0 +1,24 @@
+id: az700-q-0044
+exam: az-700
+lang: de
+scenario: Ein Unternehmen ersetzt `/old-login` durch `/signin`. Die Browseradresse muss aktualisiert werden, damit
+  Lesezeichen und kopierte Links den neuen Pfad verwenden.
+question: Welches Front Door-Verhalten erfüllt diese Anforderung?
+options:
+- id: a
+  text: Eine URL-Umschreibung von `/old-login` zu `/signin`
+- id: b
+  text: Eine Cacheregel, die die `/signin`-Antwort unter dem alten Pfad speichert
+- id: c
+  text: Ein Ursprungspfad, der alle Anfragen auf `/signin` abbildet
+- id: d
+  text: Eine Umleitung von `/old-login` zur HTTPS-URL `/signin`
+explanation:
+  correct: Front Door verwendet eine Umleitung, um den Client anzuweisen, die neue HTTPS-URL `/signin` aufzurufen.
+    Eine Umschreibung ändert dagegen nur die Anfrage an den Ursprung und lässt die clientseitig sichtbare URL unverändert.
+  wrong:
+    a: Eine Umschreibung ändert die an den Ursprung gesendete Anfrage, während die clientseitig sichtbare URL unverändert
+      bleibt.
+    b: Caching ändert die Wiederverwendung von Antworten und migriert nicht die für den Client sichtbare URL.
+    c: Ein Ursprungspfad ändert das Weiterleitungsverhalten zum Backend und weist den Browser nicht an, seine Adresse
+      zu aktualisieren.

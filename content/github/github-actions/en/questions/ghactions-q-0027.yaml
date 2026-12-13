@@ -1,0 +1,44 @@
+id: ghactions-q-0027
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A schema-aware editor marks a new action input as valid, but the step fails because the action does not
+  recognize it.
+question: What is the best next check?
+options:
+- id: a
+  text: Convert the input name to uppercase because GitHub normalizes all action inputs.
+- id: b
+  text: Inspect the action revision metadata or documentation for its declared inputs.
+- id: c
+  text: Increase workflow-level token permissions so the input becomes available.
+- id: d
+  text: Move the input to the workflow trigger so the action can read it globally.
+answer:
+- b
+explanation:
+  correct: The action metadata defines supported inputs; editor hints cannot override that contract.
+  wrong:
+    a: Changing capitalization does not declare an input. An action can accept only the inputs its interface supports.
+    c: Token permissions control API authorization, not the action input interface.
+    d: Workflow trigger inputs are a separate interface and do not create action inputs.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions
+  expect:
+  - workflow syntax
+  - A workflow is a configurable automated process made up of one or more jobs
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

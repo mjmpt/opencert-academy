@@ -1,0 +1,16 @@
+id: pmp-q-0006
+exam: pmp
+lang: pl
+scenario: "Przed ważnym zakupem komitet sterujący musi odświeżyć nieaktualną wizję. Interesariusze są zajęci i sceptycznie podchodzą do warsztatów."
+question: "Które dwa działania najlepiej pomogą w tej sytuacji wypracować wspólną wizję? (Wybierz dwie odpowiedzi.)"
+options:
+  - { id: a, text: "Zapytać każdego kluczowego interesariusza, jak własnymi słowami definiuje sukces, i ujawnić różnice" }
+  - { id: b, text: "Pozwolić, aby wizję opracował sam zespół zakupowy" }
+  - { id: c, text: "Na podstawie niedawnych decyzji przygotować jednozdaniową wizję i omówić ją z uczestnikami" }
+  - { id: d, text: "Wysłać czterdziestostronicowy dokument z wizją do zatwierdzenia bez dyskusji" }
+explanation:
+  correct: "Najważniejsze czynniki umożliwiające to sprawdzenie projektu wizji w kontekście bieżących decyzji i ujawnienie znaczenia, jakie przypisuje jej każdy interesariusz. Zatwierdzanie obszernego dokumentu bez dyskusji ani ograniczenie autorstwa do wąskiej grupy nie tworzą wspólnego zrozumienia."
+  wrong:
+    b: "Ograniczenie autorstwa do wąskiej grupy odtwarza problem wizji pochodzącej z jednej prezentacji."
+    d: "Zatwierdzenie dokumentu bez dyskusji oznacza formalne spełnienie wymogu na papierze, a nie zaangażowanie."
+---

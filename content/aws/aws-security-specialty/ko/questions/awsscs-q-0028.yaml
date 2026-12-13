@@ -1,0 +1,21 @@
+id: awsscs-q-0028
+exam: aws-security-specialty
+lang: ko
+scenario: 사고 대응 담당자는 어떤 AWS WAF 규칙이 요청과 일치했는지 확인하고 웹 ACL의 요청 세부 정보를 조사해야 합니다. 사고 전에 상세 로깅이 활성화되었으며 승인된 대상으로 전달되고
+  있습니다.
+question: 이러한 세부 정보를 제공하도록 설계된 증거 소스는 무엇입니까?
+options:
+- id: a
+  text: CloudFront 캐시 무효화 기록
+- id: b
+  text: 관련 없는 아카이브 버킷의 S3 서버 액세스 로그
+- id: c
+  text: AWS WAF 웹 ACL 트래픽 로그
+- id: d
+  text: Route 53 상태 확인 상태 기록
+explanation:
+  correct: AWS WAF 로깅에는 요청 세부 정보와 요청에 일치한 규칙이 포함될 수 있습니다.
+  wrong:
+    a: 무효화 기록은 캐시 객체에 관한 것이며 WAF 규칙 평가를 보고하지 않습니다.
+    b: 버킷 액세스 로그는 해당 버킷에 대한 액세스를 보고하며 애플리케이션의 웹 ACL 판단을 보고하지 않습니다.
+    d: 상태 확인은 엔드포인트 상태를 보고하며 일치한 WAF 규칙을 식별할 수 없습니다.

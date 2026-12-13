@@ -1,0 +1,46 @@
+id: pcpp1-q-0007
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment tool combines `TraceMixin`, `RetryMixin`, and `Worker` in that base order. Each mixin's `run`
+  method records its step and calls `super().run()`. `Worker.run` returns `"done"`.
+question: What is the result of the cooperative call chain?
+options:
+- id: a
+  text: '`Worker.run` runs first, then `RetryMixin.run`, then `TraceMixin.run`.'
+- id: b
+  text: The class definition fails because Python disallows `super()` in mixins.
+- id: c
+  text: Only `TraceMixin.run` runs because `super()` always selects the direct parent.
+- id: d
+  text: '`TraceMixin.run` runs, then `RetryMixin.run`, then `Worker.run`.'
+answer:
+- d
+explanation:
+  correct: Attribute lookup follows the class MRO. Each cooperative `super()` continues after the current class,
+    so the declared order reaches `TraceMixin`, `RetryMixin`, then `Worker`.
+  wrong:
+    a: The first listed mixin comes earlier in the MRO and runs before the later base classes.
+    b: '`super()` is supported in mixins. The methods need compatible signatures and must cooperate, which this
+      scenario states they do.'
+    c: In multiple inheritance, `super()` follows the MRO rather than naming a fixed direct parent. The next mixin
+      can run.
+sources:
+- url: https://docs.python.org/3/tutorial/classes.html
+  title: Classes (Python Tutorial)
+  checked: '2026-12-13'
+  expect:
+  - method resolution order changes dynamically to support cooperative calls to super()
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

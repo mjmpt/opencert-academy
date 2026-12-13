@@ -1,0 +1,28 @@
+id: itil-q-0029
+exam: itil5f
+lang: es
+scenario: Tras confirmar durante el descubrimiento el problema con la matrícula, los
+  arquitectos definen el plano del servicio, los flujos de datos, las funciones y
+  las medidas de éxito, incluidas las responsabilidades de los proveedores.
+question: ¿Qué actividad del ciclo de vida es esta y qué falta si no se definen medidas?
+options:
+- id: a
+  text: Adquirir. No falta nada
+- id: b
+  text: Diseñar. Sin medidas, las actividades posteriores no pueden demostrar si se
+    alcanzaron los resultados
+- id: c
+  text: Entregar. El diseño no necesita un plano
+- id: d
+  text: Operar. Las medidas solo corresponden al marketing
+explanation:
+  correct: Diseñar convierte la demanda descubierta en una oferta especificada con
+    estructuras, flujos y medidas. Las medidas permiten relacionar la operación posterior
+    con la intención inicial.
+  wrong:
+    a: La adquisición de componentes viene después. El trabajo sobre el plano corresponde
+      al diseño.
+    c: La entrega pone el valor a disposición de los consumidores. El escenario ocurre
+      antes de que la oferta esté activa.
+    d: La operación ejecuta el servicio. El escenario describe la especificación previa
+      al lanzamiento.

@@ -1,0 +1,49 @@
+id: vaultadv-q-0010
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team is configuring a three-server Vault cluster with Integrated Storage. Each host has a persistent
+  data volume, but the draft configuration advertises 127.0.0.1:8201 as its cluster endpoint. Peer traffic is allowed
+  only between the hosts.
+question: Which change is required so that the servers can communicate as distinct Raft members?
+options:
+- id: a
+  text: Add a separate ha_storage stanza pointing to the same Raft directory.
+- id: b
+  text: Configure each node with its own routable cluster_addr and unique node_id.
+- id: c
+  text: Change every node's api_addr to the same loopback address.
+- id: d
+  text: Set retry_join on the initialized leader and omit cluster_addr.
+answer:
+- b
+explanation:
+  correct: Integrated Storage requires cluster_addr for peer communication, and each server must have a distinct
+    identity and reachable address. Loopback refers to the local host, so peers cannot use it to identify one another.
+  wrong:
+    a: Integrated Storage is the storage backend and HA mechanism for this configuration. A separate ha_storage
+      stanza should not be declared alongside it.
+    c: api_addr advertises the API endpoint. Reusing loopback does not provide a routable cluster endpoint and can
+      misdirect clients or joining nodes.
+    d: retry_join helps an uninitialized server locate a cluster leader. It does not remove the required cluster_addr
+      configuration.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/configuration/storage/raft
+  title: Integrated storage configuration (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - You have to provide cluster_addr
+  - A separate ha_storage backend cannot be declared
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

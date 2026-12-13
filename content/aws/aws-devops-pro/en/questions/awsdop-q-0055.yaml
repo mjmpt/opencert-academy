@@ -1,0 +1,45 @@
+id: awsdop-q-0055
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A business service allows up to 30 minutes to restore after a regional outage and accepts no more than
+  5 minutes of data loss.
+question: Which interpretation of the service owner’s recovery targets is correct?
+options:
+- id: a
+  text: RTO is 5 minutes and RPO is 30 minutes
+- id: b
+  text: RTO is 30 minutes and RPO is 5 minutes
+- id: c
+  text: Both targets measure how long DNS takes to update
+- id: d
+  text: RTO measures data loss and RPO measures service downtime
+answer:
+- b
+explanation:
+  correct: RTO is the maximum time to restore service, so it is 30 minutes; RPO is the maximum acceptable data loss,
+    so it is 5 minutes.
+  wrong:
+    a: 'This reverses the targets: the 5-minute limit is data loss (RPO), and the 30-minute limit is restore time
+      (RTO).'
+    c: RTO and RPO describe recovery time and acceptable data loss, not DNS update duration.
+    d: 'This reverses the definitions: RTO measures downtime to recovery, while RPO measures acceptable data loss.'
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel-13.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - RTO and RPO are your objectives
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

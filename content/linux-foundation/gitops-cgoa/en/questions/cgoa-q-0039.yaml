@@ -1,0 +1,48 @@
+id: cgoa-q-0039
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-related-practices-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production firewall rule was added manually during an outage. The next Terraform plan proposes removing
+  it, while the platform team says Terraform owns that rule and a GitOps controller manages only Kubernetes workloads.
+question: What should the change manager do before approving the infrastructure plan?
+options:
+- id: a
+  text: Disable the workload reconciler so it imports the firewall rule into Terraform state.
+- id: b
+  text: Determine whether the emergency rule should remain, then codify the decision in the owning IaC configuration
+    and review the resulting plan.
+- id: c
+  text: Apply immediately because an infrastructure plan cannot remove an existing resource.
+- id: d
+  text: Move the rule to the workload repository so both systems can manage it together.
+answer:
+- b
+explanation:
+  correct: The team should establish whether the console change is still intended and update the authoritative IaC
+    declaration if it should remain. A reviewed plan then shows the effect of that source change.
+  wrong:
+    a: A workload reconciler does not take ownership of a cloud firewall merely because it is paused. Ownership
+      boundaries remain explicit.
+    c: A plan can propose resource deletion or modification. The reviewer must inspect its actions before approval.
+    d: Moving ownership without a migration plan can leave duplicate controllers or unmanaged resources. The stated
+      owner is the infrastructure configuration.
+sources:
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Core Terraform workflow overview
+  checked: '2026-12-13'
+  expect:
+  - final concrete plan
+  - review the final concrete plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

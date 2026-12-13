@@ -1,0 +1,26 @@
+id: az700-q-0043
+exam: az-700
+lang: de
+scenario: Ein Kundenportal verwendet dasselbe Front Door-Profil für versionierte JavaScript-Dateien und authentifizierte
+  Konto-API-Antworten. Die Sicherheitsprüfung berücksichtigt das Risiko, dass die Antwort eines Benutzers an einen
+  anderen Benutzer ausgeliefert wird.
+question: Welcher Routendesignansatz ist am sichersten?
+options:
+- id: a
+  text: Für beide Routen das Caching aktivieren und die Benutzer-ID an die Abfragezeichenfolge anfügen
+- id: b
+  text: Das Caching für beide Routen deaktivieren und sich auf die Cacheheader des Browsers verlassen
+- id: c
+  text: API-Antworten nur dann zwischenspeichern, wenn die Ursprungsgruppe ein fehlerfreies Backend hat
+- id: d
+  text: Eine Route mit aktiviertem Caching für statische versionierte Ressourcen verwenden und das Caching für authentifizierten
+    API-Datenverkehr deaktivieren
+explanation:
+  correct: Microsoft empfiehlt getrennte Routen für statische und dynamische Ressourcen und warnt davor, authentifizierte
+    API-Endpunkte zwischenzuspeichern.
+  wrong:
+    a: Eine Abfragezeichenfolge allein ersetzt keine geprüfte Cacheschlüssel- und Richtlinie für personalisierte
+      Antworten.
+    b: Das Deaktivieren sämtlicher Caches vermeidet das Risiko, lässt aber den geforderten sicheren Anwendungsfall
+      für statische Ressourcen ungenutzt.
+    c: Die Anzahl fehlerfreier Ursprünge macht benutzerspezifische Antworten nicht sicher für das Zwischenspeichern.

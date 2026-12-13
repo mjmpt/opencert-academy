@@ -1,0 +1,44 @@
+id: dbde-q-0035
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An audit table must preserve events whose readings array is empty, with a null reading marker.
+question: Which transformation behavior should the engineer select?
+options:
+- id: a
+  text: Ordinary explode, then fill missing readings with a fabricated value.
+- id: b
+  text: Use an outer array expansion and define the meaning of the null element.
+- id: c
+  text: Union the source table to itself.
+- id: d
+  text: Filter out empty arrays before expanding.
+answer:
+- b
+explanation:
+  correct: An outer expansion can preserve parent rows with null elements for empty or null arrays. Ordinary explode
+    omits them. Fabricating a reading changes meaning, and filtering discards the audited events.
+  wrong:
+    a: This choice does not meet the stated transformation requirement. Ordinary explode, then fill missing readings
+      with a fabricated value.
+    c: This choice does not meet the stated transformation requirement. Union the source table to itself.
+    d: This choice does not meet the stated transformation requirement. Filter out empty arrays before expanding.
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

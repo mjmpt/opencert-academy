@@ -1,0 +1,43 @@
+id: ghactions-q-0083
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization wants hosted jobs to reach a private service inside an Azure virtual network, without
+  requiring fixed public egress.
+question: Which design matches GitHub’s documented capability?
+options:
+- id: a
+  text: Configure Azure private networking for eligible larger runners and connect the runner group to the VNET
+- id: b
+  text: Allow all public Actions ranges into the private subnet
+- id: c
+  text: Configure a static public IP on a macOS larger runner
+- id: d
+  text: Add an inbound firewall rule from the private service to GitHub
+answer:
+- a
+explanation:
+  correct: Correct. Eligible larger runners can connect to resources in a configured Azure VNET.
+  wrong:
+    b: Broad public ranges do not create private VNET connectivity.
+    c: macOS larger runners do not support static IPs.
+    d: This reverses connection direction; the job needs to initiate service access.
+sources:
+- url: https://docs.github.com/en/actions/concepts/runners/private-networking
+  title: Private networking with GitHub-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - You can use GitHub-hosted runners in an Azure VNET
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

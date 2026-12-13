@@ -1,0 +1,28 @@
+id: itil-q-0074
+exam: itil5f
+lang: es
+scenario: Los controles de IA están en manos de un comité central que aprueba cada
+  cambio de prompt. Los equipos crean herramientas paralelas para mantener el trabajo
+  en marcha y el gobierno pierde visibilidad.
+question: ¿Qué corrección se ajusta a ITIL (Version 5)?
+options:
+- id: a
+  text: Mantener la aprobación central y castigar con más dureza el uso de herramientas
+    paralelas
+- id: b
+  text: Aprobar más rápido eliminando los controles
+- id: c
+  text: 'Distribuir el gobierno por todo el sistema de valor: políticas y umbrales
+    en el centro, ejecución en las actividades de la cadena y las prácticas, y aprendizaje
+    mediante la mejora continua'
+- id: d
+  text: Transferir todas las decisiones a los proveedores
+explanation:
+  correct: El gobierno de la IA funciona cuando las políticas, la ejecución y el aprendizaje
+    se distribuyen por todo el sistema de valor con umbrales claros, en vez de concentrarse
+    en un único cuello de botella que los equipos eluden.
+  wrong:
+    a: Castigar sin ofrecer una vía viable fomenta que se oculte aún más el uso.
+    b: Eliminar controles sacrifica visibilidad a cambio de velocidad y riesgo.
+    d: Que un proveedor opere el servicio no elimina la responsabilidad del proveedor
+      del servicio por los resultados.

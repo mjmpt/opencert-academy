@@ -1,0 +1,45 @@
+id: otca-q-0052
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Prometheus receiver runs on four Collector replicas. Each replica has the same full target list, so
+  every endpoint is scraped four times.
+question: What should the administrator change to scale unique target coverage?
+options:
+- id: a
+  text: Increase the scrape interval on all replicas without changing assignments
+- id: b
+  text: Shard targets across replicas or use a target allocator
+- id: c
+  text: Add exporter workers so each receiver processes targets faster
+- id: d
+  text: Increase queue capacity while keeping every target duplicated
+answer:
+- b
+explanation:
+  correct: Scrape targets need distinct assignments, which can be configured as shards or distributed by a Target
+    Allocator.
+  wrong:
+    a: A longer interval changes frequency but still duplicates every target across replicas.
+    c: Exporter workers do not assign scrape targets to distinct receivers.
+    d: Queue capacity does not prevent duplicate scraping.
+sources:
+- url: https://opentelemetry.io/docs/collector/scaling/
+  title: Scaling the Collector (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - shard the endpoints by Collector instances
+  - Target Allocator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

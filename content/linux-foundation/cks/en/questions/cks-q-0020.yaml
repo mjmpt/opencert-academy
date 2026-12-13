@@ -1,0 +1,46 @@
+id: cks-q-0020
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A controller in namespace dispatch must read Job objects in namespace maintenance and update its own status
+  object. The team has created a dedicated ServiceAccount and a namespaced Role for the status update.
+question: Where should the team bind a Role that grants the controller read access to Jobs in maintenance?
+options:
+- id: a
+  text: Create a ClusterRoleBinding in dispatch that references the Role.
+- id: b
+  text: Create a RoleBinding in maintenance with the dispatch ServiceAccount as its subject.
+- id: c
+  text: Add the Job read verbs to the ServiceAccount object in dispatch.
+- id: d
+  text: Set automountServiceAccountToken to false on the controller Pod.
+answer:
+- b
+explanation:
+  correct: The RoleBinding belongs in the namespace where the namespaced Job access is granted, and its subject
+    can identify a ServiceAccount from another namespace.
+  wrong:
+    a: A ClusterRoleBinding is not the narrow namespace scope required for this namespaced access, and it references
+      a ClusterRole rather than a Role.
+    c: ServiceAccount objects do not contain RBAC rules; a binding connects a subject to a role.
+    d: Disabling credential mounting would prevent the controller from presenting its Kubernetes identity and does
+      not grant authorization.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Service Accounts (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - You can use RBAC to allow service accounts in one namespace to perform actions on resources in a different namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

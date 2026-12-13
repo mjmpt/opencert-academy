@@ -1,0 +1,43 @@
+id: lpiweb-q-0048
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A change review needs a reusable function that classifies a risk score. Another part of the page must
+  use the classification in a condition, and the function should not depend on console inspection.
+question: What should the classification function do with its result?
+options:
+- id: a
+  text: Return the label so the caller can evaluate or display it.
+- id: b
+  text: Write the label to the console and return no value.
+- id: c
+  text: Place the label in a comment for the caller to parse.
+- id: d
+  text: Set a global variable and omit the function parameter.
+answer:
+- a
+explanation:
+  correct: A returned value is available to the caller for further decisions or presentation.
+  wrong:
+    b: Console output is for inspection and is not a value the caller can use as the function result.
+    c: Comments are not evaluated as runtime data.
+    d: Hidden global state obscures inputs and does not provide a clear reusable result.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
+  title: Functions (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - The return statement specifies the value returned by the function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

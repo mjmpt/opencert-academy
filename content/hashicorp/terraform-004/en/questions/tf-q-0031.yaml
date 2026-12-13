@@ -1,0 +1,49 @@
+id: tf-q-0031
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A change reviewer sees a speculative plan that was created yesterday. The cloud team made an out-of-band
+  network change this morning.
+question: What should the deployment engineer do before applying?
+options:
+- id: a
+  text: Apply the old plan because speculative plans cannot change remote infrastructure.
+- id: b
+  text: Create and review a fresh final plan against the current environment.
+- id: c
+  text: Run terraform fmt so Terraform refreshes the network state.
+- id: d
+  text: Use terraform apply -auto-approve to avoid a second plan.
+answer:
+- b
+explanation:
+  correct: A speculative plan is a preview and remote changes can make the final effect differ. Re-plan and review
+    against the current environment.
+  wrong:
+    a: The old plan does not guarantee that remote objects stayed unchanged.
+    c: A formatter changes source layout and does not refresh or plan infrastructure.
+    d: Auto approval suppresses a prompt and does not address the stale plan.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: Terraform plan command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform plan command creates an execution plan, which lets you preview the changes
+- url: https://developer.hashicorp.com/terraform/cli/commands/apply
+  title: Terraform apply command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform apply command executes the operations proposed in a Terraform plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

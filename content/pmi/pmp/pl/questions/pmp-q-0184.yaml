@@ -1,0 +1,16 @@
+id: pmp-q-0184
+exam: pmp
+lang: pl
+scenario: "Wniosek o zmianę został odrzucony. Wnioskodawca głośno skarży się na korytarzu, że projekt ignoruje użytkowników. Nie zapisano ani nie przekazano uzasadnienia decyzji."
+question: "Jak należy zakończyć obsługę wniosku zgodnie z elementem wspomagającym kontrolę zmian?"
+options:
+- { id: a, text: "Przekazać status i uzasadnienie decyzji, aby odrzucenie było zrozumiałe i możliwe do skontrolowania" }
+- { id: b, text: "Cofnąć odrzucenie, aby zakończyć konflikt" }
+- { id: c, text: "Zignorować naciski na korytarzu" }
+- { id: d, text: "Ponownie przedłożyć wyłącznie analizę wpływu" }
+explanation:
+  correct: "Kontrola zmian obejmuje przekazywanie decyzji. Zapisane uzasadnienie sprawia, że odrzucenie podlega zasadom zarządzania, zamiast mieć charakter osobisty."
+  wrong:
+    b: "Zmiana decyzji pod naciskiem uczy, że sprawy rozstrzyga się na korytarzu."
+    c: "Zignorowanie nacisków pozostawia nadszarpnięte zaufanie bez reakcji."
+    d: "Sama analiza bez przekazania decyzji niczego nie zmienia."

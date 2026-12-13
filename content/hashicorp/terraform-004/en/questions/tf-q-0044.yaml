@@ -1,0 +1,48 @@
+id: tf-q-0044
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team wants Terraform to create and update a firewall rule, while querying a pre-existing network for
+  its identifier.
+question: Which design matches those lifecycle intentions?
+options:
+- id: a
+  text: Use a data block for the network and a resource block for the firewall rule.
+- id: b
+  text: Use data blocks for both because both objects exist after apply.
+- id: c
+  text: Use resource blocks for both because all references must be resources.
+- id: d
+  text: Use a resource block for the network and output block for the rule.
+answer:
+- a
+explanation:
+  correct: The network is externally owned and read; the rule is managed by this configuration.
+  wrong:
+    b: Data blocks do not manage lifecycle, including the new rule.
+    c: The network ownership belongs elsewhere; references can use data attributes.
+    d: This reverses ownership and does not declare the rule lifecycle correctly.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/data-sources
+  title: Query data from external sources
+  checked: '2026-12-12'
+  expect:
+  - fetch data from a range of data sources, including APIs, external Terraform workspaces, and function outputs
+- url: https://developer.hashicorp.com/terraform/language/resources
+  title: Learn about the workflow for creating and managing resources declared with the `resource` block in Terraform
+  checked: '2026-12-12'
+  expect:
+  - workflow for creating and managing resources in Terraform configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

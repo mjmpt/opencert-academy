@@ -1,0 +1,20 @@
+id: pmp-q-0211
+exam: pmp
+lang: pl
+scenario: Ocena wpływu wykazała, że pracownicy działu finansowego potrzebują dwóch tygodni równoległej pracy obu systemów, w przeciwnym razie zamknięcie miesiąca się nie powiedzie.
+question: Co należy zrobić w projekcie?
+options:
+- id: a
+  text: Skrócić okres równoległej pracy do jednego dnia, aby bezwzględnie dotrzymać harmonogramu
+- id: b
+  text: Określić wymagane działania na podstawie oceny wpływu i uwzględnić równoległą pracę systemów w planach
+- id: c
+  text: Zignorować dział finansowy, ponieważ system jest gotowy
+- id: d
+  text: Poprosić dział finansowy, by po cichu zaakceptował ryzyko niepowodzenia zamknięcia miesiąca
+explanation:
+  correct: Wymagane działania wynikające z oceny wpływu należy uwzględnić w planie. Zignorowanie ryzyka problemów przy zamknięciu miesiąca oznacza przedłożenie daty nad sprawne działanie firmy.
+  wrong:
+    a: Jeden dzień równoległej pracy systemów nie wystarczy do sprawdzenia zamknięcia miesiąca.
+    c: Gotowość systemu bez gotowości działu finansowego nie oznacza gotowości do wdrożenia.
+    d: Ciche przejęcie ryzyka przez dział finansowy przenosi ryzyko projektu na krytyczny proces.

@@ -1,0 +1,44 @@
+id: ghf-q-0006
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A maintainer can see a developer's branch on GitHub, but the team has not yet reviewed or deployed its
+  proposed change.
+question: What does the hosted platform provide at this stage of the workflow?
+options:
+- id: a
+  text: A guarantee that the branch has already merged into the default branch.
+- id: b
+  text: Proof that the branch has passed every test used by the organization.
+- id: c
+  text: An automatic deployment of the branch to the production service.
+- id: d
+  text: A pull request interface for discussing and reviewing branch changes.
+answer:
+- d
+explanation:
+  correct: GitHub provides pull requests to propose changes and discuss them with reviewers. Checks and deployment
+    depend on configured workflows and team decisions.
+  wrong:
+    a: A hosted branch can remain separate from the default branch until it is merged.
+    b: Checks can be configured, but seeing a branch does not prove that all required tests have passed.
+    c: Deployment is a separate workflow and is not implied by a branch being hosted.
+sources:
+- url: https://docs.github.com/en/get-started/using-github
+  title: GitHub FAQ
+  checked: '2026-12-13'
+  expect:
+  - Follow GitHub flow to collaborate on projects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

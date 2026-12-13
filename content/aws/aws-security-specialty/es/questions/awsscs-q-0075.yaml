@@ -1,0 +1,24 @@
+id: awsscs-q-0075
+exam: aws-security-specialty
+lang: es
+scenario: Un equipo de seguridad implementa una regla de AWS Config para comprobar si los buckets de producción
+  cumplen su control de acceso público. Después de la incorporación, varios recursos muestran INSUFFICIENT_DATA.
+question: ¿Cómo debería informar el equipo sobre estos recursos mientras investiga la falta de evidencia de evaluación?
+options:
+- id: a
+  text: Contarlos como conformes porque no se detectó ninguna infracción.
+- id: b
+  text: Quitarlos del inventario de la cuenta hasta la siguiente auditoría.
+- id: c
+  text: Considerarlos no evaluados e investigar el registro o la cobertura de la regla.
+- id: d
+  text: Cambiar el activador de la regla a periódico y marcarlos como conformes de inmediato.
+explanation:
+  correct: INSUFFICIENT_DATA significa que Config no puede determinar el cumplimiento con la evidencia de evaluación
+    disponible. El equipo debe resolver la falta de evidencia en lugar de declarar que los recursos aprobaron la
+    evaluación.
+  wrong:
+    a: Que no se haya detectado una infracción no demuestra que el recurso haya aprobado la evaluación.
+    b: Quitar recursos oculta el alcance y no restaura el historial de configuración que falta.
+    d: Un activador periódico puede ayudar a evaluar los recursos, pero por sí solo no genera un resultado de conformidad
+      inmediato.

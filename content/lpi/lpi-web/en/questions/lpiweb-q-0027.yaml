@@ -1,0 +1,44 @@
+id: lpiweb-q-0027
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An equipment request page marks an asset tag as required in HTML. A tester sends a request directly to
+  the endpoint with that field omitted.
+question: What must the application do to enforce the requirement reliably?
+options:
+- id: a
+  text: Validate the field on the server and reject or explain an invalid request.
+- id: b
+  text: Assume the browser always applies the required attribute before submission.
+- id: c
+  text: Change the form method from POST to GET.
+- id: d
+  text: Hide the asset tag input with a CSS rule.
+answer:
+- a
+explanation:
+  correct: Clients can submit requests without using the page, so the server must enforce required business rules
+    and return actionable feedback.
+  wrong:
+    b: Browser validation improves normal interaction but can be bypassed by direct HTTP clients.
+    c: GET changes how data is submitted and does not provide authoritative validation.
+    d: CSS visibility does not validate incoming data and would prevent ordinary users from supplying it.
+sources:
+- url: https://html.spec.whatwg.org/multipage/forms.html
+  title: HTML Standard, Forms
+  checked: '2026-12-13'
+  expect:
+  - Client-side form validation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

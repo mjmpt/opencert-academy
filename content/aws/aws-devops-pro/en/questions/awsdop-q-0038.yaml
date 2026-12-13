@@ -1,0 +1,42 @@
+id: awsdop-q-0038
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security team wants antivirus installed and running on tagged managed nodes every day.
+question: Which approach best maintains that desired state?
+options:
+- id: a
+  text: Run one untracked shell command from an administrator workstation
+- id: b
+  text: Use an ALB listener rule to install the antivirus agent
+- id: c
+  text: Create a Route 53 health check for each instance
+- id: d
+  text: Create a State Manager association targeting the approved tags
+answer:
+- d
+explanation:
+  correct: A State Manager association can target tagged managed nodes and regularly enforce the antivirus configuration.
+  wrong:
+    a: A one-time workstation command is untracked and does not keep antivirus installed and running every day.
+    b: ALB listener rules route application traffic and cannot install software on backend nodes.
+    c: Route 53 health checks monitor endpoint availability; they do not install or manage software on instances.
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - A State Manager association is a configuration that you assign to your AWS resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

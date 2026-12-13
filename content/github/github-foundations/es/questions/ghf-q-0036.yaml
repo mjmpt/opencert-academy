@@ -1,0 +1,23 @@
+id: ghf-q-0036
+exam: github-foundations
+lang: es
+scenario: Se ha archivado un repositorio. Un colaborador descubre una dirección de soporte incorrecta en su README
+  y quiere editarla.
+question: ¿Qué debe ocurrir primero?
+options:
+- id: a
+  text: El colaborador puede editarlo porque los repositorios archivados son de solo lectura únicamente para los
+    mantenedores.
+- id: b
+  text: El colaborador debe crear un issue porque los issues archivados siguen siendo editables.
+- id: c
+  text: Un administrador debe desarchivar el repositorio antes de que se puedan realizar cambios.
+- id: d
+  text: Una bifurcación escribe automáticamente la corrección en el repositorio de origen archivado.
+explanation:
+  correct: El contenido de los repositorios archivados es de solo lectura. Se debe desarchivar el repositorio antes
+    de realizar cambios.
+  wrong:
+    a: El comportamiento de solo lectura se aplica a todos los usuarios.
+    b: Los issues y otros registros del repositorio también son de solo lectura cuando este se archiva.
+    d: Una bifurcación es una copia independiente y no escribe los cambios en el repositorio ascendente.

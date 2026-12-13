@@ -1,0 +1,24 @@
+id: pmp-q-0137
+exam: pmp
+lang: pl
+scenario: Szacunek trzypunktowy podaje 6 dni jako wartość optymistyczną, 10 dni jako
+  najbardziej prawdopodobną i 14 dni jako pesymistyczną.
+question: Jaki jest oczekiwany czas trwania według PERT?
+options:
+- id: a
+  text: 12 dni
+- id: b
+  text: 14 dni
+- id: c
+  text: Nie można oszacować bez zasobów
+- id: d
+  text: 10 dni
+explanation:
+  correct: Oczekiwany czas trwania według PERT wynosi (6 + 4x10 + 14) / 6 = 60/6 =
+    10 dni. W tym przypadku symetryczny rozrzut daje wartość najbardziej prawdopodobną,
+    która akurat jest równa obliczonej wartości oczekiwanej.
+  wrong:
+    a: Wynik 12 wymagałby podwójnego uwzględnienia przypadku pesymistycznego.
+    b: 14 to górna granica pesymistyczna, a nie wartość oczekiwana.
+    c: Szacowanie trzypunktowe wymaga tylko trzech podanych wartości. Wzór pozwala
+      obliczyć oczekiwany czas trwania bez przypisywania zasobów.

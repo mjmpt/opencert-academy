@@ -1,0 +1,22 @@
+id: ghf-q-0017
+exam: github-foundations
+lang: pt-br
+scenario: Um relatório de suporte precisa apresentar uma sequência ordenada de etapas para reprodução e um trecho
+  de resposta sanitizado com várias linhas.
+question: Qual par de estruturas Markdown melhor atende às etapas de reprodução e às evidências da resposta?
+options:
+- id: a
+  text: Um cabeçalho para cada linha da resposta
+- id: b
+  text: Uma única célula de tabela contendo o relatório inteiro
+- id: c
+  text: Código em linha ao redor da issue inteira
+- id: d
+  text: Uma lista numerada para as ações e um bloco de código delimitado por cercas para a resposta
+explanation:
+  correct: As etapas ordenadas ficam claras em uma lista numerada; um bloco delimitado por cercas separa a saída
+    literal com várias linhas da explicação.
+  wrong:
+    a: Os cabeçalhos devem organizar seções, não substituir a formatação de código linha por linha.
+    b: Uma célula muito grande é difícil de ler, especialmente em telas estreitas.
+    c: O código em linha serve para trechos literais curtos, não para um relatório inteiro.

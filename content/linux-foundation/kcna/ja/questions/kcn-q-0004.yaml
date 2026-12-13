@@ -1,0 +1,20 @@
+id: kcn-q-0004
+exam: kcna
+lang: ja
+scenario: controller が新しく作成された Pod を worker node に割り当てます。選択された node 上で、その Pod の管理を担当する component はどれですか？
+question: node への割り当て後に workload を管理する component はどれですか？
+options:
+- id: a
+  text: control plane 上の scheduler。
+- id: b
+  text: control plane 上の API server。
+- id: c
+  text: その node 上の kubelet。
+- id: d
+  text: etcd の backing store。
+explanation:
+  correct: 各 node の kubelet は、その node に割り当てられた Pod を管理し、container runtime と連携します。
+  wrong:
+    a: scheduler は未割り当ての Pod に node を選びます。node 上の container のライフサイクルは管理しません。
+    b: API server は API request を処理して検証しますが、node agent ではありません。
+    d: etcd は自己管理型 control plane のクラスター状態を保存します。container を起動することはありません。

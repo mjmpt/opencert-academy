@@ -1,0 +1,20 @@
+id: awsdeng-q-0060
+exam: aws-data-engineer
+lang: zh-hans
+scenario: Athena 查询角色在 Lake Formation 中拥有表的 SELECT 权限，并可以启动查询。S3 位置已注册，但查询审计显示，集成服务请求受管数据访问时发生了授权失败。
+question: 团队应在查询路径使用的主体上核实哪项 IAM 权限？
+options:
+- id: a
+  text: lakeformation:GrantPermissions
+- id: b
+  text: iam:CreateAccessKey
+- id: c
+  text: lakeformation:GetDataAccess
+- id: d
+  text: s3:PutBucketPolicy
+explanation:
+  correct: 相关主体或执行角色的集成访问路径需要 lakeformation:GetDataAccess。
+  wrong:
+    a: GrantPermissions 是用于更改授权的管理操作，不是此处所述的常规数据访问权限。
+    b: 创建长期凭证不会授予受管数据访问权限，也与查询授权无关。
+    d: 更改存储桶策略不是所需的 Lake Formation 数据访问操作，而且会扩大风险。

@@ -1,0 +1,20 @@
+id: pmp-q-0170
+exam: pmp
+lang: pl
+scenario: Obowiązki dotyczące zgodności obejmują bezpieczeństwo, higienę i bezpieczeństwo pracy, zrównoważony rozwój oraz regulacje finansowe. Plan ujmuje je jako jedno ogólne zobowiązanie.
+question: Który element wspomagający jest potrzebny?
+options:
+- id: a
+  text: Zmierzyć zakres zgodności na koniec
+- id: b
+  text: Przeanalizować skutki ewentualnej kary
+- id: c
+  text: Sklasyfikować kategorie zgodności i dla każdej określić metody, osoby odpowiedzialne oraz dowody
+- id: d
+  text: Jednorazowo potwierdzić wymagania
+explanation:
+  correct: Należy sklasyfikować kategorie zgodności i określić podejście do każdej z nich. Ogólnego zobowiązania nie da się zrealizować ani skontrolować.
+  wrong:
+    a: Pomiar na końcu bez metod dla poszczególnych kategorii wykrywa luki zbyt późno.
+    b: Analiza skutków motywuje, ale nie porządkuje działań związanych ze zgodnością.
+    d: Samo potwierdzenie wymagań bez ich klasyfikacji nadal pozostawia niejasny sposób realizacji.

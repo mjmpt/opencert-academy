@@ -1,0 +1,43 @@
+id: awsdop-q-0008
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A CodeBuild project runs JUnit tests. The team needs named test failures in the CodeBuild report view.
+question: What should the engineer configure?
+options:
+- id: a
+  text: Archive the XML file as an ordinary build artifact without a reports section.
+- id: b
+  text: Create a new CodePipeline deployment action that parses the test log.
+- id: c
+  text: Rename the test output to buildspec.yml so CodeBuild discovers it automatically.
+- id: d
+  text: Add the test-result file pattern and JUnit XML format under the buildspec reports section.
+answer:
+- d
+explanation:
+  correct: CodeBuild reports use buildspec report configuration that identifies the output files and format.
+  wrong:
+    a: A generic artifact can preserve a file but does not configure structured test reporting.
+    b: A deployment action does not configure CodeBuild test report discovery.
+    c: The buildspec is the command and settings file, not a test result.
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html
+  title: Test reports in AWS CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - To create a test report
+  - JUnit XML
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

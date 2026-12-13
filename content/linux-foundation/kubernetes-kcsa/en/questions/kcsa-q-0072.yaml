@@ -1,0 +1,47 @@
+id: kcsa-q-0072
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A self-managed cluster records audit events at Request level for selected
+  resource writes. An investigator needs to identify the submitting user and operation
+  but policy should avoid storing request and response bodies.
+question: Which level best meets this requirement?
+options:
+- id: a
+  text: Metadata, because it records identity and request details without the bodies.
+- id: b
+  text: None, because it omits the body while preserving event metadata.
+- id: c
+  text: RequestResponse, because it records only the request body.
+- id: d
+  text: Request, because that level excludes both request and response bodies.
+answer:
+- a
+explanation:
+  correct: Metadata captures information such as the requesting user, timestamp, resource,
+    and verb without request or response body content.
+  wrong:
+    b: None does not log the matching event at all.
+    c: RequestResponse includes request and response bodies for applicable resource
+      requests.
+    d: Request includes the request body, so it does not meet the stated data-minimization
+      need.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Metadata
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

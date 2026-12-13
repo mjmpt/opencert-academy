@@ -1,0 +1,45 @@
+id: lpidev-q-0085
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Collector configuration defines an OTLP receiver, a memory processor, and an exporter. The Collector
+  starts, but no traces move through the intended route.
+question: What configuration area must reference these components to enable the route?
+options:
+- id: a
+  text: The resource attributes on each application span
+- id: b
+  text: The receiver's protocol list only
+- id: c
+  text: A connector declaration without a pipeline
+- id: d
+  text: The service section's traces pipeline
+answer:
+- d
+explanation:
+  correct: Components must be enabled by listing them in an appropriate pipeline under the Collector service section.
+  wrong:
+    a: Resource attributes identify telemetry sources and do not activate Collector components.
+    b: The receiver protocol configures how that receiver accepts data, not the pipeline route through processing
+      and export.
+    c: A connector alone does not define the complete receive, process, and export pipeline.
+sources:
+- url: https://opentelemetry.io/docs/collector/configuration/
+  title: Collector configuration (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - After each pipeline component is configured you must enable it using the pipelines within the service section
+    of the configuration file.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

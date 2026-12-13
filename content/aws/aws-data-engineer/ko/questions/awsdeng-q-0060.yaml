@@ -1,0 +1,21 @@
+id: awsdeng-q-0060
+exam: aws-data-engineer
+lang: ko
+scenario: Athena 쿼리 역할에는 Lake Formation의 테이블 SELECT 권한이 있으며 쿼리를 시작할 수 있습니다. S3 위치는 등록되어 있지만, 쿼리 감사 기록에는 통합 서비스가
+  관리형 데이터 액세스를 요청할 때 권한 부여 실패가 표시됩니다.
+question: 쿼리 경로에서 사용하는 주체에 대해 팀은 어떤 IAM 권한을 확인해야 하나요?
+options:
+- id: a
+  text: lakeformation:GrantPermissions
+- id: b
+  text: iam:CreateAccessKey
+- id: c
+  text: lakeformation:GetDataAccess
+- id: d
+  text: s3:PutBucketPolicy
+explanation:
+  correct: 통합 액세스 경로를 사용하려면 관련 주체 또는 실행 역할에 lakeformation:GetDataAccess 권한이 필요합니다.
+  wrong:
+    a: GrantPermissions는 권한 부여를 변경하는 관리 작업이며, 설명된 일반 데이터 액세스 권한이 아닙니다.
+    b: 장기 자격 증명을 생성해도 관리형 데이터 액세스 권한은 부여되지 않으며 쿼리 권한 부여와도 관련이 없습니다.
+    d: 버킷 정책을 변경하는 것은 필요한 Lake Formation 데이터 액세스 작업이 아니며 위험 범위를 넓힙니다.

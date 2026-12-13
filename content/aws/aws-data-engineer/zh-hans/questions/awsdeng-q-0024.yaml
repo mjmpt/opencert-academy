@@ -1,0 +1,20 @@
+id: awsdeng-q-0024
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 遥测对象的读取量因客户和月份而异。团队无法预测哪些对象会被读取，但当对象仍处于活跃层时，优先考虑低延迟访问。
+question: 工程师应首先评估哪种 S3 存储类别？
+options:
+- id: a
+  text: S3 One Zone-IA，因为它会自动根据未知的访问模式进行分层。
+- id: b
+  text: S3 Glacier Deep Archive，因为无需恢复即可立即访问。
+- id: c
+  text: S3 Intelligent-Tiering，仅在可以接受异步检索时启用归档层。
+- id: d
+  text: S3 Standard-IA，因为它会自动监控并更改对象层级。
+explanation:
+  correct: Intelligent-Tiering 适用于未知或不断变化的访问模式。可选归档层需要先恢复对象，因此只有在异步访问可行时才应使用。
+  wrong:
+    a: One Zone-IA 是一种低频访问存储类别，具有单可用区韧性，并非基于访问模式自动分层。
+    b: Deep Archive 不支持立即检索。
+    d: Standard-IA 不会自动监控对象，也不会在不同访问层之间移动对象。

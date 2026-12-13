@@ -1,0 +1,44 @@
+id: lpidev-q-0029
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release scanner reports that a dependency's license identifier changed from MIT to GPL-3.0-only after
+  an upgrade. The package will be distributed to customers.
+question: How should the release pipeline handle the finding?
+options:
+- id: a
+  text: Reuse the earlier approval because the package name did not change.
+- id: b
+  text: Replace the reported identifier with the project's preferred license.
+- id: c
+  text: Block automatic approval and route the exact version and terms for review.
+- id: d
+  text: Remove the dependency from the inventory until the next release.
+answer:
+- c
+explanation:
+  correct: A changed license is a material review signal that should be tied to the exact dependency version and
+    distribution model.
+  wrong:
+    a: Approval for a prior version does not establish that new terms are compatible.
+    b: A project cannot assign its preferred license to third-party code without authority.
+    d: Omitting the component hides evidence rather than resolving the change.
+sources:
+- url: https://spdx.org/licenses/GPL-3.0-only.html
+  title: GNU GPL version 3, SPDX
+  checked: '2026-12-13'
+  expect:
+  - Short identifier
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

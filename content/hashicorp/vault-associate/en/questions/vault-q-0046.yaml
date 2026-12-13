@@ -1,0 +1,45 @@
+id: vault-q-0046
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3e
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A build token creates a deployment child token. Revoking the build token at closeout must also stop the
+  deployment credential.
+question: Which parent relationship should be used?
+options:
+- id: a
+  text: Give it a longer display name.
+- id: b
+  text: Create it as an orphan token.
+- id: c
+  text: Create it as a normal child token.
+- id: d
+  text: Attach an additional policy.
+answer:
+- c
+explanation:
+  correct: A normal child retains the parent relationship, so parent revocation also revokes descendants.
+  wrong:
+    a: A display name is descriptive metadata. It does not create or remove a parent relationship.
+    b: An orphan has no parent, so revoking the creator would not cascade to it.
+    d: Policies control allowed actions. They do not determine whether revocation cascades.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/tokens
+  title: Tokens | Vault
+  checked: '2026-12-12'
+  expect:
+  - orphan tokens
+  - parent token
+  - token accessor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

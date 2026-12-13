@@ -1,0 +1,20 @@
+id: lfcs-q-0003
+exam: lfcs
+lang: zh-hans
+scenario: 持久 sysctl 文件中包含所需值，但重启后当前生效值却不同。有两个文件为同一个键赋值，其中一个文件名的排序位置晚于另一个。
+question: 管理员应先检查什么，以确定哪个设置会生效？
+options:
+- id: a
+  text: 最后登录的管理员的 shell 历史记录。
+- id: b
+  text: ip link 显示的网络接口顺序。
+- id: c
+  text: 配置目录、重复赋值以及按字典顺序排列的文件顺序。
+- id: d
+  text: 使用该设置的应用的服务重启次数。
+explanation:
+  correct: sysctl.d 会处理多个目录中的配置，并按文件名顺序应用，因此较晚的赋值可能会覆盖所需值。
+  wrong:
+    a: shell 历史记录可能会显示交互式命令，但无法确定启动配置中哪个赋值优先生效。
+    b: 接口枚举顺序无法解释 sysctl 配置文件之间的优先级。
+    d: 应用重启次数与内核配置的加载顺序无关。

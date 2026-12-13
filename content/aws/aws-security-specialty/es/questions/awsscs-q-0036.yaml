@@ -1,0 +1,26 @@
+id: awsscs-q-0036
+exam: aws-security-specialty
+lang: es
+scenario: Una subred de base de datos en una aplicación de tres niveles debe aceptar conexiones de escucha únicamente
+  desde las instancias de aplicación. El nivel de aplicación tiene un grupo de seguridad dedicado y las cargas de
+  trabajo no relacionadas comparten la VPC.
+question: ¿Qué regla de entrada limita mejor el acceso a la base de datos al nivel previsto?
+options:
+- id: a
+  text: Permitir el puerto de la base de datos desde todo el CIDR de la VPC
+- id: b
+  text: Permitir el puerto de la base de datos desde la puerta de enlace de Internet
+- id: c
+  text: Permitir todos los puertos TCP desde la subred del equilibrador de carga
+- id: d
+  text: Permitir el puerto de la base de datos desde el grupo de seguridad de la aplicación
+explanation:
+  correct: Hacer referencia al grupo del nivel de aplicación expresa la relación prevista entre las cargas de trabajo
+    y evita conceder el mismo puerto de base de datos a recursos no relacionados de la VPC.
+  wrong:
+    a: Un CIDR de toda la VPC incluye cargas de trabajo que están fuera del nivel de aplicación aprobado, por lo
+      que amplía el límite de confianza.
+    b: Una puerta de enlace de Internet es un componente de enrutamiento, no la identidad de los clientes de la
+      aplicación, y esto expondría el límite de la base de datos a fuentes públicas.
+    c: La subred del equilibrador de carga es el nivel orientado al cliente y no debería recibir permiso directo
+      para la base de datos en todos los puertos TCP.

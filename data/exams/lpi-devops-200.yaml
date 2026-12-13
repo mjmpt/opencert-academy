@@ -1,0 +1,107 @@
+exams:
+- id: lpi-devops-200
+  vendor: Linux Professional Institute
+  name: DevOps Tools Engineer
+  code: 701-200
+  version: 2.0 (objectives 2.0.0)
+  target_for_content: true
+  version_notes: Current version 2.0. The official objective page calls this the currently released outline.
+  exam_languages:
+  - en
+  language_notes: LPI's exam-specific version 2.0 language list explicitly says English. It says Japanese will be released
+    in 2026, which is not an available language listing. Polish is not listed. No other exam language is inferred. Objective
+    translations are separately listed as English only.
+  question_count: 60
+  question_types:
+  - multiple choice
+  - fill-in-the-blank
+  duration_minutes: 90
+  passing_score: to confirm (not stated on the official pages checked)
+  aliases:
+  - 701-200
+  - LPI DevOps Tools Engineer
+  practice:
+    questions: 72
+    minutes: 90
+    scale_min: 0
+    scale_max: 100
+    pass: 70
+    percent: true
+    estimated:
+    - questions
+    - pass
+    note: LPI states 60 exam questions. 72 practice items, a 70% practice pass threshold, and the 90-minute practice duration
+      are OCA estimates, not vendor exam rules. Practice distribution should reflect the published raw objective weights without
+      converting them into estimated percentages.
+  price_usd: to confirm (LPI directs candidates to country-specific pricing)
+  retirement: not stated for version 2.0 on the official pages checked
+  level: professional
+  checked: 2026-12-13
+  notes: No prerequisites. LPI recommends an active system administration or software development certification at approximately
+    LPIC-1 level. Certification validity is five years. Domain weights sum the published LPI objective weights within each
+    topic. They are relative weights, not percentages.
+  sources:
+  - https://www.lpi.org/our-certifications/devops-overview/
+  - https://www.lpi.org/our-certifications/exam-701-objectives/
+  domains:
+  - id: lpi-devops-200-domain-701
+    name: Software Engineering
+    weight: '20'
+    objectives:
+    - id: lpi-devops-200-701.1
+      name: Design modern service software with APIs, persistence, runtime, and DevOps practices
+      weight: 6
+    - id: lpi-devops-200-701.2
+      name: Use cloud platform services and their open source counterparts in architectures
+      weight: 3
+    - id: lpi-devops-200-701.3
+      name: Manage source code and collaboration with Git
+      weight: 6
+    - id: lpi-devops-200-701.4
+      name: Explain CI/CD pipelines, delivery practices, and supporting tools
+      weight: 3
+    - id: lpi-devops-200-701.5
+      name: Explain software composition, open source licensing, and compatibility
+      weight: 2
+  - id: lpi-devops-200-domain-702
+    name: Application Container
+    weight: '13'
+    objectives:
+    - id: lpi-devops-200-702.1
+      name: Operate Docker and Podman containers, networks, images, and volumes
+      weight: 5
+    - id: lpi-devops-200-702.2
+      name: Compose multi-container applications and update their services
+      weight: 3
+    - id: lpi-devops-200-702.3
+      name: Build and publish OCI images and apply image security practices
+      weight: 5
+  - id: lpi-devops-200-domain-703
+    name: Kubernetes
+    weight: '13'
+    objectives:
+    - id: lpi-devops-200-703.1
+      name: Inspect and manage Kubernetes clusters and resources with kubectl
+      weight: 4
+    - id: lpi-devops-200-703.2
+      name: Deploy applications using Kubernetes workloads, services, and storage
+      weight: 7
+    - id: lpi-devops-200-703.3
+      name: Install and configure Kubernetes software with Helm
+      weight: 2
+  - id: lpi-devops-200-domain-704
+    name: Security and Observability
+    weight: '14'
+    objectives:
+    - id: lpi-devops-200-704.1
+      name: Recognize cloud native threats and apply security and identity controls
+      weight: 4
+    - id: lpi-devops-200-704.2
+      name: Configure Prometheus monitoring and query metrics with PromQL
+      weight: 6
+    - id: lpi-devops-200-704.3
+      name: Explain system logging and open source log management stacks
+      weight: 2
+    - id: lpi-devops-200-704.4
+      name: Explain distributed tracing and OpenTelemetry concepts
+      weight: 2

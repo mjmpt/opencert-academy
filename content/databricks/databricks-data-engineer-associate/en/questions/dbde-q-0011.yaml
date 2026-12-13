@@ -1,0 +1,44 @@
+id: dbde-q-0011
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A controlled monthly feed contains several thousand files and one file must be reprocessed after a source
+  correction.
+question: Which capability supports a focused batch?
+options:
+- id: a
+  text: Run one concurrent COPY INTO per file.
+- id: b
+  text: Change the catalog schema to force discovery.
+- id: c
+  text: Use FILES to select the intended source object.
+- id: d
+  text: Rename all prior files so the command reloads them.
+answer:
+- c
+explanation:
+  correct: The FILES clause can identify a subset for a controlled load. Concurrent single-file commands are not
+    recommended as a speed strategy, and renaming old files can duplicate data.
+  wrong:
+    a: Concurrent COPY INTO calls are not the recommended way to improve performance.
+    b: Changing a target schema does not select source files.
+    d: Renaming previously loaded files makes them appear new and can duplicate their rows.
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/examples
+  title: Get started using COPY INTO to load data
+  checked: '2026-12-13'
+  expect:
+  - If any data was already loaded from one of the files, the data isn't reloaded
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

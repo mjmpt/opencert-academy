@@ -1,0 +1,49 @@
+id: cnpe-q-0012
+exam: cnpe
+objective_ids:
+- cnpe-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster autoscaler changes replica counts, but the delivery controller reports repeated drift on one
+  Deployment. Investigation confirms that the autoscaler owns only the replicas field. The team must retain drift
+  detection for images, security settings, and other fields.
+question: Which change best aligns reconciliation with the verified field ownership?
+options:
+- id: a
+  text: Ignore all Deployment differences across every namespace.
+- id: b
+  text: Remove the Git source so the autoscaler becomes the only controller.
+- id: c
+  text: Add a resource-scoped ignore rule for only the replicas field and test apply behavior.
+- id: d
+  text: Disable synchronization for the entire application during normal operation.
+answer:
+- c
+explanation:
+  correct: A narrow resource and field rule addresses the confirmed ownership conflict while preserving visibility
+    into other changes. The team should verify sync behavior because diff ignores and apply behavior are separate
+    concerns.
+  wrong:
+    a: A wildcard rule hides unrelated changes, including potentially important image and security configuration
+      drift.
+    b: Removing the Git source abandons the desired-state record and does not provide controlled ownership of the
+      other Deployment fields.
+    d: Disabling synchronization broadly prevents normal delivery and does not resolve the specific comparison conflict.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/
+  title: Diff Customization
+  checked: '2026-12-13'
+  expect:
+  - Diff Customization
+  - Diff Customization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

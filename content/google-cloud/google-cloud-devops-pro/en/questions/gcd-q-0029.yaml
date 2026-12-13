@@ -1,0 +1,44 @@
+id: gcd-q-0029
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A production service currently reads a database password through the `latest` secret alias. The security
+  team wants a bad new version to be testable and reversible before broad adoption.
+question: Which change best supports controlled production rollout?
+options:
+- id: a
+  text: Continue using `latest` and restart every instance as soon as a version is added.
+- id: b
+  text: Pin deployment configuration to a numbered secret version and promote it through releases.
+- id: c
+  text: Copy the value into the container image and rebuild for each rotation.
+- id: d
+  text: Store the payload in a public configuration file but restrict the repository.
+answer:
+- b
+explanation:
+  correct: A numbered secret version lets the team test and promote a specific credential, then roll back by selecting
+    a prior version.
+  wrong:
+    a: The `latest` alias changes implicitly, so instances can adopt an untested version without controlled promotion.
+    c: Embedding the password in an image spreads the secret into image artifacts and requires rebuilds for rotation.
+    d: Repository access controls do not make a public configuration file an appropriate place for a secret.
+sources:
+- url: https://docs.cloud.google.com/secret-manager/docs/best-practices
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - Reference secrets by their version number
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

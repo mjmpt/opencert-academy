@@ -1,0 +1,22 @@
+id: dbde-q-0007
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma equipe recebe um fluxo contínuo de arquivos JSON e precisa de processamento incremental com progresso durável
+  para retomadas.
+question: Qual abordagem de ingestão atende melhor a esse requisito?
+options:
+- id: a
+  text: Usar o Auto Loader com um local dedicado para checkpoint e outro para o esquema.
+- id: b
+  text: Fazer uma leitura completa do diretório e sobrescrever o destino a cada acionamento.
+- id: c
+  text: Excluir o checkpoint após cada microlote bem-sucedido.
+- id: d
+  text: Fazer uma cópia manual dos arquivos para o disco local do cluster.
+explanation:
+  correct: O Auto Loader fornece ingestão cloudFiles com processamento controlado por checkpoint e acompanhamento do esquema.
+  wrong:
+    b: Uma releitura completa com sobrescrita descarta o progresso incremental e pode aumentar os custos ou causar perda do
+      histórico.
+    c: Excluir o estado do checkpoint impede uma recuperação confiável e pode causar a redescoberta dos arquivos.
+    d: O disco local do cluster não é uma solução durável para ingestão incremental.

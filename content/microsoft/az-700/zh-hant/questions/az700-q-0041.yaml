@@ -1,0 +1,20 @@
+id: az700-q-0041
+exam: az-700
+lang: zh-hant
+scenario: 零售商需要將 `/catalog/*` 要求轉送至儲存體來源，同時讓 `/api/*` 繼續轉送至應用程式來源。公開主機名稱必須維持不變。
+question: 工程師應使用哪一項 Front Door 組態？
+options:
+- id: a
+  text: 建立第二個 Front Door 端點，並要求使用者瀏覽至該端點取得 catalog 檔案
+- id: b
+  text: 變更 DNS 記錄，讓 catalog 要求解析至儲存體帳戶
+- id: c
+  text: 為 catalog 路徑模式建立路由，並將其與儲存體來源群組建立關聯
+- id: d
+  text: 將應用程式來源的主機標頭設為儲存體帳戶主機名稱
+explanation:
+  correct: Front Door 路由組態接受 URL 路徑模式，並將網域繫結至來源群組。
+  wrong:
+    a: 第二個端點需要不同的進入點，而且無法在現有主機名稱上依路徑選擇。
+    b: DNS 會解析主機名稱，而不是 URL 路徑，因此無法獨立導向這兩個路徑。
+    d: 主機標頭會識別後端要求的主機，不會執行路由選擇。

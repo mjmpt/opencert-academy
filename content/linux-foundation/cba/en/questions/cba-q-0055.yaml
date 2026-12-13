@@ -1,0 +1,38 @@
+id: cba-q-0055
+exam: cba
+objective_ids:
+- cba-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two repositories contain catalog-info.yaml files that declare the same metadata.name. The catalog logs
+  that one discovered descriptor was skipped.
+question: What is the most reliable correction when both records were meant to represent separate services?
+options:
+- id: a
+  text: Give the services distinct entity identities, using appropriate names or namespaces.
+- id: b
+  text: Change the catalog refresh interval until both entities appear.
+- id: c
+  text: Repeatedly register both repository URLs as static locations.
+- id: d
+  text: Add a second copy of the same descriptor to each repository.
+answer:
+- a
+explanation:
+  correct: Distinct intended entities need distinct identities; duplicate metadata.name values among discovered
+    descriptors can cause one to be skipped.
+  wrong:
+    b: A refresh interval does not change entity identity or duplicate handling.
+    c: Registering duplicate sources does not resolve an identity collision.
+    d: More copies create additional duplicate candidates rather than separate identities.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/configuration/
+  title: Catalog Configuration (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - When multiple catalog-info.yaml files with the same metadata.name property are discovered
+  - all others will be skipped
+status: draft
+exam_version: Current public CBA curriculum, unversioned

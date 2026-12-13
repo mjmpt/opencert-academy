@@ -1,0 +1,16 @@
+id: pmp-q-0106
+exam: pmp
+lang: pl
+scenario: "Plan wymienia liczbę osób, ale nie ich umiejętności. Prace wymagają specjalistów od sieci chmurowych, a zespół składa się z osób o ogólnych kompetencjach."
+question: "Jakiego elementu planowania brakuje?"
+options:
+  - { id: a, text: "Wyłącznie szybszego procesu rekrutacji" }
+  - { id: b, text: "Budżetu na nadgodziny" }
+  - { id: c, text: "Określenia wymagań dotyczących zasobów według umiejętności, a nie tylko liczby osób" }
+  - { id: d, text: "Większej liczby osób o dowolnych umiejętnościach" }
+explanation:
+  correct: "Określanie zasobów na podstawie wymagań obejmuje profile umiejętności. Sama liczba osób bez wskazania ich kompetencji daje złudzenie planowania."
+  wrong:
+    a: "Szybsza rekrutacja niewłaściwych osób nadal prowadzi do braków kadrowych."
+    b: "Nadgodziny nie zapewnią brakującej wiedzy specjalistycznej."
+    d: "Większa liczba osób o nieodpowiednich umiejętnościach nie wykona specjalistycznych prac."

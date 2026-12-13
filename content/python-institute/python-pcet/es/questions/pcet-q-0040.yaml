@@ -1,0 +1,24 @@
+id: pcet-q-0040
+exam: python-pcet
+lang: es
+scenario: Un analizador estático de Python 3 informa que se puede hacer referencia a una variable local antes de
+  asignarla cuando el archivo de registros está vacío. La inspección confirma que la asignación solo ocurre dentro
+  de un bucle.
+question: ¿Cuál es la mejor primera corrección?
+options:
+- id: a
+  text: Desactivar la regla del analizador en todo el repositorio.
+- id: b
+  text: Inicializar la variable antes del bucle y añadir una prueba para archivos vacíos.
+- id: c
+  text: Añadir un comentario que afirme que todos los archivos tienen una fila.
+- id: d
+  text: Capturar todas las excepciones y devolver un recuento de uno.
+explanation:
+  correct: Inicializar la variable antes del bucle garantiza que exista cuando no haya filas; una prueba para archivos
+    vacíos comprueba ese caso.
+  wrong:
+    a: Desactivar la regla oculta una situación real en la que la variable puede quedar sin asignar.
+    c: Un comentario no puede garantizar que el archivo tenga una fila ni evitar una referencia a una variable local
+      sin asignar.
+    d: Capturar todas las excepciones oculta fallos no relacionados, y devolver uno produce un recuento injustificado.

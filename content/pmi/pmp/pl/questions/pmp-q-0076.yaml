@@ -1,0 +1,16 @@
+id: pmp-q-0076
+exam: pmp
+lang: pl
+scenario: "Istnieją dwa szacunki dla tego samego pakietu prac: zespół realizujący projekt podaje dziesięć tygodni, a dane historyczne z trzech podobnych pakietów wskazują sześć tygodni plus rezerwę. W planie wpisano dziesięć tygodni bez analizy."
+question: "Który mechanizm zintegrowanego planu został naruszony?"
+options:
+  - { id: a, text: "Gromadzenie i analizowanie danych w celu podejmowania świadomych decyzji projektowych" }
+  - { id: b, text: "Utworzenie zintegrowanego planu zarządzania projektem" }
+  - { id: c, text: "Ocena skonsolidowanych planów pod kątem zależności" }
+  - { id: d, text: "Zaproponowanie strategii realizacji" }
+explanation:
+  correct: "Mechanizm ten polega na gromadzeniu i analizowaniu danych przed podjęciem decyzji. Przyjęcie niezweryfikowanego szacunku oznacza zignorowanie dostępnych dowodów."
+  wrong:
+    b: "Plan istnieje. Nie przeanalizowano danych wejściowych."
+    c: "W tej sytuacji ocena zależności następuje po analizie danych dotyczących szacunku."
+    d: "Strategia realizacji nie naprawi niezweryfikowanych szacunków."

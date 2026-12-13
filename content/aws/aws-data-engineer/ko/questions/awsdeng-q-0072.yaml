@@ -1,0 +1,20 @@
+id: awsdeng-q-0072
+exam: aws-data-engineer
+lang: ko
+scenario: 데이터 플랫폼 팀은 선택한 계정 활동을 보안 계정에 보존하고 여러 멤버 계정에 걸쳐 SQL과 유사한 조사를 수행해야 합니다.
+question: 팀의 중앙 집중식 보존 및 쿼리 요구 사항을 가장 잘 충족하는 설계는 무엇입니까?
+options:
+- id: a
+  text: 필요한 계정과 이벤트에 대해 CloudTrail Lake 이벤트 데이터 스토어를 구성합니다
+- id: b
+  text: 인시던트가 발생하면 각 계정의 이벤트 기록을 검색합니다
+- id: c
+  text: 애플리케이션 로그를 단일 CloudWatch Logs 로그 그룹으로 전송합니다
+- id: d
+  text: 각 멤버 계정에서 AWS Config 스냅샷을 예약합니다
+explanation:
+  correct: CloudTrail Lake 이벤트 데이터 스토어는 여러 계정에서 선택한 활동을 수집하고 중앙 집중식 쿼리를 지원할 수 있습니다.
+  wrong:
+    b: 이벤트 기록은 리전별 최근 보기이며, 요청된 중앙 집중식 보존 설계를 제공하지 않습니다.
+    c: 애플리케이션 로그는 CloudTrail 계정 활동을 대체하지 않으며, 로그 그룹 하나만으로는 해당 이벤트를 모두 캡처할 수 없습니다.
+    d: Config 스냅샷은 리소스 구성을 설명하며, 계정 API 이벤트를 위한 중앙 집중식 쿼리 스토어가 아닙니다.

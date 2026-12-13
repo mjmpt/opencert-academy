@@ -1,0 +1,44 @@
+id: ghactions-q-0029
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-10
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A compile job produces a test bundle that a separate integration job must consume from the same workflow
+  run.
+question: What should the author configure?
+options:
+- id: a
+  text: Save the bundle only in a dependency cache and assume the second job has the same cache entry.
+- id: b
+  text: Put the bundle in an environment variable so it crosses the job boundary.
+- id: c
+  text: Upload the bundle as an artifact in the compile job and download it in the integration job.
+- id: d
+  text: Write the bundle into the runner workspace and omit an upload step.
+answer:
+- c
+explanation:
+  correct: Artifacts preserve job output and share it with another job in the workflow.
+  wrong:
+    a: A cache can miss or restore a different build. The integration job needs the exact bundle from this run.
+    b: Environment variables are not a practical binary handoff for a directory.
+    d: Jobs can run on separate clean runners, so a workspace is not shared automatically.
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts
+  expect:
+  - persist data after a job has completed
+  - upload-artifact and download-artifact
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

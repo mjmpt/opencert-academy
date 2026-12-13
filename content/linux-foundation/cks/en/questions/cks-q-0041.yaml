@@ -1,0 +1,45 @@
+id: cks-q-0041
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payments Deployment passes API validation, but its controller cannot create a Pod after the namespace
+  begins enforcing Restricted. Events identify an init container with privilege escalation enabled.
+question: What change directly addresses the reported Restricted policy violation?
+options:
+- id: a
+  text: Set allowPrivilegeEscalation to false in the init container securityContext.
+- id: b
+  text: Add a PodDisruptionBudget for the Deployment's current replica count.
+- id: c
+  text: Disable the namespace's audit mode and keep Restricted enforcement enabled.
+- id: d
+  text: Set the Deployment object's service account to a namespace administrator.
+answer:
+- a
+explanation:
+  correct: Restricted requires privilege escalation to be disallowed for Linux init containers as well as regular
+    and ephemeral containers.
+  wrong:
+    b: A disruption budget governs voluntary disruptions and does not change admission validation.
+    c: Audit mode is independent of enforcement. Disabling it does not repair the violating container.
+    d: RBAC changes do not correct a Pod securityContext field and would grant unrelated authority.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Privilege escalation (such as via set-user-ID or set-group-ID file mode) should not be allowed
+  - spec.initContainers[*].securityContext.allowPrivilegeEscalation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

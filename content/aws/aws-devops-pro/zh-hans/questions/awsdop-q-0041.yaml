@@ -1,0 +1,20 @@
+id: awsdop-q-0041
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 创建 State Manager 关联时，生产变更不得立即执行。团队希望它等到下一个 cron 触发时再执行。
+question: 应使用哪个设置？
+options:
+- id: a
+  text: 在下一个维护窗口之前禁用 SSM Agent
+- id: b
+  text: 将清单收集间隔设为 30 分钟
+- id: c
+  text: 将 ALB 健康阈值设为 1
+- id: d
+  text: 仅在下一个指定的 Cron 间隔执行关联
+explanation:
+  correct: “仅在下一个指定的 Cron 间隔执行”关联选项会将执行推迟到该计划触发时间。
+  wrong:
+    a: 禁用 SSM Agent 会阻止管理通信，而不是将关联安排在下一个 cron 触发时执行。
+    b: 清单收集频率不会控制 State Manager 关联首次运行的时间。
+    c: ALB 健康阈值用于评估目标的运行状况，不控制 State Manager 的执行时间。

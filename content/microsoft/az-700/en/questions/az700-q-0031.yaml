@@ -1,0 +1,43 @@
+id: az700-q-0031
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team proposes placing a hub in the same address range as a connected branch network because the hub
+  is Microsoft-managed.
+question: What is the correct design response?
+options:
+- id: a
+  text: Reserve a unique hub prefix and verify it against connected network ranges
+- id: b
+  text: Allow the overlap because the hub router translates branch addresses
+- id: c
+  text: Use Basic SKU because it accepts overlapping addresses
+- id: d
+  text: Enable ExpressRoute Direct to remove the addressing constraint
+answer:
+- a
+explanation:
+  correct: Reserve a prefix absent from IPAM allocations so the hub and branch routes remain unambiguous.
+  wrong:
+    b: Virtual WAN does not automatically make overlapping address spaces uniquely routable through translation.
+    c: The Basic SKU does not solve address overlap.
+    d: ExpressRoute Direct is unrelated to hub address planning.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-site-to-site-portal
+  title: Microsoft Learn documentation
+  checked: '2026-12-12'
+  expect:
+  - use Virtual WAN to connect to your resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

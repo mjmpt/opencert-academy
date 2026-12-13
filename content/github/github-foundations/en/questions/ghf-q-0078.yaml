@@ -1,0 +1,43 @@
+id: ghf-q-0078
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A developer says enabling 2FA means their existing SSH Git workflow will now prompt for a second factor
+  on every push.
+question: Which explanation is accurate?
+options:
+- id: a
+  text: 2FA replaces the SSH key with a passkey
+- id: b
+  text: 2FA does not change SSH authentication; SSH continues to use its configured key
+- id: c
+  text: The browser passkey is copied to the SSH client
+- id: d
+  text: SSH is disabled whenever account 2FA is enabled
+answer:
+- b
+explanation:
+  correct: Enabling 2FA does not change command-line authentication using SSH URLs.
+  wrong:
+    a: A passkey does not replace the SSH key.
+    c: Browser passkeys are not automatically copied to SSH configuration.
+    d: SSH remains available with its configured key.
+sources:
+- url: https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication
+  title: Accessing GitHub using two-factor authentication (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Enabling 2FA doesn't change how you authenticate to GitHub on the command line using SSH URLs.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

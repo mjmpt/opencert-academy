@@ -1,0 +1,49 @@
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company has moved its Guard rules into CI and sees clean build results. A separate team can still launch
+  CloudFormation stacks from its own approved account. The security architect wants noncompliant selected resources
+  blocked at operation time, with an initial period for observing findings.
+question: Which control configuration best fits the requirement?
+options:
+- id: a
+  text: Enable StackSet automatic deployment for every account in the organization
+- id: b
+  text: Run Guard only as a developer pre-commit hook and trust teams to install it
+- id: c
+  text: Configure CloudFormation Hooks for the resource scope and begin in warning mode
+- id: d
+  text: Add an AWS Config conformance pack and treat its evaluation as a deployment gate
+answer:
+- c
+explanation:
+  correct: Hooks evaluate configured resources before stack operations and can warn first, allowing findings to
+    be reviewed before switching to prevention.
+  wrong:
+    a: StackSet automatic deployment manages rollout to accounts; it does not evaluate whether a resource configuration
+      satisfies Guard policy.
+    b: A local hook depends on each author installing and running it, and does not cover the separate team's operation
+      path.
+    d: Config evaluates resource compliance after configuration is recorded, so it does not block the stack operation
+      at its enforcement point.
+sources:
+- url: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/creating-and-managing-hooks.html
+  title: Creating and managing CloudFormation Hooks
+  checked: '2026-12-13'
+  expect:
+  - evaluate your CloudFormation resources before allowing stack creation, modification, or deletion
+  - warn users about non-compliance or prevent non-compliant operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: awsscs-q-0074

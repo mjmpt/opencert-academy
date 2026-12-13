@@ -1,0 +1,20 @@
+id: lfcs-q-0093
+exam: lfcs
+lang: zh-hans
+scenario: 一个由 systemd 管理的报告工作进程需要在重启后使用某个环境变量。管理员的 .bashrc 中包含该值，但服务启动后却没有该值。
+question: 管理员应在哪里为该服务配置该值？
+options:
+- id: a
+  text: 在 /etc/security/limits.conf 中为工作进程账户设置软环境规则。
+- id: b
+  text: 在工作进程的交互式 .bashrc 中设置该值，然后执行 daemon-reload。
+- id: c
+  text: 在 /etc/profile 中设置该值，因为主机上的每个进程都会在启动时读取它。
+- id: d
+  text: 在服务单元或其支持的环境文件中设置该值，然后重新加载并重启该单元。
+explanation:
+  correct: 服务管理器负责启动工作进程，因此在单元中配置环境是让服务每次启动都能一致获得其环境的方式。
+  wrong:
+    a: limits.conf 设置 PAM 会话资源限制，不会定义 systemd 服务环境。
+    b: 系统服务并非从操作员的交互式 shell 启动，而且单独执行 daemon-reload 不会导入 shell 文件。
+    c: /etc/profile 由适用的登录 shell 读取，不会由每个进程或系统服务读取。

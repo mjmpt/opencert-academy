@@ -1,0 +1,20 @@
+id: ghf-q-0031
+exam: github-foundations
+lang: pt-br
+scenario: Um mantenedor quer examinar visitas ao repositório, clones, colaboradores, commits e forks.
+question: Qual área fornece gráficos do repositório para esses tipos de indicadores?
+options:
+- id: a
+  text: A aba Actions, que combina execuções de fluxos de trabalho no tráfego do repositório.
+- id: b
+  text: A área Insights do repositório, que inclui visualizações gráficas da atividade do repositório.
+- id: c
+  text: A página Releases, que apresenta todos os dados de colaboradores e clones.
+- id: d
+  text: O seletor de branches, que converte branches em métricas de popularidade.
+explanation:
+  correct: Os gráficos do repositório em Insights abrangem tráfego, colaboradores, commits, forks e informações da rede.
+  wrong:
+    a: Actions se concentra nas execuções de fluxos de trabalho, não no conjunto de gráficos do repositório.
+    c: Releases lista informações sobre lançamentos, não o conjunto completo de gráficos.
+    d: Um seletor de branches altera a branch exibida e não fornece métricas do repositório.

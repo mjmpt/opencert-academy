@@ -1,0 +1,37 @@
+id: redis-q-0058
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team plans to use MOVE in its application, but its production service runs on Redis Cloud standard
+  and uses one database per deployment.
+question: What should the team do before adopting the command?
+options:
+- id: a
+  text: Verify command support and choose another migration design if shared databases are blocked.
+- id: b
+  text: Assume MOVE is available because every Redis command works on Redis Cloud standard.
+- id: c
+  text: Use MOVE with a hostname as the database argument to select another server.
+- id: d
+  text: Use RENAME, which transfers a key to a different Redis server automatically.
+answer:
+- a
+explanation:
+  correct: The team should verify MOVE support for its Redis Cloud deployment and use another migration design if
+    its one-database setup prevents the command.
+  wrong:
+    b: Redis Cloud does not necessarily support every Redis command in every deployment configuration.
+    c: MOVE takes a database number, not a hostname, and does not select another server.
+    d: RENAME renames a key within the current Redis database; it does not transfer it to another server.
+sources:
+- url: https://redis.io/docs/latest/commands/move/
+  title: MOVE command
+  checked: '2026-12-13'
+  expect:
+  - Redis Software does not support shared databases
+status: draft

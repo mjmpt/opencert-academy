@@ -1,0 +1,20 @@
+id: lpiweb-q-0021
+exam: lpi-web
+lang: ja
+scenario: フィールド技術者がスマートフォンで保守ページを開きます。ページ上部付近の短いリンクから、同じ文書内の「再起動手順」という見出しのセクションに直接移動できるようにします。
+question: 見出しの id="restart" の場合、そのセクションへのリンクとして正しいマークアップはどれですか？
+options:
+- id: a
+  text: <img src="#restart" alt="再起動手順">
+- id: b
+  text: <a href="#restart">再起動手順</a>
+- id: c
+  text: <a src="#restart">再起動手順</a>
+- id: d
+  text: <section href="restart">再起動手順</section>
+explanation:
+  correct: アンカーは href を使って移動先を指定し、フラグメントの値は移動先要素の id と一致します。
+  wrong:
+    a: img は画像リソースを埋め込みます。src は文書内の移動先を示すリンクではありません。
+    c: a 要素は href を使ってハイパーリンクを作成します。src は移動先を指定する属性ではありません。
+    d: section はコンテンツをまとめる要素であり、ハイパーリンク要素ではありません。また、フラグメント記号もありません。

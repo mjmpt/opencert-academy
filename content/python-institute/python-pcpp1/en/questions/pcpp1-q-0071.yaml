@@ -1,0 +1,44 @@
+id: pcpp1-q-0071
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An XML inventory document can omit a warranty-end element for devices that have no recorded warranty.
+  A report crashes when it calls strip on the lookup result.
+question: What should the parser do before normalizing the value?
+options:
+- id: a
+  text: Check whether the lookup returned None and handle the missing value
+- id: b
+  text: Convert every missing element into an empty XML document
+- id: c
+  text: Call strip inside a broad exception handler and ignore every error
+- id: d
+  text: Assume an absent element has the text value None as a string
+answer:
+- a
+explanation:
+  correct: Element lookup can return None when no matching element exists, so code should branch before calling
+    string methods.
+  wrong:
+    b: The whole document is present; only one optional child is absent, so replacing the document is not appropriate.
+    c: Suppressing all errors hides malformed data and unrelated programming defects.
+    d: A missing Python value is None, not the literal string 'None', and it has no strip method.
+sources:
+- url: https://docs.python.org/3/library/xml.etree.elementtree.html#parsing-xml
+  title: Parsing XML with ElementTree
+  checked: '2026-12-13'
+  expect:
+  - Parsing XML
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

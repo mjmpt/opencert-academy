@@ -1,0 +1,44 @@
+id: cnpa-q-0038
+exam: cnpa
+objective_ids:
+- cnpa-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A namespace label enforces the Restricted Pod Security Standard. A developer asks whether this also prevents
+  the application service account from reading Secrets through the Kubernetes API.
+question: What is the correct response?
+options:
+- id: a
+  text: Yes. Restricted admission removes all API permissions from Pods.
+- id: b
+  text: No. Review RBAC bindings and service account permissions separately.
+- id: c
+  text: Yes. Namespace labels automatically rewrite Roles to read-only.
+- id: d
+  text: No. Only NetworkPolicy controls access to Secret objects.
+answer:
+- b
+explanation:
+  correct: Pod Security Admission evaluates Pod configuration against a profile. API authorization is controlled
+    separately through RBAC.
+  wrong:
+    a: Restricted checks Pod configuration at admission; it does not remove the service account's API permissions.
+    c: Namespace labels do not modify RBAC role rules.
+    d: NetworkPolicy controls traffic and does not authorize Kubernetes API resource operations.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - Assign permissions at the namespace level where possible
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

@@ -1,0 +1,21 @@
+id: ghactions-q-0066
+exam: github-actions
+lang: ko
+scenario: 복합 액션은 `short-label` 출력을 선언하며, 값은 `steps.normalize.outputs.label`에서 매핑됩니다. 호출자는 `steps.make-label.outputs.short-label`를
+  읽지만, 액션이 완료된 후 빈 문자열을 받습니다.
+question: 유지 관리자는 액션의 어느 부분을 먼저 확인해야 하나요?
+options:
+- id: a
+  text: 워크플로가 푸시 이벤트가 아니라 일정에 따라 실행되는지 여부
+- id: b
+  text: 호출자가 `with` 매핑 옆에 액션 설명을 반복해서 작성하는지 여부
+- id: c
+  text: '`normalize` 단계가 런타임에 `label`라는 출력을 실제로 설정하는지 여부'
+- id: d
+  text: 메타데이터 출력 ID가 표시 이름에서 대문자를 사용하는지 여부
+explanation:
+  correct: 선언된 복합 출력은 normalize 단계의 label 출력에서 매핑됩니다. 해당 생산자 값이 설정되지 않으면 액션 출력은 반환할 값이 없습니다.
+  wrong:
+    b: 액션 설명은 사람이 읽을 수 있는 메타데이터이며 호출자에게 전달되는 출력 값을 결정하지 않습니다.
+    d: 출력 식별자는 호출자 참조와 일치해야 하지만, 별도의 표시 이름의 대소문자는 여기서 설명한 원인이 아닙니다.
+    a: 워크플로가 이미 실행되었고 액션이 완료되었으므로, 트리거를 변경해도 빈 출력 전달 문제는 해결되지 않습니다.

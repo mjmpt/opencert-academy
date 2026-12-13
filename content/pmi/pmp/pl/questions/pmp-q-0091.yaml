@@ -1,0 +1,16 @@
+id: pmp-q-0091
+exam: pmp
+lang: pl
+scenario: 'W backlogu znajdują się wymagania regulacyjne oraz atrakcyjne dodatki. Zasoby są ograniczone. Z opinii interesariuszy wynika, że dodatki zwiększają adopcję, a wymagania podstawowe zapewniają zgodność.'
+question: 'Jak należy przeprowadzić priorytetyzację?'
+options:
+  - { id: a, text: 'Must-haves only, adoption be damned' }
+  - { id: b, text: 'FIFO order by ticket age' }
+  - { id: c, text: 'Prioritise work based on value and stakeholder feedback across both compliance and adoption value' }
+  - { id: d, text: 'Extras first because user delight always wins' }
+explanation:
+  correct: 'Dostarczanie oparte na wartości ustala priorytety z uwzględnieniem wartości i opinii interesariuszy, równoważąc konieczność zachowania zgodności z wartością wynikającą z adopcji.'
+  wrong:
+    a: 'Uwzględnienie wyłącznie wymagań podstawowych grozi stworzeniem produktu zgodnego z przepisami, którego nikt nie przyjmie.'
+    b: 'Kolejność według wieku zgłoszenia całkowicie pomija wartość.'
+    d: 'Skupienie wyłącznie na zachwycie użytkowników grozi naruszeniem wymagań regulacyjnych.'

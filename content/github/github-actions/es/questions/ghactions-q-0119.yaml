@@ -1,0 +1,24 @@
+id: ghactions-q-0119
+exam: github-actions
+lang: es
+scenario: Un trabajo de implementación descarga un binario de una publicación y debe confirmar que proviene del flujo de trabajo
+  del repositorio `acme/platform-agent` aprobado antes de usar credenciales de producción.
+question: ¿Qué comprobación proporciona mejor esta barrera de procedencia?
+options:
+- id: a
+  text: Comparar el tamaño del binario con el de la publicación anterior y continuar si es similar.
+- id: b
+  text: Verificar la atestación del artefacto con la identidad del repositorio esperada antes de la implementación.
+- id: c
+  text: Confirmar que la nota de publicación contenga el nombre esperado de la rama de origen.
+- id: d
+  text: Comparar la suma de comprobación con un resumen criptográfico almacenado junto al archivo descargado.
+explanation:
+  correct: La verificación de la atestación puede evaluar la procedencia firmada y limitarse a la identidad esperada del repositorio
+    antes de que continúe la implementación.
+  wrong:
+    a: Que los tamaños de archivo sean similares no identifica la fuente ni el flujo de trabajo que produjo el archivo candidato.
+    c: Las notas de publicación son texto editable y no conectan criptográficamente el artefacto con un flujo de trabajo del
+      repositorio.
+    d: La comparación de sumas de comprobación solo puede detectar cambios en los bytes si la fuente del resumen criptográfico
+      es de confianza; no identifica quién compiló el archivo.

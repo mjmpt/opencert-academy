@@ -1,0 +1,44 @@
+id: lfcs-q-0025
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-networking-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Debian workstation has a valid IPv4 address and can reach its gateway. Applications cannot resolve internal
+  hostnames after a network profile change.
+question: Which check best isolates whether the operating system resolver can resolve the affected name?
+options:
+- id: a
+  text: Replace the interface address with a link-local address.
+- id: b
+  text: Add a second default route with a lower metric.
+- id: c
+  text: Run getent ahosts with the fully qualified internal hostname.
+- id: d
+  text: Disable IPv6 on the connection profile.
+answer:
+- c
+explanation:
+  correct: getent exercises the system name service path used by applications and the fully qualified name avoids
+    search-list ambiguity.
+  wrong:
+    a: A link-local address does not provide the intended routed connectivity or diagnose the resolver.
+    b: A competing default route changes forwarding and does not directly test name resolution.
+    d: Disabling IPv6 does not isolate a name service failure and may break valid IPv6 connectivity.
+sources:
+- url: https://freedesktop.org/software/systemd/man/latest/resolved.conf.html
+  title: systemd-resolved configuration
+  checked: 2026-12-13
+  expect:
+  - systemd-resolved will read /etc/hosts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

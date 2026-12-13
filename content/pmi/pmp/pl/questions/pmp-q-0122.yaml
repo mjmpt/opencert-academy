@@ -1,0 +1,23 @@
+id: pmp-q-0122
+exam: pmp
+lang: pl
+scenario: Odchylenia są monitorowane, ale nikt nie uruchamia procesu ładu zarządczego, gdy prognozy przekraczają
+  tolerancję. Sprawozdawczość trwa, a decyzje stoją w miejscu.
+question: Który czynnik wspierający ma tu zastosowanie?
+options:
+- id: a
+  text: Planowanie śledzenia wydatków
+- id: b
+  text: Określenie ilościowe rezerwy na nieprzewidziane wydatki
+- id: c
+  text: Monitorowanie odchyleń finansowych i współpraca z procesem ładu zarządczego przy podejmowaniu
+    działań
+- id: d
+  text: Samodzielne zarządzanie rezerwami finansowymi
+explanation:
+  correct: Monitorowanie musi prowadzić do działań podejmowanych w ramach ładu zarządczego. Dane bez decyzji
+    tworzą kosztowny pulpit nawigacyjny.
+  wrong:
+    a: Śledzenie rejestruje zmiany. Ład zarządczy pozwala na nie reagować.
+    b: Określenie ilościowe było wcześniejszym krokiem. Brakuje reakcji.
+    d: Rezerwy bez decyzji podejmowanych w ramach ładu zarządczego nadal będą się kurczyć.

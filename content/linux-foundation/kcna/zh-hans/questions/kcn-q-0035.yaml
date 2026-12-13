@@ -1,0 +1,20 @@
+id: kcn-q-0035
+exam: kcna
+lang: zh-hans
+scenario: 某个 API 客户端必须只能读取名为 report-settings 的 ConfigMap。哪条规则最直接地表达了这一需求？
+question: 哪条 RBAC 规则的授权范围最窄？
+options:
+- id: a
+  text: 对核心 API 组中的所有资源执行 get
+- id: b
+  text: 列出并监视整个集群中的所有 ConfigMap
+- id: c
+  text: 对 configmaps 执行 get，并将 resourceNames 设为 report-settings
+- id: d
+  text: 在其命名空间中创建和更新 ConfigMap
+explanation:
+  correct: 该规则可以将资源限制为 configmaps，将操作限制为 get，并将名称限定为 report-settings。
+  wrong:
+    a: 通配资源集包含不相关的资源种类，范围超出所需。
+    b: 在集群范围内列出并监视会暴露所有匹配对象，超出读取单个对象的需要。
+    d: 写入操作允许工作负载不需要的更改。

@@ -1,0 +1,20 @@
+id: ghactions-q-0007
+exam: github-actions
+lang: ja
+scenario: リリースワークフローには、独立した lint ジョブと test ジョブがあります。package ジョブは test の完了を待つ必要があり、diagnostic ジョブはテストが失敗した場合でも、テスト結果の後にステータスを収集する必要があります。
+question: このポリシーを表現する設計はどれですか？
+options:
+- id: a
+  text: YAML で package を test の後に、diagnostics を package の後に記述し、宣言順に依存する。
+- id: b
+  text: package.needs を test に設定し、diagnostics.needs を test に設定して、失敗後の実行を許可する条件を指定する。
+- id: c
+  text: test に continue-on-error を設定し、package と diagnostics の両方を通常どおり実行する。
+- id: d
+  text: package と diagnostics の両方で lint を needs に設定し、test のログを手動で調べる。
+explanation:
+  correct: 依存関係によって test がパッケージ化のゲートとなり、明示的なステータス条件によって失敗結果の後でも diagnostics を実行できます。
+  wrong:
+    a: YAML の宣言順ではジョブの依存関係は作成されないため、package が同時に開始する可能性があります。
+    c: test の失敗を無視すると、パッケージ化に対する保護も失われます。
+    d: この設計では test は依存関係ではないため、package ジョブをゲートできません。

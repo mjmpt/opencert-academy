@@ -1,0 +1,31 @@
+id: az700-q-0009
+exam: az-700
+lang: es
+scenario: Una empresa empareja una VNet de carga de trabajo con una VNet de concentrador y empareja una segunda
+  VNet de carga de trabajo con el mismo concentrador. Una máquina virtual de la primera carga de trabajo no puede
+  comunicarse con una máquina virtual de la segunda.
+question: ¿Qué debe cambiar el ingeniero de redes para proporcionar una ruta de tránsito intencional?
+options:
+- id: a
+  text: Implementar o seleccionar un diseño de enrutamiento de concentrador compatible y, luego, configurar las
+    rutas y el reenvío necesarios mediante su enrutador o NVA.
+- id: b
+  text: Habilitar el tránsito de puerta de enlace en ambos emparejamientos de carga de trabajo, lo que hace que
+    el concentrador reenvíe automáticamente todo el tráfico de las redes radiales.
+- id: c
+  text: Crear un tercer recurso de emparejamiento entre las dos VNets de carga de trabajo sin comprobar sus rangos
+    de direcciones.
+- id: d
+  text: Agregar una regla de permiso de NSG a cada subred de máquina virtual porque las rutas de emparejamiento
+    son transitivas, pero las reglas de seguridad las bloquean.
+explanation:
+  correct: El emparejamiento de VNet no proporciona automáticamente enrutamiento transitivo entre redes radiales.
+    Un enrutador de concentrador o una NVA con configuración explícita de rutas y reenvío puede proporcionar la
+    ruta prevista.
+  wrong:
+    b: El tránsito de puerta de enlace comparte una conexión de puerta de enlace en escenarios compatibles. No convierte
+      el concentrador en un enrutador de tránsito de propósito general.
+    c: El emparejamiento directo puede ser una opción si los prefijos no se superponen y la directiva lo permite,
+      pero no configura la ruta de tránsito solicitada a través del concentrador.
+    d: Una regla de NSG puede permitir un flujo, pero no puede crear una ruta inexistente ni hacer transitivo el
+      emparejamiento.

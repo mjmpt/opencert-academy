@@ -1,0 +1,20 @@
+id: dbde-q-0013
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: 推論されたJSONストリームでaddNewColumnsを使用しています。新しいフィールドが現れ、スキーマの保存場所が更新された後、ストリームでUnknownFieldExceptionが発生します。
+question: 次に想定される対応は何ですか？
+options:
+- id: a
+  text: ストリームが最初から推論できるよう、両方の保存場所を削除する。
+- id: b
+  text: 既存のすべての列のフィールド型を変更する。
+- id: c
+  text: 既存のチェックポイントとスキーマの保存場所を使ってストリームを再起動する。
+- id: d
+  text: failOnNewColumnsに切り替えて、記録されたスキーマを無視する。
+explanation:
+  correct: addNewColumnsモードでは、Auto Loaderはスキーマを更新して停止します。ストリームを再起動すると、更新後のスキーマで処理が再開されます。
+  wrong:
+    a: 状態を削除すると、再処理が発生したり、スキーマの履歴が失われたりする可能性があります。
+    b: 新しい列があっても、既存のフィールド型を変更する必要があるとは限りません。
+    d: そのモードでは今後の列に対する応答が変わりますが、現在の更新済みスキーマの状態は解決されません。

@@ -1,0 +1,44 @@
+id: az700-q-0002
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team is sizing an IPv4 subnet for a fixed set of Azure resources. The subnet prefix is /27, and no service-specific
+  minimum size applies.
+question: How many addresses are available for assignment after Azure's subnet reservations?
+options:
+- id: a
+  text: 32 addresses
+- id: b
+  text: 27 addresses
+- id: c
+  text: 29 addresses
+- id: d
+  text: 27 addresses plus the first and last addresses
+answer:
+- b
+explanation:
+  correct: A /27 contains 32 IPv4 addresses. Azure reserves five addresses in each subnet, leaving 27 assignable
+    addresses.
+  wrong:
+    a: This is the total /27 size before Azure's five reserved addresses are excluded.
+    c: Subtracting only three reserved addresses gives the wrong usable capacity.
+    d: The first and last addresses are among the five Azure-reserved addresses and cannot be assigned to resources.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq
+  title: Virtual Network FAQ (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A virtual network is a representation of your own network in the
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

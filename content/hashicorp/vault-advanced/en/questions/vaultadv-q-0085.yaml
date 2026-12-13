@@ -1,0 +1,44 @@
+id: vaultadv-q-0085
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-8b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A rendered database configuration must include the `password` field. During a test, Vault returns the
+  secret but that key is absent.
+question: Which template behavior should the operator configure to fail on the missing field?
+options:
+- id: a
+  text: Set `create_dest_dirs` to false in the template stanza.
+- id: b
+  text: Set `backup` to false in the template stanza.
+- id: c
+  text: Set `error_on_missing_key` to true in the template stanza.
+- id: d
+  text: Set `static_secret_render_interval` to zero globally.
+answer:
+- c
+explanation:
+  correct: This setting makes access to a missing response key produce a template error rather than silently rendering
+    a placeholder.
+  wrong:
+    a: Directory creation is unrelated to validating a response field.
+    b: Backup controls prior output retention, not whether a missing key is an error.
+    d: The global refresh interval affects polling behavior, not key validation.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent/template
+  title: Use Vault Agent templates
+  checked: '2026-12-13'
+  expect:
+  - If the desire is to have Agent fail and exit on a missing key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

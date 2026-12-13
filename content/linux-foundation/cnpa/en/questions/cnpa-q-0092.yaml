@@ -1,0 +1,44 @@
+id: cnpa-q-0092
+exam: cnpa
+objective_ids:
+- cnpa-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service catalog imports component descriptors from repositories. A service team changes its repository
+  owner, but the portal continues to display the former team because an operator also edits ownership directly in
+  the portal.
+question: What should the platform team do to reduce this recurring mismatch?
+options:
+- id: a
+  text: Stop importing descriptors and ask operators to update catalog records manually.
+- id: b
+  text: Define the authoritative owner source and make the catalog ingest its updates.
+- id: c
+  text: Add the owner to every template and avoid changing existing entities.
+- id: d
+  text: Remove ownership relationships so the portal cannot show stale values.
+answer:
+- b
+explanation:
+  correct: Establishing an authoritative source and ingestion path prevents independent copies from drifting.
+  wrong:
+    a: Manual updates preserve duplicate ownership work and can make freshness worse.
+    c: Templates affect new entities and do not correct ownership for existing services.
+    d: Removing ownership hides useful accountability instead of maintaining it correctly.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/life-of-an-entity/
+  title: The Life of an Entity (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - authoritative sources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

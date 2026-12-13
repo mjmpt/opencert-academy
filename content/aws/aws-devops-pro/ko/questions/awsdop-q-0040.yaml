@@ -1,0 +1,20 @@
+id: awsdop-q-0040
+exam: aws-devops-pro
+lang: ko
+scenario: 감사자가 Systems Manager 인벤토리에서 문서화된 최단 데이터 수집 간격을 묻습니다.
+question: 관리자는 어떻게 답해야 합니까?
+options:
+- id: a
+  text: 15분마다
+- id: b
+  text: 24시간마다
+- id: c
+  text: 30분마다
+- id: d
+  text: 5분마다
+explanation:
+  correct: Systems Manager 인벤토리는 30분마다 수집하도록 설정할 수 있습니다. 보고서에 데이터가 표시되기까지 추가 시간이 필요할 수 있습니다.
+  wrong:
+    a: 15분 간격은 인벤토리의 최소 수집 간격보다 짧습니다.
+    b: 매일 수집할 수도 있지만 더 빈번한 일정도 사용할 수 있습니다.
+    d: 인벤토리는 5분마다 예약 수집을 실행할 수 없습니다.

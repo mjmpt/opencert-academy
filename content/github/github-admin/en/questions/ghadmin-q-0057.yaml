@@ -1,0 +1,42 @@
+id: ghadmin-q-0057
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An enterprise owner creates a scheduled audit API report and begins receiving rate limit errors.
+question: What is the sound administrative response?
+options:
+- id: a
+  text: Back off after rate limit errors and record the collection interval
+- id: b
+  text: Increase collection frequency to complete each report faster
+- id: c
+  text: Switch to a personal access token with broader repository access
+- id: d
+  text: Retry each failed request immediately until the data arrives
+answer:
+- a
+explanation:
+  correct: The API has a documented rate limit; integrations should wait after a rate limit response.
+  wrong:
+    b: More frequent requests can worsen throttling.
+    c: Broader repository access does not solve API rate limiting and expands credential scope unnecessarily.
+    d: Immediate retries can continue to trigger rate limit responses.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/using-the-audit-log-api-for-your-enterprise
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - If your integration receives a rate limit error
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

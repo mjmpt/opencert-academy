@@ -1,0 +1,21 @@
+id: dbde-q-0019
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 재무 팀은 외부 PostgreSQL 테이블을 읽을 노트북이 필요합니다. 검토자는 저장된 데이터베이스 자격 증명에 대한 액세스를 제어해야 하며, 노트북에는 해당 URL이나 비밀번호가 포함되면
+  안 됩니다.
+question: 이러한 요구 사항을 가장 잘 충족하는 설계는 무엇입니까?
+options:
+- id: a
+  text: 노트북 위젯에 비밀번호를 저장하고 분석가에게 노트북 액세스 권한을 부여합니다.
+- id: b
+  text: Unity Catalog JDBC 연결을 생성하고 작업 주체에 해당 연결 사용 권한을 부여합니다.
+- id: c
+  text: 모든 사용자가 공유하는 클러스터 Spark 구성에 JDBC URL과 비밀번호를 입력합니다.
+- id: d
+  text: 노트북 드라이버에서 Databricks ODBC DSN을 사용하고 자격 증명을 커밋합니다.
+explanation:
+  correct: Unity Catalog JDBC 연결은 연결 세부 정보와 자격 증명을 보유하는 보안 개체이므로 노트북 코드와 별도로 액세스를 관리할 수 있습니다.
+  wrong:
+    a: 위젯도 여전히 노트북 입력값이므로 노트북을 실행하거나 검사할 수 있는 사용자에게 자격 증명이 노출될 수 있습니다.
+    c: 공유 클러스터 구성은 더 넓은 사용자에게 시크릿을 노출할 수 있으며, 여기서 설명한 연결 개체 거버넌스를 제공하지 않습니다.
+    d: ODBC DSN은 클라이언트 구성 패턴이지, 요청된 관리형 노트북과 소스 간 JDBC 연결이 아닙니다.

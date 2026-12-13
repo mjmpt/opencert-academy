@@ -1,0 +1,21 @@
+id: ghactions-q-0040
+exam: github-actions
+lang: pt-br
+scenario: 'Um workflow define env: &shared com REGION: east e LOG_LEVEL: info. Um segundo job contém env: *shared e não tem
+  substituições locais.'
+question: Qual mapeamento de ambiente o revisor deve inferir para esse job?
+options:
+- id: a
+  text: Somente REGION está presente porque os aliases copiam a primeira chave.
+- id: b
+  text: Um mapeamento que contém REGION east e LOG_LEVEL info.
+- id: c
+  text: Um mapeamento vazio até que um workflow reutilizável seja chamado.
+- id: d
+  text: O texto *shared é passado como valor de REGION.
+explanation:
+  correct: O alias faz referência ao mapeamento ancorado, então ambas as entradas de chave e valor são reutilizadas pelo job.
+  wrong:
+    a: Um alias faz referência ao nó ancorado completo, não apenas à primeira entrada.
+    c: A reutilização de aliases YAML é resolvida dentro do documento do workflow e não exige a chamada de um workflow reutilizável.
+    d: O alias é uma referência YAML ao mapeamento, não uma string escalar atribuída a REGION.

@@ -1,0 +1,20 @@
+id: itil-q-0055
+exam: itil5f
+lang: es
+scenario: Un participante de un taller pregunta a qué grupo pertenecen la mejora continua, la habilitación del cambio y la gestión de incidentes en ITIL (Version 5).
+question: ¿Qué clasificación es correcta?
+options:
+- id: a
+  text: Son prácticas de gestión, agrupadas en prácticas de gestión general y prácticas de gestión de productos y servicios
+- id: b
+  text: Son actividades de la cadena de valor y no pueden ser prácticas
+- id: c
+  text: Pertenecen únicamente a los proveedores
+- id: d
+  text: Son herramientas, no prácticas
+explanation:
+  correct: Las prácticas de gestión son capacidades organizativas para realizar el trabajo de gestión de servicios. ITIL (Version 5) las agrupa en prácticas de gestión general y prácticas de gestión de productos y servicios.
+  wrong:
+    b: Las actividades de la cadena de valor utilizan prácticas. Son componentes distintos del sistema de valor.
+    c: Las prácticas son capacidades del proveedor, que se aplican con los partners cuando corresponde.
+    d: Las herramientas respaldan las prácticas. Los elementos mencionados son prácticas en sí mismos.

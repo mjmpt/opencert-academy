@@ -1,0 +1,46 @@
+id: kcn-q-0044
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A claim uses a topology-aware CSI class with WaitForFirstConsumer. The PVC is Pending before any Pod references
+  it, and its events show no provisioning error.
+question: What should the operator do next?
+options:
+- id: a
+  text: Create the consuming Pod and inspect scheduling and binding events
+- id: b
+  text: Change the access mode to ReadWriteMany without checking driver support
+- id: c
+  text: Delete the PVC because a valid claim must bind immediately
+- id: d
+  text: Create a second PV manually in an arbitrary zone
+answer:
+- a
+explanation:
+  correct: WaitForFirstConsumer delays binding or provisioning until a Pod provides scheduling context, which lets
+    topology influence placement.
+  wrong:
+    b: Access mode does not resolve delayed topology binding and must be supported by the implementation.
+    c: Pending can be expected while delayed binding waits for a consumer; deletion risks losing useful state.
+    d: An arbitrary-zone PV can conflict with the consumer topology and bypass the intended provisioner policy.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+  title: Storage Classes
+  expect:
+  - WaitForFirstConsumer
+  - volume binding mode
+  - topology
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+id: vault-q-0103
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8b
+type: single
+difficulty_target: easy
+sources:
+- url: https://developer.hashicorp.com/vault/docs/configuration/storage/raft
+  title: Integrated storage configuration | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - all the nodes in a Vault cluster will have a replicated copy of Vault's data.
+origin: ai-draft
+lang: en
+scenario: A reviewer sees a `kv` mount and a `storage "raft"` stanza in one Vault design.
+question: What does the Raft stanza configure?
+options:
+- id: a
+  text: The API policy capabilities for the KV path.
+- id: b
+  text: The backend where Vault persists its data, replicated using Raft.
+- id: c
+  text: The database engine’s generated credential role.
+- id: d
+  text: The endpoint clients use to authenticate.
+answer:
+- b
+explanation:
+  correct: The storage stanza selects Vault persistence; the KV mount is a separate secrets engine.
+  wrong:
+    a: Policies define API capabilities; a storage stanza does not grant KV path access.
+    c: Generated database roles belong to a database secrets engine, not the storage backend.
+    d: Client authentication configuration is separate from Vault persistence.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

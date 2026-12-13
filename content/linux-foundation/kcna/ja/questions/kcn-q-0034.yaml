@@ -1,0 +1,20 @@
+id: kcn-q-0034
+exam: kcna
+lang: ja
+scenario: ある ServiceAccount は、1 つの名前空間にある 1 つの ConfigMap を読み取る必要があります。権限をその名前空間に限定できるバインディング設計はどれですか？
+question: 示されたスコープ要件を満たす RBAC バインディング設計はどれですか？
+options:
+- id: a
+  text: ServiceAccount 用の ClusterRoleBinding を作成する
+- id: b
+  text: ClusterRoleBinding を使い、Role をバインドする
+- id: c
+  text: 対象の名前空間で RoleBinding を使い、ClusterRole をバインドする
+- id: d
+  text: ServiceAccount を system:masters グループに追加する
+explanation:
+  correct: RoleBinding は ClusterRole を参照しながら、その権限付与を RoleBinding がある名前空間に限定できます。
+  wrong:
+    a: ClusterRoleBinding は権限をクラスタ全体に付与するため、要件を超えます。
+    b: ClusterRoleBinding では Role の参照は適切でなく、クラスタースコープの権限付与になります。
+    d: 広範な管理者グループへの所属は、単一の ConfigMap の読み取りに必要な範囲を大幅に超えます。

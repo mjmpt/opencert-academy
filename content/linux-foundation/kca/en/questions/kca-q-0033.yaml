@@ -1,0 +1,45 @@
+id: kca-q-0033
+exam: kca
+objective_ids:
+- kca-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A policy change passes a local `kyverno apply` check for one Deployment manifest. The same policy is used
+  across several workload types and can use cluster context data.
+question: What conclusion is justified by the local result?
+options:
+- id: a
+  text: Every workload will pass admission because local evaluation proves webhook health.
+- id: b
+  text: The evaluated policy and manifest passed under the supplied local inputs; broader behavior needs more checks.
+- id: c
+  text: The policy is safe to deploy because one passing manifest covers all resource kinds.
+- id: d
+  text: The cluster context data was fetched automatically because the policy can reference it.
+answer:
+- b
+explanation:
+  correct: A local result applies to the policies, resources, and context inputs actually supplied. It does not
+    prove coverage of other workloads or cluster webhook health.
+  wrong:
+    a: Local evaluation does not establish cluster admission webhook health or every workload outcome.
+    c: One manifest cannot establish behavior for other resource types or boundary cases.
+    d: Cluster-dependent context is not implied by a local file-based evaluation; confirm required inputs and evaluation
+      mode.
+sources:
+- url: https://kyverno.io/docs/subprojects/kyverno-cli/
+  title: Kyverno CLI (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - designed to validate and test policy behavior to resources prior to adding them to a cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

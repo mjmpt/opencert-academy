@@ -1,0 +1,46 @@
+id: lpiweb-q-0033
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service portal sets `color` on `.panel`, while `border` is also declared on that panel. A child `strong`
+  element has no matching color or border declarations of its own. The designer is checking which visual values
+  flow to the child by default.
+question: Which outcome follows CSS inheritance behavior?
+options:
+- id: a
+  text: The child receives both the parent color and parent border
+- id: b
+  text: The child receives neither value because all properties start unset
+- id: c
+  text: The child receives the border but uses its own initial color
+- id: d
+  text: The child receives the color, while the parent border does not automatically pass down
+answer:
+- d
+explanation:
+  correct: Color is a typical inherited property, so the child uses the parent's computed color when it has no direct
+    value. Border is non-inherited by default and remains on the parent.
+  wrong:
+    a: The color inheritance is correct, but border is not inherited automatically.
+    b: CSS has initial values and inheritance behavior. An inherited property can take its parent's computed value.
+    c: 'This reverses the typical behavior: border does not inherit by default, while color does.'
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Inheritance
+  title: Inheritance (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - color
+  - border
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

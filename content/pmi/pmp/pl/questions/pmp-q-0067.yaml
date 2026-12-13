@@ -1,0 +1,16 @@
+id: pmp-q-0067
+exam: pmp
+lang: pl
+scenario: "Organ nadzorczy wymaga powiadomienia o incydentach w ciągu dwóch godzin, a zespoły wewnętrzne wolą codzienne podsumowanie. Oba wymagania obowiązują."
+question: "Jak należy uwzględnić tę sytuację w planowaniu komunikacji?"
+options:
+  - { id: a, text: "Wybrać kanał preferowany przez zespół" }
+  - { id: b, text: "Poznać oba wymagania dotyczące raportowania i zaprojektować osobne przepływy, które spełnią każde z nich, przy wsparciu procesów ładu organizacyjnego" }
+  - { id: c, text: "Zastosować szybsze wymaganie we wszystkich przypadkach" }
+  - { id: d, text: "Zastosować wolniejsze wymaganie i później poinformować organ nadzorczy" }
+explanation:
+  correct: "Poznanie wymagań dotyczących raportowania i zapewnienie wsparcia procesom ładu oznacza zaprojektowanie przepływów odpowiednich do każdego zobowiązania, a nie uśrednianie wymagań."
+  wrong:
+    a: "Preferencje nie są kryterium zgodności."
+    c: "Jedno tempo dla wszystkich albo nadmiernie obciąża zespoły wewnętrzne, albo narusza wymagania organu nadzorczego."
+    d: "Spóźnione powiadomienie organu nadzorczego narusza wymaganie."

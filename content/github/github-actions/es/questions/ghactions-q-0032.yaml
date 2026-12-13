@@ -1,0 +1,26 @@
+id: ghactions-q-0032
+exam: github-actions
+lang: es
+scenario: Un trabajo de compilación de Linux crea `dist/app.tar.gz`. Un trabajo de implementación de Windows se
+  ejecuta en un ejecutor distinto y debe publicar el archivo exacto que superó las pruebas.
+question: ¿Qué debe hacer el flujo de trabajo para transferir ese paquete?
+options:
+- id: a
+  text: Cargue el archivo como un artefacto con nombre y, luego, descargue ese artefacto en el trabajo de implementación.
+- id: b
+  text: Escriba los bytes del archivo en GITHUB_ENV para que el trabajo de implementación herede el contenido del
+    archivo.
+- id: c
+  text: Almacene la ruta del archivo en una salida del trabajo y espere que GitHub copie el archivo automáticamente.
+- id: d
+  text: Añada una dependencia del trabajo de compilación y use la misma ruta relativa del espacio de trabajo.
+explanation:
+  correct: Los artefactos transfieren archivos entre trabajos. El trabajo de implementación debe descargar el artefacto
+    con nombre e implementar el paquete probado.
+  wrong:
+    b: GITHUB_ENV establece variables para los pasos posteriores de un trabajo. No es un mecanismo para transferir
+      datos binarios ni un almacenamiento entre trabajos.
+    c: Una salida del trabajo transporta un valor de cadena, como una ruta o una versión, no los bytes del archivo
+      en esa ruta.
+    d: needs establece el orden y el acceso a las salidas, pero los trabajos separados no comparten el espacio de
+      trabajo de sus ejecutores.

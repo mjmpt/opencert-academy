@@ -1,0 +1,20 @@
+id: lfcs-q-0061
+exam: lfcs
+lang: zh-hans
+scenario: 主机在 /var/swap-work 有一个新建的交换文件。管理员想立即使用它，但不更改启动配置。
+question: 哪个命令可以立即激活该文件？
+options:
+- id: a
+  text: swapon /var/swap-work
+- id: b
+  text: mkswap /var/swap-work
+- id: c
+  text: systemctl daemon-reload
+- id: d
+  text: swapoff /var/swap-work
+explanation:
+  correct: swapon 会激活已准备好的文件，以供分页和交换使用。
+  wrong:
+    b: mkswap 会初始化交换区元数据，但不会启用它供当前使用。
+    c: daemon-reload 会刷新 systemd 单元配置，不会按路径激活交换文件。
+    d: swapoff 会禁用活动的交换区，这与所请求的操作相反。

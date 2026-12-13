@@ -1,0 +1,45 @@
+id: cks-q-0078
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A control-plane Pod writes audit events to a path inside its container filesystem. The team confirms events
+  are present during normal operation but loses them whenever the Pod is replaced.
+question: Which change most directly addresses the evidence-retention failure?
+options:
+- id: a
+  text: Copy Kubernetes Event objects into the same container path every hour.
+- id: b
+  text: Persist or export the configured audit backend records to a durable controlled destination.
+- id: c
+  text: Raise every audit rule to RequestResponse so events survive restarts.
+- id: d
+  text: Add a readiness probe to the application workloads using the cluster.
+answer:
+- b
+explanation:
+  correct: Records must reach storage that survives replacement and is protected from unauthorized changes. A log
+    backend can use mounted persistent storage or the cluster's supported export path.
+  wrong:
+    a: Kubernetes Events do not replace API audit records, and copying them to the same ephemeral path preserves
+      the failure.
+    c: Audit detail level changes record content, not whether storage survives a Pod replacement.
+    d: Workload readiness probes do not configure control-plane audit persistence.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Audit backends persist audit events to an external storage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

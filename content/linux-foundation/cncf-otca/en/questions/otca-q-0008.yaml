@@ -1,0 +1,44 @@
+id: otca-q-0008
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A collector mapping is proposed for a legacy field named status, which contains both HTTP response codes
+  and appointment workflow states.
+question: What should the reviewer do before mapping that field to an HTTP convention?
+options:
+- id: a
+  text: Rename every status field because matching labels imply matching meaning
+- id: b
+  text: Separate values by meaning and map only HTTP response codes
+- id: c
+  text: Convert the field to a resource attribute for consistent grouping
+- id: d
+  text: Drop all status values to avoid any possible query differences
+answer:
+- b
+explanation:
+  correct: A mapping must preserve semantics, so only values that actually describe the HTTP response status belong
+    in that convention.
+  wrong:
+    a: Equal-looking labels do not establish equal meaning; workflow states are not HTTP response codes.
+    c: Resource attributes identify the producer and are not a substitute for operation-level response data.
+    d: Dropping all values loses useful data when some values are valid HTTP response statuses.
+sources:
+- url: https://opentelemetry.io/docs/specs/semconv/http/http-spans/
+  title: Semantic conventions for HTTP spans (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - http.response.status_code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

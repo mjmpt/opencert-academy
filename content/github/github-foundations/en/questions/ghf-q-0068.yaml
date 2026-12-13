@@ -1,0 +1,45 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0068
+objective_ids:
+- ghf-5.2
+difficulty_target: medium
+scenario: A repository team needs to track open and closed issues and pull requests that belong to a particular
+  migration stage, along with a due date and completion percentage.
+question: Which feature matches that need?
+options:
+- id: a
+  text: A custom text field on one project view
+- id: b
+  text: A project board grouped by assignee
+- id: c
+  text: A repository milestone associated with the relevant issues and pull requests
+- id: d
+  text: A saved reply shared by the maintainers
+answer:
+- c
+explanation:
+  correct: A milestone groups repository issues and pull requests and its page shows the due date and completion
+    percentage.
+  wrong:
+    a: A text field on one view does not group repository work or provide milestone progress.
+    b: A board grouped by assignee organizes project items by owner, not a repository goal with completion details.
+    d: Saved replies support comments and have no work grouping or completion tracking role.
+sources:
+- url: https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones
+  title: About milestones
+  checked: '2026-12-13'
+  expect:
+  - track progress on groups of issues or pull requests
+  - completion percentage

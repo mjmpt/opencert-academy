@@ -1,0 +1,50 @@
+id: kca-q-0081
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-6.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After a chart upgrade, a Kyverno dashboard shows no admission duration series. Prometheus reports a healthy
+  scrape target, but the dashboard query was copied from an older deployment.
+question: What should the administrator do next?
+options:
+- id: a
+  text: Publicly expose every controller metrics endpoint to rule out network filtering.
+- id: b
+  text: Delete all PolicyReports so the duration metric is recreated.
+- id: c
+  text: Confirm the deployed-version metrics reference and inspect the series actually scraped.
+- id: d
+  text: Disable admission policies until the dashboard displays a nonzero value.
+answer:
+- c
+explanation:
+  correct: Kyverno metric names and labels can vary by version. A healthy target shifts attention to the query and
+    available series, which should be checked against the current metrics reference.
+  wrong:
+    a: Public exposure is unnecessary when the target is already healthy and introduces avoidable risk.
+    b: PolicyReports are separate resources and do not recreate or repair a dashboard time-series query.
+    d: A dashboard query issue does not justify disabling enforcement.
+sources:
+- url: https://kyverno.io/docs/reference/metrics/
+  title: Metrics Reference
+  checked: '2026-12-13'
+  expect:
+  - kyverno_admission_requests_total
+- url: https://kyverno.io/docs/guides/monitoring/
+  title: Monitoring
+  checked: '2026-12-13'
+  expect:
+  - When you install Kyverno via Helm, additional services are created inside the kyverno Namespace which expose
+    metrics on port 8000
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

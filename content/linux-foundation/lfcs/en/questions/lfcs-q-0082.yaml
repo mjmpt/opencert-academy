@@ -1,0 +1,45 @@
+id: lfcs-q-0082
+exam: lfcs
+objective_ids:
+- lfcs-essential-commands-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A write to `/srv/archive` fails with no space left. The host has several filesystems, and `/` still appears
+  to have free capacity.
+question: Which command best checks available space on the filesystem containing the failed path?
+options:
+- id: a
+  text: '`du -sh /srv/archive` to display filesystem free blocks.'
+- id: b
+  text: '`lsblk` to report free capacity within the mounted directory.'
+- id: c
+  text: '`find /srv/archive -type f | wc -l` to report available bytes.'
+- id: d
+  text: '`df -h /srv/archive` to report the containing mounted filesystem.'
+answer:
+- d
+explanation:
+  correct: '`df` reports space for the filesystem that contains the supplied path, which distinguishes `/srv/archive`
+    from the root mount.'
+  wrong:
+    a: '`du` estimates space used by the directory''s visible contents. It does not report free filesystem capacity.'
+    b: '`lsblk` lists block devices and their layout. It does not report available space for a directory''s mounted
+      filesystem.'
+    c: Counting files says nothing about free data blocks and may be slow on a large tree.
+sources:
+- url: https://www.man7.org/linux/man-pages/man1/df.1.html
+  title: df(1) GNU coreutils manual page
+  checked: '2026-12-13'
+  expect:
+  - df displays the amount of space available on the file system containing each file name argument
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

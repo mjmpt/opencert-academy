@@ -1,0 +1,22 @@
+id: ghactions-q-0043
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo prueba tres versiones de lenguaje en dos sistemas operativos. No hay entradas include
+  ni exclude, y todos los valores de la matriz son matrices literales.
+question: ¿Cuántas ejecuciones de trabajo crea la matriz?
+options:
+- id: a
+  text: Seis, una por cada combinación de lenguaje y sistema operativo.
+- id: b
+  text: Cinco, una por cada valor de eje distinto, excepto la categoría duplicada.
+- id: c
+  text: Tres, una por cada versión de lenguaje.
+- id: d
+  text: Dos, una por cada sistema operativo.
+explanation:
+  correct: Cada valor de lenguaje se combina con cada valor de sistema operativo, por lo que la expansión contiene
+    tres por dos configuraciones.
+  wrong:
+    b: Los valores de matriz de distintos ejes se combinan, no se cuentan como una lista plana de etiquetas únicas.
+    c: Esto cuenta solo el eje de lenguaje e ignora las opciones independientes de sistemas operativos.
+    d: Esto cuenta solo los sistemas operativos y omite las variantes de lenguaje que se ejecutan en cada uno.

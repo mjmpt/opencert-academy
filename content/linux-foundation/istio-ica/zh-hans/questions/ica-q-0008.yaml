@@ -1,0 +1,20 @@
+id: ica-q-0008
+exam: istio-ica
+lang: zh-hans
+scenario: 运维人员在清理期间移除了 CNI 和 ztunnel 发布版本后，ambient 集群中已接入的服务失去连接。工作负载仍保留 ambient 接入标签。
+question: 采用什么清理顺序可以避免这次中断？
+options:
+- id: a
+  text: 取消工作负载接入，验证其流量路径，然后移除 ambient chart
+- id: b
+  text: 移除 waypoint 部署，然后立即删除 ztunnel 和 CNI
+- id: c
+  text: 先删除 base chart，让 Kubernetes 移除流量重定向
+- id: d
+  text: 保留命名空间标签，只删除 Istio 控制平面
+explanation:
+  correct: 应先将工作负载移出 ambient 数据平面并检查其连接情况，然后再移除节点代理和 CNI 组件。
+  wrong:
+    b: 移除 waypoint 不会使工作负载退出 ambient 模式。在工作负载仍处于接入状态时删除 ztunnel 和 CNI，可能导致流量重定向规则失去所需组件。
+    c: 删除 base chart 并不是清除已接入 Pod 流量重定向的文档规定方法。这样还会在未先保护工作负载流量的情况下移除基础资源。
+    d: 保留 ambient 标签会使工作负载继续被选为 ambient 模式的对象。仅移除 istiod 无法实现安全的流量切换。

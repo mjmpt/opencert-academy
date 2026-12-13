@@ -1,0 +1,25 @@
+id: ghf-q-0009
+exam: github-foundations
+lang: es
+scenario: El equipo de catálogo de la biblioteca quiere crear una función de búsqueda sin modificar la rama predeterminada
+  hasta que las personas revisoras acepten el trabajo.
+question: ¿Qué concepto debería usar el desarrollador para mantener una línea de trabajo separada dentro del proyecto
+  existente?
+options:
+- id: a
+  text: Un commit, porque cada commit permanece fuera del repositorio hasta que se revisa.
+- id: b
+  text: Una rama, porque permite el desarrollo aislado dentro del repositorio.
+- id: c
+  text: Un repositorio, porque cada función propuesta requiere un contenedor de proyecto independiente.
+- id: d
+  text: Un remoto, porque las copias remotas impiden modificar la rama predeterminada.
+explanation:
+  correct: Una rama proporciona una línea de desarrollo separada dentro de un repositorio, lo que permite proponer
+    el trabajo de la función para su revisión antes de integrarlo.
+  wrong:
+    a: Un commit registra una captura. Por sí solo, no crea una línea de desarrollo separada.
+    c: La función se puede desarrollar en una rama del repositorio existente; este flujo de trabajo no requiere
+      un repositorio independiente.
+    d: Un remoto es un repositorio almacenado en otro lugar. No es el mecanismo para separar la línea de trabajo
+      de una función.

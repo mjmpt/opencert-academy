@@ -1,0 +1,20 @@
+id: lfcs-q-0087
+exam: lfcs
+lang: ja
+scenario: 更新された証明書の`notAfter`日付は45日後です。保守ポリシーでは、残りが60日未満になったときに警告する必要がありますが、ホスト名とチェーンは別途確認します。
+question: この60日間の有効期限ウィンドウに対して証明書をテストするチェックはどれですか？
+options:
+- id: a
+  text: '`openssl x509 -in edge.pem -noout -checkhost portal.example.net`'
+- id: b
+  text: '`openssl x509 -in edge.pem -noout -fingerprint -sha256`'
+- id: c
+  text: '`openssl verify -show_chain -CAfile roots.pem edge.pem`'
+- id: d
+  text: '`openssl x509 -in edge.pem -noout -checkend 5184000`'
+explanation:
+  correct: 60日は5,184,000秒であり、`-checkend`はこの期間内に期限が迫っているかを評価します。
+  wrong:
+    a: ホストのチェックでは名前の一致を検証し、有効期限が将来の期間内にあるかどうかは比較しません。
+    b: フィンガープリントは証明書のバイト列を識別するもので、有効期限までの残り時間は判定できません。
+    c: チェーン検証では信頼性と現在の証明書の有効性をテストします。要求されたしきい値に基づく警告ではありません。

@@ -1,0 +1,20 @@
+id: lfcs-q-0035
+exam: lfcs
+lang: ja
+scenario: 設定変更により、Linuxサーバーでパスワード認証が無効になります。管理者は、現在のセッションを開いたままSSHデーモンを再読み込みする前に、構文を確認したいと考えています。
+question: 再読み込みを適用せずに、デーモン設定の構文エラーを確認するコマンドはどれですか？
+options:
+- id: a
+  text: ssh -G server-alias
+- id: b
+  text: sudo sshd -t
+- id: c
+  text: ssh-keygen -R server.example.net
+- id: d
+  text: sudo systemctl restart sshd
+explanation:
+  correct: '`sshd -t`は、新しいサービスインスタンスを起動したり、実行中のデーモンを再読み込みしたりせずに、デーモン設定とホスト鍵の有効性を検査します。'
+  wrong:
+    a: '`ssh -G`は、宛先に対するクライアント設定の評価結果を出力します。サーバーデーモンの設定は解析しません。'
+    c: これは、クライアントのknown-hostsデータからホストエントリを削除します。ホストの識別履歴を弱めるうえ、デーモンの構文も確認しません。
+    d: 再起動するとサービスの変更が適用され、接続が切断される可能性があります。構文だけを検証する手順ではありません。

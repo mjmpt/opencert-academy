@@ -1,0 +1,45 @@
+id: cca-q-0056
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-cluster-mesh-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A remote service name resolves and endpoints appear, but application requests time out.
+question: Which troubleshooting sequence best isolates the remaining issue?
+options:
+- id: a
+  text: Enable a single shared Kubernetes API server so both clusters use one control plane.
+- id: b
+  text: After discovery, inspect endpoint health, network reachability, policy, and application response as separate
+    layers.
+- id: c
+  text: Expose every workload through a public load balancer and rely on external DNS only.
+- id: d
+  text: Replace the Cilium datapath with a mandatory application proxy between every pod.
+answer:
+- b
+explanation:
+  correct: With discovery confirmed, separately checking endpoint health, reachability, policy, and application
+    response helps locate the failing layer.
+  wrong:
+    a: A shared API server does not diagnose a timeout once service discovery and endpoint visibility are working.
+    c: Public exposure and external DNS do not isolate failures in the existing cross-cluster request path.
+    d: A mandatory application proxy is not a troubleshooting sequence and may introduce unrelated changes.
+sources:
+- url: https://docs.cilium.io/en/stable/network/clustermesh/load-balancing/
+  title: Load-balancing & Service Discovery, Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - ServiceExport and ServiceImport resources
+  - Cluster Mesh
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

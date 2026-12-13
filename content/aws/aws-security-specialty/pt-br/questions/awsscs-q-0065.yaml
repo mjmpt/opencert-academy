@@ -1,0 +1,28 @@
+id: awsscs-q-0065
+exam: aws-security-specialty
+lang: pt-br
+scenario: Durante uma migração de chave, uma equipe altera um segredo de uma chave KMS gerenciada pelo cliente antiga
+  para uma nova. O plano de segurança determina que a versão atual do segredo só possa ser descriptografada por
+  meio da nova chave.
+question: Qual ação está de acordo com o comportamento documentado das versões?
+options:
+- id: a
+  text: Criar uma nova versão do segredo com a nova chave, verificar a recuperação e planejar a retenção da chave
+    antiga.
+- id: b
+  text: Alterar a associação da chave e presumir que todas as versões retidas agora exigem apenas a nova chave.
+- id: c
+  text: Excluir a chave antiga antes de alterar a chave associada ao segredo.
+- id: d
+  text: Remover todas as permissões do KMS e confiar na política de recursos do segredo para descriptografar o valor.
+explanation:
+  correct: A AWS documenta a criação de uma nova versão do segredo com a nova chave quando o objetivo é que a versão
+    atual exija essa chave. A chave antiga deve permanecer disponível até que as necessidades de retenção e reversão
+    sejam consideradas.
+  wrong:
+    b: A reassociação pode criptografar novamente as versões atual e preparadas, enquanto versões existentes podem
+      continuar utilizáveis com a chave anterior; ela, por si só, não estabelece o comportamento exclusivo especificado.
+    c: Excluir primeiro a chave antiga pode impedir que o Secrets Manager descriptografe versões existentes durante
+      a migração.
+    d: O Secrets Manager usa o KMS para descriptografar a chave de dados criptografada, portanto remover todas as
+      autorizações do KMS impede a recuperação do texto simples.

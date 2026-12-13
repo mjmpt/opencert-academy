@@ -1,0 +1,16 @@
+id: itil-q-0076
+exam: itil5f
+lang: pl
+scenario: "Zamiast formularzy z podpisami organowi zatwierdzającemu zmiany przedstawia się dowody z pipeline, takie jak testy automatyczne, przeglądy i historia wdrożeń. Jakość audytu rośnie, a czas realizacji maleje."
+question: "Jakie połączenie praktyk przedstawiono?"
+options:
+  - { id: a, text: "Zarządzanie incydentami przejmuje odpowiedzialność za wdrożenia" }
+  - { id: b, text: "Usunięcie zarządzania zmianami" }
+  - { id: c, text: "Zarządzanie problemami zatwierdza wydania" }
+  - { id: d, text: "Enablement zmian w ITIL wykorzystuje dowody z pipeline DevOps, aby szybciej podejmować kontrolowane decyzje" }
+explanation:
+  correct: "Enablement zmian wykorzystuje dowody z pipeline do oceny ryzyka i zatwierdzania zmian w tempie dostarczania, zachowując jakość audytu."
+  wrong:
+    a: "Zarządzanie incydentami przywraca działanie usługi. Nie odpowiada za decyzje o wydaniu."
+    b: "Zatwierdzanie oparte na dowodach oznacza, że zarządzanie nadal działa, a nie że zostało usunięte."
+    c: "Zarządzanie problemami bada przyczyny. Nie zatwierdza wydań."

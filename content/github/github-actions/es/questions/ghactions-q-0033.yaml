@@ -1,0 +1,27 @@
+id: ghactions-q-0033
+exam: github-actions
+lang: es
+scenario: Un paso de prueba genera un valor pequeño de `coverage_percent` para otro paso del mismo trabajo. El paso
+  posterior debe decidir si carga un informe.
+question: ¿Qué configuración permite que el valor esté disponible como salida de paso con nombre?
+options:
+- id: a
+  text: Cargue un artefacto de texto en el paso que produce el valor y lea su nombre de archivo automáticamente
+    como una salida de paso.
+- id: b
+  text: Añada el valor a GITHUB_ENV y haga referencia a él a través del contexto steps como si fuera una salida.
+- id: c
+  text: Asigne un id al paso que produce el valor, añada coverage_percent=value a GITHUB_OUTPUT y haga referencia
+    después a la salida de ese paso.
+- id: d
+  text: Defina el valor en la asignación env del nivel del trabajo después de que se haya completado el paso.
+explanation:
+  correct: GITHUB_OUTPUT registra salidas con nombre para el paso actual. Un id en ese paso permite que las expresiones
+    posteriores del flujo de trabajo hagan referencia a sus salidas.
+  wrong:
+    a: Los artefactos transfieren archivos, pero cargar uno no crea una salida de paso con nombre a partir de su
+      nombre de archivo.
+    b: GITHUB_ENV expone variables de entorno a los pasos posteriores, no entradas del mapa outputs del paso que
+      las produce.
+    d: Una asignación de entorno en el nivel del trabajo es una configuración del flujo de trabajo que se evalúa
+      para el trabajo. Un paso completado no puede modificar esa asignación.

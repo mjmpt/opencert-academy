@@ -1,0 +1,43 @@
+id: vault-q-0098
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-7c
+type: single
+difficulty_target: medium
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands
+  title: Vault CLI | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - VAULT_CACERT
+  - Used to verify SSL certificates for the server
+origin: ai-draft
+lang: en
+scenario: A CLI connection fails because the server certificate is signed by the company’s private CA.
+question: What is the best first configuration change?
+options:
+- id: a
+  text: Set VAULT_SKIP_VERIFY and leave it enabled for all later sessions.
+- id: b
+  text: Replace VAULT_ADDR with the storage backend address.
+- id: c
+  text: Configure VAULT_CACERT with the approved PEM CA file and verify the endpoint hostname.
+- id: d
+  text: Put the CA certificate contents into VAULT_TOKEN.
+answer:
+- c
+explanation:
+  correct: VAULT_CACERT supplies a local PEM CA file for certificate verification; fix trust and hostname configuration.
+  wrong:
+    a: Skipping verification bypasses server certificate checks instead of fixing trust.
+    b: The CLI should connect to the Vault API address, not the backend storage address.
+    d: A CA certificate verifies the server; it is not a client token.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

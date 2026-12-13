@@ -1,0 +1,43 @@
+id: ckad-q-0067
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Service should be reachable only by pods inside the cluster.
+question: Which Service type is the normal fit?
+options:
+- id: a
+  text: ClusterIP, because it provides an internal Service endpoint by default.
+- id: b
+  text: LoadBalancer, because every Service requires a cloud address.
+- id: c
+  text: ExternalName, because it creates a virtual IP inside the cluster.
+- id: d
+  text: NodePort, because it reserves an address for each backend pod.
+answer:
+- a
+explanation:
+  correct: ClusterIP is the default internal Service type. NodePort and LoadBalancer provide exposure beyond the
+    cluster network path; ExternalName provides DNS aliasing.
+  wrong:
+    b: "LoadBalancer is used to expose a Service through an external load balancer when supported; it is unnecessary for cluster-internal access."
+    c: "ExternalName creates a DNS alias to an external name; it does not allocate a virtual IP inside the cluster."
+    d: "NodePort exposes a port on cluster nodes; it does not reserve an address for each backend Pod."
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - a method for exposing a network application
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

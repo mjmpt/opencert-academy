@@ -1,0 +1,22 @@
+id: az700-q-0032
+exam: az-700
+lang: pt-br
+scenario: Um engenheiro de segurança precisa que apenas o tráfego selecionado do Virtual WAN seja inspecionado por
+  uma NVA de firewall integrada.
+question: Qual abordagem limita melhor as alterações de rota não intencionais?
+options:
+- id: a
+  text: Propagar todas as rotas para uma única tabela padrão e inspecionar todos os fluxos
+- id: b
+  text: Definir uma política de rota para os prefixos selecionados e validar os caminhos de ida e volta
+- id: c
+  text: Remover as conexões de VNet para impedir que as filiais alcancem as redes spoke
+- id: d
+  text: Implantar qualquer VM do Marketplace no hub e defini-la como próximo salto
+explanation:
+  correct: Uma política de rota seletiva direciona o tráfego pretendido pela inspeção. Verifique as duas direções
+    para que a inspeção com estado veja fluxos simétricos.
+  wrong:
+    a: Propagar todas as rotas de forma ampla pode alterar tráfego não relacionado e não é seletivo.
+    c: Remover conexões não implementa a inspeção seletiva e interrompe a conectividade necessária.
+    d: Somente integrações qualificadas podem ser implantadas como NVAs integradas no hub.

@@ -1,0 +1,42 @@
+id: awsdeng-q-0087
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An auditor asks for every SQL statement run against a cluster, including statements submitted by BI tools.
+question: Is Query Editor v2 history sufficient?
+options:
+- id: a
+  text: Yes, it automatically imports all client query history
+- id: b
+  text: No, it shows queries run through Query Editor v2, not every client
+- id: c
+  text: No, because Query Editor v2 never stores query history
+- id: d
+  text: Yes, if Limit 100 is disabled
+answer:
+- b
+explanation:
+  correct: The documented history scope is queries run using Query Editor v2.
+  wrong:
+    a: The editor does not claim to import all clients.
+    c: Query Editor v2 does provide query history for its own editor and notebook tabs.
+    d: Result limits do not change history scope.
+sources:
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2-history.html
+  title: Viewing query and tab history
+  checked: '2026-12-13'
+  expect:
+  - Only queries that you ran using query editor v2 appear in the query history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

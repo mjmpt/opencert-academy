@@ -1,0 +1,46 @@
+id: tfadv-q-0066
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-5c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A runner can reach the cloud API, but the provider reports that an expected role is unavailable. An engineer
+  wants to print all credential environment variables into the job log.
+question: What is the safest next diagnostic step?
+options:
+- id: a
+  text: Verify the active principal with the cloud identity tool and inspect a narrowly scoped provider log for
+    one run.
+- id: b
+  text: Replace the provider with a newer version before checking which identity the runner uses.
+- id: c
+  text: Print every environment variable and upload the complete job log to a public issue.
+- id: d
+  text: Disable API authorization checks temporarily so the plan can identify the missing role.
+answer:
+- a
+explanation:
+  correct: Confirm the runtime identity without exposing secret values, then collect bounded diagnostics. Provider
+    logs can be reviewed and redacted before sharing.
+  wrong:
+    b: A version change does not establish which identity the process is using and adds an uncontrolled variable.
+    c: Environment dumps and raw job logs may disclose secrets and should not be made public.
+    d: Disabling authorization is unsafe and does not diagnose the configured principal.
+sources:
+- url: https://developer.hashicorp.com/terraform/internals/debugging
+  title: Enable Terraform logs
+  checked: '2026-12-13'
+  expect:
+  - TF_LOG_PROVIDER
+  - detailed logs to appear on stderr
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

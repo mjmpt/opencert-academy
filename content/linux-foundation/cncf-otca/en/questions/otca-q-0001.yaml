@@ -1,0 +1,47 @@
+id: otca-q-0001
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A grocery delivery service sees checkout failures rise after a deployment. The on-call engineer needs
+  to determine whether the failure rate changed across the whole service during the last 20 minutes.
+question: Which telemetry should the engineer inspect first?
+options:
+- id: a
+  text: A sampled trace showing the spans of one checkout request.
+- id: b
+  text: A log line from one request containing a timeout message.
+- id: c
+  text: A metric showing failed requests over time by service version.
+- id: d
+  text: A CPU profile collected from one application process.
+answer:
+- c
+explanation:
+  correct: A metric can aggregate failures over a time window and show whether the service-wide rate changed. A
+    trace represents an individual operation and is better for locating work within a request. A log records an
+    event but does not by itself provide the same aggregate trend. A profile samples runtime resource use rather
+    than the service failure rate.
+  wrong:
+    a: The trace is useful for examining one request path, but it cannot establish the aggregate failure trend by
+      itself.
+    b: A log line gives event detail for one occurrence, not a population trend.
+    d: A CPU profile helps inspect runtime resource use and does not directly show checkout failure rate.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/
+  title: Signals | OpenTelemetry
+  checked: '2026-12-13'
+  expect:
+  - The purpose of OpenTelemetry is to collect, process, and export
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

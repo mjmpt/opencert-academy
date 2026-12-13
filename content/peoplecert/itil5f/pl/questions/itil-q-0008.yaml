@@ -1,0 +1,16 @@
+id: itil-q-0008
+exam: itil5f
+lang: pl
+scenario: "Usługa kadrowo-płacowa oferuje w jednym pakiecie dostęp do pasków płacowych, pomoc w rozliczeniach podatkowych i infolinię doradczą. Pracownicy czasami korzystają tylko z dostępu do pasków płacowych."
+question: "Jak nazywa się pakiet, a jak jego części?"
+options:
+  - { id: a, text: "Części to usługi, a pakiet to licencja na produkt" }
+  - { id: b, text: "Dostęp do zasobów nie ma związku z ofertami usługowymi" }
+  - { id: c, text: "Pakiet to oferta usługowa, a jej elementy są wykorzystywane w ramach interakcji usługowych obejmujących działania, przekazywanie towarów i dostęp do zasobów" }
+  - { id: d, text: "Oferta usługowa istnieje tylko wtedy, gdy wszystkie jej części są używane razem" }
+explanation:
+  correct: "Oferta usługowa to co najmniej jedna usługa zapakietowana w celu zaspokojenia potrzeby konsumenta. Interakcje łączą działania, przekazywanie towarów i dostęp do zasobów."
+  wrong:
+    a: "Warunki licencji opisują prawa handlowe. Nie definiują oferty ani jej interakcji."
+    b: "Dostęp do zasobów, takich jak portal pasków płacowych, to podstawowa forma interakcji usługowej."
+    d: "Konsumenci mogą korzystać z poszczególnych części oferty. Pakiet nie wymusza korzystania ze wszystkiego albo z niczego."

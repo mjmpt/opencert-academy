@@ -1,0 +1,46 @@
+id: awsdeng-q-0024
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Telemetry object reads vary by customer and month. The team cannot predict which objects will be read,
+  but low-latency access is preferred when an object remains in an active tier.
+question: Which S3 class should the engineer evaluate first?
+options:
+- id: a
+  text: S3 One Zone-IA, because it automatically tiers unknown patterns.
+- id: b
+  text: S3 Glacier Deep Archive, because it provides immediate access without restore.
+- id: c
+  text: S3 Intelligent-Tiering, with archive tiers enabled only if asynchronous retrieval is acceptable.
+- id: d
+  text: S3 Standard-IA, because it automatically monitors and changes object tiers.
+answer:
+- c
+explanation:
+  correct: Intelligent-Tiering is intended for unknown or changing access patterns. Optional archive tiers require
+    restore and should only be used when asynchronous access works.
+  wrong:
+    a: One Zone-IA is an infrequent-access class with single-AZ resilience, not automatic pattern-based tiering.
+    b: Deep Archive is not an immediate retrieval path.
+    d: Standard-IA does not automatically monitor and move objects between access tiers.
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes
+  checked: '2026-12-13'
+  expect:
+  - unknown or changing access patterns
+  - first need to restore
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

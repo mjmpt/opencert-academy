@@ -1,0 +1,44 @@
+id: kcsa-q-0076
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A help-desk operator presents a valid identity credential to the Kubernetes API. The security team now
+  needs to determine whether the operator may list Secrets in namespace `benefits`.
+question: Which control makes that permission decision?
+options:
+- id: a
+  text: Authorization, which evaluates the requested action and resource scope.
+- id: b
+  text: Encryption at rest, which protects stored control-plane data.
+- id: c
+  text: Authentication, which establishes the caller's username.
+- id: d
+  text: NetworkPolicy, which filters packets between Pods.
+answer:
+- a
+explanation:
+  correct: After authentication establishes identity, authorization determines whether that identity may perform
+    the requested API action on the resource.
+  wrong:
+    b: Encryption at rest protects stored data and does not decide API access.
+    c: Authentication identifies the requester; it does not grant the requested permission.
+    d: NetworkPolicy addresses Pod network traffic rather than API resource permissions.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Transport security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

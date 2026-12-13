@@ -1,0 +1,26 @@
+id: ghf-q-0104
+exam: github-foundations
+lang: es
+scenario: Una biblioteca compartida es visible para los miembros de la empresa, pero solo sus responsables de mantenimiento
+  deben poder integrar cambios.
+question: ¿Qué configuración respalda mejor este objetivo?
+options:
+- id: a
+  text: Mantener el repositorio oculto y enviar archivos del código a quienes los soliciten.
+- id: b
+  text: Dar a todos los miembros permisos de administración del repositorio y pedirles que se limiten por cuenta
+    propia.
+- id: c
+  text: Trasladar el repositorio a una cuenta personal propiedad de su desarrollador principal.
+- id: d
+  text: Usar acceso amplio de lectura y conceder acceso de escritura al equipo responsable del mantenimiento.
+explanation:
+  correct: El acceso amplio de lectura facilita el descubrimiento, mientras que limitar el acceso de escritura al
+    equipo responsable del mantenimiento controla quién puede integrar cambios.
+  wrong:
+    a: Mantener el repositorio oculto y enviar archivos del código impide que los miembros de la empresa encuentren
+      fácilmente la biblioteca y colaboren en ella.
+    b: Los permisos de administración del repositorio conceden privilegios excesivos a todos los miembros y no limitan
+      la integración de cambios al equipo responsable del mantenimiento.
+    c: Una cuenta personal vincula la propiedad a un solo desarrollador y no proporciona un acceso compartido adecuado
+      para toda la empresa.

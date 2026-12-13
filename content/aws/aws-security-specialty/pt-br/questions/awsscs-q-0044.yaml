@@ -1,0 +1,30 @@
+id: awsscs-q-0044
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um serviço de CI hospedado pode emitir tokens OIDC para trabalhos individuais. Um pipeline precisa carregar
+  artefatos de implantação em um único bucket de produção, e a equipe de segurança proíbe segredos persistentes
+  da AWS nas configurações do repositório.
+question: Qual projeto concede acesso à AWS ao pipeline e restringe qual carga de trabalho pode assumir a função?
+options:
+- id: a
+  text: Crie um usuário do IAM e armazene sua chave de acesso como um segredo de CI para toda a organização, usado
+    por todos os repositórios.
+- id: b
+  text: Permita que qualquer token OIDC autenticado do provedor assuma uma função com permissões de administrador.
+- id: c
+  text: Configure o provedor OIDC e as condições de confiança da função para o repositório e o contexto de trabalho
+    pretendidos e, em seguida, conceda apenas as ações necessárias no bucket.
+- id: d
+  text: Incorpore a chave de acesso temporária de uma função no arquivo do fluxo de trabalho e renove-a manualmente
+    antes de cada lançamento.
+explanation:
+  correct: O OIDC permite que uma carga de trabalho compatível troque um token do provedor por credenciais temporárias
+    da função. As condições de confiança devem identificar a carga de trabalho pretendida, enquanto as permissões
+    da função devem limitar o acesso aos artefatos.
+  wrong:
+    a: Uma chave compartilhada de longa duração cria um ciclo de vida de segredo amplo e dá a repositórios não relacionados
+      a mesma identidade da AWS.
+    b: Um provedor, por si só, não distingue o trabalho pretendido, e as permissões de administrador excedem em
+      muito as necessidades da tarefa com artefatos.
+    d: As credenciais temporárias são geradas dinamicamente e expiram; incluir uma cópia no código-fonte do fluxo
+      de trabalho é pouco confiável e inseguro.

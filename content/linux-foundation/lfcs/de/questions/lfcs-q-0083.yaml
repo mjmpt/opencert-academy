@@ -1,0 +1,25 @@
+id: lfcs-q-0083
+exam: lfcs
+lang: de
+scenario: Ein Mail-Spool meldet, dass keine Nachrichtendateien erstellt werden können. `df -h /var/spool/mail` zeigt
+  beträchtlichen freien Speicherplatz an, aber der Spool enthält viele sehr kleine Dateien.
+question: Welche Messgröße sollte der Administrator als Nächstes für das betroffene Dateisystem prüfen?
+options:
+- id: a
+  text: '`df -h /`, um nur die Blockverfügbarkeit des Root-Dateisystems zu prüfen.'
+- id: b
+  text: '`du --apparent-size -s /var/spool/mail`, um die Anzahl freier Inodes zu prüfen.'
+- id: c
+  text: '`df -i /var/spool/mail`, um die Verfügbarkeit von Inodes zu prüfen.'
+- id: d
+  text: '`ls -l /var/spool/mail`, um die Inode-Obergrenze des Dateisystems zu berechnen.'
+explanation:
+  correct: '`df -i` gibt die Inode-Auslastung an. Ein Dateisystem kann noch freie Datenblöcke, aber keine freien
+    Inodes mehr zum Erstellen zusätzlicher Dateien haben.'
+  wrong:
+    a: Das Root-Dateisystem enthält möglicherweise nicht den Spool. Die Prüfung muss auf den fehlgeschlagenen Pfad
+      zielen.
+    b: Der Modus für die scheinbare Größe von `du` schätzt die logische Größe sichtbarer Dateien in Bytes. Er gibt
+      nicht die Anzahl freier Inodes an.
+    d: Eine Verzeichnisauflistung zeigt Einträge an, berechnet aber weder die Gesamtzahl noch die verfügbare Anzahl
+      der Inodes der Einhängung.

@@ -1,0 +1,20 @@
+id: lpiweb-q-0045
+exam: lpi-web
+lang: ja
+scenario: アプリケーションは承認済みのメンテナンス件数を、limitという名前のconstバインディングに保存しています。後続の処理では、hostsという名前のconst配列にすでに格納されているホストオブジェクトを1つ更新する必要があります。
+question: この場合、constで許可されることを説明している文はどれですか？
+options:
+- id: a
+  text: limitの再代入は許可するが、すべてのホストオブジェクトは凍結する。
+- id: b
+  text: hostsの再バインドは防ぐが、その内容は自動的に凍結しない。
+- id: c
+  text: limitの再代入とhostsの変更の両方を防ぐ。
+- id: d
+  text: limitとhostsの値を文字列にする。
+explanation:
+  correct: constはバインディングの再代入を防ぎますが、参照先のオブジェクトや配列は変更できます。
+  wrong:
+    a: constはバインディングの再代入を許可しません。
+    c: constは配列やその要素を不変にしません。
+    d: constは再代入の規則に影響しますが、値の型は変更しません。

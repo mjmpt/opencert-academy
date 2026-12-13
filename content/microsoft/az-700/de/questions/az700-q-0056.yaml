@@ -1,0 +1,24 @@
+id: az700-q-0056
+exam: az-700
+lang: de
+scenario: Ein Team ordnet einem gesicherten Virtual-WAN-Hub eine Azure-Firewall-Richtlinie zu, doch der Internetdatenverkehr
+  der Zweigstelle wird weiterhin lokal weitergeleitet.
+question: Was sollte der Techniker zuerst überprüfen?
+options:
+- id: a
+  text: Ob die Firewallrichtlinie für jedes öffentliche Ziel eine Netzwerkregel enthält
+- id: b
+  text: Ob die Sicherheits- und Routingkonfiguration des Hubs den Internetdatenverkehr über Azure Firewall leitet
+- id: c
+  text: Ob das Workload-Subnetz in AzureFirewallSubnet umbenannt wurde
+- id: d
+  text: Ob die WAF-Richtlinie auf Prevention festgelegt ist
+explanation:
+  correct: Die Zuordnung einer Richtlinie belegt nicht, dass der vorgesehene Datenverkehr durch die Firewall geleitet
+    wird. Überprüfen Sie die Routingkonfiguration des gesicherten Hubs.
+  wrong:
+    a: Das beschriebene fehlende Verhalten betrifft die Verkehrssteuerung, nicht eine pauschale Regel für alle öffentlichen
+      Ziele.
+    c: AzureFirewallSubnet ist ein Firewallbereitstellungs-Subnetz in einem VNet und behebt kein Routing von Zweigstellen
+      im Virtual WAN.
+    d: WAF steuert HTTP-Anwendungsdatenverkehr und leitet keinen Internetdatenverkehr von Virtual-WAN-Zweigstellen.

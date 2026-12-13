@@ -1,0 +1,49 @@
+id: awsscs-q-0055
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a controlled connectivity test, a team must confirm whether traffic used the expected network interfaces
+  and whether the client negotiated TLS. The application payload contains regulated records and must not be collected
+  for troubleshooting.
+question: Which evidence plan best answers both questions while avoiding payload capture?
+options:
+- id: a
+  text: Rely on the private subnet designation as proof of route and encryption.
+- id: b
+  text: Use only VPC Flow Logs because they include decrypted application contents.
+- id: c
+  text: Copy production packets to an engineer laptop and inspect the records manually.
+- id: d
+  text: Use VPC Flow Logs for the path and TLS-aware service metadata for negotiation.
+answer:
+- d
+explanation:
+  correct: Flow Logs can validate the network path, while service-side TLS metadata can report the negotiated connection
+    properties without requiring payload collection.
+  wrong:
+    a: A subnet label alone does not establish the actual route used or whether the application protocol negotiated
+      TLS.
+    b: Flow Logs are network metadata and do not include decrypted application payloads or establish the negotiated
+      TLS properties.
+    c: Capturing sensitive payloads is unnecessary when metadata can answer the questions and creates avoidable
+      exposure of regulated records.
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+  title: Logging IP traffic using VPC Flow Logs
+  checked: '2026-12-13'
+  expect:
+  - capture information about the IP traffic going to and from network interfaces
+  - does not affect network throughput or latency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

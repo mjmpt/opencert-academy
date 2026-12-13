@@ -1,0 +1,20 @@
+id: awsdop-q-0036
+exam: aws-devops-pro
+lang: ko
+scenario: Control Tower 랜딩 존이 생기기 전에 생성된 AWS 계정이 있습니다. 팀은 Organizations에 계정이 표시되면 관리 대상이 된다고 가정합니다.
+question: 다음 단계로 가장 적절한 것은 무엇입니까?
+options:
+- id: a
+  text: 같은 이메일 주소로 두 번째 계정을 생성합니다
+- id: b
+  text: FullAWSAccess를 연결하고 온보딩을 완료로 표시합니다
+- id: c
+  text: 기존 계정을 등록하고 필수 랜딩 존 기준을 충족하도록 수정합니다
+- id: d
+  text: 계정 구성을 검토하지 않고 StackSet을 생성합니다
+explanation:
+  correct: 기존 계정은 Control Tower 거버넌스 및 기준 기대치에 부합하기 전에 등록과 수정이 필요할 수 있습니다.
+  wrong:
+    a: 기존 계정은 계정을 복제하는 방식으로 관리되지 않으며 혼란을 초래할 수 있습니다.
+    b: 광범위한 SCP 정책만으로 등록, 로깅, 제어 상태 또는 워크로드 준비 상태가 입증되지는 않습니다.
+    d: StackSet은 리소스를 배포할 수 있지만, 그 자체로 계정을 Control Tower 거버넌스에 등록하지는 않습니다.

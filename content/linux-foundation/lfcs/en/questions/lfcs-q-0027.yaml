@@ -1,0 +1,47 @@
+id: lfcs-q-0027
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-networking-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application server reaches an internal DNS server by IP, and an IP route lookup selects the expected
+  gateway. The fully qualified service name still fails, but other names resolve.
+question: Which next investigation most directly targets a name-specific resolution failure?
+options:
+- id: a
+  text: Check the relevant DNS zone record and the resolver's per-link DNS and search-domain status.
+- id: b
+  text: Flush every IPv4 address and wait for DHCP to assign new values.
+- id: c
+  text: Replace the default gateway with the DNS server address.
+- id: d
+  text: Turn off IPv6 globally so the DNS query uses IPv4.
+answer:
+- a
+explanation:
+  correct: Existing name resolution and working routing narrow the issue to the queried record or resolver path,
+    including per-link DNS selection.
+  wrong:
+    b: Renewing addressing is not supported by the evidence and could interrupt a server whose network settings
+      already work.
+    c: A DNS server is not normally the next hop for unrelated destinations; replacing the default gateway would
+      disrupt routing.
+    d: Other names resolve, so disabling IPv6 globally is an unnecessarily broad change and does not repair a missing
+      DNS record.
+sources:
+- url: https://freedesktop.org/software/systemd/man/latest/resolved.conf.html
+  title: systemd-resolved configuration
+  checked: 2026-12-13
+  expect:
+  - per-link DNS servers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

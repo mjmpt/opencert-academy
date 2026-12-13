@@ -1,0 +1,45 @@
+id: pcdb-q-0054
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Bigtable application uses multi-cluster routing for nearby reads. A user writes a profile update in
+  one region and immediately reads that profile through a client routed to another region.
+question: What behavior should the application team account for?
+options:
+- id: a
+  text: Every remote read is guaranteed to return the latest write immediately
+- id: b
+  text: Multi-cluster routing sends all reads to the first cluster created
+- id: c
+  text: Replication is eventually consistent, so a remote read might briefly return older data
+- id: d
+  text: The application must send writes to every cluster directly to preserve consistency
+answer:
+- c
+explanation:
+  correct: Bigtable replication with multi-cluster routing is eventually consistent, so the remote cluster can temporarily
+    lag behind the cluster that accepted the write.
+  wrong:
+    a: Eventual consistency does not promise immediate visibility of a write across regions.
+    b: Multi-cluster routing can route to a nearby cluster, rather than pinning all reads to the first cluster.
+    d: Replication propagates changes between clusters; independently issuing the same write everywhere is not the
+      documented consistency mechanism.
+sources:
+- url: https://docs.cloud.google.com/bigtable/docs/replication-overview?hl=en
+  title: Replication overview (Google Cloud Bigtable)
+  checked: '2026-12-13'
+  expect:
+  - consistency between clusters is eventual
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

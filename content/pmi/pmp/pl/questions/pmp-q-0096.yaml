@@ -1,0 +1,16 @@
+id: pmp-q-0096
+exam: pmp
+lang: pl
+scenario: 'Wartość biznesową analizuje się dopiero przy zamknięciu projektu. W połowie jego realizacji zmiana warunków rynkowych unieważnia pierwotną korzyść, ale wydatki trwają jeszcze przez cztery miesiące.'
+question: 'Który mechanizm został naruszony?'
+options:
+  - { id: a, text: 'Examine the business value throughout the project' }
+  - { id: b, text: 'Identify value components at initiation' }
+  - { id: c, text: 'Verify measurement at closure' }
+  - { id: d, text: 'Evaluate delivery options at planning' }
+explanation:
+  correct: 'Analiza wartości biznesowej przez cały projekt ma właśnie pozwalać dostrzec odpowiednio wcześnie, że korzyści przestały być osiągalne, i podjąć działania.'
+  wrong:
+    b: 'Składniki wartości określono na etapie inicjowania. Nie przeprowadzono ponownej analizy.'
+    c: 'Pomiar przy zamknięciu następuje po poniesieniu strat.'
+    d: 'Opcje wybrane podczas planowania nie pozwalają śledzić zmian rynkowych.'

@@ -1,0 +1,23 @@
+id: ghf-q-0066
+exam: github-foundations
+lang: pt-br
+scenario: Um gerente de programa precisa discutir quais trabalhos planejados coincidem com uma janela de lançamento
+  específica. A equipe já preencheu os itens do projeto com datas previstas.
+question: Qual layout oferece o suporte mais direto para essa conversa de planejamento?
+options:
+- id: a
+  text: Uma tabela filtrada para itens sem responsável
+- id: b
+  text: Um quadro agrupado por repositório
+- id: c
+  text: Uma tabela classificada pelo número da issue
+- id: d
+  text: Um roteiro que exibe o trabalho em uma linha do tempo
+explanation:
+  correct: O roteiro é uma visualização em formato de linha do tempo, adequada para o planejamento orientado por
+    datas e para visualizar o trabalho em relação a uma janela de lançamento.
+  wrong:
+    a: Um filtro de itens sem responsável responde a uma questão de atribuição, não mostra como o trabalho com datas
+      se alinha a uma janela de lançamento.
+    b: O agrupamento por repositório não mostra quando os itens estão planejados.
+    c: A classificação pelo número da issue usa a ordem de um identificador e não revela a sobreposição de datas.

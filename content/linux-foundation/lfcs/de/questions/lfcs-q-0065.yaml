@@ -1,0 +1,23 @@
+id: lfcs-q-0065
+exam: lfcs
+lang: de
+scenario: Ein Administrator erstellt mit einer nativen systemd-Unit einen Automount für /data/archive. Der Mount wird beim
+  Zugriff auf den Pfad nie aktiviert.
+question: Welches Paar nennt für diesen Pfad zuerst die Automount-Unit und danach die passende Mount-Unit?
+options:
+- id: a
+  text: data-archive.mount und data-archive.automount
+- id: b
+  text: data/archive.mount und data/archive.automount
+- id: c
+  text: data-archive.automount und data-archive.mount
+- id: d
+  text: archive-data.automount und archive-data.mount
+explanation:
+  correct: Die Pfadtrennzeichen werden im Unit-Namen zu Bindestrichen, und Automount und Mount verwenden denselben maskierten
+    Pfadnamen.
+  wrong:
+    a: Die Namen sind korrekt maskiert, aber die angegebene Reihenfolge vertauscht, welches Suffix den Zugriff überwacht und
+      welches den Mount ausführt.
+    b: Schrägstriche bleiben im systemd-Unit-Dateinamen für diesen Pfad nicht als Trennzeichen erhalten.
+    d: Die umgekehrte Reihenfolge der Pfadkomponenten bezeichnet ein anderes Verzeichnis und kann nicht zu /data/archive passen.

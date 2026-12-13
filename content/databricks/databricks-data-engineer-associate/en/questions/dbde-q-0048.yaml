@@ -1,0 +1,43 @@
+id: dbde-q-0048
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-xform-7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations engineer has defined a drop expectation for invalid sensor readings. A daily dashboard must
+  show whether the rejected population is increasing across pipeline updates.
+question: Where should the engineer inspect the expectation results over time?
+options:
+- id: a
+  text: Re-run the source notebook without examining pipeline records
+- id: b
+  text: Read only the task graph's dependency arrows
+- id: c
+  text: Query the pipeline event log for expectation metrics
+- id: d
+  text: Infer the rejected count from the final table row count alone
+answer:
+- c
+explanation:
+  correct: Lakeflow pipeline expectation metrics are emitted to the event log and can be queried to monitor results.
+  wrong:
+    a: Re-running code does not provide a trend record or replace inspection of emitted metrics.
+    b: Dependency arrows describe orchestration ordering, not row-level expectation outcomes.
+    d: A final count alone cannot identify how many rows failed a particular expectation or why.
+sources:
+- url: https://docs.databricks.com/gcp/en/ldp/expectations
+  title: Manage data quality with pipeline expectations
+  checked: '2026-12-13'
+  expect:
+  - Query data quality or expectations metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam guide effective May 4, 2026

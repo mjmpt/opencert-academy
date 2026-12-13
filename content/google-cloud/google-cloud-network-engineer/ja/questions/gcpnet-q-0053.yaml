@@ -1,0 +1,20 @@
+id: gcpnet-q-0053
+exam: google-cloud-network-engineer
+lang: ja
+scenario: 対応担当者は通常のプロジェクトログを閲覧できますが、`_Default`バケットに保存されたData Access監査エントリは読み取れません。ロギングポリシーが有効であることは確認済みです。
+question: 管理者は、対応担当者に対するどのアクセス権を確認すべきですか？
+options:
+- id: a
+  text: Private Logs Viewerロール、または同等のログアクセス権限
+- id: b
+  text: VPCピアリング接続を作成する権限
+- id: c
+  text: パケットミラーリングを有効にする権限
+- id: d
+  text: すべてのサブネットでのNetwork Viewerロール
+explanation:
+  correct: デフォルトバケット内のData Access監査ログへのアクセスには、Private Logs Viewerに含まれる権限が必要です。
+  wrong:
+    b: ピアリング権限では、非公開の監査ログエントリにアクセスできません。
+    c: パケットミラーリングはトラフィックのコピーを制御するものであり、監査ログの可視性とは関係ありません。
+    d: Network Viewerはネットワークリソースの可視性を付与しますが、非公開ログへのアクセスは付与しません。

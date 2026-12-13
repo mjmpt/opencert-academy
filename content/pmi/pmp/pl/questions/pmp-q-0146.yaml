@@ -1,0 +1,20 @@
+id: pmp-q-0146
+exam: pmp
+lang: pl
+scenario: W raportach statusowych procent wykonania jest przepisywany z opinii właścicieli zadań. Prognozy działu finansowego co tydzień przeczą deklaracjom dotyczącym realizacji.
+question: Jakiego czynnika wspomagającego raportowanie statusu brakuje?
+options:
+- id: a
+  text: Ocenić bieżące postępy
+- id: b
+  text: Dostosować potrzebne artefakty
+- id: c
+  text: Opracować mierniki i analizy projektu oraz uzgodnić je z dowodami finansowymi i dotyczącymi realizacji
+- id: d
+  text: Przekazywać informacje o statusie projektu
+explanation:
+  correct: Ocena statusu zaczyna się od mierników, analizy i uzgodnienia danych. Procent wykonania oparty na opinii nie jest z niczym uzgadniany.
+  wrong:
+    a: Ocena postępów wymaga najpierw wiarygodnych mierników.
+    b: Dostosowanie artefaktów nie naprawia wiarygodności pomiarów.
+    d: Przekazywanie nieuzgodnionych danych jeszcze szybciej szerzy zamieszanie.

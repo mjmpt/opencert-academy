@@ -1,0 +1,45 @@
+id: dbde-q-0010
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A nightly load times out after the Delta commit may have completed. The source files retain their original
+  paths.
+question: What should the operator do first?
+options:
+- id: a
+  text: Disable file tracking and append the batch again.
+- id: b
+  text: Rename the files and rerun so the loader sees new objects.
+- id: c
+  text: Delete the target table and reload the entire source prefix.
+- id: d
+  text: Rerun the same COPY INTO selection and inspect the operation result.
+answer:
+- d
+explanation:
+  correct: COPY INTO is retryable and skips files already loaded. Reusing the same source paths avoids turning a
+    retry into a distinct delivery.
+  wrong:
+    a: Disabling tracking defeats the idempotent retry behavior and risks duplicates.
+    b: Renaming changes the file identity and can append duplicate records.
+    c: Dropping the table is unnecessary and destroys existing data and metadata.
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into
+  title: Get started using COPY INTO to load data
+  checked: '2026-12-13'
+  expect:
+  - retriable and idempotent
+  - files in the source location that have already been loaded are skipped
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

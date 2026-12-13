@@ -1,0 +1,42 @@
+id: gcd-q-0068
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An Application Monitoring dashboard shows no traces for a registered workload.
+question: Which check is most appropriate?
+options:
+- id: a
+  text: Increase the workload CPU limit
+- id: b
+  text: Disable logs so traces can appear
+- id: c
+  text: Conclude that requests have no dependencies
+- id: d
+  text: Verify observability scope, selected project, permissions, and instrumentation attributes
+answer:
+- d
+explanation:
+  correct: Dashboard trace visibility depends on scope, permissions, and suitable instrumentation and resource attributes.
+  wrong:
+    a: Changing CPU limits does not create missing trace telemetry.
+    b: Logs and traces are distinct signals. Disabling logs will not make traces appear.
+    c: An empty trace view does not prove that the workload has no dependencies.
+sources:
+- url: https://docs.cloud.google.com/monitoring/docs/application-monitoring
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - required resource attributes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: dbde-q-0088
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: パイプラインが新しい Delta テーブルを作成します。Databricks がそのテーブルを配置し、管理する必要があります。
+question: 要件に合うテーブルの種類はどれですか？
+options:
+- id: a
+  text: 明示的に選択したパスを使い、ファイルのライフサイクル管理をバケットチームに委ねる外部テーブル。
+- id: b
+  text: 目的のカタログとスキーマに作成する Unity Catalog の管理対象テーブル。
+- id: c
+  text: 別のカタログから登録した外部テーブル。Databricks がデータファイルを管理できる。
+- id: d
+  text: Unity Catalog オブジェクトを作成せず、クラウドパスだけで登録したテーブル。
+explanation:
+  correct: 管理対象テーブルは Unity Catalog の管理対象ストレージとライフサイクルを使用し、データは顧客のクラウドアカウント内に保持されます。
+  wrong:
+    a: 外部テーブルでは、場所とファイルのライフサイクル管理の責任は組織に残ります。
+    c: 外部テーブルを使っても、外部システムのファイルが管理対象テーブルになるわけではありません。
+    d: パスだけのアクセスでは、要件で求められている管理対象の Unity Catalog オブジェクトは提供されません。

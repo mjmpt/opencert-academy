@@ -1,0 +1,45 @@
+id: cba-q-0014
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Backstage app uses Yarn as documented. A newly added plugin changes the lockfile across hundreds of
+  packages, although the pull request adds only one direct dependency.
+question: What is the most useful review response?
+options:
+- id: a
+  text: Ask the author to verify the documented package-manager version and explain the broad resolution change.
+- id: b
+  text: Replace the lockfile with package-lock.json so each reviewer can select a manager.
+- id: c
+  text: Approve because a lockfile is generated and its size has no review value.
+- id: d
+  text: Remove the new dependency from the manifest but retain the changed lockfile.
+answer:
+- a
+explanation:
+  correct: A large unexpected resolution diff can result from a version mismatch or another configuration change.
+    Verify the toolchain and understand the graph before accepting it.
+  wrong:
+    b: Introducing another manager makes resolution less consistent with the existing repository workflow.
+    c: Lockfile changes are review evidence for the resolved graph and should be understood, especially when unexpectedly
+      broad.
+    d: A lockfile resolution without its intended manifest declaration leaves the dependency change inconsistent.
+sources:
+- url: https://backstage.io/docs/getting-started/
+  title: Standalone Installation (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - fetching yarn.lock seed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

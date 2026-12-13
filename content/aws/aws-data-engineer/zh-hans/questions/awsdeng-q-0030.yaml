@@ -1,0 +1,20 @@
+id: awsdeng-q-0030
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某公司在两个 AWS 区域运行使用者，并期望每个区域都通过本地 Glue Data Catalog 发现表。
+question: 平台团队应考虑什么？
+options:
+- id: a
+  text: 单个全局 Glue Data Catalog 会自动在每个区域共享。
+- id: b
+  text: Data Catalog 存储在每个爬网程序中，因此没有区域范围。
+- id: c
+  text: Data Catalog 属于区域级资源，因此必须设计每个区域的元数据放置方式和使用者访问方式。
+- id: d
+  text: 只有 S3 存储桶名称具有区域性，而 Glue 数据库是全局的。
+explanation:
+  correct: AWS Glue 在每个账户的每个区域提供一个 Data Catalog。因此，多区域架构需要明确的元数据策略。
+  wrong:
+    a: 目录具有区域性，不会自动成为单一的全局存储库。
+    b: 爬网程序会填充目录元数据，但不拥有独立的目录。
+    d: 该说法错误地颠倒了 Data Catalog 的区域范围。

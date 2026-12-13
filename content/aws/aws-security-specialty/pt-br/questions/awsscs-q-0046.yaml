@@ -1,0 +1,26 @@
+id: awsscs-q-0046
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma conta de dados é proprietária de um bucket do S3. Uma função em uma conta de criação separada tem
+  uma política de identidade que permite GetObject, e a política do bucket menciona essa função, mas a função não
+  pode ser assumida pelo serviço de criação.
+question: Qual política o administrador deve inspecionar primeiro para resolver a falha ao assumir a função?
+options:
+- id: a
+  text: A política de permissões da função para a ação GetObject
+- id: b
+  text: A declaração da política do bucket que concede acesso de leitura aos objetos
+- id: c
+  text: A política de confiança da função, que especifica a entidade principal autorizada a assumi-la
+- id: d
+  text: A configuração de criptografia do bucket para a chave do objeto
+explanation:
+  correct: Uma política de confiança controla quais entidades principais podem chamar AssumeRole. A falha ocorre
+    antes que a sessão possa usar as permissões do S3.
+  wrong:
+    a: A política de identidade controla as ações disponíveis para uma sessão de função assumida, não quem pode
+      assumir a função.
+    b: A política do bucket autoriza o acesso ao recurso depois que a sessão da função existe. Ela não autoriza
+      assumir a função.
+    d: A criptografia pode afetar a recuperação do objeto após a autorização, mas não estabelece a relação de confiança
+      da função.

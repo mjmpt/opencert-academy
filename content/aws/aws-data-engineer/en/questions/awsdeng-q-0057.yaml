@@ -1,0 +1,48 @@
+id: awsdeng-q-0057
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A transformation must prevent rows with missing account identifiers from entering a curated table while
+  retaining them for investigation.
+question: Which design best meets the requirement?
+options:
+- id: a
+  text: Add ETL data quality checks, route failed rows to restricted quarantine with lineage, and publish valid
+    rows
+- id: b
+  text: Use only a catalog-wide score and accept the batch when most rules pass
+- id: c
+  text: Evaluate the catalog table after publishing and delete the source on failure
+- id: d
+  text: Generate recommended rules and treat every recommendation as an enforced business policy
+answer:
+- a
+explanation:
+  correct: ETL evaluation supports checks in the pipeline and identification of failed records. Quarantine with
+    lineage preserves evidence while preventing invalid rows from reaching the curated target.
+  wrong:
+    b: This choice focuses on Use only a catalog-wide score and accept the batch when most rules pass, which does
+      not resolve the operational evidence or requirement in the scenario.
+    c: This choice focuses on Evaluate the catalog table after publishing and delete the source on failure, which
+      does not resolve the operational evidence or requirement in the scenario.
+    d: This choice focuses on Generate recommended rules and treat every recommendation as an enforced business
+      policy, which does not resolve the operational evidence or requirement in the scenario.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - identify the exact records that caused your quality scores to go down
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

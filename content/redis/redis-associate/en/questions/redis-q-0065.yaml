@@ -1,0 +1,44 @@
+id: redis-q-0065
+exam: redis-associate
+objective_ids:
+- redis-associate-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python analytics process stores compressed image fragments in Redis and compares retrieved values byte
+  for byte.
+question: Which redis-py response setting best preserves the values as bytes?
+options:
+- id: a
+  text: Enable `decode_responses=True` so every reply becomes UTF-8 text
+- id: b
+  text: Leave automatic response decoding disabled and handle bytes explicitly
+- id: c
+  text: Use `Redis.from_url()` because URL clients return binary data
+- id: d
+  text: Call `ping()` before each read to convert replies into bytes
+answer:
+- b
+explanation:
+  correct: With response decoding disabled, redis-py returns bulk string values as bytes for bytewise comparison.
+  wrong:
+    a: UTF-8 decoding turns replies into text and may fail or alter the byte-oriented handling needed for arbitrary
+      compressed data.
+    c: '`from_url()` parses connection settings; it does not inherently enable or guarantee binary responses.'
+    d: PING verifies connectivity and does not affect how later GET replies are represented.
+sources:
+- url: https://redis.readthedocs.io/en/stable/examples/connection_examples.html
+  title: Connection Examples, redis-py
+  checked: '2026-12-13'
+  expect:
+  - decode_responses=True
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13

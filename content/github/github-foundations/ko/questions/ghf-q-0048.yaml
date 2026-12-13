@@ -1,0 +1,20 @@
+id: ghf-q-0048
+exam: github-foundations
+lang: ko
+scenario: 리포지토리 팀은 기여자가 관리하는 아키텍처 및 프로젝트 절차에 관한 장문의 메모가 필요합니다.
+question: 해당 리포지토리와 연계된 문서를 작성하도록 설계된 기능은 무엇인가요?
+options:
+- id: a
+  text: 비밀 Gist
+- id: b
+  text: 리포지토리 Wiki
+- id: c
+  text: GitHub Pages 사용자 지정 도메인
+- id: d
+  text: 워크플로 실행 요약
+explanation:
+  correct: 리포지토리 Wiki는 기여자가 관리할 수 있는 프로젝트 문서 공간을 제공합니다.
+  wrong:
+    a: Gist는 특정 파일에 적합하며, 관리되는 프로젝트 지식 공간에는 적합하지 않습니다.
+    c: 사용자 지정 도메인은 사이트 주소이며, 문서 작성 공간이 아닙니다.
+    d: 워크플로 요약은 자동화 결과를 보고합니다.

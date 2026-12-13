@@ -1,0 +1,45 @@
+id: tf-q-0068
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-5c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team has two child modules. The service module must use the network identifier produced by
+  the network module for the same environment key. Both calls use for_each over var.environments.
+question: Which reference passes the matching network output into the service module?
+options:
+- id: a
+  text: module.network.private_subnet_id[each.key]
+- id: b
+  text: module.network[each.key].private_subnet_id
+- id: c
+  text: aws_subnet.private[each.key].id
+- id: d
+  text: module.network[0].private_subnet_id
+answer:
+- b
+explanation:
+  correct: The for_each key selects the corresponding network module instance, then the output name selects its
+    exported value.
+  wrong:
+    a: The module instance must be selected before its output.
+    c: The root cannot reference a resource declared inside the network child module.
+    d: Index zero does not match the current environment key.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules
+  title: Modules overview
+  checked: '2026-12-12'
+  expect:
+  - root module
+  - child modules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

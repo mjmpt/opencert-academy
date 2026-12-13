@@ -1,0 +1,28 @@
+id: itil-q-0011
+exam: itil5f
+lang: es
+scenario: Un proveedor de transporte informa de que 400 autobuses circularon según
+  lo previsto. Los viajeros señalan que los autobuses llegan, pero van demasiado llenos
+  para poder utilizarlos en las horas punta.
+question: ¿Qué combinación encaja con estos hechos?
+options:
+- id: a
+  text: Los 400 autobuses programados son productos, mientras que los viajeros lleguen
+    cómodamente a su destino es el resultado que valoran
+- id: b
+  text: Hay valor siempre que se contabilicen los productos
+- id: c
+  text: El producto es el resultado, por lo que el proveedor ha generado valor
+- id: d
+  text: La masificación es un coste sin relación con el valor
+explanation:
+  correct: Los productos son lo que se obtiene de una actividad. Los resultados son
+    los efectos que experimentan los consumidores, y el valor se juzga en función
+    de esos resultados.
+  wrong:
+    b: Contabilizar productos sin considerar los resultados puede premiar actividades
+      que los consumidores no valoran.
+    c: Los autobuses programados describen la producción. Los resultados para los
+      viajeros determinan si se ha creado valor.
+    d: La masificación reduce el resultado y, por tanto, el valor recibido. No es
+      un asunto secundario.

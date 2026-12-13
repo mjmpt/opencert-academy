@@ -1,0 +1,47 @@
+id: ica-q-0034
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A canary VirtualService references subset `preview`, but the DestinationRule defines only `stable` and
+  `candidate`. Pods for the new version carry `version: candidate`.'
+question: What change aligns the route with the version definition?
+options:
+- id: a
+  text: Add a `preview` subset selector matching the new pods, or change the route to use `candidate`.
+- id: b
+  text: Rename the Kubernetes Service to `preview` while leaving the route and rule unchanged.
+- id: c
+  text: Increase the `preview` weight so Istiod creates the missing subset automatically.
+- id: d
+  text: Increase the candidate Deployment replicas without changing either Istio resource.
+answer:
+- a
+explanation:
+  correct: The route's subset reference must match a DestinationRule subset whose selector identifies the candidate
+    pods. Either use the existing name or define the referenced name correctly.
+  wrong:
+    b: A subset is a named endpoint group in the DestinationRule. Renaming the Kubernetes Service does not define
+      that subset.
+    c: Weight controls a traffic proportion among destinations. It does not create subset definitions or select
+      workload labels.
+    d: Additional replicas do not repair an unresolved subset reference. The route and endpoint selection still
+      need consistent names and labels.
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/virtual-service/
+  title: Virtual Service (Istio)
+  checked: '2026-12-13'
+  expect:
+  - corresponding DestinationRule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

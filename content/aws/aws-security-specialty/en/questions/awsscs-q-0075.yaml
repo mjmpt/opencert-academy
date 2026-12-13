@@ -1,0 +1,50 @@
+id: awsscs-q-0075
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security team deploys an AWS Config rule to check whether production buckets meet its public-access
+  control. Several resources show INSUFFICIENT_DATA after onboarding.
+question: How should the team report these resources while it investigates the missing evaluation evidence?
+options:
+- id: a
+  text: Count them as compliant because no violation was detected.
+- id: b
+  text: Remove them from the account inventory until the next audit.
+- id: c
+  text: Treat them as unevaluated and investigate recording or rule coverage.
+- id: d
+  text: Change the rule trigger to periodic and mark them compliant immediately.
+answer:
+- c
+explanation:
+  correct: INSUFFICIENT_DATA means Config cannot determine compliance from the available evaluation evidence. The
+    team must resolve the evidence gap rather than claim a pass.
+  wrong:
+    a: Absence of a detected violation is not evidence that the resource passed evaluation.
+    b: Removing resources hides scope and does not restore the missing configuration history.
+    d: A periodic trigger may help evaluate resources, but it does not produce an immediate compliant result by
+      itself.
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html
+  title: Evaluating resources with AWS Config rules
+  checked: '2026-12-13'
+  expect:
+  - Use AWS Config to evaluate the configuration settings of your AWS resources.
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6, Security Foundations and Governance
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

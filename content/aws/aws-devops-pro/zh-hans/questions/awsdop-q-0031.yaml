@@ -1,0 +1,20 @@
+id: awsdop-q-0031
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 中央团队需要以标准化方式创建新的 AWS 账户，并将其注册到受管控的着陆区中。
+question: 应使用哪项 Control Tower 功能？
+options:
+- id: a
+  text: CloudFormation 漂移检测
+- id: b
+  text: 一条 SCP 语句
+- id: c
+  text: Account Factory
+- id: d
+  text: 跨账户资源策略
+explanation:
+  correct: Account Factory 在 Control Tower 中提供可配置的标准化账户预置工作流。
+  wrong:
+    a: 漂移检测会将已部署的资源与模板进行比较；它不会预置和注册账户。
+    b: SCP 设置权限边界，不能创建 AWS 账户。
+    d: 资源策略控制对资源的访问，而不是账户预置。

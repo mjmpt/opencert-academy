@@ -1,0 +1,46 @@
+id: pcet-q-0041
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python 3 analyzer reports an unused import in a module that registers a plugin by importing it for side
+  effects.
+question: What should the maintainer verify before removing the import?
+options:
+- id: a
+  text: Remove it because unused-import findings are always safe.
+- id: b
+  text: Disable checks for the whole plugin directory.
+- id: c
+  text: Check whether the import performs required registration, then retain it narrowly with a reason or replace
+    the mechanism.
+- id: d
+  text: Rename the import so the warning no longer matches.
+answer:
+- c
+explanation:
+  correct: Verify the side effect first; if required, keep the import with a narrow explanation or replace it with
+    an explicit registration mechanism.
+  wrong:
+    a: An import may execute module-level registration even when its imported name is otherwise unused, so removing
+      it could disable the plugin.
+    b: Disabling checks for the directory hides unrelated unused imports and other issues.
+    d: Renaming the import only evades the warning and does not establish whether registration is required.
+sources:
+- url: https://docs.python.org/3/library/ast.html
+  title: ast, Abstract syntax trees
+  checked: '2026-12-13'
+  expect:
+  - The ast module helps Python applications to process trees of the Python abstract syntax grammar
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

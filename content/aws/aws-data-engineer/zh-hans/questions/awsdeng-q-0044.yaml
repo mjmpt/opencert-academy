@@ -1,0 +1,20 @@
+id: awsdeng-q-0044
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某团队会收到大量小文件，并愿意短暂等待以减少工作流启动次数。
+question: 哪种触发器配置可以满足这一目标？
+options:
+- id: a
+  text: 设置事件批次大小和可选的批次窗口
+- id: b
+  text: 使用不带事件输入的 Step Functions map 状态
+- id: c
+  text: 将工作流并发数设为零
+- id: d
+  text: 将爬网程序的重新爬取策略设为持续
+explanation:
+  correct: Glue 事件触发器可以使用 BatchSize 设置和可选的 BatchWindow 设置对 EventBridge 事件进行批处理。
+  wrong:
+    b: map 状态无法配置 Glue 事件批处理。
+    c: 将并发数设为零会阻止有效处理，而不是对事件进行批处理。
+    d: 重新爬取策略涉及数据编录，而不是对工作流事件进行分组。

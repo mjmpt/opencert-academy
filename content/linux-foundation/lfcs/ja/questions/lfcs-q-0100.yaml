@@ -1,0 +1,20 @@
+id: lfcs-q-0100
+exam: lfcs
+lang: ja
+scenario: 新しいRHELホストでは、SSSDを通じてLDAPユーザーとグループを解決する必要があります。
+question: SSSDのドメインとプロバイダーの設定が含まれるファイルはどれですか？
+options:
+- id: a
+  text: /etc/sssd/sssd.conf
+- id: b
+  text: /etc/passwd
+- id: c
+  text: /etc/hosts.allow
+- id: d
+  text: /etc/security/limits.conf
+explanation:
+  correct: SSSDのドメインとIDプロバイダーの設定は`/etc/sssd/sssd.conf`に記述します。
+  wrong:
+    b: '`/etc/passwd`にはローカルアカウントのレコードが保存されます。リモートのIDを手作業でここにコピーすると、権限の管理元が重複します。'
+    c: これはSSSDのドメイン設定ファイルではなく、LDAP検索設定も定義しません。
+    d: このファイルはリソース制限に関するもので、LDAP IDプロバイダーは設定できません。

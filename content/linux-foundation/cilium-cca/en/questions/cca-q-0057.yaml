@@ -1,0 +1,45 @@
+id: cca-q-0057
+exam: cilium-cca
+objective_ids:
+- cilium-cca-ebpf-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer replaces Pods during a rollout and finds that the new replicas receive different IP
+  addresses. The team wants policy to continue selecting the billing workload without editing an address list for
+  each replica.
+question: Which Cilium capability best supports this goal?
+options:
+- id: a
+  text: Disabling endpoint discovery during a rollout
+- id: b
+  text: Pinning every Pod to its previous IP address
+- id: c
+  text: Copying application policy into each container image
+- id: d
+  text: Assigning security identities to endpoints that share relevant labels
+answer:
+- d
+explanation:
+  correct: Cilium can associate endpoints with security identities based on shared policy context, so policy can
+    target workloads instead of individual changing Pod IPs.
+  wrong:
+    a: Disabling discovery would obstruct reconciliation and would not provide stable workload policy.
+    b: Pod IP stability is not the identity-based approach and cannot be assumed across replacement.
+    c: Cilium applies networking policy in the datapath without requiring application code changes.
+sources:
+- url: https://docs.cilium.io/en/stable/overview/intro/
+  title: Introduction to Cilium & Hubble (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - Cilium assigns a security identity to groups of application containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

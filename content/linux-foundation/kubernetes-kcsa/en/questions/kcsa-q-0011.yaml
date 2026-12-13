@@ -1,0 +1,50 @@
+id: kcsa-q-0011
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cluster team wants to stop a workload from using host networking and privileged
+  mode. It first needs to observe violations and then reject nonconforming Pods after
+  owners remediate them.
+question: Which control provides the staged observation and enforcement behavior?
+options:
+- id: a
+  text: Use a default-deny NetworkPolicy, then switch it to an allow rule.
+- id: b
+  text: Create a ClusterRole that denies updates to Pod objects.
+- id: c
+  text: Put the workload in a new namespace without adding policy labels.
+- id: d
+  text: Use Pod Security Admission warn or audit during remediation, then enforce
+    the selected standard.
+answer:
+- d
+explanation:
+  correct: Pod Security Admission can warn about violations or add audit annotations,
+    then enforce a selected Pod Security Standard by rejecting nonconforming requests.
+  wrong:
+    a: NetworkPolicy controls traffic and cannot validate host networking or privileged
+      container fields in a Pod specification.
+    c: A namespace without Pod Security Admission labels does not select the proposed
+      policy behavior.
+    b: RBAC grants or denies API actions to identities; it does not validate Pod field
+      values.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Policy violations will trigger a user-facing warning
+  - otherwise allowed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

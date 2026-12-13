@@ -1,0 +1,49 @@
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-5.1
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: redis-q-0070
+difficulty_target: medium
+scenario: A quota service must subtract a requested amount only when the current balance is sufficient. Another
+  client may update the balance during the request.
+question: Which approach protects this decision?
+options:
+- id: a
+  text: Read once and issue DECRBY, then restore the amount if the result is negative.
+- id: b
+  text: Use a non-transactional pipeline for GET and DECRBY.
+- id: c
+  text: WATCH the balance, read it, queue the conditional update in MULTI, and retry after a conflict.
+- id: d
+  text: Use MULTI before reading, then make the decision from the queued GET result.
+answer:
+- c
+explanation:
+  correct: WATCH detects a concurrent change between the read and EXEC. On conflict, the client must read again
+    and recalculate.
+  wrong:
+    a: A compensating write creates another race and exposes a temporarily incorrect value.
+    b: Batching alone does not provide the required conditional protection.
+    d: Commands inside MULTI are queued, so the client cannot use a queued GET result to decide before EXEC.
+sources:
+- url: https://redis.io/docs/latest/develop/using-commands/transactions/
+  title: Transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - All the commands in a transaction are serialized
+- url: https://redis.io/docs/latest/develop/clients/redis-py/transpipe/
+  title: Pipelines and transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Redis supports optimistic locking

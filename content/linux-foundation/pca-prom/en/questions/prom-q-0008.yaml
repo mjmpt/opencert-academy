@@ -1,0 +1,45 @@
+id: prom-q-0008
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-tracing
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Prometheus dashboard shows that checkout latency rose after a release. An engineer wants to identify
+  whether inventory or payment delayed one sampled checkout.
+question: What should the engineer inspect next?
+options:
+- id: a
+  text: A metric label containing a customer request payload
+- id: b
+  text: The trace and its spans for a checkout sampled in the affected period
+- id: c
+  text: The Prometheus target list, because it stores parent and child span timing
+- id: d
+  text: The scrape interval alone, because it identifies the slow child operation
+answer:
+- b
+explanation:
+  correct: The sampled checkout trace shows its spans and timings, which can reveal whether inventory or payment
+    was slow.
+  wrong:
+    a: Customer payloads are not a way to locate a slow operation and can expose sensitive data in metric labels.
+    c: Prometheus targets identify scrape endpoints, not parent and child span timing.
+    d: The scrape interval affects metric sampling frequency but cannot identify a slow child operation.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/traces/
+  title: Traces (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - A span represents a unit of work or operation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

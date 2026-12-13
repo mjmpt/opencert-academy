@@ -1,0 +1,16 @@
+id: pmp-q-0072
+exam: pmp
+lang: pl
+scenario: "Jeden projekt jest stabilny, dobrze rozpoznany i ma zapewnione finansowanie dla ustalonego zakresu. W drugim użytkownicy co tydzień zmieniają wymagania. Trzeci łączy stabilny rdzeń ze zmiennymi funkcjami na obrzeżach."
+question: "Które podejścia do wytwarzania należy kolejno zastosować?"
+options:
+  - { id: a, text: "Zwinne, predykcyjne, hybrydowe" }
+  - { id: b, text: "Predykcyjne, adaptacyjne/zwinne, hybrydowe" }
+  - { id: c, text: "Hybrydowe, predykcyjne, zwinne" }
+  - { id: d, text: "Predykcyjne, hybrydowe, zwinne" }
+explanation:
+  correct: "Stabilny, ustalony zakres pasuje do podejścia predykcyjnego. Cotygodniowe zmiany pasują do podejścia adaptacyjnego/zwinnego. Stabilny rdzeń ze zmiennymi elementami to typowy przypadek dla podejścia hybrydowego."
+  wrong:
+    a: "Kolejność dwóch pierwszych podejść jest odwrócona."
+    c: "Podejście hybrydowe w drugim przypadku nie pasuje do sytuacji, w której zakres jest w pełni zmienny."
+    d: "Czyste podejście zwinne w przypadku mieszanym nie wykorzystuje efektywności stabilnego rdzenia."

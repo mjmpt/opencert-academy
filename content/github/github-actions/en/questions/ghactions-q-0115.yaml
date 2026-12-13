@@ -1,0 +1,45 @@
+id: ghactions-q-0115
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company policy allows only reviewed action sources. A workflow references a third-party action by a
+  mutable release tag, and the organization wants the allowed code revision to remain stable between reviews.
+question: Which change best addresses that requirement while preserving the allow-list policy?
+options:
+- id: a
+  text: Pin the approved action to its reviewed full-length commit SHA and keep its source allowed.
+- id: b
+  text: Permit all Marketplace actions, then rely on the tag name to identify the release.
+- id: c
+  text: Copy the action name into the workflow summary so reviewers can find it later.
+- id: d
+  text: Allow any action published by an owner with a verified badge.
+answer:
+- a
+explanation:
+  correct: A full-length commit SHA fixes the workflow reference to a specific revision. The source still needs
+    to satisfy the existing policy and review process.
+  wrong:
+    b: A mutable tag can point to different code later, and permitting every action discards the source restriction.
+    c: A summary documents a run but does not constrain the dependency reference or allowed sources.
+    d: Publisher verification is an identity signal, not a guarantee that every action revision was reviewed or
+      should be permitted.
+sources:
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
+  title: Managing GitHub Actions settings for a repository (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - require actions to be pinned to a full-length commit sha
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

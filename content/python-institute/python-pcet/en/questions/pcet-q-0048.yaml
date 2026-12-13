@@ -1,0 +1,44 @@
+id: pcet-q-0048
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team is extracting a validation helper while changing a production function. Existing tests pass, but
+  reviewers cannot tell whether a rounding change is intentional or accidental.
+question: How should the team make the change easiest to review and diagnose?
+options:
+- id: a
+  text: Combine the helper extraction and rounding change in one large patch.
+- id: b
+  text: Remove the old tests, then write replacements after the deployment.
+- id: c
+  text: Separate the structural refactor from the rounding rule change and run tests between steps.
+- id: d
+  text: Apply formatting across the repository before investigating the behavior.
+answer:
+- c
+explanation:
+  correct: Small steps and separate behavior changes reveal which edit caused a difference and let reviewers evaluate
+    the rule on its own.
+  wrong:
+    a: A combined patch obscures whether the output changed because of extraction or the new rule.
+    b: Removing tests discards evidence before the behavior has been captured and verified.
+    d: Repository-wide formatting adds unrelated diff noise and does not establish the rounding requirement.
+sources:
+- url: https://peps.python.org/pep-0008/
+  title: PEP 8, Style Guide for Python Code
+  checked: '2026-12-13'
+  expect:
+  - Consistency within a project is more important
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: az700-q-0014
+exam: az-700
+lang: ko
+scenario: 서비스 소유자가 Azure VM과 파트너 엔드포인트 간에 간헐적인 패킷 손실이 발생한다고 보고합니다. 일회성 테스트는 성공했으며 운영 팀은 지속적인 측정이 필요합니다.
+question: 연결을 지속적으로 관찰하는 데 가장 적합한 기능은 무엇입니까?
+options:
+- id: a
+  text: Secure Score monitoring because it records network packet loss.
+- id: b
+  text: IP flow verify run once with the current source and destination tuple.
+- id: c
+  text: A route table export reviewed after each reported failure.
+- id: d
+  text: Connection Monitor configured between the VM and the partner endpoint.
+explanation:
+  correct: Connection Monitor는 엔드포인트를 지속적으로 모니터링하고 패킷 손실 및 대기 시간과 같은 지표를 측정하므로 간헐적 문제에 적합합니다.
+  wrong:
+    a: Secure Score는 런타임 연결 성능이 아니라 보안 상태를 나타냅니다.
+    b: IP flow verify는 특정 시점의 특정 NSG 결정을 평가하며 지속적인 성능 모니터링을 제공하지 않습니다.
+    c: 경로 내보내기는 라우팅 조사에 도움이 될 수 있지만 연결 가능성이나 패킷 손실을 지속해서 측정하지 않습니다.

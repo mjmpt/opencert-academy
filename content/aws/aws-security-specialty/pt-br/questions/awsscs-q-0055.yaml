@@ -1,0 +1,26 @@
+id: awsscs-q-0055
+exam: aws-security-specialty
+lang: pt-br
+scenario: Durante um teste de conectividade controlado, uma equipe precisa confirmar se o tráfego usou as interfaces
+  de rede esperadas e se o cliente negociou TLS. O conteúdo da aplicação contém registros regulamentados e não deve
+  ser coletado para diagnóstico.
+question: Qual plano de evidências responde melhor às duas perguntas sem capturar o conteúdo?
+options:
+- id: a
+  text: Confiar na indicação de sub-rede privada como prova da rota e da criptografia.
+- id: b
+  text: Usar somente VPC Flow Logs porque eles incluem o conteúdo descriptografado da aplicação.
+- id: c
+  text: Copiar pacotes de produção para o notebook de um engenheiro e inspecionar os registros manualmente.
+- id: d
+  text: Usar VPC Flow Logs para verificar o caminho e metadados do serviço com suporte a TLS para verificar a negociação.
+explanation:
+  correct: Os Flow Logs podem validar o caminho da rede, enquanto os metadados TLS do lado do serviço podem informar
+    as propriedades da conexão negociada sem exigir a coleta do conteúdo.
+  wrong:
+    a: A indicação de uma sub-rede, por si só, não estabelece a rota realmente usada nem se o protocolo da aplicação
+      negociou TLS.
+    b: Os Flow Logs contêm metadados de rede e não incluem o conteúdo descriptografado da aplicação nem estabelecem
+      as propriedades TLS negociadas.
+    c: Capturar conteúdo sensível é desnecessário quando os metadados podem responder às perguntas e cria exposição
+      evitável de registros regulamentados.

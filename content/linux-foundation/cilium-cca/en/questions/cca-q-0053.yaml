@@ -1,0 +1,46 @@
+id: cca-q-0053
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-cluster-mesh-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team wants standardized multicluster resource objects, status conditions, and a dedicated service-set
+  DNS suffix.
+question: Which discovery option fits these requirements?
+options:
+- id: a
+  text: MCS-API uses ServiceExport and ServiceImport, offers status conditions, and uses the clusterset.local domain.
+- id: b
+  text: Enable a single shared Kubernetes API server so both clusters use one control plane.
+- id: c
+  text: Expose every workload through a public load balancer and rely on external DNS only.
+- id: d
+  text: Replace the Cilium datapath with a mandatory application proxy between every pod.
+answer:
+- a
+explanation:
+  correct: MCS-API provides ServiceExport and ServiceImport resources, status conditions, and the clusterset.local
+    service DNS domain.
+  wrong:
+    b: A shared API server centralizes the control plane but does not provide MCS resource objects, status conditions,
+      or the clusterset.local suffix.
+    c: Public load balancers and external DNS do not provide standardized MCS objects or their status conditions.
+    d: A mandatory application proxy is unrelated to MCS service discovery and does not provide its API or DNS suffix.
+sources:
+- url: https://docs.cilium.io/en/stable/network/clustermesh/load-balancing/
+  title: Load-balancing & Service Discovery, Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - ServiceExport and ServiceImport resources
+  - Cluster Mesh
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

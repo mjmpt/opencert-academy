@@ -1,0 +1,20 @@
+id: az700-q-0050
+exam: az-700
+lang: zh-hans
+scenario: 某团队在子网上启用了 Storage 服务终结点。由于帐户防火墙未列出该子网，因此发往已批准帐户的请求仍然失败。
+question: 管理员应更改什么？
+options:
+- id: a
+  text: 将该虚拟网络或子网添加到 Storage 帐户的网络访问规则中。
+- id: b
+  text: 创建一条针对 Storage 公共 IP 的 NSG 出站允许规则。
+- id: c
+  text: 将服务终结点转换为应用程序安全组。
+- id: d
+  text: 为工作负载授予 Storage Blob Data Contributor 角色，并保持防火墙设置不变。
+explanation:
+  correct: 目标 Storage 防火墙必须允许该子网，才能通过预期的服务终结点访问服务。身份权限不会移除此网络限制。
+  wrong:
+    b: 仅添加 NSG 规则不会将子网加入 Storage 帐户的网络访问配置。
+    c: ASG 用于为 NSG 规则对 VM 接口分组，与服务终结点配置无关。
+    d: 数据平面授权不会覆盖帐户网络防火墙。

@@ -1,0 +1,45 @@
+id: ghactions-q-0099
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A public repository permits release tags from approved branches, requires a reviewer, and applies a 20-minute
+  timer to production. An operator proposes removing the reviewer because the timer is already configured.
+question: Which statement best explains the effect of keeping both controls?
+options:
+- id: a
+  text: The timer independently verifies the release contents before it permits deployment.
+- id: b
+  text: The reviewer restricts the tag pattern while the timer verifies the source branch.
+- id: c
+  text: The timer adds a delay, while the reviewer supplies a human approval decision.
+- id: d
+  text: The timer makes environment secrets available while the reviewer checks logs afterward.
+answer:
+- c
+explanation:
+  correct: The wait timer delays the job for the configured interval. The required reviewer separately decides whether
+    the waiting deployment should proceed.
+  wrong:
+    a: A wait timer does not inspect a release or evaluate its contents.
+    b: Tag or branch eligibility is handled by deployment branch policies; the reviewer approves the job.
+    d: Environment secrets become available after protection rules pass, not during the timer or only after post-deployment
+      review.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
+  title: Deployments and environments (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use a wait timer to delay a job
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

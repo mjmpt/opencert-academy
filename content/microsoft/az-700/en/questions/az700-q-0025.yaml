@@ -1,0 +1,49 @@
+id: az700-q-0025
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A hospital requires Azure access across geopolitical boundaries and joins
+  two on-premises data centers through Microsoft networking.
+question: Which circuit tier and feature should the architect evaluate?
+options:
+- id: a
+  text: Standard tier with FastPath
+- id: b
+  text: Local tier with private peering
+- id: c
+  text: Premium tier with Global Reach
+- id: d
+  text: ExpressRoute Direct with Microsoft peering
+answer:
+- c
+explanation:
+  correct: Premium extends circuit reach across geopolitical boundaries. Global Reach
+    is the feature for exchanging traffic between on-premises sites over ExpressRoute
+    circuits.
+  wrong:
+    a: Standard does not extend reach across geopolitical boundaries, and FastPath
+      does not connect the two customer sites.
+    b: Local is designed for nearby region connectivity and does not provide cross-geography
+      reach.
+    d: ExpressRoute Direct is a physical handoff model and Microsoft peering is for
+      supported public services, not this design.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Microsoft Learn documentation
+  checked: '2026-12-12'
+  expect:
+  - You can enable ExpressRoute Premium to extend connectivity across geopolitical
+    boundaries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

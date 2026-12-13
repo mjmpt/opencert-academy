@@ -1,0 +1,43 @@
+id: awsdeng-q-0067
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A dispatch team should see orders for its own region but should not see the corresponding records for
+  other regions. The table is queried through an integrated Lake Formation service.
+question: Which data filter capability should the data engineer configure?
+options:
+- id: a
+  text: An S3 lifecycle expiration rule for other regions.
+- id: b
+  text: A KMS key rotation schedule for the table.
+- id: c
+  text: A Glue crawler schedule for the region partition.
+- id: d
+  text: A row filter based on the region column.
+answer:
+- d
+explanation:
+  correct: Row-level security limits the records a principal can retrieve based on column values such as region.
+  wrong:
+    a: Expiration would delete data rather than provide role-specific visibility.
+    b: Key rotation concerns cryptographic key lifecycle and does not select rows.
+    c: A crawler discovers or updates metadata and is not an authorization filter.
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html
+  title: Data filtering and cell-level security in Lake Formation
+  checked: '2026-12-13'
+  expect:
+  - allows users to view only specific rows of data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

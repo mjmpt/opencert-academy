@@ -1,0 +1,38 @@
+id: cba-q-0060
+exam: cba
+objective_ids:
+- cba-3.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team adds catalog.rules to permit a custom entity kind. Existing Component descriptors then
+  stop being accepted.
+question: What configuration change addresses the regression?
+options:
+- id: a
+  text: Move the custom kind into the frontend plugin registry.
+- id: b
+  text: Add a second catalog.locations entry for every Component.
+- id: c
+  text: Include every previously required kind in the explicit catalog.rules list.
+- id: d
+  text: Change the source-control integration credential type.
+answer:
+- c
+explanation:
+  correct: Explicit catalog rules replace the defaults, so the list must include all kinds the deployment still
+    intends to accept.
+  wrong:
+    a: Frontend plugin registration does not change backend catalog ingestion rules.
+    b: Additional locations do not override a rule that rejects the Component kind.
+    d: Credential type concerns source access, not permitted entity kinds.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/configuration/
+  title: Catalog Configuration (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Rules are added either in a separate catalog.rules key
+  - add rules to the catalog
+status: draft
+exam_version: Current public CBA curriculum, unversioned

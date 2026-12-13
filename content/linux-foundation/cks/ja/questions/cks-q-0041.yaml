@@ -1,0 +1,21 @@
+id: cks-q-0041
+exam: cks
+lang: ja
+scenario: payments Deployment は API 検証に合格しますが、namespace で Restricted の適用が始まると、コントローラーが Pod を作成できません。イベントには、権限昇格が有効になっている
+  init コンテナーが示されています。
+question: 報告された Restricted ポリシー違反に直接対処する変更はどれですか？
+options:
+- id: a
+  text: init コンテナーの securityContext で allowPrivilegeEscalation を false に設定する。
+- id: b
+  text: Deployment の現在のレプリカ数に対する PodDisruptionBudget を追加する。
+- id: c
+  text: namespace の audit モードを無効にし、Restricted の適用は有効のままにする。
+- id: d
+  text: Deployment オブジェクトのサービスアカウントを namespace 管理者に設定する。
+explanation:
+  correct: Restricted では、通常のコンテナーおよび ephemeral コンテナーだけでなく、Linux の init コンテナーでも権限昇格を禁止する必要があります。
+  wrong:
+    b: Disruption budget は自発的な中断を制御するもので、admission の検証は変更しません。
+    c: Audit モードは適用とは独立しています。これを無効にしても、違反しているコンテナーは修正されません。
+    d: RBAC の変更では Pod の securityContext フィールドの問題は修正されず、無関係な権限を付与することになります。

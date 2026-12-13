@@ -1,0 +1,16 @@
+id: pmp-q-0023
+exam: pmp
+lang: pl
+scenario: "Właściciel produktu, tester i kierownik wydań powielają pracę zatwierdzającą, ponieważ nikt nie wie, kto odpowiada za decyzję o wydaniu."
+question: "Który czynnik wspierający rozwiązuje ten problem?"
+options:
+  - { id: a, text: "Dobranie stylu przywództwa" }
+  - { id: b, text: "Ustalenie jasnych ról i odpowiedzialności w zespole" }
+  - { id: c, text: "Przyznanie zespołowi ogólnych uprawnień" }
+  - { id: d, text: "Rozwiązywanie problemów w miarę ich pojawiania się" }
+explanation:
+  correct: "Jasne role i odpowiedzialność eliminują powielanie uprawnień. Decyzja o wydaniu wymaga wskazania jednej osoby odpowiedzialnej."
+  wrong:
+    a: "Styl przywództwa nie przypisuje uprawnień decyzyjnych."
+    c: "Ogólne uprawnienia bez wskazania odpowiedzialnej osoby nie usuwają powielania pracy."
+    d: "Reagowanie na problemy nie naprawia wadliwej struktury."

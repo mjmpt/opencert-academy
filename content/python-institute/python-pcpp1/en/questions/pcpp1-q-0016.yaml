@@ -1,0 +1,44 @@
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.6
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+sources:
+- url: https://docs.python.org/3/library/abc.html
+  title: abc, Abstract Base Classes (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - A helper class that has ABCMeta as its metaclass
+  - Register subclass as a “virtual subclass” of this ABC
+id: pcpp1-q-0016
+difficulty_target: easy
+scenario: The logistics team wants a carrier adapter with a required `fetch_updates` operation. They need missing
+  implementations rejected when an instance is created.
+question: Which design provides that check?
+answer:
+- d
+options:
+- id: a
+  text: Check for the method name only after the first polling request.
+- id: b
+  text: Raise `NotImplementedError` from an ordinary base method.
+- id: c
+  text: Add a return type annotation to the base method.
+- id: d
+  text: Add `@abstractmethod` to `fetch_updates` in a class derived from `ABC`.
+explanation:
+  correct: The ABC machinery prevents instantiation while the abstract method remains unresolved.
+  wrong:
+    a: A post-request check discovers a deployment defect only after work has begun.
+    b: A `NotImplementedError` is raised only if the ordinary method is called, so construction succeeds.
+    c: Annotations document the expected type but do not prevent construction or enforce overrides.

@@ -1,0 +1,25 @@
+id: az700-q-0006
+exam: az-700
+lang: it
+scenario: Le VM Azure in una VNet spoke devono risolvere i record `corp.example` ospitati in locale. L’organizzazione
+  ha distribuito Azure DNS Private Resolver e dispone di server DNS locali raggiungibili.
+question: Che cosa deve configurare l’ingegnere di rete per il percorso delle query da Azure alla rete locale?
+options:
+- id: a
+  text: Un collegamento a una zona DNS privata senza regola di inoltro né endpoint del resolver
+- id: b
+  text: Un endpoint in ingresso e un record DNS pubblico per ogni host aziendale
+- id: c
+  text: Un endpoint in uscita, una regola di inoltro per corp.example e un’associazione del set di regole alla VNet
+    spoke
+- id: d
+  text: Un indirizzo IP pubblico per ogni VM e una voce host statica
+explanation:
+  correct: I client Azure usano un endpoint in uscita e una regola di inoltro che punta ai server DNS aziendali.
+    Il set di regole deve essere associato alla VNet spoke.
+  wrong:
+    a: Il collegamento a una zona privata non inoltra le query aziendali al DNS locale.
+    b: Un endpoint in ingresso riceve query da client esterni dirette ad Azure; non è il percorso di inoltro da
+      Azure alla rete locale.
+    d: Gli indirizzi pubblici delle VM e le voci per singolo host non forniscono un inoltro DNS gestito basato sul
+      suffisso.

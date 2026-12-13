@@ -1,0 +1,42 @@
+id: psmi-q-0002
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team sees fewer support tickets after a release, but the support form changed during the same week.
+question: What should the team do before concluding the product change caused the decline?
+options:
+- id: a
+  text: Treat the lower count as proof that the release worked.
+- id: b
+  text: Wait until the next annual planning cycle to compare results.
+- id: c
+  text: Ask the Scrum Master to choose which explanation is correct.
+- id: d
+  text: Make the observation and measurement change visible, then inspect additional evidence.
+answer:
+- d
+explanation:
+  correct: The team should expose limits in the evidence and inspect further before asserting a cause.
+  wrong:
+    a: The simultaneous form change is a confounding factor.
+    b: Empirical learning benefits from timely inspection.
+    c: The Scrum Master does not own product conclusions or technical analysis.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Transparency enables inspection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

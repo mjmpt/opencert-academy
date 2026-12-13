@@ -1,0 +1,23 @@
+id: ghf-q-0085
+exam: github-foundations
+lang: pt-br
+scenario: Um prestador de serviços precisa inspecionar um repositório de código-fonte durante um contrato de seis
+  semanas. A empresa não quer que pessoas fora da lista de acesso aprovada possam ler o repositório.
+question: Qual visibilidade de repositório atende diretamente a esse requisito?
+options:
+- id: a
+  text: Público, com uma regra de branch que exige alterações revisadas
+- id: b
+  text: Privado, com acesso concedido ao prestador de serviços
+- id: c
+  text: Interno, mesmo que o prestador de serviços esteja fora da empresa
+- id: d
+  text: Público, com o branch padrão renomeado
+explanation:
+  correct: A visibilidade privada limita o acesso ao proprietário, às pessoas com quem o acesso foi compartilhado
+    explicitamente e a determinados membros da organização.
+  wrong:
+    a: As regras de revisão de branches controlam as alterações, não quem pode ler o conteúdo do repositório.
+    c: A visibilidade interna destina-se ao acesso dentro da empresa e, por si só, não atende ao acesso de um prestador
+      de serviços externo.
+    d: O nome de um branch não afeta quem pode visualizar o repositório.

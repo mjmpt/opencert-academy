@@ -1,0 +1,20 @@
+id: az700-q-0014
+exam: az-700
+lang: zh-hans
+scenario: 服务负责人报告 Azure VM 与合作伙伴端点之间存在间歇性丢包。一次性测试成功了，运维团队需要持续测量连接情况。
+question: 哪项功能最适合持续观察此连接？
+options:
+- id: a
+  text: 监视 Secure Score，因为它会记录网络丢包。
+- id: b
+  text: 使用当前源和目标五元组运行一次 IP flow verify。
+- id: c
+  text: 每次报告故障后导出并检查路由表。
+- id: d
+  text: 在 VM 与合作伙伴端点之间配置 Connection Monitor。
+explanation:
+  correct: Connection Monitor 会持续监视端点，并测量丢包和延迟等指标，适用于排查间歇性问题。
+  wrong:
+    a: Secure Score 描述安全状况，而非运行时连接性能。
+    b: IP flow verify 会在某个时间点评估特定的 NSG 决策，不提供持续的性能监视。
+    c: 导出路由有助于调查路由问题，但不会持续测量可达性或丢包情况。

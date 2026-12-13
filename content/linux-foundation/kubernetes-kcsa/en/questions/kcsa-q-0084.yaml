@@ -1,0 +1,46 @@
+id: kcsa-q-0084
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A three-replica web Deployment cannot create an update's temporary extra Pod because its namespace quota
+  is fully consumed. The team needs a controlled rollout without removing all tenant controls.
+question: What should the change review address?
+options:
+- id: a
+  text: Raise the quota without measuring capacity because maxSurge never creates extra Pods.
+- id: b
+  text: Plan quota headroom and the Deployment's maxSurge and maxUnavailable values against available capacity and
+    availability needs.
+- id: c
+  text: Replace the quota with a NetworkPolicy that permits rollout traffic.
+- id: d
+  text: Remove the Deployment selector so the controller stops counting replicas.
+answer:
+- b
+explanation:
+  correct: Rolling updates can temporarily create additional Pods. Quota headroom and rollout settings should be
+    reviewed together against capacity and service availability.
+  wrong:
+    a: maxSurge can allow additional Pods during a rolling update, and quota changes still need capacity review.
+    c: NetworkPolicy controls communication, not namespace resource accounting or rollout admission.
+    d: Removing or breaking the selector disrupts Deployment management and does not create safe rollout capacity.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments
+  checked: '2026-12-13'
+  expect:
+  - maxSurge
+  - maxUnavailable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

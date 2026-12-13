@@ -1,0 +1,26 @@
+id: awsscs-q-0038
+exam: aws-security-specialty
+lang: es
+scenario: Un trabajador puede enviar una solicitud a un servicio, pero la respuesta agota el tiempo de espera. El
+  grupo de seguridad permite la conexión iniciada. La ACL de la subred permite el puerto de servicio de entrada,
+  pero sus reglas de salida son restrictivas.
+question: ¿Qué cambio debería investigar primero el ingeniero?
+options:
+- id: a
+  text: Añadir una segunda regla de entrada al grupo de seguridad para la respuesta
+- id: b
+  text: Comprobar las reglas de la ACL para el paquete de retorno en la dirección inversa
+- id: c
+  text: Añadir una ruta de puerta de enlace de Internet a la subred del trabajador
+- id: d
+  text: Reemplazar la ACL de la subred por la ACL predeterminada
+explanation:
+  correct: Las ACL de red no tienen estado, por lo que la respuesta se evalúa por separado según las reglas de salida
+    de la subred del servicio y las reglas de entrada de la subred del trabajador.
+  wrong:
+    a: Los grupos de seguridad realizan un seguimiento de las conexiones permitidas y permiten automáticamente el
+      tráfico de respuesta, por lo que una regla de entrada duplicada no resuelve la ruta de la ACL sin estado.
+    c: Una ruta de puerta de enlace de Internet no está relacionada con una ruta de retorno privada del trabajador
+      al servicio y podría crear una ruta pública insegura.
+    d: Reemplazar la ACL por una política predeterminada amplia puede exponer tráfico no relacionado y omite la
+      identificación de la regla de retorno específica que falta.

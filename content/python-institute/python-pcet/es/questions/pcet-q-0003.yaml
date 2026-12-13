@@ -1,0 +1,35 @@
+id: pcet-q-0003
+exam: python-pcet
+lang: es
+scenario: 'Una versión incluye un cálculo de reembolso que se usa rara vez, pero que tendría un gran impacto financiero si
+  fuera incorrecto, y una etiqueta de estado interna que se usa con frecuencia y tiene poco efecto en los clientes. El equipo
+  tiene tiempo para añadir una prueba específica antes del despliegue.
+
+  '
+question: '¿Qué principio de selección guía mejor la elección de la prueba del equipo?
+
+  '
+options:
+- id: a
+  text: Elegir la funcionalidad con la mayor cantidad de pruebas existentes.
+- id: b
+  text: Elegir una funcionalidad al azar para que la selección parezca imparcial.
+- id: c
+  text: Dar prioridad al cálculo del reembolso porque su fallo podría tener un mayor impacto.
+- id: d
+  text: Probar únicamente la etiqueta de estado porque se usa con más frecuencia.
+explanation:
+  correct: 'La selección de pruebas debe considerar el riesgo, incluido el impacto y la probabilidad de los fallos, en lugar
+    de basarse únicamente en la cantidad de pruebas o en la frecuencia.
+
+    '
+  wrong:
+    a: 'La cantidad de pruebas existentes no indica qué comportamiento sin cobertura representa el mayor riesgo.
+
+      '
+    b: 'La selección aleatoria ignora la diferencia conocida en el daño potencial.
+
+      '
+    d: 'La frecuencia importa, pero no supera automáticamente el alto impacto financiero indicado.
+
+      '

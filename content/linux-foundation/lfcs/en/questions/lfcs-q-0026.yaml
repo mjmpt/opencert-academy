@@ -1,0 +1,45 @@
+id: lfcs-q-0026
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-networking-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A server should receive a fixed IPv4 address after reboot. NetworkManager currently obtains addressing
+  automatically, and the change must remain managed by the active connection profile.
+question: Which profile configuration selects persistent static IPv4 addressing?
+options:
+- id: a
+  text: Set ipv4.method to manual and specify the required address with its prefix.
+- id: b
+  text: Set ipv4.method to auto and add a temporary address with ip address.
+- id: c
+  text: Set ipv4.method to shared and rely on its local DHCP service.
+- id: d
+  text: Set ipv4.method to disabled and add a default route.
+answer:
+- a
+explanation:
+  correct: NetworkManager manual mode is for static IPv4 configuration and requires an address and prefix in the
+    profile.
+  wrong:
+    b: The profile would still request automatic configuration, and an ip address command alone is a runtime change.
+    c: Shared mode provides connectivity to clients on the host; it is not the normal mode for assigning this server
+      its fixed address.
+    d: Disabling IPv4 prevents the requested address family from being configured, regardless of a route entry.
+sources:
+- url: https://www.networkmanager.dev/docs/api/latest/nm-settings-nmcli.html
+  title: NetworkManager nm-settings-nmcli reference
+  checked: 2026-12-13
+  expect:
+  - Enables the configuration of static IPv4 addresses on the interface
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

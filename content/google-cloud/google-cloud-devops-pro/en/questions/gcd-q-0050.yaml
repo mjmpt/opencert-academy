@@ -1,0 +1,44 @@
+id: gcd-q-0050
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operations project must chart metrics from three application projects. Its dashboard is empty for two
+  projects even though their services are running.
+question: What should the administrator check first?
+options:
+- id: a
+  text: Create a log sink from each application project to the operations project
+- id: b
+  text: Add the application projects to the operations project metrics scope and verify IAM visibility
+- id: c
+  text: Move the dashboards into each application project and copy their charts
+- id: d
+  text: Change every application metric to a global monitored resource
+answer:
+- b
+explanation:
+  correct: A metrics scope defines the project time series the scoping project can chart and monitor, and the default
+    scope includes only itself. IAM still controls access, so both scope membership and visibility matter.
+  wrong:
+    a: A log sink routes log entries and does not add project metrics to a metrics scope.
+    c: Copying dashboards does not make the operations project able to see the other projects’ time series.
+    d: Changing monitored resource types cannot replace scope membership and IAM visibility.
+sources:
+- url: https://docs.cloud.google.com/monitoring/settings
+  title: Metrics scopes overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Metrics scopes overview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

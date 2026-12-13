@@ -1,0 +1,20 @@
+id: cks-q-0024
+exam: cks
+lang: ja
+scenario: 運用担当者は、エンジニアのアクセス権を縮小する提案を検証しています。エンジニアはstaging内のDeploymentsを読み取れる必要がありますが、そこでPodsを削除できてはなりません。
+question: 両方の要件について、最も直接的な認可の証拠が得られる検証方法はどれですか？
+options:
+- id: a
+  text: ユーザーのkubeconfigコンテキストを調べ、stagingが指定されていることを確認する。
+- id: b
+  text: Deploymentを送信し、安全でない変更をアドミッションが拒否することを確認する。
+- id: c
+  text: ClusterRole名を確認し、名前から権限を推測する。
+- id: d
+  text: stagingでのDeploymentsの読み取りとPodsの削除について、`kubectl auth can-i`を照会する。
+explanation:
+  correct: '`kubectl auth can-i`は、指定したアイデンティティが各操作を実行できるかどうかを照会するため、許可された動詞と拒否された動詞を確認することで、意図した認可の境界を検証できます。'
+  wrong:
+    a: コンテキストは接続情報とデフォルトのNamespaceを選択しますが、認可でどの操作が許可されるかは示しません。
+    b: アドミッションは、要求された各操作について呼び出し元が認可されているかを確認する直接的な仕組みではありません。
+    c: Role名は説明用のラベルです。実効アクセスはルールとバインディングのスコープによって決まります。

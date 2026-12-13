@@ -1,0 +1,20 @@
+id: psmi-q-0096
+exam: psm-i
+lang: zh-hans
+scenario: 评审时，一位支持经理报告称，在工作流变更后，投诉数量急剧上升。
+question: 哪种回应最有用？
+options:
+- id: a
+  text: 除非报告来自正式的用户调查，否则不予理会。
+- id: b
+  text: 检查证据，并讨论这是否会改变下一次产品调整。
+- id: c
+  text: 让经理直接指派一项纠正任务给 Developer。
+- id: d
+  text: 等到下一次年度规划周期再更改 Product Backlog。
+explanation:
+  correct: 审查投诉证据，并据此评估是否应更改 Product Backlog 或下一次调整。
+  wrong:
+    a: 即使没有正式调查，投诉也可能是有用的证据；不予理会会失去关于工作流的反馈。
+    c: Product Owner 决定 Product Backlog 中工作的优先顺序，而 Developers 决定如何执行这些工作；经理不应直接给他们指派任务。
+    d: Product Backlog 的调整应随着证据出现而作出响应，而不是等到年度规划周期。

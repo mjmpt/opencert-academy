@@ -1,0 +1,45 @@
+id: gcd-q-0004
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A policy restricts new resources to approved regions. An auditor asks whether this proves that every existing
+  resource and all service data processing stay in those regions.
+question: Which response is most accurate?
+options:
+- id: a
+  text: Yes, the policy moves existing resources and applies to all global services automatically.
+- id: b
+  text: Yes, because IAM inheritance converts the location rule into a contractual residency boundary.
+- id: c
+  text: No, check service-specific residency behavior and existing resources because the constraint is limited and
+    nonretroactive.
+- id: d
+  text: No, because location constraints apply only to new VM instances and never other services.
+answer:
+- c
+explanation:
+  correct: The constraint is limited in scope and does not retroactively relocate resources; service-specific residency
+    behavior must also be checked.
+  wrong:
+    a: Organization policy does not move existing resources or automatically govern all service data processing.
+    b: IAM inheritance does not turn a location constraint into a contractual residency boundary.
+    d: Location constraints can apply to supported services beyond VMs, though their coverage is limited.
+sources:
+- url: https://docs.cloud.google.com/organization-policy/restrict-locations
+  title: Restrict resource locations
+  checked: '2026-12-13'
+  expect:
+  - This constraint does not affect where global resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

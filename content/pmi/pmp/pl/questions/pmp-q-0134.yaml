@@ -1,0 +1,31 @@
+id: pmp-q-0134
+exam: pmp
+lang: pl
+scenario: Koszty jakości są śledzone jako jedna łączna kwota opisana jako jakość.
+  Zapobieganie kosztuje 60,000, ocena 90,000, awarie wewnętrzne 210,000, a awarie
+  zewnętrzne 600,000. Kierownictwo pyta, w co inwestować.
+question: Która analiza jest prawidłowa?
+options:
+- id: a
+  text: Koszt zapobiegania wynoszący 60,000 dowodzi, że jakość jest wystarczająco
+    tania
+- id: b
+  text: Awarie zewnętrzne należą do działu prawnego, więc należy je wykluczyć
+- id: c
+  text: Łączny koszt jakości wynosi 960,000, a cięcia należy skierować bezpośrednio
+    na największą pozycję, czyli awarie zewnętrzne
+- id: d
+  text: Dominują koszty awarii (810,000 z 960,000). Należy przenieść inwestycje na
+    wcześniejsze etapy, w kierunku zapobiegania i oceny, aby obniżyć łączny koszt
+    jakości
+explanation:
+  correct: Koszty awarii (210,000 wewnętrznych i 600,000 zewnętrznych) stanowią większość
+    z łącznych 960,000. Inwestycje w zapobieganie i ocenę na wcześniejszych etapach
+    obniżają łączny koszt jakości.
+  wrong:
+    a: Niskie wydatki na zapobieganie przy ogromnych kosztach awarii wskazują na niedoinwestowanie,
+      a nie wystarczające nakłady.
+    b: Roszczenia gwarancyjne i reklamacje to koszty awarii zewnętrznych w ekonomice
+      jakości.
+    c: Awarie zewnętrzne ogranicza się przez zapobieganie na wcześniejszych etapach,
+      a nie przez bezpośrednie cięcia.

@@ -1,0 +1,45 @@
+id: kca-q-0077
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payment team needs a temporary bypass for one named Deployment in namespace payments. All other workloads
+  must continue to be checked by the same policy.
+question: Which exception design best limits the bypass?
+options:
+- id: a
+  text: Add a wildcard exclusion for all Deployments to the shared policy.
+- id: b
+  text: Match the specific Deployment and reference the intended policy and rule.
+- id: c
+  text: Disable the Kyverno admission controller during each payment release.
+- id: d
+  text: Change every report result from fail to skip after each scan.
+answer:
+- b
+explanation:
+  correct: A PolicyException references a policy and rule combination and uses match conditions to select resources.
+    Matching one namespaced workload preserves enforcement elsewhere.
+  wrong:
+    a: A wildcard rule exclusion broadens the policy change beyond the one approved workload.
+    c: Disabling the controller removes enforcement for unrelated resources and requests.
+    d: Reports record evaluation; editing outcomes does not create a controlled exception.
+sources:
+- url: https://kyverno.io/docs/guides/exceptions/
+  title: Policy Exceptions
+  checked: '2026-12-13'
+  expect:
+  - policyRefs field specifies the policy name and policy kind
+  - matchConditions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

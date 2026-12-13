@@ -1,0 +1,49 @@
+id: cks-q-0009
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A managed cluster uses Ingress-NGINX for a customer portal. The hostname-specific Secret exists, but an
+  unmatched hostname receives a self-signed certificate. The team also assumed that an Ingress without a TLS block
+  would automatically redirect all HTTP traffic.
+question: Which operational conclusion best fits the controller behavior documented for this setup?
+options:
+- id: a
+  text: Add an HTTPS port to the backend Service to enable controller-wide HTTP redirects.
+- id: b
+  text: Treat the fallback certificate as proof that the hostname-specific Secret is invalid.
+- id: c
+  text: Configure and verify a deliberate default certificate and test redirect policy separately for each Ingress.
+- id: d
+  text: Remove the hostname rule because fallback certificates apply to all named hosts.
+answer:
+- c
+explanation:
+  correct: Ingress-NGINX can use a configured default certificate for catch-all HTTPS, or a self-signed certificate
+    when none is configured. Its documentation distinguishes an Ingress with no TLS section from one that has a
+    TLS section, so redirect behavior must be verified separately.
+  wrong:
+    a: A backend port does not configure the controller's client-side redirect policy.
+    b: An unmatched hostname can select fallback behavior without demonstrating that the host-specific Secret is
+      invalid.
+    d: Fallback behavior is for unmatched names and does not replace explicit host rules or certificates.
+sources:
+- url: https://kubernetes.github.io/ingress-nginx/user-guide/tls/
+  title: Ingress-NGINX TLS redirects
+  checked: '2026-12-13'
+  expect:
+  - By default the controller redirects HTTP clients to the HTTPS port 443 using a 308 Permanent Redirect response
+    if TLS is enabled for that Ingress
+  - This can be disabled globally using ssl-redirect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

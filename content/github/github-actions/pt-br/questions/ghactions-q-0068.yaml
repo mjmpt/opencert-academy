@@ -1,0 +1,22 @@
+id: ghactions-q-0068
+exam: github-actions
+lang: pt-br
+scenario: Uma action de implantação detecta um destino inválido e deve tanto falhar a execução quanto deixar uma
+  explicação útil para a pessoa responsável pela manutenção.
+question: Qual resposta comunica os dois resultados exigidos?
+options:
+- id: a
+  text: Gravar uma anotação de aviso e sair com status zero
+- id: b
+  text: Adicionar a mensagem a GITHUB_ENV e continuar a etapa
+- id: c
+  text: Adicionar uma máscara para a mensagem e deixar o job terminar
+- id: d
+  text: Emitir uma anotação de erro e sair com um status diferente de zero
+explanation:
+  correct: Uma anotação de erro fornece contexto, enquanto um status de saída diferente de zero marca a etapa como
+    com falha.
+  wrong:
+    a: Um aviso não faz a etapa falhar, e o status zero indica sucesso.
+    b: GITHUB_ENV configura etapas posteriores e, por si só, não controla o resultado da etapa.
+    c: A aplicação de máscara oculta nos logs o texto correspondente e não sinaliza uma falha.

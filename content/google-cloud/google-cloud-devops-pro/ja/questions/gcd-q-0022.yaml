@@ -1,0 +1,20 @@
+id: gcd-q-0022
+exam: google-cloud-devops-pro
+lang: ja
+scenario: Cloud Build ジョブはテストに成功しますが、別の Google Cloud プロジェクトにあるリポジトリにコンテナイメージを公開できません。このジョブでは、ユーザー指定のサービスアカウントを使用しています。
+question: 管理者は最初に何を確認すべきですか？
+options:
+- id: a
+  text: サービスアカウントに、対象リポジトリのプロジェクトで Artifact Registry Writer が付与されているかどうか。
+- id: b
+  text: リポジトリのプロジェクトで、開発者に Compute Network Viewer が付与されているかどうか。
+- id: c
+  text: イメージ公開にソーストリガーが Pub/Sub トピックを使用しているかどうか。
+- id: d
+  text: Cloud Build 構成に独自のサービスアカウントキーが保存されているかどうか。
+explanation:
+  correct: ビルドの実行 ID には、対象リポジトリがあるプロジェクトで Artifact Registry Writer のアクセス権が必要です。
+  wrong:
+    b: Network Viewer ではアーティファクトのアップロード権限は付与されません。
+    c: ビルドが出力を公開するために Pub/Sub トリガーは必要ありません。
+    d: サービスアカウントキーを埋め込むことは、リポジトリの IAM 権限付与に対する適切な解決策ではありません。

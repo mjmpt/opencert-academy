@@ -1,0 +1,27 @@
+id: lfcs-q-0019
+exam: lfcs
+lang: de
+scenario: Ein Entwickler entfernt nach einer Veröffentlichung einen Testcontainer. Dabei verschwinden auch die Datenbankdateien,
+  die nur innerhalb des Containers geschrieben wurden. Die nächste Bereitstellung muss die Datenbank über den Austausch
+  des Containers hinweg erhalten.
+question: Welche Änderung stellt direkt Speicher bereit, der unabhängig von der beschreibbaren Ebene des Containers
+  verwaltet wird?
+options:
+- id: a
+  text: Vor jedem Containerstart erneut dasselbe Image-Tag abrufen.
+- id: b
+  text: Den Container im Detached-Modus starten und seinen Prozess weiterlaufen lassen.
+- id: c
+  text: Den Container vor dem Entfernen während der Bereitstellung umbenennen.
+- id: d
+  text: Ein benanntes Volume erstellen und am Datenbankdatenpfad einbinden.
+explanation:
+  correct: Ein benanntes Volume hat einen vom Container unabhängigen Lebenszyklus und kann am Datenpfad der Anwendung
+    eingebunden werden.
+  wrong:
+    a: Das Abrufen eines Images bezieht Imageinhalte. Es bewahrt keine Daten auf, die von einem Containerprozess
+      geschrieben wurden.
+    b: Der Detached-Modus ändert, wie der Prozess im Terminal ausgeführt wird. Er erhält die beschreibbare Ebene
+      des Containers nach dessen Entfernung nicht.
+    c: Ein anderer Name ändert nicht, wo Datenbankschreibvorgänge gespeichert werden, und macht die beschreibbare
+      Ebene nicht persistent.

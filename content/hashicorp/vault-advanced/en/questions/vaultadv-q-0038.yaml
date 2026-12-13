@@ -1,0 +1,46 @@
+id: vaultadv-q-0038
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-3b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operator overrides the Vault container entrypoint to run a troubleshooting shell as root. The pod is
+  scheduled on a worker shared with application teams.
+question: Which security concern should drive the immediate review?
+options:
+- id: a
+  text: Root privileges prevent Vault from reading its configured storage backend.
+- id: b
+  text: Root privileges could increase impact if a process escapes the container to the worker node.
+- id: c
+  text: Kubernetes namespaces automatically prevent node-level privilege from crossing pods.
+- id: d
+  text: Root privileges disable TLS certificate validation on Vault listeners.
+answer:
+- b
+explanation:
+  correct: HashiCorp warns that a root-owned supervisor or process escape can expose node-level privileges; Vault
+    should run unprivileged.
+  wrong:
+    a: Root access does not inherently prevent backend access; the primary issue is expanded privilege and compromise
+      impact.
+    c: Namespaces do not remove shared-kernel or node-administrator risks.
+    d: Process UID does not automatically change TLS validation behavior.
+sources:
+- url: https://developer.hashicorp.com/vault/tutorials/kubernetes/kubernetes-security-concerns
+  title: Vault on Kubernetes security considerations (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Don't Run as Root
+  - processes that escape
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

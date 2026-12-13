@@ -1,0 +1,48 @@
+id: az700-q-0017
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A network engineer is creating an Azure S2S VPN to a branch. The branch
+  public endpoint is 203.0.113.40 and its reachable LAN is 10.44.0.0/16. The Azure
+  VNet uses 10.70.0.0/16.
+question: Which Azure resource should describe the branch endpoint and LAN prefixes?
+options:
+- id: a
+  text: A route table associated with the branch subnet
+- id: b
+  text: An Azure VPN client profile for each branch router
+- id: c
+  text: A local network gateway containing the public endpoint and remote prefixes
+- id: d
+  text: A network security group with the remote network as a service tag
+answer:
+- c
+explanation:
+  correct: The local network gateway represents the remote VPN device in Azure configuration
+    and records its public address and reachable prefixes.
+  wrong:
+    a: A route table controls Azure subnet routing and does not represent the remote
+      VPN peer.
+    b: P2S client profiles are for individual clients and do not define an S2S remote
+      site.
+    d: An NSG filters traffic and cannot define the remote VPN endpoint or route prefixes.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-site-to-site-portal
+  title: S2S VPN connection tutorial (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Verify that your VPN device supports active-active mode gateways
+  - None of the subnets of your on-premises network can overlap
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

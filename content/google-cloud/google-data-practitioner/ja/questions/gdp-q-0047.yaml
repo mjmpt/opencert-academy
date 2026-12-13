@@ -1,0 +1,20 @@
+id: gdp-q-0047
+exam: google-data-practitioner
+lang: ja
+scenario: Cloud Storage のマニフェストを起点に短い検証フローを実行し、その後サービスを呼び出す必要があります。
+question: このイベント駆動型の要件に合う設計はどれですか？
+options:
+- id: a
+  text: 毎分ポーリングする BigQuery のスケジュール設定クエリ。
+- id: b
+  text: サービスを呼び出す Cloud Storage ACL。
+- id: c
+  text: BigQuery データセットのラベル。
+- id: d
+  text: Workflows の宛先にルーティングする Eventarc トリガー。
+explanation:
+  correct: Eventarc は Cloud Storage の直接イベントを Workflows にルーティングでき、Workflows は後続のサービス処理を調整できます。
+  wrong:
+    a: ポーリング クエリはオブジェクト イベントを直接ルーティングせず、不要な遅延を生じさせます。
+    b: Cloud Storage ACL はオブジェクトへのアクセスを制御します。マニフェストの到着時にサービスを呼び出すことはできません。
+    c: ラベルはメタデータであり、ワークフローをトリガーしません。

@@ -1,0 +1,46 @@
+id: lfcs-q-0043
+exam: lfcs
+objective_ids:
+- lfcs-networking-7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A virtualization host must connect two guest interfaces to the warehouse Ethernet segment while keeping
+  the host reachable on that segment. The administrator has already combined two physical uplinks as bond0.
+question: Which additional Linux interface should connect the guests and carry the host address on this Layer 2
+  segment?
+options:
+- id: a
+  text: A static route from each guest address to the physical uplinks.
+- id: b
+  text: A second bond with the guest interfaces as physical slaves.
+- id: c
+  text: A bridge with bond0 and the guest interfaces attached as ports.
+- id: d
+  text: A loopback device with the guest interfaces assigned as aliases.
+answer:
+- c
+explanation:
+  correct: A bridge forwards Ethernet frames among its ports. Attaching the bond and guest interfaces lets them
+    share the Layer 2 segment, with the host address configured on the bridge.
+  wrong:
+    a: Routes select IP next hops and cannot connect guest Ethernet interfaces to the same Layer 2 segment.
+    b: A bond combines links into one logical interface, but does not provide the switch-like guest port forwarding
+      described here.
+    d: Loopback interfaces serve local host communication and do not forward guest traffic to physical links.
+sources:
+- url: https://docs.kernel.org/networking/bridge.html
+  title: Ethernet Bridging (Linux Kernel)
+  checked: '2026-12-13'
+  expect:
+  - connects two or more network segments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

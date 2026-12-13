@@ -1,0 +1,33 @@
+id: ghactions-q-0092
+exam: github-actions
+lang: es
+scenario: 'Un repositorio tiene una variable de organización `DEPLOY_REGION=eu-west` y una variable de entorno de
+  producción con el mismo nombre configurada como `eu-central`. El trabajo de implementación declara `environment:
+  production`. ¿Qué valor debe usar el trabajo desde el contexto `vars` una vez que se ejecute?
+
+  '
+question: ¿Qué valor de región tiene precedencia para ese trabajo?
+options:
+- id: a
+  text: 'Una cadena vacía, porque definir un nombre en dos ámbitos genera ambigüedad.
+
+    '
+- id: b
+  text: '`eu-west`, porque las variables de organización siempre prevalecen sobre la configuración del entorno.
+
+    '
+- id: c
+  text: Ambos valores se concatenan según el orden alfabético de los ámbitos.
+- id: d
+  text: '`eu-central`, porque la variable del entorno tiene el ámbito aplicable más específico.
+
+    '
+explanation:
+  correct: La precedencia de las variables de configuración de GitHub da prioridad al ámbito inferior y más específico.
+    Por lo tanto, el valor del entorno de producción tiene precedencia cuando está disponible para el trabajo.
+  wrong:
+    a: Los nombres duplicados se resuelven según la precedencia, en lugar de tratarse como un error por ambigüedad.
+    b: Los valores de organización proporcionan un valor predeterminado general, pero un valor más específico a
+      nivel de entorno tiene precedencia para el trabajo de implementación.
+    c: La precedencia del ámbito selecciona un valor; GitHub no concatena variables con el mismo nombre de distintos
+      niveles.

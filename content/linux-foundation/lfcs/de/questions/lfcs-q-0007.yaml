@@ -1,0 +1,25 @@
+id: lfcs-q-0007
+exam: lfcs
+lang: de
+scenario: Ein Debian-Webknoten meldet, dass für eine Sicherheitsbibliothek ein neuerer Kandidat verfügbar ist. Der Administrator
+  hat bisher jedoch nur die Repository-Metadaten aktualisiert.
+question: Welche Aktion installiert verfügbare Aktualisierungen, sobald der Paketindex aktuell ist?
+options:
+- id: a
+  text: dpkg -i mit dem Namen des Bibliothekspakets ausführen.
+- id: b
+  text: apt-mark hold für das Bibliothekspaket ausführen.
+- id: c
+  text: apt upgrade ausführen und die vorgeschlagene Pakettransaktion prüfen.
+- id: d
+  text: apt update erneut ausführen, da update Kandidatenpakete installiert.
+explanation:
+  correct: apt upgrade installiert verfügbare Aktualisierungen anhand des aktualisierten Paketindex und zeigt eine Transaktion
+    zur Prüfung an. Die Ubuntu-Dokumentation unterscheidet zwischen der Aktualisierung des Index und dem Upgrade installierter
+    Software.
+  wrong:
+    a: dpkg -i erwartet eine lokale Debian-Archivdatei und löst weder Repository-Abhängigkeiten auf noch wählt es Aktualisierungen
+      anhand eines Paketnamens aus.
+    b: Eine Sperre verhindert die normale Verarbeitung eines Pakets. Sie würde die angeforderte Aktualisierung verzögern,
+      statt sie zu installieren.
+    d: apt update aktualisiert die Repository-Metadaten. Eine Wiederholung installiert die Kandidatenversion nicht.

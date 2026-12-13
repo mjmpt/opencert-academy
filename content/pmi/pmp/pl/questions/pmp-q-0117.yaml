@@ -1,0 +1,23 @@
+id: pmp-q-0117
+exam: pmp
+lang: pl
+scenario: W piątym miesiącu realizacja ma CPI 0,89 i SPI 0,89 przy budżecie 400 000 (EV 170 000, AC 190
+  000).
+question: Jak należy zinterpretować te odchylenia?
+options:
+- id: a
+  text: Przekroczenie kosztów (ujemne CV) i opóźnienie względem harmonogramu (ujemne SV); przy tej efektywności
+    prognozowane jest przekroczenie budżetu
+- id: b
+  text: Realizacja zgodna z planem, ponieważ EV jest dodatnie
+- id: c
+  text: Liczy się tylko harmonogram, a odchylenie kosztów jest nieistotne
+- id: d
+  text: Przed terminem i poniżej budżetu
+explanation:
+  correct: CV to EV minus AC, czyli minus 20 000. SV to EV minus PV (190 000 planowane), czyli minus 20
+    000. Oba odchylenia są niekorzystne, a CPI 0,89 prognozuje przekroczenie budżetu.
+  wrong:
+    b: Samo dodatnie EV nic nie mówi o efektywności.
+    c: Odchylenie kosztów jest podstawowym sygnałem prognostycznym.
+    d: Oba wskaźniki poniżej 1,0 oznaczają przekroczenie kosztów i opóźnienie.

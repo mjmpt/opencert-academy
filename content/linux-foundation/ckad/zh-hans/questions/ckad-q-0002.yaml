@@ -1,0 +1,20 @@
+id: ckad-q-0002
+exam: ckad
+lang: zh-hans
+scenario: 迁移镜像仓库后，Pod 报告 ImagePullBackOff。开发人员可以从笔记本电脑拉取该镜像。
+question: 首先采取哪项诊断措施最合适？
+options:
+- id: a
+  text: 增加 Deployment 的副本数，以触发更多拉取操作
+- id: b
+  text: 检查 Pod 事件，查看仓库拉取失败的具体原因
+- id: c
+  text: 更改就绪探针，延迟流量进入
+- id: d
+  text: 读取容器进程的应用程序日志
+explanation:
+  correct: Pod 事件能区分镜像缺失、授权失败和连接故障，而且这些问题都发生在进程启动之前。
+  wrong:
+    a: 增加副本只会重复相同的拉取失败。
+    c: 就绪状态无法修复镜像获取问题。
+    d: 镜像启动前可能还没有应用程序日志。

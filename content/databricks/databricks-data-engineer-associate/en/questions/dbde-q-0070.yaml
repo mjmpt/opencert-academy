@@ -1,0 +1,44 @@
+id: dbde-q-0070
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-cicd-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release workflow must deploy to staging only if the bundle configuration is valid.
+question: Which command belongs in the blocking pre-deployment step?
+options:
+- id: a
+  text: databricks bundle validate -t staging
+- id: b
+  text: databricks bundle deploy -t staging
+- id: c
+  text: databricks bundle run -t staging
+- id: d
+  text: databricks bundle destroy -t staging
+answer:
+- a
+explanation:
+  correct: bundle validate checks bundle configuration and reports the selected target and workspace identity. It
+    should gate deployment before bundle deploy is run.
+  wrong:
+    b: This deploys resources and is not the pre-deployment validation gate.
+    c: This starts a resource rather than validating configuration.
+    d: This is a destructive lifecycle command, not the requested validation.
+sources:
+- url: https://docs.databricks.com/gcp/en/dev-tools/cli/bundle-commands
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - databricks bundle validate
+  - Deploy a bundle to the remote workspace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,27 @@
+id: ghf-q-0025
+exam: github-foundations
+lang: es
+scenario: Un departamento quiere que cada nuevo repositorio de servicio comience con las mismas carpetas e instrucciones,
+  mientras cada servicio se desarrolla de manera independiente.
+question: ¿Qué configuración cumple este requisito?
+options:
+- id: a
+  text: Crear una bifurcación del primer servicio y mantener todos los proyectos vinculados a su repositorio de
+    origen
+- id: b
+  text: Crear una rama por servicio en un único repositorio
+- id: c
+  text: Marcar un repositorio inicial como plantilla y generar nuevos repositorios a partir de él
+- id: d
+  text: Importar el repositorio inicial varias veces e inicializar archivos duplicados
+explanation:
+  correct: Un repositorio de plantilla permite a los usuarios autorizados generar un repositorio con la estructura
+    de directorios y los archivos iniciales. Los repositorios generados tienen historiales independientes. Las bifurcaciones
+    sirven para contribuir a un repositorio de origen relacionado; las ramas mantienen el trabajo dentro de un mismo
+    repositorio; la inicialización de archivos duplicados puede entrar en conflicto con el historial importado.
+  wrong:
+    a: Las bifurcaciones conservan una relación con un repositorio de origen para contribuir a él; el requisito
+      consiste en crear repositorios independientes con una estructura inicial reutilizable.
+    b: Las ramas separan el trabajo dentro de un repositorio y no crean repositorios independientes para cada servicio.
+    d: Las importaciones repetidas no forman parte del flujo de trabajo de plantillas, y la inicialización duplicada
+      puede entrar en conflicto con el historial existente.

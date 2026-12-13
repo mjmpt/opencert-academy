@@ -1,0 +1,25 @@
+id: az700-q-0006
+exam: az-700
+lang: fr
+scenario: Les machines virtuelles Azure d’un réseau virtuel spoke doivent résoudre les enregistrements `corp.example`
+  hébergés sur site. L’organisation a déployé Azure DNS Private Resolver et dispose de serveurs DNS sur site accessibles.
+question: Que doit configurer l’ingénieur réseau pour le chemin des requêtes d’Azure vers le réseau local ?
+options:
+- id: a
+  text: A Private DNS zone link without a forwarding rule or resolver endpoint
+- id: b
+  text: An inbound endpoint and a public DNS record for each corporate host
+- id: c
+  text: An outbound endpoint, a forwarding rule for corp.example, and a ruleset association with the spoke VNet
+- id: d
+  text: A public IP address on each VM and a static host entry
+explanation:
+  correct: Les clients Azure utilisent un point de terminaison sortant et une règle de transfert qui cible les serveurs
+    DNS de l’entreprise. Le jeu de règles doit être associé au réseau virtuel spoke.
+  wrong:
+    a: La liaison à une zone privée ne transfère pas les requêtes concernant le domaine de l’entreprise vers le
+      DNS sur site.
+    b: Un point de terminaison entrant reçoit les requêtes de clients externes à destination d’Azure. Il ne sert
+      pas au transfert des requêtes d’Azure vers le réseau local.
+    d: Des adresses publiques sur les machines virtuelles et des entrées hôte individuelles ne fournissent pas de
+      transfert DNS géré en fonction du suffixe.

@@ -1,0 +1,43 @@
+id: pcpp1-q-0053
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Combobox selection handler is registered with bind and currently fails because its function accepts
+  no arguments.
+question: What callback signature matches this event binding?
+options:
+- id: a
+  text: Define the handler with two required string parameters
+- id: b
+  text: Define the handler with one event parameter
+- id: c
+  text: Define the handler as a class variable only
+- id: d
+  text: Define the handler with no parameter and call it during binding
+answer:
+- b
+explanation:
+  correct: A function registered through bind receives an event object from tkinter.
+  wrong:
+    a: The binding supplies an event object, not two string arguments.
+    c: A class variable does not satisfy the event callback invocation contract.
+    d: Calling the function during registration invokes it immediately and leaves no handler.
+sources:
+- url: https://docs.python.org/3/library/tkinter.html
+  title: tkinter reference
+  checked: '2026-12-13'
+  expect:
+  - bind
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

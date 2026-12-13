@@ -1,0 +1,47 @@
+id: awsdop-q-0103
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Config rule reports that several Secrets Manager secrets lack the required rotation configuration. The
+  operations lead assumes the rule will rotate them automatically.
+question: What should the team configure to meet both detection and rotation needs?
+options:
+- id: a
+  text: Use the Config rule as the rotation engine and remove the secret owner from the process.
+- id: b
+  text: Configure Secrets Manager rotation for supported secret types and retain Config evaluation for compliance
+    detection.
+- id: c
+  text: Replace Secrets Manager with an IAM user whose key is rotated by AWS Config.
+- id: d
+  text: Attach an Object Lock legal hold to each secret value until its next planned update.
+answer:
+- b
+explanation:
+  correct: Secrets Manager performs rotation for supported secret types, while Config continues to detect whether
+    rotation configuration meets policy.
+  wrong:
+    a: A Config rule evaluates compliance; it does not perform secret rotation.
+    c: Replacing a managed secret with IAM user keys does not meet the rotation requirement and Config does not
+      rotate those keys.
+    d: S3 Object Lock legal holds do not apply to secret rotation or Secrets Manager values.
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/configuring-awsconfig-rules.html
+  title: Monitor Secrets Manager secrets for compliance by using AWS Config
+  checked: '2026-12-13'
+  expect:
+  - AWS Config to evaluate your secrets
+  - secretsmanager-rotation-enabled-check
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

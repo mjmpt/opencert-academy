@@ -1,0 +1,44 @@
+id: cks-q-0060
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Cosign check reports a signature, but the certificate identity belongs to an unfamiliar automation account
+  and the issuer is not the release system's issuer.
+question: What should the platform team do before allowing this image into production?
+options:
+- id: a
+  text: Accept it because any valid signature proves the publisher is approved.
+- id: b
+  text: Disable claim checks so the image can pass verification.
+- id: c
+  text: Compare the signer identity and issuer with the configured trust policy, then investigate the mismatch.
+- id: d
+  text: Replace the digest with the latest tag and retry the deployment.
+answer:
+- c
+explanation:
+  correct: Signature verification must constrain the expected identity and issuer; an unexpected signer requires
+    investigation.
+  wrong:
+    a: A cryptographically valid signature is not sufficient unless its signer is trusted by policy.
+    b: Disabling claim checks removes an important validation and conceals the underlying mismatch.
+    d: A mutable tag does not resolve a trust identity mismatch and may select different content.
+sources:
+- url: https://docs.sigstore.dev/cosign/verifying/verify/
+  title: Verifying Signatures (Sigstore)
+  checked: '2026-12-13'
+  expect:
+  - certificate-identity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

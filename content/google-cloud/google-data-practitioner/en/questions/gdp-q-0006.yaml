@@ -1,0 +1,44 @@
+id: gdp-q-0006
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team proposes deduplicating orders using customer_id alone. Customers can place many orders.
+question: Which approach should the team choose?
+options:
+- id: a
+  text: Deduplicate on customer_id and keep the first stored row
+- id: b
+  text: Remove duplicate-looking rows based on physical table order
+- id: c
+  text: Keep only the most recent order for each customer by default
+- id: d
+  text: Define the business grain and a key such as order_id before choosing a winner rule
+answer:
+- d
+explanation:
+  correct: Deduplication requires the business identity of a row and a deterministic winner rule. Customer ID alone
+    is not unique for orders.
+  wrong:
+    a: Keeping the first row incorrectly collapses multiple valid orders and depends on unspecified ordering.
+    b: Physical storage order does not define business identity or a reliable winner.
+    c: Keeping only the latest order changes the dataset grain and discards valid history.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/data-prep-introduction
+  title: BigQuery data preparation overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Cleans and transforms data using a SQL expression
+  - 'Removes duplicate rows from the data based on selected keys and ordering'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

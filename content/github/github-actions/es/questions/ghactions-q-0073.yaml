@@ -1,0 +1,27 @@
+id: ghactions-q-0073
+exam: github-actions
+lang: es
+scenario: Un equipo añade una entrada opcional que conserva el comportamiento existente cuando se omite. Las pruebas
+  se completan correctamente y la persona responsable del lanzamiento quiere añadir funcionalidad sin exigir que
+  quienes invocan la acción editen sus flujos de trabajo.
+question: ¿Qué tipo de lanzamiento comunica mejor este cambio compatible?
+options:
+- id: a
+  text: Un lanzamiento de parche, porque cualquier adición de comportamiento es una corrección de defectos.
+- id: b
+  text: Un lanzamiento mayor, porque todos los cambios de entradas interrumpen los flujos de trabajo existentes.
+- id: c
+  text: Un lanzamiento menor, porque añade funcionalidad compatible con versiones anteriores.
+- id: d
+  text: Únicamente una rama preliminar, porque los cambios compatibles no pueden etiquetarse.
+explanation:
+  correct: La guía de lanzamientos de GitHub clasifica la nueva funcionalidad compatible con versiones anteriores
+    como un lanzamiento menor. El escenario indica que la entrada es opcional y conserva el comportamiento actual
+    para quienes ya invocan la acción.
+  wrong:
+    a: Las versiones de parche comunican correcciones de errores compatibles con versiones anteriores, no funcionalidad
+      recién añadida.
+    b: Se usa una versión mayor cuando quienes ya invocan la acción se enfrentan a cambios incompatibles. La entrada
+      opcional no requiere que editen sus flujos de trabajo.
+    d: Una rama de lanzamiento puede servir para la validación, pero no impide que el equipo publique un lanzamiento
+      etiquetado y compatible.

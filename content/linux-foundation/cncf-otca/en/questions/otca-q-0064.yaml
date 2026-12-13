@@ -1,0 +1,45 @@
+id: otca-q-0064
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Collector rollout leaves one traces dashboard empty. The Collector process is running, but no one has
+  checked whether its configured receiver is attached to a traces pipeline.
+question: Which check should the operator make first?
+options:
+- id: a
+  text: Restart the backend query service before collecting evidence.
+- id: b
+  text: Increase the exporter queue size for all signal types.
+- id: c
+  text: Rename the resource service.name value on every application.
+- id: d
+  text: Confirm that the receiver is enabled in the service traces pipeline.
+answer:
+- d
+explanation:
+  correct: A receiver can be declared but not enabled in a pipeline. Checking pipeline wiring tests whether data
+    can enter this Collector path.
+  wrong:
+    a: Restarting the backend does not test the Collector configuration and may obscure the failure.
+    b: A larger queue may help a delivery bottleneck, but it does not make an inactive receiver pipeline accept
+      data.
+    c: Resource identity can affect queries, but first establish whether this Collector receives the signal.
+sources:
+- url: https://opentelemetry.io/docs/collector/troubleshooting/
+  title: OpenTelemetry Collector troubleshooting
+  checked: '2026-12-13'
+  expect:
+  - receiver is defined in the receivers section but not enabled in any pipelines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

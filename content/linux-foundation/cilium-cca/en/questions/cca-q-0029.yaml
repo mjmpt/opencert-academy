@@ -1,0 +1,46 @@
+id: cca-q-0029
+exam: cilium-cca
+objective_ids:
+- cilium-cca-service-mesh-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team owns a shared HTTPS listener. Three application teams need to publish their own host and
+  path rules without changing the listener configuration.
+question: Which API model best supports this separation of infrastructure and application routing?
+options:
+- id: a
+  text: Use a Kubernetes Service of type LoadBalancer for every URL path.
+- id: b
+  text: Put all listener and backend details in one shared Ingress resource.
+- id: c
+  text: Create a separate Cilium agent for each application namespace.
+- id: d
+  text: Use Gateway API with a platform Gateway and application HTTPRoutes.
+answer:
+- d
+explanation:
+  correct: Gateway API separates Gateway infrastructure configuration from route resources that applications can
+    own, subject to the Gateway's attachment policy.
+  wrong:
+    a: A LoadBalancer Service exposes a service endpoint and does not provide hostname and path routing for several
+      backends.
+    b: A shared Ingress can route traffic, but it does not model this ownership split through separate Gateway and
+      route resources.
+    c: Cilium agents are node-level data plane components, not per-application routing objects.
+sources:
+- url: https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/
+  title: Gateway API Support (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - Gateway API is a Kubernetes SIG-Network subproject
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

@@ -1,0 +1,22 @@
+id: dbde-q-0038
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um data warehouse recebe linhas de vendas que podem ser repetidas exatamente. Os relatórios exigem um
+  total por business_date e store_id, enquanto cada linha contém item_id.
+question: Qual agrupamento produz a granularidade de saída solicitada?
+options:
+- id: a
+  text: Agrupar por business_date, store_id e item_id
+- id: b
+  text: Agrupar por store_id e transaction_id
+- id: c
+  text: Agrupar por business_date e store_id
+- id: d
+  text: Agrupar por todas as colunas de entrada
+explanation:
+  correct: Essas colunas de agrupamento produzem um agregado por data e loja.
+  wrong:
+    a: Incluir item_id cria linhas separadas por item, o que resulta em uma granularidade mais detalhada do que
+      a solicitada.
+    b: Os agrupamentos por transação não produzem o total diário solicitado.
+    d: Agrupar por todas as colunas preserva, em grande parte, os detalhes no nível da linha.

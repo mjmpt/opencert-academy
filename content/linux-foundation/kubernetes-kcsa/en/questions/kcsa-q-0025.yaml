@@ -1,0 +1,46 @@
+id: kcsa-q-0025
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A deployment team sees a Pod remain Pending. Its node selector requires a zone label that none of the
+  healthy cluster nodes currently has. The team asks what kube-scheduler does when no candidate satisfies the Pod's
+  constraints.
+question: What is the expected scheduling result?
+options:
+- id: a
+  text: The kubelet on each node starts a copy and reports the first success.
+- id: b
+  text: The API server assigns a node based only on the Pod creation time.
+- id: c
+  text: The Pod remains unscheduled until a feasible node becomes available.
+- id: d
+  text: The scheduler removes the selector and chooses the least loaded node.
+answer:
+- c
+explanation:
+  correct: Filtering identifies feasible nodes. If none satisfy the requirements, the Pod remains unscheduled until
+    conditions change.
+  wrong:
+    a: Kubelets act on Pods assigned to their node. They do not compete to claim an unbound Pod.
+    b: The API server stores and serves objects, while the scheduler makes placement decisions and binds the selected
+      node.
+    d: The scheduler does not silently discard a hard selector to make a Pod schedulable.
+sources:
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+  title: Kubernetes Scheduler
+  checked: '2026-12-13'
+  expect:
+  - If none of the nodes are suitable, the pod remains unscheduled
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

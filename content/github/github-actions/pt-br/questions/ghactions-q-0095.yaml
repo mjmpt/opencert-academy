@@ -1,0 +1,26 @@
+id: ghactions-q-0095
+exam: github-actions
+lang: pt-br
+scenario: Um administrador atualiza um segredo da organização pela API REST e depois lista os segredos da organização
+  para confirmar a atualização. A resposta da lista contém o nome do segredo e os registros de data e hora, mas
+  nenhum valor.
+question: O que o administrador deve fazer para verificar o acesso durante a execução sem expor a credencial?
+options:
+- id: a
+  text: Solicite o segredo novamente com um token administrativo que tenha permissões de leitura mais amplas.
+- id: b
+  text: Decodifique o valor criptografado retornado pela API usando a chave pública da organização.
+- id: c
+  text: Execute um fluxo de trabalho controlado em um repositório autorizado que verifique se o segredo não está
+    vazio sem imprimi-lo.
+- id: d
+  text: Adicione uma etapa temporária que imprima todo o contexto `secrets` no registro do fluxo de trabalho.
+explanation:
+  correct: A listagem de segredos retorna metadados, não texto simples. Um fluxo de trabalho controlado pode testar
+    a disponibilidade sem imprimir o valor do segredo.
+  wrong:
+    a: Aumentar as permissões de leitura não altera o comportamento da API, que retorna somente metadados dos valores
+      de segredos armazenados.
+    b: A API não retorna o valor criptografado do segredo armazenado para recuperação, e a chave pública serve para
+      criptografia, não para descriptografia.
+    d: Imprimir o contexto exporia credenciais nos registros e não é um método seguro de verificação.

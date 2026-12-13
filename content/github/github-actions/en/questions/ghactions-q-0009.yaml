@@ -1,0 +1,44 @@
+id: ghactions-q-0009
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team wants a report step to run after tests fail, but production deployment must remain blocked unless
+  tests and packaging succeed.
+question: Which approach is safest?
+options:
+- id: a
+  text: Use a failure-tolerant condition for the report, and keep deployment dependent on successful required jobs.
+- id: b
+  text: Use `always()` on both report and deployment so operators can inspect the run.
+- id: c
+  text: 'Set `continue-on-error: true` on tests and use no condition on deployment.'
+- id: d
+  text: Remove `needs` and use the order of the jobs in the file.
+answer:
+- a
+explanation:
+  correct: The report can explicitly run after failure. Deployment must retain successful dependency gates and must
+    not inherit the report exception.
+  wrong:
+    b: Making deployment always run can bypass the required quality gates.
+    c: A tolerated test failure no longer reliably blocks deployment.
+    d: Job listing order does not enforce sequencing.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - if conditional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

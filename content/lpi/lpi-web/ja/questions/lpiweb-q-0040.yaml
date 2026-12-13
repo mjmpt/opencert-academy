@@ -1,0 +1,20 @@
+id: lpiweb-q-0040
+exam: lpi-web
+lang: ja
+scenario: リリースエンジニアが注文検索ページに小さなチェック機能を追加します。この機能はHTMLとは別に保守できるよう、専用ファイルに置く必要があります。
+question: HTMLの解析を妨げずに、従来型の外部JavaScriptファイルを読み込むHTML要素の参照はどれですか？
+options:
+- id: a
+  text: <style defer src="/assets/check.js"></style>
+- id: b
+  text: <script defer src="/assets/check.js"></script>
+- id: c
+  text: <link rel="script" href="/assets/check.js">
+- id: d
+  text: <meta src="/assets/check.js">
+explanation:
+  correct: srcを指定したscript要素は外部スクリプトを読み込みます。deferを指定すると、従来型の外部スクリプトはHTMLの解析を妨げずに取得され、解析後に実行されます。
+  wrong:
+    a: style要素は埋め込みCSSに使用するもので、srcを使ってJavaScriptを読み込むことはできません。
+    c: link要素は、このrel値を使ってJavaScriptファイルを従来型のスクリプトとして実行することはありません。
+    d: meta要素はドキュメントのメタデータを提供するもので、実行可能なJavaScriptは読み込みません。

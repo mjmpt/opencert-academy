@@ -1,0 +1,26 @@
+id: dbde-q-0029
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma exportação noturna inclui quantidades negativas, e o proprietário dos dados confirma que elas representam
+  devoluções válidas.
+question: Qual decisão de limpeza preserva o significado de negócio acordado?
+options:
+- id: a
+  text: Manter as quantidades negativas e validá-las segundo a regra de devolução documentada.
+- id: b
+  text: Rejeitar todas as linhas cuja quantidade seja menor ou igual a zero.
+- id: c
+  text: Converter as quantidades negativas em seus valores absolutos.
+- id: d
+  text: Substituir as quantidades negativas por nulo antes da agregação.
+explanation:
+  correct: Uma convenção de devoluções confirmada significa que as quantidades negativas têm significado e não devem
+    ser descartadas nem alteradas. Rejeitá-las, convertê-las em valores absolutos ou defini-las como nulas altera
+    a semântica aprovada.
+  wrong:
+    b: Esta opção não atende ao requisito de transformação declarado. Rejeite todas as linhas cuja quantidade seja
+      menor ou igual a zero.
+    c: Esta opção não atende ao requisito de transformação declarado. Converta as quantidades negativas em seus
+      valores absolutos.
+    d: Esta opção não atende ao requisito de transformação declarado. Substitua as quantidades negativas por nulo
+      antes da agregação.

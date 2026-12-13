@@ -1,0 +1,22 @@
+id: pmp-q-0127
+exam: pmp
+lang: pl
+scenario: Wymagania jakościowe istnieją, ale nie zaplanowano procesów ani narzędzi, które pozwoliłyby
+  je spełnić. Zespoły improwizują, przeprowadzając niespójne inspekcje.
+question: Który czynnik wspierający jest następny?
+options:
+- id: a
+  text: Zarządzanie kosztami jakości
+- id: b
+  text: Planowanie procesów i narzędzi jakościowych, aby spełnić zebrane wymagania
+- id: c
+  text: Natychmiastowa realizacja planu zarządzania jakością
+- id: d
+  text: Prowadzenie wyłącznie bieżących przeglądów jakości
+explanation:
+  correct: Planowanie procesów i narzędzi przekłada wymagania na możliwe do osiągnięcia zapewnienie jakości.
+    Realizacja zakłada istnienie tego planu.
+  wrong:
+    a: Zarządzanie kosztami jakości wymaga wcześniejszego zaplanowania procesów.
+    c: Realizacja nieistniejącego planu to improwizacja pod inną nazwą.
+    d: Przeglądy bez zaplanowanych procesów poddają audytowi chaos.

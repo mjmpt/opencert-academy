@@ -1,0 +1,43 @@
+id: awsdop-q-0058
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An RDS team needs to validate a database recovery point without overwriting the production DB instance.
+question: What happens when the team performs point-in-time recovery to validate the selected data point?
+options:
+- id: a
+  text: RDS restores the selected point directly over the original instance
+- id: b
+  text: RDS changes the automated backup retention period
+- id: c
+  text: RDS exports only transaction logs to an S3 bucket
+- id: d
+  text: RDS creates a new DB instance and leaves the original intact
+answer:
+- d
+explanation:
+  correct: RDS creates a new DB instance from the selected recovery point, leaving the original instance intact
+    for validation.
+  wrong:
+    a: Point-in-time recovery restores to a new DB instance rather than overwriting the source instance.
+    b: Changing backup retention affects future backup retention, not recovery to a selected point in time.
+    c: Point-in-time recovery restores a database instance; it does not merely export transaction logs to S3.
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/managing-backup-restore.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - creates a new instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

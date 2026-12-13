@@ -1,0 +1,45 @@
+id: prom-q-0076
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-alerting-basics
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A subscription service sees a sudden increase in checkout failures. The operations team can investigate
+  and mitigate the issue if paged promptly.
+question: Which condition is the strongest candidate for a paging alert?
+options:
+- id: a
+  text: A dashboard panel has a new color palette.
+- id: b
+  text: A deployment completed without errors.
+- id: c
+  text: A developer opened a pull request.
+- id: d
+  text: The checkout failure ratio remains above its agreed service threshold.
+answer:
+- d
+explanation:
+  correct: A sustained customer-facing failure signal with an agreed threshold indicates impact and supports a response
+    decision.
+  wrong:
+    a: A presentation change does not indicate a service condition needing operational response.
+    b: A successful deployment is useful context but does not by itself show user impact.
+    c: A pull request event is workflow information and is not evidence that the running service needs intervention.
+sources:
+- url: https://prometheus.io/docs/practices/alerting/
+  title: Alerting (Prometheus)
+  checked: 2026-12-13
+  expect:
+  - symptoms
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

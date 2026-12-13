@@ -1,0 +1,16 @@
+id: pmp-q-0104
+exam: pmp
+lang: pl
+scenario: "Wymagania rosną w trakcie projektu o trzydzieści procent, ale plan zasobów nadal zakłada pierwotną wielkość zespołu. Narastają przemęczenie i liczba defektów."
+question: "Jaka reakcja zgodna z czynnikami wspierającymi jest prawidłowa?"
+options:
+  - { id: a, text: "Ponownie zaplanować zasoby na podstawie zmienionych wymagań i zoptymalizować ich dostępność odpowiednio do nowego zapotrzebowania" }
+  - { id: b, text: "Zażądać, aby ten sam zespół po cichu wchłonął zwiększony zakres" }
+  - { id: c, text: "Ograniczyć testy, aby dotrzymać terminów" }
+  - { id: d, text: "Poczekać na roczny cykl planowania" }
+explanation:
+  correct: "Planowanie zasobów jest ciągłe. Zmienione wymagania wymagają aktualizacji planów zasobów i ich optymalizacji."
+  wrong:
+    b: "Ciche wchłonięcie zwiększonego zakresu prowadzi do problemów z jakością."
+    c: "Ograniczenie testów pozwala dotrzymać terminów kosztem rezultatów."
+    d: "Roczne cykle są zbyt powolne w przypadku zmian w trakcie projektu."

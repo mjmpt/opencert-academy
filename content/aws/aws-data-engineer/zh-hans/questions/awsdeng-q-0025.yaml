@@ -1,0 +1,20 @@
+id: awsdeng-q-0025
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某报告会在每次请求时联接客户、发票和产品记录，并筛选数月的历史数据。一位产品经理建议使用 DynamoDB。
+question: 哪种回应最能解决这种不匹配？
+options:
+- id: a
+  text: 重新评估工作负载和数据模型；使用支持联接和广泛查询的分析型或关系型设计。
+- id: b
+  text: 提高 DynamoDB 容量，因为增加吞吐量即可添加关系型 JOIN 支持。
+- id: c
+  text: 创建 Glue 爬网程序，因为它会为 DynamoDB 表添加 JOIN 操作。
+- id: d
+  text: 将报告迁移到 S3 Intelligent-Tiering，以便对象自动联接。
+explanation:
+  correct: DynamoDB 针对面向键的运营型访问进行了优化，不支持关系型 JOIN。广泛的历史报告需求表明应采用分析型或关系型查询设计。
+  wrong:
+    b: 提高容量不会增加不受支持的关系运算符。
+    c: 爬网程序会编制元数据目录，不会改变 DynamoDB 的查询能力。
+    d: S3 存储类别用于管理对象访问层级，而非关系查询操作。

@@ -1,0 +1,45 @@
+id: cnpa-q-0058
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cluster agent reports that a Deployment differs from the configuration in its tracked revision after
+  an operator changed replicas manually.
+question: What should the operator expect during continuous reconciliation?
+options:
+- id: a
+  text: The controller permanently accepts the manual value without recording it.
+- id: b
+  text: The source repository is rewritten to match the live cluster automatically.
+- id: c
+  text: The controller stops watching the source until a new cluster is created.
+- id: d
+  text: The controller can detect the drift and try to restore declared state.
+answer:
+- d
+explanation:
+  correct: Continuous reconciliation observes actual state and attempts to apply desired state, so conflicting manual
+    edits can be corrected.
+  wrong:
+    a: Reconciliation does not inherently accept an unrecorded live edit as the new declaration.
+    b: The controller applies desired state to the system; it does not normally rewrite source history from live
+      objects.
+    c: Drift does not imply the controller stops watching. Its behavior follows its configuration and status.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - Software agents continuously observe actual system state and attempt to apply the desired state.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

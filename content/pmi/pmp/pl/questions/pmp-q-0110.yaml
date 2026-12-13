@@ -1,0 +1,15 @@
+id: pmp-q-0110
+exam: pmp
+lang: pl
+scenario: "Strategia zamówień musi obejmować budowę platformy (stabilny zakres podstawowy) oraz wsparcie w okresach szczytowego zapotrzebowania (zmienny popyt)."
+question: "Które dwa wybory są najlepiej dopasowane? (Wybierz dwa.)"
+options:
+  - { id: a, text: "Stała cena za wsparcie w okresach szczytowego zapotrzebowania przy szacunkowych ilościach" }
+  - { id: b, text: "Umowa koszt plus wynagrodzenie bez raportowania w obu przypadkach" }
+  - { id: c, text: "Stała cena za budowę stabilnej platformy na podstawie zamrożonej specyfikacji" }
+  - { id: d, text: "Umowa czasowo-materiałowa z ograniczoną stawką za zaległe prace przy wsparciu w okresach szczytowego zapotrzebowania" }
+explanation:
+  correct: "Dopasowanie formy umowy do stabilności zakresu jest zasadą wyboru. Stała cena za zmienne wsparcie w okresach szczytowego zapotrzebowania sprzyja zawyżaniu cen lub sporom, a umowa koszt plus wynagrodzenie bez raportowania pozbawia kontroli."
+  wrong:
+    a: "Stała cena za zmienne wsparcie oznacza zaporową wycenę niepewności."
+    b: "Umowa koszt plus wynagrodzenie bez raportowania pozbawia zamawiającego ochrony."

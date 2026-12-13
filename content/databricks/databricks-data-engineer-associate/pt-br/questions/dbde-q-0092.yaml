@@ -1,0 +1,21 @@
+id: dbde-q-0092
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um operador de plataforma pode administrar permissões em um esquema, mas não consegue consultar suas tabelas. O
+  proprietário dos dados pergunta o que isso revela sobre o acesso atual do operador.
+question: Qual afirmação está correta?
+options:
+- id: a
+  text: Por definição, MANAGE implica SELECT em todas as tabelas filhas.
+- id: b
+  text: O operador pode ter MANAGE sem os privilégios de dados separados necessários para ler as tabelas.
+- id: c
+  text: A propriedade do esquema deve ter sido transferida para o operador.
+- id: d
+  text: Um comando SHOW GRANTS bem-sucedido concede automaticamente acesso aos dados.
+explanation:
+  correct: MANAGE permite administrar permissões e é distinto de privilégios de leitura de dados, como SELECT.
+  wrong:
+    a: MANAGE serve para administração e não é o privilégio SELECT necessário para ler as linhas da tabela.
+    c: O cenário estabelece uma concessão administrativa, não uma transferência da propriedade do esquema.
+    d: SHOW GRANTS informa o estado dos privilégios; não concede acesso aos dados.

@@ -1,0 +1,45 @@
+id: kcsa-q-0096
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A namespace admission review finds a workload requesting privileged mode, a hostPath mount, and host PID
+  visibility.
+question: Which action most directly reduces the chance that this Pod specification crosses container isolation
+  boundaries?
+options:
+- id: a
+  text: Give the workload a ClusterRole with read-only access.
+- id: b
+  text: Increase the Pod's CPU limit and leave the security fields unchanged.
+- id: c
+  text: Enforce an appropriate Pod Security Standard and remove the host access settings.
+- id: d
+  text: Encode the image name using base64 in the manifest.
+answer:
+- c
+explanation:
+  correct: Pod Security Admission can enforce standards that reject privileged containers, host namespace sharing,
+    and hostPath usage for covered workloads.
+  wrong:
+    a: A ClusterRole concerns API authorization and does not remove dangerous Pod settings.
+    b: CPU limits manage resource consumption and do not constrain host access.
+    d: Encoding a manifest field does not change the image or its security properties.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards
+  checked: '2026-12-13'
+  expect:
+  - Privileged Pods disable most security mechanisms and must be disallowed.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

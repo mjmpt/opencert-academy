@@ -1,0 +1,43 @@
+id: dbde-q-0074
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A multi-task job’s report shows zero in a legacy job-level execution-duration field, although the run
+  took 18 minutes. The team wants historical task timings.
+question: Which data source should the team use for the multi-task analysis?
+options:
+- id: a
+  text: The legacy job_run_timeline duration field only
+- id: b
+  text: The job definition’s configured timeout
+- id: c
+  text: The Spark task count as a duration estimate
+- id: d
+  text: The job_task_run_timeline table
+answer:
+- d
+explanation:
+  correct: Databricks directs non-legacy or multi-task duration analysis to the task timeline table.
+  wrong:
+    a: Some job-level duration columns apply only to legacy single-task jobs.
+    b: A timeout is a limit, not a record of actual runtime.
+    c: Task count does not provide elapsed duration.
+sources:
+- url: https://docs.databricks.com/aws/en/admin/system-tables/jobs
+  title: Jobs
+  checked: '2026-12-13'
+  expect:
+  - job_task_run_timeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

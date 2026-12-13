@@ -1,0 +1,22 @@
+id: az700-q-0019
+exam: az-700
+lang: ja
+scenario: 会社では、管理対象の Windows および macOS ノート PC から従業員が接続できるようにする必要があります。設計では、個々のユーザーに対する
+  Microsoft Entra サインインが必要です。ネットワーク エンジニアは P2S トンネルを選び、クライアント パッケージを準備しています。
+question: Microsoft の要件に照らして検証するべきトンネルとクライアントの組み合わせはどれですか。
+options:
+- id: a
+  text: サポートされる Azure VPN Client と Entra ゲートウェイ構成を使用する OpenVPN
+- id: b
+  text: 組み込みの macOS クライアントと共有事前共有キーを使用する SSTP
+- id: c
+  text: Entra ID を使用してユーザーを認証する NSG ルールと組み合わせた IKEv2
+- id: d
+  text: トンネルの種類は問わない。Entra 認証はゲートウェイ構成に依存しないため。
+explanation:
+  correct: ドキュメントに記載された Entra P2S フローでは、サポート対象の OpenVPN 構成と互換性のある Azure VPN Client
+    設定を使用します。チームは最新のクライアントおよびゲートウェイ要件を確認する必要があります。
+  wrong:
+    b: SSTP クライアントのサポート対象プラットフォームは限られており、共有キーは Microsoft Entra のユーザー認証ではありません。
+    c: NSG はネットワーク トラフィックをフィルター処理します。P2S ユーザーは認証しません。
+    d: トンネル、ゲートウェイ、テナント、クライアントの構成に互換性があることを確認する必要があります。

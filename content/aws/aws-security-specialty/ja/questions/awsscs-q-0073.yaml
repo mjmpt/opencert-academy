@@ -1,0 +1,21 @@
+id: awsscs-q-0073
+exam: aws-security-specialty
+lang: ja
+scenario: プルリクエストで、組織が必須とする暗号化プロパティを持たないストレージリソースを含む CloudFormation テンプレートが追加されます。チームは、デプロイ前に作成者がエラーを確認できるようにしたいと考えており、CI
+  パイプラインでポリシーチェックを実行できます。
+question: 早期のフィードバックを得るには、どの統制を追加すべきですか？
+options:
+- id: a
+  text: リソースの作成後に評価する AWS Config ルール
+- id: b
+  text: 自動ビルドにおける CloudFormation Guard の検証ステップ
+- id: c
+  text: スタック操作の完了後にのみ設定する CloudFormation Hook
+- id: d
+  text: テンプレートに暗号化を挿入するサービスコントロールポリシー
+explanation:
+  correct: Guard は JSON または YAML の設定をポリシールールに照らして評価でき、自動ビルド内でデプロイ前に実行できます。
+  wrong:
+    a: AWS Config はデプロイ後に記録されたリソース設定を評価するため、求められているデプロイ前の作成者向けフィードバックは提供しません。
+    c: Hooks は設定された CloudFormation の操作を実行前に評価して許可しますが、ここで必要なのはチームのビルドパイプラインで行うテンプレートチェックです。
+    d: SCP はプリンシパルが API を呼び出せるかどうかを制御します。送信されたテンプレートのプロパティを編集したり挿入したりはしません。

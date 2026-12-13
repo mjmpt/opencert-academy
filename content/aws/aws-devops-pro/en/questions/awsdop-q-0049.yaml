@@ -1,0 +1,44 @@
+id: awsdop-q-0049
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retail API is scaled by EC2 Auto Scaling. During a campaign, average CPU remains low while each healthy
+  target receives twice its normal request rate and latency rises.
+question: Which scaling metric should the team target for the application tier?
+options:
+- id: a
+  text: Number of instances in the Auto Scaling group
+- id: b
+  text: Average CPU utilization for the Auto Scaling group
+- id: c
+  text: Total request count received by the load balancer
+- id: d
+  text: Application Load Balancer request count per target
+answer:
+- d
+explanation:
+  correct: Request count per target reflects the load handled by each healthy target, so scaling can respond as
+    per-target traffic rises even while CPU stays low.
+  wrong:
+    a: Instance count is capacity, not a measure of demand that can trigger appropriate scaling.
+    b: CPU can miss request-driven bottlenecks when utilization remains low despite higher latency.
+    c: Total load balancer requests do not account for how many targets share the traffic.
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+  title: Target tracking scaling policies for Amazon EC2 Auto Scaling
+  checked: '2026-12-13'
+  expect:
+  - ALBRequestCountPerTarget metric
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

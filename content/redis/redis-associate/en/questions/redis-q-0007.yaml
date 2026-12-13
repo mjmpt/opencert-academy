@@ -1,0 +1,43 @@
+id: redis-q-0007
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A repair portal loads the status and depot for one equipment asset many times a minute. It must also let
+  an operator change the depot without rewriting descriptive attributes.
+question: Which Redis structure best matches this access pattern?
+options:
+- id: a
+  text: A hash with separate fields for status, depot, and descriptive attributes.
+- id: b
+  text: A list containing one serialized copy of the complete asset record.
+- id: c
+  text: A set containing the asset's status and depot as unrelated members.
+- id: d
+  text: A sorted set ranking every asset by the text of its status.
+answer:
+- a
+explanation:
+  correct: A hash models named fields and supports direct field reads and writes for a mostly flat record.
+  wrong:
+    b: A list models an ordered collection and does not provide direct named-field updates within an item.
+    c: A set models unique membership, not a record whose attributes have separate names.
+    d: A sorted set orders members by numeric score and is not a suitable representation of asset attributes.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/compare-data-types/
+  title: Compare data types
+  checked: '2026-12-13'
+  expect:
+  - Hashes are mainly useful for storing objects with a small number of fields
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

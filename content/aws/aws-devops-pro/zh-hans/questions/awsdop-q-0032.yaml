@@ -1,0 +1,20 @@
+id: awsdop-q-0032
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 安全工程师附加了一条允许 CloudFormation 操作的 SCP，但部署角色没有授予这些操作权限的 IAM 策略。
+question: 工程师应预期会发生什么？
+options:
+- id: a
+  text: SCP 向该角色授予 CloudFormation 访问权限
+- id: b
+  text: 该角色仍缺少权限，因为 SCP 不会授予访问权限
+- id: c
+  text: SCP 仅适用于管理账户
+- id: d
+  text: 该角色在账户中获得管理员权限
+explanation:
+  correct: SCP 限制权限上限，但不会授予权限。该角色仍需要适用的 IAM 权限策略。
+  wrong:
+    a: SCP 中的允许规则不等于授予身份权限。
+    c: SCP 影响成员账户，不影响管理账户中的主体。
+    d: SCP 不会授予管理员权限；该角色需要明确的权限授予。

@@ -1,0 +1,47 @@
+id: pcdb-q-0048
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company must rehearse regional recovery for a Cloud SQL workload. Its runbook calls for restoring a
+  retained backup into a separate recovery project, validating the data, and keeping the source available during
+  the drill.
+question: Which restore plan best matches the stated requirements?
+options:
+- id: a
+  text: Restore the backup to a new target in the recovery location, verify access and data, then test application
+    connectivity.
+- id: b
+  text: Promote the source's read replica in place and use it as the only historical recovery copy.
+- id: c
+  text: Restore the backup over the production instance and perform application checks after the overwrite.
+- id: d
+  text: Export the current source database and restore that export into the original instance name.
+answer:
+- a
+explanation:
+  correct: A new target preserves the source and supports validation in the planned recovery location before the
+    team considers any traffic change.
+  wrong:
+    b: A replica may contain the same logical changes as the source, so promotion is not a historical backup restore.
+    c: Overwriting production removes the isolation and source-preservation required by the drill.
+    d: An export of the current source is not the retained backup specified in the runbook and restoring it to the
+      original target does not test regional recovery.
+sources:
+- url: https://cloud.google.com/sql/docs/mysql/backup-recovery/restore
+  title: Restore an instance overview
+  checked: '2026-12-13'
+  expect:
+  - The target instance can be in a different region or project from the source instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

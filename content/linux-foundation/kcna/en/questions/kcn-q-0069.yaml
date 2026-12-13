@@ -1,0 +1,49 @@
+---
+id: kcn-q-0069
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer wants to improve Kubernetes documentation but is unfamiliar with the project workflow.
+  What is the best starting point?
+question: What should a first-time documentation contributor read and do before proposing a change?
+options:
+- id: a
+  text: Edit the website directly and ask maintainers to review the change after publication.
+- id: b
+  text: Read the current contribution guidance and use the documented contributor channel to ask a focused
+    question.
+- id: c
+  text: Ask a commercial support provider to approve the upstream documentation change.
+- id: d
+  text: Wait until a SIG chair assigns a task before reading the contributor guidance.
+answer:
+- b
+explanation:
+  correct: The current contributor guidance and channels explain how to propose a change and where to
+    get project-specific help.
+  wrong:
+    a: Upstream documentation changes still require the project’s review and publication process.
+    c: A support provider may advise its customers, but it does not approve upstream project changes.
+    d: A newcomer can read guidance and identify a suitable contribution without waiting for an assignment.
+sources:
+- url: https://kubernetes.io/community/
+  title: Kubernetes Community
+  expect:
+  - Join the Kubernetes community
+  - Develop and Contribute
+  - Contribution Guidelines
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

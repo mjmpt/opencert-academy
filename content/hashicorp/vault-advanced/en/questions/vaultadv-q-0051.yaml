@@ -1,0 +1,46 @@
+id: vaultadv-q-0051
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-5a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An HSM team provisions a PKCS#11 key for Vault Enterprise. Their backup policy requires that the key be
+  exportable, while the initial Vault configuration lets Vault create its own key.
+question: What should the teams resolve before initializing the production cluster?
+options:
+- id: a
+  text: Whether a Vault-generated non-exportable key fits the HSM backup policy or the HSM team should create a
+    suitable key
+- id: b
+  text: Whether to discard the PKCS#11 library after startup because Vault caches all HSM operations
+- id: c
+  text: Whether to configure Shamir shares as an additional seal alongside auto seals in seal HA
+- id: d
+  text: Whether to store recovery key shares inside the HSM PIN field
+answer:
+- a
+explanation:
+  correct: HashiCorp documents Vault-generated HSM keys as non-exportable. If the backup design requires exportability,
+    agree on key creation and recovery before initialization.
+  wrong:
+    b: The PKCS#11 library is a runtime dependency for the HSM integration and must be available on Vault nodes.
+    c: Shamir is not an auto seal and cannot be included in a seal HA setup with auto seals.
+    d: Recovery key shares and the HSM PIN have different functions and must be managed through their own custody
+      controls.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/configuration/seal/pkcs11
+  title: HSM PKCS11 seal configuration
+  checked: '2026-12-13'
+  expect:
+  - Vault marks the key as non-exportable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

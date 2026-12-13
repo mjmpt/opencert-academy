@@ -1,0 +1,20 @@
+id: ckad-q-0036
+exam: ckad
+lang: ja
+scenario: チームは昨日発生したクラッシュを調査する必要がありますが、Pod はすでに削除され、ノードも入れ替わっています。
+question: '`kubectl logs` について確実に言えることは何ですか？'
+options:
+- id: a
+  text: It can retrieve every restart from the Deployment ReplicaSet history.
+- id: b
+  text: The ordinary Pod log endpoint may no longer be available; durable history requires centralized logging.
+- id: c
+  text: The event list always contains the complete stdout and stderr stream.
+- id: d
+  text: '`--previous` downloads the deleted Pod output from the control plane.'
+explanation:
+  correct: ノードローカルのコンテナログは、Pod またはノードの削除後も保持されるとは限りません。ログを保持するには、集中ログ管理が必要です。
+  wrong:
+    a: ReplicaSet の履歴が追跡するのはワークロードのリビジョンであり、すべてのコンテナ出力ではありません。
+    c: イベントはライフサイクルの概要であり、アプリケーションのストリーム全体を保存しません。
+    d: '`--previous` が参照するのは、既存 Pod に残っている直前のコンテナインスタンスです。削除済み Pod の履歴ではありません。'

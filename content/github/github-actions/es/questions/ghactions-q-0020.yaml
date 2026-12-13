@@ -1,0 +1,22 @@
+id: ghactions-q-0020
+exam: github-actions
+lang: es
+scenario: Un repositorio requiere revisiones fijas de las acciones para un flujo de trabajo de producción. Un revisor
+  está actualizando actions/checkout tras revisar una versión anterior publicada.
+question: ¿Qué referencia garantiza mejor que el flujo de trabajo solicite la revisión de la acción que se revisó?
+options:
+- id: a
+  text: actions/checkout@un SHA de confirmación completo verificado en el repositorio de la acción
+- id: b
+  text: actions/checkout@v4
+- id: c
+  text: actions/checkout@main
+- id: d
+  text: actions/checkout@latest
+explanation:
+  correct: Un SHA de confirmación completo fija la revisión de la acción solicitada. El revisor debe verificar que
+    el SHA corresponda al repositorio de la acción previsto.
+  wrong:
+    b: Una etiqueta de versión es legible, pero puede moverse o eliminarse.
+    c: Una rama puede avanzar y resolver a código distinto más adelante.
+    d: Una etiqueta latest no es una revisión de origen inmutable y puede cambiar con el tiempo.

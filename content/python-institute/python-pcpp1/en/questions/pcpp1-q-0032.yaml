@@ -1,0 +1,49 @@
+id: pcpp1-q-0032
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.11
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A monitoring service receives a pickle file attached to a customer support ticket. The service team wants
+  to inspect the submitted object by loading it in a restricted account.
+question: What is the safest next step for the service team?
+options:
+- id: a
+  text: Load it with `pickle.load` after setting the process to read-only mode.
+- id: b
+  text: Inspect it with `pickletools` and then load it if the opcodes look familiar.
+- id: c
+  text: Decline to unpickle it and request validated data in a non-executable interchange format.
+- id: d
+  text: Load it with `shelve.open` because shelves restrict values to string keys.
+answer:
+- c
+explanation:
+  correct: Unpickling attacker-provided bytes can execute code. A data format such as JSON avoids pickle object
+    reconstruction, though decoded fields still require validation.
+  wrong:
+    a: Read-only filesystem permissions do not prevent code execution triggered during unpickling.
+    b: Inspecting opcodes is not a security guarantee that the stream is safe to load.
+    d: Shelve uses pickle by default, so it has the same untrusted-data risk.
+sources:
+- url: https://docs.python.org/3/library/pickle.html
+  title: pickle, Python object serialization
+  checked: '2026-12-13'
+  expect:
+  - malicious pickle data which will execute arbitrary code
+- url: https://docs.python.org/3/library/json.html
+  title: json, JSON encoder and decoder
+  checked: '2026-12-13'
+  expect:
+  - Be cautious when parsing JSON data from untrusted sources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

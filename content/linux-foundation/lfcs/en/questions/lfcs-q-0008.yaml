@@ -1,0 +1,47 @@
+id: lfcs-q-0008
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Debian database host must keep its tested client package unchanged until a planned compatibility test
+  finishes. The administrator needs a narrow temporary control.
+question: Which command records that package hold in APT?
+options:
+- id: a
+  text: Run apt-mark hold postgresql-client and schedule a review of the exception.
+- id: b
+  text: Run apt purge postgresql-client and reinstall it after the test.
+- id: c
+  text: Run dpkg -i postgresql-client to pin the current version.
+- id: d
+  text: Remove the Ubuntu archive from the APT source configuration.
+answer:
+- a
+explanation:
+  correct: apt-mark hold sets the package selection to hold so APT will not process it normally. A review date keeps
+    the compatibility exception from silently delaying later fixes.
+  wrong:
+    b: Purge removes the package and its package configuration, which creates avoidable service risk and does not
+      preserve the tested installed version.
+    c: dpkg -i installs a supplied archive. It is not the documented APT mechanism for holding an installed package.
+    d: Removing an archive affects candidate availability for many packages and does not express a package-specific
+      exception.
+sources:
+- url: "https://manpages.debian.org/bookworm/apt/apt-mark.8.en.html"
+  title: The Debian package management tools
+  checked: '2026-12-13'
+  expect:
+  - "hold is used to mark a package as held back"
+  - "unhold is used to cancel a previously set hold on a package"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

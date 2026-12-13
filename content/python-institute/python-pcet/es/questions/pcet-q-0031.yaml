@@ -1,0 +1,24 @@
+id: pcet-q-0031
+exam: python-pcet
+lang: es
+scenario: Un revisor quiere comprobar que un módulo modificado contiene una función llamada `parse_row` sin ejecutar el módulo
+  ni llamar a sus servicios externos.
+question: ¿Qué enfoque de la biblioteca estándar de Python inspecciona la estructura del código fuente para encontrar esa
+  función?
+options:
+- id: a
+  text: Analice el código fuente con `ast.parse` e inspeccione los nodos de definición de funciones.
+- id: b
+  text: Ejecute `unittest` con una aserción sobre la respuesta de un servicio activo.
+- id: c
+  text: Use `compileall` y considere que una compilación correcta demuestra que existe la función con ese nombre.
+- id: d
+  text: Ejecute `doctest` y suponga que detecta todas las funciones del módulo.
+explanation:
+  correct: El AST representa la sintaxis analizada, por lo que el código puede inspeccionar los nodos de definición de funciones
+    sin ejecutar el módulo.
+  wrong:
+    b: Una aserción sobre un servicio activo ejecuta el comportamiento y añade una dependencia externa. No inspecciona estáticamente
+      las definiciones.
+    c: La compilación puede detectar errores de sintaxis, pero no verifica que exista una función con un nombre determinado.
+    d: Doctest ejecuta los ejemplos interactivos documentados. No es una herramienta general para inventariar funciones.

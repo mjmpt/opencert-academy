@@ -1,0 +1,45 @@
+id: lfcs-q-0040
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-networking-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A monitoring host has a working default route, but replies to `198.51.100.0/24` currently use an unsuitable
+  upstream. The network team confirms that `192.0.2.1` on `ens192` reaches that remote subnet.
+question: Which live route adds the narrow path through the confirmed gateway without replacing the default route?
+options:
+- id: a
+  text: '`ip route add 198.51.100.0/24 via 192.0.2.1 dev ens192`'
+- id: b
+  text: '`ip route add 198.51.100.0/24 dev ens192`'
+- id: c
+  text: '`ip route add 192.0.2.1/24 via 198.51.100.0 dev ens192`'
+- id: d
+  text: '`ip route add default via 192.0.2.1 dev ens192`'
+answer:
+- a
+explanation:
+  correct: This installs a route for only the remote prefix and names the reachable next hop and output interface.
+  wrong:
+    b: A device-only route implies the destination is directly attached, but the stated design requires a router
+      at 192.0.2.1.
+    c: This reverses destination and gateway roles and treats the router address as the destination prefix.
+    d: A default route changes the path for all unmatched destinations, which is broader than this single-subnet
+      requirement.
+sources:
+- url: https://manpages.debian.org/bookworm/iproute2/ip-route.8.en.html
+  title: ip-route(8) (Debian Manpages)
+  checked: '2026-12-13'
+  expect:
+  - ip route { add | del | change | append | replace } ROUTE
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

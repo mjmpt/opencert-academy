@@ -1,0 +1,29 @@
+id: az700-q-0026
+exam: az-700
+objective_ids:
+- az700-connectivity-3
+type: single
+difficulty_target: hard
+lang: de
+scenario: Eine Zahlungsplattform muss weiter betrieben werden, wenn ihr primärer ExpressRoute-Peeringstandort ausfällt.
+  Der Anbieter kann einen zweiten Circuit an einem anderen Standort über eine unabhängige physische Route bereitstellen.
+question: Welcher Entwurf erfüllt die Anforderung am besten?
+options:
+- id: a
+  text: Zwei BGP-Sitzungen auf einem Circuit verwenden und beide am primären Standort belassen
+- id: b
+  text: FastPath auf dem bestehenden Gateway aktivieren und die Circuit-Bandbreite erhöhen
+- id: c
+  text: Einen zweiten Circuit am separaten Peeringstandort bereitstellen und den Failover testen
+- id: d
+  text: Ein zweites privates Peering auf demselben Circuit am primären Standort hinzufügen
+explanation:
+  correct: Separate Circuits an unterschiedlichen Peeringstandorten begegnen dem Ausfall eines Standorts. Die unabhängige
+    physische Route verbessert die Diversität der Fehlerdomänen. Ein kontrollierter Failover-Test überprüft den
+    Wiederherstellungspfad.
+  wrong:
+    a: Der Circuit verfügt bereits über redundante Edge-Verbindungen. Eine zweite Sitzung am selben Standort schützt
+      jedoch nicht vor dem Ausfall dieses Standorts.
+    b: FastPath betrifft geeignete Datenpfade über Gateways. Mehr Bandbreite bietet keine Ausfallsicherheit bei
+      einem Standortausfall.
+    d: Ein zweites Peering am selben Standort schützt nicht vor dem Ausfall dieses Standorts.

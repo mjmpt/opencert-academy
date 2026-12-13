@@ -1,0 +1,24 @@
+id: pcet-q-0057
+exam: python-pcet
+lang: es
+scenario: Una prueba verifica que una ruta de reintento emita una advertencia desde el registrador updater sin cambiar
+  la configuración de registro de toda la aplicación.
+question: ¿Qué enfoque de unittest captura de forma más directa los registros de ese registrador en el nivel WARNING
+  durante la operación?
+options:
+- id: a
+  text: Usar assertRaises alrededor de la función e inspeccionar después el registrador raíz.
+- id: b
+  text: Reemplazar el registrador por print y comparar la salida estándar después de la suite.
+- id: c
+  text: Configurar permanentemente el registrador raíz en DEBUG en el módulo de prueba.
+- id: d
+  text: Usar assertLogs con el nombre del registrador updater y WARNING como umbral.
+explanation:
+  correct: TestCase.assertLogs captura registros del registrador especificado y de sus descendientes a partir del
+    nivel mínimo elegido dentro de un contexto de prueba delimitado.
+  wrong:
+    a: assertRaises comprueba excepciones y no captura registros de registro.
+    b: Reemplazar el registro cambia el comportamiento que se está probando y hace que la captura sea menos controlada.
+    c: La configuración permanente del registrador raíz puede filtrarse a otras pruebas y capturar más que el comportamiento
+      objetivo.

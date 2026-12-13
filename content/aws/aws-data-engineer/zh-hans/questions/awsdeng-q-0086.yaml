@@ -1,0 +1,20 @@
+id: awsdeng-q-0086
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 同事在一个编辑器选项卡中创建了临时表，但另一个选项卡无法读取该表。两个选项卡都使用默认会话设置。
+question: 哪项最能解释这种行为？
+options:
+- id: a
+  text: Query Editor v2 会自动在数据库之间复制临时表
+- id: b
+  text: 每执行一条语句，查询历史记录都会删除临时表
+- id: c
+  text: 选项卡默认使用相互隔离的会话，因此临时结果无法在不同选项卡之间查看
+- id: d
+  text: Redshift 仅在笔记本中支持临时表
+explanation:
+  correct: 编辑器选项卡默认使用相互隔离的会话，因此在另一个隔离的选项卡中无法查看会话结果。
+  wrong:
+    a: 编辑器不会在数据库之间复制会话对象。
+    b: 查询历史记录不是决定会话范围的机制。
+    d: 临时表的可见性并不局限于笔记本。

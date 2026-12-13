@@ -1,0 +1,44 @@
+id: vault-q-0090
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-6b
+lang: en
+difficulty_target: hard
+type: single
+scenario: A migration must move stored ciphertext to the latest Transit key version. The migration worker must not
+  receive plaintext during the transformation.
+question: Which Transit operation fits this requirement?
+options:
+- id: a
+  text: Read the old key configuration.
+- id: b
+  text: Use Transit rewrap, then persist and validate the returned ciphertext.
+- id: c
+  text: Decrypt each value and write plaintext to the migration log.
+- id: d
+  text: Disable and re-enable the Transit mount.
+answer:
+- b
+explanation:
+  correct: Rewrap transforms ciphertext without returning plaintext; the caller must still persist and validate
+    the result.
+  wrong:
+    a: Reading configuration does not transform ciphertext to a new key version.
+    c: This exposes plaintext and violates the migration requirement.
+    d: Disabling a mount is unrelated to re-encrypting data and can disrupt clients.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/transit
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - existing values can then be rewrapped against the new key version
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

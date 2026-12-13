@@ -1,0 +1,45 @@
+id: ghf-q-0056
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company already uses GitHub Enterprise Cloud and wants Copilot features plus additional enterprise capabilities.
+  The enterprise owner controls plan decisions.
+question: Which plan should the owner evaluate?
+options:
+- id: a
+  text: Copilot Pro
+- id: b
+  text: Copilot Business only
+- id: c
+  text: Copilot Free
+- id: d
+  text: Copilot Enterprise
+answer:
+- d
+explanation:
+  correct: Copilot Enterprise is designed for enterprises using GitHub Enterprise Cloud and includes Business capabilities
+    plus additional enterprise features.
+  wrong:
+    a: Pro is designed for individual users, not enterprise plan governance.
+    b: Business supports organization management, but the stated need includes enterprise capabilities.
+    c: Free does not satisfy the enterprise capability requirement.
+sources:
+- url: https://docs.github.com/en/copilot/get-started/plans
+  title: Plans for GitHub Copilot (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Designed for enterprises using GitHub Enterprise Cloud
+  - all the features of Copilot Business
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

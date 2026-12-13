@@ -1,0 +1,45 @@
+id: kcsa-q-0030
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An authenticated monitoring identity reaches a kubelet endpoint but receives HTTP 403. The node uses webhook
+  authorization, and the monitoring service is meant to read only approved node information.
+question: What should the administrator inspect first?
+options:
+- id: a
+  text: Whether the scheduler's scoring plugin selected a different node.
+- id: b
+  text: Whether anonymous authentication should be re-enabled for monitoring.
+- id: c
+  text: Whether the Pod's image tag is available in the registry.
+- id: d
+  text: Whether the identity has the required least-privilege node permissions.
+answer:
+- d
+explanation:
+  correct: A 403 indicates the request was forbidden after authentication, so inspect the identity's authorization
+    and required node permissions.
+  wrong:
+    a: Scheduler scoring affects Pod placement and does not grant kubelet API permissions.
+    b: Re-enabling anonymous requests weakens identity controls and does not repair the authenticated identity's
+      authorization.
+    c: Image availability affects workload startup, not authorization of a monitoring request.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API
+  checked: '2026-12-13'
+  expect:
+  - Transport security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,15 @@
+id: pmp-q-0024
+exam: pmp
+lang: pl
+scenario: "Kierownik projektu przejmuje zdemotywowany zespół w trakcie realizacji projektu. Zespół ciężko pracuje, ale nie ufa żadnym decyzjom."
+question: "Które dwa działania przywódcze najszybciej odbudują zaangażowanie?"
+options:
+  - { id: a, text: "Jasno określić oczekiwania i pokazać, w jaki sposób praca będzie doceniana" }
+  - { id: b, text: "Samodzielnie podejmować wszystkie decyzje techniczne, aby przywrócić tempo pracy" }
+  - { id: c, text: "Reprezentować zespół wobec przełożonych w sprawie napotykanych ograniczeń, przedstawiając dowody" }
+  - { id: d, text: "Zorganizować spotkanie towarzyskie i nie zmieniać niczego innego" }
+explanation:
+  correct: "Jasne oczekiwania połączone z docenianiem oraz przekazywanie przełożonym informacji o rzeczywistych ograniczeniach odbudowują zaufanie. Centralizacja decyzji pogłębia nieufność, a spotkania towarzyskie bez zmian strukturalnych szybko tracą znaczenie."
+  wrong:
+    b: "Osobista kontrola potwierdza istniejący wzorzec braku zaufania."
+    d: "Samo spotkanie towarzyskie nie zmienia warunków pracy."

@@ -1,0 +1,44 @@
+id: awsdop-q-0027
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team wants identical baseline stacks in four Regions and twelve member accounts, using one centrally
+  maintained template.
+question: Which service capability directly performs this distribution?
+options:
+- id: a
+  text: AWS Config conformance packs
+- id: b
+  text: AWS AppConfig hosted configuration
+- id: c
+  text: CloudFormation StackSets
+- id: d
+  text: CloudFormation modules alone
+answer:
+- c
+explanation:
+  correct: StackSets create, update, or delete stacks across specified accounts and Regions from a shared template.
+  wrong:
+    a: AWS Config evaluates resource configuration; it does not distribute CloudFormation stacks.
+    b: AppConfig manages application configuration deployments, not regional infrastructure stacks.
+    d: Modules enable reusable template components, but do not target account and Region combinations.
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: StackSets concepts
+  checked: '2026-12-13'
+  expect:
+  - A StackSet serves as a container for multiple stacks
+  - specified AWS accounts and Regions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

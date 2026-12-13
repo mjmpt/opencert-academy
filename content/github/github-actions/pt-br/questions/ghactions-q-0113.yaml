@@ -1,0 +1,22 @@
+id: ghactions-q-0113
+exam: github-actions
+lang: pt-br
+scenario: Durante a análise de um fluxo de trabalho, um desenvolvedor propõe fixar `vendor/deploy` em um SHA completo
+  copiado de um fork porque a página de lançamento upstream está temporariamente indisponível.
+question: O que o revisor deve exigir antes de aprovar a referência?
+options:
+- id: a
+  text: Confirmar apenas que o SHA tem 40 caracteres hexadecimais
+- id: b
+  text: Aprovar porque um SHA completo garante que o código é confiável
+- id: c
+  text: Substituir o SHA por `@latest` para que o GitHub selecione o código mais recente
+- id: d
+  text: Confirmar que o commit é do repositório upstream pretendido da ação e, em seguida, analisar essa revisão
+explanation:
+  correct: O GitHub recomenda verificar se o SHA é do repositório da ação, e não de um fork, e depois avaliar o
+    código selecionado por essa referência imutável.
+  wrong:
+    a: Um hash com formato correto ainda pode identificar um commit no repositório errado.
+    b: A imutabilidade estabiliza a seleção, mas não comprova que o código selecionado seja seguro ou autêntico.
+    c: '`@latest` não é uma identidade de commit e não forneceria uma revisão fixa e verificada.'

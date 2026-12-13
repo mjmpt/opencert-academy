@@ -1,0 +1,30 @@
+id: az700-q-0051
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: A service endpoint proporciona identidad de subred mientras la aplicación sigue usando el nombre de host
+  del punto de conexión del servicio. Las directivas de punto de conexión agregan un filtro de recursos de Storage.
+question: ¿Qué afirmación es correcta?
+options:
+- id: a
+  text: A service endpoint assigns a private IP from the subnet to the Storage account.
+- id: b
+  text: A service endpoint is unusable unless a service endpoint policy is attached.
+- id: c
+  text: A Storage service endpoint replaces identity-based data authorization.
+- id: d
+  text: A service endpoint keeps the service public endpoint hostname in use.
+explanation:
+  correct: Un punto de conexión de servicio proporciona identidad de subred mientras la aplicación sigue usando
+    el nombre de host del punto de conexión del servicio. Las directivas de punto de conexión agregan un filtro
+    de recursos de Storage.
+  wrong:
+    a: Un punto de conexión de servicio no crea una dirección IP privada para el servicio en la subred.
+    b: Las directivas de punto de conexión pueden especificar recursos de Storage, pero esta afirmación no describe
+      el comportamiento seleccionado del punto de conexión de servicio.
+    c: La conectividad de red y la autorización de datos siguen siendo controles separados.

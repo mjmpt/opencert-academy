@@ -1,0 +1,45 @@
+id: tf-q-0075
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-5c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A root configuration creates network and service module instances for a map keyed by dev, stage, and prod.
+  The service instance must consume the matching network output.
+question: Which expression pairs each service instance with its environment network?
+options:
+- id: a
+  text: aws_subnet.private[each.key].id
+- id: b
+  text: module.network[0].private_subnet_id
+- id: c
+  text: module.network[each.key].private_subnet_id
+- id: d
+  text: var.network.private_subnet_id
+answer:
+- c
+explanation:
+  correct: With matching for_each keys, module.network[each.key] selects the network child instance for the current
+    service key.
+  wrong:
+    a: The root cannot reference a resource declared inside the network child directly.
+    b: Index zero always selects the first instance and may pair the wrong environment.
+    d: A variable is not the output namespace of the network module call.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/configuration
+  title: Use modules in your configuration
+  checked: '2026-12-12'
+  expect:
+  - public or a private terraform registry
+  - git repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

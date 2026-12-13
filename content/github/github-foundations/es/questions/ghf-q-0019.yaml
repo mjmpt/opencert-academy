@@ -1,0 +1,26 @@
+id: ghf-q-0019
+exam: github-foundations
+lang: es
+scenario: Una persona revisora está lejos de su estación de trabajo y necesita descartar una mención, leer una solicitud
+  de incorporación de cambios y dejar un comentario de revisión desde un teléfono aprobado.
+question: ¿Qué cliente se adapta mejor a esta tarea?
+options:
+- id: a
+  text: GitHub Desktop, que es el único cliente móvil admitido
+- id: b
+  text: GitHub Mobile, que admite notificaciones y colaboración en solicitudes de incorporación de cambios
+- id: c
+  text: Un repositorio de plantilla, que sincroniza los comentarios de revisión con el teléfono
+- id: d
+  text: Una rama local de Git, que envía notificaciones push
+explanation:
+  correct: GitHub Mobile está diseñado para la clasificación y la colaboración en Android e iOS, incluida la lectura
+    y revisión de solicitudes de incorporación de cambios. Desktop es para Windows y macOS y permite trabajar con
+    repositorios locales. Una plantilla define contenido inicial, y una rama es una línea de trabajo de Git, no
+    un cliente de notificaciones.
+  wrong:
+    a: GitHub Desktop está disponible para Windows y macOS y está destinado al trabajo con repositorios locales,
+      no a usarse como cliente móvil.
+    c: Una plantilla proporciona archivos iniciales para un repositorio nuevo; no transmite comentarios de revisión
+      ni notificaciones.
+    d: Una rama es una línea paralela de trabajo del repositorio y no envía notificaciones push.

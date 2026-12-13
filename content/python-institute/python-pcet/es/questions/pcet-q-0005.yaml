@@ -1,0 +1,36 @@
+id: pcet-q-0005
+exam: python-pcet
+lang: es
+scenario: 'Una función de Python procesa registros de clientes. Un informe muestra un `NameError` durante una ejecución,
+  mientras que los demás registros se procesan con normalidad. El ingeniero está redactando una nota del incidente
+  y debe distinguir la excepción de su causa.
+
+  '
+question: '¿Qué demuestra la excepción por sí sola?
+
+  '
+options:
+- id: a
+  text: Que una persona introdujo intencionalmente un defecto en el programa.
+- id: b
+  text: Que el código fuente tiene un error de sintaxis y no se pudo analizar.
+- id: c
+  text: Que Python no pudo resolver un nombre durante la ejecución, mientras que se necesita investigar más para
+    identificar el motivo.
+- id: d
+  text: Que todos los registros de clientes producirán el mismo fallo.
+explanation:
+  correct: 'Python genera `NameError` cuando no se encuentra un nombre. La excepción es evidencia del comportamiento
+    en tiempo de ejecución, no una explicación completa de su origen.
+
+    '
+  wrong:
+    a: 'Una excepción no demuestra la intención ni identifica qué persona cometió un error.
+
+      '
+    b: 'Un `NameError` ocurre durante la resolución de nombres; los errores de sintaxis son una categoría distinta.
+
+      '
+    d: 'Una ejecución no demuestra que todos los registros sigan la misma ruta ni fallen.
+
+      '

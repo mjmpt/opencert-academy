@@ -1,0 +1,16 @@
+id: itil-q-0072
+exam: itil5f
+lang: pl
+scenario: "Organ nadzoru pyta, jak bank kontroluje tworzenie projektów pism do klientów z użyciem AI. Bank przedstawia rejestr zastosowań z poziomami ryzyka, osobami odpowiedzialnymi i wynikami wyrywkowych kontroli jakości."
+question: "Którą koncepcję ITIL (Version 5) ilustruje ten przykład?"
+options:
+  - { id: a, text: "Wyłącznie mapowanie strumienia wartości" }
+  - { id: b, text: "Naczelną zasadę, która nie pełni żadnej roli w zarządzaniu" }
+  - { id: c, text: "Zarządzanie AI: odpowiedzialność, zasady, poziomy ryzyka i dowody kierujące wykorzystaniem AI w ramach ładu organizacyjnego" }
+  - { id: d, text: "Wyłącznie zarządzanie dostawcami" }
+explanation:
+  correct: "Zarządzanie AI ukierunkowuje i kontroluje jej wykorzystanie poprzez przypisanie odpowiedzialności, zasady oparte na ryzyku i dowody, zintegrowane z ładem organizacyjnym."
+  wrong:
+    a: "Mapowanie pokazuje przepływ. Nie określa poziomów ryzyka ani odpowiedzialności."
+    b: "Zasady pomagają podejmować decyzje. Rejestry i poziomy ryzyka są mechanizmami zarządzania."
+    d: "Kontrola dostawców jest ważna w przypadku dostawców modeli, ale wewnętrzne zastosowania także wymagają zarządzania."

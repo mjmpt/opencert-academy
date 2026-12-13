@@ -1,0 +1,44 @@
+id: ckad-q-0012
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A PVC remains Pending after an application rollout. The Pod reports a volume claim reference but has not
+  started.
+question: What should the administrator inspect first?
+options:
+- id: a
+  text: The claim events, requested StorageClass, capacity, and available PVs.
+- id: b
+  text: The container readiness path and Service endpoint selector.
+- id: c
+  text: The node logs for the application process that has not started.
+- id: d
+  text: The Deployment rollout history and previous image digest.
+answer:
+- a
+explanation:
+  correct: A Pending claim indicates the storage request has not bound. Inspect class, capacity, access requirements,
+    matching PVs, and events.
+  wrong:
+    b: Readiness and Service routing matter after a Pod can start and mount its storage.
+    c: The application process has not started, so application logs are not the first diagnostic source.
+    d: Image revision does not explain an unsatisfied PVC binding request.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: Persistent Volumes (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A PersistentVolumeClaim (PVC) is a request for storage by a user
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

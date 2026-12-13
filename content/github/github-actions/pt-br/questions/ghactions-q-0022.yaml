@@ -1,0 +1,22 @@
+id: ghactions-q-0022
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe quer ignorar a implantação em produção, a menos que um push tenha como destino o branch main. Ela quer
+  que o Actions decida antes de alocar um executor.
+question: Onde a equipe deve colocar a verificação do evento e da referência?
+options:
+- id: a
+  text: Em uma condição if no nível do job, usando github.event_name e github.ref
+- id: b
+  text: Em uma instrução if do shell dentro do script de execução da implantação
+- id: c
+  text: Em um script Python executado após o checkout
+- id: d
+  text: Em uma saída de etapa avaliada após o início do job de implantação
+explanation:
+  correct: Uma condição no nível do job pode usar contextos permitidos para decidir se o job será iniciado antes da atribuição
+    de um executor.
+  wrong:
+    b: Uma condição do shell só é executada depois que o executor inicia o job.
+    c: O Python não pode tomar a decisão antes do início porque precisa ser executado em um executor.
+    d: Uma saída de etapa só existe depois que o job é iniciado e a etapa que a produz é executada.

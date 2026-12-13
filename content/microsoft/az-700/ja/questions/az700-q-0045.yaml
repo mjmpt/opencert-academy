@@ -1,0 +1,20 @@
+id: az700-q-0045
+exam: az-700
+lang: ja
+scenario: ソフトウェア プロバイダーは Azure Load Balancer の背後でサービスを運用しており、別々の VNet にいる顧客が VNet ピアリングなしでプライベートに接続できるようにしたいと考えています。
+question: プロバイダーは何を公開するべきですか。
+options:
+- id: a
+  text: 各顧客サブネットにサービス エンドポイント ポリシーを設定する
+- id: b
+  text: 顧客の管理者と共有するパブリック IP プレフィックス
+- id: c
+  text: プロバイダーの Standard Load Balancer に関連付けた Private Link サービス
+- id: d
+  text: プロバイダー VNet から各顧客 VNet への VPN Gateway 接続
+explanation:
+  correct: Private Link サービスは、Standard Load Balancer の背後にあるプロバイダー サービスをコンシューマーのプライベート エンドポイントに公開します。
+  wrong:
+    a: サービス エンドポイント ポリシーは、サポート対象サービスへのアクセスを制御するものであり、プロバイダーのアプリケーションをプライベートに公開するものではありません。
+    b: パブリック IP プレフィックスはパブリック アドレスを割り当てるものであり、コンシューマーとのプライベート接続は作成しません。
+    d: 顧客ごとの VPN は広範なネットワーク接続を作成するものであり、Private Link サービスのパターンではありません。

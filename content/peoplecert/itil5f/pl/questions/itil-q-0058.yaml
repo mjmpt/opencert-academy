@@ -1,0 +1,16 @@
+id: itil-q-0058
+exam: itil5f
+lang: pl
+scenario: "Dwa regiony stosują różne sposoby zarządzania incydentami: w jednym najpierw zapisuje się wpływ na klienta, a w drugim nazwy urządzeń. Nie da się porównywać raportów zbiorczych."
+question: "Jakiej korzyści przewodnika po praktyce brakuje?"
+options:
+  - { id: a, text: "Removal of local context" }
+  - { id: b, text: "Identical staffing in every region" }
+  - { id: c, text: "A single tool for all regions" }
+  - { id: d, text: "Consistent practice structure from the official guides, enabling common purpose, inputs, outputs, and metrics with local tailoring" }
+explanation:
+  correct: "Przewodniki po praktykach zapewniają wspólną strukturę i definicje. Regiony mogą dostosować sposób działania, zachowując porównywalne cele, interfejsy i mierniki."
+  wrong:
+    a: "Przewodniki umożliwiają dostosowanie praktyki. Nie wymazują lokalnego kontekstu."
+    b: "Poziom zatrudnienia może się różnić. Porównywalność wynika ze wspólnych definicji i mierników."
+    c: "W praktyce używane narzędzia mogą się różnić. Porównywalność zapewnia struktura przewodnika, a nie narzędzie."

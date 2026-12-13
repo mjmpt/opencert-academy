@@ -1,0 +1,26 @@
+id: az700-q-0023
+exam: az-700
+lang: pt-br
+scenario: Um administrador está preparando um piloto de VPN P2S. O IPAM indica que o pool de clientes proposto,
+  10.40.8.0/24, já está alocado a um escritório remoto conectado ao mesmo ambiente roteado. A VNet do Azure usa
+  10.40.0.0/16.
+question: O que o administrador deve fazer antes de habilitar o piloto?
+options:
+- id: a
+  text: Manter o pool, pois os endereços dos clientes P2S são traduzidos antes do roteamento
+- id: b
+  text: Selecionar um pool de endereços de cliente não utilizado e sem sobreposição com as redes conectadas
+- id: c
+  text: Adicionar uma rota definida pelo usuário para 10.40.8.0/24 para resolver a sobreposição
+- id: d
+  text: Alterar a preferência de rota do escritório remoto para que o Azure anuncie o intervalo duplicado
+explanation:
+  correct: O pool de clientes deve ser exclusivo em toda a VNet e nas redes conectadas por roteamento. Selecionar
+    um intervalo não utilizado evita rotas ambíguas e conflitos de endereço antes de os clientes se conectarem.
+  wrong:
+    a: Os clientes P2S recebem endereços do pool configurado. O projeto não torna seguro um intervalo sobreposto
+      por meio de tradução automática.
+    c: Uma rota definida pelo usuário não pode tornar dois intervalos de endereços iguais e exclusivos para fins
+      de alcance.
+    d: A preferência de rota não distingue dois hosts que usam endereços sobrepostos, e anunciar o intervalo duplicado
+      aumenta a ambiguidade.

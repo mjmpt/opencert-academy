@@ -1,0 +1,44 @@
+id: kcsa-q-0089
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform engineer applies a valid NetworkPolicy that should isolate database Pods, but controlled traffic
+  tests show no change. The cluster uses a network plugin whose policy support has not been checked.
+question: What is the most useful next verification?
+options:
+- id: a
+  text: Confirm that the installed network plugin implements NetworkPolicy enforcement.
+- id: b
+  text: Change the policy object from networking.k8s.io/v1 to v1.
+- id: c
+  text: Rename the database Pods so the controller restarts them.
+- id: d
+  text: Enable hostNetwork on the database Pods to activate policy processing.
+answer:
+- a
+explanation:
+  correct: Kubernetes NetworkPolicy objects have no effect unless the network solution includes a controller that
+    implements them.
+  wrong:
+    b: The networking.k8s.io/v1 API is the NetworkPolicy API version; changing it to core v1 would not enable enforcement.
+    c: Restarting Pods does not add policy support to the network plugin.
+    d: Host networking does not enable a CNI policy controller and can change the isolation model.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

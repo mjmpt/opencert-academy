@@ -1,0 +1,45 @@
+id: jsec-q-0026
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A route-based VPN has active IKE and IPsec associations. Replication packets still fail, and the route
+  lookup for a backup database host selects `st0.1`; the VPN configuration binds the tunnel to `st0.0`.
+question: Which discrepancy should the administrator correct first?
+options:
+- id: a
+  text: The configured IKE authentication method differs from the remote peer.
+- id: b
+  text: The security policy action permits the replication application.
+- id: c
+  text: The route's tunnel interface differs from the VPN's bound interface.
+- id: d
+  text: The VPN lacks an immediate establishment setting.
+answer:
+- c
+explanation:
+  correct: The selected route sends traffic to a different `st0` unit than the one bound to this VPN, so the route
+    and tunnel binding do not align.
+  wrong:
+    a: Active IKE and IPsec associations show that negotiation completed; the given routing mismatch is the direct
+      forwarding defect.
+    b: A permit is necessary but does not correct a route pointing at the wrong tunnel unit.
+    d: Active associations already exist, so immediate establishment is not the observed forwarding discrepancy.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-route-based-ipsec-vpns.html
+  title: Route-Based IPsec VPNs
+  checked: '2026-12-13'
+  expect:
+  - tunnel interface is bound to a specific VPN tunnel
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

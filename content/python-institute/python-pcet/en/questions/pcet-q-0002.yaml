@@ -1,0 +1,57 @@
+id: pcet-q-0002
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A clinic defines that reminders must show the scheduled appointment date. A developer writes a function
+  and a test, but the test data gives the booking creation date and appointment date the same value. The test passes.
+
+  '
+question: 'What is the most useful change to expose a wrong-field selection?
+
+  '
+options:
+- id: a
+  text: Add more records where both date fields contain the same value.
+- id: b
+  text: Replace the expected date with the value returned by the function.
+- id: c
+  text: Assert only that the reminder function returns a string.
+- id: d
+  text: Use distinct dates and assert that the reminder contains the scheduled date.
+answer:
+- d
+explanation:
+  correct: 'Different values make a selection of the wrong field observable, and the expectation comes from the
+    stated requirement.
+
+    '
+  wrong:
+    a: 'Identical values allow the incorrect field choice to continue producing the expected output.
+
+      '
+    b: 'Copying actual output into the expectation removes the independent criterion.
+
+      '
+    c: 'A type-only check would accept either date and would not verify the required behavior.
+
+      '
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - test case is the individual unit of testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

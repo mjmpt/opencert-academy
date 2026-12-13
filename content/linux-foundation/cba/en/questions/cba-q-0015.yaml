@@ -1,0 +1,44 @@
+id: cba-q-0015
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: On a clean Backstage checkout, dependency installation fails with a private registry authorization error.
+  A developer laptop succeeds because packages are cached locally.
+question: Which action best isolates the cause without changing the dependency graph?
+options:
+- id: a
+  text: Verify the approved registry and the CI identity's access without printing credentials.
+- id: b
+  text: Delete the lockfile and retry until public package versions resolve.
+- id: c
+  text: Add a force-resolution flag to every install command in the repository.
+- id: d
+  text: Commit the developer laptop's installed package directories to source control.
+answer:
+- a
+explanation:
+  correct: An authorization error indicates registry access or identity configuration. Checking the approved registry
+    and CI permissions addresses that layer while preserving manifests and lockfile.
+  wrong:
+    b: Removing the lockfile changes package resolution and does not restore authorization to a private registry.
+    c: Resolution flags do not grant registry access and can conceal unrelated incompatibilities.
+    d: Copying installed artifacts does not fix registry permissions and bypasses the repository's dependency workflow.
+sources:
+- url: https://backstage.io/docs/getting-started/
+  title: Standalone Installation (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Installing dependencies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

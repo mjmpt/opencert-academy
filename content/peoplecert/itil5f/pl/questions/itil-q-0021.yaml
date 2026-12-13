@@ -1,0 +1,16 @@
+id: itil-q-0021
+exam: itil5f
+lang: pl
+scenario: "Firma konsultingowa definiuje cztery wymiary jako ludzi, procesy, technologię i partnerów, a następnie przypisuje każdy wymiar osobnemu działowi, bez wspólnych przeglądów."
+question: "Co jest nieprawidłowe w tym podejściu?"
+options:
+  - { id: a, text: "Wymiary powinni zarządzać wyłącznie dostawcy" }
+  - { id: b, text: "Nazwy wymiarów są w przybliżeniu poprawne, ale istotą jest ich wspólna optymalizacja. Osobna odpowiedzialność bez wspólnych przeglądów temu przeczy" }
+  - { id: c, text: "Cztery wymiary to ludzie, planeta, zysk i polityka" }
+  - { id: d, text: "Nic. Podział gwarantuje koncentrację" }
+explanation:
+  correct: "Wymiary należy rozpatrywać łącznie i optymalizować jako całość. Odpowiedzialność podzielona na silosy odtwarza problemy, którym model ma zapobiegać."
+  wrong:
+    a: "Wymiary obejmują dostawców usług, odbiorców i partnerów. Żadna ze stron nie odpowiada samodzielnie za całość."
+    c: "Ludzie, planeta i zysk to perspektywa zrównoważonego rozwoju. Nie jest to lista czterech wymiarów ITIL."
+    d: "Oddzielna koncentracja bez wspólnego rozstrzygania kompromisów sprawia, że każdy wymiar może odnieść lokalny sukces, podczas gdy usługa jako całość ponosi porażkę."

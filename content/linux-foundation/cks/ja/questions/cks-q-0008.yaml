@@ -1,0 +1,21 @@
+id: cks-q-0008
+exam: cks
+lang: ja
+scenario: 政府機関のチームは、`spec.tls.hosts` で `payments.example.gov` を構成し、これを Secret `payments-edge` に指定します。しかし、そのルーティングルールには
+  `pay.example.gov` が指定されています。ユーザーから、ルーティングホスト名にアクセスすると証明書のホスト名に関する警告が表示されるとの報告がありました。
+question: 管理者はまず、どの構成を修正すべきですか？
+options:
+- id: a
+  text: Ingress のパスの種類を Exact に設定し、両方のホスト名は変更しない。
+- id: b
+  text: Service の target port を 443 に変更し、コントローラーが TLS ホスト名を選択できるようにする。
+- id: c
+  text: TLS ホスト、ルーティングホスト、証明書名を、意図する公開ホスト名に一致させる。
+- id: d
+  text: 証明書 Secret をクラスターのルート CA Secret に置き換える。
+explanation:
+  correct: TLS 名とルールのホスト名は明示的に対応させ、提示する証明書にはクライアントが使用するホスト名を含める必要があります。
+  wrong:
+    a: パスの照合では、ホスト名と証明書の識別情報の不一致は解決されません。
+    b: バックエンド Service のポートは、クライアントに提示するホスト名や証明書の選択を制御しません。
+    d: クラスターのルート CA はアプリケーションのサーバー証明書ではなく、ホスト名の不一致も修正しません。

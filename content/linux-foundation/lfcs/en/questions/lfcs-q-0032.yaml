@@ -1,0 +1,48 @@
+id: lfcs-q-0032
+exam: lfcs
+objective_ids:
+- lfcs-networking-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A server on 198.51.100.18/24 reaches a remote subnet through 198.51.100.1. During an incident the team
+  needs to know which interface and source address the kernel selects for 192.0.2.44.
+question: Which read-only query gives the route decision for that destination?
+options:
+- id: a
+  text: ip route show dev 192.0.2.44
+- id: b
+  text: ip route get 192.0.2.44
+- id: c
+  text: ip neigh get 192.0.2.44 dev ens192
+- id: d
+  text: ip link set dev ens192 up
+answer:
+- b
+explanation:
+  correct: '`ip route get` asks the kernel to resolve the path for a particular destination, showing the selected
+    route context such as device and source address.'
+  wrong:
+    a: '`show dev` filters routes by an output device name. The supplied value is a destination address, so it does
+      not ask for a destination-specific lookup.'
+    c: A neighbor lookup concerns a link-layer mapping on a specified local device. A remote routed destination
+      normally resolves to its next hop instead.
+    d: This administratively changes link state and provides no destination route decision. It could interrupt the
+      server's network access.
+sources:
+- url: https://man7.org/linux/man-pages/man8/ip-route.8.html
+  title: ip-route(8), iproute2
+  checked: '2026-12-13'
+  expect:
+  - ip route show
+  - ip route get ROUTE_GET_FLAGS ADDRESS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

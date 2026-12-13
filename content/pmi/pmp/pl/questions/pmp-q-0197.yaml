@@ -1,0 +1,20 @@
+id: pmp-q-0197
+exam: pmp
+lang: pl
+scenario: Rejestr ryzyk nie był aktualizowany od rozpoczęcia projektu. Nie uwzględniono w nim nowych ryzyk wynikających ze zmiany technologii.
+question: Który element nie jest realizowany?
+options:
+- id: a
+  text: Opracowanie planu zarządzania ryzykiem
+- id: b
+  text: Identyfikowanie ryzyk wyłącznie na etapie planowania
+- id: c
+  text: Komunikowanie statusu ryzyk przy zamknięciu projektu
+- id: d
+  text: Ciągłe monitorowanie i kontrolowanie ryzyk oraz prowadzenie rejestru
+explanation:
+  correct: Ciągłe monitorowanie, kontrolowanie i prowadzenie rejestru to wyraźne wymagania. Nieaktualny rejestr opisuje projekt, który już nie istnieje.
+  wrong:
+    a: Plan istnieje. Zawiodło utrzymywanie aktualności rejestru.
+    b: Ryzyka identyfikuje się przez cały projekt, a nie tylko podczas planowania.
+    c: Raportowanie nieaktualnych ryzyk przy zamknięciu projektu to archeologia.

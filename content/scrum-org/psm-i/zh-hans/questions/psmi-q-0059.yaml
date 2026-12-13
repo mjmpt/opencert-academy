@@ -1,0 +1,20 @@
+id: psmi-q-0059
+exam: psm-i
+lang: zh-hans
+scenario: 在 Sprint 评审会上，相关方指出客户需求发生了变化。
+question: 哪项行动符合评审会的目的？
+options:
+- id: a
+  text: 产品负责人考虑新信息，并可据此调整产品待办事项列表。
+- id: b
+  text: Scrum Master 在会议期间更改 Sprint 待办事项列表。
+- id: c
+  text: 相关方为开发人员分配当前 Sprint 的新工作。
+- id: d
+  text: 团队将讨论推迟到下一次 Sprint 计划会议。
+explanation:
+  correct: Sprint 评审会用于检查成果和变化中的情况；产品负责人可以利用新的客户信息调整产品待办事项列表。
+  wrong:
+    b: Sprint 待办事项列表不归 Scrum Master 所有；开发人员会根据需要进行调整，以实现 Sprint 目标。
+    c: 相关方可以提供意见，但不能向开发人员分配工作；Sprint 待办事项列表由开发人员管理。
+    d: 评审会提供了立即讨论变化的机会，产品负责人可以考虑这些变化，无需等到 Sprint 计划会议。

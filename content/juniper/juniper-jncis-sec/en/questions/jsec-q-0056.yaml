@@ -1,0 +1,45 @@
+id: jsec-q-0056
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An SRX node with higher configured priority returns after an RG1 failover. The group is stable on the
+  peer, and the operations team has not enabled preemption.
+question: What should the administrator expect by default?
+options:
+- id: a
+  text: RG1 can remain primary on the peer because preemption is disabled by default
+- id: b
+  text: The recovered node immediately takes RG1 because its priority is higher
+- id: c
+  text: RG1 becomes inactive until an administrator changes both node priorities
+- id: d
+  text: RG0 and RG1 both move automatically to the recovered node
+answer:
+- a
+explanation:
+  correct: Preemption for RG1 through RG128 is disabled by default, so a recovered higher-priority node does not
+    automatically reclaim primary solely on recovery.
+  wrong:
+    b: Higher priority causes automatic takeover only when the relevant preemption behavior is enabled or another
+      failover event occurs.
+    c: A group can continue operating on its current primary while the other node is secondary.
+    d: RG groups operate independently, and RG0 cannot be preempted.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/topic-map/security-chassis-cluster-redundancy-groups.html
+  title: Chassis Cluster Redundancy Groups
+  checked: 2026-12-13
+  expect:
+  - By default, preemption is disabled
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

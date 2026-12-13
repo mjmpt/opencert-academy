@@ -1,0 +1,20 @@
+id: az700-q-0057
+exam: az-700
+lang: ko
+scenario: 설계 검토에서 Azure Firewall Manager와 Azure Firewall에 대한 올바른 설명 두 가지를 묻습니다.
+question: 두 가지 설명을 선택합니다.
+options:
+- id: a
+  text: Firewall Manager는 중앙 보안 정책 및 경로 관리를 제공합니다.
+- id: b
+  text: Azure Firewall은 구성된 규칙에 따라 트래픽을 평가합니다.
+- id: c
+  text: Firewall Manager는 상태 저장 패킷 검사 엔진입니다.
+- id: d
+  text: 방화벽 정책은 VNet의 모든 경로를 자동으로 변경합니다.
+explanation:
+  correct: Firewall Manager는 중앙 보안 정책 및 경로 관리를 제공합니다. Azure Firewall은 흐름을 평가하는 검사
+    서비스입니다.
+  wrong:
+    c: 이는 Firewall Manager의 문서화된 관리 역할입니다.
+    d: Azure Firewall이 트래픽 검사와 규칙 평가를 수행합니다.

@@ -1,0 +1,21 @@
+id: kcn-q-0026
+exam: kcna
+lang: ja
+scenario: '`reports` 名前空間のクライアントが、`finance` 名前空間の Service `ledger` に接続する必要があります。両方の名前空間でクラスタ
+  DNS が使用されています。'
+question: 名前空間をまたいでこの Service を指定するホスト名はどれですか？
+options:
+- id: a
+  text: ledger.finance
+- id: b
+  text: finance.ledger.pod
+- id: c
+  text: ledger.finance.svc.cluster.local
+- id: d
+  text: ledger.cluster.local.finance
+explanation:
+  correct: Service の完全修飾名には、Service 名、名前空間、svc、クラスタドメインが含まれます。
+  wrong:
+    a: 2 つの要素からなる短縮形式は検索パス経由で解決される場合がありますが、求められている完全修飾名ではありません。
+    b: DNS 名の順序とサフィックスが正しくありません。
+    d: 名前空間とクラスタドメインの順序が逆です。

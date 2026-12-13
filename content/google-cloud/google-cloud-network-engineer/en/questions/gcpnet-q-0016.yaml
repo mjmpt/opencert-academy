@@ -1,0 +1,45 @@
+id: gcpnet-q-0016
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Administrators use IP-based control plane endpoints from a fixed corporate egress range. A subnet used
+  by the cluster is expanded during a maintenance window, and the endpoint remains restricted by authorized networks.
+question: What should the administrator verify to preserve intended access?
+options:
+- id: a
+  text: Update the authorized network CIDR list if the expanded source range must be allowed.
+- id: b
+  text: Replace authorized networks with a firewall rule on the cluster nodes.
+- id: c
+  text: Enable external IPs on all nodes so administrator traffic is accepted.
+- id: d
+  text: Move Pod addresses into the control plane range so the allowlist is inherited.
+answer:
+- a
+explanation:
+  correct: Authorized networks are CIDR-based controls for access to IP-based control plane endpoints. If the allowed
+    source range changes, update and test the allowlist.
+  wrong:
+    b: Node firewall rules do not replace the endpoint-level authorized network control.
+    c: Node external IPs are unrelated to the administrator source CIDR and increase exposure.
+    d: Pod ranges do not determine control plane endpoint authorization.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/network-isolation
+  title: About network isolation in GKE (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - authorized networks
+  - Use only the DNS-based endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

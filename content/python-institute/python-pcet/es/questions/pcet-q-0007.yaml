@@ -1,0 +1,24 @@
+id: pcet-q-0007
+exam: python-pcet
+lang: es
+scenario: Un equipo de nómina está aclarando una nueva regla de horas extra antes de que un desarrollador comience
+  la implementación. Hay una condición límite cuya interpretación está en disputa.
+question: ¿Qué actividad de prueba proporciona al equipo comentarios útiles lo antes posible?
+options:
+- id: a
+  text: Revisar ejemplos concretos con la persona responsable de la regla y acordar los resultados esperados.
+- id: b
+  text: Ejecutar el servicio completado con los registros de nómina de producción.
+- id: c
+  text: Esperar hasta que la versión candidata se implemente para probar la regla.
+- id: d
+  text: Medir el tiempo de respuesta antes de definir el comportamiento de las horas extra.
+explanation:
+  correct: Revisar ejemplos mientras se aclara el requisito puede revelar ambigüedades antes de que la implementación
+    dependa de este.
+  wrong:
+    b: Los registros de nómina de producción son confidenciales y el comportamiento aún no está definido, por lo
+      que esta no es una comprobación temprana adecuada.
+    c: Una comprobación en la fase de lanzamiento retrasa los comentarios hasta que la interpretación en disputa
+      quizá ya esté incorporada en el servicio.
+    d: La medición del rendimiento no resuelve qué comportamiento en el límite espera el requisito.

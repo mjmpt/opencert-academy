@@ -1,0 +1,20 @@
+id: pmp-q-0045
+exam: pmp
+lang: pl
+scenario: Podczas kategoryzowania kluczowych interesariuszy dyrektor finansowy trafia do tej samej grupy co okazjonalni użytkownicy oprogramowania. Plany zaangażowania obu grup stają się bezużyteczne.
+question: Co poszło nie tak?
+options:
+- id: a
+  text: Pogrupowano interesariuszy bez uwzględnienia ich ról, wpływu ani rodzaju oczekiwań, przez co nie da się dostosować podejścia
+- id: b
+  text: Dyrektorzy finansowi nie mogą być interesariuszami
+- id: c
+  text: Nie należy kategoryzować użytkowników
+- id: d
+  text: Kategoryzacja była zbyt szczegółowa
+explanation:
+  correct: Kategoryzacja powinna łączyć osoby o istotnych podobieństwach ról i oczekiwań. Łączenie odmiennych interesariuszy niweczy cel tego ćwiczenia.
+  wrong:
+    b: Podmioty finansujące są kluczowymi interesariuszami.
+    c: Użytkownicy są głównymi interesariuszami. Grupowanie musi uwzględniać ich odrębne potrzeby.
+    d: Problemem nie jest poziom szczegółowości, lecz grupowanie bez znaczenia.

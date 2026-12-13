@@ -1,0 +1,20 @@
+id: awsdeng-q-0071
+exam: aws-data-engineer
+lang: ja
+scenario: セキュリティアナリストは、あるリージョンで最近行われた AWS の管理アクティビティを検索できるビューで確認する必要がありますが、まだアーカイブを設定していません。
+question: アナリストが最初に使用すべき CloudTrail の機能はどれですか？
+options:
+- id: a
+  text: AWS Glue Data Catalog
+- id: b
+  text: Amazon Macie の検出ジョブ
+- id: c
+  text: CloudTrail のイベント履歴
+- id: d
+  text: AWS Config のコンフォーマンスパック
+explanation:
+  correct: イベント履歴では、あるリージョンで最近行われた管理イベントを検索できるビューが提供されます。
+  wrong:
+    a: Glue Data Catalog はデータのメタデータを保存して公開するものであり、アカウントのイベント履歴を扱うものではありません。
+    b: Macie は S3 内の機密データを検出し、バケットのセキュリティ体制を評価します。
+    d: Config はリソース設定を評価し、設定変更を記録します。CloudTrail の管理イベント履歴は記録しません。

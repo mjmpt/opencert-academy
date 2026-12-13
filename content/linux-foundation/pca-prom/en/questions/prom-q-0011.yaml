@@ -1,0 +1,46 @@
+id: prom-q-0011
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-push-pull
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A nightly reconciliation process runs for 20 seconds and exits before the next scheduled Prometheus scrape.
+  The team needs a service-level success metric after completion.
+question: Which design is appropriate to evaluate?
+options:
+- id: a
+  text: Send every processed record as a distinct metric label to the web service
+- id: b
+  text: Make Prometheus scrape the process after it has exited
+- id: c
+  text: Push the service-level batch metric to Pushgateway, which Prometheus can scrape
+- id: d
+  text: Replace Prometheus with a log file containing only the process start time
+answer:
+- c
+explanation:
+  correct: A short-lived batch job can push its service-level result to Pushgateway so Prometheus can scrape it
+    after the process exits.
+  wrong:
+    a: A distinct label per record creates high-cardinality metrics and is not an appropriate success metric design.
+    b: Once the process has exited, Prometheus cannot scrape its endpoint.
+    d: A start-time log does not provide the requested service-level success metric.
+sources:
+- url: https://prometheus.io/docs/instrumenting/pushing/
+  title: Pushing metrics (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - short-lived service-level batch jobs
+  - Prometheus can scrape
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

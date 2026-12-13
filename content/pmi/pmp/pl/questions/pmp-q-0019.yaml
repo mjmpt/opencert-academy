@@ -1,0 +1,16 @@
+id: pmp-q-0019
+exam: pmp
+lang: pl
+scenario: "Nowo utworzony zespół rozpoczyna projekt wydania produktu. Członkowie pytają, kto podejmuje decyzje, jak wygląda dobra praca i jak kierownik będzie ich wspierać."
+question: "Jakie działania przywódcze najlepiej odpowiedzą na te pytania na początek?"
+options:
+  - { id: a, text: "Pozwolić, by role ukształtowały się naturalnie w ciągu pierwszego kwartału" }
+  - { id: b, text: "Przydzielać zadania bez wyjaśnień i oceniać wyniki raz w miesiącu" }
+  - { id: c, text: "Ustalić oczekiwania wobec całego zespołu, wyjaśnić role i odpowiedzialność oraz wspierać różnorodne umiejętności i perspektywy" }
+  - { id: d, text: "Opublikować wyłącznie termin" }
+explanation:
+  correct: "Przewodzenie zespołowi projektowemu obejmuje ustalanie oczekiwań, wyjaśnianie ról i wspieranie osób o różnym doświadczeniu. Takie działania szybko pomagają nowemu zespołowi się zorientować."
+  wrong:
+    a: "Pozostawienie ról do spontanicznego wyłonienia się marnuje okres formowania zespołu."
+    b: "Przydzielanie zadań bez wyjaśnienia oczekiwań powoduje konieczność ponownej pracy."
+    d: "Sam termin nie odpowiada na żadne z ich pytań."

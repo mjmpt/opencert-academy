@@ -1,0 +1,20 @@
+id: ica-q-0058
+exam: istio-ica
+lang: zh-hans
+scenario: 证书轮换后，客户端通过 IP 连接网关时报告主机名不匹配。DNS 名称为 `portal.example.net`，且其证书已安装。
+question: 最佳验证方法是什么？
+options:
+- id: a
+  text: 禁用证书验证，以便请求只测试 443 端口是否可达。
+- id: b
+  text: 使用 DNS 主机名重复请求，将该主机名解析到网关 IP，同时保持启用证书验证。
+- id: c
+  text: 将 Gateway 主机更改为网关 IP，并保持证书不变。
+- id: d
+  text: 切换到网格范围的工作负载 mTLS，因为它会提供公用证书主机名。
+explanation:
+  correct: 使用预期主机名可以测试 SNI 选择和主机名验证，而 resolve 则将连接定向到选定的网关地址。
+  wrong:
+    a: 禁用验证会掩盖身份和信任故障，因此无法验证轮换后的证书。
+    c: 配置的主机和证书身份都是 DNS 名称；将监听器主机更改为 IP 并不能修复证书 SAN。
+    d: 工作负载 mTLS 是单独的网格连接策略，不会配置边缘证书。

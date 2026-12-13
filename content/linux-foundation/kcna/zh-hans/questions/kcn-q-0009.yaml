@@ -1,0 +1,20 @@
+id: kcn-q-0009
+exam: kcna
+lang: zh-hans
+scenario: 某个命名空间仍有剩余 CPU 配额，但 Pod 因命名空间已达到允许的 Pod 数量而被拒绝。正确的诊断是什么？
+question: 达到 Pod 数量上限后导致拒绝的命名空间策略是什么？
+options:
+- id: a
+  text: LimitRange 要求使用更大的容器镜像。
+- id: b
+  text: 所有节点上的 CPU 都已耗尽，scheduler 无法调度。
+- id: c
+  text: 对象计数型 ResourceQuota 正在限制准入。
+- id: d
+  text: kubelet 拒绝了一个已分配的 Pod。
+explanation:
+  correct: ResourceQuota 可以独立于 CPU 用量限制对象数量。请检查 Pods 的配额条目及当前用量。
+  wrong:
+    a: LimitRange 控制资源默认值和范围，不会要求镜像达到特定大小。
+    b: 节点 CPU 容量属于调度问题，无法解释 API 明确指出命名空间 Pod 数量限制的拒绝。
+    d: 被拒绝的对象尚未进入 kubelet 执行阶段，也未被分配到节点。

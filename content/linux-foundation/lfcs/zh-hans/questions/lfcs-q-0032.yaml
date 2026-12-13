@@ -1,0 +1,20 @@
+id: lfcs-q-0032
+exam: lfcs
+lang: zh-hans
+scenario: 一台地址为 198.51.100.18/24 的服务器通过 198.51.100.1 访问远程子网。发生故障时，团队需要知道内核为 192.0.2.44 选择了哪个接口和源地址。
+question: 哪个只读查询可以显示该目标地址的路由决策？
+options:
+- id: a
+  text: ip route show dev 192.0.2.44
+- id: b
+  text: ip route get 192.0.2.44
+- id: c
+  text: ip neigh get 192.0.2.44 dev ens192
+- id: d
+  text: ip link set dev ens192 up
+explanation:
+  correct: '`ip route get` 会请求内核解析到特定目标的路径，并显示所选路由上下文，例如设备和源地址。'
+  wrong:
+    a: '`show dev` 会按输出设备名称筛选路由。给出的值是目标地址，因此它不会请求针对该目标的查找。'
+    c: 邻居查询涉及指定本地设备上的链路层映射。远程路由目标通常会解析为其下一跳。
+    d: 这会以管理方式更改链路状态，不会提供目标路由决策，还可能中断服务器的网络访问。

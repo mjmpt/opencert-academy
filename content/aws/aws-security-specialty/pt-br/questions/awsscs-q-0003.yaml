@@ -1,0 +1,26 @@
+id: awsscs-q-0003
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma descoberta do GuardDuty só deve abrir um tíquete quando corresponder ao limite de severidade aprovado
+  pela equipe. O detector está gerando descobertas, mas nenhum tíquete é criado.
+question: Qual componente o engenheiro deve inspecionar primeiro para determinar se os eventos correspondentes estão
+  sendo encaminhados ao destino de tíquetes?
+options:
+- id: a
+  text: O padrão da regra do EventBridge e as permissões configuradas para o destino.
+- id: b
+  text: O intervalo de agregação de todas as descobertas do GuardDuty.
+- id: c
+  text: O período de retenção do Histórico de eventos do CloudTrail na conta membro.
+- id: d
+  text: O estado do alarme composto do CloudWatch da conta membro.
+explanation:
+  correct: O EventBridge avalia cada evento recebido em relação às regras e envia as correspondências aos destinos
+    configurados. O padrão e a autorização do destino determinam esse encaminhamento.
+  wrong:
+    b: O GuardDuty agrega ocorrências subsequentes, mas a etapa de encaminhamento ainda depende de uma regra e de
+      um destino do EventBridge.
+    c: O Histórico de eventos do CloudTrail pode ajudar a investigar a atividade da API, mas não decide se um evento
+      do GuardDuty corresponde a uma regra do EventBridge.
+    d: Um alarme composto combina estados de alarmes do CloudWatch e é independente da rota de tíquetes do GuardDuty
+      pelo EventBridge.

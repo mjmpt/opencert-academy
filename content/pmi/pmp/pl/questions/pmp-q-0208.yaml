@@ -1,0 +1,20 @@
+id: pmp-q-0208
+exam: pmp
+lang: pl
+scenario: Ocena wpływu wykazała, że pracownicy nocnej zmiany będą musieli wprowadzać dodatkowe dane. Plan projektu pomija to ustalenie. Spada morale pracowników nocnej zmiany i rośnie liczba błędów.
+question: Którego elementu nie zrealizowano?
+options:
+- id: a
+  text: Oceny wpływu zmiany organizacyjnej na projekt i określenia wymaganych działań
+- id: b
+  text: Oceny kultury organizacyjnej wyłącznie na początku projektu
+- id: c
+  text: Bardziej pozytywnego komunikowania zmiany
+- id: d
+  text: Pomiaru stopnia wdrożenia zmiany po jej uruchomieniu
+explanation:
+  correct: Ocena wpływu powinna prowadzić do określenia wymaganych działań. Zignorowanie wyraźnego dodatkowego obciążenia nocnej zmiany sprowadza analizę do ozdobnika.
+  wrong:
+    b: Początkowa ocena bez podjęcia działań na podstawie jej wyników nie spełnia wymagań.
+    c: Pozytywne komunikaty o rzeczywistym obciążeniu wzbudzają cynizm.
+    d: Pomiar po fakcie dokumentuje szkodę zamiast jej zapobiegać.

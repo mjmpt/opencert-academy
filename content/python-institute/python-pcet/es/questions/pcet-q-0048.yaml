@@ -1,0 +1,25 @@
+id: pcet-q-0048
+exam: python-pcet
+lang: es
+scenario: Un equipo está extrayendo una función auxiliar de validación mientras modifica una función de producción.
+  Las pruebas existentes pasan, pero los revisores no pueden determinar si un cambio de redondeo es intencional
+  o accidental.
+question: ¿Cómo debería el equipo hacer que el cambio sea más fácil de revisar y diagnosticar?
+options:
+- id: a
+  text: Combine la extracción de la función auxiliar y el cambio de redondeo en un único parche grande.
+- id: b
+  text: Elimine las pruebas antiguas y escriba reemplazos después del despliegue.
+- id: c
+  text: Separe la refactorización estructural del cambio en la regla de redondeo y ejecute las pruebas entre ambos
+    pasos.
+- id: d
+  text: Aplique formato a todo el repositorio antes de investigar el comportamiento.
+explanation:
+  correct: Los pasos pequeños y los cambios de comportamiento separados permiten identificar qué edición causó una
+    diferencia y que los revisores evalúen la regla por separado.
+  wrong:
+    a: Un parche combinado oculta si el resultado cambió por la extracción o por la nueva regla.
+    b: Eliminar las pruebas descarta evidencia antes de capturar y verificar el comportamiento.
+    d: Aplicar formato a todo el repositorio añade ruido irrelevante a las diferencias y no establece el requisito
+      de redondeo.

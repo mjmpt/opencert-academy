@@ -1,0 +1,44 @@
+id: gdp-q-0015
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retail analyst finds three event rows for each completed order. The weekly report needs one count per
+  order, and the ticket owner has confirmed the order identifier is stable.
+question: What should the analyst establish before calculating the weekly count?
+options:
+- id: a
+  text: Count every event row because each row records an order activity.
+- id: b
+  text: Define the order grain and select one eligible record per order.
+- id: c
+  text: Average the event timestamps and treat each average as one order.
+- id: d
+  text: Remove repeated order identifiers without checking event type.
+answer:
+- b
+explanation:
+  correct: Count each completed order once. Filter to completion events in the reporting week, then use COUNT(DISTINCT
+    order_id) to avoid counting the same order more than once.
+  wrong:
+    a: Event rows include activities, not necessarily distinct orders, so counting them inflates the measure.
+    c: Averaging timestamps does not determine which orders belong in the metric.
+    d: Dropping repeated identifiers without a rule can discard valid orders or retain ineligible ones.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions
+  title: Aggregate functions in GoogleSQL
+  checked: '2026-12-13'
+  expect:
+  - number of distinct values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

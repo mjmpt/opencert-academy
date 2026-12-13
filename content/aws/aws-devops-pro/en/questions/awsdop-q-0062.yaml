@@ -1,0 +1,45 @@
+id: awsdop-q-0062
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company wants a continuing feed of selected CloudWatch metrics delivered to an S3 data lake for analysis.
+question: Which service feature fits this requirement?
+options:
+- id: a
+  text: A log group retention policy with a long expiration period
+- id: b
+  text: A CloudWatch Logs subscription filter directed to Lambda
+- id: c
+  text: A CloudWatch metric stream configured for S3 or Firehose delivery
+- id: d
+  text: A CloudTrail event history lookup scheduled each hour
+answer:
+- c
+explanation:
+  correct: Metric streams continuously export CloudWatch metrics and support S3 or Firehose destinations. A Logs
+    subscription forwards log events, retention governs stored log lifetime, and CloudTrail event history is API
+    audit evidence rather than a metric feed.
+  wrong:
+    a: Retention controls how long log events remain available. It does not deliver a live metric feed to analytics.
+    b: A Logs subscription sends log events to a destination. It does not continuously export CloudWatch metric
+      data.
+    d: CloudTrail event history supports API investigations, not ongoing metric export.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - continually stream CloudWatch metrics to a destination
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

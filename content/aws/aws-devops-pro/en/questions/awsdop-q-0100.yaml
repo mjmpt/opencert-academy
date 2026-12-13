@@ -1,0 +1,45 @@
+id: awsdop-q-0100
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization has a Config rule that identifies noncompliant security groups. The security team wants
+  a standard, auditable action to correct one known safe configuration drift.
+question: Which AWS Config remediation mechanism should the team associate with the rule?
+options:
+- id: a
+  text: A Systems Manager Automation document with a narrowly scoped remediation role.
+- id: b
+  text: An SCP that grants the Config service permission to rewrite every security group.
+- id: c
+  text: A Security Hub standard that automatically changes all noncompliant resources.
+- id: d
+  text: An IAM Identity Center permission set that assigns an engineer to the account.
+answer:
+- a
+explanation:
+  correct: AWS Config can use Systems Manager Automation for remediation, with a role scoped to the specific safe
+    corrective action.
+  wrong:
+    b: SCPs set permission boundaries and do not grant the Config service permission to rewrite resources.
+    c: Security Hub standards detect security posture issues but do not automatically change all noncompliant resources.
+    d: A permission set grants human access through IAM Identity Center; it does not remediate a Config finding.
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/remediation.html
+  title: Remediating noncompliant resources with AWS Config
+  checked: '2026-12-13'
+  expect:
+  - AWS Config applies remediation using AWS Systems Manager Automation documents
+  - You can also create and associate custom automation documents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,25 @@
+id: itil-q-0039
+exam: itil5f
+lang: pl
+scenario: Dostawca ma skuteczne praktyki i aktywny łańcuch wartości, ale decyzje nie
+  uwzględniają zasad przewodnich, a nadzór nie określa progów. Powielają się narzędzia,
+  a zagrożenia wychodzą na jaw z opóźnieniem.
+question: Których elementów systemu wartości brakuje lub są słabe?
+options:
+- id: a
+  text: Wyłącznie ciągłego doskonalenia, ponieważ uczenie się jest opcjonalne
+- id: b
+  text: Praktyk zarządzania, ponieważ istnieją narzędzia
+- id: c
+  text: Żadnego. Same praktyki składają się na system wartości
+- id: d
+  text: Zasad przewodnich i nadzoru, które ukierunkowują decyzje oraz określają reguły
+    i progi dla łańcucha wartości
+explanation:
+  correct: Bez zasad przewodnich decyzjom brakuje kierunku, a bez nadzoru nie ma uzgodnionych
+    reguł, progów ani ścieżek eskalacji. Praktyki nie zastępują żadnego z tych elementów.
+  wrong:
+    a: Uczenie się ma znaczenie, ale bezpośrednimi brakami są kierunek i kontrola.
+    b: Narzędzia należą do praktyk i wymiarów. Ich obecność nie zastępuje zasad ani
+      nadzoru.
+    c: System wartości składa się z pięciu elementów. Praktyki są jednym z nich.

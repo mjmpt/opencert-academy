@@ -1,0 +1,57 @@
+id: pcet-q-0001
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'A billing team has three tests for the fee at selected delivery distances. All three pass, but the analyst
+  has not reviewed other possible inputs. The release manager asks what the results establish.
+
+  '
+question: 'Which conclusion is justified by the passing test results?
+
+  '
+options:
+- id: a
+  text: The tested cases matched their expected results under the conditions used.
+- id: b
+  text: Every possible delivery distance produces the correct fee.
+- id: c
+  text: The fee requirement has no ambiguity or missing cases.
+- id: d
+  text: No defect remains in the billing service.
+answer:
+- a
+explanation:
+  correct: 'A passing run provides evidence about the cases executed and their criteria. It does not establish behavior
+    for every possible input.
+
+    '
+  wrong:
+    b: 'Finite tests cannot exercise every possible distance and system condition.
+
+      '
+    c: 'Passing outputs do not establish that the requirement is complete or clear.
+
+      '
+    d: 'Tests can reveal defects, but passing selected cases cannot prove that none remain.
+
+      '
+sources:
+- url: https://pythoninstitute.org/pcet-exam-syllabus
+  title: PCET-30-01 Exam Syllabus
+  checked: '2026-12-13'
+  expect:
+  - impossibility of proving the absence of all defects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

@@ -1,0 +1,46 @@
+id: az700-q-0043
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A customer portal uses the same Front Door profile for versioned JavaScript files and authenticated account
+  API responses. The security reviewer is concerned that one user's response could be served to another.
+question: What is the safest route design?
+options:
+- id: a
+  text: Enable caching for both routes and add the user ID to the query string
+- id: b
+  text: Disable caching for both routes and rely on browser cache headers
+- id: c
+  text: Cache API responses only when the origin group has one healthy backend
+- id: d
+  text: Use a cache-enabled route for static versioned assets and disable caching for authenticated API traffic
+answer:
+- d
+explanation:
+  correct: Microsoft recommends separate routes for static and dynamic assets and warns against caching authenticated
+    API endpoints.
+  wrong:
+    a: A query string alone is not a safe substitute for a reviewed cache key and personalized response policy.
+    b: Disabling all caching avoids the risk but misses the safe static asset use case in the requirement.
+    c: The number of healthy origins does not make user-specific responses safe to cache.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-caching
+  title: Caching with Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - When caching is configured on your route, the edge site
+  - Static assets such as images, CSS, and JavaScript files
+  - Only requests that use the GET request method are cacheable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

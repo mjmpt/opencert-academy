@@ -1,0 +1,45 @@
+id: awsscs-q-0021
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A GuardDuty finding identifies a potentially compromised EC2 application host. Responders need to block
+  new network access while preserving the running instance for investigation.
+question: Which immediate action best contains the instance while retaining its current state?
+options:
+- id: a
+  text: Archive the finding and wait for another alert before acting.
+- id: b
+  text: Terminate the instance and launch a replacement before collecting its details.
+- id: c
+  text: Add a broad outbound allow rule so investigators can reach every destination.
+- id: d
+  text: Attach a restrictive isolation security group and remove the instance's other security groups.
+answer:
+- d
+explanation:
+  correct: A dedicated restrictive security group blocks new traffic paths while leaving the instance available
+    for investigation. Responders should verify all attached groups and account for existing tracked connections.
+  wrong:
+    a: Archiving does not isolate a potentially compromised resource or assess whether the activity is authorized.
+    b: Immediate termination can destroy useful live evidence and skips scoping. Replace the host when investigation
+      and containment support that decision.
+    c: A broad egress allowance weakens containment and may permit continued command or data transfer.
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html
+  title: Remediating a potentially compromised Amazon EC2 instance
+  checked: '2026-12-13'
+  expect:
+  - Isolate the potentially compromised Amazon EC2 instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

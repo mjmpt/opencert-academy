@@ -8,13 +8,15 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"regexp/syntax"
 	"strings"
+	"unicode/utf8"
 )
 
 // Exempt files quote the rules themselves and would always trip them.
 var Exempt = map[string]bool{"docs/style-guide.md": true}
 
-var DefaultPaths = []string{"content", "docs", "data", "CLAUDE.md", "MEMORY.md"}
+var DefaultPaths = []string{"content", "docs", "data", "AGENTS.md", "MEMORY.md"}
 
 type Finding struct {
 	Path string
@@ -26,8 +28,9 @@ type Finding struct {
 func (f Finding) String() string { return fmt.Sprintf("%s:%d: %s: %s", f.Path, f.Line, f.Rule, f.Text) }
 
 type Linter struct {
-	Root   string
-	banned []*regexp.Regexp
+	Root     string
+	banned   []*regexp.Regexp
+	prefixes []string
 }
 
 var (
@@ -45,6 +48,7 @@ func New(root string) (*Linter, error) {
 		return nil, err
 	}
 	defer f.Close()
+
 	sc := bufio.NewScanner(f)
 	for sc.Scan() {
 		line := strings.TrimSpace(sc.Text())
@@ -56,14 +60,59 @@ func New(root string) (*Linter, error) {
 			return nil, fmt.Errorf("banned.txt: %q: %w", line, err)
 		}
 		l.banned = append(l.banned, re)
+		l.prefixes = append(l.prefixes, requiredPrefix(line))
 	}
-	return l, sc.Err()
+	if err := sc.Err(); err != nil {
+		return nil, err
+	}
+	return l, nil
+}
+
+// requiredPrefix finds a mandatory ASCII literal at the start of a rule.
+// Unknown forms use the full regex unconditionally.
+func requiredPrefix(pattern string) string {
+	r, err := syntax.Parse(pattern, syntax.Perl)
+	if err != nil {
+		return ""
+	}
+	if r.Op == syntax.OpConcat {
+		for _, sub := range r.Sub {
+			if sub.Op != syntax.OpWordBoundary {
+				r = sub
+				break
+			}
+		}
+	}
+	if r.Op != syntax.OpLiteral {
+		return ""
+	}
+	for _, ch := range r.Rune {
+		if ch > 127 {
+			return ""
+		}
+	}
+	return strings.ToLower(string(r.Rune))
+}
+
+// Only test rules whose required text occurs somewhere in this file.
+// Go's Unicode simple folding also matches long s and the Kelvin sign to
+// ASCII s and k. ToLower handles the Kelvin sign, but leaves long s intact.
+func (l *Linter) candidates(text string) []*regexp.Regexp {
+	folded := strings.ReplaceAll(strings.ToLower(text), "ſ", "s")
+	var out []*regexp.Regexp
+	for i, re := range l.banned {
+		if strings.Contains(folded, l.prefixes[i]) {
+			out = append(out, re)
+		}
+	}
+	return out
 }
 
 // Run lints the given paths (files or folders, relative to Root). With no paths
 // it lints DefaultPaths. It returns the findings and the number of files read.
 func (l *Linter) Run(paths []string) ([]Finding, int, error) {
-	if len(paths) == 0 {
+	defaults := len(paths) == 0
+	if defaults {
 		paths = DefaultPaths
 	}
 	var out []Finding
@@ -74,7 +123,7 @@ func (l *Linter) Run(paths []string) ([]Finding, int, error) {
 			full = filepath.Join(l.Root, p)
 		}
 		st, err := os.Stat(full)
-		if os.IsNotExist(err) {
+		if defaults && os.IsNotExist(err) {
 			continue
 		} else if err != nil {
 			return nil, files, err
@@ -153,11 +202,14 @@ func (l *Linter) Text(rel, text string) []Finding {
 	isContent := strings.HasPrefix(rel, "content")
 	text = strings.TrimPrefix(text, "\xef\xbb\xbf")
 	var out []Finding
+	rules := l.candidates(text)
 	inFence := false
+	shortBullets := 0
 	for i, line := range strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n") {
 		trimmed := strings.TrimSpace(line)
 		if isMD && strings.HasPrefix(trimmed, "```") {
 			inFence = !inFence
+			shortBullets = 0
 			continue
 		}
 		if inFence || strings.HasSuffix(trimmed, "lint-ignore") {
@@ -167,6 +219,16 @@ func (l *Linter) Text(rel, text string) []Finding {
 			continue
 		}
 		add := func(rule string) { out = append(out, Finding{rel, i + 1, rule, trimmed}) }
+		// A generator can accidentally iterate over a sentence as a list.
+		// Catch runs of one-character bullets, including empty space items.
+		if isMD && isContent && strings.HasPrefix(line, "- ") && utf8.RuneCountInString(strings.TrimSpace(line[2:])) <= 1 {
+			shortBullets++
+			if shortBullets == 8 {
+				add("possible sentence split into individual bullet characters")
+			}
+		} else {
+			shortBullets = 0
+		}
 		if strings.ContainsRune(line, rune(0x2014)) {
 			add("em dash")
 		}
@@ -176,14 +238,17 @@ func (l *Linter) Text(rel, text string) []Finding {
 		if strings.ContainsRune(line, rune(0x2026)) {
 			add("ellipsis character")
 		}
-		body := bullet.ReplaceAllString(line, "")
-		if spacedDsh.MatchString(body) {
+		body := line
+		if strings.ContainsAny(line, "-!") {
+			body = bullet.ReplaceAllString(line, "")
+		}
+		if strings.ContainsRune(body, '-') && spacedDsh.MatchString(body) {
 			add("spaced hyphen used as a dash")
 		}
-		if isContent && exclaim.MatchString(body) && !imageMD.MatchString(body) {
+		if isContent && strings.ContainsRune(body, '!') && exclaim.MatchString(body) && !imageMD.MatchString(body) {
 			add("exclamation mark")
 		}
-		for _, re := range l.banned {
+		for _, re := range rules {
 			if m := re.FindString(line); m != "" {
 				add(fmt.Sprintf("banned phrase '%s'", m))
 			}

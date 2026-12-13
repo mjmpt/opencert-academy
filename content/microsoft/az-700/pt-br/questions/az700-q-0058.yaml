@@ -1,0 +1,22 @@
+id: az700-q-0058
+exam: az-700
+lang: pt-br
+scenario: Uma nova política do WAF do Application Gateway está sendo avaliada enquanto a equipe verifica
+  falsos positivos.
+question: Qual modo registra solicitações correspondentes sem bloqueá-las?
+options:
+- id: a
+  text: Prevention
+- id: b
+  text: Disabled
+- id: c
+  text: Detection
+- id: d
+  text: Redirect
+explanation:
+  correct: O modo Detection monitora e registra as solicitações correspondentes enquanto permite que elas
+    continuem.
+  wrong:
+    a: Prevention aplica as ações configuradas às solicitações correspondentes.
+    b: Disabled pausa a inspeção e ignora a avaliação do WAF.
+    d: Redirect é uma configuração de ação, não o modo de operação do WAF descrito.

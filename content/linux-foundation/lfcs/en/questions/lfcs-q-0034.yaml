@@ -1,0 +1,48 @@
+id: lfcs-q-0034
+exam: lfcs
+objective_ids:
+- lfcs-networking-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator connects to several hosts through an SSH agent that holds many keys. One bastion should
+  use account `ops`, port 2222, and only the specified workstation key.
+question: Which client configuration best scopes those connection settings to the bastion alias?
+options:
+- id: a
+  text: Set Port 2222 globally in the server's sshd_config.
+- id: b
+  text: Add a Host block with HostName, User, Port, IdentityFile, and IdentitiesOnly yes.
+- id: c
+  text: Put the workstation private key in the server's authorized_keys file.
+- id: d
+  text: Add AllowGroups ops to the workstation's ssh_config file.
+answer:
+- b
+explanation:
+  correct: A matching client `Host` block scopes destination, account, port, and identity selection to that alias.
+    `IdentitiesOnly yes` prevents unrelated agent keys from being offered.
+  wrong:
+    a: The daemon configuration is server policy and would affect the listener, not define a per-destination client
+      profile.
+    c: The server needs the user's public key authorized. Copying a private key to the server exposes the credential
+      and is not client configuration.
+    d: '`AllowGroups` is a server-side authorization directive. The SSH client configuration cannot grant server
+      login rights.'
+sources:
+- url: https://man.openbsd.org/ssh_config
+  title: ssh_config(5), OpenBSD manual pages
+  checked: '2026-12-13'
+  expect:
+  - "the first specified value will be used"
+  - "The configuration files may contain sections separated by conditional"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

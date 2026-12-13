@@ -1,0 +1,27 @@
+id: awsscs-q-0057
+exam: aws-security-specialty
+lang: es
+scenario: Una plataforma de registros requiere un control centralizado de la rotación de claves y de la auditoría
+  para los objetos de S3 recién cargados. Los roles de aplicación y restauración deben poder seguir leyendo los
+  objetos.
+question: ¿Qué diseño cumple mejor el requisito?
+options:
+- id: a
+  text: Mantener SSE-S3 y añadir una política de bucket de IAM que exija TLS para todas las solicitudes.
+- id: b
+  text: Habilitar el cifrado de EBS de forma predeterminada en la región del bucket.
+- id: c
+  text: Configurar SSE-KMS con la clave administrada por el cliente aprobada y autorizar a los roles de aplicación
+    y restauración para las acciones necesarias de S3 y KMS.
+- id: d
+  text: Cifrar el volumen de la base de datos y suponer que los objetos de S3 heredan esa configuración.
+explanation:
+  correct: SSE-KMS con una clave administrada por el cliente proporciona control de la política de claves y de la
+    rotación para el cifrado de objetos nuevos. Los lectores necesitan tanto el acceso pertinente a S3 como permiso
+    para usar la clave.
+  wrong:
+    a: TLS protege los datos en tránsito y SSE-S3 no proporciona el control de clave administrada por el cliente
+      solicitado.
+    b: La configuración de EBS rige los volúmenes de EBS y las copias de instantáneas, no el cifrado de objetos
+      de S3.
+    d: El cifrado del almacenamiento de una base de datos no se propaga a los objetos de un bucket de S3.

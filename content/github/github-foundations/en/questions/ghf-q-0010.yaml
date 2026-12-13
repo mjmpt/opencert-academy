@@ -1,0 +1,44 @@
+id: ghf-q-0010
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A regional engineering company is reviewing how people and divisional repositories should be represented
+  on GitHub.
+question: Which account arrangement preserves personal attribution while giving each division shared ownership?
+options:
+- id: a
+  text: Each division uses an organization and each employee signs in with a user account
+- id: b
+  text: One shared user account owns every division repository
+- id: c
+  text: Each division creates an enterprise account for every repository
+- id: d
+  text: Employees sign in to their organization account
+answer:
+- a
+explanation:
+  correct: Organizations can own shared resources, while people sign in with user accounts and actions are attributed
+    to them.
+  wrong:
+    b: A shared login obscures individual attribution and is not the organization model.
+    c: Enterprise accounts coordinate multiple organizations; they are not created per repository.
+    d: People do not sign in to an organization account.
+sources:
+- url: https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts
+  title: Types of GitHub accounts
+  checked: '2026-12-13'
+  expect:
+  - Every person who uses GitHub signs in to a user account
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

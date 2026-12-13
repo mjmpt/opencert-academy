@@ -1,0 +1,46 @@
+id: vault-q-0053
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-4a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two applications use the same database role. An operator must revoke only the first application’s issued
+  credential.
+question: Which identifier targets that issuance?
+options:
+- id: a
+  text: The full lease ID returned to the first application.
+- id: b
+  text: The engine mount prefix.
+- id: c
+  text: The application’s Vault token accessor.
+- id: d
+  text: The shared database role path.
+answer:
+- a
+explanation:
+  correct: The exact lease ID targets the specific issuance. The other identifiers either refer to a shared path
+    or a token rather than that lease.
+  wrong:
+    b: The engine mount prefix can match multiple issued credentials, so it is broader than one lease.
+    c: A token accessor refers to a Vault authentication token, not the database credential lease.
+    d: A database role is shared configuration and can have many active credential leases.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/lease
+  title: Lease, renew, and revoke | Vault
+  checked: '2026-12-12'
+  expect:
+  - lease ID
+  - renew the lease
+  - revoked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

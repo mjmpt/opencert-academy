@@ -1,0 +1,71 @@
+# Python Institute PCPP1-32-101 facts verified against official pages on 2026-12-13.
+exams:
+  - id: python-pcpp1
+    vendor: Python Institute
+    name: "Certified Professional Python Programmer Level 1"
+    code: PCPP-32-101
+    version: "PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101"
+    target_for_content: true
+    version_notes: "PCPP1-32-101 remains active until November 30, 2027. PCPP1-32-102 was released November 9, 2026, but is excluded from this record because its version-specific official exam pages do not explicitly state exam languages."
+    exam_languages: [en]
+    language_notes: "The PCPP1-32-101 exam information page explicitly lists English. Polish is not listed. The newer PCPP1-32-102 outline does not explicitly list exam languages, so no language is inferred for it. Checked 2026-12-13."
+    question_count: 45
+    question_types: [single-select, multiple-select, coding, scenario-based, interactive]
+    duration_minutes: 65
+    passing_score: "70% cumulative average across all exam blocks"
+    aliases: [PCPP1, PCPP1-32-101, "Certified Professional Python Programmer Level 1"]
+    practice: { questions: 60, minutes: 65, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "The vendor states 45 exam items and a 70% passing score, and says no official PCPP1 practice test is available. 60 practice questions and the practice scoring model are OCA estimates. The 65-minute practice duration matches the vendor's exam-only time; the vendor separately lists a 10-minute NDA/tutorial. This practice set is not an exam simulation or vendor material." }
+    price_usd: "from $325 purchase voucher; region-dependent pricing may vary"
+    retirement: "Active until November 30, 2027 (sunset date)"
+    level: professional
+    checked: 2026-12-13
+    notes: "Professional-level credential. No formal prerequisites; prior PCAP is recommended. Credential validity for this version is lifetime. Syllabus page describes single-select, multiple-select, coding, scenario-based, and interactive items. The certification page's format row lists single- and multiple-select questions with Python 3.x."
+    sources:
+      - https://pythoninstitute.org/pcpp1-32-101
+      - https://pythoninstitute.org/pcpp1-32-101-exam-syllabus
+      - https://pythoninstitute.org/pcpp1
+    domains:
+      - id: python-pcpp1-domain-1
+        name: "Advanced Object-Oriented Programming"
+        weight: "35%"
+        objectives:
+          - { id: python-pcpp1-1.1, name: "Explain core object-oriented terms and create classes, instances, attributes, and methods" }
+          - { id: python-pcpp1-1.2, name: "Use special methods to extend Python syntax operations" }
+          - { id: python-pcpp1-1.3, name: "Apply inheritance, polymorphism, composition, and method resolution" }
+          - { id: python-pcpp1-1.4, name: "Use extended arguments, closures, and function or class decorators" }
+          - { id: python-pcpp1-1.5, name: "Design and use static methods and class methods" }
+          - { id: python-pcpp1-1.6, name: "Implement abstract classes and methods" }
+          - { id: python-pcpp1-1.7, name: "Encapsulate attributes with getter, setter, and deleter behavior" }
+          - { id: python-pcpp1-1.8, name: "Extend built-in classes through subclassing" }
+          - { id: python-pcpp1-1.9, name: "Create, distinguish, and inspect chained exceptions and tracebacks" }
+          - { id: python-pcpp1-1.10, name: "Compare object identity and value and perform shallow or deep copies" }
+          - { id: python-pcpp1-1.11, name: "Serialize and deserialize objects with pickle and shelve" }
+          - { id: python-pcpp1-1.12, name: "Explain metaclasses, type(), and class metadata" }
+      - id: python-pcpp1-domain-2
+        name: "Coding Conventions, Best Practices, and Standardization"
+        weight: "12%"
+        objectives:
+          - { id: python-pcpp1-2.1, name: "Explain Python Enhancement Proposals and Python design principles" }
+          - { id: python-pcpp1-2.2, name: "Apply PEP 8 conventions for layout, imports, naming, and maintainable code" }
+          - { id: python-pcpp1-2.3, name: "Apply PEP 257 docstring conventions and related type hint practices" }
+      - id: python-pcpp1-domain-3
+        name: "GUI Programming"
+        weight: "20%"
+        objectives:
+          - { id: python-pcpp1-3.1, name: "Explain GUI controls, events, event-driven programming, and toolkits" }
+          - { id: python-pcpp1-3.2, name: "Build a basic tkinter interface with widgets, layout, validation, and callbacks" }
+          - { id: python-pcpp1-3.3, name: "Configure widgets, geometry, observable variables, and event handling" }
+      - id: python-pcpp1-domain-4
+        name: "Network Programming"
+        weight: "18%"
+        objectives:
+          - { id: python-pcpp1-4.1, name: "Explain REST, sockets, network addressing, protocols, and client-server models" }
+          - { id: python-pcpp1-4.2, name: "Create socket connections and exchange data with exception handling" }
+          - { id: python-pcpp1-4.3, name: "Transfer and process JSON and XML data" }
+          - { id: python-pcpp1-4.4, name: "Build a simple REST client using HTTP methods, CRUD operations, and response analysis" }
+      - id: python-pcpp1-domain-5
+        name: "File Processing and Communicating with a Program's Environment"
+        weight: "15%"
+        objectives:
+          - { id: python-pcpp1-5.1, name: "Use sqlite3 connections, cursors, transactions, and basic SQL operations" }
+          - { id: python-pcpp1-5.2, name: "Process XML and CSV files, configure logging, and read INI settings" }

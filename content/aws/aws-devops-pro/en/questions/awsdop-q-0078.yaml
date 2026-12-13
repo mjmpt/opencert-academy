@@ -1,0 +1,45 @@
+id: awsdop-q-0078
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A health probe checks that a web process responds. During a database outage, the probe fails on every
+  instance and the load balancer removes all targets, although the team wants healthy application capacity to remain
+  available for cached reads.
+question: What change best reduces the risk of an avoidable fleet-wide removal?
+options:
+- id: a
+  text: Disable all target health checks and rely only on CPU metrics.
+- id: b
+  text: Make the probe return healthy whenever the process is running.
+- id: c
+  text: Increase the number of failed checks required but keep the same all-dependencies probe.
+- id: d
+  text: Design the health check around the intended readiness boundary and keep dependency diagnostics separate.
+answer:
+- d
+explanation:
+  correct: Health checks should reflect the intended routing decision; a shared dependency failure should not remove
+    all capacity if cached reads are an intended degraded mode.
+  wrong:
+    a: Disabling health checks removes useful target eligibility information.
+    b: A process-only check can falsely route traffic to an unusable application.
+    c: More retries may delay removal but preserve the same incorrect failure boundary.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Health check capabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: pmp-q-0089
+exam: pmp
+lang: pl
+scenario: 'Zakres uzgodniono ustnie podczas spotkania komitetu sterującego. Sześć tygodni później każda ze stron pamięta inne ustalenia, a prace się dublują.'
+question: 'Która praktyka zarządzania zakresem zawiodła?'
+options:
+  - { id: a, text: 'Record agreed scope so breakdown, estimates, and change control share one reference' }
+  - { id: b, text: 'Trust verbal agreements between senior people' }
+  - { id: c, text: 'Break down scope before defining it' }
+  - { id: d, text: 'Define scope only in conversation' }
+explanation:
+  correct: 'Uzgodniony zakres należy zapisać, aby podział prac, szacunki i kontrola zmian opierały się na tym samym punkcie odniesienia. Ustne uzgodnienia szybko rozpadają się na rozbieżne wspomnienia.'
+  wrong:
+    b: 'Stanowisko służbowe nie zapobiega rozbieżnościom pamięci.'
+    c: 'Podział przed zdefiniowaniem zakresu porządkuje niejasności.'
+    d: 'Sama rozmowa nie tworzy trwałej definicji.'

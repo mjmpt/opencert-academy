@@ -1,0 +1,25 @@
+id: ghf-q-0041
+exam: github-foundations
+lang: pt-br
+scenario: Um repositório recebe relatos de bugs sem números de versão ou etapas para reproduzi-los. Os mantenedores
+  querem que novos relatores vejam instruções consistentes antes de enviar uma issue, incluindo um lembrete para
+  remover credenciais dos logs.
+question: Qual recurso do repositório padroniza melhor esse processo de envio?
+options:
+- id: a
+  text: Uma pesquisa salva que edita automaticamente as descrições de novas issues.
+- id: b
+  text: Um modelo de issue com instruções específicas e um lembrete de segurança.
+- id: c
+  text: Uma regra de responsável que concede permissão de gravação aos relatores.
+- id: d
+  text: Uma revisão de pull request que é executada antes da criação de uma issue.
+explanation:
+  correct: Os modelos de issue personalizam as instruções que os colaboradores veem ao abrir novas issues, permitindo
+    que o repositório solicite detalhes úteis para o relato.
+  wrong:
+    a: Uma pesquisa ajuda os usuários a encontrar registros e não preenche as descrições de novas issues.
+    c: Os responsáveis indicam quem é responsável pelo trabalho. Eles não concedem permissões do repositório aos
+      relatores.
+    d: As revisões de pull request avaliam alterações de código propostas e não são executadas antes do envio de
+      uma issue.

@@ -1,0 +1,26 @@
+id: ghactions-q-0055
+exam: github-actions
+lang: es
+scenario: El flujo de trabajo de implementación programada de un repositorio público está generando solicitudes
+  no válidas tras un cambio en la API de un proveedor. El equipo planea reparar el flujo de trabajo y reanudarlo
+  después de revisarlo.
+question: ¿Qué acción pausa futuros activadores del flujo de trabajo y conserva su definición en el repositorio?
+options:
+- id: a
+  text: Eliminar el archivo YAML de la rama predeterminada
+- id: b
+  text: Deshabilitar el flujo de trabajo desde la página Actions
+- id: c
+  text: Quitar el evento schedule del archivo YAML
+- id: d
+  text: Archivar el repositorio hasta que responda el proveedor
+explanation:
+  correct: Los controles de flujo de trabajo de GitHub detienen los activadores y conservan el archivo del flujo
+    de trabajo, que luego se puede volver a habilitar.
+  wrong:
+    a: Quitar el archivo modifica el contenido del repositorio y no proporciona un control sencillo para cambiar
+      su estado de habilitación.
+    c: Quitar un evento deja intactos otros activadores configurados y requiere un cambio confirmado en el código
+      fuente.
+    d: El archivado del repositorio afecta el acceso y la colaboración en todo el repositorio; no es el control
+      para pausar un flujo de trabajo.

@@ -1,0 +1,46 @@
+id: ghactions-q-0078
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A private shared workflow is enabled for repositories across an organization. A caller repository includes
+  outside collaborators, and the security review asks what indirect exposure GitHub documents.
+question: Which risk should the platform team account for when allowing the workflow to be shared?
+options:
+- id: a
+  text: Outside collaborators automatically receive organization owner permissions.
+- id: b
+  text: The shared repository's write token remains active on the runner indefinitely.
+- id: c
+  text: Outside collaborators may be able to view run logs when the private component is used.
+- id: d
+  text: Private reusable workflows are copied into every caller repository permanently.
+answer:
+- c
+explanation:
+  correct: GitHub warns that outside collaborators on caller repositories may indirectly access the private repository
+    by viewing logs from runs that use its components.
+  wrong:
+    a: Sharing does not grant organization ownership or general administrative permissions to outside collaborators.
+    b: GitHub describes a scoped installation token with read access that expires after one hour, not a persistent
+      write token.
+    d: The runner downloads the component for execution. Sharing does not permanently copy the private workflow
+      into each caller repository.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/share-with-your-organization
+  title: Sharing actions and workflows with your organization
+  checked: '2026-12-13'
+  expect:
+  - outside collaborators on the other repositories can indirectly access the private repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
