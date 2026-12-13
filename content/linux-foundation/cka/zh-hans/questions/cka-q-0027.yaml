@@ -1,0 +1,18 @@
+---
+id: cka-q-0027
+exam: cka
+lang: zh-hans
+scenario: "Deployment rollout 停滞，kubectl rollout status 最终超时。"
+question: "首先应该查找哪项证据？"
+options:
+  - { id: a, text: "Deployment condition，以及显示 probe 或 image pull 失败的 Pod event" }
+  - { id: b, text: "这些 Pod 使用的 StorageClass parameter" }
+  - { id: c, text: "通过 top nodes 查看 node CPU 使用率" }
+  - { id: d, text: "edge 上的 ingress log" }
+explanation:
+  correct: "停滞的 rollout 会记录 progress condition；Pod 级别的原因会出现在 event 和 describe 输出中。"
+  wrong:
+    b: "只有 Pod 故障原因涉及 volume event 时，StorageClass 才相关。"
+    c: "node 使用率通常不是排查某个特定 rollout 停滞的首要证据。"
+    d: "edge log 显示 Pod 出错后的流量影响，不会说明 rollout 故障原因。"
+---

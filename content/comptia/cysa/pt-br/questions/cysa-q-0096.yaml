@@ -1,0 +1,20 @@
+id: cysa-q-0096
+exam: cysa
+lang: pt-br
+scenario: O conselho quer saber se o risco de vulnerabilidades está diminuindo.
+question: O que o relatório deve mostrar?
+options:
+- id: a
+  text: Tendências de exposição crítica, cumprimento de SLAs e principais riscos em termos de negócio
+- id: b
+  text: A exportação bruta completa do scanner
+- id: c
+  text: Todos os IDs CVE encontrados
+- id: d
+  text: Somente o custo das licenças do scanner
+explanation:
+  correct: Adapte os relatórios ao público. Executivos precisam de tendências e decisões.
+  wrong:
+    b: Detalhamento excessivo.
+    c: Não é útil para o conselho.
+    d: Não responde à pergunta.

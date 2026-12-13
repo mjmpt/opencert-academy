@@ -14,11 +14,11 @@ exams:
   language_notes: Linux Foundation handbook lists Japanese registration and Simplified Chinese via Chinese-only
     registration on the China platform. Registry codes are ja and zh-hans. This does not imply Traditional Chinese
     or unrestricted global Chinese registration.
-  question_count: to confirm (official page does not state item count)
+  question_count: 60
   question_types:
   - multiple choice
   duration_minutes: 90
-  passing_score: to confirm
+  passing_score: "75%"
   aliases:
   - KCNA
   - Kubernetes and Cloud Native Associate
@@ -27,26 +27,20 @@ exams:
     minutes: 90
     scale_min: 0
     scale_max: 100
-    pass: 70
+    pass: 75
     percent: true
-    estimated:
-    - questions
-    - pass
-    note: Question count and practice threshold are OCA estimates; the official exam page confirms a 90-minute multiple-choice
-      exam but does not publish an item count or passing score.
   price_usd: 250 (exam-only price on the official page checked 2026-12-12)
   retirement: not stated
   level: associate
-  checked: '2026-12-12'
+  checked: '2026-12-13'
   notes: Current competencies include observability under Cloud Native Architecture and community and collaboration.
-    Official exam page confirms multiple choice and 90 minutes. No official numeric passing score or item count
-    was found in the cited current materials.
   sources:
+  - https://docs.linuxfoundation.org/tc-docs/certification/faq-mc
+  - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
   - https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/
   - https://training.linuxfoundation.org/kcna-program-changes/
   - https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-associate-kcna-jp/
   - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
-  - https://training.linuxfoundation.cn/certificates/21
   - https://github.com/cncf/curriculum/blob/main/KCNA_Curriculum.pdf
   domains:
   - id: kcn-fund

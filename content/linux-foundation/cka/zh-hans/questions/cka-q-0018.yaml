@@ -1,0 +1,22 @@
+---
+id: cka-q-0018
+exam: cka
+lang: zh-hans
+scenario: PVC 一直处于 Pending，event 提到了 cloud disk class 的 provisioner 故障。
+question: 哪个 interface 负责此类故障？
+options:
+- id: a
+  text: CRI container 运行时
+- id: b
+  text: CSI storage driver
+- id: c
+  text: CNI networking plugin
+- id: d
+  text: kube-proxy forwarding rule
+explanation:
+  correct: provisioning 故障由 StorageClass 中指定的 CSI driver 负责。
+  wrong:
+    a: CRI 管理 container lifecycle，不会创建 cloud disk。
+    c: CNI 配置 Pod network，不负责 provisioning volume。
+    d: volume 创建后，kube-proxy 才会转发 Service 流量。
+---

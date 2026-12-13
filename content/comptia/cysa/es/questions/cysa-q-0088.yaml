@@ -1,0 +1,20 @@
+id: cysa-q-0088
+exam: cysa
+lang: es
+scenario: El equipo actualiza las listas de contactos, prueba las copias de seguridad y realiza un ejercicio de simulación de mesa.
+question: ¿A qué fase corresponde?
+options:
+- id: a
+  text: Preparación
+- id: b
+  text: Contención
+- id: c
+  text: Erradicación
+- id: d
+  text: Recuperación
+explanation:
+  correct: La preparación crea capacidad de respuesta antes de que haya incidentes.
+  wrong:
+    b: Ocurre durante un incidente.
+    c: Elimina la causa.
+    d: Restaura las operaciones.

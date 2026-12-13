@@ -1,0 +1,20 @@
+id: cysa-q-0041
+exam: cysa
+lang: pt-br
+scenario: O conselho solicita uma visão do risco de vulnerabilidades. A equipe de segurança costuma enviar uma exportação de varredura com 90 páginas.
+question: O que o conselho deve receber?
+options:
+- id: a
+  text: Um resumo de uma página com tendências, principais riscos em termos de negócio e desempenho em relação aos SLAs
+- id: b
+  text: A exportação completa da varredura com todos os detalhes de CVE
+- id: c
+  text: Logs brutos do SIEM
+- id: d
+  text: Uma lista de todos os endereços IP dos hosts
+explanation:
+  correct: Os relatórios devem ser adequados ao público. Executivos precisam de tendências, riscos principais e decisões, enquanto responsáveis pelos sistemas precisam de listas detalhadas de tarefas.
+  wrong:
+    b: Detalhamento excessivo para esse público.
+    c: Não responde ao pedido.
+    d: Detalhes sem significado para a liderança.

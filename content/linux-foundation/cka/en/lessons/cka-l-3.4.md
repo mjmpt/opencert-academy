@@ -8,14 +8,22 @@ title: "Gateway API: HTTP routing beyond Ingress"
 summary: "Model ingress traffic with GatewayClass, Gateway, and HTTPRoute resources including delegation and priorities."
 origin: ai-draft
 sources:
-  - url: https://gateway-api.sigs.k8s.io/
+  - url: https://gateway-api.sigs.k8s.io/guides/user-guides/multiple-ns/
     title: "Gateway API"
-    checked: 2026-12-11
-    expect: ["Gateway API"]
-  - url: https://kubernetes.io/docs/concepts/services-networking/ingress/
-    title: "Ingress (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Ingress"]
+    checked: 2026-12-13
+    expect: ["Cross-Namespace routing"]
+  - url: https://gateway-api.sigs.k8s.io/reference/api-types/referencegrant/
+    title: "ReferenceGrant (Gateway API)"
+    checked: 2026-12-13
+    expect: ["ReferenceGrant"]
+  - url: https://gateway-api.sigs.k8s.io/guides/traffic-splitting/
+    title: "Traffic splitting (Gateway API)"
+    checked: 2026-12-13
+    expect: ["relative weights"]
+  - url: https://gateway-api.sigs.k8s.io/reference/api-spec/
+    title: "Gateway API specification"
+    checked: 2026-12-13
+    expect: ["ResolvedRefs", "RefNotPermitted"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -30,25 +38,25 @@ Several teams share one ingress entry point and need path routing, header matchi
 
 ### Gateway separates infrastructure from routes
 
-A GatewayClass defines the controller implementation and parameters. A Gateway instance provisions listeners on ports and protocols with hostnames, attaching underlying load balancer or proxy configuration per implementation. Routes from application namespaces attach to listeners by parentRefs and grant rules. This separation lets platform teams own entry points while application teams own routing without editing shared ingress monoliths. TLS termination modes on listeners handle certificate binding Gateway side. The scenario grants each team route attachment rights only to their namespace Gateway section.
+A GatewayClass defines the controller implementation and parameters. A Gateway instance provisions listeners on ports and protocols with hostnames, attaching underlying load balancer or proxy configuration per implementation. A Route attaches to a Gateway through parentRefs, subject to the listener's allowedRoutes rules. A ReferenceGrant in the target namespace authorizes eligible cross-namespace object references, such as a route backend pointing to a Service there. These are separate controls. This separation lets platform teams own entry points while application teams own routing without editing shared ingress monoliths. TLS termination modes on listeners handle certificate binding Gateway side. The platform sets allowedRoutes on each listener to control which namespaces may attach routes.
 
 Platform owns Gateways. Teams own HTTPRoutes. Boundaries are type-level.
 
 ### HTTPRoute expresses modern routing intent
 
-HTTPRoute rules match paths, hosts, headers, query params, and methods, then forward to backendRefs with weights for canary splits. Filters modify requests: header operations, redirects, URL rewrites. BackendRefs can be Services or other route resources enabling delegation. Priority and tie-breaking rules resolve conflicting routes deterministically by creation time, specificity, and listener attachment order under conformance semantics. The scenario splits traffic ninety ten by weight for canary analysis without annotation archaeology. Expressiveness is the Gateway API value proposition over Ingress.
+HTTPRoute rules match paths, hosts, headers, query params, and methods, then forward to backendRefs with weights for canary splits. Filters modify requests: header operations, redirects, URL rewrites. HTTPRoute backendRefs commonly identify Services. Extension references are available only when supported by the Gateway implementation. When multiple routes match, Gateway API defines precedence rules based on match specificity and other route attributes. Use the current API documentation for the exact ordering details. The scenario splits traffic ninety ten by weight for canary analysis without annotation archaeology. Expressiveness is the Gateway API value proposition over Ingress.
 
 Weights, headers, and filters are first-class routing fields.
 
 ### Reference grants bound cross namespace references
 
-Routes referencing Gateways or backends in other namespaces require ReferenceGrant resources permitting the specific kind, name, and namespace combinations. This replaces Ingress annotation trust with explicit grant objects. The scenario grants the shared platform Gateway attachment to team namespaces, denying other attachments. Gateway API security model is namespace-aware by design. Exam knowledge includes ReferenceGrant purpose because scenarios test cross namespace attachment refusals diagnosis.
+A Route attaches to a Gateway only when listener allowedRoutes permits its namespace and kind. A cross-namespace backend reference, such as an HTTPRoute pointing to a Service in another namespace, needs a ReferenceGrant created in the target namespace. ReferenceGrant does not grant route attachment to a Gateway. Check Route parent status for attachment and ResolvedRefs status for backend reference problems. Gateway API security model is namespace-aware by design. Exam tasks can distinguish listener route attachment from authorization of a backend reference across namespaces.
 
-Cross namespace references need explicit grants. Refusals name missing grants.
+The two Services in the example are in the route namespace. Only the Gateway is in another namespace.
 
 ### Status fields report attachment and programming
 
-Gateway status shows listener conditions and programmed addresses. Route status shows parents with conditions Accepted True or False with reasons. Rejected routes explain hostname conflicts or missing grants in status rather than silent drops. The administrator debugs a canary by reading HTTPRoute parent conditions before touching Gateways. Gateway API observability through status resources is a designer feature curriculum tasks exercise. Ingress status by comparison offers addresses only.
+Gateway status shows listener conditions and programmed addresses. Route status shows parents with conditions Accepted True or False with reasons. An accepted route can still have ResolvedRefs set to False. Look for RefNotPermitted when the target namespace has not authorized a backend reference. The administrator debugs a canary by reading HTTPRoute parent conditions before touching Gateways. Gateway API observability through status resources is a designer feature curriculum tasks exercise. Ingress status by comparison offers addresses only.
 
 Conditions explain acceptance. Debug routes through status first.
 
@@ -60,9 +68,10 @@ Stand up a Gateway with listeners and attach weighted HTTPRoutes from a team nam
 
 1. Inspect available GatewayClasses in the cluster.
 2. Create a Gateway with HTTP listener and hostname.
-3. Create a ReferenceGrant allowing team route attachment.
-4. Attach HTTPRoutes splitting traffic by weight between versions.
-5. Read route and gateway status conditions to verify acceptance.
+3. Set allowedRoutes on the Gateway listener to allow the team route namespace.
+4. If the route references a backend Service in another namespace, create a ReferenceGrant in that Service namespace.
+5. Attach HTTPRoutes splitting traffic by weight between versions.
+6. Read route and gateway status conditions to verify acceptance.
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -80,19 +89,20 @@ spec:
     - {name: api-v2, port: 80, weight: 10}
 ```
 
-The HTTPRoute attaches to the shared platform Gateway by parentRef, requiring a ReferenceGrant for cross namespace attachment. Rules match host and path prefix then split traffic ninety ten across backend Services by weight. Status conditions on parents report acceptance or rejection reasons from the controller. Weighted backends implement canaries declaratively without ingress annotations.
+The HTTPRoute attaches to the shared platform Gateway by parentRef when the listener allowedRoutes policy permits its namespace and route kind. A backend Service in another namespace requires a ReferenceGrant in the target namespace. Rules match host and path prefix, then split traffic across backend Services by relative weight. Status conditions on parents report acceptance or rejection reasons from the controller. Weighted backends implement canaries declaratively without ingress annotations.
 
 | Resource | Owner | Purpose |
 |---|---|---|
 | GatewayClass | Platform, vendor supplied | Controller implementation selection |
 | Gateway | Platform team | Listeners, addresses, TLS entry |
 | HTTPRoute | Application teams | Routing and traffic splitting rules |
-| ReferenceGrant | Granting namespace | Cross namespace permission bound |
+| allowedRoutes | Gateway listener | Which route namespaces and kinds may attach |
+| ReferenceGrant | Target namespace | Which cross-namespace references are permitted |
 
 ## Common pitfalls
 
 - **Expecting Ingress annotations to port.** Gateway API models routing natively. Rewrite intent, not annotations.
-- **Missing ReferenceGrants.** Cross namespace attachments refuse mysteriously without reading status. Grant explicitly.
+- **Confusing attachment with backend permission.** allowedRoutes controls route attachment. ReferenceGrant authorizes selected cross-namespace references. Check parent status for attachment and ResolvedRefs for backend references.
 - **One Gateway per team default sprawl.** Shared Gateways scale platform entry. Delegate routes instead.
 - **Ignoring parent condition reasons.** Rejections explain themselves. Read status first.
 - **Weighted splits without observability.** Canary outcomes need metrics. Pair routes with dashboards.
@@ -101,7 +111,8 @@ The HTTPRoute attaches to the shared platform Gateway by parentRef, requiring a 
 
 - Model entry points with GatewayClass and Gateway listeners.
 - Route traffic with HTTPRoute matches, filters, and weights.
-- Delegate attachment with ReferenceGrants.
+- Set listener allowedRoutes for route attachment.
+- Use ReferenceGrant for permitted cross-namespace references.
 - Debug acceptance through status conditions.
 
 ## Summary
@@ -109,6 +120,6 @@ The HTTPRoute attaches to the shared platform Gateway by parentRef, requiring a 
 - The shared entry point split comes first: read current cluster state before changing anything.
 - **Gateway separates infrastructure from routes**: A GatewayClass defines the controller implementation and parameters.
 - **HTTPRoute expresses modern routing intent**: HTTPRoute rules match paths, hosts, headers, query params, and methods, then forward to backendRefs with weights for canary splits.
-- **Reference grants bound cross namespace references**: Routes referencing Gateways or backends in other namespaces require ReferenceGrant resources permitting the specific kind, name, and namespace combinations.
+- **Reference grants bound cross namespace references**: A Route references a Gateway through parentRefs and attaches when listener allowedRoutes accepts it. A cross-namespace backend reference needs a ReferenceGrant in the target namespace.
 - **Status fields report attachment and programming**: Gateway status shows listener conditions and programmed addresses.
 - Prove controller-visible state with describe output and ready counts, not apply success alone.

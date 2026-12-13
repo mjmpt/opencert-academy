@@ -9,18 +9,19 @@ exams:
     version_notes: "The Linux Foundation certification page currently lists the exam for purchase and publishes the outline below. No outline version number or retirement date is stated."
     exam_languages: [en]
     language_notes: "The Linux Foundation Available Languages table lists CGOA under English only. German, Japanese, and Simplified Chinese are not marked for CGOA. Polish is not listed as an available CGOA exam language. Checked 2026-12-13."
-    question_count: "to confirm (not stated on official pages checked)"
+    question_count: 60
     question_types: [multiple choice]
     duration_minutes: 90
-    passing_score: "75% (Linux Foundation Multiple Choice Exams FAQ)"
+    passing_score: "75%"
     aliases: [CGOA, "Certified GitOps Associate"]
-    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true, estimated: [questions, pass], note: "60 practice items is an OCA estimate because the vendor does not publish an exam question count on the checked pages. The 75% practice threshold matches the Linux Foundation multiple-choice exam pass threshold. Practice duration matches the stated exam duration." }
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true }
     price_usd: "$250 (exam only, listed price; regional pricing may vary)"
     retirement: "not stated on the pages checked"
     level: associate
     checked: 2026-12-13
     notes: "Online, remotely proctored exam. Linux Foundation lists no prerequisites and certification validity of two years."
     sources:
+      - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
       - https://training.linuxfoundation.org/certification/certified-gitops-associate-cgoa/
       - https://github.com/cncf/curriculum/blob/main/CGOA_Curriculum.pdf
       - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language

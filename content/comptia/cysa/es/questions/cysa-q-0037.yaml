@@ -1,0 +1,20 @@
+id: cysa-q-0037
+exam: cysa
+lang: es
+scenario: Un equipo actualiza su programa de respuesta a incidentes para ajustarlo a NIST SP 800-61 Rev. 3.
+question: ¿Cómo enmarca la respuesta a incidentes la revisión 3?
+options:
+- id: a
+  text: Como un proceso independiente, separado de la gestión de riesgos
+- id: b
+  text: Como un proceso que empieza solo después de confirmar una vulneración
+- id: c
+  text: Como una tarea técnica exclusiva del SOC
+- id: d
+  text: Dentro de las funciones de NIST Cybersecurity Framework 2.0 y como parte de la gestión de riesgos
+explanation:
+  correct: La revisión 3 relaciona la respuesta a incidentes con las funciones de CSF 2.0 (Govern, Identify, Protect, Detect, Respond, Recover), por lo que forma parte de la gestión general de riesgos de ciberseguridad.
+  wrong:
+    a: La revisión 3 establece lo contrario.
+    b: Incluye preparación y detección.
+    c: Participa toda la organización.

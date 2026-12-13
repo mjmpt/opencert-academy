@@ -1,0 +1,20 @@
+id: cysa-q-0074
+exam: cysa
+lang: ja
+scenario: 認証済みスキャンの今月の結果は指摘が大幅に減りましたが、パッチは適用されていません。
+question: 最も可能性の高い説明はどれですか。
+options:
+- id: a
+  text: 脆弱性が自然に修正された
+- id: b
+  text: スキャン認証情報が失敗し、非認証で実行された
+- id: c
+  text: サーバーが再構築された
+- id: d
+  text: CVSSスコアが変わった
+explanation:
+  correct: 結果が予想外に減った場合は、スキャンの認証状態を確認します。
+  wrong:
+    a: 起こり得ません。
+    c: 記述されていません。
+    d: 指摘は解消されません。

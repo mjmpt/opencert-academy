@@ -1,0 +1,20 @@
+id: cysa-q-0067
+exam: cysa
+lang: ja
+scenario: アナリストが顧客名を含む未加工のインシデントデータを公開AIチャットボットへ貼り付け、要約を依頼しています。
+question: 主な懸念は何ですか。
+options:
+- id: a
+  text: 要約が短すぎる
+- id: b
+  text: チャットボットの応答が遅い
+- id: c
+  text: 承認された統制の外にある第三者へ機密データが開示される可能性
+- id: d
+  text: SIEMが停止する
+explanation:
+  correct: 機密データには、データ保護条件のある承認済みAIツールを使います。
+  wrong:
+    a: 主な懸念ではありません。
+    b: 主な懸念ではありません。
+    d: 関係ありません。

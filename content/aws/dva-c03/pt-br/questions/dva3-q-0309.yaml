@@ -1,0 +1,16 @@
+id: dva3-q-0309
+exam: dva-c03
+lang: pt-br
+scenario: "Durante uma interrupção, um assistente de programação com IA sugere que um erro do Lambda vem de um campo ausente na resposta. A equipe tem logs do CloudWatch e um rastreamento do X-Ray da solicitação com falha."
+question: "Como o desenvolvedor deve usar a sugestão?"
+options:
+  - { id: a, text: "Compará-la com os logs e o rastreamento, reproduzir a solicitação em um ambiente de teste e verificar a correção antes do lançamento." }
+  - { id: b, text: "Aplicá-la diretamente em produção porque o assistente identificou a causa." }
+  - { id: c, text: "Excluir o rastreamento porque a sugestão já é evidência suficiente." }
+  - { id: d, text: "Aumentar a memória do Lambda sem conferir os detalhes do erro." }
+explanation:
+  correct: "A IA pode sugerir uma causa, enquanto os logs, o rastreamento e uma reprodução controlada fornecem evidências para verificá-la."
+  wrong:
+    b: "Uma sugestão de IA não comprova a causa raiz e não deve contornar a revisão."
+    c: "O rastreamento contém evidências sobre o caminho da solicitação com falha."
+    d: "Alterar a memória não resolve todo erro de aplicativo."

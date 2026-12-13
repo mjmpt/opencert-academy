@@ -1,0 +1,18 @@
+---
+id: cka-q-0012
+exam: cka
+lang: ja
+scenario: "適用を開始する前に、現在のversionからサポート対象のアップグレード経路を確認します。"
+question: "アップグレード計画を表示するkubeadmコマンドを入力してください: ____"
+options:
+  - { id: a, text: "kubectl upgrade version" }
+  - { id: b, text: "kubeadm upgrade plan" }
+  - { id: c, text: "kubeadm plan upgrade" }
+  - { id: d, text: "kubeadm version upgrade" }
+explanation:
+  correct: "kubeadm upgrade planは、applyを実行する前に現在のversionからのサポート対象の経路を表示します。"
+  wrong:
+    a: "この用途に使うクラスターversionのupgrade計画コマンドはkubectlにありません。"
+    c: "plan upgradeという語順はkubeadmのsubcommand形式ではありません。"
+    d: "この形式のkubeadm versionはversion情報を表示するもので、アップグレード経路を表示しません。"
+---

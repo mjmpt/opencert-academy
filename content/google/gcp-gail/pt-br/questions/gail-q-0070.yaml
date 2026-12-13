@@ -1,0 +1,16 @@
+id: gail-q-0070
+exam: gcp-gail
+lang: pt-br
+scenario: "A CISO pede à equipe de plataforma uma estrutura de segurança para todo o ciclo de IA, da ingestão dos dados de treinamento à execução dos agentes."
+question: "Qual afirmação descreve corretamente o Secure AI Framework (SAIF) do Google?"
+options:
+  - { id: a, text: "Organiza defesas de IA durante o ciclo de vida em seis elementos centrais, sem exigir ordem cronológica rígida" }
+  - { id: b, text: "É um chip de criptografia de hardware obrigatório antes de implantar modelos no Cloud Run" }
+  - { id: c, text: "Substitui políticas IAM e Model Armor por uma única regra estática de firewall" }
+  - { id: d, text: "Aplica-se somente depois que um modelo de IA é retirado de produção" }
+explanation:
+  correct: "O SAIF orienta a criação de sistemas de IA seguros por padrão em todo o ciclo de vida. Seus seis elementos admitem aplicação flexível."
+  wrong:
+    b: "O SAIF é uma estrutura conceitual de segurança, sem componente físico obrigatório."
+    c: "SAIF orienta controles em camadas de acesso, detecção e automação. Não substitui IAM nem Model Armor."
+    d: "O SAIF abrange projeto, ingestão de dados e operação dos sistemas de IA."

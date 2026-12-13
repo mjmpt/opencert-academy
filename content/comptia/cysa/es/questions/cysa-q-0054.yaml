@@ -1,0 +1,20 @@
+id: cysa-q-0054
+exam: cysa
+lang: es
+scenario: Un analista debe saber qué hosts internos se comunicaron con una IP externa la semana pasada, pero no había captura completa de paquetes.
+question: ¿Qué fuente de datos ayuda más?
+options:
+- id: a
+  text: Firmas de antivirus
+- id: b
+  text: Solo registros DHCP
+- id: c
+  text: Registros de flujo NetFlow o IPFIX
+- id: d
+  text: Registros de impresora
+explanation:
+  correct: Los registros de flujo resumen las conexiones incluso cuando no hay captura de paquetes.
+  wrong:
+    a: No son registros de conexiones.
+    b: Registran la asignación de direcciones.
+    d: No guarda relación.

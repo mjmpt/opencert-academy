@@ -1,0 +1,16 @@
+id: gail-q-0014
+exam: gcp-gail
+lang: pt-br
+scenario: "Arquitetos de segurança rejeitam uma conta de serviço compartilhada por cinco agentes internos de ERP. Os logs de auditoria não identificariam qual agente acionou ferramentas sensíveis."
+question: "Qual padrão de governança do Gemini Enterprise Agent Platform resolve esse problema?"
+options:
+  - { id: a, text: "Mover os cinco agentes para um único endpoint público sem autenticação e fora do IAM" }
+  - { id: b, text: "Desativar rastros do Cloud Observability para que chamadas sensíveis a ferramentas não sejam registradas" }
+  - { id: c, text: "Registrar os agentes no Agent Registry, atribuir a cada um um Agent Identity exclusivo no IAM e encaminhar chamadas externas pelo Agent Gateway" }
+  - { id: d, text: "Substituir todos os cinco agentes personalizados por arquivos PDF estáticos no Cloud Storage" }
+explanation:
+  correct: "O Agent Platform atribui a cada agente uma identidade SPIFFE exclusiva no IAM por meio do Agent Identity. O Agent Registry cataloga agentes e ferramentas. O Agent Gateway aplica políticas e inspeção com Model Armor."
+  wrong:
+    a: "Remover a autenticação viola a segurança empresarial e ainda impede a responsabilização por agente."
+    b: "Ocultar registros remove visibilidade, em vez de estabelecer identidade por agente e aplicação de políticas."
+    d: "Arquivos estáticos não executam fluxos de ERP com várias etapas nem chamadas de ferramentas por API."

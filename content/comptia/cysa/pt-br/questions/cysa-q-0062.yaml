@@ -1,0 +1,20 @@
+id: cysa-q-0062
+exam: cysa
+lang: pt-br
+scenario: Os analistas gastam 15 minutos em cada relato de phishing, verificando manualmente cabeçalhos, URLs e reputação do remetente.
+question: O que melhoraria mais a eficiência?
+options:
+- id: a
+  text: Contratar somente mais analistas
+- id: b
+  text: Automatizar o enriquecimento e a triagem com um playbook SOAR
+- id: c
+  text: Parar de aceitar relatos dos usuários
+- id: d
+  text: Desativar a filtragem de e-mail
+explanation:
+  correct: O SOAR automatiza etapas repetíveis para que os analistas se concentrem nas decisões.
+  wrong:
+    a: Não elimina o trabalho repetitivo.
+    c: Perde detecções.
+    d: Aumenta o phishing.

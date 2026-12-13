@@ -1,0 +1,18 @@
+---
+id: cka-q-0002
+exam: cka
+lang: zh-hans
+scenario: "CI service account 必须能在 production 中删除 Pod，但不能删除 namespace。"
+question: "发布前用什么检查可以证明实际生效的权限？"
+options:
+  - { id: a, text: "只检查 Pod spec 中的 serviceAccountName 字段" }
+  - { id: b, text: "只阅读 Role YAML 中声明的意图" }
+  - { id: c, text: "在 production 中以 CI service account 身份运行 kubectl auth can-i delete pods" }
+  - { id: d, text: "列出集群范围内的所有 ClusterRoleBinding" }
+explanation:
+  correct: "auth can-i 会评估指定 subject 的实际生效权限，证明该范围内是否允许此 verb。"
+  wrong:
+    a: "Pod spec 指定了 identity，但不能证明它拥有哪些权限。"
+    b: "只看 YAML 会遗漏聚合和继承的授权，这些都会改变实际访问权限。"
+    d: "列出 binding 可以看到授权的存在，但不能得到该 subject 的实际评估结果。"
+---

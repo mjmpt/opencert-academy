@@ -42,7 +42,7 @@ Judge index reporting by whether CPI and SPI are computed, trended, and explaine
 
 ### Forecasting applies performance honestly to remaining work
 
-**Forecasting applies performance honestly to remaining work**: Estimating final cost projects current efficiency onto remaining work. Estimate at completion using the cost index is budget at completion divided by CPI: 400000 divided by 0.895 is about 447059. Estimate to complete is that forecast minus spend to date: 447059 minus 95000 is about 352059. Variance at completion is 400000 minus 447059, about negative 47059, the forecast overrun at current efficiency. The forecast states its assumption plainly: future work proceeds at the demonstrated cost efficiency. If the committee believes ground risk is now exhausted, it can request a blended forecast, but the efficiency based figure remains the honest baseline for decision.
+**Forecasting applies performance honestly to remaining work**: Estimating final cost projects current efficiency onto remaining work. Estimate at completion using the cost index is budget at completion divided by CPI: 400000 divided by (85000/95000) is approximately 447059. Estimate to complete is that forecast minus spend to date: 447059 minus 95000 is about 352059. Variance at completion is 400000 minus 447059, about negative 47059, the forecast overrun at current efficiency. The forecast states its assumption plainly: future work proceeds at the demonstrated cost efficiency. If the committee believes ground risk is now exhausted, it can request a blended forecast, but the efficiency based figure remains the honest baseline for decision.
 
 Judge forecasting by whether EAC, ETC, and VAC are computed with the efficiency assumption stated.
 
@@ -70,7 +70,7 @@ finance committee pack (extract, month 18)
 PV 100000, EV 85000, AC 95000, BAC 400000
 CV -10000 (85000-95000), SV -15000 (85000-100000)
 CPI 85000/95000 = 0.895, SPI 85000/100000 = 0.850
-EAC 400000/0.895 = 447059, ETC 352059, VAC -47059
+EAC 400000/(85000/95000) ≈ 447059, ETC 352059, VAC -47059
 decision requested: release contingency for ground risk, committee decision on residual
 ```
 

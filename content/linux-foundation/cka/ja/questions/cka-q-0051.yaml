@@ -1,0 +1,22 @@
+---
+id: cka-q-0051
+exam: cka
+lang: ja
+scenario: egressをdefault denyにした後、DNS用のUDP port 53を許可する必要があります。
+question: 'DNS許可ruleのport値を入力してください: ____'
+options:
+- id: a
+  text: 'port: 5353'
+- id: b
+  text: 'port: 53'
+- id: c
+  text: 'port: 8053'
+- id: d
+  text: 'port: dns'
+explanation:
+  correct: cluster DNSはUDPとTCPのport 53で動作するため、egress許可にこの値を指定します。
+  wrong:
+    a: 5353はmDNS用で、cluster DNSのservice portではありません。
+    c: 8053はCoreDNSのmetric用portで、resolver トラフィック用ではありません。
+    d: named portは該当contextにその名前のportがある場合に解決されます。ここで必要な値ではありません。
+---

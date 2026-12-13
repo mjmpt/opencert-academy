@@ -1,0 +1,18 @@
+---
+id: cka-q-0079
+exam: cka
+lang: zh-hans
+scenario: "删除 Retain claim 后，PV 显示为 Released。"
+question: "重新使用前必须做什么？"
+options:
+  - { id: a, text: "等待它自动绑定给下一个 claim" }
+  - { id: b, text: "由于旧 claim reference 仍然存在，先人工确认和处理数据" }
+  - { id: c, text: "重启所有 node 上的 kubelet" }
+  - { id: d, text: "删除 StorageClass" }
+explanation:
+  correct: "Released PV 会保留数据和之前的 claim reference；operator 必须确认内容并主动清理。"
+  wrong:
+    a: "Retain 语义会阻止自动重新绑定，以保护数据。"
+    c: "重启 kubelet 不会改变 PV lifecycle state。"
+    d: "删除 class 不会免除 Released volume 的处理责任。"
+---

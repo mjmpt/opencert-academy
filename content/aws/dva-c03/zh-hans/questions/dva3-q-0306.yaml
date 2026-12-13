@@ -1,0 +1,16 @@
+id: dva3-q-0306
+exam: dva-c03
+lang: zh-hans
+scenario: "发布期间 CloudFormation 堆栈更新失败。流水线显示部署操作失败，但没有指出哪个资源最先失败。"
+question: "开发人员应该首先检查什么？"
+options:
+  - { id: a, text: "堆栈事件以及最早失败事件的状态原因。" }
+  - { id: b, text: "API Gateway 使用计划。" }
+  - { id: c, text: "只检查 Lambda 别名权重。" }
+  - { id: d, text: "源代码存储库的分支保护规则。" }
+explanation:
+  correct: "CloudFormation 堆栈事件显示资源状态和失败原因。最先失败的资源通常能指出根本问题。"
+  wrong:
+    b: "使用计划控制 API 密钥、请求限制和配额。"
+    c: "别名权重与流量切换有关，无法解释所有堆栈失败。"
+    d: "分支保护规则不能解释堆栈部署期间的资源错误。"

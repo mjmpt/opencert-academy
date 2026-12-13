@@ -1,0 +1,20 @@
+id: cysa-q-0072
+exam: cysa
+lang: es
+scenario: Un escáner informa de una versión vulnerable de Apache en un servidor que ejecuta una retroportación corregida del proveedor con la misma cadena de versión.
+question: ¿Qué tipo de hallazgo es?
+options:
+- id: a
+  text: Verdadero positivo
+- id: b
+  text: Falso negativo
+- id: c
+  text: Falso positivo
+- id: d
+  text: Vulnerabilidad de día cero
+explanation:
+  correct: La detección basada en versiones puede informar incorrectamente de correcciones retroportadas.
+  wrong:
+    a: La vulnerabilidad no está presente.
+    b: Es una vulnerabilidad que no se detectó.
+    d: No guarda relación.

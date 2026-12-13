@@ -1,0 +1,18 @@
+---
+id: cka-q-0078
+exam: cka
+lang: ja
+scenario: "claimと利用可能なPVは同じに見えますがbindingしません。"
+question: "不一致を素早く見つける確認方法はどれですか。"
+options:
+  - { id: a, text: "Pod logとingress log" }
+  - { id: b, text: "StorageClass一覧だけ" }
+  - { id: c, text: "node conditionだけ" }
+  - { id: d, text: "kubectl getでPVとPVCを並べ、describe pvcでbinder eventを確認する" }
+explanation:
+  correct: "一覧とbinder eventを合わせると、Pendingの原因となるclass、mode、size、selectorの照合結果が分かります。"
+  wrong:
+    a: "applicationやedge logはbindingより後の段階にあります。"
+    b: "classの一覧だけではclaim側のfieldを比較できません。"
+    c: "node conditionはstorageの照合内容を示しません。"
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0089
+exam: cysa
+lang: ja
+scenario: NIST SP 800-61 Rev. 3は、インシデント対応をフレームワークの6つの機能に対応付けています。
+question: どのフレームワークですか。
+options:
+- id: a
+  text: ISO 9001
+- id: b
+  text: ITIL
+- id: c
+  text: NIST Cybersecurity Framework 2.0
+- id: d
+  text: OWASP Top 10
+explanation:
+  correct: Revision 3はIRをCSF 2.0のGovern、Identify、Protect、Detect、Respond、Recoverに対応付けます。
+  wrong:
+    a: 品質管理です。
+    b: ITサービス管理です。
+    d: Webリスクです。

@@ -1,0 +1,20 @@
+id: cysa-q-0053
+exam: cysa
+lang: es
+scenario: En un servidor Windows, una tarea programada con el nombre de un actualizador del sistema ejecuta un comando de PowerShell codificado desde una carpeta temporal.
+question: ¿Qué táctica representa con más probabilidad?
+options:
+- id: a
+  text: Reconocimiento
+- id: b
+  text: Exfiltración
+- id: c
+  text: Impacto
+- id: d
+  text: Persistencia
+explanation:
+  correct: Las tareas programadas que vuelven a ejecutar código son un método habitual de persistencia.
+  wrong:
+    a: Es investigación previa al ataque.
+    b: Se refiere a datos que salen.
+    c: Se refiere a destrucción o cifrado.

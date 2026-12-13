@@ -1,0 +1,16 @@
+id: dva3-q-0103
+exam: dva-c03
+lang: es
+scenario: 'Un servicio envía objetos de aplicación a una API de AWS. La API espera JSON, mientras que la aplicación usa objetos en memoria con tipos definidos.'
+question: '¿Qué debe hacer el desarrollador en el límite de integración?'
+options:
+  - { id: a, text: 'Enviar la dirección del objeto en memoria al servicio de AWS' }
+  - { id: b, text: 'Serializar el objeto al formato de solicitud documentado y deserializar la respuesta' }
+  - { id: c, text: 'Omitir el análisis porque las respuestas del SDK siempre son válidas para la aplicación' }
+  - { id: d, text: 'Convertir todos los valores en cadenas sin comprobar el esquema de la API' }
+explanation:
+  correct: 'La aplicación debe serializar los datos al formato de API del servicio y deserializar la respuesta a una representación de la aplicación. Las otras opciones no crean un formato de intercambio válido ni validan el contrato.'
+  wrong:
+    a: "Una dirección en memoria solo tiene significado dentro del proceso actual y no es la carga JSON de la API."
+    c: "El SDK gestiona el transporte, pero el código de la aplicación aún debe validar e interpretar los datos recibidos."
+    d: "Convertir todos los valores en cadenas puede cambiar sus tipos e incumplir el esquema documentado."

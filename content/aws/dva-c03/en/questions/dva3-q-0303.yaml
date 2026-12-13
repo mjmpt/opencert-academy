@@ -1,0 +1,35 @@
+id: dva3-q-0303
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer uses Kiro to draft unit tests from a reviewed feature specification. The tests pass locally, but the team needs reliable evidence before merging."
+question: "What should the developer do next?"
+options:
+  - { id: a, text: "Accept the generated tests without review because they passed once." }
+  - { id: b, text: "Review the assertions against acceptance criteria, add missing edge cases, and run them in the pipeline." }
+  - { id: c, text: "Replace integration tests with generated unit tests." }
+  - { id: d, text: "Skip test reports because the assistant summarized the results." }
+answer: [b]
+explanation:
+  correct: "Kiro can generate code and tests from prompts or specs. Review the tests against expected behavior, run them in the build, and retain the result with the artifact."
+  wrong:
+    a: "A passing test can still assert the wrong behavior or miss failure cases."
+    c: "Unit and integration tests cover different behaviors and environments."
+    d: "A summary does not replace pipeline test results."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+    title: "Content Domain 3: Testing and Deployment (DVA-C03)"
+    checked: 2026-12-13
+    expect: ["Use AWS AI tools to generate tests and automate repetitive testing workflows"]
+  - url: https://aws.amazon.com/documentation-overview/kiro/
+    title: "Kiro Documentation (AWS)"
+    checked: 2026-12-13
+    expect: ["generating code, tests", "Spec-driven coding"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

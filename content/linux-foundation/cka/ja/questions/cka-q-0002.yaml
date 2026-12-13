@@ -1,0 +1,18 @@
+---
+id: cka-q-0002
+exam: cka
+lang: ja
+scenario: "CI service accountにはproductionでPodを削除する権限が必要ですが、namespaceは削除できてはいけません。"
+question: "展開前に実効権限を確認できる方法はどれですか。"
+options:
+  - { id: a, text: "Pod specのserviceAccountNameフィールドだけを確認する" }
+  - { id: b, text: "Role YAMLに書かれた意図だけを読む" }
+  - { id: c, text: "productionでCI service accountとしてkubectl auth can-i delete podsを実行する" }
+  - { id: d, text: "クラスタースコープのClusterRoleBindingをすべて一覧表示する" }
+explanation:
+  correct: "auth can-iは指定したsubjectの実効権限を評価し、そのスコープでverbが許可されているかを確認します。"
+  wrong:
+    a: "Pod specはidentityを指定しますが、その権限までは確認できません。"
+    b: "YAMLだけでは、集約や継承されたgrantによる実効アクセスの変化を見落とします。"
+    d: "bindingの一覧からgrantの存在は分かりますが、そのsubjectに対する評価結果は分かりません。"
+---

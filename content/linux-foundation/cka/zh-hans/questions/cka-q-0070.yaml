@@ -1,0 +1,18 @@
+---
+id: cka-q-0070
+exam: cka
+lang: zh-hans
+scenario: "团队需要按需为每个 claim 创建 volume，而不预先创建 PV。"
+question: "哪种机制可以动态创建 volume？"
+options:
+  - { id: a, text: "供 Pod 共享的 emptyDir volume" }
+  - { id: b, text: "管理员根据每个 ticket 创建 static PV" }
+  - { id: c, text: "worker node 上的 hostPath directory" }
+  - { id: d, text: "由 PVC request 触发 CSI provisioner 的 StorageClass" }
+explanation:
+  correct: "StorageClass 指定 provisioner，并在 claim 请求时创建 volume，这就是 dynamic provisioning。"
+  wrong:
+    a: "emptyDir 是 Pod 的临时工作空间，不是持久化 provisioning。"
+    b: "手动 static provisioning 正是动态 class 要消除的繁重工作。"
+    c: "hostPath 将数据绑定到单个 node，也没有 provisioning workflow。"
+---

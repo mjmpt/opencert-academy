@@ -14,11 +14,11 @@ exams:
     duration_minutes: 180
     passing_score: "750 on a scaled score of 100 to 1,000"
     aliases: [DOP-C02, "AWS Certified DevOps Engineer Professional"]
-    practice: { questions: 90, minutes: 180, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, minutes, pass], note: "Practice count, time limit, and 70% practice threshold are OCA estimates. The actual exam has 75 questions, 180 minutes, and a scaled passing score of 750; AWS does not equate 750 with a fixed percentage correct." }
+    practice: { questions: 75, minutes: 180, scale_min: 100, scale_max: 1000, pass: 750, note: "OCA approximates the AWS scale. AWS does not publish a fixed percentage conversion." }
     price_usd: "300"
     retirement: "Korean-language exam retires after 2026-12-31; retirement of other language versions not stated"
     level: professional
-    checked: 2026-12-12
+    checked: 2026-12-13
     notes: "AWS recommends at least two years of experience provisioning, operating, and managing AWS environments, plus SDLC and programming or scripting experience. Exam results use compensatory scoring; section-level passing scores are not required."
     sources:
       - https://aws.amazon.com/certification/certified-devops-engineer-professional/

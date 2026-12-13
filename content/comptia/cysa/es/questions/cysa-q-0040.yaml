@@ -1,0 +1,20 @@
+id: cysa-q-0040
+exam: cysa
+lang: es
+scenario: Un responsable crea una imagen forense del disco de un portátil y debe demostrar más adelante que la copia analizada es idéntica al original.
+question: ¿Qué paso lo demuestra?
+options:
+- id: a
+  text: Comprimir la imagen
+- id: b
+  text: Calcular y registrar hashes SHA-256 del original y de la copia
+- id: c
+  text: Cifrar la copia con la clave del analista
+- id: d
+  text: Tomar fotos del portátil
+explanation:
+  correct: Si los hashes criptográficos coinciden, la copia es idéntica bit a bit. Los analistas trabajan con la copia y conservan intacto el original.
+  wrong:
+    a: La compresión no demuestra que sean iguales.
+    c: El cifrado protege la confidencialidad.
+    d: Las fotos documentan el estado, no la integridad de los datos.

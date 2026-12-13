@@ -1,0 +1,31 @@
+id: dva3-q-0072
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An API Gateway REST API uses a Lambda proxy integration and returns 502 Bad Gateway. Logs show the function finished without errors and returned a plain string."
+question: "What is the cause?"
+options:
+  - { id: a, text: "The function response is missing the required proxy response shape, including statusCode and body. Headers are optional." }
+  - { id: b, text: "The function timed out" }
+  - { id: c, text: "Throttling" }
+  - { id: d, text: "Missing invoke permission" }
+answer: [a]
+explanation:
+  correct: "With Lambda proxy integration, API Gateway expects a JSON object with statusCode and body. Headers are optional. A different response shape can produce 502."
+  wrong:
+    b: "Logs show it finished."
+    c: "Would return 429."
+    d: "Usually returns 500 with an invalid permissions message."
+sources:
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html
+    title: "Lambda proxy integrations in API Gateway"
+    checked: 2026-12-13
+    expect: ["statuscode"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

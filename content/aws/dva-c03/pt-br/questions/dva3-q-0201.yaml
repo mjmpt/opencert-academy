@@ -1,0 +1,16 @@
+id: dva3-q-0201
+exam: dva-c03
+lang: pt-br
+scenario: "Um cliente precisa baixar um relatório privado de um bucket do S3 sem receber credenciais da AWS. O papel da aplicação pode ler somente o objeto necessário."
+question: "Qual abordagem concede acesso temporário a esse objeto?"
+options:
+  - { id: a, text: "Tornar o bucket público e remover a política depois" }
+  - { id: b, text: "Criar um usuário do IAM e enviar suas chaves de acesso ao cliente" }
+  - { id: c, text: "Gerar uma URL pré-assinada para a operação do S3 necessária com validade curta" }
+  - { id: d, text: "Copiar o objeto para um site público sem autenticação" }
+explanation:
+  correct: "Uma URL pré-assinada concede acesso temporário usando as permissões de quem a assinou. Qualquer pessoa que a obtenha pode usá-la enquanto válida; proteja-a como uma credencial portadora."
+  wrong:
+    a: "O acesso público expõe o bucket a outros usuários."
+    b: "Chaves de longa duração concedem credenciais mais amplas e difíceis de conter."
+    d: "Uma cópia pública não oferece acesso temporário controlado."

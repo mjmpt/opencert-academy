@@ -1,0 +1,31 @@
+id: dva3-q-0003
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer enables Amazon Bedrock model invocation logging while investigating intermittent errors. The model receives customer claim details. The application team needs routine diagnostics but has not approved storing raw prompts or responses."
+question: "What should the developer do for normal production diagnostics?"
+options:
+  - { id: a, text: "Place claim data in request metadata so it can be searched without logging the prompt" }
+  - { id: b, text: "Send complete prompts to CloudWatch Logs because the log group is encrypted" }
+  - { id: c, text: "Copy complete request and response bodies to an S3 bucket with a long retention period" }
+  - { id: d, text: "Keep payload logging off and record request IDs, status, latency, and error categories" }
+answer: [d]
+explanation:
+  correct: "Bedrock invocation logging can include model input and output data. Logging identifiers and operational metadata supports routine troubleshooting without recording claim contents. Keep payload capture off until its purpose, access, and retention are approved."
+  wrong:
+    b: "Encryption protects stored logs from some access paths, but it does not remove sensitive prompt contents or limit who is authorized to read them."
+    c: "S3 is a supported destination, but copying full payloads and retaining them long term conflicts with the team's stated data minimization requirement."
+    a: "Request metadata is also recorded in logs. It should contain operational tags, not customer claim details."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+    title: "Monitor Amazon Bedrock model invocation using CloudWatch Logs and Amazon S3"
+    checked: 2026-12-13
+    expect: ["Model invocation logging is disabled by default", "model input data, and model output data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

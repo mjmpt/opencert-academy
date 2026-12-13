@@ -1,0 +1,18 @@
+---
+id: cka-q-0052
+exam: cka
+lang: zh-hans
+scenario: "一个 peer entry 同时包含 namespaceSelector 和 podSelector。"
+question: "这两个 selector 如何组合？"
+options:
+  - { id: a, text: "两者必须同时匹配，即选择带有目标 label 的 namespace 中、也带有目标 label 的 Pod" }
+  - { id: b, text: "匹配任意一个 selector 就足够" }
+  - { id: c, text: "namespace selector 会覆盖 pod selector" }
+  - { id: d, text: "pod selector 会限制 namespace 列表" }
+explanation:
+  correct: "组合 peer 使用逻辑与条件，namespace label 和 Pod label 都必须匹配。"
+  wrong:
+    b: "改为逻辑或会大幅扩大访问范围，超出预期的 application peer。"
+    c: "组合 peer 中一个 selector 不会覆盖另一个。"
+    d: "pod selector 选择 Pod，namespace 则由 namespace selector 选择。"
+---

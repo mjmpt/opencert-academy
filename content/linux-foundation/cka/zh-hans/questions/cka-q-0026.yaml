@@ -1,0 +1,18 @@
+---
+id: cka-q-0026
+exam: cka
+lang: zh-hans
+scenario: "必须持续观察 Deployment rollout，直到它收敛。"
+question: "输入用于观察 Deployment api 的 kubectl rollout 命令形式：____"
+options:
+  - { id: a, text: "kubectl rollout watch deployment/api" }
+  - { id: b, text: "kubectl rollout status deployment/api" }
+  - { id: c, text: "kubectl rollout progress api" }
+  - { id: d, text: "kubectl rollout describe api" }
+explanation:
+  correct: "rollout status 会报告进度，并等待 rollout 收敛或达到 progress deadline。"
+  wrong:
+    a: "rollout watch 不是用于等待状态的 subcommand 形式。"
+    c: "rollout progress 不是 kubectl rollout subcommand。"
+    d: "这里没有用于观察 rollout 进度的 rollout describe 命令。"
+---

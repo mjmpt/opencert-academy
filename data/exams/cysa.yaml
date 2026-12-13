@@ -6,8 +6,8 @@ exams:
     version: "V4 (CS0-004), launched 2026-06-23"
     target_for_content: true
     version_notes: "V3 (CS0-003): CompTIA states the English exam retires 2026-12-22 and translations retire 2027-03-23. Content is built for V4 only."
-    exam_languages: [en]
-    language_notes: "The V4 page lists English, with French, Japanese, Spanish and Portuguese coming soon. Re-check monthly."
+    exam_languages: [en, es, pt-br, ja]
+    language_notes: "CompTIA lists English, Japanese, Portuguese and Spanish for V4. French is forthcoming."
     question_count: "maximum of 85"
     question_types: [multiple choice, performance-based]
     duration_minutes: 165
@@ -17,7 +17,7 @@ exams:
     price_usd: not stated
     retirement: not stated
     recommended_experience: "about 4 years in a SOC analyst (level 2) or vulnerability analyst role"
-    checked: 2026-11-22
+    checked: 2026-12-13
     objectives_pdf: https://lecbyo.files.cmp.optimizely.com/download/68b1eae88e5011f08868a275d699e612
     objectives_doc: "CompTIA CySA+ CS0-004 V4 Exam Objectives Document Version 2.0, read 2026-11-22"
     objectives_note: "Only the objective titles are stored here. CompTIA forbids reproducing the document, so the bulleted examples under each objective are not copied; writers read them in the PDF."

@@ -14,4 +14,4 @@ sources:
     checked: 2026-11-23
     expect: ["cysa+"]
 ---
-One lesson per V4 objective, built on NIST, MITRE ATT&CK, FIRST and CISA material. Every lesson opens with a SOC scenario. The practice exam has up to 85 questions in 165 minutes and reports a score on the CompTIA 100 to 900 scale.
+The 28 lessons cover the V4 objectives and draw on NIST, MITRE ATT&CK, FIRST and CISA material. Every lesson opens with a SOC scenario. The practice exam has up to 85 questions in 165 minutes and reports a score on the CompTIA 100 to 900 scale.

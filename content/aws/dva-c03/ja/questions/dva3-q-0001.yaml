@@ -1,0 +1,16 @@
+id: dva3-q-0001
+exam: dva-c03
+lang: ja
+scenario: "非公開サブネットで動く請求アプリケーションが Amazon Bedrock モデルを呼び出します。モデルの通信をインターネットゲートウェイや NAT デバイスに通さない要件です。ワークロードには承認済みモデルに必要な IAM 権限がすでにあります。"
+question: "要求されたプライベートネットワーク経路を実現する変更はどれですか。"
+options:
+  - { id: a, text: "AWS PrivateLink を使い、必要な Bedrock API のインターフェイス VPC エンドポイントを作成する" }
+  - { id: b, text: "アプリケーションロールに AmazonBedrockFullAccess 管理ポリシーを付与する" }
+  - { id: c, text: "同じリージョンの S3 バケットへのモデル呼び出しログを有効にする" }
+  - { id: d, text: "モデル名を Bedrock Guardrails の拒否トピックポリシーに追加する" }
+explanation:
+  correct: "Bedrock インターフェイスエンドポイントは AWS PrivateLink を使い、インターネットゲートウェイや NAT なしで VPC から対応 API へのプライベート接続を提供します。IAM 権限も必要です。"
+  wrong:
+    b: "広い管理ポリシーは権限範囲を変えますが、ネットワーク経路は変えません。"
+    c: "呼び出しログは保存先を制御しますが、プライベート経路を作りません。"
+    d: "拒否トピックポリシーは内容を評価し、接続経路を変えません。"

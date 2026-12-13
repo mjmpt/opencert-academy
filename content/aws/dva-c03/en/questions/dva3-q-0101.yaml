@@ -1,0 +1,31 @@
+id: dva3-q-0101
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A team uses an AI coding assistant to draft an AWS Lambda handler from a short specification. The assistant suggests a dependency and IAM action that the specification did not request.'
+question: 'What should the developer do before merging the change?'
+options:
+  - { id: a, text: 'Merge the change because the assistant generated code from the specification' }
+  - { id: b, text: 'Review the code and permissions, then run project tests and security checks' }
+  - { id: c, text: 'Give the function administrator permissions so the code works' }
+  - { id: d, text: 'Remove the specification and rely on generated tests' }
+answer: [b]
+explanation:
+  correct: 'Generated code is a proposal. Review logic and least-privilege permissions, then run the same tests and security checks as other code. The other options skip review or expand access without justification.'
+  wrong:
+    a: "A tool suggestion is not an approval. Review still applies."
+    c: "Broad administrator permissions violate least privilege and do not validate the code."
+    d: "Generated tests can inherit the same gaps as the prompt and do not replace the required specification."
+sources:
+  - url: https://aws.amazon.com/documentation-overview/kiro/
+    title: "Kiro documentation overview"
+    checked: 2026-12-13
+    expect: ["Spec-driven coding", "generating code, tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

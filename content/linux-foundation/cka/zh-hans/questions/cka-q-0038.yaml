@@ -1,0 +1,22 @@
+---
+id: cka-q-0038
+exam: cka
+lang: zh-hans
+scenario: 依赖服务不可用时，某 Pod 应停止接收 Service 流量，但继续运行。
+question: 哪种 probe 最合适？
+options:
+- id: a
+  text: 不使用 probe，因为 Pod 存在就会接收流量
+- id: b
+  text: 会重启 container 的 liveness probe
+- id: c
+  text: 延迟 初始化 检查的 startup probe
+- id: d
+  text: 不健康时将 Pod 从 endpoint 移除的 readiness probe
+explanation:
+  correct: readiness 检查失败会将 Service endpoint 移除，同时保持 container 运行并等待恢复。
+  wrong:
+    a: endpoint 状态由 readiness 决定，不是仅由 Pod 是否存在决定。
+    b: liveness 会重启 container，不符合保持运行的要求。
+    c: startup 用于 初始化 期间延迟其他 probe。
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0060
+exam: cysa
+lang: es
+scenario: Varios bancos quieren intercambiar indicadores de una campaña de fraude de forma rápida y segura.
+question: ¿Qué ayudaría más?
+options:
+- id: a
+  text: Una comunidad de intercambio de información (ISAC) con reglas acordadas
+- id: b
+  text: Publicar en redes sociales públicas
+- id: c
+  text: Mantener en secreto todos los indicadores
+- id: d
+  text: Enviar hojas de cálculo por correo personal
+explanation:
+  correct: Las comunidades de intercambio aceleran la defensa mediante un intercambio estructurado y confiable.
+  wrong:
+    b: Expone detalles.
+    c: Impide la defensa colectiva.
+    d: No está controlado.

@@ -1,0 +1,20 @@
+id: cysa-q-0042
+exam: cysa
+lang: pt-br
+scenario: Um patch crítico de um servidor ERP está atrasado porque o contrato com o fabricante do ERP exige que ele certifique qualquer alteração no sistema operacional, processo que leva 60 dias.
+question: Como isso deve ser descrito no relatório de vulnerabilidades?
+options:
+- id: a
+  text: Como falso positivo
+- id: b
+  text: Como item encerrado
+- id: c
+  text: Como impedimento à correção causado por um contrato com o fabricante, com proposta de controle compensatório
+- id: d
+  text: Como transferência do risco para o fabricante
+explanation:
+  correct: Acordos como SLAs e memorandos de entendimento podem atrasar correções. Os relatórios devem identificar o impedimento, propor controles compensatórios e encaminhar o tema ao responsável pela decisão.
+  wrong:
+    a: A vulnerabilidade é real.
+    b: Nada foi corrigido.
+    d: O contrato atrasa a correção, mas não transfere o impacto.

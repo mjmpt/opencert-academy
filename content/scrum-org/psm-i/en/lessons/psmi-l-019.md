@@ -14,9 +14,9 @@ sources:
   title: The Scrum Guide, Product Backlog and Product Owner
   checked: '2026-12-13'
   expect:
-  - The Product Backlog evolves as the team learns and makes priorities visible
+  - an emergent, ordered list
   - The single source of work
-  - The Product Owner owns effective Product Backlog management
+  - accountable for effective Product Backlog management
 - url: https://www.scrum.org/professional-scrum-competencies
   title: Professional Scrum Competencies, Managing Products with Agility
   checked: '2026-12-13'

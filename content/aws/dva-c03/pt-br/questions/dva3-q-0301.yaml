@@ -1,0 +1,16 @@
+id: dva3-q-0301
+exam: dva-c03
+lang: pt-br
+scenario: "Um pipeline testa uma imagem do ECR marcada como `release`. Um novo envio pode sobrescrever essa tag, mas a produção precisa executar a mesma imagem que passou pelo teste."
+question: "O que a equipe deve fazer?"
+options:
+  - { id: a, text: "Ativar a imutabilidade de tags no repositório do ECR e promover o digest da imagem testada." }
+  - { id: b, text: "Continuar sobrescrevendo a tag `release` a cada compilação." }
+  - { id: c, text: "Compilar novamente a imagem a partir do código-fonte no host de produção." }
+  - { id: d, text: "Usar a tag `latest` como identificador de produção." }
+explanation:
+  correct: "A imutabilidade de tags do ECR impede que uma tag existente seja sobrescrita. Promover o digest identifica a imagem exata que foi testada."
+  wrong:
+    b: "Uma tag mutável pode apontar para outra imagem depois do teste."
+    c: "Uma nova compilação pode gerar um artefato diferente do que foi testado."
+    d: "A tag móvel `latest` não identifica um lançamento fixo."

@@ -1,0 +1,35 @@
+id: dva3-q-0306
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CloudFormation stack update failed during a release. The pipeline shows the deployment action failed but does not identify which resource failed first."
+question: "What should the developer inspect first?"
+options:
+  - { id: a, text: "Stack events and the status reason for the earliest failure event." }
+  - { id: b, text: "The API Gateway usage plan." }
+  - { id: c, text: "The Lambda function alias weight only." }
+  - { id: d, text: "The source repository branch protection rule." }
+answer: [a]
+explanation:
+  correct: "CloudFormation stack events show resource statuses and the reason for a failure. The first failing resource often points to the underlying issue."
+  wrong:
+    b: "A usage plan controls API keys, throttling, and quotas."
+    c: "An alias weight is relevant to traffic shifting, not every stack failure."
+    d: "Branch protection does not explain a resource error during stack deployment."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html
+    title: "Content Domain 4: Troubleshooting and Optimization (DVA-C03)"
+    checked: 2026-12-13
+    expect: ["Troubleshoot deployment failures by using output logs"]
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html
+    title: "Troubleshooting CloudFormation"
+    checked: 2026-12-13
+    expect: ["stack events", "failure event"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

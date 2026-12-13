@@ -1,0 +1,18 @@
+---
+id: cka-q-0057
+exam: cka
+lang: ja
+scenario: "StatefulSetのdatabase peer用にheadless Serviceを定義します。"
+question: "そのDNS nameは何を返しますか。"
+options:
+  - { id: a, text: "安定したClusterIP virtual addressを1つ" }
+  - { id: b, text: "各endpoint PodのA recordと、Podごとのhostname" }
+  - { id: c, text: "leader Podのaddressだけ" }
+  - { id: d, text: "仕様上NXDOMAIN" }
+explanation:
+  correct: "headless ServiceはClusterIPを割り当てず、すべてのendpoint addressと安定したPodごとのnameを公開します。"
+  wrong:
+    a: "virtual IPの割り当てはheadless modeで無効になります。"
+    c: "readyなpeerのrecordが公開され、leader選出はアプリケーションの責任です。"
+    d: "headless recordはdiscovery用に存在します。NXDOMAINとは逆です。"
+---

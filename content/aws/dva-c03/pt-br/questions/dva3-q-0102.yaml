@@ -1,0 +1,16 @@
+id: dva3-q-0102
+exam: dva-c03
+lang: pt-br
+scenario: "Um serviço de suporte precisa retornar o resumo do chamado na mesma resposta interativa. A equipe pode alternar entre modelos compatíveis e quer uma única interface de mensagens."
+question: 'Qual integração o desenvolvedor deve usar?'
+options:
+  - { id: a, text: 'Usar InvokeModel e criar adaptadores de solicitação e resposta para cada modelo' }
+  - { id: b, text: 'Usar a API Converse, que oferece uma interface comum de mensagens para os modelos compatíveis' }
+  - { id: c, text: 'Usar inferência assíncrona para cada solicitação de suporte' }
+  - { id: d, text: 'Executar o modelo dentro de um agente do Amazon Bedrock AgentCore Runtime' }
+explanation:
+  correct: "A API Converse oferece uma interface consistente de mensagens entre os modelos compatíveis. InvokeModel continua disponível com payloads específicos por modelo. A inferência assíncrona altera quando o resultado é entregue, portanto não atende ao requisito de resposta na mesma chamada nem padroniza os formatos de solicitação."
+  wrong:
+    a: "InvokeModel pode ser usado, mas os payloads de solicitação e resposta podem variar por modelo, então a equipe teria de manter adaptadores."
+    c: "A inferência assíncrona altera o tempo de entrega da resposta e não normaliza os formatos de solicitação específicos dos modelos. Ela não atende a este fluxo de resposta na mesma chamada."
+    d: "O AgentCore Runtime dá suporte a aplicações de agentes. Ele não é a API comum de mensagens para inferência direta de modelos."

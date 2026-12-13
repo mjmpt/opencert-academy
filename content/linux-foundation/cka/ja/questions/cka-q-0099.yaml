@@ -1,0 +1,18 @@
+---
+id: cka-q-0099
+exam: cka
+lang: ja
+scenario: "Pod一覧ではReadyですが、EndpointSliceが空です。"
+question: "この状態を最もよく起こす不一致はどれですか。"
+options:
+  - { id: a, text: "etcd memberの遅延" }
+  - { id: b, text: "NodePort rangeの枯渇" }
+  - { id: c, text: "Service selectorとPod label、またはport nameが一致しない" }
+  - { id: d, text: "CoreDNS cache TTLが長すぎる" }
+explanation:
+  correct: "Ready Podがあってもsliceが空なら、discoveryのselectorまたはnamed portが一致せずaddressが公開されていません。"
+  wrong:
+    a: "etcd遅延ならcontrol操作全般に明確な影響が出ます。"
+    b: "port rangeは公開用portの割り当てで、endpoint membershipではありません。"
+    d: "cache TTLはrecord作成後の応答に影響します。"
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0079
+exam: cysa
+lang: es
+scenario: Un vector CVSS incluye AV:N/AC:L/PR:N/UI:N.
+question: ¿Qué indica al analista?
+options:
+- id: a
+  text: Se requiere acceso físico
+- id: b
+  text: El atacante necesita derechos de administrador
+- id: c
+  text: El usuario debe hacer clic en un enlace
+- id: d
+  text: Puede explotarse de forma remota por la red, con baja complejidad, sin privilegios ni interacción del usuario
+explanation:
+  correct: Estas métricas base indican una vulnerabilidad remota fácil de explotar.
+  wrong:
+    a: AV:N significa red.
+    b: PR:N significa que no se requieren privilegios.
+    c: UI:N significa que no se requiere interacción.

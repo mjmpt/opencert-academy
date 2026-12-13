@@ -1,0 +1,16 @@
+id: gail-q-0004
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma empresa de logística precisa extrair campos JSON estruturados de 10.000 faturas PDF por hora, com baixa latência e o menor custo possível por solicitação."
+question: "Qual faixa de modelo do Google no Gemini Enterprise Agent Platform é mais adequada a essa carga de alto volume?"
+options:
+  - { id: a, text: "Gemini 3.1 Flash-Lite, o modelo mais econômico do Google para tráfego de baixa latência" }
+  - { id: b, text: "Gemini 4 Argon, modelo avançado para raciocínio profundo em várias etapas nas áreas jurídica e científica" }
+  - { id: c, text: "Lyria 3, modelo generativo para criar faixas musicais completas" }
+  - { id: d, text: "Veo 3.1, modelo de geração de vídeo gerenciado pelo Media Studio" }
+explanation:
+  correct: "Gemini 3.1 Flash-Lite foi criado para cargas de alto volume e sensíveis à latência, com entrada multimodal na faixa de menor custo."
+  wrong:
+    b: "Modelos avançados de raciocínio acrescentam custo e latência desnecessários à extração em alto volume."
+    c: "Lyria gera música e trechos de áudio, não extrai texto estruturado de faturas PDF."
+    d: "Veo cria e edita vídeos; não processa extração de faturas em alto volume."

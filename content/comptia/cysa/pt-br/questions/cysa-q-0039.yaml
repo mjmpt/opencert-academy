@@ -1,0 +1,20 @@
+id: cysa-q-0039
+exam: cysa
+lang: pt-br
+scenario: Uma imagem de disco é transferida do responsável pela resposta para o analista forense e depois para o advogado externo.
+question: Qual documento registra cada transferência, horário e pessoa?
+options:
+- id: a
+  text: Acordo de nível de serviço
+- id: b
+  text: Memorando de entendimento
+- id: c
+  text: Formulário de cadeia de custódia
+- id: d
+  text: Registro de riscos
+explanation:
+  correct: A cadeia de custódia documenta quem teve a evidência, quando e o que foi feito com ela, permitindo demonstrar sua integridade em juízo.
+  wrong:
+    a: Esse documento define metas de serviço.
+    b: Esse documento registra um acordo entre as partes.
+    d: Esse documento acompanha os riscos.

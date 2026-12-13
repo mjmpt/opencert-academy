@@ -10,12 +10,20 @@ origin: ai-draft
 sources:
   - url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
     title: "Resource Management for Pods and Containers (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-13
     expect: ["Requests and limits", "cpu limits are enforced by CPU throttling"]
   - url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
     title: "Resource Quotas (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-13
     expect: ["Resource quotas are a tool for administrators", "aggregate resource consumption per namespace"]
+  - url: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+    title: "Node-pressure Eviction (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["usage relative to requests"]
+  - url: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
+    title: "Pod Quality of Service Classes (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["Guaranteed", "Burstable", "BestEffort"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -30,7 +38,7 @@ One noisy team consumes every node CPU and starves neighbours. The scheduler hap
 
 ### Requests schedule, limits constrain
 
-CPU and memory requests are scheduling reservations: kubelet and scheduler place pods where allocatable capacity covers requests. Limits are ceilings enforced by the runtime: CPU limits throttle, memory limits kill out-of-memory containers exceeding them. Requests should reflect normal usage; limits should reflect tolerable maximums. Undersized requests cause contention that limits cannot fix. The scenario audits workloads whose requests sum far below real usage, causing node overcommit and throttling storms. Honest numbers come from metrics history, not template copy-paste. Measurement starts with the metrics pipeline. When metrics-server is installed, kubectl top pod and kubectl top node show current usage per workload, and kubectl describe pod repeats the requests and limits the runtime actually received. Set the request near the level the container holds during normal load, with modest headroom for bursts, and set the limit at the level where throttling or a kill is preferable to letting the workload consume the node. CPU is expressed in cores or millicores, so 500m means half a core and 100m means one tenth of a core. Memory uses binary suffixes such as Mi and Gi, and case matters because m alone means millibytes. The scheduler compares the sum of pod requests on a node against node allocatable capacity, which already subtracts system reservations from raw capacity. When that sum exceeds allocatable, new pods stay Pending with FailedScheduling events even though the node looks idle. A container may use more than its request when spare capacity exists, a behaviour called bursting, but the scheduler never promises that spare capacity. Undersized requests therefore do not save resources. They only move the shortage from admission time to runtime contention, where the symptoms arrive as throttling, latency, and kills instead of a clean scheduling refusal.
+CPU and memory requests are scheduling reservations: the scheduler places pods where allocatable capacity covers requests. Limits are ceilings enforced by the runtime: CPU limits throttle, memory limits can lead to reactive OOM kills. Requests should reflect normal usage; limits should reflect tolerable maximums. Undersized requests cause contention that limits cannot fix. The scenario audits workloads whose requests sum far below real usage, causing node overcommit and throttling storms. Honest numbers come from metrics history, not template copy-paste. Measurement starts with the metrics pipeline. When metrics-server is installed, kubectl top pod and kubectl top node show current usage per workload, and kubectl describe pod repeats the requests and limits the runtime actually received. Set the request near the level the container holds during normal load, with modest headroom for bursts, and set the limit at the level where throttling or a kill is preferable to letting the workload consume the node. CPU is expressed in cores or millicores, so 500m means half a core and 100m means one tenth of a core. Memory uses binary suffixes such as Mi and Gi, and case matters because m alone means millibytes. The scheduler compares the sum of pod requests on a node against node allocatable capacity, which already subtracts system reservations from raw capacity. When that sum exceeds allocatable, new pods stay Pending with FailedScheduling events even though the node looks idle. A container may use more than its request when spare capacity exists, a behaviour called bursting, but the scheduler never promises that spare capacity. Undersized requests therefore do not save resources. They only move the shortage from admission time to runtime contention, where the symptoms arrive as throttling, latency, and kills instead of a clean scheduling refusal.
 
 Requests reserve placement. Limits enforce ceilings. Both need measured values.
 
@@ -48,9 +56,13 @@ Quotas bound namespaces. LimitRanges shape individual pods. Use both.
 
 ### Quality of service derives from requests and limits
 
-Pods classifying by requests versus limits receive Guaranteed, Burstable, or BestEffort quality classes affecting eviction priority under node pressure. Guaranteed pods request equals limit for CPU and memory. BestEffort pods lack requests and limits and evict first. Scheduling and eviction behaviour in troubleshooting scenarios traces back to these fields. The administrator sets production critical pods Guaranteed so memory pressure evicts best effort neighbours first. QoS literacy turns mysterious evictions into explained policy outcomes. The class is computed from every container in the pod, including init containers. Guaranteed requires every container to set both cpu and memory limits equal to their requests. Burstable covers pods that set at least one request or limit without meeting the Guaranteed rule, and BestEffort covers pods with no requests and no limits at all. Under node memory pressure the kubelet ranks pods by QoS class first and by how far usage exceeds requests second, then evicts from the lowest rank upward. CPU pressure works differently because the kernel throttles CPU instead of killing, so eviction storms are memory stories. Distinguish an OOMKill from an eviction in ticket notes. An OOMKill terminates one container that crossed its memory limit, and the pod restarts that container in place. An eviction removes the whole pod from the node, and the controller recreates it elsewhere if it can. Describe output tells the two apart through the reason fields. Setting critical services to Guaranteed only helps when requests and limits are honest, because a Guaranteed pod with a tiny request still loses scheduler placement to neighbours with larger reservations.
+Pods receive Guaranteed, Burstable or BestEffort QoS classes. For the container-level configuration in this example, Guaranteed requires every container to have matching requests and limits for both CPU and memory. BestEffort means no container has CPU or memory requests or limits. Other pods are Burstable.
 
-QoS class decides eviction order. Critical pods earn Guaranteed deliberately.
+Under memory pressure, kubelet first considers pods using more than their requests. Within each group it considers lower priority first, then usage relative to requests. QoS can help estimate the outcome. The kubelet does not sort pods by QoS class. Compare memory use and requests for each candidate before you explain a particular eviction.
+
+Distinguish a container termination from a pod eviction. A container that exceeds its memory limit may be killed by the kernel. Whether it restarts depends on its restart policy. A kubelet eviction ends the pod. A controller may create a replacement if the workload still needs one. Check container termination reasons and pod status separately.
+
+QoS class helps explain eviction risk. Check request overage and Priority before predicting a victim.
 
 Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the noisy neighbour saturation, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the noisy neighbour saturation as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
 
@@ -63,6 +75,8 @@ Bound a namespace with requests, limits, LimitRange, and ResourceQuota.
 3. Apply a LimitRange with production defaults and bounds.
 4. Apply a ResourceQuota capping namespace CPU, memory, and pod count.
 5. Verify admission defaults on new pods and quota rejections on excess.
+
+The first document is a container fragment. Place it inside a container specification. Apply only the second document as a standalone LimitRange.
 
 ```yaml
 resources:
@@ -94,7 +108,7 @@ Container resources separate reservation from ceiling in milliCPU and MiB units 
 - **Copy-paste resource guesses.** Overcommit and kills follow. Measure usage first.
 - **Limits without requests.** Scheduling ignores reality. Set both deliberately.
 - **Tiny requests to fit nodes.** Scheduler packs lies. Honest requests place truthfully.
-- **Ignoring QoS eviction order.** BestEffort neighbours die first under pressure. Classify critical pods.
+- **Treating QoS as a fixed eviction order.** QoS class alone does not determine every victim. Review requests and Priority too.
 - **Quota without LimitRange.** Pods still start unbounded within cap. Pair mechanisms.
 
 ## Exam focus
@@ -107,8 +121,8 @@ Container resources separate reservation from ceiling in milliCPU and MiB units 
 ## Summary
 
 - The noisy neighbour saturation comes first: read current cluster state before changing anything.
-- **Requests schedule, limits constrain**: CPU and memory requests are scheduling reservations: kubelet and scheduler place pods where allocatable capacity covers requests.
+- **Requests schedule, limits constrain**: CPU and memory requests are scheduling reservations: the scheduler places pods where allocatable capacity covers requests.
 - **LimitRange defaults missing values**: A LimitRange in a namespace supplies default requests and limits, and min or max bounds enforced at admission.
 - **ResourceQuota caps namespace consumption**: ResourceQuota limits aggregate namespace resources: total CPU requests, memory, pod counts, PVC counts, and object counts.
-- **Quality of service derives from requests and limits**: Pods classifying by requests versus limits receive Guaranteed, Burstable, or BestEffort quality classes affecting eviction priority under node pressure.
+- **Quality of service derives from requests and limits**: Pods receive Guaranteed, Burstable, or BestEffort QoS classes from their requests and limits. Under memory pressure, kubelet eviction ranking considers whether usage exceeds requests, pod priority, and usage relative to requests. QoS class is a useful guide to that ranking, not the complete ranking rule.
 - Prove controller-visible state with describe output and ready counts, not apply success alone.

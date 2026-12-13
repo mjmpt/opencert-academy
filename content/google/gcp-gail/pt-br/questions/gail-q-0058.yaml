@@ -1,0 +1,16 @@
+id: gail-q-0058
+exam: gcp-gail
+lang: pt-br
+scenario: "Um único prompt que extrai problemas de transcrições de clientes, classifica-os em categorias JSON e redige itens de ação está omitindo categorias."
+question: "Como a equipe deve redesenhar esse fluxo dependente de várias etapas?"
+options:
+  - { id: a, text: "Combinar todas as regras em um parágrafo mais longo, sem delimitadores" }
+  - { id: b, text: "Substituir todas as instruções por vinte exemplos sem rótulos" }
+  - { id: c, text: "Dividir o fluxo em prompts encadeados e sequenciais, em que cada etapa alimenta o prompt seguinte" }
+  - { id: d, text: "Definir candidateCount como 4 e escolher uma resposta aleatoriamente" }
+explanation:
+  correct: "Encadear prompts divide um fluxo dependente de várias etapas em prompts sequenciais menores. Cada etapa se concentra em uma tarefa e passa uma saída limpa à próxima."
+  wrong:
+    a: "Prompts longos e sem estrutura sobrecarregam o modelo e aumentam a chance de etapas omitidas."
+    b: "Muitos exemplos sem instruções explícitas causam sobreajuste e deixam etapas do fluxo de fora."
+    d: "Gerar vários candidatos para o mesmo prompt sobrecarregado não corrige erros de tarefas sequenciais."

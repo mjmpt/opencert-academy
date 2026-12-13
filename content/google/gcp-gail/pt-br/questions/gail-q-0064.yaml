@@ -1,0 +1,16 @@
+id: gail-q-0064
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma equipe muda um gerador de FAQs para um modelo Gemini com Thinking e define maxOutputTokens como 250. As respostas começam a vir vazias com finishReason igual a MAX_TOKENS."
+question: "Por que as respostas estão vazias e como a equipe deve corrigir o problema?"
+options:
+  - { id: a, text: "Tokens de pensamento nunca contam em maxOutputTokens, então reduza topP" }
+  - { id: b, text: "maxOutputTokens inclui pensamento interno e saída visível. Reduza o orçamento de pensamento ou aumente maxOutputTokens" }
+  - { id: c, text: "MAX_TOKENS indica bloqueio por filtro de segurança. Altere responseMimeType para application/json" }
+  - { id: d, text: "Stop sequences truncou a resposta antes da primeira palavra. Defina temperatura como 2.0" }
+explanation:
+  correct: "Em modelos com Thinking, maxOutputTokens cobre tokens de pensamento interno e tokens visíveis da resposta. Esgotar o orçamento aciona MAX_TOKENS. Reduzir o nível de pensamento ou aumentar o limite de tokens restaura a saída visível."
+  wrong:
+    a: "Em modelos com Thinking, tokens de pensamento contam em maxOutputTokens, e topP não aumenta o orçamento de tokens."
+    c: "Bloqueios de segurança informam SAFETY. responseMimeType define o formato da saída, não amplia o espaço de tokens."
+    d: "O motivo MAX_TOKENS indica que o limite de tokens foi atingido, não uma sequência de parada ou temperatura baixa."

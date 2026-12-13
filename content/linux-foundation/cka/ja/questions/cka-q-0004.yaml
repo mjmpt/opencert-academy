@@ -1,0 +1,18 @@
+---
+id: cka-q-0004
+exam: cka
+lang: ja
+scenario: "元のtokenが期限切れになったため、worker用の新しいjoin tokenが必要です。"
+question: "新しいtokenを作成するkubeadmコマンドを入力してください: ____"
+options:
+  - { id: a, text: "kubeadm init token" }
+  - { id: b, text: "kubectl create token worker-join" }
+  - { id: c, text: "kubeadm token create" }
+  - { id: d, text: "kubeadm join token new" }
+explanation:
+  correct: "kubeadm token createは有効期限付きの新しいtokenを表示します。--print-join-commandを加えると、参加に使うjoin commandも表示します。"
+  wrong:
+    a: "kubeadm init tokenはtokenを作成するコマンド形式ではありません。"
+    b: "kubectl create tokenはAPI認証用service account tokenを作成し、kubeadm join用tokenではありません。"
+    d: "kubeadm joinはtokenを作成するのではなく、使用します。"
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0031
+exam: cysa
+lang: pt-br
+scenario: Após a implantação mensal de patches, alguns servidores ainda mostram as mesmas vulnerabilidades na varredura seguinte. Ninguém verificou se os patches foram instalados.
+question: Qual etapa faltou no processo de aplicação de patches?
+options:
+- id: a
+  text: Verificação após a implantação
+- id: b
+  text: Descoberta de ativos
+- id: c
+  text: Transferência de risco
+- id: d
+  text: Busca proativa por ameaças
+explanation:
+  correct: O gerenciamento de patches inclui verificar se foram aplicados e se a vulnerabilidade foi eliminada, muitas vezes por uma nova varredura. O NIST SP 800-40 Rev. 4 trata a aplicação de patches como um processo completo de manutenção.
+  wrong:
+    b: Os servidores já eram conhecidos.
+    c: Não tem relação com o sucesso da aplicação dos patches.
+    d: A busca procura invasores, não verifica os resultados dos patches.

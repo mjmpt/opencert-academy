@@ -1,0 +1,18 @@
+---
+id: cka-q-0033
+exam: cka
+lang: zh-hans
+scenario: "ConfigMap 更新后，从中注入的 environment variable 仍显示旧值。"
+question: "此处 mounted file 与 environment variable 行为不同的原因是什么？"
+options:
+  - { id: a, text: "environment variable 在 container 启动时固定，而 volume file 会原位更新" }
+  - { id: b, text: "environment variable 每五分钟刷新一次" }
+  - { id: c, text: "kubelet 会在每个 node 上永久缓存 env 值" }
+  - { id: d, text: "ConfigMap 首次使用后就不能再提供 environment variable" }
+explanation:
+  correct: "environment 投影发生在创建 container 时。volume mount 会实时反映之后的 ConfigMap 更新。"
+  wrong:
+    b: "没有定时器会刷新运行中 container 的 environment。"
+    c: "如果存在这种缓存，新建 container 也无法取得最新值。"
+    d: "之后的 ConfigMap 更改仍可由新 container 和 mounted file 使用。"
+---

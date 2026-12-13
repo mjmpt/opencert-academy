@@ -1,0 +1,20 @@
+id: cysa-q-0088
+exam: cysa
+lang: pt-br
+scenario: A equipe atualiza listas de contato, testa backups e realiza um exercício de mesa.
+question: Qual fase da resposta a incidentes é essa?
+options:
+- id: a
+  text: Preparação
+- id: b
+  text: Contenção
+- id: c
+  text: Erradicação
+- id: d
+  text: Recuperação
+explanation:
+  correct: A preparação cria prontidão antes dos incidentes.
+  wrong:
+    b: Ocorre durante um incidente.
+    c: Remove a causa.
+    d: Restaura as operações.

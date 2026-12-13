@@ -1,0 +1,20 @@
+id: cysa-q-0070
+exam: cysa
+lang: pt-br
+scenario: Cargas de trabalho na nuvem surgem e desaparecem em poucas horas. Varreduras semanais da rede não encontram muitas delas.
+question: O que melhora a cobertura?
+options:
+- id: a
+  text: Varreduras mensais
+- id: b
+  text: Varredura baseada em agentes ou avaliação nativa da nuvem vinculada ao inventário de ativos
+- id: c
+  text: Examinar somente a rede local
+- id: d
+  text: Revisar manualmente algumas instâncias
+explanation:
+  correct: Agentes e integrações com a nuvem avaliam ativos de curta duração assim que aparecem.
+  wrong:
+    a: Piora a situação.
+    c: Não cobre a nuvem.
+    d: Não escala.

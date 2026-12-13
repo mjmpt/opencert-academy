@@ -1,0 +1,18 @@
+---
+id: cka-q-0063
+exam: cka
+lang: ja
+scenario: "shop.example.comのTLS終端をIngressで設定します。"
+question: "参照されるTLS Secretはどこに置く必要がありますか。"
+options:
+  - { id: a, text: "常にGateway namespace" }
+  - { id: b, text: "controllerの隣にあるkube-system" }
+  - { id: c, text: "Ingress objectと同じnamespace" }
+  - { id: d, text: "Ingressはcertificateを内包するため不要" }
+explanation:
+  correct: "IngressのTLS blockは、Ingressと同じnamespaceにあるkubernetes.io/tls Secretを名前で参照します。"
+  wrong:
+    a: "Gateway namespaceの参照はGateway APIに関係し、Ingress TLSには適用されません。"
+    b: "controllerの配置namespaceはIngress Secret参照の場所ではありません。"
+    d: "certificateはIngress YAMLに埋め込まず、Secret objectとして指定します。"
+---

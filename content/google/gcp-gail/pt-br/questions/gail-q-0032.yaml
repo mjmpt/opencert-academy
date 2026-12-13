@@ -1,0 +1,15 @@
+id: gail-q-0032
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma empresa financeira habilita modelos externos e agentes do Google Cloud Marketplace no Gemini Enterprise. Ela quer evitar excedentes inesperados e instalações de ferramentas não aprovadas."
+question: "Selecione as DUAS regras corretas de governança para modelos de parceiros e agentes do Marketplace no Gemini Enterprise."
+options:
+  - { id: a, text: "Créditos mensais incluídos nas edições Standard e Plus cobrem todo o uso de modelos externos" }
+  - { id: b, text: "Qualquer App user pode implantar imediatamente agentes externos do Marketplace sem aprovação administrativa" }
+  - { id: c, text: "O uso de modelos de parceiros nas ferramentas de desenvolvimento com IA é cobrado como pay-as-you-go e limitado pelo monthly spend limit do projeto" }
+  - { id: d, text: "Usuários que consultam agentes do Marketplace na Agent Gallery solicitam acesso para revisão administrativa antes de disponibilizá-los à organização" }
+explanation:
+  correct: "Os créditos da licença cobrem apenas modelos Gemini próprios. O uso de modelos parceiros é cobrado como pay-as-you-go até o limite mensal do projeto, e agentes do Marketplace exigem aprovação administrativa por Request access."
+  wrong:
+    a: "Créditos mensais incluídos se aplicam somente aos modelos Gemini próprios, não aos modelos externos."
+    b: "Usuários precisam selecionar Request access para um administrador revisar e aprovar agentes do Marketplace."

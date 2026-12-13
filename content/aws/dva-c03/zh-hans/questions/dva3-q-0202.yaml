@@ -1,0 +1,16 @@
+id: dva3-q-0202
+exam: dva-c03
+lang: zh-hans
+scenario: "团队在 AWS 集成服务上终止应用程序 TLS，并希望 AWS 管理公有证书续订。端点是 CloudFront 分配。"
+question: "哪种证书选择符合要求？"
+options:
+  - { id: a, text: "在每台客户端设备中创建私有证书颁发机构" }
+  - { id: b, text: "在美国东部（弗吉尼亚北部）为 CloudFront 申请 ACM 签发的公有证书" }
+  - { id: c, text: "将自签名证书存储在 S3 存储桶中" }
+  - { id: d, text: "仅在应用程序所在区域申请 ACM 公有证书" }
+explanation:
+  correct: "ACM 会自动续订符合条件且由 ACM 签发、用于集成服务的公有证书。CloudFront 要求证书位于美国东部（弗吉尼亚北部），即使分配服务于其他位置。ACM 不会自动续订导入的证书。"
+  wrong:
+    a: "私有 CA 颁发的是私有证书，不是公开受信任的端点证书。"
+    c: "S3 副本不会将证书关联到端点，也不会续订证书。"
+    d: "CloudFront 对证书区域有特定要求。"

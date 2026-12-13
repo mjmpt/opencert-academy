@@ -1,0 +1,20 @@
+id: cysa-q-0073
+exam: cysa
+lang: es
+scenario: Un escaneo de aplicación web informa que la entrada del usuario en un cuadro de búsqueda aparece en la página sin codificación.
+question: ¿Qué vulnerabilidad es más probable?
+options:
+- id: a
+  text: Cross-site scripting
+- id: b
+  text: Referencia directa insegura a objetos
+- id: c
+  text: Falsificación de solicitudes del lado del servidor
+- id: d
+  text: Desbordamiento de búfer
+explanation:
+  correct: La entrada reflejada sin codificar apunta a XSS.
+  wrong:
+    b: Se refiere al acceso a objetos.
+    c: El servidor realiza solicitudes.
+    d: Corrupción de memoria.

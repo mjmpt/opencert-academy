@@ -7,7 +7,7 @@ exams:
     target_for_content: true
     version_notes: "ISC2 states that from 2027-04-15 the CISSP exam will be based on a new exam outline. Content is built for the outline effective 2024-04-15. Re-check before 2027-04-15."
     exam_languages: [en, zh, de, ja, es]
-    language_notes: "Languages listed on the outline page: Chinese, English, German, Japanese, Spanish."
+    language_notes: "Chinese, English, German, Japanese and Spanish. ISC2 offers Chinese-language CISSP appointments only in March, June, September and December."
     exam_format: "Computerized Adaptive Testing (CAT)"
     question_count: "100 to 150 items"
     question_types: not stated
@@ -17,7 +17,7 @@ exams:
     practice: { questions: 125, minutes: 180, scale_min: 0, scale_max: 1000, pass: 700, note: "The real exam is adaptive with 100 to 150 items; the simulation uses a fixed 125." }
     price_usd: not stated
     retirement: "outline replaced on 2027-04-15"
-    checked: 2026-11-22
+    checked: 2026-12-13
     sources:
       - https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline
       - https://www.isc2.org/certifications/cissp

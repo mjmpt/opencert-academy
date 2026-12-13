@@ -1,0 +1,20 @@
+id: cysa-q-0100
+exam: cysa
+lang: es
+scenario: Después de un incidente de ransomware, el equipo pregunta cinco veces por qué para llegar desde los servidores cifrados hasta una VPN sin parches y sin responsable.
+question: ¿Qué técnica es?
+options:
+- id: a
+  text: Análisis de causa raíz mediante los cinco porqués
+- id: b
+  text: Búsqueda de amenazas
+- id: c
+  text: Fuzzing
+- id: d
+  text: Transferencia del riesgo
+explanation:
+  correct: El análisis de causa raíz busca las causas subyacentes.
+  wrong:
+    b: Busca amenazas.
+    c: Prueba entradas.
+    d: Seguro.

@@ -1,0 +1,16 @@
+id: gail-q-0005
+exam: gcp-gail
+lang: pt-br
+scenario: "Durante uma revisão de arquitetura, uma gerente de produto pergunta se uma aplicação voltada a clientes com compromisso rigoroso de disponibilidade pode depender de um modelo Gemini em Preview sem plano alternativo."
+question: "Qual regra de ciclo de vida se aplica a modelos em Preview e em disponibilidade geral (GA) no Gemini Enterprise Agent Platform?"
+options:
+  - { id: a, text: "Modelos Preview têm a mesma garantia de disponibilidade mínima de 12 meses dos modelos GA padrão" }
+  - { id: b, text: "Modelos GA padrão podem ser descontinuados com 24 horas de aviso, sem janela de migração" }
+  - { id: c, text: "Modelos GA de ciclo curto dão pelo menos 45 dias para migração após o anúncio da descontinuação. Essa garantia não se aplica a modelos em Preview" }
+  - { id: d, text: "Todos os modelos GA permanecem disponíveis indefinidamente e nunca precisam de atualização de versão" }
+explanation:
+  correct: "Modelos Gemini GA padrão ficam disponíveis por pelo menos 12 meses. Modelos GA de disponibilidade mais curta oferecem pelo menos 45 dias para migração; modelos Preview não têm garantias GA."
+  wrong:
+    a: "Modelos em Preview podem mudar ou sair de catálogo sem as garantias de estabilidade dos modelos GA."
+    b: "Modelos GA padrão permanecem disponíveis por pelo menos 12 meses após o lançamento."
+    d: "Modelos GA têm cronogramas definidos de descontinuação, como a faixa padrão de 12 meses, então equipes precisam planejar atualizações."

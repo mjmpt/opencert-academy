@@ -1,0 +1,20 @@
+id: cysa-q-0069
+exam: cysa
+lang: pt-br
+scenario: Dispositivos médicos de um hospital podem falhar se forem submetidos a varreduras ativas.
+question: Qual abordagem é adequada?
+options:
+- id: a
+  text: Varreduras agressivas de todas as portas durante o dia
+- id: b
+  text: Não fazer avaliação alguma
+- id: c
+  text: Descoberta passiva e varreduras aprovadas pelo fabricante, agendadas com cuidado
+- id: d
+  text: Testes de exploração em produção
+explanation:
+  correct: Sistemas sensíveis exigem avaliações passivas ou cuidadosamente controladas.
+  wrong:
+    a: Coloca o atendimento ao paciente em risco.
+    b: Deixa o risco desconhecido.
+    d: É perigoso.

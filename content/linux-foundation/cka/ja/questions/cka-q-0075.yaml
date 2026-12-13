@@ -1,0 +1,18 @@
+---
+id: cka-q-0075
+exam: cka
+lang: ja
+scenario: "claimを削除しても、database volumeの唯一のcopyを破棄してはいけません。"
+question: "dataを保護するreclaim policyはどれですか。"
+options:
+  - { id: a, text: "NFS用の旧方式で内容を消去するRecycle" }
+  - { id: b, text: "PVとdataを残し、Released状態で手動対応するRetain" }
+  - { id: c, text: "claimと一緒にcloud volumeを削除するDelete" }
+  - { id: d, text: "classのImmediate binding mode" }
+explanation:
+  correct: "Retainはclaim削除後もvolumeのdataを保持し、管理者が対応するためPVをReleasedにします。"
+  wrong:
+    a: "Recycleは共有内容を消去する動作で、旧式NFS用途向けです。"
+    c: "Deleteはこの要件で避けるべき破壊的なpolicyです。"
+    d: "binding時期は削除後のdata保持に影響しません。"
+---

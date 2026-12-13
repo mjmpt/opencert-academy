@@ -1,0 +1,20 @@
+id: cysa-q-0046
+exam: cysa
+lang: pt-br
+scenario: Um relatório de incidente para executivos precisa de uma primeira seção que possa ser lida em dois minutos.
+question: O que deve constar nessa seção?
+options:
+- id: a
+  text: O que aconteceu, o impacto no negócio, o status atual e as decisões necessárias, em linguagem simples
+- id: b
+  text: Capturas completas de pacotes e trechos de logs
+- id: c
+  text: Todos os comandos executados pelos responsáveis pela resposta
+- id: d
+  text: Uma lista de todas as técnicas MITRE ATT&CK com seus IDs
+explanation:
+  correct: O resumo executivo apresenta as informações de que a liderança precisa para decidir. Detalhes técnicos, evidências e cronologias aparecem nas seções seguintes.
+  wrong:
+    b: Esses itens ficam nos apêndices.
+    c: Detalhamento excessivo para executivos.
+    d: Detalhes técnicos pertencem às seções destinadas aos analistas.

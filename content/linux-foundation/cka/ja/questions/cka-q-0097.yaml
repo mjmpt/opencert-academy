@@ -1,0 +1,20 @@
+id: cka-q-0097
+exam: cka
+lang: ja
+scenario: nodeはcontainerのstdoutとstderrをローカルに記録しています。設定された保持上限に達すると古い出力が見えなくなります。
+question: ローカルcontainer logのrotationを調整するKubernetes機構はどれですか。
+options:
+- id: a
+  text: kubeletがcontainer runtimeと連携してcontainer logをrotationする
+- id: b
+  text: ConfigMap更新でlog fileが削除された
+- id: c
+  text: HPA scale downでnode logが破棄された
+- id: d
+  text: EndpointSliceの変更でstdout bufferが消去された
+explanation:
+  correct: 'kubeletはcontainer runtimeと連携してcontainer logをrotationします。しきい値はkubelet設定とruntime integrationに依存します。'
+  wrong:
+    b: 'application自身のfile rotationは可能ですが、stdoutとstderrのnode log fileは管理しません。'
+    c: 'eventとcontainer logのライフサイクルは別です。eventの期限切れはlogをrotationしません。'
+    d: 'backend retentionはexport済みrecordに適用され、node上のcontainer log fileは管理しません.'

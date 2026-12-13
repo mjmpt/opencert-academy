@@ -1,0 +1,20 @@
+id: cysa-q-0044
+exam: cysa
+lang: es
+scenario: Un periodista llama a un analista del SOC para preguntar sobre rumores de una filtración de datos de clientes.
+question: ¿Qué debería hacer el analista?
+options:
+- id: a
+  text: Confirmar los hechos que ya se conocen
+- id: b
+  text: Negarse a comentar y remitir la consulta al equipo de comunicaciones
+- id: c
+  text: Negar que haya ocurrido una filtración
+- id: d
+  text: Enviar al periodista la cronología del incidente
+explanation:
+  correct: Solo los roles autorizados, normalmente comunicaciones junto con el equipo legal, hablan con los medios. Los analistas remiten las consultas y comparten los hechos internamente.
+  wrong:
+    a: Los analistas no están autorizados para hablar con la prensa.
+    c: Es incorrecto y perjudicial.
+    d: Revela información confidencial.

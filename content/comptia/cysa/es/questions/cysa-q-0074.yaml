@@ -1,0 +1,20 @@
+id: cysa-q-0074
+exam: cysa
+lang: es
+scenario: Un escaneo autenticado devuelve muchos menos hallazgos este mes, pero no se aplicaron parches.
+question: ¿Cuál es la explicación más probable?
+options:
+- id: a
+  text: Las vulnerabilidades se corrigieron solas
+- id: b
+  text: Fallaron las credenciales del escaneo y se ejecutó sin autenticación
+- id: c
+  text: Se reconstruyeron los servidores
+- id: d
+  text: Cambiaron las puntuaciones CVSS
+explanation:
+  correct: Si los resultados disminuyen inesperadamente, compruebe el estado de autenticación del escaneo.
+  wrong:
+    a: No es posible.
+    c: No se indica.
+    d: No eliminaría los hallazgos.

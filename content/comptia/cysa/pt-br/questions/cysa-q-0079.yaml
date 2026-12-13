@@ -1,0 +1,20 @@
+id: cysa-q-0079
+exam: cysa
+lang: pt-br
+scenario: Um vetor CVSS inclui AV:N/AC:L/PR:N/UI:N.
+question: O que isso informa ao analista?
+options:
+- id: a
+  text: É necessário acesso físico
+- id: b
+  text: O invasor precisa de direitos de administrador
+- id: c
+  text: O usuário precisa clicar em um link
+- id: d
+  text: A falha pode ser explorada remotamente pela rede, com baixa complexidade, sem privilégios e sem interação do usuário
+explanation:
+  correct: Essas métricas base indicam uma falha remota fácil de explorar.
+  wrong:
+    a: AV:N significa pela rede.
+    b: PR:N significa nenhum privilégio.
+    c: UI:N significa nenhuma interação.

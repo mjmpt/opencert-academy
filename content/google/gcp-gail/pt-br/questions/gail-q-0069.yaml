@@ -1,0 +1,16 @@
+id: gail-q-0069
+exam: gcp-gail
+lang: pt-br
+scenario: "Antes de implantar um agente de pedidos, a gerente de engenharia quer testar respostas finais e chamadas intermediárias de ferramentas, inclusive como o agente trata falhas simuladas HTTP 503 de APIs."
+question: "Qual prática do Gemini Enterprise Agent Platform cobre essa verificação pré-implantação?"
+options:
+  - { id: a, text: "Ativar candidateCount para retornar quatro variações de saída em produção" }
+  - { id: b, text: "Definir casos de teste, simular o ambiente e avaliar os traces do agente" }
+  - { id: c, text: "Mudar de SFT para preference tuning em registros de chat do suporte ao cliente" }
+  - { id: d, text: "Aumentar topK para incluir tokens de vocabulário menos prováveis nas chamadas de ferramenta" }
+explanation:
+  correct: "A avaliação registra a execução completa, inclusive as chamadas de ferramentas. A simulação do ambiente permite testar a reação do agente a erros HTTP 503 antes do lançamento."
+  wrong:
+    a: "Retornar vários candidatos de texto não simula interrupções de API nem inspeciona traces de chamadas intermediárias."
+    c: "Preference tuning ajusta o tom da conversa, mas não testa resiliência a falhas de API."
+    d: "Aumentar a aleatoriedade prejudica a confiabilidade das chamadas de ferramentas em vez de testar o tratamento de falhas."

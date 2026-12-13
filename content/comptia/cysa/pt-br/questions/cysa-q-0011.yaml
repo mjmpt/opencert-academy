@@ -1,0 +1,16 @@
+id: cysa-q-0011
+exam: cysa
+lang: pt-br
+scenario: "Dois analistas discordam sobre bloquear um domínio citado em um feed de ameaças gratuito. O feed marca a entrada como de baixa confiança, e o domínio pertence a um provedor de pagamentos usado pela empresa."
+question: "O que deve orientar a decisão?"
+options:
+  - { id: a, text: "Bloquear sempre qualquer domínio listado em um feed" }
+  - { id: b, text: "O nível de confiança e a relevância da inteligência, verificados com evidências internas" }
+  - { id: c, text: "A quantidade de feeds assinados pela equipe" }
+  - { id: d, text: "Se o feed é gratuito ou pago" }
+explanation:
+  correct: "A qualidade da inteligência depende de atualidade, relevância, precisão e confiança. Uma informação de baixa confiança deve levar à verificação dos dados internos antes de qualquer bloqueio que possa causar impacto."
+  wrong:
+    a: "Bloqueios baseados em baixa confiança podem interromper processos de negócio."
+    c: "A quantidade não mede a qualidade."
+    d: "O custo não determina a precisão."

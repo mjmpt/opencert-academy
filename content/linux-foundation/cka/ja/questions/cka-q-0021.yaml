@@ -1,0 +1,22 @@
+---
+id: cka-q-0021
+exam: cka
+lang: ja
+scenario: 新しいプラットフォーム.example.comのApplication kindに対して、kubectl get applicationsを使えるようにします。
+question: 最初にインストールする必要があるものはどれですか。
+options:
+- id: a
+  text: そのkindを受け付けるingress controller
+- id: b
+  text: namespace外でcluster-admin権限を持つServiceAccount
+- id: c
+  text: group、kind、plural、scope、versionを登録するCustomResourceDefinition
+- id: d
+  text: applicationsという名前のDeployment
+explanation:
+  correct: CRDがkindをAPI serverに登録すると、kubectlはそのinstanceをnative objectとして扱います。
+  wrong:
+    a: Ingress routingはAPI kindを登録しません。
+    b: ServiceAccountは呼び出し元を認証するもので、kindを定義しません。
+    d: Deploymentはcontrollerを実行しますが、API typeは作成できません。
+---

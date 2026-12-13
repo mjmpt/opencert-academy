@@ -11,13 +11,13 @@ exams:
     question_count: "15 to 20 performance-based tasks"
     question_types: [performance-based tasks]
     duration_minutes: 120
-    passing_score: "to confirm (no current numeric CKS threshold verified)"
+    passing_score: "67%"
     aliases: [CKS, "Certified Kubernetes Security Specialist"]
-    practice: { questions: 60, minutes: 120, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "The official exam has 15 to 20 performance-based tasks in 120 minutes. The 60-question pool and 70% practice pass mark are OCA planning estimates, not exam specifications." }
+    practice: { questions: 60, minutes: 120, scale_min: 0, scale_max: 100, pass: 67, percent: true, estimated: [questions], note: "OCA uses 60 practice questions. The exam has 15 to 20 performance-based tasks." }
     price_usd: "445 (exam only, checked on official page 2026-12-12)"
     retirement: "not stated; certification valid for 2 years"
     level: professional
-    checked: 2026-12-12
+    checked: 2026-12-13
     notes: "Passing CKA is required before attempting CKS. All objectives are paraphrased from the current CNCF CKS curriculum. Study and practice only defensive security administration, verification and incident detection."
     sources:
       - https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/
@@ -25,7 +25,7 @@ exams:
       - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cks
       - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
       - https://github.com/cncf/curriculum/blob/main/cks/README.md
-      - https://github.com/cncf/curriculum/blob/main/CKS_Curriculum%20v1.37.pdf
+      - https://github.com/cncf/curriculum/blob/main/CKS_Curriculum.pdf
     domains:
       - id: cks-1
         name: Cluster Setup

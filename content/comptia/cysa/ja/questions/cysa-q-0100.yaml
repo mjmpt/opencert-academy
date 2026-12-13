@@ -1,0 +1,20 @@
+id: cysa-q-0100
+exam: cysa
+lang: ja
+scenario: ランサムウェアインシデント後、チームは5回の「なぜ」を問い、暗号化されたサーバーから、担当者のいない未パッチVPNまで原因をたどりました。
+question: これはどの手法ですか。
+options:
+- id: a
+  text: 5 Whysを使った根本原因分析
+- id: b
+  text: 脅威ハンティング
+- id: c
+  text: ファジング
+- id: d
+  text: リスク移転
+explanation:
+  correct: 根本原因分析では、根底にある原因を探します。
+  wrong:
+    b: 脅威を検索します。
+    c: 入力をテストします。
+    d: 保険です。

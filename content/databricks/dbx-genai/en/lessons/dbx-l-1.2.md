@@ -1,7 +1,7 @@
 ---
 id: dbx-l-1.2
 exam: dbx-genai
-exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+exam_version: "Exam published and guide updated 2026-03-18"
 objective_ids: [gai-1.2]
 lang: en
 title: "Matching model tasks to business requirements"

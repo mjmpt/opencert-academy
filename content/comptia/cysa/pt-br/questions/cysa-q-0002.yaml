@@ -1,0 +1,16 @@
+id: cysa-q-0002
+exam: cysa
+lang: pt-br
+scenario: "Uma aplicação web é executada em contêineres de curta duração, substituídos várias vezes por hora. Após uma suspeita de comprometimento, o analista descobre que o contêiner que atendeu à solicitação maliciosa já não existe."
+question: "O que a equipe deve mudar para apoiar investigações futuras?"
+options:
+  - { id: a, text: "Desativar a substituição automática de contêineres" }
+  - { id: b, text: "Enviar os logs do contêiner e da aplicação para uma plataforma central à medida que são produzidos" }
+  - { id: c, text: "Criar toda noite uma imagem completa do disco do host do contêiner" }
+  - { id: d, text: "Executar uma verificação de vulnerabilidades sem agente em cada contêiner" }
+explanation:
+  correct: "Cargas de trabalho efêmeras desaparecem junto com os dados locais. O envio dos logs para fora do contêiner quase em tempo real preserva os registros mesmo depois que ele deixa de existir."
+  wrong:
+    a: "Isso troca disponibilidade por evidências e não escala."
+    c: "Imagens noturnas não capturam contêineres que duram apenas alguns minutos."
+    d: "A verificação encontra falhas, mas não preserva evidências de atividade."

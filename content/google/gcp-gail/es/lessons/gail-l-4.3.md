@@ -46,14 +46,14 @@ Incluso los modelos fundacionales capaces tienen limitaciones técnicas que crea
 
 ### Salvaguardas de privacidad y renderizado seguro de salidas
 
-Los prompts empresariales y los documentos de referencia suelen contener información personal identificable (PII) o datos empresariales regulados. En Gemini Enterprise Agent Platform, **Sensitive Data Protection** (la API DLP) inspecciona el texto con detectores infoType predefinidos y personalizados y aplica técnicas de desidentificación como **redacción**, **enmascaramiento** y **tokenización**. Los equipos pueden ejecutar Sensitive Data Protection sobre las entradas antes de que Gemini registre o procese un prompt, y sobre las salidas antes de que los resúmenes lleguen a los usuarios finales. Model Armor añade un filtrado de nivel empresarial para bloquear la exposición de datos sensibles junto con las amenazas de inyección de prompts y jailbreak.
+Los prompts empresariales y los documentos de referencia suelen contener información personal identificable (PII) o datos empresariales regulados. En Gemini Enterprise Agent Platform, **Sensitive Data Protection** (la API DLP) inspecciona el texto con detectores infoType predefinidos y personalizados y aplica técnicas de desidentificación como **redacción de valores detectados**, **enmascaramiento parcial** y **tokenización**. Los equipos pueden ejecutar Sensitive Data Protection sobre las entradas antes de que Gemini registre o procese un prompt, y sobre las salidas antes de que los resúmenes lleguen a los usuarios finales. Model Armor añade un filtrado de nivel empresarial para bloquear la exposición de datos sensibles junto con las amenazas de inyección de prompts y jailbreak.
 
 La privacidad y la seguridad también se extienden a la interfaz de usuario. Si una aplicación muestra en el navegador Markdown o HTML generado por el modelo, los atacantes pueden explotar la inyección de prompts indirecta o extraer datos. Google Cloud recomienda cuatro salvaguardas de interfaz: sanitizar la salida con un sanitizador HTML estricto, aplicar cabeceras Content Security Policy (CSP) que bloqueen scripts no confiables y la carga de imágenes externas, exigir consentimiento o desactivar la carga automática de imágenes externas, y añadir `rel="noopener noreferrer"` a los enlaces generados.
 
 | Pilar de IA responsable | Riesgo de negocio si se ignora | Herramienta o práctica de Google Cloud | Responsable de gobernanza |
 |---|---|---|---|
 | Transparencia y explicabilidad | Decisiones no explicadas, desconfianza hacia el contenido | Explainable AI, Model Cards, C2PA Content Credentials | Responsables de producto y de cumplimiento |
-| Protección de la privacidad | Fuga de PII en prompts o registros | Sensitive Data Protection (redacción, enmascaramiento, tokenización), Model Armor | Responsables de privacidad y de seguridad |
+| Protección de la privacidad | Fuga de PII en prompts o registros | Sensitive Data Protection (redacción de valores detectados, enmascaramiento parcial y tokenización), Model Armor | Responsables de privacidad y de seguridad |
 | Calidad de datos y equidad | Resultados desiguales, brechas de calidad por dialecto | Ajuste de dominio, grounding, pruebas por subgrupo, revisión humana | Científicos de datos y responsables de dominio |
 | Rendición de cuentas | Fallos sin monitorear, infracciones de políticas | Evaluaciones previas y posteriores al lanzamiento, cumplimiento de AUP, denuncia de abuso | Patrocinador ejecutivo y equipo de riesgos |
 
@@ -83,7 +83,7 @@ Telecom Retention Assistant: Responsible AI Control Plan
 ## Errores comunes
 
 - **Algunos equipos suponen que las métricas de equidad integradas cubren todos los idiomas.** Como las evaluaciones de equidad publicadas se centran en inglés, los despliegues multilingües necesitan pruebas locales en todos los idiomas y dialectos compatibles.
-- **Algunos equipos envían PII sin redactar a los prompts y esperan que los modelos la mantengan limpia.** Los modelos que resumen documentos de origen con PII pueden mostrarla en sus respuestas, salvo que Sensitive Data Protection escanee tanto las entradas como las salidas.
+- **Algunos equipos envían PII sin eliminar de los prompts y esperan que los modelos la mantengan limpia.** Los modelos que resumen documentos de origen con PII pueden mostrarla en sus respuestas, salvo que Sensitive Data Protection escanee tanto las entradas como las salidas.
 - **Algunas organizaciones usan IA generativa para decisiones individuales de alto impacto sin revisión humana.** Los usos de alto impacto que afectan los derechos individuales requieren supervisión humana significativa y ajuste específico del dominio.
 - **Algunos equipos superan los límites de tokens del modelo sin verificar su comportamiento de seguridad.** Los clasificadores de seguridad no se aplican cuando las entradas o salidas superan el límite máximo de tokens del modelo.
 - **Algunos equipos renderizan Markdown o HTML del modelo sin procesar directamente en una interfaz web.** Sin sanitización de salida y cabeceras CSP, las respuestas renderizadas pueden exponer las aplicaciones a la inyección de prompts indirecta y a la exfiltración de datos.
@@ -93,7 +93,7 @@ Telecom Retention Assistant: Responsible AI Control Plan
 - Conocer los tres Principios de IA de Google (innovación audaz, desarrollo y despliegue responsables, progreso colaborativo) y cómo la IA responsable genera confianza en el cliente y responsabilidad sobre el producto.
 - Comprender las herramientas de transparencia, incluidas Explainable AI, Model Cards y C2PA Content Credentials para imágenes generadas por IA.
 - Identificar las limitaciones clave de los modelos vinculadas a la IA responsable: amplificación de sesgos, benchmarks de equidad centrados en inglés, dependencia de la calidad de los datos, casos límite y límites de tokens para la seguridad.
-- Saber cómo trabajan juntos Sensitive Data Protection (redacción, enmascaramiento, tokenización), la sanitización de la salida en la interfaz y la supervisión humana para proteger la privacidad y exigir rendición de cuentas.
+- Saber cómo trabajan juntos Sensitive Data Protection (redacción de valores detectados, enmascaramiento parcial y tokenización), la sanitización de la salida en la interfaz y la supervisión humana para proteger la privacidad y exigir rendición de cuentas.
 
 ## Resumen
 

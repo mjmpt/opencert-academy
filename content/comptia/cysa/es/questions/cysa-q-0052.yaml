@@ -1,0 +1,20 @@
+id: cysa-q-0052
+exam: cysa
+lang: es
+scenario: Una cuenta de usuario inicia sesión desde dos países con 20 minutos de diferencia.
+question: ¿Cómo se llama este indicador?
+options:
+- id: a
+  text: Viaje imposible
+- id: b
+  text: Escalada de privilegios
+- id: c
+  text: Exfiltración de datos
+- id: d
+  text: Escaneo de puertos
+explanation:
+  correct: Los inicios de sesión desde ubicaciones lejanas en un intervalo imposible sugieren el uso indebido de credenciales.
+  wrong:
+    b: Es otro comportamiento.
+    c: No se muestra.
+    d: No se muestra.

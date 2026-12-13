@@ -1,0 +1,20 @@
+id: cysa-q-0058
+exam: cysa
+lang: ja
+scenario: SOCに、ランサムウェアグループに関連するIPアドレスとドメインのフィードが届きました。
+question: これはどの種類の脅威インテリジェンスですか。
+options:
+- id: a
+  text: 戦略的
+- id: b
+  text: 運用のみ
+- id: c
+  text: 戦術的または技術的な指標
+- id: d
+  text: 公開ポリシー
+explanation:
+  correct: IPアドレスやドメインなどの指標は、技術的な戦術インテリジェンスです。
+  wrong:
+    a: 経営陣向けの大局的な傾向です。
+    b: キャンペーンの詳細と状況です。
+    d: インテリジェンスの種類ではありません。

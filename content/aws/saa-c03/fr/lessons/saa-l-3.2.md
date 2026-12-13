@@ -56,7 +56,7 @@ Les groupes Auto Scaling, abordés précédemment, ajoutent et retirent de la ca
 ### Autres fonctionnalités de performance
 
 - La mise en **veille prolongée (Hibernate)** sauvegarde la RAM sur EBS et reprend rapidement, ce qui est utile pour les applications lentes à démarrer.
-- **Elastic Inference et les accélérateurs** attachent une accélération pour l'inférence.
+- Pour un modèle de résumé de texte, testez les instances **EC2 Inf2**. Leurs puces AWS Inferentia2 accélèrent l’inférence. Comparez la latence à fréquence de requêtes égale.
 - Les **hôtes et instances dédiés** répondent à des besoins de licences et de conformité, et non de performance.
 - **Nitro Enclaves** isole les traitements sensibles.
 - Les **réservations de capacité (Capacity Reservations)** garantissent la capacité dans une AZ.

@@ -1,0 +1,22 @@
+---
+id: cka-q-0064
+exam: cka
+lang: ja
+scenario: 複数チームでheader matchと重み付きトラフィック分割を行う、移植性のあるroutingが必要です。
+question: 従来のIngressより適したmodelはどれですか。
+options:
+- id: a
+  text: match、filter、backend weight、委任を備えるGateway API HTTPRoute
+- id: b
+  text: controllerごとのIngress annotation
+- id: c
+  text: versionごとのNodePort Service
+- id: d
+  text: 手動proxyを動かすHostNetwork Pod
+explanation:
+  correct: Gateway APIは豊富なroutingをnativeに表現し、status、grant、namespace間の委任も扱います。
+  wrong:
+    b: annotationはcontrollerごとに異なるため移植性がありません。
+    c: NodePortはportを公開するだけで、Layer 7 routingの意味は持ちません。
+    d: 手動host proxyでは宣言的なcluster routing管理を放棄します。
+---

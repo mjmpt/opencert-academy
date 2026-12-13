@@ -1,0 +1,20 @@
+id: cysa-q-0074
+exam: cysa
+lang: pt-br
+scenario: Uma varredura autenticada retorna muito menos achados neste mês, mas nenhum patch foi aplicado.
+question: Qual é a explicação mais provável?
+options:
+- id: a
+  text: As vulnerabilidades foram corrigidas sozinhas
+- id: b
+  text: As credenciais da varredura falharam e ela foi executada sem autenticação
+- id: c
+  text: Os servidores foram reconstruídos
+- id: d
+  text: As pontuações CVSS mudaram
+explanation:
+  correct: Quando os resultados diminuem inesperadamente, verifique o status da autenticação da varredura.
+  wrong:
+    a: Não é possível.
+    c: Não foi mencionado.
+    d: Isso não removeria os achados.

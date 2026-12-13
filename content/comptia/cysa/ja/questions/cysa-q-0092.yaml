@@ -1,0 +1,20 @@
+id: cysa-q-0092
+exam: cysa
+lang: ja
+scenario: 侵害されたサーバーはまだ稼働中です。チームは証拠を取得する予定です。
+question: 最初に収集すべきものは何ですか。
+options:
+- id: a
+  text: メモリ
+- id: b
+  text: 先月のバックアップ
+- id: c
+  text: ディスクイメージ
+- id: d
+  text: 印刷した設定情報
+explanation:
+  correct: 揮発性の順序に従い、ディスクより先にメモリを取得します。
+  wrong:
+    b: 最も揮発性が低いものです。
+    c: メモリより揮発性が低いものです。
+    d: 揮発性ではありません。

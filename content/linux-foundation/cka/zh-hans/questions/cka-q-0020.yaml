@@ -1,0 +1,22 @@
+---
+id: cka-q-0020
+exam: cka
+lang: zh-hans
+scenario: 需要在配置中确认 containerd 的 kubelet CRI socket path。
+question: 输入标准的 containerd CRI socket path：____
+options:
+- id: a
+  text: /run/containerd/containerd.sock
+- id: b
+  text: /var/run/docker.sock
+- id: c
+  text: /etc/kubernetes/kubelet.conf
+- id: d
+  text: /run/crio/crio.sock
+explanation:
+  correct: containerd 默认在/run/containerd/containerd.sock公开 CRI socket。
+  wrong:
+    b: docker.sock 是旧版 Docker daemon socket，不是这里的 containerd CRI endpoint。
+    c: kubelet.conf 是 kubelet 配置文件路径，不是 运行时 socket。
+    d: crio.sock 用于安装了 CRI-O 运行时 的环境。
+---

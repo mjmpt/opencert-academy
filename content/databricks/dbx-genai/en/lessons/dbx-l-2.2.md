@@ -1,7 +1,7 @@
 ---
 id: dbx-l-2.2
 exam: dbx-genai
-exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+exam_version: "Exam published and guide updated 2026-03-18"
 objective_ids: [gai-2.2]
 lang: en
 title: "Filtering extraneous content that degrades RAG quality"

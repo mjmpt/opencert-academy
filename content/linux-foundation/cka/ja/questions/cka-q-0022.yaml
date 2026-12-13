@@ -1,0 +1,18 @@
+---
+id: cka-q-0022
+exam: cka
+lang: ja
+scenario: "CRD instanceに必須fieldがなく、apply時に拒否されました。"
+question: "どのCRD機能がこの動作を起こしますか。"
+options:
+  - { id: a, text: "namespaced scopeの選択" }
+  - { id: b, text: "versionごとのOpenAPI v3 structural schema検証" }
+  - { id: c, text: "storage version flagだけ" }
+  - { id: d, text: "definitionのreclaimPolicy" }
+explanation:
+  correct: "structural schema検証はAPI境界で不正なinstanceを拒否し、controllerが処理する前に止めます。"
+  wrong:
+    a: "scopeはnamespaceへの配置を決めるもので、必須fieldは検証しません。"
+    c: "storage versionは保存形式を選択しますが、それ自体ではfieldを検証しません。"
+    d: "reclaim policyはinstance削除時の影響を制御し、field検証は行いません。"
+---

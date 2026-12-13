@@ -1,0 +1,15 @@
+id: gail-q-0038
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma diretora de contact center quer análise automática em linguagem natural para entender o aumento regional de reembolsos, além de orientação ao vivo e simulações de treinamento para atendentes."
+question: "Selecione as DUAS ofertas Gemini for customer experience que fornecem esses recursos."
+options:
+  - { id: a, text: "Customer Experience Insights, que analisa conversas e revela tendências de serviço em linguagem natural" }
+  - { id: b, text: "Veo 3.1 Fast, que gera vídeos promocionais de produtos a partir de prompts" }
+  - { id: c, text: "Agent Assist, que orienta atendentes em tempo real e oferece treinamento personalizado por AI Coach e AI Trainer" }
+  - { id: d, text: "Grounding with Google Image Search, que fornece imagens públicas para geração criativa" }
+explanation:
+  correct: "Customer Experience Insights identifica tendências de serviço nas conversas para controle de qualidade. Agent Assist apoia atendentes com orientação do AI Coach e simulações do AI Trainer."
+  wrong:
+    b: "Veo 3.1 gera vídeos de marketing, não analisa tendências do contact center nem orienta atendentes."
+    d: "Google Image Search fornece contexto visual para geração de imagens, não treinamento ou análise de qualidade do contact center."

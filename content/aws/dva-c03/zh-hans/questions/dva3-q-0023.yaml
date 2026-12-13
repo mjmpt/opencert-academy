@@ -1,0 +1,16 @@
+id: dva3-q-0023
+exam: dva-c03
+lang: zh-hans
+scenario: "会话表应在 24 小时后将记录标记为待删除，而无需安排删除作业。"
+question: "开发人员应该使用哪项功能？"
+options:
+  - { id: a, text: "夜间运行的 Scan 和 DeleteItem 作业" }
+  - { id: b, text: "DynamoDB Streams" }
+  - { id: c, text: "按时间点恢复 (PITR)" }
+  - { id: d, text: "带有过期时间戳属性的生存时间 (TTL)" }
+explanation:
+  correct: "DynamoDB TTL 会在 Unix 时间戳之后异步标记项目以便删除。过期时间不保证精确的删除时刻，TTL 删除也不消耗写入容量。"
+  wrong:
+    a: "消耗读写成本并需要编写代码。"
+    b: "记录更改；不删除项目。"
+    c: "备份功能。"

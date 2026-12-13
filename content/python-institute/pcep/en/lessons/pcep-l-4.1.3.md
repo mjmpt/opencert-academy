@@ -1,7 +1,7 @@
 ---
 id: pcep-l-4.1.3
 exam: pcep
-exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+exam_version: "PCEP-30-03 blueprint version 1.5, last revised 2026-11-02"
 objective_ids: [pcep-4.1.3, pcep-4.1.4]
 lang: en
 title: "Parameters, arguments and variable argument lists"

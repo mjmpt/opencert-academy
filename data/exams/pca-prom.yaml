@@ -9,18 +9,19 @@ exams:
     version_notes: "Use the five domains and competencies shown on the current Linux Foundation PCA page. Its linked CNCF curriculum PDF/README uses a different, older six-domain scheme and is not the current page outline."
     exam_languages: [en]
     language_notes: "The Linux Foundation language table lists PCA as English only. Polish is not listed. Checked 2026-12-13. Exam language availability is from the vendor handbook language table, not the general PSI interface language list."
-    question_count: "to confirm (not stated on official PCA pages checked)"
+    question_count: 60
     question_types: [multiple choice]
     duration_minutes: 90
-    passing_score: "75% or above (Linux Foundation Multiple Choice Exam FAQ)"
+    passing_score: "75%"
     aliases: [PCA, "Prometheus Certified Associate"]
-    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true, estimated: [questions, pass], note: "60 questions is an OCA practice-pool estimate, not the vendor's stated exam question count. The practice pass threshold mirrors the vendor's published 75% minimum; this practice format does not reproduce the vendor exam." }
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true }
     price_usd: "$250 exam only, listed on the current certification page; regional taxes or currency differences may apply."
     retirement: "No retirement date stated on the current certification page checked 2026-12-13."
     level: associate
     checked: 2026-12-13
-    notes: "Online, remotely proctored, multiple-choice exam. The certification page states no prerequisites, 12-month exam eligibility, one retake, and two-year credential validity. Public PCA exam question count is not stated."
+    notes: "Online, remotely proctored, multiple-choice exam. The certification page states no prerequisites, 12-month exam eligibility, one retake, and two-year credential validity."
     sources:
+      - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
       - https://training.linuxfoundation.org/certification/prometheus-certified-associate/
       - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
       - https://docs.linuxfoundation.org/tc-docs/certification/faq-mc

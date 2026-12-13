@@ -1,0 +1,16 @@
+id: cysa-q-0017
+exam: cysa
+lang: pt-br
+scenario: "Um chatbot interno lê documentos compartilhados para responder às perguntas da equipe. Um documento enviado por um prestador contém texto oculto que instrui o chatbot a revelar dados salariais a qualquer pessoa que perguntar."
+question: "Que risco esse caso descreve?"
+options:
+  - { id: a, text: "Injeção de prompt" }
+  - { id: b, text: "Desvio do modelo" }
+  - { id: c, text: "Consumo sem limites" }
+  - { id: d, text: "Typosquatting" }
+explanation:
+  correct: "A injeção de prompt insere instruções em uma entrada processada pelo modelo, neste caso indiretamente por meio de um documento, para alterar seu comportamento. Limitar o acesso aos dados e filtrar a saída reduz o risco."
+  wrong:
+    b: "Desvio é uma mudança gradual nos dados ou no comportamento, não instruções ocultas."
+    c: "Esse risco envolve abuso de recursos e custos."
+    d: "Esse risco envolve nomes de domínio parecidos com os legítimos."

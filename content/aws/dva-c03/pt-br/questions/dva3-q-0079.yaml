@@ -1,0 +1,16 @@
+id: dva3-q-0079
+exam: dva-c03
+lang: pt-br
+scenario: "Uma função usa uma conexão de banco de dados por invocação. Nos picos, o Lambda escala além do limite de 50 conexões do banco."
+question: "Qual configuração protege o banco de dados?"
+options:
+  - { id: a, text: "Reserved concurrency de 50 na função" }
+  - { id: b, text: "Provisioned concurrency de 50" }
+  - { id: c, text: "Um timeout maior" }
+  - { id: d, text: "Mais memória" }
+explanation:
+  correct: "A simultaneidade reservada limita essa função a 50 execuções simultâneas. Isso ajuda quando cada execução usa uma conexão, mas não garante um limite de conexões se uma execução abrir várias ou um pool mantiver conexões ociosas. Defina limites para o pool ou use um proxy de banco de dados quando o limite de conexões precisar ser imposto."
+  wrong:
+    b: "Pré-inicializa ambientes, mas não limita a escala acima de 50."
+    c: "Aumenta o tempo que cada conexão fica aberta."
+    d: "Não limita a concorrência."

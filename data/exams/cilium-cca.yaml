@@ -11,15 +11,16 @@ exams:
     question_count: 60
     question_types: [multiple choice]
     duration_minutes: 90
-    passing_score: "Not stated on the official CCA page or Multiple Choice Exams: Important Instructions"
+    passing_score: "75%"
     aliases: [CCA, "Cilium Certified Associate"]
-    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, minutes, pass], note: "OCA practice estimates only. Linux Foundation's multiple-choice instructions state 60 questions and 90 minutes; the practice pass threshold of 70% is an OCA estimate and is not a vendor passing score." }
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true }
     price_usd: 250
     retirement: "Not stated on the official CCA page or exam-language guide"
     level: associate
     checked: 2026-12-13
     notes: "The current vendor page describes this as entry-level and beginner. Online, remotely proctored, multiple-choice exam. Credential validity is two years. No prerequisites are listed; Kubernetes and basic networking knowledge are recommended. Exam purchase includes 12-month eligibility and two attempts."
     sources:
+      - https://docs.linuxfoundation.org/tc-docs/certification/faq-mc
       - https://training.linuxfoundation.org/certification/cilium-certified-associate-cca/
       - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
       - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc

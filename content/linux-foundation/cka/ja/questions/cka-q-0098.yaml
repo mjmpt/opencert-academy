@@ -1,0 +1,18 @@
+---
+id: cka-q-0098
+exam: cka
+lang: ja
+scenario: "Service DNS nameは解決しますが、接続はすぐ失敗します。"
+question: "endpointとbackendを切り分ける次の確認はどれですか。"
+options:
+  - { id: a, text: "StorageClassのdefaultを変更する" }
+  - { id: b, text: "HPA maxReplicasを増やす" }
+  - { id: c, text: "EndpointSliceを確認し、次にPod IPへ直接curlする" }
+  - { id: d, text: "ingress controllerをrestartする" }
+explanation:
+  correct: "EndpointSliceで転送先を確認し、Pod IPへの直接curlでService機構から独立してbackendへの到達性を確認します。"
+  wrong:
+    a: "storage defaultは接続経路と関係ありません。"
+    b: "scaleしてもselectorやport転送の障害は直りません。"
+    d: "edgeのrestartでは内部endpointとbackendの状態を診断できません。"
+---

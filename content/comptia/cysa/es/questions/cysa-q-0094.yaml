@@ -1,0 +1,20 @@
+id: cysa-q-0094
+exam: cysa
+lang: es
+scenario: Los atacantes usaron una cuenta de servicio en muchos servidores. El equipo eliminó el malware de un host y declaró completa la erradicación.
+question: ¿Qué faltó?
+options:
+- id: a
+  text: Nada; la erradicación está completa
+- id: b
+  text: Restablecer las credenciales vulneradas, eliminar las cuentas de los atacantes y buscar persistencia en los demás hosts
+- id: c
+  text: Ejecutar solo un escaneo de vulnerabilidades
+- id: d
+  text: Reiniciar el controlador de dominio
+explanation:
+  correct: La erradicación debe eliminar todos los puntos de acceso, incluidas las credenciales.
+  wrong:
+    a: Siguen existiendo puntos de acceso.
+    c: No elimina esos puntos.
+    d: No elimina el acceso.

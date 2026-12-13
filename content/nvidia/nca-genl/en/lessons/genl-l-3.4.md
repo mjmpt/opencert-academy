@@ -10,7 +10,7 @@ origin: ai-draft
 sources:
   - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
     title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
-    checked: 2026-12-10
+    checked: 2026-12-13
     expect: ["generative ai llm", "core machine learning and ai knowledge"]
   - url: https://docs.nvidia.com/nim/large-language-models/latest/
     title: "NVIDIA NIM for Large Language Models (NVIDIA)"
@@ -30,6 +30,8 @@ Three serving options compete for the support copilot: a hosted API, self-hosted
 ### Evaluation dimensions
 
 Technology evaluation compares options across dimensions that each veto alone can decide. Quality measures task performance on internal data with identical prompts. Cost counts per request or per thousand tokens at expected volume, plus idle capacity, licences, and engineering time. Portability asks how hard migration is: standard APIs, container packaging, model export formats, and data residency. Operability covers monitoring, scaling behaviour, upgrade paths, and failure modes known from the field. Latency and throughput constrain user experience at peak load. Compliance covers data handling, retention, and jurisdiction. A weighted scorecard with agreed weights prevents the loudest deck from winning. Weights are set with the senior engineer before trials, because weights chosen after results are rationalisations with arithmetic attached.
+
+Compatibility and usability need separate tests. For compatibility, replay a request from the existing client and check whether it can parse the response without an adapter. For usability, ask a support agent to find a cited source and correct an answer. Record how long each step takes and where the agent needs help. A service can pass the client test while slowing down the support team.
 
 ### Portability in practice
 

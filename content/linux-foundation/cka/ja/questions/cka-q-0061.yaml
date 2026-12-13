@@ -1,0 +1,22 @@
+---
+id: cka-q-0061
+exam: cka
+lang: ja
+scenario: routeのAcceptedがFalseで、hostname conflictが理由として表示されます。
+question: どこから診断を始めるべきですか。
+options:
+- id: a
+  text: HTTPRouteのparent status conditionとlistener hostnameを確認する
+- id: b
+  text: backend Podをすぐにrestartする
+- id: c
+  text: GatewayClassを削除する
+- id: d
+  text: StorageClassのprovisionerを確認する
+explanation:
+  correct: Gateway APIのstatus conditionでacceptanceとconflictの理由を確認できるため、根拠のないrestartを行う前に調べます。
+  wrong:
+    b: backendのrestartではlistener hostnameのconflictは解消しません。
+    c: GatewayClassを削除すると、すべてのrouteが使う実装選択を破壊します。
+    d: storageはrouteのattach条件と関係ありません。
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0098
+exam: cysa
+lang: ja
+scenario: ポリシーで重大な脆弱性を15日以内に修正すると定めています。
+question: これは何ですか。
+options:
+- id: a
+  text: CVSS評価項目
+- id: b
+  text: 修正対応のサービスレベル契約
+- id: c
+  text: 脅威インテリジェンスフィード
+- id: d
+  text: プレイブック
+explanation:
+  correct: SLAはリスクレベルごとの最大修正期間を定めます。
+  wrong:
+    a: スコアリング項目です。
+    c: 指標です。
+    d: 対応手順です。

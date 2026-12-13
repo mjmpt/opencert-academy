@@ -1,0 +1,15 @@
+id: gail-q-0060
+exam: gcp-gail
+lang: pt-br
+scenario: "Um armazém usa um prompt para contar itens em fotos de prateleiras no Cloud Storage (gs://). Ocorrem contagens incorretas e falhas intermitentes de acesso."
+question: "Selecione as DUAS etapas de diagnóstico recomendadas para prompts multimodais no Gemini Enterprise Agent Platform."
+options:
+  - { id: a, text: "Colocar a contagem final antes de qualquer etapa de raciocínio nos exemplos few-shot" }
+  - { id: b, text: "Pedir ao modelo que descreva primeiro a imagem e depois explique por quê, separando percepção e raciocínio" }
+  - { id: c, text: "Ativar Grounding with Google Search junto com todas as entradas de mídia do Cloud Storage" }
+  - { id: d, text: "Conceder roles/storage.objectViewer para acesso a gs:// e reduzir a temperatura para perto de 0 se ocorrerem alucinações" }
+explanation:
+  correct: "Conferir a descrição antes do raciocínio distingue erros visuais de falhas lógicas. Mídias no Cloud Storage exigem roles/storage.objectViewer. Temperaturas menores ajudam a reduzir alucinações visuais."
+  wrong:
+    a: "Antecipar respostas nos exemplos prejudica a precisão do raciocínio."
+    c: "Grounding with Google Search deve ser desativado ao processar entradas de mídia do Cloud Storage."

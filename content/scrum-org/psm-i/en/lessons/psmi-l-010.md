@@ -15,7 +15,7 @@ sources:
   - For the Product Backlog it is the Product Goal
   - For the Sprint Backlog it is the Sprint Goal
   - For the Increment it is the Definition of Done
-  - The Product Backlog evolves as the team learns and makes priorities visible
+  - an emergent, ordered list
 - url: https://www.scrum.org/professional-scrum-competencies
   title: The Professional Scrum Competencies (Scrum.org)
   checked: 2026-12-13

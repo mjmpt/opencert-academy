@@ -1,0 +1,18 @@
+---
+id: cka-q-0066
+exam: cka
+lang: zh-hans
+scenario: "集群内所有 Service lookup 突然都发生 timeout。"
+question: "哪种 component 故障符合此影响范围？"
+options:
+  - { id: a, text: "某个 application Pod 的 readiness probe" }
+  - { id: b, text: "单个 StorageClass provisioner" }
+  - { id: c, text: "集群 resolver CoreDNS 故障" }
+  - { id: d, text: "ingress controller TLS reload" }
+explanation:
+  correct: "如果全群都无法解析名称，故障可能在所有 Pod 依赖的 resolver CoreDNS。"
+  wrong:
+    a: "单个 Pod 的 probe 影响一个 workload 的 endpoint，不影响全部 lookup。"
+    b: "storage provisioner 不会响应 DNS query。"
+    d: "TLS reload 影响 edge 终止，不影响内部名称解析。"
+---

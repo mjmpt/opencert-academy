@@ -1,0 +1,20 @@
+id: cka-q-0005
+exam: cka
+lang: ja
+scenario: kubeadmの事前確認で、control planeノードのswapが有効だと報告されます。
+question: swapを無効にするか、kubeletのswap toleranceを明示設定する必要がありますか。
+options:
+- id: a
+  text: 既定のkubelet設定ではswapを無効にするか、kubeletにswap toleranceを明示設定する
+- id: b
+  text: 事前確認を無視して強制的にinitを実行する
+- id: c
+  text: nodeのメモリ圧迫しきい値を上げる
+- id: d
+  text: 2つ目のcontainer実行環境をインストールする
+explanation:
+  correct: '標準kubeadm設定では、kubeletがswapを明示的に許容するよう構成されていない限りswapを無効にします。続行前にpreflightの指摘を解消します。'
+  wrong:
+    b: '既定のkubelet起動制限はそのままです。'
+    c: 'memory pressureしきい値はswapの前提条件を解消しません。'
+    d: 'runtimeを増やしてもswap要件は変わりません。'

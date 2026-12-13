@@ -1,0 +1,16 @@
+id: gail-q-0047
+exam: gcp-gail
+lang: pt-br
+scenario: "Arquitetos de segurança analisam a ativação de memórias persistentes no Agent Platform Memory Bank e alertam sobre memory poisoning, em que entradas maliciosas corrompem sessões futuras."
+question: "Qual conjunto de defesas protege Memory Bank contra memory poisoning e acesso não autorizado?"
+options:
+  - { id: a, text: "Armazenar todas as memórias em um bucket global compartilhado, sem escopo por usuário ou expiração" }
+  - { id: b, text: "Desativar Model Armor e permitir gravações não verificadas diretamente na memória de longo prazo" }
+  - { id: c, text: "Mover a carga para o nível gratuito do Google AI Studio com chaves pessoais" }
+  - { id: d, text: "Aplicar inspeção do Model Armor, red teaming, sandbox para ações críticas, escopo de identidade, TTL, CMEK e VPC Service Controls" }
+explanation:
+  correct: "A defesa exige recuperação vinculada à identidade, expiração TTL, inspeção do Model Armor, red teaming, sandbox para ações críticas, CMEK, residência regional e VPC-SC."
+  wrong:
+    a: "Compartilhar memórias sem escopo ou TTL entre usuários amplia ataques e viola privacidade."
+    b: "Desativar Model Armor remove a inspeção de prompts e conteúdo que detecta dados maliciosos na memória."
+    c: "O nível gratuito do Google AI Studio não oferece governança empresarial de Memory Bank, CMEK ou VPC Service Controls."

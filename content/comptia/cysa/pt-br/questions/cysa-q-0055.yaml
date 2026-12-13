@@ -1,0 +1,20 @@
+id: cysa-q-0055
+exam: cysa
+lang: pt-br
+scenario: Um anexo suspeito precisa ser executado com segurança para que seu comportamento seja observado.
+question: Qual ferramenta é adequada?
+options:
+- id: a
+  text: Um scanner de vulnerabilidades
+- id: b
+  text: Uma sandbox de malware
+- id: c
+  text: Um filtro de pacotes
+- id: d
+  text: Um gerenciador de senhas
+explanation:
+  correct: Sandboxes executam amostras em isolamento e relatam seu comportamento.
+  wrong:
+    a: Encontra falhas.
+    c: Bloqueia tráfego.
+    d: Armazena credenciais.

@@ -1,0 +1,16 @@
+id: dva3-q-0203
+exam: dva-c03
+lang: pt-br
+scenario: "Um grupo de logs de serviço recebe eventos que podem conter identificadores de saúde de clientes. A equipe quer mascarar valores sensíveis correspondentes para a maioria dos leitores, permitindo que responsáveis aprovados inspecionem os originais."
+question: "Qual controle da AWS atende ao caso?"
+options:
+  - { id: a, text: "Configurar uma política de proteção de dados do CloudWatch Logs e restringir logs:Unmask" }
+  - { id: b, text: "Criptografar o grupo de logs e conceder leitura a todos os operadores" }
+  - { id: c, text: "Ativar o log de invocação do modelo para cada solicitação" }
+  - { id: d, text: "Adicionar uma negação do IAM para logs:Unmask somente ao papel da aplicação" }
+explanation:
+  correct: "Políticas de proteção de dados do CloudWatch Logs podem auditar e mascarar identificadores sensíveis selecionados. Principais com logs:Unmask veem os originais; limite essa permissão aos responsáveis aprovados."
+  wrong:
+    b: "A criptografia não mascara valores para leitores autorizados."
+    c: "O log de invocação não tem relação com o mascaramento de logs da aplicação."
+    d: "Negar somente o papel da aplicação deixa outros principais sem restrição."

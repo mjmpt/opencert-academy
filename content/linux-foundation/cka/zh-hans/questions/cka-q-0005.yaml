@@ -1,0 +1,20 @@
+id: cka-q-0005
+exam: cka
+lang: zh-hans
+scenario: kubeadm 预检报告 control plane 节点启用了 swap。
+question: 应先采取什么措施才能继续受支持的初始化？
+options:
+- id: a
+  text: 在默认 kubelet 配置下禁用 swap，或显式配置 kubelet 容忍 swap
+- id: b
+  text: 忽略 预检 并强制运行 init
+- id: c
+  text: 提高 node 的 内存压力 阈值
+- id: d
+  text: 再安装一个 container 运行时
+explanation:
+  correct: '标准 kubeadm 设置要求关闭 swap，除非显式配置 kubelet 容忍 swap。继续前应解决 preflight 报告的问题。'
+  wrong:
+    b: '忽略检查不会改变 kubelet 默认的启动限制。'
+    c: '内存压力阈值与 swap 前置条件无关。'
+    d: '增加 runtime 不会改变 swap 要求。'

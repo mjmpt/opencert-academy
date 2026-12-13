@@ -1,0 +1,16 @@
+id: gail-q-0048
+exam: gcp-gail
+lang: pt-br
+scenario: "Um pipeline de sinistros recebe milhares de estimativas de reparo digitalizadas e formulários fiscais e precisa extrair itens, tabelas e pares chave-valor exatos para o BigQuery."
+question: "Qual serviço pronto do Google Cloud extrai dados estruturados desses documentos?"
+options:
+  - { id: a, text: "Cloud Speech-to-Text" }
+  - { id: b, text: "Document AI, com processadores como Form Parser e Enterprise Document OCR" }
+  - { id: c, text: "Análise sintática da Cloud Natural Language API" }
+  - { id: d, text: "Lyria 3 Clip" }
+explanation:
+  correct: "Document AI converte documentos não estruturados em campos, tabelas e pares chave-valor por processadores como Form Parser e Enterprise Document OCR, integrados ao BigQuery e Cloud Storage."
+  wrong:
+    a: "Cloud Speech-to-Text transcreve áudio falado, não analisa formulários PDF e tabelas."
+    c: "Natural Language API analisa sentimento, entidades e sintaxe em texto, não extrai tabelas de formulários digitalizados."
+    d: "Lyria gera clipes curtos de música, não extrai campos estruturados de PDFs."

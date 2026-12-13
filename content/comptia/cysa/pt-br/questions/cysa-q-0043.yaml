@@ -1,0 +1,20 @@
+id: cysa-q-0043
+exam: cysa
+lang: pt-br
+scenario: O programa de vulnerabilidades quer uma métrica que mostre se as equipes corrigem problemas críticos no prazo.
+question: Qual métrica é adequada?
+options:
+- id: a
+  text: Total de varreduras executadas
+- id: b
+  text: Quantidade de CVEs publicados no mundo
+- id: c
+  text: Quantidade de licenças de scanner
+- id: d
+  text: Percentual de achados críticos corrigidos dentro do SLA
+explanation:
+  correct: A correção dentro do SLA mede o cumprimento do prazo e mostra tendências ao longo do tempo. O tempo médio para corrigir por severidade é um KPI relacionado.
+  wrong:
+    a: Mede atividade, não resultado.
+    b: Está fora do controle do programa.
+    c: É um item de custo.

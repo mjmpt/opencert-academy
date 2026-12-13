@@ -1,0 +1,20 @@
+id: cysa-q-0033
+exam: cysa
+lang: pt-br
+scenario: Um engenheiro de detecção quer saber quais técnicas de invasores têm regras no SOC e onde existem lacunas, usando IDs como T1566 e T1059.001.
+question: Qual framework é adequado?
+options:
+- id: a
+  text: Cyber Kill Chain
+- id: b
+  text: MITRE ATT&CK
+- id: c
+  text: Traffic Light Protocol
+- id: d
+  text: NIST SP 800-40
+explanation:
+  correct: O ATT&CK cataloga táticas e técnicas com IDs, o que o torna uma ferramenta padrão para mapear a cobertura de detecção e planejar buscas.
+  wrong:
+    a: Esse framework tem sete etapas, mas não IDs de técnicas.
+    c: O TLP indica limites de compartilhamento.
+    d: Esse documento trata do gerenciamento de patches.

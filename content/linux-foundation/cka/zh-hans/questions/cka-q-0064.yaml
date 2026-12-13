@@ -1,0 +1,22 @@
+---
+id: cka-q-0064
+exam: cka
+lang: zh-hans
+scenario: 多个 团队 需要可移植的 routing，包括 header matching 和加权流量分配。
+question: 与传统 Ingress 相比，哪种 model 更适合？
+options:
+- id: a
+  text: 具备 match、filter、backend weight 和 delegation 的 Gateway API HTTPRoute
+- id: b
+  text: 每个 controller 专属的 Ingress annotation
+- id: c
+  text: 每个版本使用单独的 NodePort Service
+- id: d
+  text: 手动 proxy 的 HostNetwork Pod
+explanation:
+  correct: Gateway API 原生表达复杂 routing，并支持 status、grant 和 namespace 委托。
+  wrong:
+    b: annotation 依赖 controller 实现，缺乏可移植性。
+    c: NodePort 会暴露 port，但不提供 Layer 7 routing 语义。
+    d: 手动 host proxy 放弃了声明式集群 routing 管理。
+---

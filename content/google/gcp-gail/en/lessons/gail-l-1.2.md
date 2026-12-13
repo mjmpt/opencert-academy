@@ -10,20 +10,24 @@ origin: ai-draft
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings
     title: "Embeddings APIs overview"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["capture the meaning", "Semantic search", "Outlier Detection", "text and multimodal embedding models"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview
     title: "Vector Search"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Dense embeddings", "Sparse embeddings", "Hybrid search", "Dataset size and restricts"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning
     title: "About supervised fine-tuning for Gemini models"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Extractive question answering", "1GB for JSONL", "us and eu multi-region endpoints"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-feature-store-with-rag
     title: "Use Agent Platform Feature Store in RAG Engine"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["approximate nearest neighbors", "BigQuery table or view", "CreateRagCorpus API"]
+  - url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+    title: "Google Cloud pricing for Gemini Enterprise Agent Platform"
+    checked: 2026-12-13
+    expect: ["Vector Search"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -44,7 +48,7 @@ Foundation models cannot compensate for missing, inconsistent, or inaccessible d
 - **Consistency.** Uniform formatting prevents noisy behavior. When preparing labeled data for supervised fine-tuning, outputs must follow consistent conventions, such as replacing speaker names with `#Person1` and `#Person2` to strip personally identifiable information (PII) in chat summaries.
 - **Relevance.** Retrieval pipelines fail when indexes contain stale or off-topic files. Vector Search uses ground truth datasets to measure recall (the percentage of true nearest neighbors returned, such as 19 out of 20 equaling 95% recall) and supports Streaming Update for real-time ingestion.
 - **Availability.** Teams must verify where data can be processed and stored. On Gemini Enterprise Agent Platform, supervised fine-tuning jobs run only on `us` and `eu` multi-region endpoints, and the global region does not support Customer-Managed Encryption Keys (CMEK) or Data Residency Zones (DRZ). RAG Engine supports VPC-SC and CMEK, though data residency and AXT security controls are not supported.
-- **Cost.** Dataset size and filtering shape infrastructure spend. Vector Search pricing covers VM hosting plus index building and updates (starting under $100 per month for moderate setups), and dataset size plus restricts (filtering rules) increase memory usage and shard count. Supervised fine-tuning bills training tokens by multiplying dataset tokens by epochs.
+- **Cost.** Dataset size and filtering shape infrastructure spend. Vector Search pricing covers VM hosting plus index building and updates. Actual cost depends on configuration, so estimate the intended setup using the [current Google Cloud pricing page](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing). Dataset size and restricts (filtering rules) affect memory usage and shard count. Supervised fine-tuning bills training tokens by multiplying dataset tokens by epochs.
 - **Format.** Google Cloud services enforce strict format limits. Supervised fine-tuning uses JSONL files up to 1GB (up to 10M text-only or 300K multimodal examples, and 131,072 input/output tokens per training example), while RAG Engine with Feature Store reads chunks and `ARRAY<FLOAT64>` embeddings from a BigQuery table or view.
 
 ### Structured versus unstructured data, and labeled versus unlabeled data

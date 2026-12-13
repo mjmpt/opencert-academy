@@ -1,0 +1,16 @@
+id: dva3-q-0303
+exam: dva-c03
+lang: es
+scenario: "Un desarrollador usa Kiro para redactar pruebas unitarias a partir de una especificación de función revisada. Las pruebas pasan localmente, pero el equipo necesita evidencia fiable antes de fusionar el cambio."
+question: "¿Qué debe hacer el desarrollador a continuación?"
+options:
+  - { id: a, text: "Aceptar las pruebas generadas sin revisarlas porque pasaron una vez." }
+  - { id: b, text: "Revisar las aserciones según los criterios de aceptación, añadir casos límite que falten y ejecutarlas en el pipeline." }
+  - { id: c, text: "Sustituir las pruebas de integración por pruebas unitarias generadas." }
+  - { id: d, text: "Omitir los informes porque el asistente resumió los resultados." }
+explanation:
+  correct: "Kiro puede generar código y pruebas a partir de prompts o especificaciones. Revise las pruebas frente al comportamiento esperado, ejecútelas en la compilación y conserve el resultado con el artefacto."
+  wrong:
+    a: "Una prueba aprobada puede verificar un comportamiento incorrecto o no cubrir los errores."
+    c: "Las pruebas unitarias y de integración cubren comportamientos y entornos distintos."
+    d: "Un resumen no sustituye los resultados de pruebas del pipeline."

@@ -1,0 +1,20 @@
+id: cysa-q-0056
+exam: cysa
+lang: ja
+scenario: 企業のCEOからのメールを名乗るメッセージについて、受信サーバーがDMARC失敗を報告しました。
+question: これはアナリストに何を示しますか。
+options:
+- id: a
+  text: ドメイン認証チェックに失敗しており、送信者が偽装されている可能性が高い
+- id: b
+  text: メールボックスがいっぱいである
+- id: c
+  text: メッセージが暗号化されている
+- id: d
+  text: 送信者がVPNを使った
+explanation:
+  correct: DMARCはSPFとDKIMを基に送信ドメインを検証します。
+  wrong:
+    b: 関係ありません。
+    c: 関係ありません。
+    d: 示されていません。

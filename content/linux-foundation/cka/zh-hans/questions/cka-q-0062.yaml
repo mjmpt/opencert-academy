@@ -1,0 +1,18 @@
+---
+id: cka-q-0062
+exam: cka
+lang: zh-hans
+scenario: "三个 host 的 Ingress object 都已创建，但完全没有流量被路由。"
+question: "缺少哪个 component？"
+options:
+  - { id: a, text: "用于 annotation 的 metrics server" }
+  - { id: b, text: "监视 Ingress 并配置 proxy 的 ingress controller" }
+  - { id: c, text: "内部名称使用的 CoreDNS record" }
+  - { id: d, text: "backend 使用的 headless Service" }
+explanation:
+  correct: "Ingress resource 只是声明；只有 controller 实现 data plane 后才会真正生效。"
+  wrong:
+    a: "metrics 不会配置 proxy route。"
+    c: "内部 DNS 命名与外部 edge routing 是分开的。"
+    d: "headless discovery 不能代替 edge controller。"
+---

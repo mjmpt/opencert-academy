@@ -1,0 +1,20 @@
+id: cysa-q-0069
+exam: cysa
+lang: es
+scenario: Los dispositivos médicos de un hospital podrían fallar si se escanean de forma activa.
+question: ¿Qué enfoque corresponde?
+options:
+- id: a
+  text: Escaneos agresivos de todos los puertos durante el día
+- id: b
+  text: No realizar ninguna evaluación
+- id: c
+  text: Detección pasiva y escaneos aprobados por el proveedor, programados con cuidado
+- id: d
+  text: Pruebas de explotación en producción
+explanation:
+  correct: Los sistemas sensibles requieren evaluaciones pasivas o controladas con cuidado.
+  wrong:
+    a: Pone en riesgo la atención al paciente.
+    b: Deja el riesgo sin evaluar.
+    d: Es peligroso.

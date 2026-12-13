@@ -1,0 +1,20 @@
+id: cysa-q-0019
+exam: cysa
+lang: es
+scenario: Los controladores lógicos programables de una fábrica dejaron de funcionar la última vez que se ejecutó un escaneo de red agresivo. La dirección aún necesita conocer los dispositivos y las versiones de firmware presentes.
+question: ¿Qué método debería usarse primero?
+options:
+- id: a
+  text: Un escaneo activo completo de puertos durante la producción
+- id: b
+  text: Supervisión pasiva de red que identifique los dispositivos a partir de su tráfico
+- id: c
+  text: Escaneo con credenciales y agentes en cada controlador
+- id: d
+  text: Una prueba dinámica de seguridad de aplicaciones
+explanation:
+  correct: La supervisión pasiva escucha el tráfico existente e identifica dispositivos y versiones sin enviar sondeos. Es el primer paso seguro en sistemas OT frágiles.
+  wrong:
+    a: Este método provocó la interrupción.
+    c: Normalmente no se pueden instalar agentes en los controladores.
+    d: DAST se usa con aplicaciones web.

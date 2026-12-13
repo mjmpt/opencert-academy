@@ -1,0 +1,20 @@
+id: cysa-q-0068
+exam: cysa
+lang: pt-br
+scenario: Uma varredura precisa verificar patches instalados e configurações locais dos servidores, não apenas as portas abertas.
+question: Qual tipo de varredura é adequado?
+options:
+- id: a
+  text: Varredura autenticada, com credenciais
+- id: b
+  text: Varredura externa sem autenticação
+- id: c
+  text: Somente monitoramento passivo da rede
+- id: d
+  text: Varredura de ping
+explanation:
+  correct: Varreduras autenticadas fazem login para ler níveis de patch e configurações.
+  wrong:
+    b: Vê apenas serviços expostos.
+    c: Observa tráfego, não a configuração local.
+    d: Localiza hosts.

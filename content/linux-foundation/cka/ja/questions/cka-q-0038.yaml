@@ -1,0 +1,22 @@
+---
+id: cka-q-0038
+exam: cka
+lang: ja
+scenario: 依存先の障害中はService トラフィックを受け取らず、containerの実行は続けたいPodがあります。
+question: どのprobeが適切ですか。
+options:
+- id: a
+  text: Podが存在すればトラフィックが届くためprobeを使わない
+- id: b
+  text: containerをrestartするliveness probe
+- id: c
+  text: 初期化確認を遅らせるstartup probe
+- id: d
+  text: 正常になるまでendpointから外すreadiness probe
+explanation:
+  correct: readinessに失敗すると、containerは実行したままService endpointから外れて復旧を待てます。
+  wrong:
+    a: endpointはPodの存在だけでなくreadiness状態に基づきます。
+    b: livenessはcontainerをrestartするため、実行を続ける要件に合いません。
+    c: startupは初期化中に他のprobeを遅らせるためのものです。
+---

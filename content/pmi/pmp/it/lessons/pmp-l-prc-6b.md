@@ -26,7 +26,7 @@ Valuti il reporting degli indici in base al fatto che CPI e SPI siano calcolati,
 
 ### La previsione applica onestamente la prestazione al lavoro rimanente
 
-**La previsione applica onestamente la prestazione al lavoro rimanente**: Stimare il costo finale proietta l'efficienza corrente sul lavoro rimanente. La stima a completamento usando l'indice di costo è budget a completamento diviso CPI: 400000 diviso 0.895 è circa 447059. La stima a completare è tale previsione meno spesa fino a oggi: 447059 meno 95000 è circa 352059. La varianza a completamento è 400000 meno 447059, circa negativo 47059, lo sforamento previsto all'efficienza corrente. La previsione dichiara la sua assunzione chiaramente: il lavoro futuro procede all'efficienza di costo dimostrata. Se il comitato crede che il rischio del terreno sia ora esaurito, può chiedere una previsione mista, ma la cifra basata sull'efficienza resta la baseline onesta per decidere.
+**La previsione applica onestamente la prestazione al lavoro rimanente**: Stimare il costo finale proietta l'efficienza corrente sul lavoro rimanente. La stima a completamento usando l'indice di costo è budget a completamento diviso CPI: 400000 diviso (85000/95000) è circa 447059. La stima a completare è tale previsione meno spesa fino a oggi: 447059 meno 95000 è circa 352059. La varianza a completamento è 400000 meno 447059, circa negativo 47059, lo sforamento previsto all'efficienza corrente. La previsione dichiara la sua assunzione chiaramente: il lavoro futuro procede all'efficienza di costo dimostrata. Se il comitato crede che il rischio del terreno sia ora esaurito, può chiedere una previsione mista, ma la cifra basata sull'efficienza resta la baseline onesta per decidere.
 
 Valuti la previsione in base al fatto che EAC, ETC e VAC siano calcolati con l'assunzione di efficienza dichiarata.
 
@@ -54,7 +54,7 @@ finance committee pack (extract, month 18)
 PV 100000, EV 85000, AC 95000, BAC 400000
 CV -10000 (85000-95000), SV -15000 (85000-100000)
 CPI 85000/95000 = 0.895, SPI 85000/100000 = 0.850
-EAC 400000/0.895 = 447059, ETC 352059, VAC -47059
+EAC 400000/(85000/95000) ≈ 447059, ETC 352059, VAC -47059
 decision requested: release contingency for ground risk, committee decision on residual
 ```
 

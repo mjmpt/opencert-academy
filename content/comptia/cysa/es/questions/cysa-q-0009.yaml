@@ -1,0 +1,20 @@
+id: cysa-q-0009
+exam: cysa
+lang: es
+scenario: Un usuario informa de un archivo adjunto desconocido. El SOC quiere observar qué archivos escribe, qué procesos inicia y con qué dominios se comunica, sin poner en riesgo una estación de trabajo de producción.
+question: ¿Qué herramienta debería usar el analista?
+options:
+- id: a
+  text: Un sandbox
+- id: b
+  text: Un escáner de vulnerabilidades
+- id: c
+  text: Un analizador de protocolos en el equipo del usuario
+- id: d
+  text: Un verificador de cumplimiento de configuración
+explanation:
+  correct: Un sandbox ejecuta la muestra en un entorno aislado y registra su comportamiento. Una ejecución sin actividad no demuestra que el archivo sea seguro, porque algunos tipos de malware detectan los sandboxes.
+  wrong:
+    b: Busca debilidades en los hosts, no el comportamiento de los archivos.
+    c: Eso implica ejecutar el archivo en producción.
+    d: Compara la configuración con las líneas base.

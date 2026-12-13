@@ -1,0 +1,18 @@
+---
+id: cka-q-0037
+exam: cka
+lang: ja
+scenario: "負荷がtarget付近で変動すると、replica数が短時間で増減します。"
+question: "scale downの頻繁な変動を抑えるHPAのbehavior fieldはどれですか。"
+options:
+  - { id: a, text: "maxReplicasを増やす" }
+  - { id: b, text: "behavior設定のscale down stabilization window" }
+  - { id: c, text: "minReplicasを完全に削除する" }
+  - { id: d, text: "CPU target percentageだけを高くする" }
+explanation:
+  correct: "stabilizationはscale down判断を遅らせ、一時的な負荷低下でfleetが何度も縮むのを防ぎます。"
+  wrong:
+    a: "上限を上げても変動幅が広がるだけです。"
+    c: "下限をなくすと低負荷時の可用性が下がり、変動を悪化させる恐れがあります。"
+    d: "targetを変えると平衡点が移動しますが、時間的な抑制は加わりません。"
+---

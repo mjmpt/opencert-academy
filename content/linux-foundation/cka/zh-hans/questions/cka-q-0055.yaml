@@ -1,0 +1,18 @@
+---
+id: cka-q-0055
+exam: cka
+lang: zh-hans
+scenario: "bare metal 上的 LoadBalancer Service，其 external IP 在 kubectl get service 中一直是 pending。"
+question: "缺少什么？"
+options:
+  - { id: a, text: "headless clusterIP 设置" }
+  - { id: b, text: "backend Pod 的 readiness probe" }
+  - { id: c, text: "分配 external address 的实现；如果没有 cloud integration，就需要另行提供" }
+  - { id: d, text: "供 load balancer 使用的默认 StorageClass" }
+explanation:
+  correct: "external IP pending 表示尚无 cloud controller 或 bare metal provider 分配 address。"
+  wrong:
+    a: "headless 设置会改变内部 discovery，不负责 address 分配。"
+    b: "backend readiness 会影响 endpoint，不会分配 external IP。"
+    d: "StorageClass 会配置 volume provisioning，不负责 load balancer address。"
+---

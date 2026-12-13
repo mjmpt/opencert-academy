@@ -1,0 +1,16 @@
+id: dva3-q-0072
+exam: dva-c03
+lang: zh-hans
+scenario: "API Gateway REST API 使用 Lambda 代理集成并返回 502 Bad Gateway。日志显示该函数无错误地完成并返回了一个纯字符串。"
+question: "原因是什么？"
+options:
+  - { id: a, text: "函数响应缺少所需的代理响应格式，其中包括 statusCode 和 body。headers 是可选的。" }
+  - { id: b, text: "函数超时" }
+  - { id: c, text: "节流（throttling）" }
+  - { id: d, text: "缺少调用权限" }
+explanation:
+  correct: "在 Lambda 代理集成中，API Gateway 需要包含 statusCode 和 body 的 JSON 对象。headers 是可选的。其他响应格式可能导致 502。"
+  wrong:
+    b: "日志显示它已完成。"
+    c: "会返回 429。"
+    d: "通常会返回带有无效权限消息的 500。"

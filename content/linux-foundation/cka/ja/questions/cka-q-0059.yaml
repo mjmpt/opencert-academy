@@ -1,0 +1,20 @@
+id: cka-q-0059
+exam: cka
+lang: ja
+scenario: 安定版backendのweightは90です。canaryにはトラフィックの10%を送る必要があります。
+question: 'canary backendに指定するbackendRefsのweight field全体を入力してください: ____'
+options:
+- id: a
+  text: 'weight: 0.1'
+- id: b
+  text: 'weight: 10'
+- id: c
+  text: 'weight: 90'
+- id: d
+  text: 'percent: 10'
+explanation:
+  correct: 'relative weight 10と90で10:90に分かれ、両方のbackendが有効ならcanaryに10%が送られます。'
+  wrong:
+    a: 'weight fieldは整数を要求します。小数は無効です。'
+    c: 'stable backendが90のとき、canaryを90にすると10%にはなりません。'
+    d: 'field名はpercentではなくweightです。'

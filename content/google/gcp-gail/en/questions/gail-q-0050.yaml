@@ -12,18 +12,26 @@ options:
   - { id: a, text: "Bind all 150 enterprise APIs into the active prompt simultaneously so the model never misses an option" }
   - { id: b, text: "Start from ready-to-use samples in Agent Garden and deploy production workflows through Application Design Center templates for FinOps, compliance, and CI/CD" }
   - { id: c, text: "Skip parameter descriptions and enums in OpenAPI schemas so the model infers argument types freely" }
-  - { id: d, text: "Keep the active tool set focused around 10 to 20 relevant functions and govern outbound tool calls through Agent Registry and Agent Gateway" }
+  - { id: d, text: "Limit active functions to those needed for the task, aiming for at most 10 to 20. Use Agent Registry and Agent Gateway for governance" }
 answer: [b, d]
 explanation:
   correct: "Agent Garden provides ready-to-use RAG and support samples with Application Design Center enterprise templates, while keeping active tools focused and governing calls via Agent Registry and Agent Gateway preserves accuracy and security."
   wrong:
-    a: "Supplying dozens of overlapping functions degrades tool selection accuracy; keep active tools focused around 10 to 20."
+    a: "Overlapping functions can make selection harder. Google suggests a maximum of about 10 to 20 active functions. Smaller sets are fine."
     c: "Models rely on clear schema descriptions and strong parameter types like enums and integers to supply valid inputs."
 sources:
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/agent-garden
     title: "Agent Garden"
-    checked: 2026-12-06
+    checked: 2026-12-13
     expect: ["Ready-to-use samples"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling
+    title: "Introduction to function calling"
+    checked: 2026-12-13
+    expect: ["maximum of 10-20"]
+  - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents
+    title: "Agents overview"
+    checked: 2026-12-13
+    expect: ["Agent Registry", "Agent Gateway"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

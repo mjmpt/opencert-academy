@@ -1,0 +1,16 @@
+id: gail-q-0029
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma agência de marketing com 120 pessoas quer pesquisa e assistente empresarial sem administrar projetos no console do Google Cloud ou papéis IAM. Uma varejista com 2.000 pessoas quer licenças com acesso restrito para que balconistas usem apenas agentes aprovados pela TI."
+question: "Quais edições do Gemini Enterprise atendem à agência e aos balconistas, respectivamente?"
+options:
+  - { id: a, text: "Gemini Enterprise Frontline para a agência e Business para os balconistas" }
+  - { id: b, text: "Gemini Enterprise Business para a agência e Frontline (com 150 ou mais licenças Standard ou Plus) para os balconistas" }
+  - { id: c, text: "Gemini para uso pessoal para a agência e Gemini Enterprise Pay-as-you-go para os balconistas" }
+  - { id: d, text: "Gemini Enterprise Plus para a agência evitar o console do Google Cloud e Gemini para uso pessoal para os balconistas" }
+explanation:
+  correct: "O Gemini Enterprise Business atende de 1 a 500 usuários como SaaS em business.gemini.google, sem configurar o console do Google Cloud ou o IAM. Em organizações com 150 ou mais licenças Standard ou Plus, a edição Frontline permite usar agentes provisionados pelo administrador, sem criar Skills próprias."
+  wrong:
+    a: "Frontline exige 150 ou mais usuários Standard ou Plus; Business atende 1 a 500 sem configurar o IAM."
+    c: "Gemini para uso pessoal não oferece privacidade empresarial; Frontline restringe balconistas aos agentes provisionados."
+    d: "Plus inclui console Google Cloud e ferramentas de desenvolvimento, enquanto Business evita administração do console."

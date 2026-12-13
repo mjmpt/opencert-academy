@@ -1,0 +1,20 @@
+id: cysa-q-0047
+exam: cysa
+lang: ja
+scenario: ある企業は、フラットなネットワークから、ネットワーク上の場所にかかわらず各アクセス要求を検証するアーキテクチャへ移行します。
+question: これはどのモデルですか。
+options:
+- id: a
+  text: 多層防御のみ
+- id: b
+  text: Zero Trust
+- id: c
+  text: 境界セキュリティ
+- id: d
+  text: 物理的隔離
+explanation:
+  correct: Zero TrustはアクセスごとにID、デバイス、状況を継続的に検証します。
+  wrong:
+    a: 制御を複数層にしますが、要求ごとの検証を定義するものではありません。
+    c: 内部ネットワークを信頼します。
+    d: 物理的な隔離です。

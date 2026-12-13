@@ -1,0 +1,16 @@
+id: gail-q-0052
+exam: gcp-gail
+lang: pt-br
+scenario: "A equipe tem 1.500 avisos de remessa rotulados. Precisa que o Gemini extraia códigos de transportadoras com sintaxe rígida e personalizada. A engenharia de prompts foi insuficiente."
+question: "Qual método de ajuste no Gemini Enterprise Agent Platform atende melhor a esse requisito?"
+options:
+  - { id: a, text: "Preference tuning" }
+  - { id: b, text: "Grounding with Google Search" }
+  - { id: c, text: "Prompting zero-shot" }
+  - { id: d, text: "Supervised fine-tuning" }
+explanation:
+  correct: "Supervised fine-tuning (SFT) treina com centenas ou milhares de exemplos rotulados de entrada e saída para ensinar formatação rígida, classificação ou extração de entidades."
+  wrong:
+    a: "Preference tuning usa pares de exemplos escolhidos e rejeitados para alinhar tom subjetivo, não para extração rígida de registros rotulados."
+    b: "A pesquisa na Web fornece fatos públicos, não uma sintaxe de saída personalizada aprendida com conjuntos de dados rotulados."
+    c: "Prompting zero-shot não inclui exemplos e já falhou em impor a sintaxe personalizada rígida."

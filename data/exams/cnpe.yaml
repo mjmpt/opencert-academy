@@ -13,7 +13,7 @@ exams:
     duration_minutes: 120
     passing_score: "64%"
     aliases: [CNPE, "Certified Cloud Native Platform Engineer"]
-    practice: { questions: 20, minutes: 120, scale_min: 0, scale_max: 100, pass: 64, percent: true, estimated: [questions, pass], note: "OCA practice estimates. The exam task range of 15 to 20 and 64% pass score are official. The 20-item course pool is an OCA design estimate, not the vendor simulator or exam length." }
+    practice: { questions: 20, minutes: 120, scale_min: 0, scale_max: 100, pass: 64, percent: true, estimated: [questions], note: "OCA uses 20 practice questions. The exam has 15 to 20 performance-based tasks." }
     price_usd: 445
     retirement: "not stated on the current certification page or CNPE FAQ checked"
     level: professional
@@ -23,7 +23,7 @@ exams:
       - https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/
       - https://docs.linuxfoundation.org/tc-docs/certification/frequently-asked-questions-cnpe
       - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe
-      - https://github.com/cncf/curriculum/blob/main/cnpe/CNPE_Curriculum.pdf
+      - https://github.com/cncf/curriculum/blob/main/CNPE_Curriculum.pdf
     domains:
       - id: cnpe-domain-1
         name: "Platform Architecture and Infrastructure"

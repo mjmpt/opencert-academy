@@ -1,0 +1,20 @@
+id: cysa-q-0013
+exam: cysa
+lang: es
+scenario: Los analistas dedican 15 minutos por informe de phishing a copiar URL en sitios de reputación, buscar mensajes en el gateway de correo y eliminar copias. Los pasos se repiten siempre.
+question: ¿Cuál es la mejor mejora?
+options:
+- id: a
+  text: Un playbook de SOAR que enriquezca el informe, encuentre copias y las ponga en cuarentena tras la aprobación del analista
+- id: b
+  text: Contratar otro analista para el turno de noche
+- id: c
+  text: Desactivar el botón para informar de phishing
+- id: d
+  text: Aumentar la gravedad de todos los informes de phishing
+explanation:
+  correct: Los pasos repetitivos y bien definidos son adecuados para automatizarlos con SOAR. Mantener la aprobación humana para la acción final equilibra rapidez y control.
+  wrong:
+    b: Aumenta el costo sin resolver el trabajo repetitivo.
+    c: Oculta amenazas.
+    d: Cambiar la gravedad no reduce el trabajo.

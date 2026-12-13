@@ -1,0 +1,16 @@
+id: dva3-q-0001
+exam: dva-c03
+lang: ko
+scenario: "비공개 서브넷에서 실행되는 청구 애플리케이션이 Amazon Bedrock 모델을 호출합니다. 모델 트래픽이 인터넷 게이트웨이나 NAT 장치를 통과하지 않아야 합니다. 워크로드에는 승인된 모델에 필요한 IAM 권한이 이미 있습니다."
+question: "요구된 비공개 네트워크 경로를 제공하는 변경은 무엇입니까?"
+options:
+  - { id: a, text: "AWS PrivateLink를 사용해 필요한 Bedrock API의 인터페이스 VPC 엔드포인트를 생성한다" }
+  - { id: b, text: "애플리케이션 역할에 AmazonBedrockFullAccess 관리형 정책을 연결한다" }
+  - { id: c, text: "같은 리전의 S3 버킷에 모델 호출 로깅을 활성화한다" }
+  - { id: d, text: "모델 이름을 Bedrock Guardrails 거부 주제 정책에 추가한다" }
+explanation:
+  correct: "Bedrock 인터페이스 엔드포인트는 AWS PrivateLink를 사용해 인터넷 게이트웨이나 NAT 없이 VPC에서 지원 API로 비공개 연결을 제공합니다. IAM 권한도 필요합니다."
+  wrong:
+    b: "광범위한 관리형 정책은 권한 범위만 바꾸며 네트워크 경로를 만들지 않습니다."
+    c: "호출 로깅은 저장 위치를 제어하지만 비공개 경로를 제공하지 않습니다."
+    d: "거부 주제 정책은 콘텐츠를 평가하고 연결 경로는 바꾸지 않습니다."

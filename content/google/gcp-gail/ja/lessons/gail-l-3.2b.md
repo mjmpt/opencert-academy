@@ -33,7 +33,7 @@ Gemini モデルは、テキスト、画像、音声、動画、PDF を含む **
 - **出力形式を指定すること。** 構造化された抽出には、Markdown の表または JSON オブジェクトを求めます。
 - **画像の関連する部分に焦点を当てること。** どの印刷された表、ボックスのラベル、領域が重要かをモデルに伝え、回答する前に画像を説明するよう求めます。
 
-マルチモーダルのプロンプトが失敗した場合、チームは、モデルがメディアを誤解したのか、それとも後段の推論に失敗したのかを見極める必要があります。診断用のプロンプトによって根本原因を切り分けられます。まず「この画像に何が写っているか説明して」と尋ねて知覚を確認し、次に「その理由を説明して」を加えて推論の誤りを明らかにします。チームは、サンプリングパラメータを調整することもできます。Google Cloud は、マルチモーダルのプロンプトを temperature 0.4 から始め、幻覚が起きた場合は temperature を 0 に近づけて下げ、トークンのランダム性を制御するために `top-P`（既定値は 1.0）を調整することを推奨しています。Cloud Storage（`gs://`）のメディア入力を参照する場合、Agent Platform Service Agent（および Interactions API の呼び出し元）が `roles/storage.objectViewer` 権限を持っていることを確認してください。また、Cloud Storage のメディア入力を処理するときは、Grounding with Google Search を無効にしなければならない点にも注意してください。
+マルチモーダルのプロンプトが失敗した場合、チームは、モデルがメディアを誤解したのか、それとも後段の推論に失敗したのかを見極める必要があります。診断用のプロンプトによって根本原因を切り分けられます。まず「この画像に何が写っているか説明して」と尋ねて知覚を確認し、次に「その理由を説明して」を加えて推論の誤りを明らかにします。チームは、サンプリングパラメータを調整することもできます。Google Cloud は、対象モデルが設定に対応している場合、マルチモーダルのプロンプトを temperature 0.4 から始め、幻覚が起きた場合は temperature を 0 に近づけて下げ、トークンのランダム性を制御するために `top-P`（既定値は 1.0）を調整することを推奨しています。Cloud Storage（`gs://`）のメディア入力を参照する場合、Agent Platform Service Agent（および Interactions API の呼び出し元）が `roles/storage.objectViewer` 権限を持っていることを確認してください。
 
 ### 関数呼び出しによる外部ツールを使った推論
 
@@ -42,7 +42,7 @@ Gemini モデルは、テキスト、画像、音声、動画、PDF を含む **
 ターンをまたいで多段階のツール推論を正確に保つために、Google Cloud は次のことを推奨しています。
 
 - **思考シグネチャを保持すること。** モデルが推論とともに関数呼び出しを返すときは、**思考シグネチャ**を保持して返します（または、Interactions API のステートフルな `previous_interaction_id` を使います）。これにより、ツールのターンをまたいでもモデルが推論状態を維持できます。
-- **低い temperature と絞り込んだツールセットを使うこと。** より決定的なツールの引数を得るために、temperature を 0 または低い値に設定します。また、有効なツールは絞り込み（理想的には 10 〜 20 個）、明確な OpenAPI の説明を付けてください。
+- **対応するサンプリング設定と絞り込んだツールセットを使用する。** カスタムサンプリングに対応するモデルでは、信頼性の高いツール引数が重要な場合に低い temperature を使います。サンプリング設定を行う前に対象モデルを確認してください。関連するツールだけを有効にします。Google は最大 10～20 個を目安として推奨していますが、これはプラットフォームの固定上限ではありません。関数の説明とスキーマを明確にします。
 - **影響の大きいアクションは検証すること。** データベースを更新する関数や注文を行う関数を実行する前には、必ず人間のユーザーに確認してください。
 
 ### 体系的なプロンプトの反復とプロンプトの健全性チェックリスト
@@ -73,7 +73,8 @@ Diagnostic Check (Isolate Perception vs. Reasoning):
 -> Result: Model read SKU-402 correctly but counted stacked boxes twice.
 
 Version 2 (Multimodal Step-by-Step + Tool Use):
-System instruction: "You are a warehouse inventory auditor. Temperature = 0."
+System instruction: "You are a warehouse inventory auditor."
+Generation configuration for a model that supports custom temperature: `temperature: 0`.
 Prompt:
 "1. Identify every visible SKU label on the front row of the shelf photo.
  2. Count visible cartons per SKU step by step before stating totals.

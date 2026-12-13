@@ -1,0 +1,20 @@
+id: cysa-q-0081
+exam: cysa
+lang: ja
+scenario: 2か月後に廃止予定のシステムにある低リスクの脆弱性を修正しないと経営陣が決定し、その判断を記録しました。
+question: これはどのリスク対応ですか。
+options:
+- id: a
+  text: リスク受容
+- id: b
+  text: リスク移転
+- id: c
+  text: リスク回避
+- id: d
+  text: リスク軽減
+explanation:
+  correct: 受容したリスクは、責任者と期限を含めて記録します。
+  wrong:
+    b: 別の当事者へリスクを移します。
+    c: 活動を停止します。
+    d: リスクを低減します。

@@ -7,29 +7,33 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "An HTTPRoute in a team namespace refuses attachment to the platform Gateway."
-question: "Which Gateway API object is missing?"
+scenario: "An HTTPRoute has attached to the platform Gateway, but its backend Service is in another namespace and the route reports RefNotPermitted for that backend."
+question: "Which change authorizes the backend reference?"
 options:
-  - { id: a, text: "A ReferenceGrant in the Gateway namespace permitting the reference" }
-  - { id: b, text: "A LoadBalancer Service for routes" }
-  - { id: c, text: "A second GatewayClass cluster wide" }
-  - { id: d, text: "An IngressClass for the namespace" }
+  - { id: a, text: "A ReferenceGrant in the backend Service namespace permitting the reference" }
+  - { id: b, text: "A ReferenceGrant in the HTTPRoute namespace" }
+  - { id: c, text: "An allowedRoutes rule on the Gateway listener" }
+  - { id: d, text: "A second GatewayClass for the backend namespace" }
 answer: [a]
 explanation:
-  correct: "Cross namespace references require ReferenceGrant permission in the granting namespace, reported in route status."
+  correct: "A ReferenceGrant in the target namespace can authorize the cross-namespace backend reference. Listener allowedRoutes separately controls whether the route may attach to the Gateway."
   wrong:
-    b: "Services serve as backends, not attachment grants."
-    c: "GatewayClasses select implementations and do not grant attachment."
-    d: "IngressClasses belong to the Ingress API model."
+    b: "Authorization must come from the namespace that owns the target Service."
+    c: "The route already attached. Listener rules do not authorize the cross-namespace backend."
+    d: "GatewayClass is cluster-scoped and selects a controller. It cannot grant access to this Service."
 sources:
-  - url: https://gateway-api.sigs.k8s.io/
+  - url: https://gateway-api.sigs.k8s.io/guides/user-guides/multiple-ns/
     title: "Gateway API"
-    checked: 2026-12-11
-    expect: ["Gateway API"]
-  - url: https://kubernetes.io/docs/concepts/services-networking/ingress/
-    title: "Ingress (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Ingress"]
+    checked: 2026-12-13
+    expect: ["allowedRoutes"]
+  - url: https://gateway-api.sigs.k8s.io/reference/api-types/referencegrant/
+    title: "ReferenceGrant (Gateway API)"
+    checked: 2026-12-13
+    expect: ["ReferenceGrant"]
+  - url: https://gateway-api.sigs.k8s.io/reference/api-spec/
+    title: "Gateway API specification"
+    checked: 2026-12-13
+    expect: ["ResolvedRefs", "RefNotPermitted"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

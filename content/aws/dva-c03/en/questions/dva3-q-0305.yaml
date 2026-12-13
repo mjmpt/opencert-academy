@@ -1,0 +1,35 @@
+id: dva3-q-0305
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer wants AI help preparing a post-deployment check for an existing CodePipeline release. The production stage already has a manual approval action."
+question: "Which approach uses AWS AI tools within the stated workflow?"
+options:
+  - { id: a, text: "Let an AI assistant create a new pipeline and grant itself production permissions." }
+  - { id: b, text: "Use AWS Quick desktop to hand a coding task to Kiro, review the validation script, and run it in the existing pipeline while retaining the approval action." }
+  - { id: c, text: "Skip the configured approval because generated code passed locally." }
+  - { id: d, text: "Ask the assistant to deploy directly with administrator credentials." }
+answer: [b]
+explanation:
+  correct: "AWS Quick desktop can hand coding work to an agent such as Kiro. A reviewed validation script can run as part of the existing workflow, while configured approvals and permissions still control promotion."
+  wrong:
+    a: "The task is to support work in an existing pipeline; production permissions remain controlled by the approved roles."
+    c: "A local test does not replace the pipeline approval action."
+    d: "Direct administrator deployment bypasses the existing release controls."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+    title: "Content Domain 3: Testing and Deployment (DVA-C03)"
+    checked: 2026-12-13
+    expect: ["Use AWS AI tools to support CI/CD workflows"]
+  - url: https://docs.aws.amazon.com/quick/latest/userguide/coding-agents.html
+    title: "Coding agents (AWS Quick)"
+    checked: 2026-12-13
+    expect: ["use Kiro to refactor a module", "delegate tasks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

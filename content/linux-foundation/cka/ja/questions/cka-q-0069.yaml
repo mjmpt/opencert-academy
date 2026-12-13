@@ -1,0 +1,18 @@
+---
+id: cka-q-0069
+exam: cka
+lang: ja
+scenario: "あるnamespace内では短いService名が失敗しますが、FQDNはどこでも動作します。"
+question: "名前解決のどの要素が異なりますか。"
+options:
+  - { id: a, text: "resolv.conf templateに基づくPodごとのsearch domainとndots展開" }
+  - { id: b, text: "StorageClassのdefault annotation" }
+  - { id: c, text: "CoreDNS zone data" }
+  - { id: d, text: "Ingress ruleのhost" }
+explanation:
+  correct: "短い名前はnamespaceごとに異なるPodのsearch domainで展開されます。FQDNはその展開を通りません。"
+  wrong:
+    b: "Storage annotationは名前の展開に関係しません。"
+    c: "完全修飾名ならどちらの形式もzone dataから応答されます。"
+    d: "Ingress hostはedge routing用で、Pod resolverのsearch動作ではありません。"
+---

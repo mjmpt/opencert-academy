@@ -1,0 +1,22 @@
+---
+id: cka-q-0089
+exam: cka
+lang: zh-hans
+scenario: kube-system 中的 control plane Pod 没有 Deployment owner。
+question: 它们为何与 workload Pod 不同？
+options:
+- id: a
+  text: 它们只由 systemd 管理，不受 kubelet 管理
+- id: b
+  text: 它们是由 controller 重建的 Job
+- id: c
+  text: 它们运行在单独的 management cluster
+- id: d
+  text: 它们是由 node manifest /etc/kubernetes/manifests 定义的 static Pod
+explanation:
+  correct: kubeadm control plane component 由 kubelet 根据 node 上的 manifest 运行，并显示为 mirror Pod。
+  wrong:
+    a: control plane 节点 上的 static Pod 仍由 kubelet 直接管理。
+    b: 这里的长期运行 control component 不是通过这种 Job 定义的。
+    c: static Pod 会显示在同一集群的 kube-system namespace 中。
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0081
+exam: cysa
+lang: pt-br
+scenario: A gerência decide não corrigir uma vulnerabilidade de baixo risco em um sistema que será aposentado em dois meses e documenta a decisão.
+question: Qual é essa resposta ao risco?
+options:
+- id: a
+  text: Aceitação do risco
+- id: b
+  text: Transferência do risco
+- id: c
+  text: Evitação do risco
+- id: d
+  text: Mitigação do risco
+explanation:
+  correct: Riscos aceitos devem ser documentados com um responsável e uma data de expiração.
+  wrong:
+    b: Transfere o risco para outra parte.
+    c: Interrompe a atividade.
+    d: Reduz o risco.

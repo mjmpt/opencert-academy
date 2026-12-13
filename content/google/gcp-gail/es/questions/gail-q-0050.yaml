@@ -7,7 +7,7 @@ options:
   - { id: a, text: "Vincular las 150 APIs empresariales al prompt activo a la vez para que el modelo nunca pase por alto una opción" }
   - { id: b, text: "Partir de los ejemplos listos para usar de Agent Garden y desplegar flujos de trabajo de producción mediante las plantillas de Application Design Center para FinOps, cumplimiento y CI/CD" }
   - { id: c, text: "Omitir las descripciones de parámetros y las enumeraciones (enum) de los esquemas OpenAPI para que el modelo infiera libremente los tipos de argumentos" }
-  - { id: d, text: "Mantener el conjunto de herramientas activo centrado en 10 a 20 funciones relevantes y gobernar las llamadas salientes de herramientas mediante Agent Registry y Agent Gateway" }
+  - { id: d, text: "Mantener el conjunto de herramientas activo centrado en funciones relevantes, con un máximo de 10 a 20 y gobernar las llamadas salientes de herramientas mediante Agent Registry y Agent Gateway" }
 explanation:
   correct: "Agent Garden ofrece ejemplos listos para usar de RAG y de soporte con plantillas empresariales de Application Design Center, mientras que mantener un conjunto de herramientas acotado y gobernar las llamadas mediante Agent Registry y Agent Gateway preserva la precisión y la seguridad."
   wrong:

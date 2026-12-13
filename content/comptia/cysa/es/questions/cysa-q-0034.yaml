@@ -1,0 +1,20 @@
+id: cysa-q-0034
+exam: cysa
+lang: es
+scenario: La dirección pregunta en qué etapa se detuvo un ataque de ransomware y en qué punto las defensas previas podrían haber interrumpido la secuencia.
+question: ¿Qué modelo ayuda más a explicarlo?
+options:
+- id: a
+  text: Cyber Kill Chain
+- id: b
+  text: STIX
+- id: c
+  text: EPSS
+- id: d
+  text: Cadena de custodia
+explanation:
+  correct: Cyber Kill Chain presenta una intrusión como una secuencia ordenada de etapas, desde el reconocimiento hasta las acciones sobre los objetivos. Así muestra dónde se podía interrumpir cada eslabón.
+  wrong:
+    b: STIX es un formato para intercambiar inteligencia.
+    c: EPSS estima la probabilidad de explotación.
+    d: Registra el manejo de pruebas.

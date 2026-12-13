@@ -1,0 +1,16 @@
+id: gail-q-0066
+exam: gcp-gail
+lang: pt-br
+scenario: "A equipe jurídica quer enviar 35 manuais regulatórios aprovados a um ambiente pronto, sem programação, e obter respostas baseadas exclusivamente nesses documentos."
+question: "Qual solução do Google Cloud atende melhor a esse requisito?"
+options:
+  - { id: a, text: "Ajuste fino completo no Agent Platform" }
+  - { id: b, text: "Grounding with Google Search" }
+  - { id: c, text: "Reinforcement learning fine-tuning" }
+  - { id: d, text: "Gemini Notebook for business" }
+explanation:
+  correct: "Gemini Notebook for business é um assistente pronto para pessoas e equipes pequenas que precisam de respostas fundamentadas estritamente em documentos enviados e fontes selecionadas."
+  wrong:
+    a: "Ajuste fino completo exige grandes conjuntos de dados de treinamento e engenharia personalizada, em vez de fornecer um espaço pronto e restrito a documentos."
+    b: "A pesquisa pública na Web traz resultados externos, em vez de restringir respostas aos manuais internos enviados."
+    c: "RLFT otimiza raciocínio em várias etapas com funções de recompensa, mas não fornece um espaço de trabalho pronto para documentos."

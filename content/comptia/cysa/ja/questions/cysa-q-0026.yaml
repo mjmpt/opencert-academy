@@ -1,0 +1,20 @@
+id: cysa-q-0026
+exam: cysa
+lang: ja
+scenario: マネージャーから、脆弱性のEPSSスコア0.85が何を意味するか質問されました。
+question: 正しい説明はどれですか。
+options:
+- id: a
+  text: 脆弱性の重大度が10点満点中8.5である
+- id: b
+  text: 自社ホストの85%が影響を受けている
+- id: c
+  text: 今後30日間に実環境で悪用される確率が高いと推定される
+- id: d
+  text: ベンダーが全バージョンの85%にパッチを公開した
+explanation:
+  correct: FIRSTのEPSSは、脆弱性が今後30日間に実環境で悪用される確率を推定します。CVSSの重大度を補完する指標です。
+  wrong:
+    a: これはCVSS形式の重大度を表します。
+    b: EPSSは自社環境を測定しません。
+    d: EPSSはパッチに関する指標ではありません。

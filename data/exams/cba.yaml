@@ -8,20 +8,21 @@ exams:
     version_notes: "The Linux Foundation certification page is active and the CNCF curriculum repository identifies CBA as a current curriculum. Neither source assigns a numbered exam version."
     exam_languages: [en]
     language_notes: "The Linux Foundation language table explicitly lists CBA with English only. It has no entries for German, Japanese, Simplified Chinese, or Polish. Polish is not listed as an available CBA exam language. Checked 2026-12-13."
-    question_count: "to confirm (not stated on official pages checked)"
+    question_count: 60
     question_types: [multiple choice]
     duration_minutes: 90
-    passing_score: "75% (Linux Foundation general multiple-choice exam FAQ)"
+    passing_score: "75%"
     aliases: [CBA, "Certified Backstage Associate"]
-    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true, estimated: [questions, pass], note: "The official question count is not stated. 60 practice items is an OCA estimate. The 75% practice threshold follows the Linux Foundation general multiple-choice FAQ and is presented as an estimate for this course. The 90-minute duration matches the exam page." }
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true }
     price_usd: 250
     retirement: "not stated on the official pages checked"
     level: associate
     checked: 2026-12-13
     notes: "Online, remotely proctored multiple-choice exam. The certification page includes two exam attempts, 12 months to schedule and take the exam, a digital badge, and two-year certification validity. The exam-only list price is USD 250; regional taxes or checkout variation were not specified."
     sources:
+      - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
       - https://training.linuxfoundation.org/certification/certified-backstage-associate-cba/
-      - https://github.com/cncf/curriculum/blob/main/capa/cba/README.md
+      - https://github.com/cncf/curriculum/blob/main/cba/README.md
       - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
       - https://docs.linuxfoundation.org/tc-docs/certification/faq-mc
     domains:

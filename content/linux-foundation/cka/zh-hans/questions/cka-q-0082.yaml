@@ -1,0 +1,18 @@
+---
+id: cka-q-0082
+exam: cka
+lang: zh-hans
+scenario: "kubectl describe node 显示 DiskPressure True，且最近发生了状态转换。"
+question: "应首先检查该 node 上的什么？"
+options:
+  - { id: a, text: "其他 namespace 中的 Service selector" }
+  - { id: b, text: "Ingress TLS certificate" }
+  - { id: c, text: "image、log 和 node filesystem 等磁盘使用来源" }
+  - { id: d, text: "HPA target percentage" }
+explanation:
+  correct: "DiskPressure condition 应引导管理员检查 node 的磁盘使用者及 kubelet garbage collection 状态。"
+  wrong:
+    a: "无关 namespace 的 selector 不会占用 node 磁盘。"
+    b: "edge certificate 不能解释 node 磁盘状态。"
+    d: "autoscaling target 不会释放 node filesystem 空间。"
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0084
+exam: cysa
+lang: ja
+scenario: Cyber Kill Chainで、Deliveryの直後に来る段階はどれですか。
+question: 該当する段階を選んでください。
+options:
+- id: a
+  text: 偵察
+- id: b
+  text: コマンド＆コントロール
+- id: c
+  text: エクスプロイト
+- id: d
+  text: 目的達成の行動
+explanation:
+  correct: Deliveryの次はExploitation、その後にInstallationが続きます。
+  wrong:
+    a: 最初の段階です。
+    b: 後の段階です。
+    d: 最後の段階です。

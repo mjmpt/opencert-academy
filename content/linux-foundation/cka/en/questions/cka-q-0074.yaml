@@ -7,28 +7,28 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "A single database pod needs one writer on a cloud block disk."
-question: "Which access mode declaration fits?"
+scenario: "A database pod and a maintenance pod on the same node need to mount a shared claim read-write. The storage driver supports all four access modes."
+question: "Which access mode permits read-write mounting by multiple pods on the same node, while restricting mounting to one node at a time?"
 options:
-  - { id: a, text: "ReadOnlyMany for shared readers" }
-  - { id: b, text: "ReadWriteOnce for single pod mounting" }
-  - { id: c, text: "No access modes because block volumes ignore them" }
-  - { id: d, text: "ReadWriteMany for concurrent writers" }
+  - { id: a, text: "ReadOnlyMany" }
+  - { id: b, text: "ReadWriteOnce" }
+  - { id: c, text: "ReadWriteOncePod" }
+  - { id: d, text: "ReadWriteMany" }
 answer: [b]
 explanation:
-  correct: "ReadWriteOnce matches single attach block semantics for one mounting pod at a time."
+  correct: "ReadWriteOnce limits read-write mounting to one node at a time. It does not mean only one pod can use the volume; multiple pods on that node may mount it, depending on the driver."
   wrong:
-    a: "ReadOnlyMany denies the database its write access."
-    c: "Binding checks modes regardless of backend type."
-    d: "Concurrent writers exceed block attach physics."
+    a: "ReadOnlyMany describes read-only mounts across nodes. Both pods need write access."
+    c: "ReadWriteOncePod would exclude the second pod, even on the same node."
+    d: "ReadWriteMany allows read-write mounts across nodes. This workload requires a single node."
 sources:
   - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
     title: "Persistent Volumes (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["PersistentVolume"]
+    checked: 2026-12-13
+    expect: ["ReadWriteOncePod", "single node"]
   - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
     title: "Storage Classes (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-13
     expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
 review:
   expert: { by: "", date: "" }

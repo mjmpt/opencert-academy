@@ -9,7 +9,7 @@ options:
   - { id: c, text: "Router" }
   - { id: d, text: "Load Balancer mit Integritätsprüfungen" }
 explanation:
-  correct: "Load Balancer verteilen Anfragen auf Server und senden keinen Datenverkehr mehr an Server, deren Integritätsprüfung fehlschlägt."
+  correct: "Ein Load Balancer verteilt Anfragen. Sobald der konfigurierte Fehlergrenzwert erreicht ist, sind ungesunde Server für neue Verbindungen nicht mehr berechtigt."
   wrong:
     a: "Bearbeitet Client-Anfragen nach außen."
     b: "Erkennt Vorfälle, verteilt aber keinen Datenverkehr."

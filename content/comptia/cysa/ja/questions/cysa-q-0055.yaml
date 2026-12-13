@@ -1,0 +1,20 @@
+id: cysa-q-0055
+exam: cysa
+lang: ja
+scenario: 不審な添付ファイルを安全に実行し、動作を観察する必要があります。
+question: 適切なツールはどれですか。
+options:
+- id: a
+  text: 脆弱性スキャナー
+- id: b
+  text: マルウェアサンドボックス
+- id: c
+  text: パケットフィルター
+- id: d
+  text: パスワードマネージャー
+explanation:
+  correct: サンドボックスはサンプルを隔離環境で実行し、動作を報告します。
+  wrong:
+    a: 弱点を探します。
+    c: 通信を遮断します。
+    d: 認証情報を保存します。

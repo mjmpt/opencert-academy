@@ -1,0 +1,35 @@
+id: dva3-q-0302
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team has one REST API with `test` and `prod` stages. Clients need a stable custom hostname and a path that sends requests to the intended API stage."
+question: "Which API Gateway feature connects the hostname path to a particular API stage?"
+options:
+  - { id: a, text: "A usage plan" }
+  - { id: b, text: "An integration response mapping template" }
+  - { id: c, text: "An API mapping for the custom domain" }
+  - { id: d, text: "A Lambda layer" }
+answer: [c]
+explanation:
+  correct: "An API mapping associates a custom domain path with an API and a stage."
+  wrong:
+    a: "A usage plan manages API keys, throttling, and quota settings."
+    b: "An integration response template transforms an integration response."
+    d: "A Lambda layer packages shared code for functions."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+    title: "Content Domain 3: Testing and Deployment (DVA-C03)"
+    checked: 2026-12-13
+    expect: ["Use API Gateway features and resources"]
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-mappings.html
+    title: "Use API mappings to connect API stages to a custom domain name for REST APIs"
+    checked: 2026-12-13
+    expect: ["An API mapping specifies an API, a stage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

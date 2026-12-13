@@ -1,0 +1,18 @@
+---
+id: cka-q-0024
+exam: cka
+lang: ja
+scenario: "CRDの複数versionのうち、1つだけをデータ保存用とし、他は変換対象にします。"
+question: "storage versionを指定するversions list fieldを入力してください: ____"
+options:
+  - { id: a, text: "stored: true" }
+  - { id: b, text: "storage: true" }
+  - { id: c, text: "versionType: storage" }
+  - { id: d, text: "primary: true" }
+explanation:
+  correct: "保存を担うserved versionをちょうど1つ選び、そのversion entryでstorageをtrueにします。"
+  wrong:
+    a: "storedはここで使うCRD version field名ではありません。"
+    c: "versionTypeはCRD schemaでstorage versionを選択しません。"
+    d: "primaryはstorage versionを示すmarkerではありません。"
+---

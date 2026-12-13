@@ -1,0 +1,20 @@
+id: cysa-q-0093
+exam: cysa
+lang: pt-br
+scenario: Um analista precisa provar que uma imagem de disco não foi alterada entre a aquisição e a apresentação em juízo.
+question: O que ajuda a demonstrar isso?
+options:
+- id: a
+  text: O nome do arquivo
+- id: b
+  text: Somente o tamanho da imagem
+- id: c
+  text: Hashes criptográficos correspondentes e um registro da cadeia de custódia
+- id: d
+  text: Uma captura de tela da pasta
+explanation:
+  correct: Os hashes demonstram integridade; a cadeia de custódia registra o manuseio.
+  wrong:
+    a: Pode ser alterado.
+    b: Não é uma prova.
+    d: Não é uma prova.

@@ -1,0 +1,18 @@
+---
+id: cka-q-0043
+exam: cka
+lang: zh-hans
+scenario: "container 需要四分之一核 CPU。"
+question: "哪种 YAML 写法表示 250 milliCPU？"
+options:
+  - { id: a, text: "cpu: 250" }
+  - { id: b, text: "cpu: \"250m\"" }
+  - { id: c, text: "cpu: 250M" }
+  - { id: d, text: "cpu: 0.25m" }
+explanation:
+  correct: "m 后缀表示一个 core 的千分之一，因此 250m 是四分之一 core 的 request。"
+  wrong:
+    a: "没有单位的 250 表示 250 个完整 core，在该情形中无法调度。"
+    c: "大写 M 不是 Kubernetes quantity 中 milliCPU 的后缀。"
+    d: "0.25m 表示 0.25 milliCPU，几乎没有 CPU。"
+---

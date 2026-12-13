@@ -1,0 +1,18 @@
+---
+id: cka-q-0022
+exam: cka
+lang: zh-hans
+scenario: "CRD instance 缺少必填字段，在 apply 时被拒绝。"
+question: "CRD 的哪个功能导致这种行为？"
+options:
+  - { id: a, text: "namespaced scope 选择" }
+  - { id: b, text: "针对每个 version 的 OpenAPI v3 structural schema 验证" }
+  - { id: c, text: "只有 storage version flag" }
+  - { id: d, text: "definition 中的 reclaimPolicy" }
+explanation:
+  correct: "structural schema 验证会在 API 边界拒绝格式错误的 instance，避免 controller 读取它们。"
+  wrong:
+    a: "scope 决定对象位于哪个 namespace，不验证必填字段。"
+    c: "storage version 选择保存的数据表示形式，本身不会验证字段。"
+    d: "reclaim policy 控制删除 instance 时的后果，不会验证字段。"
+---

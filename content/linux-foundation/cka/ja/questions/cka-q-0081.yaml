@@ -1,0 +1,18 @@
+---
+id: cka-q-0081
+exam: cka
+lang: ja
+scenario: "claimとvolumeの照合が完了したことをPVC statusで確認します。"
+question: "正常にbindingされたclaimのstatus phase値を入力してください: ____"
+options:
+  - { id: a, text: "Available" }
+  - { id: b, text: "Ready" }
+  - { id: c, text: "Attached" }
+  - { id: d, text: "Bound" }
+explanation:
+  correct: "PVC status phaseがBoundなら、binderがclaimにvolumeを照合またはprovisionしたことを示します。"
+  wrong:
+    a: "Availableはbinding前のPV phaseで、claimの結果ではありません。"
+    b: "Readyはnode conditionで使う用語で、PVC phaseではありません。"
+    c: "Attachedはnodeへのvolume接続を示す段階で、claim bindingのphaseではありません。"
+---

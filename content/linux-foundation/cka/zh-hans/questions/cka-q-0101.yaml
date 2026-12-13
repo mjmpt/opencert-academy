@@ -1,0 +1,17 @@
+---
+id: cka-q-0101
+exam: cka
+lang: zh-hans
+scenario: "一次 change window 中同时发生 DNS 故障、Service 无法访问和流量 timeout。"
+question: "哪两种方法最适合拆分这些故障？"
+options:
+  - { id: a, text: "将每项症状对应到 DNS、slice、policy 和 placement 证据" }
+  - { id: b, text: "在 change window 中一次性重启所有 workload" }
+  - { id: c, text: "假定只有一个原因，直到最慢的修复完成" }
+  - { id: d, text: "从不同 node 上的 client Pod 重复执行 probe" }
+explanation:
+  correct: "按症状整理证据可以区分独立故障；改变 placement 后重复 probe 可定位 node 局部原因。"
+  wrong:
+    b: "批量重启会破坏诊断状态，却不能定位原因。"
+    c: "坚持只有一个原因会漏掉多个独立故障。"
+---

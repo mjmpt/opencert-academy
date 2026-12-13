@@ -1,0 +1,20 @@
+id: cysa-q-0077
+exam: cysa
+lang: ja
+scenario: チームは、脆弱性が今後30日間に悪用される確率を推定したいと考えています。
+question: この推定に使えるスコアリングシステムはどれですか。
+options:
+- id: a
+  text: CVSS基本スコア
+- id: b
+  text: CWE
+- id: c
+  text: EPSS
+- id: d
+  text: CPE
+explanation:
+  correct: EPSSは悪用される可能性を推定します。
+  wrong:
+    a: 確率ではなく重大度です。
+    b: 弱点のカテゴリです。
+    d: 製品の命名規則です。

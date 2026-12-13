@@ -1,0 +1,20 @@
+id: cka-q-0028
+exam: cka
+lang: ja
+scenario: 既存のapps/v1 Deploymentのselectorを変更するupdateを管理者が適用しました。
+question: API serverでは何が起きますか。
+options:
+- id: a
+  text: Deployment selectorはimmutableのため、APIが変更を拒否する
+- id: b
+  text: ReplicaSetがPod labelを自動的に書き換える
+- id: c
+  text: selectorは参考情報なので何も起きない
+- id: d
+  text: Serviceのendpointだけが失われる
+explanation:
+  correct: 'apps/v1 Deploymentのselectorはimmutableです。API serverは変更を拒否します。selectorを変える必要がある場合はDeploymentを置き換えます。'
+  wrong:
+    b: 'controllerのreconcile前にAPIが拒否するため、自動でlabelを書き換えることはありません。'
+    c: 'selectorはownershipを正確に定義します。参考情報ではありません。'
+    d: 'updateは拒否されるため、変更が適用されてService endpointが失われることもありません。'

@@ -1,0 +1,20 @@
+id: cysa-q-0063
+exam: cysa
+lang: pt-br
+scenario: Um SOC quer medir a rapidez com que os incidentes são contidos após a detecção.
+question: Qual métrica é adequada?
+options:
+- id: a
+  text: Quantidade de alertas por dia
+- id: b
+  text: Tempo médio para detectar
+- id: c
+  text: Tempo médio de resposta
+- id: d
+  text: Taxa de conformidade de patches
+explanation:
+  correct: MTTR mede o tempo entre a detecção e a contenção.
+  wrong:
+    a: É volume, não velocidade.
+    b: Mede o período anterior à detecção.
+    d: Trata do gerenciamento de vulnerabilidades.

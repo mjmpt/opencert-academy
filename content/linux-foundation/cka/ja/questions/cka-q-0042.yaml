@@ -1,0 +1,18 @@
+---
+id: cka-q-0042
+exam: cka
+lang: ja
+scenario: "resource fieldのないPodがnodeへ予測不能に配置され、既定値も設定されません。"
+question: "namespaceに既定のrequestとlimitを与えるobjectはどれですか。"
+options:
+  - { id: a, text: "HorizontalPodAutoscalerのminimum" }
+  - { id: b, text: "PodDisruptionBudgetの既定値" }
+  - { id: c, text: "defaultとdefaultRequest値を持つLimitRange" }
+  - { id: d, text: "ResourceQuotaだけ" }
+explanation:
+  correct: "LimitRangeはresource未指定のPodを受け入れる際に既定値を補い、受付時に範囲も適用します。"
+  wrong:
+    a: "HPAは設定済みrequestを参照しますが、既定値は補いません。"
+    b: "Disruption budgetは自発的な退去を制御し、resourceの既定値は設定しません。"
+    d: "ResourceQuotaはnamespace全体の消費上限を設けますが、Pod fieldに既定値を補いません。"
+---

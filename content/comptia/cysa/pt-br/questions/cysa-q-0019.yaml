@@ -1,0 +1,16 @@
+id: cysa-q-0019
+exam: cysa
+lang: pt-br
+scenario: "Controladores lógicos programáveis de uma fábrica pararam de funcionar na última vez em que uma varredura agressiva da rede foi executada. A gerência ainda quer saber quais dispositivos e versões de firmware estão presentes."
+question: "Qual método deve ser usado primeiro?"
+options:
+  - { id: a, text: "Uma varredura ativa completa de portas durante a produção" }
+  - { id: b, text: "Monitoramento passivo da rede para identificar dispositivos pelo tráfego" }
+  - { id: c, text: "Varredura autenticada baseada em agente em cada controlador" }
+  - { id: d, text: "Um teste dinâmico de segurança de aplicações" }
+explanation:
+  correct: "O monitoramento passivo observa o tráfego existente e identifica dispositivos e versões sem enviar sondas. É a primeira etapa segura para sistemas OT frágeis."
+  wrong:
+    a: "Esse método causou a interrupção."
+    c: "Em geral, não é possível instalar agentes nos controladores."
+    d: "DAST é usado em aplicações web."

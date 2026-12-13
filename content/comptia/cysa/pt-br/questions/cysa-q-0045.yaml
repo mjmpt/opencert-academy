@@ -1,0 +1,20 @@
+id: cysa-q-0045
+exam: cysa
+lang: pt-br
+scenario: Após um incidente, o relatório diz que "um malware infectou o portal". Na reunião de lições aprendidas, descobrem que um plug-in ficou sem patch por 90 dias porque ninguém era responsável por ele.
+question: Qual é a causa raiz?
+options:
+- id: a
+  text: O malware
+- id: b
+  text: O endereço IP do invasor
+- id: c
+  text: A ausência de um responsável pela aplicação de patches no plug-in
+- id: d
+  text: O analista que encerrou o primeiro alerta
+explanation:
+  correct: A análise da causa raiz vai além dos sintomas e identifica a condição subjacente que pode ser corrigida. Aqui, faltava um responsável no processo de aplicação de patches.
+  wrong:
+    a: É o sintoma.
+    b: É um indicador.
+    d: Culpar uma pessoa oculta a falha do processo.

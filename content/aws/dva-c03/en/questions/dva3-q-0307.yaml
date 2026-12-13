@@ -1,0 +1,35 @@
+id: dva3-q-0307
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An EKS pod has started, but its application is still loading reference data and cannot serve requests. The team wants it removed from service endpoints until it is ready."
+question: "Which probe should report this state?"
+options:
+  - { id: a, text: "A liveness probe that forces a restart for every startup delay." }
+  - { id: b, text: "A CloudWatch metric filter." }
+  - { id: c, text: "A readiness probe." }
+  - { id: d, text: "An API Gateway usage plan." }
+answer: [c]
+explanation:
+  correct: "A readiness probe controls whether the pod is ready to receive traffic. A liveness probe addresses a process that is stuck and may need a restart."
+  wrong:
+    a: "A startup delay alone does not mean the process is stuck."
+    b: "A metric filter creates metrics from matching log events."
+    d: "A usage plan manages API keys, throttling, and quotas."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html
+    title: "Content Domain 4: Troubleshooting and Optimization (DVA-C03)"
+    checked: 2026-12-13
+    expect: ["Monitor workload health"]
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/container-build-lens/operate.html
+    title: "Operate container workloads (AWS Well-Architected)"
+    checked: 2026-12-13
+    expect: ["liveness probes", "readiness probes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,20 @@
+id: cysa-q-0095
+exam: cysa
+lang: pt-br
+scenario: Há suspeita de que uma VM na nuvem foi comprometida. A equipe precisa preservar evidências e interromper o ataque.
+question: Qual sequência é melhor?
+options:
+- id: a
+  text: Encerrar a instância imediatamente
+- id: b
+  text: Reiniciá-la para limpar a memória
+- id: c
+  text: Alterar o tipo da instância
+- id: d
+  text: Criar snapshots dos volumes, exportar os logs e depois isolá-la com grupos de segurança restritivos
+explanation:
+  correct: Preserve as evidências e depois contenha o incidente.
+  wrong:
+    a: Destrói evidências.
+    b: Perde evidências.
+    c: Não tem relação.

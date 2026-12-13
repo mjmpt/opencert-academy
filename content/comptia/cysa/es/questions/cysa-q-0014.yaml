@@ -1,0 +1,20 @@
+id: cysa-q-0014
+exam: cysa
+lang: es
+scenario: 'Cada analista gestiona las alertas de malware de forma distinta: algunos aíslan los hosts, otros solo abren tickets y los códigos de cierre varían. El gerente quiere automatizar la respuesta.'
+question: ¿Qué se debe hacer primero?
+options:
+- id: a
+  text: Comprar un SIEM nuevo
+- id: b
+  text: Automatizar los pasos del analista más rápido
+- id: c
+  text: Acordar y documentar un playbook estándar con niveles de gravedad y códigos de cierre compartidos
+- id: d
+  text: Desactivar las alertas de baja gravedad
+explanation:
+  correct: Primero estandarice y luego automatice. Un playbook documentado ofrece un proceso uniforme que se puede medir y automatizar de forma segura.
+  wrong:
+    a: Una herramienta nueva no resuelve la falta de uniformidad.
+    b: Eso automatiza los hábitos de una persona, no un proceso acordado.
+    d: Reduce el volumen, pero no la falta de uniformidad.

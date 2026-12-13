@@ -1,0 +1,18 @@
+---
+id: cka-q-0008
+exam: cka
+lang: zh-hans
+scenario: "团队为了让所有人都能管理集群，把 admin.conf kubeconfig 复制给了所有成员。"
+question: "这种做法为什么危险？"
+options:
+  - { id: a, text: "持有该文件副本的任何人都拥有不受限制的集群管理权限" }
+  - { id: b, text: "admin kubeconfig 文件几分钟后就会过期" }
+  - { id: c, text: "node 会自动拒绝被复制的 kubeconfig 文件" }
+  - { id: d, text: "kubeconfig 文件无法复制到其他机器" }
+explanation:
+  correct: "admin.conf 是以文件形式保存的集群 root。复制它会分发不受限制的管理权限，而且无法追溯具体身份。"
+  wrong:
+    b: "kubeconfig credential 默认不会在几分钟内过期。"
+    c: "node 不会将 kubeconfig 被复制识别为安全事件。"
+    d: "复制后的 kubeconfig 可以使用，这正是风险所在。"
+---

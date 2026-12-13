@@ -1,0 +1,20 @@
+id: cysa-q-0095
+exam: cysa
+lang: es
+scenario: Se sospecha que una máquina virtual en la nube está vulnerada. El equipo necesita conservar pruebas y detener el ataque.
+question: ¿Cuál es la mejor secuencia?
+options:
+- id: a
+  text: Terminar la instancia de inmediato
+- id: b
+  text: Reiniciarla para borrar la memoria
+- id: c
+  text: Cambiar el tipo de instancia
+- id: d
+  text: Crear instantáneas de sus volúmenes, exportar los registros y luego aislarla con grupos de seguridad restrictivos
+explanation:
+  correct: Conserve las pruebas y después contenga el ataque.
+  wrong:
+    a: Destruye las pruebas.
+    b: Se pierden las pruebas.
+    c: No guarda relación.

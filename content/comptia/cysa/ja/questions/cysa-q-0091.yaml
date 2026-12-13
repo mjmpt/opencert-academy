@@ -1,0 +1,20 @@
+id: cysa-q-0091
+exam: cysa
+lang: ja
+scenario: 公開Webサイトでインシデントが発生しました。データ露出はなく、バックアップから1時間で復旧できます。
+question: 重大度を決める要素はどれですか。
+options:
+- id: a
+  text: アラートの数だけ
+- id: b
+  text: 攻撃者の身元だけ
+- id: c
+  text: サーバーのCVSSスコア
+- id: d
+  text: 機能への影響、情報への影響、復旧可能性
+explanation:
+  correct: 重大度は業務への影響、データへの影響、復旧可能性を組み合わせて決めます。
+  wrong:
+    a: 十分ではありません。
+    b: 多くの場合、不明です。
+    c: 脆弱性の評価指標です。

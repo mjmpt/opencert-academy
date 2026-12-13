@@ -1,7 +1,7 @@
 ---
 id: pcep-l-5.2.2
 exam: pcep
-exam_version: "blueprint version 1.5, last revised 2026-11-02 (replaces PCEP-30-02; PCEP-30-02 still described on its own page, retirement date to confirm)"
+exam_version: "PCEP-30-03 blueprint version 1.5, last revised 2026-11-02"
 objective_ids: [pcep-5.2.2]
 lang: en
 title: "The math module"
@@ -85,7 +85,7 @@ Rounding is not a cosmetic choice. When you plan capacity, round **up**: a serve
 
 ### Integer division as an alternative
 
-The floor division operator `//` also rounds down, and for two positive integers `a // b` equals `math.floor(a / b)`, without the conversion to a float in between. For negative numbers it also rounds toward minus infinity, as `floor` does. Rounding up can be written with integers only as `-(-a // b)`, but `math.ceil(a / b)` is clearer to read. For very large integers the float division may lose precision, so integer operators are the safer choice there.
+For integer operands `a` and nonzero `b`, the floor division operator `a // b` rounds the quotient down toward minus infinity. For values whose `/` result is exactly representable, `a // b` agrees with `math.floor(a / b)`. With very large integers, `/` converts to a float and can lose precision, so `//` is the safer choice for integer results. Rounding up can be written with integers only as `-(-a // b)`.
 
 ### Checking results
 

@@ -1,0 +1,18 @@
+---
+id: cka-q-0091
+exam: cka
+lang: zh-hans
+scenario: "node 整体看起来空闲，但一个 Pod 消耗了其 CPU request 的四倍。"
+question: "使用哪组视图可以定位 noisy neighbour 风险？"
+options:
+  - { id: a, text: "只看 top nodes" }
+  - { id: b, text: "只看 Ingress log" }
+  - { id: c, text: "按 CPU 排序的 top pods，加上 describe node 中已分配的 resource" }
+  - { id: d, text: "只看 PVC Bound 状态" }
+explanation:
+  correct: "Pod 排名能找到消耗者，node 的资源分配信息则能显示瞬时用量之外的预留压力。"
+  wrong:
+    a: "全群平均值会掩盖单个 noisy workload。"
+    b: "edge log 不包含 resource accounting 细节。"
+    d: "binding 状态无法说明 CPU 用量。"
+---

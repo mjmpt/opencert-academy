@@ -1,0 +1,20 @@
+id: cysa-q-0046
+exam: cysa
+lang: es
+scenario: Un informe de incidente dirigido a la dirección necesita una primera sección que se pueda leer en dos minutos.
+question: ¿Qué debe incluir?
+options:
+- id: a
+  text: Qué ocurrió, el impacto en el negocio, el estado actual y las decisiones necesarias, en lenguaje claro
+- id: b
+  text: Capturas completas de paquetes y extractos de registros
+- id: c
+  text: Cada comando ejecutado por los responsables
+- id: d
+  text: Una lista de todas las técnicas MITRE ATT&CK con sus identificadores
+explanation:
+  correct: El resumen ejecutivo proporciona a la dirección la información que necesita para decidir. Los detalles técnicos, las pruebas y las cronologías se incluyen en secciones posteriores.
+  wrong:
+    b: Corresponden a los anexos.
+    c: Demasiado detallado para la dirección.
+    d: Los detalles técnicos corresponden a las secciones para analistas.

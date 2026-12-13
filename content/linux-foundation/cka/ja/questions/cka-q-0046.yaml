@@ -1,0 +1,18 @@
+---
+id: cka-q-0046
+exam: cka
+lang: ja
+scenario: "clientがPod IPを固定指定しているため、deploymentのたびに接続が壊れます。"
+question: "代わりに使うべき安定したidentityはどれですか。"
+options:
+  - { id: a, text: "nodeが返すPod hostname" }
+  - { id: b, text: "Pod内のcontainer名" }
+  - { id: c, text: "endpointを持つServiceのDNS名" }
+  - { id: d, text: "worker nodeのNodePort" }
+explanation:
+  correct: "Service DNS名はPodの再作成後も安定し、Pod IPが変化しても接続できます。"
+  wrong:
+    a: "nodeのhostnameはmachineを識別するもので、workloadのendpointではありません。"
+    b: "container名はPod内部の構成要素で、discovery用identityではありません。"
+    d: "NodePortでServiceを公開できますが、clientはService abstractionを宛先にすべきです。"
+---

@@ -1,0 +1,18 @@
+---
+id: cka-q-0072
+exam: cka
+lang: ja
+scenario: "volumeが誤ったzoneにprovisionされ、配置済みPodへattachできません。"
+question: "この種の障害を防ぐbinding modeはどれですか。"
+options:
+  - { id: a, text: "Podの配置が判明するまでprovisionを待つWaitForFirstConsumer" }
+  - { id: b, text: "すべてのclassでImmediate bindingを使う" }
+  - { id: c, text: "手動binding modeのselector label" }
+  - { id: d, text: "classのRetain reclaim policy" }
+explanation:
+  correct: "遅延bindingではschedulerがzoneを選択した後にprovisionするため、zone依存driverで別zoneのvolumeができるのを防げます。"
+  wrong:
+    b: "Immediate provisioningこそが誤ったzoneに作成する原因です。"
+    c: "selector labelはstatic volumeとの照合に使い、provisionを遅延しません。"
+    d: "reclaimは削除後の扱いを決めるもので、配置時期とは関係ありません。"
+---

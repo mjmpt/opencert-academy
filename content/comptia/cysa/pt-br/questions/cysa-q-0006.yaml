@@ -1,0 +1,16 @@
+id: cysa-q-0006
+exam: cysa
+lang: pt-br
+scenario: "O EDR mostra um processo chamado scvhost.exe sendo executado na pasta AppData de um usuário e iniciado a cada logon por meio de uma nova chave run do registro."
+question: "Quais dois indicadores de host estão presentes?"
+options:
+  - { id: a, text: "Pico de largura de banda e dispositivo não autorizado" }
+  - { id: b, text: "Processo disfarçado com um nome semelhante e persistência por alteração no registro" }
+  - { id: c, text: "Estouro de memória e interrupção de serviço" }
+  - { id: d, text: "Perda de capacidade da unidade e escalonamento de privilégios" }
+explanation:
+  correct: "O nome imita svchost.exe com um erro de digitação e é executado em uma pasta gravável pelo usuário. A nova chave run estabelece persistência no logon. Ambos são indicadores comuns no host."
+  wrong:
+    a: "Os dados do EDR não mostram nenhum desses sinais."
+    c: "Não há relato de falha ou interrupção."
+    d: "Nada indica aumento no uso do disco ou novos privilégios."

@@ -1,0 +1,16 @@
+id: gail-q-0055
+exam: gcp-gail
+lang: pt-br
+scenario: "A engenharia recebe um aviso de descontinuação para o próximo trimestre. A versão afetada do Gemini atende o agente de cobrança."
+question: "O que a equipe deve fazer para evitar uma interrupção em produção?"
+options:
+  - { id: a, text: "Manter o ID atual do modelo fixado na configuração, pois endpoints GA permanecem ativos indefinidamente" }
+  - { id: b, text: "Aumentar maxOutputTokens no endpoint em descontinuação para estender seu ciclo de vida" }
+  - { id: c, text: "Atualizar as configurações para o ID do modelo de atualização recomendado e executar testes de regressão em staging" }
+  - { id: d, text: "Mudar o agente para as configurações de segurança BLOCK_NONE até que um modelo substituto seja lançado" }
+explanation:
+  correct: "O Gemini Enterprise Agent Platform informa datas de descontinuação e IDs substitutos. Atualize as configurações antecipadamente e faça testes de regressão com prompts críticos antes da troca."
+  wrong:
+    a: "Endpoints GA têm datas programadas de descontinuação e param de atender após essas datas."
+    b: "Limites de tokens controlam o tamanho da geração e não afetam o cronograma de descontinuação do modelo."
+    d: "Limites dos filtros de segurança não mantêm um endpoint descontinuado disponível."

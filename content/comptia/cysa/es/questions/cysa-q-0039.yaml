@@ -1,0 +1,20 @@
+id: cysa-q-0039
+exam: cysa
+lang: es
+scenario: Una imagen de disco pasa del responsable de respuesta al analista forense y luego al asesor legal externo.
+question: ¿Qué documento registra cada transferencia, hora y persona?
+options:
+- id: a
+  text: Acuerdo de nivel de servicio
+- id: b
+  text: Memorando de entendimiento
+- id: c
+  text: Formulario de cadena de custodia
+- id: d
+  text: Registro de riesgos
+explanation:
+  correct: La cadena de custodia documenta quién tuvo las pruebas, cuándo y qué hizo con ellas, para demostrar su integridad ante un tribunal.
+  wrong:
+    a: Define objetivos de servicio.
+    b: Registra un acuerdo entre partes.
+    d: Permite hacer seguimiento de los riesgos.

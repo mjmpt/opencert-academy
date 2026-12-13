@@ -1,0 +1,20 @@
+id: cysa-q-0066
+exam: cysa
+lang: pt-br
+scenario: Uma ferramenta de IA recomenda fechar alertas automaticamente. Algumas recomendações estavam erradas.
+question: Qual é o melhor controle?
+options:
+- id: a
+  text: Permitir que a ferramenta feche todos os alertas
+- id: b
+  text: Manter revisão humana antes do fechamento e acompanhar a precisão da ferramenta
+- id: c
+  text: Desativar o registro das ações da IA
+- id: d
+  text: Treiná-la somente com dados sem rótulos
+explanation:
+  correct: Supervisão humana e medição ajudam a gerenciar os riscos da IA nas operações.
+  wrong:
+    a: Há risco de perder incidentes.
+    c: Elimina a prestação de contas.
+    d: Piora a qualidade.

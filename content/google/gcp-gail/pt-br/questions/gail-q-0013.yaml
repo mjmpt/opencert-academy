@@ -1,0 +1,16 @@
+id: gail-q-0013
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma equipe migrou um modelo PyTorch para um slice de Cloud TPU e observou baixa utilização. Há desvios condicionais frequentes, tensores com dimensões dinâmicas e operações personalizadas executadas na CPU."
+question: "Por que as GPUs atendem melhor a essa carga que as Cloud TPUs?"
+options:
+  - { id: a, text: "Cloud TPUs não têm memória de alta largura de banda no chip e não executam multiplicações de matrizes" }
+  - { id: b, text: "O compilador XLA otimiza grafos matriciais estáticos para o array sistólico 128x128, então formas dinâmicas e operações personalizadas no ciclo principal de treinamento reduzem a eficiência da TPU" }
+  - { id: c, text: "Cloud TPUs aceitam apenas inferência e não executam ciclos de treinamento com várias etapas" }
+  - { id: d, text: "GPUs convertem automaticamente a lógica condicional do PyTorch em prompts do Gemini Enterprise Agent Platform" }
+explanation:
+  correct: "O XLA compila grafos estáticos para o array sistólico 128x128 da TPU e preenche dimensões desalinhadas. GPUs lidam melhor com dimensões dinâmicas, desvios frequentes e operações personalizadas."
+  wrong:
+    a: "Cloud TPUs têm HBM no chip e são especializadas em multiplicações de matrizes pelo array sistólico 128x128."
+    c: "Cloud TPUs são usadas em treinamentos de várias semanas ou meses quando as cargas correspondem a operações matriciais estáticas."
+    d: "GPUs executam nativamente operações personalizadas de PyTorch e JAX, em vez de converter código em prompts."

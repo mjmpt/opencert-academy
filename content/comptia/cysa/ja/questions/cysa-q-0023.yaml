@@ -1,0 +1,20 @@
+id: cysa-q-0023
+exam: cysa
+lang: ja
+scenario: アナリストがサーバーに対してnmap -sVを実行すると、ポート3389が開いており、Microsoft Terminal Servicesが使われていると表示されました。
+question: この結果から何が分かりますか。
+options:
+- id: a
+  text: サーバーに既知のリモートコード実行脆弱性がある
+- id: b
+  text: Remote Desktopが待ち受けており、スキャン元から到達できる
+- id: c
+  text: サーバーが侵害されている
+- id: d
+  text: Remote Desktopでネットワークレベル認証が必須である
+explanation:
+  correct: -sVオプションは開いているポートのサービスとバージョンを識別します。公開状態が分かるため、アナリストはポリシーと脆弱性情報を照合します。
+  wrong:
+    a: Nmapのバージョン検出は脆弱性をテストしません。
+    c: ポートが開いていることは侵害の証拠ではありません。
+    d: -sVからその設定は分かりません。

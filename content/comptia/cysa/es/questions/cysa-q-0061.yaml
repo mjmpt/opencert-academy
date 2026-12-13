@@ -1,0 +1,20 @@
+id: cysa-q-0061
+exam: cysa
+lang: es
+scenario: Un informe de inteligencia califica como confiable una fuente, pero indica que la afirmación concreta no está confirmada.
+question: ¿Cómo debería usarla el SOC?
+options:
+- id: a
+  text: Bloquear todo el país mencionado en el informe
+- id: b
+  text: Ignorarla por completo
+- id: c
+  text: Publicarla para los clientes
+- id: d
+  text: Usarla para búsqueda y supervisión mientras se intenta confirmar
+explanation:
+  correct: Antes de actuar, valore la fiabilidad de la fuente y el nivel de confianza de la información.
+  wrong:
+    a: Reacción excesiva.
+    b: Se pierde contexto potencialmente útil.
+    c: No está confirmada.

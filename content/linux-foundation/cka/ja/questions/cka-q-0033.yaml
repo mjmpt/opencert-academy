@@ -1,0 +1,18 @@
+---
+id: cka-q-0033
+exam: cka
+lang: ja
+scenario: "ConfigMap更新後も、そこから注入したenvironment variableに古い値が残っています。"
+question: "ここでmounted fileとenvironment variableの動作が異なる理由は何ですか。"
+options:
+  - { id: a, text: "environment variableはcontainer開始時に固定される一方、volume fileはその場で更新される" }
+  - { id: b, text: "environment variableは5分ごとに更新される" }
+  - { id: c, text: "kubeletはnodeごとにenv値を永久にcacheする" }
+  - { id: d, text: "ConfigMapは初回利用後にenvironment variableへ渡せない" }
+explanation:
+  correct: "environment variableはcontainer作成時に投影されます。volume mountは後のConfigMap更新を反映します。"
+  wrong:
+    b: "稼働中containerのenvironmentを定期更新するtimerはありません。"
+    c: "そのようなcacheがあると、新規containerにも正しい値を渡せません。"
+    d: "後のConfigMap値も、新しいcontainerやmounted fileで利用できます。"
+---

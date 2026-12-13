@@ -9,7 +9,7 @@ options:
   - { id: c, text: "Roteador" }
   - { id: d, text: "Balanceador de carga com verificações de integridade" }
 explanation:
-  correct: "Balanceadores de carga distribuem as requisições entre os servidores e deixam de enviar para os que falham nas verificações de integridade."
+  correct: "Um balanceador distribui as requisições. Quando o limite configurado de falhas é atingido, servidores não saudáveis deixam de ser elegíveis para novas conexões."
   wrong:
     a: "Atende requisições de clientes para fora da rede."
     b: "Detecta, mas não distribui tráfego."

@@ -1,0 +1,20 @@
+id: cysa-q-0089
+exam: cysa
+lang: pt-br
+scenario: O NIST SP 800-61 Rev. 3 alinha a resposta a incidentes às seis funções de um framework.
+question: Qual framework?
+options:
+- id: a
+  text: ISO 9001
+- id: b
+  text: ITIL
+- id: c
+  text: NIST Cybersecurity Framework 2.0
+- id: d
+  text: OWASP Top 10
+explanation:
+  correct: A Revisão 3 mapeia a resposta a incidentes para Governar, Identificar, Proteger, Detectar, Responder e Recuperar do CSF 2.0.
+  wrong:
+    a: Gerenciamento da qualidade.
+    b: Gerenciamento de serviços de TI.
+    d: Riscos web.

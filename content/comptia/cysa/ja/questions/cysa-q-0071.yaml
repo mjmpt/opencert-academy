@@ -1,0 +1,20 @@
+id: cysa-q-0071
+exam: cysa
+lang: ja
+scenario: 企業のWebアプリケーションに対する外部スキャンを本番環境で予定しています。
+question: 事前に整えておくべきものは何ですか。
+options:
+- id: a
+  text: 新しいファイアウォール
+- id: b
+  text: より大きなサーバー
+- id: c
+  text: すべてのログ記録を無効にする
+- id: d
+  text: 書面による許可、明確な範囲、担当者と合意した実施時刻
+explanation:
+  correct: テストには許可とルールオブエンゲージメントが必要です。
+  wrong:
+    a: 前提条件ではありません。
+    b: 前提条件ではありません。
+    c: 誤りです。

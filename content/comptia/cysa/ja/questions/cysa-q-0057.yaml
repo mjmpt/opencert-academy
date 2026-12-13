@@ -1,0 +1,20 @@
+id: cysa-q-0057
+exam: cysa
+lang: ja
+scenario: アナリストはすべてのエンドポイントでファイルハッシュを検索し、一致したプロセスをすぐ停止したいと考えています。
+question: 適したツールはどれですか。
+options:
+- id: a
+  text: SIEMダッシュボードだけ
+- id: b
+  text: NetFlowコレクター
+- id: c
+  text: 脆弱性スキャナー
+- id: d
+  text: EDRプラットフォーム
+explanation:
+  correct: EDRでは全エンドポイントを対象に検索し、対応操作を実行できます。
+  wrong:
+    a: 検索できますが、エンドポイント上の操作はできません。
+    b: ネットワークの概要情報です。
+    c: リアルタイム対応用ではありません。

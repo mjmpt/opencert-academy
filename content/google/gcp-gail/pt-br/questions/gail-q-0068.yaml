@@ -1,0 +1,15 @@
+id: gail-q-0068
+exam: gcp-gail
+lang: pt-br
+scenario: "Um comitê de arquitetura avalia substituir um prompt few-shot de extração com 2.000 tokens por ajuste eficiente em parâmetros no Agent Platform."
+question: "Selecione os DOIS motivos válidos para adotar ajuste eficiente em parâmetros nesse cenário."
+options:
+  - { id: a, text: "Substituir instruções few-shot longas encurta prompts, reduzindo latência de inferência e custo" }
+  - { id: b, text: "O ajuste elimina a necessidade de grounding quando políticas da empresa mudam toda semana" }
+  - { id: c, text: "O ajuste eficiente em parâmetros retreina do zero todos os pesos do modelo de base" }
+  - { id: d, text: "O ajuste melhora a consistência de sintaxe especializada e regras do domínio quando há exemplos rotulados" }
+explanation:
+  correct: "Atualizar poucos parâmetros melhora a consistência da sintaxe especializada. Dispensar instruções few-shot extensas em cada chamada reduz a latência e o custo de inferência."
+  wrong:
+    b: "O ajuste adapta comportamento e formato, mas fatos que mudam rapidamente ainda exigem grounding ou RAG."
+    c: "Atualizar todos os parâmetros é ajuste fino completo. O ajuste eficiente em parâmetros atualiza apenas um subconjunto pequeno."

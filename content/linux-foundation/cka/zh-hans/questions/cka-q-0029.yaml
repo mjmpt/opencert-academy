@@ -1,0 +1,18 @@
+---
+id: cka-q-0029
+exam: cka
+lang: zh-hans
+scenario: "ConfigMap 更新后，mounted properties file 已改变，但 application 忽略了新内容。"
+question: "哪项消费方式的特点可以解释这种行为？"
+options:
+  - { id: a, text: "任何 mounted file 变化都必须先删除 Pod" }
+  - { id: b, text: "ConfigMap mount 中的 file 永远不会更新" }
+  - { id: c, text: "application 必须重新加载或重启，才能识别 mounted file 的变化" }
+  - { id: d, text: "environment variable 会自动更新 mounted file" }
+explanation:
+  correct: "mounted file 会原位更新，但 process 必须重新加载配置或重启才能注意到变化。"
+  wrong:
+    a: "无需删除 Pod 就能看到 mounted file 更新。"
+    b: "通过 volume 投影的 ConfigMap file 会在运行中的 Pod 内更新。"
+    d: "environment variable 是另一种在启动时固定的投影方式，不会写入 file。"
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0082
+exam: cysa
+lang: es
+scenario: Se instalan parches en todos los servidores a la vez, sin probarlos, y una aplicación crítica deja de funcionar.
+question: ¿Qué práctica faltó?
+options:
+- id: a
+  text: Transferencia del riesgo
+- id: b
+  text: Búsqueda de amenazas
+- id: c
+  text: Escaneo de vulnerabilidades
+- id: d
+  text: Pruebas e implementación gradual como parte de la gestión de parches
+explanation:
+  correct: Pruebe los parches, impleméntelos por etapas y tenga planes de reversión.
+  wrong:
+    a: No guarda relación.
+    b: No guarda relación.
+    c: El problema ya se detectó.

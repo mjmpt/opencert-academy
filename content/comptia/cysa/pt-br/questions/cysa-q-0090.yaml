@@ -1,0 +1,20 @@
+id: cysa-q-0090
+exam: cysa
+lang: pt-br
+scenario: Executivos discutem um ataque simulado de ransomware em torno de uma mesa, tomando decisões sem tocar nos sistemas.
+question: Que tipo de exercício é esse?
+options:
+- id: a
+  text: Exercício em escala real
+- id: b
+  text: Exercício de mesa
+- id: c
+  text: Teste de penetração
+- id: d
+  text: Teste paralelo
+explanation:
+  correct: Exercícios de mesa testam decisões e comunicação sem impacto nos sistemas.
+  wrong:
+    a: Envolve ações reais.
+    c: É um teste técnico.
+    d: Executa sistemas em paralelo.

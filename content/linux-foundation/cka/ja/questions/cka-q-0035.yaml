@@ -1,0 +1,18 @@
+---
+id: cka-q-0035
+exam: cka
+lang: ja
+scenario: "HPAでDeployment apiをreplica 3から12まで、CPU 60%を目標にscaleしたいと考えています。"
+question: "kubectl autoscaleでCPU percentageを指定する基本形式を入力してください: ____"
+options:
+  - { id: a, text: "kubectl scale deployment api --hpa=60" }
+  - { id: b, text: "kubectl hpa create api 60 3 12" }
+  - { id: c, text: "kubectl autoscale api --cpu=60 --replicas=3-12" }
+  - { id: d, text: "kubectl autoscale deployment api --cpu-percent=60 --min=3 --max=12" }
+explanation:
+  correct: "標準的な指定形式では、kubectl autoscaleにcpu-percent、min、maxを渡してHPAを作成します。"
+  wrong:
+    a: "scaleはreplicaを直接変更するため、HPAのtargetは宣言できません。"
+    b: "kubectl hpa createはautoscale commandの形式ではありません。"
+    c: "この文法では--cpuや範囲形式のreplica flagでHPAの上限を作成できません。"
+---

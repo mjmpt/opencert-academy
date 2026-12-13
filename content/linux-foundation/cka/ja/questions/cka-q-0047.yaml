@@ -1,0 +1,22 @@
+---
+id: cka-q-0047
+exam: cka
+lang: ja
+scenario: 同じPod内のcontainer同士が、localhost経由で安定して通信できます。
+question: この動作を可能にするnetwork namespaceの性質はどれですか。
+options:
+- id: a
+  text: 既定ですべてのPodがnodeのnetwork namespaceを共有する
+- id: b
+  text: Pod内containerはloopbackを含む1つのnetwork namespaceを共有する
+- id: c
+  text: ServiceがlocalhostをPod IPへ書き換える
+- id: d
+  text: CNIがcontainerごとに異なるlocalhostを割り当てる
+explanation:
+  correct: Pod内containerはnetwork namespaceを共有するため、sidecar間でもlocalhostを共通で使えます。
+  wrong:
+    a: node namespaceを共有するのはhostNetworkを使う例外で、Podの既定動作ではありません。
+    c: Serviceの仕組みはloopback トラフィックを書き換えません。
+    d: CNIはPod interfaceを設定しますが、containerごとにloopbackを分離しません。
+---

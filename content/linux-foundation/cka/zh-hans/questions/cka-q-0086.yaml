@@ -1,0 +1,18 @@
+---
+id: cka-q-0086
+exam: cka
+lang: zh-hans
+scenario: "现有 Pod 运行正常，但 kubectl command 卡住。"
+question: "首先应检查哪个 component？"
+options:
+  - { id: a, text: "只看 scheduler binding event" }
+  - { id: b, text: "ingress controller Pod log" }
+  - { id: c, text: "metrics server 的 top 输出" }
+  - { id: d, text: "API server health endpoint /healthz 和 /readyz" }
+explanation:
+  correct: "kubectl 无响应应先通过 API server health endpoint 检查响应能力，再深入排查其他组件。"
+  wrong:
+    a: "scheduler 故障会使新 Pod 等待，但 kubectl 读取仍然能工作。"
+    b: "edge log 无法解释 control plane API 卡住。"
+    c: "metrics 可用性不会决定 kubectl 是否有响应。"
+---

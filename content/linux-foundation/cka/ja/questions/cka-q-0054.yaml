@@ -1,0 +1,18 @@
+---
+id: cka-q-0054
+exam: cka
+lang: ja
+scenario: "cluster内部のclientだけが、DNS nameでAPIへ接続できるようにします。"
+question: "どのService typeが適切ですか。"
+options:
+  - { id: a, text: "public addressを公開するLoadBalancer" }
+  - { id: b, text: "cluster内向けの既定値であるClusterIP" }
+  - { id: c, text: "cloud hostnameへaliasするExternalName" }
+  - { id: d, text: "全nodeで外部公開するNodePort" }
+explanation:
+  correct: "ClusterIPはcluster内部だけから到達できるvirtual IPとDNS nameを割り当てます。"
+  wrong:
+    a: "LoadBalancerは不要な外部clientにも到達可能にします。"
+    c: "ExternalNameは外部DNS nameをaliasし、Pod backendを公開するものではありません。"
+    d: "NodePortはcluster境界の外にもServiceを公開します。"
+---

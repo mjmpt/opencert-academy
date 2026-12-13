@@ -7,9 +7,9 @@ options:
   - { id: a, text: "Colocar el recuento final antes de cualquier paso de razonamiento en los ejemplos few-shot" }
   - { id: b, text: "Pedir al modelo que primero describa la imagen y después explique por qué, separando la percepción del razonamiento" }
   - { id: c, text: "Activar Grounding with Google Search junto con todas las entradas multimedia de Cloud Storage" }
-  - { id: d, text: "Conceder roles/storage.objectViewer para el acceso a gs:// y bajar la temperatura hacia 0 si aparecen alucinaciones" }
+  - { id: d, text: "Conceder roles/storage.objectViewer para el acceso a gs:// y, en modelos que admiten muestreo personalizado, bajar la temperatura si aparecen alucinaciones" }
 explanation:
-  correct: "El prompting diagnóstico separa los errores de lectura de la imagen de los errores lógicos al verificar la descripción antes del razonamiento, mientras que las entradas multimedia de Cloud Storage requieren roles/storage.objectViewer y una temperatura más baja reduce las alucinaciones visuales."
+  correct: "El prompting diagnóstico separa los errores de lectura de la imagen de los errores lógicos al verificar la descripción antes del razonamiento. En modelos que admiten parámetros de muestreo personalizados, una temperature más baja puede reducir las alucinaciones. Las entradas multimedia de Cloud Storage requieren roles/storage.objectViewer para el agente de servicio y, en Interactions API, también para el llamador."
   wrong:
     a: "Poner las respuestas antes del razonamiento es un antipatrón que reduce la exactitud del razonamiento."
-    c: "Grounding with Google Search debe desactivarse al procesar entradas multimedia de Cloud Storage."
+    c: "Grounding with Google Search añade contexto de la web pública y no es necesario para leer contenido multimedia de Cloud Storage; use grounding solo si la tarea necesita datos de la web pública."

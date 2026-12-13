@@ -1,0 +1,20 @@
+id: cysa-q-0099
+exam: cysa
+lang: ja
+scenario: チームはパッチの予定が決まるとチケットをクローズし、SLA準拠率は完璧に見えますが、再スキャンでは脆弱性が残っています。
+question: 何を変更すべきですか。
+options:
+- id: a
+  text: 再スキャンをやめる
+- id: b
+  text: SLA目標を引き上げる
+- id: c
+  text: チケット数だけを報告する
+- id: d
+  text: 再スキャンで修正を確認した時点でSLAの計測を止める
+explanation:
+  correct: 検証済み修正を基準にすると、指標が実態を正しく示します。
+  wrong:
+    a: 問題を隠します。
+    b: 測定方法は改善しません。
+    c: 同じ問題です。

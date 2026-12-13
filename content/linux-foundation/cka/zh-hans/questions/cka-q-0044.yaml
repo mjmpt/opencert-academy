@@ -1,0 +1,21 @@
+id: cka-q-0044
+exam: cka
+lang: zh-hans
+scenario: 内存压力下有两个符合条件的 Pod，priority 相同，且各自 requests 256 MiB。Pod X 使用 512 MiB，Pod
+  Y 使用 320 MiB。
+question: 哪个 Pod 会优先进入驱逐顺序？
+options:
+- id: a
+  text: kubelet 随机选择 node
+- id: b
+  text: 按 Pod 名称的字母顺序
+- id: c
+  text: Pod X 的使用量超过 requests 更多
+- id: d
+  text: 总是按创建 timestamp 排序
+explanation:
+  correct: '两个 Pod 都超过 requests，且 priority 相同。X 超过 256 MiB，Y 超过 64 MiB，因此 X 排在前面。QoS class 本身不能决定驱逐顺序。'
+  wrong:
+    a: 'Y 超过 requests 的幅度小于 X，在此条件下不会排在 X 前面。'
+    b: 'priority 相同，需比较超出 requests 的使用量。'
+    d: '比较测得的超额即可确定顺序，无需比较启动时间。'

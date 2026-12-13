@@ -1,0 +1,20 @@
+id: cysa-q-0090
+exam: cysa
+lang: ja
+scenario: 経営陣がシステムに触れず、模擬ランサムウェア攻撃についてテーブルを囲んで判断を話し合っています。
+question: これはどの種類の演習ですか。
+options:
+- id: a
+  text: 実動演習
+- id: b
+  text: 机上演習
+- id: c
+  text: 侵入テスト
+- id: d
+  text: 並行テスト
+explanation:
+  correct: 机上演習はシステムへ影響を与えず、判断と連絡の流れを試します。
+  wrong:
+    a: 実際の操作を伴います。
+    c: 技術テストです。
+    d: システムを並行稼働させます。

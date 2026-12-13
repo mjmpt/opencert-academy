@@ -1,0 +1,18 @@
+---
+id: cka-q-0078
+exam: cka
+lang: zh-hans
+scenario: "claim 和可用 PV 看起来完全相同，却没有发生绑定。"
+question: "哪种检查最快能发现不匹配？"
+options:
+  - { id: a, text: "Pod log 和 ingress log" }
+  - { id: b, text: "只列出 StorageClass" }
+  - { id: c, text: "只检查 node condition" }
+  - { id: d, text: "并排查看 kubectl get pv 与 pvc，再通过 describe pvc 检查 binder event" }
+explanation:
+  correct: "并列的资源清单与 binder event 会列出 class、mode、size 和 selector 的比较结果，解释 Pending 状态。"
+  wrong:
+    a: "application 和 edge log 都处于 binding 之后的流程。"
+    b: "只列 class 无法确认 claim 侧的字段是否匹配。"
+    c: "node condition 不会说明 storage matching 的情况。"
+---

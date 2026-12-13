@@ -34,10 +34,10 @@ Model Garden は 3 つのモデルファミリーを扱います。Google の第
 モデルを選ぶことは、Agent Platform のモデルガイドに記載された 7 つの基準にわたる、ビジネス面とアーキテクチャ面のトレードオフです。
 
 - **モダリティと機能。** 入力と出力をタスクに合わせます。Gemini モデルは、テキスト、画像、動画、音声、コードを扱うほか、思考モデル、インターフェース操作のための Computer Use、バウンディングボックス検出などの特殊な機能も備えています。Gemini Nano Banana 2.1 や Gemini 3 Pro Image のような画像モデルは、ビジュアル資産を作成・編集します。Veo 3.1 や Gemini Omni 1.2 Flash は動画を生成し、Lyria モデルは音楽と音声クリップを生成します。
-- **コンテキストウィンドウ。** 長いドキュメントには、大きなコンテキストウィンドウ向けに構築されたモデルが必要です。Gemini 4 Argon（最大 100 万トークンの長い出力生成）、Gemini 2.5 Pro（100 万トークンのコンテキスト）、Gemini 3.1 Pro などのモデルは、1 つのプロンプトで大量の提出書類や複数ファイルのコードベースを扱えます。一方、Gemma 3 のような小型のオープンモデルは、128K のコンテキストウィンドウを提供します。
+- **コンテキストウィンドウ。** 長いドキュメントには、大きなコンテキストウィンドウ向けに構築されたモデルが必要です。Gemini 4 Argon は最大 100 万トークンの長い出力生成に対応します。この上限は出力についてのものであり、入力コンテキストウィンドウを示すものではありません。Google は Gemini 4 Hydrogen とプレビュー版 Gemini 3.1 Pro について、100 万トークンのコンテキストウィンドウを説明しています。Gemini 2.5 Pro は 2026 年 10 月 20 日に提供終了しました。ワークロードの規模を決める前に、現在のモデル制限を確認してください。Gemma 3 は 128K のコンテキストウィンドウを提供します。
 - **セキュリティとガバナンス。** そのモデルが Model Garden の組織ポリシーで管理できるか、セキュリティスキャンを通過しているか、また Agent Gateway、IAM、組み込みのセーフティフィルターの背後にルーティングできるかを確認します。
 - **提供状況と信頼性。** 本番のワークロードには、安定したライフサイクルが必要です。標準トラックの一般提供（GA）Gemini モデルは、初回リリース後少なくとも 12 か月間利用できます。提供期間が短いモデルでは、廃止日が発表されてから少なくとも 45 日間の移行期間が与えられます。プレビューモデルは GA の廃止保証の対象外であり、移行計画なしに本番の SLA の基盤とすべきではありません。
-- **コストとパフォーマンス。** 大量処理で、レイテンシーに敏感なタスクには、Gemini 3.1 Flash-Lite（低レイテンシーの LLM トラフィック向けに Google が最もコスト効率の高いモデルとしている）や Gemini 2.5 Flash-Lite のような、小型で高速な階層が適しています。一方、Gemini 3.5 Flash は、Flash 階層の価格で Pro に近いコーディングと並列のエージェント性能を提供します。金融、法務、科学分野にわたる深い多段階の作業には、Gemini 4 Argon や Gemini 4 Carbon のようなフロンティアモデルが正当化されます。消費オプションには、Standard Pay-as-you-go、Priority Pay-as-you-go、Flex Pay-as-you-go があります。Model Garden のオープンモデルは、チューニング、エンドポイントの予測、Colab Enterprise について計算料金が発生することに注意してください。
+- **コストとパフォーマンス。** 大量処理で、レイテンシーに敏感なタスクには、Gemini 3.1 Flash-Lite（低レイテンシーの LLM トラフィック向けに Google が最もコスト効率の高いモデルとしている）や Gemini 3.5 Flash-Lite のような、小型で高速な階層が適しています。一方、Gemini 3.5 Flash は、Flash 階層の価格で Pro に近いコーディングと並列のエージェント性能を提供します。金融、法務、科学分野にわたる深い多段階の作業には、Gemini 4 Argon や Gemini 4 Carbon のようなフロンティアモデルが正当化されます。消費オプションには、Standard Pay-as-you-go、Priority Pay-as-you-go、Flex Pay-as-you-go があります。Model Garden のオープンモデルは、チューニング、エンドポイントの予測、Colab Enterprise について計算料金が発生することに注意してください。
 - **カスタマイズ。** プロンプト設計では不十分な場合、候補モデルが教師ありファインチューニング、プリファレンスチューニング、強化学習ファインチューニングをサポートしているか、またはカスタムのノートブックでのチューニング用にオープンウェイトを提供しているかを確認します。
 
 ### ビジネスユースケース：作成、要約、発見、自動化
@@ -51,9 +51,9 @@ Model Garden は 3 つのモデルファミリーを扱います。Google の第
 
 | モデルの階層またはオプション | 例のモデル | 典型的な強み | 主なトレードオフ |
 |---|---|---|---|
-| フロンティアおよび Pro の推論 | Gemini 4 Argon、Gemini 4 Carbon、Gemini 2.5 Pro | 深い多段階の推論、コーディング、法務・金融の作業、最大 100 万トークンのコンテキスト | Flash-Lite 階層より、トークン単価と遅延が高い |
-| バランス型の Flash の主力 | Gemini 3.8 Flash、Gemini 3.5 Flash、Gemini 2.5 Flash | 長期的なコーディング、自律型エージェント、制御された思考の予算 | Argon ほど超深いフロンティア研究には特化していない |
-| 大量処理向けの Flash-Lite | Gemini 3.1 Flash-Lite、Gemini 3.5 Flash-Lite、Gemini 2.5 Flash-Lite | 高スループットのトラフィックに対する最低コストと最低レイテンシー | 複雑なタスクでの深い推論の余地が狭い |
+| フロンティアおよび Pro の推論 | Gemini 4 Argon、Gemini 4 Carbon | 深い多段階の推論とコーディング。Argon は最大 100 万トークンの出力に対応し、Gemini 4 Hydrogen は 100 万トークンの入力コンテキストを持つ | Flash-Lite 階層より、トークン単価と遅延が高い |
+| バランス型の Flash の主力 | Gemini 3.8 Flash、Gemini 3.5 Flash | 長期的なコーディング、自律型エージェント、制御された思考の予算 | Argon ほど超深いフロンティア研究には特化していない |
+| 大量処理向けの Flash-Lite | Gemini 3.1 Flash-Lite、Gemini 3.5 Flash-Lite | 高スループットのトラフィックに対する最低コストと最低レイテンシー | 複雑なタスクでの深い推論の余地が狭い |
 | パートナーモデルとオープンモデル | Claude、Grok、Mistral AI、Gemma、Llama、DeepSeek、Qwen | ベンダーの多様性、オープンウェイトのカスタマイズ、移植可能な提供 | オープンモデルは、エンドポイントの計算とセキュリティレビューの支払いが必要 |
 
 ## 実際の仕組み
@@ -69,8 +69,8 @@ Logistics Model Selection Worksheet (Gemini Enterprise Agent Platform)
    Lifecycle  : GA 12-month track (released May 7, 2026; retired May 7, 2027 or later)
 
 2. Legal vendor contract review (300-page PDFs, complex clause reasoning)
-   Criteria   : 1M token context window, deep multi-step reasoning, citation quality
-   Choice     : Gemini 4 Argon or Gemini 2.5 Pro via MaaS + RAG Engine
+   Criteria   : 1M token input context window, deep multi-step reasoning, citation quality
+   Choice     : Gemini 4 Hydrogen via MaaS + RAG Engine
    Lifecycle  : Monitor retirement schedule; verify migration path before 2026/2027 dates
 
 3. Customer shipment tracking chatbot (low-latency voice/text responses)
@@ -90,7 +90,7 @@ Logistics Model Selection Worksheet (Gemini Enterprise Agent Platform)
 
 - **すべてのワークロードにフロンティアモデルを使うこと。** 単純で大量処理の分類や抽出を最上位の推論モデルにルーティングすると、コストとレイテンシーが不必要に膨らみます。
 - **フォールバックなしでプレビューモデルを本番にデプロイすること。** プレビューモデルには GA の廃止保証がありません。本番アプリには、少なくとも 12 か月の提供期間を持つ GA モデル、またはテスト済みの移行計画が必要です。
-- **古い GA モデルの廃止日を無視すること。** Gemini 2.5 Pro や Gemini 2.5 Flash のようなモデルには固定の廃止日があるため、チームはライフサイクルの表で代替 ID を監視しなければなりません。
+- **古い GA モデルの廃止日を無視すること。** Gemini 2.5 Pro、Gemini 2.5 Flash、Gemini 2.5 Flash-Lite は 2026 年 10 月 20 日に提供終了しました。過去の例として扱い、移行前に Google のライフサイクル表で現在の代替 ID を確認してください。
 - **オープンモデルを Cloud で無料で実行できると考えること。** オープンウェイトモデルには独自の API 上乗せ料金はありませんが、カスタムトレーニング、エンドポイントを提供する VM、Colab Enterprise については、依然として計算料金を支払います。
 - **Model Garden の組織ポリシーを省略すること。** 組織レベルの許可リストがなければ、チームは審査されていないか、フラグの立ったサードパーティのチェックポイントをデプロイし、セキュリティ基準に違反してしまう可能性があります。
 

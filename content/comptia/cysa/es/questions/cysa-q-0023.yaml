@@ -1,0 +1,20 @@
+id: cysa-q-0023
+exam: cysa
+lang: es
+scenario: Un analista ejecuta nmap -sV contra un servidor y ve el puerto 3389 abierto con Microsoft Terminal Services.
+question: ¿Qué indica esta salida al analista?
+options:
+- id: a
+  text: Que el servidor tiene una vulnerabilidad conocida de ejecución remota de código
+- id: b
+  text: Que Remote Desktop escucha y es accesible desde el host de escaneo
+- id: c
+  text: Que el servidor está vulnerado
+- id: d
+  text: Que Remote Desktop requiere autenticación a nivel de red
+explanation:
+  correct: La opción -sV identifica el servicio y la versión en los puertos abiertos. Muestra exposición, que el analista debe comprobar según la política y los datos de vulnerabilidades.
+  wrong:
+    a: La detección de versiones de Nmap no busca vulnerabilidades.
+    c: Un puerto abierto no demuestra que haya una vulneración.
+    d: -sV no muestra esa configuración.

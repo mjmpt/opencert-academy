@@ -1,0 +1,16 @@
+id: gail-q-0072
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma arquiteta quer bloquear injeção de prompt nas mensagens e inspecionar payloads externos de ferramentas Model Context Protocol (MCP) num ponto central, sem duplicar filtros nos agentes."
+question: "Qual padrão de implantação atende a esse requisito?"
+options:
+  - { id: a, text: "Incorporar regras regex ao prompt de usuário de cada agente individual" }
+  - { id: b, text: "Configurar políticas Model Armor no Agent Gateway para tráfego de entrada e saída" }
+  - { id: c, text: "Definir temperatura como 0.0 em todos os servidores MCP externos" }
+  - { id: d, text: "Confiar apenas no modo INSPECT_ONLY para remover dados sensíveis das mensagens em trânsito" }
+explanation:
+  correct: "O Model Armor no Agent Gateway inspeciona entradas Client-to-Agent e saídas Agent-to-Anywhere, detectando injeção de prompt, jailbreaks e riscos em payloads MCP."
+  wrong:
+    a: "Regras por agente duplicam trabalho e são fáceis de contornar com ataques de injeção."
+    c: "A temperatura controla a aleatoriedade dos tokens. Ela não inspeciona o tráfego do gateway."
+    d: "INSPECT_ONLY remove dados sensíveis apenas dos registros. Para removê-los do tráfego em tempo real, use INSPECT_AND_BLOCK com um modelo de desidentificação."

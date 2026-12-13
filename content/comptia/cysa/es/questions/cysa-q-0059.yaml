@@ -1,0 +1,20 @@
+id: cysa-q-0059
+exam: cysa
+lang: es
+scenario: Un analista plantea que los atacantes usan WMI para moverse lateralmente y busca pruebas en los registros sin que se haya activado una alerta.
+question: ¿Qué actividad es?
+options:
+- id: a
+  text: Contención de incidentes
+- id: b
+  text: Búsqueda de amenazas
+- id: c
+  text: Escaneo de vulnerabilidades
+- id: d
+  text: Prueba de penetración
+explanation:
+  correct: La búsqueda de amenazas investiga amenazas de forma proactiva a partir de hipótesis.
+  wrong:
+    a: Se realiza después de confirmar un incidente.
+    c: Encuentra debilidades.
+    d: Simulación autorizada de un ataque.

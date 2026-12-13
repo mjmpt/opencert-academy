@@ -1,0 +1,20 @@
+id: cysa-q-0021
+exam: cysa
+lang: pt-br
+scenario: Uma varredura sem credenciais em servidores Linux informa apenas portas abertas e alguns achados baseados em banners. A equipe suspeita que muitos patches ausentes não estão sendo detectados.
+question: Que mudança fornece a visão mais precisa dos patches?
+options:
+- id: a
+  text: Verificar mais portas
+- id: b
+  text: Executar a varredura pela internet
+- id: c
+  text: Usar varreduras autenticadas com uma conta dedicada de privilégio mínimo
+- id: d
+  text: Trocar para um scanner passivo
+explanation:
+  correct: As varreduras autenticadas fazem login e leem pacotes instalados, patches e configurações, o que reduz falsos positivos e falsos negativos. A conta de varredura deve ser protegida.
+  wrong:
+    a: Mais portas não revelam os pacotes instalados.
+    b: Varreduras externas veem ainda menos.
+    d: Ferramentas passivas observam o tráfego, não as versões dos pacotes.

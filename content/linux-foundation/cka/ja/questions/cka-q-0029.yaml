@@ -1,0 +1,18 @@
+---
+id: cka-q-0029
+exam: cka
+lang: ja
+scenario: "ConfigMapを更新してmounted properties fileは変わりましたが、applicationが変更を無視しています。"
+question: "その動作を説明するのはどの消費方法の性質ですか。"
+options:
+  - { id: a, text: "mounted fileを変更するには必ずPodを削除する必要がある" }
+  - { id: b, text: "ConfigMap mountのfileは更新されない" }
+  - { id: c, text: "mounted fileの変更を認識するには、applicationがreloadまたはrestartする必要がある" }
+  - { id: d, text: "environment variableがmounted fileを自動更新する" }
+explanation:
+  correct: "mounted fileはその場で更新されますが、processが変更を認識するには設定のreloadかrestartが必要です。"
+  wrong:
+    a: "mounted fileを見えるようにするためにPodの削除は不要です。"
+    b: "volume経由のConfigMap fileは、実行中のPod内でも更新されます。"
+    d: "environment variableは開始時に固定される別の投影方法で、fileを書き換えるものではありません。"
+---

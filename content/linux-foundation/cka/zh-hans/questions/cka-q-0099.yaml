@@ -1,0 +1,18 @@
+---
+id: cka-q-0099
+exam: cka
+lang: zh-hans
+scenario: "Pod 列表显示 Ready，但 EndpointSlice 为空。"
+question: "哪种不匹配最常导致这种状态？"
+options:
+  - { id: a, text: "etcd member 延迟" }
+  - { id: b, text: "NodePort range 耗尽" }
+  - { id: c, text: "Service selector 与 Pod label 不匹配，或 port name 不一致" }
+  - { id: d, text: "CoreDNS cache TTL 太长" }
+explanation:
+  correct: "Pod Ready 但 slice 为空，通常是 discovery selector 或 named port 未匹配，因此没有发布 address。"
+  wrong:
+    a: "etcd 延迟会明显影响广泛的 control operation。"
+    b: "port range 用于分配暴露端口，不决定 endpoint membership。"
+    d: "cache TTL 会影响记录创建后的应答。"
+---

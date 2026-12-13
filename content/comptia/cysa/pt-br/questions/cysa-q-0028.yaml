@@ -1,0 +1,20 @@
+id: cysa-q-0028
+exam: cysa
+lang: pt-br
+scenario: Um vetor CVSS mostra AV:N, PR:N e UI:N para uma falha em um servidor web público.
+question: O que essas métricas base informam ao analista?
+options:
+- id: a
+  text: A falha exige acesso físico, privilégios elevados e ajuda do usuário
+- id: b
+  text: A falha afeta apenas a disponibilidade
+- id: c
+  text: O fabricante lançou um exploit
+- id: d
+  text: Ela pode ser atacada pela rede, sem privilégios e sem interação do usuário
+explanation:
+  correct: Attack Vector Network, Privileges Required None e User Interaction None descrevem condições de ataque mais fáceis, que elevam a pontuação e a urgência em sistemas expostos.
+  wrong:
+    a: Esses valores significam o oposto.
+    b: Essas métricas não descrevem o impacto.
+    c: A maturidade do exploit é uma métrica de ameaça, não uma dessas métricas.

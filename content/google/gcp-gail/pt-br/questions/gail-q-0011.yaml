@@ -1,0 +1,16 @@
+id: gail-q-0011
+exam: gcp-gail
+lang: pt-br
+scenario: "A equipe de RH quer que funcionários pesquisem políticas internas no SharePoint, Jira e Confluence em um mês, sem aguardar o desenvolvimento de software personalizado."
+question: "Qual camada da arquitetura de IA generativa do Google Cloud atende diretamente a essa necessidade?"
+options:
+  - { id: a, text: "A camada de aplicações, com Gemini Enterprise, conectores SaaS prontos e acesso que respeita permissões" }
+  - { id: b, text: "A camada de infraestrutura, provisionando slices brutas de Cloud TPU no Compute Engine" }
+  - { id: c, text: "A estrutura de agentes, escrevendo do zero um orquestrador personalizado de vários agentes em ADK" }
+  - { id: d, text: "A camada de modelos, ajustando um modelo de pesos abertos com documentos de políticas de RH" }
+explanation:
+  correct: "Gemini Enterprise está na camada de aplicações e oferece pesquisa imediata na intranet, assistente de IA, conectores SaaS prontos, SSO e acesso que respeita permissões, sem código personalizado."
+  wrong:
+    b: "Provisionar TPUs brutas exige meses de engenharia e não oferece pesquisa SaaS pronta."
+    c: "Código ADK personalizado é desnecessário quando uma aplicação pronta já oferece pesquisa SaaS e SSO."
+    d: "Fine-tuning não oferece conectores de intranet, busca com permissões ou interface pronta."

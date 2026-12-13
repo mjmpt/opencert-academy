@@ -1,0 +1,20 @@
+id: cysa-q-0077
+exam: cysa
+lang: es
+scenario: Un equipo quiere una estimación de la probabilidad de que una vulnerabilidad se explote durante los próximos 30 días.
+question: ¿Qué sistema de puntuación la proporciona?
+options:
+- id: a
+  text: Puntuación base CVSS
+- id: b
+  text: CWE
+- id: c
+  text: EPSS
+- id: d
+  text: CPE
+explanation:
+  correct: EPSS estima la probabilidad de explotación.
+  wrong:
+    a: Mide la gravedad, no la probabilidad.
+    b: Clasifica tipos de debilidad.
+    d: Nombra productos.

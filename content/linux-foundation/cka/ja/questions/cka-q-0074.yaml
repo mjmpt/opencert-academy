@@ -1,0 +1,21 @@
+id: cka-q-0074
+exam: cka
+lang: ja
+scenario: 同じnode上のdatabase Podとmaintenance Podが、同じclaimをread-writeでmountする必要があります。storage
+  driverは4つのaccess modeすべてをサポートします。
+question: 複数Podのread-write mountを許しつつ、同時に1 nodeに制限するaccess modeはどれですか。
+options:
+- id: a
+  text: reader間で共有するReadOnlyMany
+- id: b
+  text: ReadWriteOnce
+- id: c
+  text: block volumeはaccess modeを無視するため指定しない
+- id: d
+  text: 複数writer向けのReadWriteMany
+explanation:
+  correct: 'ReadWriteOnceはread-write mountを同時に1 nodeに制限します。volumeを1 Podだけに限定する意味ではなく、driverによっては同じnodeの複数Podがmountできます。'
+  wrong:
+    a: 'ReadOnlyManyはnode間でread-only mountするmodeです。両Podにはwrite accessが必要です。'
+    c: 'ReadWriteOncePodなら同じnodeでも2つ目のPodはmountできません。'
+    d: 'ReadWriteManyは複数nodeでread-write mountを許します。このworkloadは1 nodeに限定されます。'

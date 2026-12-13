@@ -8,14 +8,14 @@ title: "Secrets: handling sensitive workload data"
 summary: "Create and consume Secrets by type, protect them with RBAC and encryption awareness, and avoid leaking values."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
-    title: "ConfigMaps (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["ConfigMap"]
-  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-    title: "Deployments (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/concepts/configuration/secret/
+    title: "Secrets (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["A Secret is an object that contains a small amount of sensitive data"]
+  - url: https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kubectl/
+    title: "Managing Secrets using kubectl (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["Managing Secrets using kubectl"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -58,7 +58,7 @@ Verification means reading cluster state back through a second command rather th
 
 Replace committed credentials with Secrets and rotate the exposed values.
 
-1. Create Opaque and TLS Secrets from files without committing values to git.
+1. Prepare protected local files outside version control. Check that db-password contains only the intended bytes, with no trailing newline. Create the Opaque and TLS Secrets from these files.
 2. Mount the TLS Secret only into the ingress controller pod.
 3. Inject database credentials as env vars into the application pod.
 4. Restrict RBAC secret reads with resourceNames rules.
@@ -66,7 +66,7 @@ Replace committed credentials with Secrets and rotate the exposed values.
 
 ```bash
 kubectl create secret tls web-tls --cert=tls.crt --key=tls.key -n production
-kubectl create secret generic db-creds --from-literal=password='REDACTED' -n production
+kubectl create secret generic db-creds --from-file=password=./db-password -n production
 kubectl get secret web-tls -n production
 kubectl describe pod -l app=ingress -n production | grep -i secret
 ```

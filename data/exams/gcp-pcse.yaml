@@ -7,19 +7,20 @@ exams:
     version: "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)"
     target_for_content: true
     exam_languages: [en, ja]
-    language_notes: "Languages as listed on the certification page on 2026-12-05."
+    language_notes: "Languages as listed on the certification page on 2026-12-05. The course follows the English guide. The Japanese guide lists 25%, 20%, 23%, 20% and 12%. The Japanese transition date is unconfirmed. Checked 2026-12-13."
     question_count: "50-60"
-    question_types: [multiple choice, multiple select]
+    question_types: [multiple choice]
     duration_minutes: 120
     passing_score: "to confirm (not stated by Google; results are pass or fail)"
     aliases: ["Google Cloud Security Engineer", "PCSE", "GCP Security Engineer"]
-    practice: { questions: 55, minutes: 120, scale_min: null, scale_max: null, pass: null }   # questions: midpoint of the 50-60 range; pass score to confirm
+    practice: { questions: 55, minutes: 120, percent: true, pass: null, estimated: [questions, pass] }   # questions: midpoint of the 50-60 range; pass score to confirm
     price_usd: 200
     retirement: not stated
     status: live
     level: professional
-    checked: 2026-12-05
+    checked: 2026-12-13
     sources:
+      - https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_japanese.pdf
       - https://cloud.google.com/learn/certification/cloud-security-engineer
       - https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_english.pdf
     domains:

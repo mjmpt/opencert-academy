@@ -1,0 +1,20 @@
+id: cysa-q-0052
+exam: cysa
+lang: ja
+scenario: あるユーザーアカウントが、20分の間隔で2つの国からログインしています。
+question: この指標は何と呼ばれますか。
+options:
+- id: a
+  text: 物理的に不可能な移動（Impossible travel）
+- id: b
+  text: 権限昇格
+- id: c
+  text: 情報流出
+- id: d
+  text: ポートスキャン
+explanation:
+  correct: 短時間に移動できないほど離れた場所からのログインは、認証情報の悪用を示唆します。
+  wrong:
+    b: 別の動作です。
+    c: 示されていません。
+    d: 示されていません。

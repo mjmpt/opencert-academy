@@ -1,0 +1,16 @@
+id: gail-q-0062
+exam: gcp-gail
+lang: pt-br
+scenario: "Um banco de varejo já recupera trechos de políticas internas com RAG, mas a equipe de compliance quer uma verificação automática para confirmar que cada frase gerada corresponde ao texto recuperado."
+question: "Qual recurso modular de RAG faz essa verificação factual antes de a saída chegar ao usuário?"
+options:
+  - { id: a, text: "Check grounding API" }
+  - { id: b, text: "Document layout parser" }
+  - { id: c, text: "Google Search Suggestions" }
+  - { id: d, text: "Stop sequences" }
+explanation:
+  correct: "Check grounding API avalia uma resposta RAG gerada com base nos trechos de origem recuperados para verificar se as afirmações têm sustentação antes de mostrá-las aos usuários."
+  wrong:
+    b: "Document layout parser extrai a estrutura de documentos complexos durante a ingestão, em vez de verificar afirmações geradas."
+    c: "Search Suggestions exibe sugestões de consulta Web junto a respostas fundamentadas pelo Google Search. Não verifica afirmações RAG."
+    d: "Stop sequences interrompe a geração ao encontrar textos exatos e não compara respostas com fatos recuperados."

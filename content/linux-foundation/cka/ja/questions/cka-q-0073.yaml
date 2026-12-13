@@ -1,0 +1,22 @@
+---
+id: cka-q-0073
+exam: cka
+lang: ja
+scenario: PVCでstorageClassNameを省略した場合に使うclassを1つだけ指定します。
+question: 'default classを示すannotation keyを入力してください: ____'
+options:
+- id: a
+  text: class/is-default
+- id: b
+  text: storageclass.kubernetes.io/is-default-class
+- id: c
+  text: 'storageclass/default: true'
+- id: d
+  text: provisioner/default
+explanation:
+  correct: StorageClass 1つだけにis-default-class annotationを設定すると、未指定時の既定動作を有効にできます。
+  wrong:
+    a: class/is-defaultという名前は独自のもので、プラットフォームに作用しません。
+    c: storageclass/defaultはKubernetesのannotation key形式ではありません。
+    d: provisioner/defaultはここで使うdefault指定annotationではありません。
+---

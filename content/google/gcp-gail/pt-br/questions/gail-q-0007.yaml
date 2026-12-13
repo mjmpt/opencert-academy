@@ -1,0 +1,16 @@
+id: gail-q-0007
+exam: gcp-gail
+lang: pt-br
+scenario: "A busca de uma loja virtual precisa entender descrições como “jaqueta quente e impermeável” e localizar códigos exatos de peças, como “JK-409B”."
+question: "Que abordagem do Vector Search combina busca por significado com correspondência exata de termos?"
+options:
+  - { id: a, text: "Somente embeddings densos, pois vetores quase totalmente preenchidos priorizam a grafia exata do SKU" }
+  - { id: b, text: "Busca híbrida, que combina embeddings densos para intenção semântica e esparsos para sintaxe de palavras-chave" }
+  - { id: c, text: "Outlier Detection, que remove itens com números de modelo alfanuméricos" }
+  - { id: d, text: "Somente embeddings esparsos, pois representam semelhança conceitual ampla entre imagens" }
+explanation:
+  correct: "A busca híbrida no Vector Search combina embeddings densos semânticos com embeddings esparsos sintáticos, correspondendo tanto à intenção em linguagem natural quanto a códigos exatos de produtos."
+  wrong:
+    a: "Embeddings densos capturam bem o significado semântico, mas podem não encontrar códigos alfanuméricos exatos ou termos raros."
+    c: "Outlier Detection encontra registros menos relacionados a um conjunto, em vez de combinar busca semântica e por palavras-chave."
+    d: "Embeddings esparsos representam sintaxe de palavras-chave com poucos valores não zero, não semelhança semântica ampla."

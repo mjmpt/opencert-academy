@@ -29,7 +29,7 @@ review:
     by: ''
     date: ''
 status: draft
-exam_version: Exam guide effective May 4, 2026
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
 ---
 
 ## Scenario

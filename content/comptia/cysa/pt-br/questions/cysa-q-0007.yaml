@@ -1,0 +1,16 @@
+id: cysa-q-0007
+exam: cysa
+lang: pt-br
+scenario: "Um e-mail suspeito com uma fatura chegou a muitos usuários. Você precisa encontrar todos os hosts internos que acessaram o domínio do URL no anexo nos últimos 30 dias. As capturas completas de pacotes são mantidas por apenas 24 horas."
+question: "Qual fonte de dados é mais adequada?"
+options:
+  - { id: a, text: "Captura completa de pacotes no switch central" }
+  - { id: b, text: "Registros de fluxo e logs DNS pesquisados no SIEM" }
+  - { id: c, text: "Um relatório de sandbox do anexo" }
+  - { id: d, text: "O banco de dados do scanner de vulnerabilidades" }
+explanation:
+  correct: "Os dados de fluxo e os logs DNS são compactos o bastante para serem mantidos por meses e mostram quem se comunicou com cada destino e quando. Uma consulta ao SIEM encontra rapidamente todos os hosts."
+  wrong:
+    a: "Essa fonte cobre apenas as últimas 24 horas."
+    c: "A sandbox mostra o comportamento do arquivo, não quais hosts se conectaram."
+    d: "Scanners registram vulnerabilidades, não conexões."

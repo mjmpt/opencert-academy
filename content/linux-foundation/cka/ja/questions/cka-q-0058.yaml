@@ -1,0 +1,22 @@
+---
+id: cka-q-0058
+exam: cka
+lang: ja
+scenario: application チームが、プラットフォーム チームの共有entry pointへrouteをattachします。
+question: entry pointのlistenerとhostnameを宣言するGateway API resourceはどれですか。
+options:
+- id: a
+  text: Service上のIngress class annotation
+- id: b
+  text: parentRefsだけを持つHTTPRoute
+- id: c
+  text: listenerを持ちGatewayClassにattachするGateway
+- id: d
+  text: permission objectのReferenceGrant
+explanation:
+  correct: Gatewayはlistener、port、protocol、hostnameを定義し、実装が設定します。複数routeで共有できます。
+  wrong:
+    a: Ingress annotationは旧Ingress modelの設定です。
+    b: HTTPRouteはGatewayにattachされますが、entry listenerは宣言しません。
+    d: ReferenceGrantはreferenceを許可するもので、listenerを定義しません。
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0034
+exam: cysa
+lang: ja
+scenario: 経営陣から、停止できたランサムウェア攻撃がどの段階で阻止され、より早い段階のどの防御で連鎖を断てたか説明を求められました。
+question: 説明に最も役立つモデルはどれですか。
+options:
+- id: a
+  text: Cyber Kill Chain
+- id: b
+  text: STIX
+- id: c
+  text: EPSS
+- id: d
+  text: 証拠保全の連鎖
+explanation:
+  correct: Cyber Kill Chainは偵察から目的達成の行動まで、侵入を順序立った段階で示します。各段階でどこを断てたかを明確にできます。
+  wrong:
+    b: STIXはインテリジェンスを共有するデータ形式です。
+    c: EPSSは悪用確率を推定します。
+    d: これは証拠の取り扱いを記録します。

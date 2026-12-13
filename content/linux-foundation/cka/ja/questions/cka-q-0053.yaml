@@ -1,0 +1,22 @@
+---
+id: cka-q-0053
+exam: cka
+lang: ja
+scenario: NetworkPolicyを適用しましたが、どこでもトラフィックに変化がありません。
+question: プラットフォームに何が不足していますか。
+options:
+- id: a
+  text: metrics serverのインストール
+- id: b
+  text: default StorageClass
+- id: c
+  text: ingress controller Pod
+- id: d
+  text: NetworkPolicyを強制するCNI plugin
+explanation:
+  correct: clusterのCNIがNetworkPolicyのenforcementを実装するまで、policy objectは効力を持ちません。
+  wrong:
+    a: metricsはautoscalingの報告に使われ、policyのdata planeには関係しません。
+    b: storage provisioningはpacket filteringのenforcementとは関係ありません。
+    c: ingress controllerはHTTP edgeを設定するもので、Pod network policyは強制しません。
+---

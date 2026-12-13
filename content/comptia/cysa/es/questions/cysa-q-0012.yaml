@@ -1,0 +1,20 @@
+id: cysa-q-0012
+exam: cysa
+lang: es
+scenario: Un equipo de seguridad quiere compartir indicadores con un grupo del sector en un formato que las herramientas asociadas puedan importar automáticamente, y marcar hasta dónde se puede difundir cada informe.
+question: ¿Qué combinación es adecuada?
+options:
+- id: a
+  text: Informes PDF y correo electrónico
+- id: b
+  text: Syslog y NetFlow
+- id: c
+  text: Vectores CVSS y puntuaciones EPSS
+- id: d
+  text: STIX sobre TAXII, con etiquetas del Traffic Light Protocol
+explanation:
+  correct: STIX estructura la información sobre amenazas y TAXII la transporta. Las etiquetas TLP indican hasta dónde puede compartirse un informe. NIST SP 800-150 trata las prácticas seguras de intercambio.
+  wrong:
+    a: Las herramientas no pueden importar los PDF de forma fiable.
+    b: Son formatos de registros y flujos, no de intercambio de inteligencia.
+    c: Sirven para puntuar vulnerabilidades, no para compartir inteligencia.

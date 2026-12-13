@@ -1,0 +1,18 @@
+---
+id: cka-q-0077
+exam: cka
+lang: ja
+scenario: "node単位の制約より厳しく、volumeをPod 1つだけにmountさせます。"
+question: "1 Podだけのmountを指定するaccess modeを入力してください: ____"
+options:
+  - { id: a, text: "ReadWriteOncePod" }
+  - { id: b, text: "ReadOnlyMany" }
+  - { id: c, text: "ReadWriteMany" }
+  - { id: d, text: "ReadWriteOnce" }
+explanation:
+  correct: "ReadWriteOncePodは単一Podにmountを制限し、node単位のReadWriteOnceより厳格です。"
+  wrong:
+    b: "ReadOnlyManyは書き込み不可で、複数readerを許可します。"
+    c: "ReadWriteManyは複数writerの同時利用を許します。"
+    d: "ReadWriteOnceは配置先nodeごとにPod 1つを意味するmodeではありません。"
+---

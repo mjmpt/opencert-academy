@@ -1,0 +1,15 @@
+id: gail-q-0010
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma equipe de engenharia de dados planeja usar Agent Platform Feature Store como banco vetorial para uma aplicação RAG Engine de grande escala."
+question: "Selecione os DOIS requisitos ou comportamentos corretos ao conectar Feature Store ao RAG Engine."
+options:
+  - { id: a, text: "RAG Engine exige que PDFs brutos não estruturados sejam armazenados diretamente em FeatureOnlineStore, sem divisão em trechos" }
+  - { id: b, text: "Os trechos de origem e embeddings FLOAT64 ficam em uma tabela ou visualização BigQuery com campos corpus_id, file_id e chunk_id não nulos" }
+  - { id: c, text: "A integração substitui a busca aproximada dos vizinhos mais próximos por varreduras SQL manuais completas em cada prompt" }
+  - { id: d, text: "Desenvolvedores associam um FeatureView configurado com DOT_PRODUCT_DISTANCE para busca aproximada de vizinhos e o registram pela API CreateRagCorpus" }
+explanation:
+  correct: "Esquemas RAG do Feature Store leem trechos e embeddings ARRAY<FLOAT64> de uma tabela ou visualização BigQuery com IDs obrigatórios não nulos, e usam DOT_PRODUCT_DISTANCE para busca aproximada dos vizinhos mais próximos associada por CreateRagCorpus."
+  wrong:
+    a: "Feature Store usa trechos preparados e embeddings ARRAY<FLOAT64> provenientes do BigQuery, não PDFs brutos sem divisão."
+    c: "Um FeatureView associado usa DOT_PRODUCT_DISTANCE para busca aproximada eficiente dos vizinhos mais próximos."

@@ -1,0 +1,20 @@
+id: cysa-q-0053
+exam: cysa
+lang: ja
+scenario: Windowsサーバーで、システムアップデーターに似た名前のスケジュール済みタスクが、一時フォルダーからエンコードされたPowerShellコマンドを実行しています。
+question: 最も可能性の高い戦術はどれですか。
+options:
+- id: a
+  text: 偵察
+- id: b
+  text: 情報流出
+- id: c
+  text: 影響
+- id: d
+  text: 永続化
+explanation:
+  correct: コードを再実行するスケジュール済みタスクは、一般的な永続化手段です。
+  wrong:
+    a: 攻撃前の情報収集です。
+    b: データの持ち出しです。
+    c: 破壊や暗号化です。

@@ -1,0 +1,16 @@
+id: gail-q-0021
+exam: gcp-gail
+lang: pt-br
+scenario: "A diretora de segurança de uma seguradora quer impedir que equipes implantem modelos de terceiros sem avaliação, obtidos em repositórios públicos, nos projetos do Google Cloud."
+question: "Que recurso do Model Garden restringe uma organização, pasta ou projeto aos modelos aprovados?"
+options:
+  - { id: a, text: "Amostragem de rastros do Cloud Observability" }
+  - { id: b, text: "exclude_domains do Grounding with Google Search" }
+  - { id: c, text: "Uma política organizacional do Model Garden" }
+  - { id: d, text: "Pontuação adaptativa por rubrica no serviço de avaliação de IA generativa" }
+explanation:
+  correct: "Uma política organizacional do Model Garden controla o acesso a modelos por organização, pasta ou projeto e bloqueia implantações sem aprovação."
+  wrong:
+    a: "O Cloud Observability monitora latência e traces em tempo real, sem bloquear implantações."
+    b: "exclude_domains filtra resultados da pesquisa Web, não os modelos que equipes podem implantar no Model Garden."
+    d: "Rubricas de avaliação medem qualidade da saída após a implantação, em vez de impor listas de modelos permitidos."

@@ -1,0 +1,22 @@
+---
+id: cka-q-0056
+exam: cka
+lang: ja
+scenario: Service portは80ですが、Podは8080でlistenしています。endpointは存在するのにトラフィックが届きません。
+question: どのmapping fieldが既定値のままになっている可能性が高いですか。
+options:
+- id: a
+  text: selector labelの不一致
+- id: b
+  text: targetPortがService portと同じ既定値のまま
+- id: c
+  text: clusterIPが誤って割り当てられた
+- id: d
+  text: sticky session affinity設定
+explanation:
+  correct: targetPortの既定値はService portと同じです。backendが8080なら、80へ接続しても届きません。targetPortを明示します。
+  wrong:
+    a: endpointがあるためselectorは一致しています。
+    c: Serviceを解決できているのでclusterIP割り当ては成功しています。
+    d: affinityはbackend間の分散方法に影響し、portの正しさは変えません。
+---

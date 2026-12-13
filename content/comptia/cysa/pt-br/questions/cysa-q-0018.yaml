@@ -1,0 +1,16 @@
+id: cysa-q-0018
+exam: cysa
+lang: pt-br
+scenario: "Uma equipe quer permitir que um agente de IA feche chamados, desative contas e envie e-mails por conta própria para acelerar o SOC."
+question: "Qual risco o líder de segurança deve apontar primeiro?"
+options:
+  - { id: a, text: "Sintaxe de consulta alucinada" }
+  - { id: b, text: "Envenenamento de dados em modelos públicos" }
+  - { id: c, text: "Autonomia excessiva por conceder permissões amplas ao agente sem aprovação humana" }
+  - { id: d, text: "Tempo de resposta lento do modelo" }
+explanation:
+  correct: "Um agente com amplas permissões de gravação pode causar danos por erro ou manipulação. Aplique o princípio do menor privilégio e exija aprovação humana para ações de alto impacto."
+  wrong:
+    a: "É uma preocupação real, mas o risco maior está nas ações que o agente pode executar."
+    b: "É possível, mas não é o principal problema deste projeto."
+    d: "Desempenho não é a preocupação de segurança."

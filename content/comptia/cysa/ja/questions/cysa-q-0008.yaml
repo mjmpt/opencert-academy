@@ -1,0 +1,20 @@
+id: cysa-q-0008
+exam: cysa
+lang: ja
+scenario: 請求先からのメールとしてbilling@supplier.exampleを名乗るメッセージが届きました。ヘッダーでは、別のエンベロープドメインでSPFがpassになっています。DKIM署名はなく、Fromドメインも一致しません。
+question: 表示された送信者ドメインが認証されていないと判定する検査はどれですか。
+options:
+- id: a
+  text: SPFだけを確認する
+- id: b
+  text: 受信側サーバーで逆引きDNSを行う
+- id: c
+  text: メールサーバー間で使われたTLSバージョンを調べる
+- id: d
+  text: DMARCのアラインメントを確認する
+explanation:
+  correct: DMARCは表示されるFromドメインが、SPFまたはDKIMで認証されたドメインと一致するか確認します。ここではどちらも一致しないため、DMARCに失敗しており、送信者が偽装されています。
+  wrong:
+    a: SPFに成功したのはエンベロープドメインで、表示されたFromドメインではありません。
+    b: 受信側サーバーは問題に関係しません。
+    c: 通信の暗号化は送信者の身元を証明しません。

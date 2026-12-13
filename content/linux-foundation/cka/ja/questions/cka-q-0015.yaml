@@ -1,0 +1,18 @@
+---
+id: cka-q-0015
+exam: cka
+lang: ja
+scenario: "chartのinstallationに使う平文のvalues fileへsecretを書き込み、Gitへcommitしていました。"
+question: "危険性と対処方法を示すのはどれですか。"
+options:
+  - { id: a, text: "Helmはfileからsecretを対話形式で入力する" }
+  - { id: b, text: "Gitのhistoryにsecretが残るため、外部secret管理を使い、漏えいした値をrotateする" }
+  - { id: c, text: "Helmがvaluesを保存時に自動暗号化するため危険はない" }
+  - { id: d, text: "installation後にvalues fileは削除されるためhistoryは残らない" }
+explanation:
+  correct: "commitされたvaluesはrepository historyに残ります。外部secret管理の利用と、発行元による漏えい値のrotateが対策です。"
+  wrong:
+    a: "対話入力は別の運用方法であり、自動的な保護ではありません。"
+    c: "Helmはcommitされたvalues fileを暗号化しません。"
+    d: "accessibleなbranchにある限り、削除してもrepository historyからsecretは消えません。"
+---

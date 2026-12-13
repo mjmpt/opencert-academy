@@ -1,0 +1,20 @@
+id: cysa-q-0082
+exam: cysa
+lang: ja
+scenario: パッチをテストせずにすべてのサーバーへ一斉展開したところ、重要なアプリケーションが停止しました。
+question: 欠けていた実践は何ですか。
+options:
+- id: a
+  text: リスク移転
+- id: b
+  text: 脅威ハンティング
+- id: c
+  text: 脆弱性スキャン
+- id: d
+  text: パッチ管理の一環としてのテストと段階的展開
+explanation:
+  correct: パッチをテストし、ロールバック計画を用意して段階的に展開します。
+  wrong:
+    a: 関係ありません。
+    b: 関係ありません。
+    c: すでに問題が発生しています。

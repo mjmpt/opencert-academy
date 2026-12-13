@@ -1,0 +1,18 @@
+---
+id: cka-q-0039
+exam: cka
+lang: ja
+scenario: "port 8080のready pathへ、5秒ごとにHTTP readiness checkを行います。"
+question: "readinessProbe httpGetのport fieldの値を入力してください: ____"
+options:
+  - { id: a, text: "httpGet: ready" }
+  - { id: b, text: "periodSeconds: 5" }
+  - { id: c, text: "path: /ready" }
+  - { id: d, text: "port: 8080" }
+explanation:
+  correct: "httpGet portはreadiness HTTP checkが接続するcontainer portを指定します。完全な設定ではpathと組み合わせて8080にします。"
+  wrong:
+    a: "httpGetはmappingであり、readyという単独の値ではありません。"
+    b: "periodSecondsは検査間隔を制御し、portではありません。"
+    c: "pathはprobe設定内でportと並ぶURL pathのfieldです。"
+---

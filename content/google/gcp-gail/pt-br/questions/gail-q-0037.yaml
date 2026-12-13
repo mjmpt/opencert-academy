@@ -1,0 +1,16 @@
+id: gail-q-0037
+exam: gcp-gail
+lang: pt-br
+scenario: "Clientes de uma loja online se irritam quando o chatbot de suporte 24 horas pede que repitam os itens do carrinho e as promoções usadas no checkout."
+question: "Como Gemini for customer experience resolve essa perda de contexto na transferência?"
+options:
+  - { id: a, text: "Exigindo que clientes enviem por e-mail capturas do carrinho aos supervisores do contact center" }
+  - { id: b, text: "Conectando agentes do Customer Experience Agent Studio diretamente ao Shopping agent para preservar o histórico de compras" }
+  - { id: c, text: "Substituindo o bot de suporte por Grounding with Google Search em páginas públicas" }
+  - { id: d, text: "Desativando suporte conversacional e voltando a páginas estáticas de FAQ" }
+explanation:
+  correct: "Agentes criados no Customer Experience Agent Studio se conectam diretamente ao Shopping agent e preservam o histórico de compras durante o atendimento."
+  wrong:
+    a: "Enviar capturas por e-mail cria trabalho manual em vez de compartilhar o contexto da sessão."
+    c: "A pesquisa pública não conhece o carrinho privado nem o histórico de checkout de cada cliente."
+    d: "FAQs estáticas não acessam o histórico de compras nem resolvem problemas personalizados."

@@ -1,0 +1,18 @@
+---
+id: cka-q-0042
+exam: cka
+lang: zh-hans
+scenario: "未设置 resource 字段的 Pod 被不可预测地调度到 node 上，也没有继承任何默认值。"
+question: "哪个 object 能设置 namespace 默认 request 和 limit？"
+options:
+  - { id: a, text: "HorizontalPodAutoscaler 最小值" }
+  - { id: b, text: "PodDisruptionBudget 默认值" }
+  - { id: c, text: "设置了 default 和 defaultRequest 值的 LimitRange" }
+  - { id: d, text: "只有 ResourceQuota" }
+explanation:
+  correct: "LimitRange 会在接纳缺少 resource 设置的 Pod 时写入默认值，并在接纳阶段执行边界限制。"
+  wrong:
+    a: "HPA 引用现有 request，不负责提供默认值。"
+    b: "Disruption budget 管理自愿驱逐，不设置 resource 默认值。"
+    d: "ResourceQuota 限制 namespace 汇总用量，但不会为 Pod 字段设置默认值。"
+---

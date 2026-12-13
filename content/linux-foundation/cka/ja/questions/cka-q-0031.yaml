@@ -1,0 +1,18 @@
+---
+id: cka-q-0031
+exam: cka
+lang: ja
+scenario: "GitOps管理でConfigMapが変わるたびにPodを自動再起動したいと考えています。"
+question: "ConfigMapの変更をrolloutにつなぐ仕組みはどれですか。"
+options:
+  - { id: a, text: "etcd内のConfigMap複製数を増やす" }
+  - { id: b, text: "ConfigMap内容のchecksumをDeploymentのPod templateにannotationとして付ける" }
+  - { id: c, text: "ConfigMapをSecretとしてmountする" }
+  - { id: d, text: "ConfigMapをimmutableにして更新を失敗させる" }
+explanation:
+  correct: "templateのchecksum annotationはConfigMap更新時にPod templateを変更し、rolling restartを起こします。"
+  wrong:
+    a: "etcdの複製はPod templateの変更検出と関係ありません。"
+    c: "Secretに変えてもdata typeの扱いが変わるだけで、rolloutは起きません。"
+    d: "immutableにすると更新が拒否され、restartを連動させることもできません。"
+---

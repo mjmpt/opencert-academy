@@ -1,0 +1,20 @@
+id: cysa-q-0022
+exam: cysa
+lang: es
+scenario: 'Un escáner informa de una versión obsoleta de OpenSSH en un servidor Linux a partir del banner. El administrador muestra un aviso de la distribución: la corrección se retroportó y el paquete está actualizado, pero la cadena de versión no cambió.'
+question: ¿Cómo debería clasificar el analista el hallazgo?
+options:
+- id: a
+  text: Verdadero positivo
+- id: b
+  text: Falso negativo
+- id: c
+  text: Verdadero negativo
+- id: d
+  text: Falso positivo
+explanation:
+  correct: El escáner informó una vulnerabilidad inexistente porque se basó en el banner. Documente el falso positivo junto con las pruebas.
+  wrong:
+    a: El paquete instalado ya corrige la falla.
+    b: Un falso negativo es un problema real que no se detectó.
+    c: El escáner sí informó algo, por lo que no es un negativo.

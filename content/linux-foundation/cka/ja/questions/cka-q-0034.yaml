@@ -1,0 +1,18 @@
+---
+id: cka-q-0034
+exam: cka
+lang: ja
+scenario: "新しいclusterで、HPAのCPU利用率targetがunknownと表示されます。"
+question: "最も考えられる不足条件はどれですか。"
+options:
+  - { id: a, text: "resource metricを提供するmetrics serverと、PodのCPU request" }
+  - { id: b, text: "冗長化用の2つ目のHPA object" }
+  - { id: c, text: "metrics用のLoadBalancer Service" }
+  - { id: d, text: "metrics API用のNodePort割り当て" }
+explanation:
+  correct: "利用率metricにはmetrics serverのdataと、percentageの基準となるcontainer requestが必要です。"
+  wrong:
+    b: "HPAを重複させても不足するmetric dataは生成されません。"
+    c: "metrics APIはcluster内部で使うもので、LoadBalancer Serviceで公開しません。"
+    d: "NodePortはServiceを公開するもので、metrics pipelineには値を渡しません。"
+---

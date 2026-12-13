@@ -1,0 +1,16 @@
+id: gail-q-0075
+exam: gcp-gail
+lang: pt-br
+scenario: "A equipe de marketing usa modelos Gemini compatíveis para criar imagens de campanha. Parceiros externos precisam verificar a origem de cada imagem gerada por IA."
+question: "Qual recurso do Gemini Enterprise Agent Platform fornece essa procedência verificável de mídia?"
+options:
+  - { id: a, text: "Grounding with Google Maps" }
+  - { id: b, text: "Agent Platform Feature Store" }
+  - { id: c, text: "C2PA Content Credentials" }
+  - { id: d, text: "Configuração de stop sequences" }
+explanation:
+  correct: "Modelos de imagem compatíveis incorporam automaticamente Content Credentials C2PA assinadas criptograficamente, fornecendo aos destinatários um histórico de origem verificável que confirma a geração da mídia por IA."
+  wrong:
+    a: "Grounding com Google Maps fornece contexto de localização para respostas de texto, não procedência criptográfica de imagens."
+    b: "Feature Store fornece embeddings vetoriais para RAG textual, em vez de assinar imagens geradas."
+    d: "Stop sequences interrompe a geração de texto ao encontrar valores exatos e não participa da procedência de imagens."

@@ -1,0 +1,39 @@
+id: dva3-q-0202
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team terminates TLS for an application on an AWS integrated service and wants AWS to manage public certificate renewal. The endpoint is a CloudFront distribution."
+question: "Which certificate choice matches the requirement?"
+options:
+  - { id: a, text: "Create a private certificate authority in every client device" }
+  - { id: b, text: "Request an ACM issued public certificate in US East (N. Virginia) for CloudFront" }
+  - { id: c, text: "Store a self-signed certificate in an S3 bucket" }
+  - { id: d, text: "Issue a new certificate from an ACM public certificate in the application Region only" }
+answer: [b]
+explanation:
+  correct: "ACM automatically renews eligible ACM issued public certificates used by integrated services. CloudFront requires that certificate in US East (N. Virginia), even when the distribution serves other locations. Imported certificates are not automatically renewed by ACM."
+  wrong:
+    a: "A private CA issues private certificates, not a publicly trusted endpoint certificate."
+    c: "An S3 copy does not attach or renew the endpoint certificate."
+    d: "CloudFront has a specific certificate Region requirement."
+sources:
+  - url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+    title: "What is AWS Certificate Manager?"
+    checked: 2026-12-13
+    expect: ["US East (N. Virginia)"]
+  - url: https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html
+    title: "Managed renewal of ACM certificates"
+    checked: 2026-12-13
+    expect: ["not eligible if imported"]
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html
+    title: "Requirements for using SSL/TLS certificates with CloudFront"
+    checked: 2026-12-13
+    expect: ["us-east-1", "US East (N. Virginia)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

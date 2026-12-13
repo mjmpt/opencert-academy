@@ -1,0 +1,20 @@
+id: cysa-q-0075
+exam: cysa
+lang: pt-br
+scenario: Uma ferramenta de postura de segurança na nuvem informa que um bucket de armazenamento com acesso público de leitura contém backups.
+question: O que o analista deve fazer primeiro?
+options:
+- id: a
+  text: Ignorar, pois é apenas informativo
+- id: b
+  text: Excluir o bucket
+- id: c
+  text: Esperar a próxima varredura
+- id: d
+  text: Confirmar a exposição, restringir o acesso e verificar nos logs se houve downloads
+explanation:
+  correct: Remova rapidamente o acesso público e avalie se os dados foram acessados.
+  wrong:
+    a: Há risco de exposição de dados.
+    b: Destrói dados e evidências.
+    c: Atrasa a resposta.

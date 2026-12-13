@@ -1,0 +1,18 @@
+---
+id: cka-q-0014
+exam: cka
+lang: zh-hans
+scenario: "一次错误的 values upgrade 需要回滚到 revision 1。"
+question: "输入将 node-exporter release 回滚到 revision 1 的 Helm 命令形式：____"
+options:
+  - { id: a, text: "helm undo node-exporter 1" }
+  - { id: b, text: "helm upgrade --rollback node-exporter" }
+  - { id: c, text: "helm rollback node-exporter 1" }
+  - { id: d, text: "helm revert 1 node-exporter" }
+explanation:
+  correct: "helm rollback release revision 会重新应用目标 revision 中记录的 manifest。"
+  wrong:
+    a: "helm undo 不是 Helm 的 rollback 命令形式。"
+    b: "这里的 upgrade flag 不能表达按编号返回到已记录的 revision。"
+    d: "这种形式的 helm revert 不是 Helm 命令。"
+---

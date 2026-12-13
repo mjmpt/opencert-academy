@@ -9,7 +9,7 @@ options:
   - { id: c, text: "Router" }
   - { id: d, text: "Balanceador de carga con verificaciones de estado" }
 explanation:
-  correct: "Los balanceadores de carga reparten las solicitudes entre servidores y dejan de enviar a los que fallan las verificaciones de estado."
+  correct: "Un balanceador distribuye las solicitudes. Cuando se alcanza el umbral de fallos configurado, los servidores no saludables dejan de ser elegibles para nuevas conexiones."
   wrong:
     a: "Atiende las solicitudes de los clientes hacia afuera."
     b: "Detecta, pero no reparte tráfico."

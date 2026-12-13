@@ -1,0 +1,22 @@
+---
+id: cka-q-0019
+exam: cka
+lang: ja
+scenario: kubectlにはPodの起動失敗が表示され、kubeletのlogにはsocketを示す実行環境 errorがあります。
+question: 実行環境の状態を直接調べるには何を確認しますか。
+options:
+- id: a
+  text: node上でcrictl imagesとcrictl podsを実行する
+- id: b
+  text: client Podからnslookupを実行する
+- id: c
+  text: kubectl top podsを実行する
+- id: d
+  text: kubectl get storageclassesを実行する
+explanation:
+  correct: crictlはCRI経由でcontainer実行環境へ直接queryするため、kubeletの報告層を介さずに確認できます。
+  wrong:
+    b: DNS確認で分かるのは名前解決の結果であり、container実行環境の状態ではありません。
+    c: topは使用量metricを表示し、実行環境 objectの状態は示しません。
+    d: StorageClassはprovisioning driverの設定であり、実行環境 socketとは関係ありません。
+---

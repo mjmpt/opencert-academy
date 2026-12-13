@@ -1,0 +1,20 @@
+id: cysa-q-0063
+exam: cysa
+lang: ja
+scenario: SOCは検知後にインシデントをどれだけ速く封じ込めるかを測りたいと考えています。
+question: 適した指標はどれですか。
+options:
+- id: a
+  text: 1日あたりのアラート数
+- id: b
+  text: 平均検知時間
+- id: c
+  text: 平均対応時間
+- id: d
+  text: パッチ準拠率
+explanation:
+  correct: MTTRは検知から封じ込めまでの時間を測定します。
+  wrong:
+    a: 件数であり速度ではありません。
+    b: 検知前の時間です。
+    d: 脆弱性管理の指標です。

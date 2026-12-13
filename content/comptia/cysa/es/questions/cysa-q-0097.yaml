@@ -1,0 +1,20 @@
+id: cysa-q-0097
+exam: cysa
+lang: es
+scenario: No se puede aplicar un parche a un dispositivo médico controlado por el proveedor, y este no da una fecha.
+question: ¿Cómo debería gestionarse en los informes de vulnerabilidades?
+options:
+- id: a
+  text: Eliminarlo de los escaneos
+- id: b
+  text: Marcarlo como corregido
+- id: c
+  text: Registrar una excepción con controles compensatorios, un responsable y una fecha de vencimiento
+- id: d
+  text: Desconectar de inmediato todos los dispositivos
+explanation:
+  correct: Los impedimentos para corregir se gestionan mediante excepciones documentadas.
+  wrong:
+    a: Oculta el riesgo.
+    b: No es cierto.
+    d: Afecta la atención al paciente.

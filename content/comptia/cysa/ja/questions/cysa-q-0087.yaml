@@ -1,0 +1,20 @@
+id: cysa-q-0087
+exam: cysa
+lang: ja
+scenario: 検知エンジニアは、エンコードされたPowerShellコマンドを検知するルールに共通IDを付けたいと考えています。
+question: 適した参照情報はどれですか。
+options:
+- id: a
+  text: CVE ID
+- id: b
+  text: T1059.001などのATT&CK技法ID
+- id: c
+  text: CVSSベクトル
+- id: d
+  text: ポート番号
+explanation:
+  correct: ATT&CK IDは攻撃者の技法に一貫した識別子を付けます。
+  wrong:
+    a: 脆弱性を識別します。
+    c: 脆弱性をスコア化します。
+    d: ネットワークサービスです。

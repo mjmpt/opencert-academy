@@ -1,0 +1,16 @@
+id: dva3-q-0023
+exam: dva-c03
+lang: ja
+scenario: "セッションテーブルでは、定期削除ジョブを使わずに作成から 24 時間後にレコードを削除対象にする必要があります。"
+question: "開発者はどの機能を使うべきですか。"
+options:
+  - { id: a, text: "毎晩の Scan と DeleteItem のジョブ" }
+  - { id: b, text: "DynamoDB Streams" }
+  - { id: c, text: "ポイントインタイムリカバリ" }
+  - { id: d, text: "有効期限のタイムスタンプ属性を指定した Time to Live" }
+explanation:
+  correct: "DynamoDB TTL は Unix タイムスタンプ後に項目を非同期削除の対象にします。期限は正確な削除時刻を保証せず、TTL による削除は書き込みキャパシティを消費しません。"
+  wrong:
+    a: "読み取りと書き込みの費用がかかり、コードも必要です。"
+    b: "変更を記録するだけで、項目は削除しません。"
+    c: "バックアップの機能です。"

@@ -1,0 +1,16 @@
+id: dva3-q-0304
+exam: dva-c03
+lang: es
+scenario: "Un servicio ya se ejecuta como tareas de Amazon ECS. El equipo quiere desplegar una imagen de contenedor revisada sin administrar los servidores subyacentes y usar una sustitución gradual."
+question: "¿Qué combinación de despliegue encaja?"
+options:
+  - { id: a, text: "Una capa de Lambda y un plan de uso de API Gateway." }
+  - { id: b, text: "Un manifiesto de EKS aplicado a un clúster de Kubernetes sin relación." }
+  - { id: c, text: "Un informe de CodeBuild sin acción de despliegue." }
+  - { id: d, text: "Una definición de tareas de ECS con el tipo de lanzamiento Fargate y los ajustes de despliegue del servicio ECS existente." }
+explanation:
+  correct: "La definición de tareas identifica la imagen y los ajustes de la tarea. Fargate ejecuta tareas de ECS compatibles sin que el equipo administre los servidores, mientras que el servicio controla el despliegue gradual."
+  wrong:
+    a: "Las capas y los planes de uso no despliegan el servicio ECS existente."
+    b: "Esto cambia de plataforma e ignora el servicio ECS en ejecución."
+    c: "Un informe de pruebas registra resultados, pero no despliega el contenedor."

@@ -10,7 +10,7 @@ exams:
     version: "exam guide current on 2026-11-22 (PDF carries no date)"
     target_for_content: true
     exam_languages: [en, ja, es, pt]
-    language_notes: "Renewal exam: English and Japanese only, 1 hour, 20 questions."
+    language_notes: "Renewal exam: English and Japanese only, 1 hour, 20 questions. The Portuguese guide lists about 17.5% for section 4. The course follows the English guide at about 20%. The effective date of the difference is unconfirmed. Checked 2026-12-13."
     question_count: "50-60 multiple choice and multiple select (renewal exam: 20)"
     duration_minutes: 120
     passing_score: not stated
@@ -22,6 +22,7 @@ exams:
     validity: "3 years"
     prerequisites: "None (6+ months hands-on experience with Google Cloud recommended)"
     sources:
+      - https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_portuguese.pdf
       - https://cloud.google.com/learn/certification/cloud-engineer
       - https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf
     domains:

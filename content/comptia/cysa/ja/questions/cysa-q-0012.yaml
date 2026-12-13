@@ -1,0 +1,20 @@
+id: cysa-q-0012
+exam: cysa
+lang: ja
+scenario: セキュリティチームは、パートナーのツールで自動的に取り込める形式で業界団体と指標を共有し、各レポートの共有範囲も示したいと考えています。
+question: 適切な組み合わせはどれですか。
+options:
+- id: a
+  text: PDFレポートとメール
+- id: b
+  text: syslogとNetFlow
+- id: c
+  text: CVSSベクトルとEPSSスコア
+- id: d
+  text: STIXをTAXIIで転送し、Traffic Light Protocolラベルを付ける
+explanation:
+  correct: STIXは脅威情報を構造化し、TAXIIはその情報を転送します。TLPラベルはレポートをどこまで共有できるかを示します。安全な情報共有の実践についてはNIST SP 800-150が扱っています。
+  wrong:
+    a: PDFはツールで確実に自動取り込みできません。
+    b: これらはログとフローの形式であり、インテリジェンス共有の形式ではありません。
+    c: これらは脆弱性を評価するもので、インテリジェンスを共有するものではありません。

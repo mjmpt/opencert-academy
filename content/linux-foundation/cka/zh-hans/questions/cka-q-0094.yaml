@@ -1,0 +1,18 @@
+---
+id: cka-q-0094
+exam: cka
+lang: zh-hans
+scenario: "container 每三十秒就 crash 一次，当前 log 中没有相关信息。"
+question: "哪项 log source 保存了 fatal 线索？"
+options:
+  - { id: a, text: "edge 上的 Ingress access log" }
+  - { id: b, text: "describe 输出中的 node condition" }
+  - { id: c, text: "只看最近一次重启后的当前 container log" }
+  - { id: d, text: "已终止 container instance 的 previous log" }
+explanation:
+  correct: "kubectl logs --previous 会取回前一个 container instance 输出的 stream，其中可能包含 crash 原因。"
+  wrong:
+    a: "edge log 记录外部 request，不记录进程的 fatal 输出。"
+    b: "condition 汇总 node 健康状态，不是 application log。"
+    c: "当前 stream 在重启后重新开始，因此不含 crash 前的输出。"
+---

@@ -1,0 +1,16 @@
+id: gail-q-0059
+exam: gcp-gail
+lang: pt-br
+scenario: "A gerente de operações quer reutilizar um modelo de prompt em 30 linhas de produtos. Os analistas vão incluir fotos e instruções dinâmicas do sistema."
+question: "Qual limitação dos modelos de prompt no Gemini Enterprise Agent Platform afeta esse plano?"
+options:
+  - { id: a, text: "Os nomes das variáveis precisam conter espaços entre chaves para serem reconhecidos" }
+  - { id: b, text: "Modelos de prompt não oferecem suporte a prompts multimodais nem a instruções do sistema como variáveis substituíveis" }
+  - { id: c, text: "Modelos de prompt só podem ser executados com temperatura fixada em 2.0" }
+  - { id: d, text: "Modelos de prompt exigem ajuste fino completo antes de qualquer substituição de variável" }
+explanation:
+  correct: "Modelos de prompt permitem substituir espaços reservados {variable_name} de modo sistemático, mas não aceitam prompts multimodais nem permitem parametrizar instruções do sistema."
+  wrong:
+    a: "Nomes de variáveis entre chaves não devem conter espaços, por exemplo, {product_name}."
+    c: "Modelos não fixam a temperatura em 2.0. As configurações de amostragem dependem do modelo de destino."
+    d: "Modelos funcionam com prompting padrão e não exigem ajuste do modelo."

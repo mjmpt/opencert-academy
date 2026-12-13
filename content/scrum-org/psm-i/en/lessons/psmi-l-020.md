@@ -14,7 +14,7 @@ sources:
   checked: '2026-12-13'
   expect:
   - The purpose of the Sprint Review is to inspect the outcome
-  - use review evidence to choose next steps
+  - inspect the outcome of the Sprint
   - facilitating stakeholder collaboration
 - url: https://www.scrum.org/professional-scrum-competencies
   title: Professional Scrum Competencies, Managing Products with Agility

@@ -1,0 +1,20 @@
+id: cysa-q-0045
+exam: cysa
+lang: es
+scenario: Después de un incidente, el informe dice que el malware infectó el portal. En la reunión de lecciones aprendidas se descubre que un complemento llevaba 90 días sin parches porque nadie era responsable de él.
+question: ¿Cuál es la causa raíz?
+options:
+- id: a
+  text: El malware
+- id: b
+  text: La dirección IP del atacante
+- id: c
+  text: La falta de un responsable de aplicar parches al complemento
+- id: d
+  text: El analista que cerró la primera alerta
+explanation:
+  correct: El análisis de causa raíz va más allá de los síntomas y busca una condición subyacente que se pueda corregir. En este caso, faltaba un responsable del proceso de parches.
+  wrong:
+    a: Es el síntoma.
+    b: Es un indicador.
+    d: Culpar a una persona oculta la falla del proceso.

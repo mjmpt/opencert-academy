@@ -1,7 +1,7 @@
 ---
 id: ica-l-002
 exam: istio-ica
-exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+exam_version: ICA curriculum released 2025-08-12
 objective_ids:
 - istio-ica-installation-1
 lang: en
@@ -48,7 +48,7 @@ Istio’s official Helm guide also describes optional charts such as the gateway
 
 ### Repository and version alignment
 
-Before installing, add or inspect the Istio chart repository according to the official release instructions. Review the chart versions that Helm will resolve. A team may pin a chart version for repeatability and should avoid silently combining versions across components. The ICA practice environment is Istio v1.26, so examples in this lesson use its version family; chart repositories may change over time, and current documentation should be checked when running a real change.
+Before installing, add or inspect the Istio chart repository according to the official release instructions. Review the chart versions that Helm will resolve. A team may pin a chart version for repeatability and should avoid silently combining versions across components. The examples use Istio v1.26. Check the release documentation before a change because chart repositories can change over time.
 
 Helm values customize a chart. `helm show values` can display a chart’s supported values, but a setting for one component may not apply to another chart. Keep values files scoped and reviewed. Do not assume that a value used by `istiod` also configures the gateway. A small, explicit values file is easier to reason about than a long command line with many overrides.
 

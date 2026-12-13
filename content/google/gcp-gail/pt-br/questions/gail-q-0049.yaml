@@ -1,0 +1,16 @@
+id: gail-q-0049
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma startup criou um protótipo para seguros no Google AI Studio com uma chave pessoal de API. Agora exige conformidade com HIPAA e SOC 2, SLAs corporativos, capacidade dedicada e garantias contra o uso dos prompts para aprimorar produtos do Google."
+question: "Qual caminho de migração atende a esses requisitos de produção?"
+options:
+  - { id: a, text: "Continuar no nível gratuito do Google AI Studio e incluir um aviso de confidencialidade em cada prompt" }
+  - { id: b, text: "Implantar o protótipo no Gemini para consumidores em gemini.google.com" }
+  - { id: c, text: "Migrar para Agent Studio no Gemini Enterprise Agent Platform com IAM, controles VPC, CMEK e Provisioned Throughput" }
+  - { id: d, text: "Exportar a chave de API pessoal para um repositório público no GitHub para compartilhá-la com a equipe" }
+explanation:
+  correct: "O Agent Studio no Gemini Enterprise Agent Platform oferece SLAs corporativos, suporte à conformidade com HIPAA e SOC 2, IAM, VPC, Provisioned Throughput e proteção contra treinamento com dados dos clientes."
+  wrong:
+    a: "Avisos não garantem conformidade, SLAs nem privacidade empresarial."
+    b: "Os termos do Gemini para uso pessoal não oferecem conformidade com HIPAA ou SOC 2, CMEK nem SLAs empresariais."
+    d: "Expor a chave compromete a segurança e não garante SLAs nem certificações do Google Cloud."

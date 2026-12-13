@@ -1,0 +1,18 @@
+---
+id: cka-q-0041
+exam: cka
+lang: zh-hans
+scenario: "liveness check 会查询下游 payment dependency；依赖故障时，所有 Pod 都会重启。"
+question: "导致这次重启风暴的设计错误是什么？"
+options:
+  - { id: a, text: "container 没有 CPU request" }
+  - { id: b, text: "liveness period 太长" }
+  - { id: c, text: "liveness 应只反映内部健康状况，依赖关系应由 readiness 处理" }
+  - { id: d, text: "应始终用 startup probe 替代 liveness" }
+explanation:
+  correct: "由依赖故障触发的 liveness 会把下游中断变成重启风暴。深层健康检查应放在 readiness。"
+  wrong:
+    a: "request 影响调度和指标，不影响 probe 语义。"
+    b: "降低检查频率只能延后重启风暴，不能消除原因。"
+    d: "startup probe 解决启动宽限问题，不解决依赖耦合。"
+---

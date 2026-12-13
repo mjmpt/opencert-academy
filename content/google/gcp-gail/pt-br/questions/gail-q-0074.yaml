@@ -1,0 +1,16 @@
+id: gail-q-0074
+exam: gcp-gail
+lang: pt-br
+scenario: "Um comitê gestor prepara diretrizes internas com base nos princípios de IA do Google (AI Principles). Elas preveem supervisão contínua, testes de viés e proteção da privacidade."
+question: "Qual pilar abrange essas práticas ao longo do ciclo de vida da IA?"
+options:
+  - { id: a, text: "Implantação rápida sem restrições e sem testes" }
+  - { id: b, text: "Desenvolvimento e implantação responsáveis" }
+  - { id: c, text: "Nenhuma supervisão humana após o lançamento inicial" }
+  - { id: d, text: "Dependência exclusiva de benchmarks em inglês" }
+explanation:
+  correct: "O pilar de desenvolvimento e implantação responsáveis aplica supervisão durante todo o ciclo de vida da IA, incluindo supervisão humana, testes de vieses injustos e proteções fortes de privacidade e segurança."
+  wrong:
+    a: "Os princípios de IA do Google enfatizam rigor científico e testes rigorosos durante todo o ciclo de vida."
+    c: "A implantação responsável exige supervisão contínua e supervisão humana quando o impacto for significativo."
+    d: "Avaliar somente em inglês deixa lacunas em outros idiomas e não representa testes inclusivos de viés."

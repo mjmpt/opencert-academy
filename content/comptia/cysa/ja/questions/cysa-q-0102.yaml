@@ -1,0 +1,20 @@
+id: cysa-q-0102
+exam: cysa
+lang: ja
+scenario: 攻撃者は検知されるまで6日間ネットワーク内にいました。
+question: これを表す指標はどれですか。
+options:
+- id: a
+  text: 平均対応時間
+- id: b
+  text: 潜伏時間
+- id: c
+  text: SLA達成率
+- id: d
+  text: 偽陽性率
+explanation:
+  correct: 潜伏時間は攻撃者が検知されずに存在した期間を測ります。
+  wrong:
+    a: 検知から封じ込めまでの時間です。
+    c: 脆弱性管理の指標です。
+    d: アラート品質の指標です。

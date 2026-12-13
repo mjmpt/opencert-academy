@@ -1,0 +1,18 @@
+---
+id: cka-q-0026
+exam: cka
+lang: ja
+scenario: "Deploymentのrolloutが収束するまで進行状況を監視します。"
+question: "Deployment apiを監視するkubectl rollout command形式を入力してください: ____"
+options:
+  - { id: a, text: "kubectl rollout watch deployment/api" }
+  - { id: b, text: "kubectl rollout status deployment/api" }
+  - { id: c, text: "kubectl rollout progress api" }
+  - { id: d, text: "kubectl rollout describe api" }
+explanation:
+  correct: "rollout statusは進行状況を報告し、収束するかprogress deadlineに達するまで待機します。"
+  wrong:
+    a: "rollout watchは進行状況を監視するstatus subcommandの形式ではありません。"
+    c: "rollout progressはkubectl rolloutのsubcommandではありません。"
+    d: "rolloutの進行状況を監視するdescribe commandはありません。"
+---

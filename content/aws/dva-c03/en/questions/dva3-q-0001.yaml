@@ -1,0 +1,31 @@
+id: dva3-q-0001
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A claims application runs in private subnets and invokes an Amazon Bedrock model. The security team requires model traffic to avoid an internet gateway or NAT device. The workload already has the required IAM permission for its approved model."
+question: "Which change provides the requested private network path?"
+options:
+  - { id: a, text: "Create an interface VPC endpoint for the required Bedrock API using AWS PrivateLink" }
+  - { id: b, text: "Attach the AmazonBedrockFullAccess managed policy to the application role" }
+  - { id: c, text: "Enable model invocation logging to an S3 bucket in the same Region" }
+  - { id: d, text: "Add the model name to a Bedrock Guardrails denied topics policy" }
+answer: [a]
+explanation:
+  correct: "A Bedrock interface endpoint uses AWS PrivateLink to provide private connectivity from the VPC to supported Bedrock APIs without an internet gateway or NAT device. IAM permissions remain necessary, as the scenario already establishes."
+  wrong:
+    b: "A managed policy changes authorization scope, not the network route, and grants more access than the scenario requires."
+    c: "Invocation logging controls where request and response records are stored. It does not create a private network path."
+    d: "A denied topics policy evaluates content. It does not change network connectivity."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html
+    title: "Use interface VPC endpoints with AWS PrivateLink for Amazon Bedrock"
+    checked: 2026-12-13
+    expect: ["without the use of an internet gateway, NAT device, VPN connection, or Direct Connect connection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

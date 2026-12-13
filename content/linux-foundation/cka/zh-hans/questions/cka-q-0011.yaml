@@ -1,0 +1,22 @@
+---
+id: cka-q-0011
+exam: cka
+lang: zh-hans
+scenario: 三台 control plane 节点 都放在同一个机架中，有人声称这样已经实现了 HA。
+question: 仍然存在哪个设计缺陷？
+options:
+- id: a
+  text: 机架级故障会抵消 quorum 带来的优势
+- id: b
+  text: control plane 节点 必须使用相同硬件
+- id: c
+  text: 每个 API endpoint 都需要专用 DNS
+- id: d
+  text: HA 部署中的 etcd 必须使用外部数据库
+explanation:
+  correct: 故障域过于集中，即使 node 数量正确，一次基础设施故障仍可能导致 quorum 丢失。
+  wrong:
+    b: control plane 节点 不要求使用相同硬件。
+    c: 负载均衡 endpoint 或包含多个 endpoint 的 kubeconfig 可以满足客户端访问需求。
+    d: 标准拓扑会在 control plane 节点 上运行 stacked etcd。
+---

@@ -1,0 +1,16 @@
+id: dva3-q-0310
+exam: dva-c03
+lang: es
+scenario: "Un asistente de programación con IA sugiere refactorizar una ruta de Lambda para reducir trabajo repetido. El endpoint tiene latencia p99 alta y la factura subió tras un cambio reciente."
+question: "¿Qué debe hacer el desarrollador antes de aceptar la optimización?"
+options:
+  - { id: a, text: "Desplegar la refactorización en producción de inmediato." }
+  - { id: b, text: "Registrar una línea base de latencia, errores, rendimiento y coste, probar el cambio con solicitudes representativas y comparar resultados." }
+  - { id: c, text: "Eliminar las métricas de CloudWatch para reducir el coste de telemetría." }
+  - { id: d, text: "Medir solo el número de líneas del código fuente." }
+explanation:
+  correct: "Una sugerencia de optimización es una hipótesis. Las mediciones antes y después muestran si el cambio mejora rendimiento o coste y conserva el comportamiento."
+  wrong:
+    a: "Desplegar de inmediato en producción omite la validación y las mediciones."
+    c: "Eliminar métricas quita evidencia necesaria para evaluar el cambio."
+    d: "El número de líneas no mide el rendimiento ni el coste en ejecución."

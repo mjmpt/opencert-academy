@@ -1,0 +1,18 @@
+---
+id: cka-q-0057
+exam: cka
+lang: zh-hans
+scenario: "为 StatefulSet database peer 定义 headless Service。"
+question: "该 DNS 名称会返回什么？"
+options:
+  - { id: a, text: "一个稳定的 ClusterIP virtual address" }
+  - { id: b, text: "每个 endpoint Pod 的 A record 和 Pod 专属 hostname" }
+  - { id: c, text: "只有 leader Pod 的 address" }
+  - { id: d, text: "按设计返回 NXDOMAIN" }
+explanation:
+  correct: "headless Service 不使用 ClusterIP，并会发布所有 endpoint address 及稳定的 Pod 专属名称。"
+  wrong:
+    a: "headless mode 会禁用 virtual IP 分配。"
+    c: "所有 ready peer 都会发布 record；leader 由选举逻辑决定。"
+    d: "headless record 用于 discovery，情况与 NXDOMAIN 相反。"
+---

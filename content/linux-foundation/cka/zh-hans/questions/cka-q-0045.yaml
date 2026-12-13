@@ -1,0 +1,18 @@
+---
+id: cka-q-0045
+exam: cka
+lang: zh-hans
+scenario: "node 仍有空闲 capacity，但 namespace quota 拒绝创建 Pod。"
+question: "哪个机制执行了拒绝？"
+options:
+  - { id: a, text: "阻止 Pod 调度的 node taint" }
+  - { id: b, text: "admission 阶段执行的 ResourceQuota namespace 汇总上限" }
+  - { id: c, text: "针对单个 container 的 LimitRange 最大值" }
+  - { id: d, text: "scheduler placement 失败" }
+explanation:
+  correct: "无论 node capacity 如何，ResourceQuota 都会在 admission 阶段拒绝超出 namespace 汇总 hard limit 的创建请求。"
+  wrong:
+    a: "taint 影响调度，不会造成 admission 拒绝。"
+    c: "LimitRange 限制单个 Pod spec，不限制 namespace 汇总值。"
+    d: "只有 admission 接受请求之后，scheduler 才会尝试 placement。"
+---

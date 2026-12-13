@@ -13,7 +13,7 @@ exams:
     duration_minutes: 120
     passing_score: "75%"
     aliases: [CNPA, "Cloud Native Platform Engineering Associate"]
-    practice: { questions: 85, minutes: 120, scale_min: 0, scale_max: 100, pass: 75, percent: true, estimated: [questions, minutes, pass], note: "Practice targets are OCA estimates. The exam has 85 questions and 120 minutes, and the official passing score is 75%. The practice session has 85 questions. A 120-minute practice session and 75% practice threshold are OCA estimates matching the official duration and score threshold." }
+    practice: { questions: 85, minutes: 120, scale_min: 0, scale_max: 100, pass: 75, percent: true }
     price_usd: 250
     retirement: "No retirement date stated on the official pages checked 2026-12-13."
     level: associate

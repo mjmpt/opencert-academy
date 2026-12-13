@@ -1,0 +1,16 @@
+id: cysa-q-0005
+exam: cysa
+lang: pt-br
+scenario: "Os logs de DNS mostram um host enviando milhares de consultas TXT por hora para subdomínios longos e aparentemente aleatórios de um único domínio registrado na semana passada."
+question: "Que atividade esse padrão indica com mais força?"
+options:
+  - { id: a, text: "Um cliente NTP configurado incorretamente" }
+  - { id: b, text: "Envenenamento do cache DNS do resolvedor" }
+  - { id: c, text: "Exfiltração de dados ou comando e controle por tunelamento DNS" }
+  - { id: d, text: "Consultas normais a uma rede de distribuição de conteúdo" }
+explanation:
+  correct: "Codificar dados em rótulos longos de subdomínio e em registros TXT de um domínio novo é um padrão comum de tunelamento DNS usado para comando e controle ou exfiltração."
+  wrong:
+    a: "O NTP não usa consultas DNS TXT dessa forma."
+    b: "O envenenamento altera respostas do resolvedor, não as consultas de saída de um único host."
+    d: "Consultas a uma CDN não usam rótulos aleatórios longos e registros TXT nesse volume."

@@ -1,0 +1,20 @@
+id: cysa-q-0101
+exam: cysa
+lang: pt-br
+scenario: O e-mail pode estar comprometido durante um incidente ativo, mas a equipe de resposta precisa se coordenar.
+question: Como deve se comunicar?
+options:
+- id: a
+  text: Pelo sistema de e-mail comprometido
+- id: b
+  text: Não deve se comunicar
+- id: c
+  text: Por um canal fora de banda preparado com antecedência
+- id: d
+  text: Em redes sociais públicas
+explanation:
+  correct: Canais fora de banda protegem as comunicações da resposta.
+  wrong:
+    a: O invasor pode ler as mensagens.
+    b: A coordenação é necessária.
+    d: Expõe detalhes.

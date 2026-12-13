@@ -1,0 +1,20 @@
+id: cysa-q-0026
+exam: cysa
+lang: pt-br
+scenario: Um gerente pergunta o que significa uma pontuação EPSS de 0.85 para uma vulnerabilidade.
+question: Qual afirmação está correta?
+options:
+- id: a
+  text: A vulnerabilidade tem severidade de 8.5 em 10
+- id: b
+  text: 85 por cento dos seus hosts são afetados
+- id: c
+  text: Há uma probabilidade estimada alta de que ela seja explorada no mundo real nos próximos 30 dias
+- id: d
+  text: O fabricante lançou patches para 85 por cento das versões
+explanation:
+  correct: O EPSS, mantido pela FIRST, estima a probabilidade de uma vulnerabilidade ser explorada no mundo real nos próximos 30 dias. Ele complementa a severidade CVSS.
+  wrong:
+    a: Isso descreve uma severidade no estilo CVSS.
+    b: O EPSS não mede o ambiente da sua organização.
+    d: O EPSS não trata de patches.

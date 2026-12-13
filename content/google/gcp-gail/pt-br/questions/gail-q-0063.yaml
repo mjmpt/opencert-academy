@@ -1,0 +1,16 @@
+id: gail-q-0063
+exam: gcp-gail
+lang: pt-br
+scenario: "Auditores analisam um assistente de políticas internas com Grounding with Agent Search. Precisam rastrear os trechos dos documentos que sustentam cada afirmação."
+question: "Qual campo da resposta permite auditar as fontes recuperadas e os trechos correspondentes?"
+options:
+  - { id: a, text: "promptFeedback.blockReason, que informa por que um prompt de entrada foi filtrado" }
+  - { id: b, text: "renderedContent, que retorna chips HTML para Google Search Suggestions" }
+  - { id: c, text: "maxOutputTokens, que define o orçamento total de tokens gerados" }
+  - { id: d, text: "groundingMetadata, contendo groundingChunks e groundingSupport" }
+explanation:
+  correct: "Chamadas bem-sucedidas de Grounding with Agent Search retornam groundingMetadata, que associa groundingChunks recuperados aos trechos da resposta em groundingSupport para auditoria."
+  wrong:
+    a: "Esse campo informa por que um prompt de entrada foi bloqueado por regras de segurança, não fornece citações de fontes."
+    b: "renderedContent fornece HTML e CSS para chips exigidos pelo grounding do Google Search, não trechos de documentos do Agent Search."
+    c: "Esse parâmetro limita a quantidade de tokens gerados e não retorna referências às fontes."

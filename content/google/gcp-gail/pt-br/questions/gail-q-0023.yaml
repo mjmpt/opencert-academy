@@ -1,0 +1,16 @@
+id: gail-q-0023
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma consultoria financeira quer calibrar o bloqueio de respostas ofensivas da API de IA generativa conforme o risco aceitável para seus clientes."
+question: "Qual recurso de Responsible AI no Agent Platform permite ajustar os limites de risco?"
+options:
+  - { id: a, text: "Filtragem de conteúdo integrada e pontuação de atributos de segurança nas APIs de IA generativa, com testes por caso de uso" }
+  - { id: b, text: "Remover todos os filtros de segurança e depender de avisos nos prompts dos usuários" }
+  - { id: c, text: "Trocar todas as chamadas de API por um modelo de base pré-treinado sem avaliação" }
+  - { id: d, text: "Desativar Cloud Audit Logs para que prompts bloqueados não gerem alertas" }
+explanation:
+  correct: "As APIs generativas do Agent Platform filtram conteúdo e pontuam atributos de segurança. A equipe pode calibrar limites conforme o risco e manter revisão humana em decisões críticas."
+  wrong:
+    b: "Desativar filtros deixa o aplicativo exposto a entradas e saídas nocivas."
+    c: "Modelos de base pré-treinados não têm alinhamento conversacional e configuração de segurança."
+    d: "Desativar logs dificulta auditorias e não ajusta limites de segurança."

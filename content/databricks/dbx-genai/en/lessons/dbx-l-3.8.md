@@ -1,7 +1,7 @@
 ---
 id: dbx-l-3.8
 exam: dbx-genai
-exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+exam_version: "Exam published and guide updated 2026-03-18"
 objective_ids: [gai-3.8]
 lang: en
 title: "Selecting embedding model context length from documents, queries, and optimisation"

@@ -1,0 +1,18 @@
+---
+id: cka-q-0066
+exam: cka
+lang: ja
+scenario: "cluster内のすべてのService lookupが突然timeoutします。"
+question: "この影響範囲に合うcomponent障害はどれですか。"
+options:
+  - { id: a, text: "1つのapplication Podのreadiness probe" }
+  - { id: b, text: "1つのStorageClass provisioner" }
+  - { id: c, text: "cluster resolverであるCoreDNSの障害" }
+  - { id: d, text: "ingress controllerのTLS reload" }
+explanation:
+  correct: "全体の名前解決が失敗する場合、各Podが依存するresolverのCoreDNSに原因があります。"
+  wrong:
+    a: "単一Podのprobeは1つのworkloadのendpointに影響しますが、全lookupには影響しません。"
+    b: "storage provisionerはDNS queryに応答しません。"
+    d: "TLS reloadはedge終端に影響しますが、内部名前解決には影響しません。"
+---

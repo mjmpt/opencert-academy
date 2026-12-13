@@ -11,11 +11,11 @@ exams:
   - zh-hans
   language_notes: 'Linux Foundation handbook: Japanese version and Simplified Chinese language toggle are available
     for this exam. The Chinese toggle is Simplified Chinese, not generic Chinese. Registry codes are ja and zh-hans.'
-  question_count: performance-based tasks; count not stated
+  question_count: "15 to 20 performance-based tasks"
   question_types:
   - performance based tasks
   duration_minutes: 120
-  passing_score: to confirm
+  passing_score: "66%"
   aliases:
   - CKAD
   - Certified Kubernetes Application Developer
@@ -28,20 +28,19 @@ exams:
     percent: true
     estimated:
     - questions
-    - pass
-    note: The question count and passing threshold are practice estimates. The real exam uses performance-based command-line
-      tasks.
+    note: OCA uses 60 practice questions. The exam has 15 to 20 performance-based tasks.
   price_usd: $445 (exam only, checked 2026-12-12)
   retirement: not stated; certification validity is 2 years
   level: associate
-  checked: '2026-12-12'
+  checked: '2026-12-13'
   notes: Current CNCF CKAD curriculum is v1.37. Each objective below maps to an individually published competency.
-    Linux Foundation exam page reports the environment version and duration. No official passing score was found
-    in the cited current materials.
+    Linux Foundation exam page reports the environment version and duration.
   sources:
+  - https://docs.linuxfoundation.org/tc-docs/certification/tips-cka-and-ckad
+  - https://docs.linuxfoundation.org/tc-docs/certification/faq-cka-ckad-cks
   - https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/
   - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
-  - https://github.com/cncf/curriculum/blob/main/CKAD_Curriculum_v1.37.pdf
+  - https://github.com/cncf/curriculum/blob/main/CKAD_Curriculum.pdf
   - https://training.linuxfoundation.org/blog/certified-kubernetes-application-developer-exam-available-in-chinese/
   domains:
   - id: ckad-1

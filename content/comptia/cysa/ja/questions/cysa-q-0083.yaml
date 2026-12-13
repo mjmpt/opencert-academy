@@ -1,0 +1,20 @@
+id: cysa-q-0083
+exam: cysa
+lang: ja
+scenario: ある組織は侵害費用の一部を補うサイバー保険に加入しました。
+question: これはどのリスク対応ですか。
+options:
+- id: a
+  text: 受容
+- id: b
+  text: 移転
+- id: c
+  text: 回避
+- id: d
+  text: 軽減
+explanation:
+  correct: 保険は金銭的な影響を別の当事者へ移転します。
+  wrong:
+    a: リスクをそのまま引き受けます。
+    c: 活動を停止します。
+    d: 制御によって発生可能性や影響を下げます。

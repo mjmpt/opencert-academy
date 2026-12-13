@@ -4,7 +4,7 @@ exams:
     vendor: Databricks
     name: "Databricks Certified Generative AI Engineer Associate"
     code: "none stated"
-    version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+    version: "Exam published and guide updated 2026-03-18"
     target_for_content: true
     exam_languages: [en, ja, pt-br, ko]
     language_notes: "Languages as listed in the exam guide: English, Japanese, Brazilian Portuguese, Korean."
@@ -13,15 +13,15 @@ exams:
     duration_minutes: 90
     passing_score: "not published by Databricks (set by statistical analysis)"
     aliases: ["Databricks GenAI Engineer Associate", "Databricks Generative AI Engineer"]
-    practice: { questions: 45, minutes: 90, scale_min: 0, scale_max: 100, pass: 70 }
+    practice: { questions: 45, minutes: 90, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [pass], note: "The 70% practice threshold is an OCA estimate." }
     price_usd: 200
     retirement: not stated
     level: associate
-    checked: 2026-12-05
+    checked: 2026-12-13
     sources:
       - https://www.databricks.com/learn/certification/genai-engineer-associate
       - https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf
-    notes: "AI-related. Online proctored, no test aids. Valid 2 years, recertify by taking the current exam. Retake after 14 days. Practice block pass mark is a placeholder, not vendor data. Platform-specific (Databricks tools: Vector Search, Model Serving, MLflow, Unity Catalog, Agent Bricks)."
+    notes: "The guide prints 2026-03-18 despite August in the filename. The certification page lists online or test center delivery. No test aids are allowed. Wait 14 days after a failed attempt before retaking the exam. Certification is valid for two years. Recertification requires the current exam. Topics include Vector Search, Model Serving, MLflow, Unity Catalog and Agent Bricks."
     domains:
       - id: gai-1
         name: Design Applications

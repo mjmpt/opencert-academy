@@ -1,0 +1,20 @@
+id: cysa-q-0036
+exam: cysa
+lang: pt-br
+scenario: Antes da temporada de festas, uma varejista quer testar seu novo plano de resposta a incidentes sem tocar nos sistemas de produção. Líderes, TI e jurídico discutirão um cenário de ransomware em uma sala de reunião.
+question: Como se chama esse exercício?
+options:
+- id: a
+  text: Teste de penetração
+- id: b
+  text: Exercício de mesa
+- id: c
+  text: Exercício em escala real
+- id: d
+  text: Engajamento de red team
+explanation:
+  correct: Um exercício de mesa é uma análise coletiva de um cenário. Ele identifica lacunas de papéis, comunicação e decisões com baixo custo.
+  wrong:
+    a: Esse teste ataca sistemas reais.
+    c: Esse exercício usa sistemas e equipes reais.
+    d: Essa atividade simula um atacante real contra sistemas em produção.

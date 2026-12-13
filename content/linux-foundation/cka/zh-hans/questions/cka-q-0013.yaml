@@ -1,0 +1,18 @@
+---
+id: cka-q-0013
+exam: cka
+lang: zh-hans
+scenario: "在安装会修改集群之前，团队必须先审查 chart。"
+question: "哪个 Helm 命令可以在本地渲染 manifest 而不执行安装？"
+options:
+  - { id: a, text: "安装后运行 helm history" }
+  - { id: b, text: "使用 chart 和 values 运行 helm template" }
+  - { id: c, text: "只使用 server dry run 执行 helm install --dry-run" }
+  - { id: d, text: "使用 helm package 创建 chart archive" }
+explanation:
+  correct: "helm template 会结合 chart 和 values 在本地渲染出可供审查的 YAML。"
+  wrong:
+    a: "history 读取的是安装后记录的 release。"
+    c: "server dry run 仍会连接集群，不是这里要求的本地渲染审查。"
+    d: "package 会创建 chart archive，而不是渲染 manifest。"
+---

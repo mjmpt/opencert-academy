@@ -1,0 +1,16 @@
+id: dva3-q-0101
+exam: dva-c03
+lang: es
+scenario: 'Un equipo usa un asistente de código con IA para redactar un controlador de AWS Lambda a partir de una especificación breve. El asistente sugiere una dependencia y una acción IAM que la especificación no solicitó.'
+question: '¿Qué debe hacer el desarrollador antes de integrar el cambio?'
+options:
+  - { id: a, text: 'Integrarlo porque el asistente generó código a partir de la especificación' }
+  - { id: b, text: 'Revisar el código y los permisos, y ejecutar las pruebas y verificaciones de seguridad del proyecto' }
+  - { id: c, text: 'Dar permisos de administrador a la función para que el código funcione' }
+  - { id: d, text: 'Eliminar la especificación y confiar en las pruebas generadas' }
+explanation:
+  correct: 'El código generado es una propuesta. Revise la lógica y los permisos de privilegio mínimo y ejecute las mismas pruebas y verificaciones de seguridad que para otro código. Las demás opciones omiten la revisión o amplían el acceso sin justificación.'
+  wrong:
+    a: "Una sugerencia de la herramienta no equivale a una aprobación. La revisión sigue siendo necesaria."
+    c: "Los permisos de administrador incumplen el privilegio mínimo y no validan el código."
+    d: "Las pruebas generadas pueden heredar las mismas omisiones del mensaje y no sustituyen la especificación."

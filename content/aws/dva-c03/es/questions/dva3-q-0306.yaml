@@ -1,0 +1,16 @@
+id: dva3-q-0306
+exam: dva-c03
+lang: es
+scenario: "Una actualización de una pila de CloudFormation falló durante una publicación. El pipeline indica que falló la acción de despliegue, pero no señala qué recurso falló primero."
+question: "¿Qué debe revisar primero el desarrollador?"
+options:
+  - { id: a, text: "Los eventos de la pila y el motivo de estado del primer evento de error." }
+  - { id: b, text: "El plan de uso de API Gateway." }
+  - { id: c, text: "Solo el peso del alias de Lambda." }
+  - { id: d, text: "La regla de protección de ramas del repositorio de origen." }
+explanation:
+  correct: "Los eventos de CloudFormation muestran el estado de los recursos y el motivo del error. El primer recurso que falla suele indicar el problema subyacente."
+  wrong:
+    b: "Un plan de uso controla claves de API, límites de solicitudes y cuotas."
+    c: "El peso de un alias se relaciona con el cambio de tráfico, no con todos los errores de pila."
+    d: "La protección de ramas no explica un error de recurso durante el despliegue de una pila."

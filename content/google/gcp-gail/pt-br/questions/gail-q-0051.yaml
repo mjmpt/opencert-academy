@@ -1,0 +1,16 @@
+id: gail-q-0051
+exam: gcp-gail
+lang: pt-br
+scenario: "O chatbot interno de RH de uma varejista cita regras de licença parental de dois anos atrás e inventa valores de benefícios."
+question: "Qual abordagem corrige respostas desatualizadas e inventadas sem treinar novamente o modelo de base?"
+options:
+  - { id: a, text: "Aumentar o limite máximo de tokens de saída" }
+  - { id: b, text: "Conectar o modelo aos documentos da empresa por grounding e RAG" }
+  - { id: c, text: "Substituir as instruções do sistema por descrições de função mais longas" }
+  - { id: d, text: "Aumentar a temperatura para variar mais a formulação" }
+explanation:
+  correct: "O grounding com RAG recupera trechos atuais da empresa a cada consulta. Isso reduz alucinações e cobre lacunas após a data de corte sem novo treinamento."
+  wrong:
+    a: "Limites de tokens afetam extensão e cobertura de segurança, mas não garantem precisão nem atualizam políticas."
+    c: "Instruções do sistema orientam tom e formato, mas não fornecem registros dinâmicos de políticas em escala."
+    d: "Temperaturas maiores aumentam a aleatoriedade e podem agravar alucinações."

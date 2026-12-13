@@ -1,0 +1,16 @@
+id: gail-q-0046
+exam: gcp-gail
+lang: pt-br
+scenario: "Um agente de suporte lembra mensagens durante o chat, mas esquece as preferências de contato e chamados anteriores quando um segurado retorna na semana seguinte."
+question: "Qual serviço a equipe deve adicionar ao Agent Platform Sessions?"
+options:
+  - { id: a, text: "Agent Platform Memory Bank, que extrai e consolida dinamicamente memórias de longo prazo em várias sessões" }
+  - { id: b, text: "Um corpus RAG estático composto apenas de comunicados públicos da empresa" }
+  - { id: c, text: "Grounding with Google Search com latitude e longitude" }
+  - { id: d, text: "Aumentar a retenção do registro do chat de uma sessão sem extração entre sessões" }
+explanation:
+  correct: "Agent Platform Sessions acompanha eventos de uma conversa; Memory Bank extrai e consolida fatos e preferências entre sessões sem aumentar excessivamente os prompts."
+  wrong:
+    b: "Comunicados públicos não guardam preferências individuais que mudam durante conversas de suporte."
+    c: "Pesquisa pública não armazena nem recupera preferências privadas entre sessões."
+    d: "Guardar transcrições brutas aumenta o contexto, mas não consolida memórias de longo prazo vinculadas à identidade."

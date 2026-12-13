@@ -1,0 +1,18 @@
+---
+id: cka-q-0016
+exam: cka
+lang: ja
+scenario: "環境ごとの差分のため、1つのchartを4つの複製に分岐させています。"
+question: "Helmで複製を減らす方法はどれですか。"
+options:
+  - { id: a, text: "1つのchartを保ち、環境別values fileを重ね、helm upgrade時にfile指定flagを使う" }
+  - { id: b, text: "各環境のchartを別repositoryに永久保存する" }
+  - { id: c, text: "環境ごとにchart directoryを複製し、それぞれ編集する" }
+  - { id: d, text: "templateのあらゆる場所に環境名の条件分岐を埋め込む" }
+explanation:
+  correct: "環境差分をvalues fileで表し、1つのchartに重ねてinstall時とupgrade時に適用します。"
+  wrong:
+    b: "repositoryの分離は、driftの問題を恒久化します。"
+    c: "chartを複製すると差分が広がり、保守対象が際限なく増えます。"
+    d: "template内の環境条件分岐は、chartの中に複製を作るのと同じ問題を生みます。"
+---

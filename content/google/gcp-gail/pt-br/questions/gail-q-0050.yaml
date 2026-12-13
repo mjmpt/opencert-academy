@@ -1,0 +1,15 @@
+id: gail-q-0050
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma equipe de entrega quer acelerar o lançamento de agentes usando modelos RAG prontos, garantindo que o modelo selecione ferramentas corretas com confiabilidade sob governança empresarial."
+question: "Selecione as DUAS práticas recomendadas ao usar Agent Garden e ferramentas empresariais de agentes no Gemini Enterprise Agent Platform."
+options:
+  - { id: a, text: "Vincular todas as 150 APIs empresariais ao prompt ativo ao mesmo tempo para que o modelo nunca deixe de considerar uma opção" }
+  - { id: b, text: "Começar com exemplos prontos do Agent Garden e implantar fluxos de produção por modelos do Application Design Center para FinOps, compliance e CI/CD" }
+  - { id: c, text: "Omitir descrições de parâmetros e enums nos esquemas OpenAPI para que o modelo deduza os tipos de argumentos livremente" }
+  - { id: d, text: "Manter o conjunto de ferramentas ativas focado em cerca de 10 a 20 funções relevantes e governar chamadas externas pelo Agent Registry e Agent Gateway" }
+explanation:
+  correct: "Agent Garden oferece exemplos prontos de RAG e suporte, com modelos empresariais do Application Design Center. Manter as ferramentas ativas focadas e governar chamadas pelo Agent Registry e Agent Gateway preserva precisão e segurança."
+  wrong:
+    a: "Fornecer dezenas de funções sobrepostas prejudica a precisão da seleção de ferramentas. Mantenha o conjunto ativo focado em cerca de 10 a 20."
+    c: "Os modelos dependem de descrições claras do esquema e tipos de parâmetros bem definidos, como enums e inteiros, para fornecer entradas válidas."

@@ -1,0 +1,20 @@
+id: cysa-q-0067
+exam: cysa
+lang: es
+scenario: Los analistas pegan datos sin procesar de incidentes, incluidos nombres de clientes, en un chatbot público de IA para obtener resúmenes.
+question: ¿Cuál es la preocupación principal?
+options:
+- id: a
+  text: Que los resúmenes sean demasiado breves
+- id: b
+  text: Que el chatbot sea lento
+- id: c
+  text: Que los datos sensibles se revelen a un tercero fuera de los controles aprobados
+- id: d
+  text: Que el SIEM deje de funcionar
+explanation:
+  correct: Para datos sensibles, use herramientas de IA aprobadas que tengan condiciones de protección de datos.
+  wrong:
+    a: No es la preocupación principal.
+    b: No es la preocupación principal.
+    d: No guarda relación.

@@ -1,0 +1,20 @@
+id: cysa-q-0048
+exam: cysa
+lang: pt-br
+scenario: Os logs de firewalls, servidores e serviços em nuvem usam formatos e fusos horários diferentes, tornando lenta a correlação.
+question: O que o SOC deve melhorar primeiro?
+options:
+- id: a
+  text: Comprar mais armazenamento
+- id: b
+  text: Excluir logs antigos
+- id: c
+  text: Desativar o registro em nuvem
+- id: d
+  text: Centralizar os logs com sincronização de horário e normalização
+explanation:
+  correct: O gerenciamento de logs exige horários e formatos consistentes para permitir a análise.
+  wrong:
+    a: Não resolve a correlação.
+    b: Elimina evidências.
+    c: Reduz a visibilidade.

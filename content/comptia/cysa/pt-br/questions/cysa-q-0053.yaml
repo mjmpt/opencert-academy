@@ -1,0 +1,20 @@
+id: cysa-q-0053
+exam: cysa
+lang: pt-br
+scenario: Em um servidor Windows, uma tarefa agendada com nome semelhante ao de um atualizador do sistema executa um comando PowerShell codificado a partir de uma pasta temporária.
+question: Qual tática isso provavelmente representa?
+options:
+- id: a
+  text: Reconhecimento
+- id: b
+  text: Exfiltração
+- id: c
+  text: Impacto
+- id: d
+  text: Persistência
+explanation:
+  correct: Tarefas agendadas que reiniciam a execução de código são um método comum de persistência.
+  wrong:
+    a: Pesquisa antes do ataque.
+    b: Dados sendo enviados para fora.
+    c: Destruição ou criptografia.

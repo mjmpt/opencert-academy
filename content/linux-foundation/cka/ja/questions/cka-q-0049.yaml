@@ -1,0 +1,17 @@
+---
+id: cka-q-0049
+exam: cka
+lang: ja
+scenario: "Pod network全体で接続確認を実施します。"
+question: "CNI障害とService障害を切り分ける検査を2つ選んでください。"
+options:
+  - { id: a, text: "client PodからClusterIP Serviceへcurlする" }
+  - { id: b, text: "TLS errorについてingress controller logを読む" }
+  - { id: c, text: "別node上のPodからPod IPへ直接curlする" }
+  - { id: d, text: "provisioner名を調べるためStorageClassを一覧表示する" }
+explanation:
+  correct: "Pod IPの直接検査でCNI routingを確認し、ClusterIPの検査でその上位にあるService layerを確認できるため、障害箇所を区別できます。"
+  wrong:
+    b: "TLS edge logはingress終端の確認用で、このPod network診断には適しません。"
+    d: "StorageClassはvolume provisioningの設定で、packet pathとは関係ありません。"
+---

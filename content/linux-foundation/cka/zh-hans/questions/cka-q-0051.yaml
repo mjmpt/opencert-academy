@@ -1,0 +1,22 @@
+---
+id: cka-q-0051
+exam: cka
+lang: zh-hans
+scenario: 设置 egress 默认拒绝后，必须允许 DNS 使用 UDP port 53。
+question: 输入 DNS allow rule 的 port 值：____
+options:
+- id: a
+  text: 'port: 5353'
+- id: b
+  text: 'port: 53'
+- id: c
+  text: 'port: 8053'
+- id: d
+  text: 'port: dns'
+explanation:
+  correct: 集群 DNS 使用 UDP 和 TCP port 53，因此 egress allow rule 必须携带此值。
+  wrong:
+    a: 5353 用于 mDNS，不是集群 DNS service port。
+    c: 8053 是 CoreDNS metrics port，不是 resolver 流量。
+    d: 只有上下文中存在名为 dns 的 named port 才能解析；这里要求的是原始 rule 值。
+---

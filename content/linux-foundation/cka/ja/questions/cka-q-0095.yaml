@@ -1,0 +1,18 @@
+---
+id: cka-q-0095
+exam: cka
+lang: ja
+scenario: "api containerの直前のinstanceが出したlogを取得します。"
+question: "以前のcontainer outputを読むkubectl logs flagを入力してください: ____"
+options:
+  - { id: a, text: "--previous" }
+  - { id: b, text: "--last-logs" }
+  - { id: c, text: "--prior" }
+  - { id: d, text: "--before-restart" }
+explanation:
+  correct: "--previousを指定すると、crashloop調査で1つ前のcontainer instanceのlogを取得できます。"
+  wrong:
+    b: "--last-logsは以前のinstanceを指定するflagではありません。"
+    c: "--priorは有効なflagの綴りではありません。"
+    d: "--before-restartはここで使うkubectl logs flagではありません。"
+---

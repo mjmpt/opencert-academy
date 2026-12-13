@@ -1,0 +1,35 @@
+id: dva3-q-0301
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A release pipeline tests an ECR image tagged `release`. A later push can overwrite that tag, and production must run the exact image that passed the test."
+question: "What should the team do?"
+options:
+  - { id: a, text: "Enable tag immutability in the ECR repository and promote the tested image digest." }
+  - { id: b, text: "Keep overwriting the `release` tag after each build." }
+  - { id: c, text: "Rebuild the image from source on the production host." }
+  - { id: d, text: "Use the `latest` tag as the production identifier." }
+answer: [a]
+explanation:
+  correct: "ECR tag immutability prevents an existing tag from being overwritten. Promoting the image digest identifies the exact image tested."
+  wrong:
+    b: "A mutable tag can point to a different image after the test."
+    c: "A rebuild can produce a different artifact from the tested image."
+    d: "A moving `latest` tag does not identify a fixed release."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+    title: "Content Domain 3: Testing and Deployment (DVA-C03)"
+    checked: 2026-12-13
+    expect: ["Build and manage container images for deployment"]
+  - url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html
+    title: "Preventing image tags from being overwritten in Amazon ECR"
+    checked: 2026-12-13
+    expect: ["tag immutability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

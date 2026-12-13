@@ -1,0 +1,18 @@
+---
+id: cka-q-0082
+exam: cka
+lang: ja
+scenario: "kubectl describe nodeでDiskPressure Trueと、直近の状態遷移が表示されます。"
+question: "そのnode上で最初に調べるべき項目は何ですか。"
+options:
+  - { id: a, text: "他namespaceのService selector" }
+  - { id: b, text: "Ingress TLS certificate" }
+  - { id: c, text: "image、log、node file systemなどdiskの使用源" }
+  - { id: d, text: "HPA target percentage" }
+explanation:
+  correct: "DiskPressure conditionがあれば、node上のdisk使用源とkubelet garbage collectionの状態を調べます。"
+  wrong:
+    a: "無関係なnamespaceのselectorはnode diskを消費しません。"
+    b: "edge certificateはnode disk conditionの原因を説明しません。"
+    d: "autoscaling targetを変えてもnode file systemの空き容量は増えません。"
+---

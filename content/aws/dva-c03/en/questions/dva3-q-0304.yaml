@@ -1,0 +1,35 @@
+id: dva3-q-0304
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service already runs as Amazon ECS tasks. The team wants to deploy a reviewed container image without managing the underlying servers and use a rolling replacement."
+question: "Which deployment combination fits?"
+options:
+  - { id: a, text: "A Lambda layer and an API Gateway usage plan." }
+  - { id: b, text: "An EKS manifest applied to an unrelated Kubernetes cluster." }
+  - { id: c, text: "A CodeBuild report with no deployment action." }
+  - { id: d, text: "An ECS task definition using the Fargate launch type and the existing ECS service deployment settings." }
+answer: [d]
+explanation:
+  correct: "The task definition identifies the container image and task settings. Fargate runs supported ECS tasks without the team managing the underlying servers, while the service controls the rollout."
+  wrong:
+    a: "Layers and usage plans do not deploy the existing ECS service."
+    b: "This changes platforms and ignores the running ECS service."
+    c: "A test report records results but does not deploy the container."
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+    title: "Content Domain 3: Testing and Deployment (DVA-C03)"
+    checked: 2026-12-13
+    expect: ["Deploy containerized applications by using AWS container orchestration services"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html
+    title: "Amazon ECS task definitions"
+    checked: 2026-12-13
+    expect: ["task definition", "The Docker image"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

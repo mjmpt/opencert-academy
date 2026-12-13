@@ -1,0 +1,16 @@
+id: gail-q-0036
+exam: gcp-gail
+lang: pt-br
+scenario: "A busca por palavras-chave de uma loja online retorna resultados ruins para consultas complexas, como “tênis de corrida leves para pés chatos por menos de 120 dólares”."
+question: "Qual produto Gemini for customer experience substitui a busca simples por compreensão de intenção de compra e resumos com IA?"
+options:
+  - { id: a, text: "AI Commerce Search" }
+  - { id: b, text: "Customer Experience Insights" }
+  - { id: c, text: "Food Ordering agent" }
+  - { id: d, text: "Agent Assist AI Trainer" }
+explanation:
+  correct: "AI Commerce Search usa LLMs ajustados para comércio para entender a intenção, personalizar recomendações e gerar resumos e respostas em várias interações, aumentando conversões."
+  wrong:
+    b: "Customer Experience Insights analisa tendências de serviço após interações, não pesquisa produtos na loja."
+    c: "Food Ordering agent processa pedidos de restaurantes em quiosques, Web e telefone, não busca de varejo."
+    d: "AI Trainer simula treinamento de atendentes, não responde a consultas de produtos."

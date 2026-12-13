@@ -1,7 +1,7 @@
 ---
 id: dbx-l-5.3
 exam: dbx-genai
-exam_version: "exam guide: exam published and guide updated 2026-03-18 (PDF file name says august-2026, to confirm which is current)"
+exam_version: "Exam published and guide updated 2026-03-18"
 objective_ids: [gai-5.3]
 lang: en
 title: "Using legal and licensing requirements for data sources to avoid legal risk"

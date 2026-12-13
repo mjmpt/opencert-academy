@@ -1,0 +1,18 @@
+---
+id: cka-q-0030
+exam: cka
+lang: ja
+scenario: "app-configというConfigMapの作成時に、literal keyを追加します。"
+question: "LOG_LEVEL=INFOを指定するkubectl create configmapのliteral flagを入力してください: ____"
+options:
+  - { id: a, text: "--set LOG_LEVEL=INFO" }
+  - { id: b, text: "--from-file=LOG_LEVEL=INFO" }
+  - { id: c, text: "--from-literal=LOG_LEVEL=INFO" }
+  - { id: d, text: "--literal LOG_LEVEL INFO" }
+explanation:
+  correct: "create configmapで--from-literal=KEY=VALUEを使うと、指定したkeyとvalueを直接設定できます。"
+  wrong:
+    a: "--setはここで使うcreate configmapのflag形式ではありません。"
+    b: "--from-fileはfile pathを受け取り、そのfile名をkeyにします。"
+    d: "このcommand形式ではkeyとvalueの指定方法が異なります。"
+---

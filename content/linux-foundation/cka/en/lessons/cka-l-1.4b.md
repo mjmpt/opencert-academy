@@ -8,14 +8,14 @@ title: "Kustomize overlays for environment differences"
 summary: "Use Kustomize bases and overlays to render environment specific manifests without Helm charts."
 origin: ai-draft
 sources:
-  - url: https://helm.sh/docs/intro/using_helm/
-    title: "Using Helm (Helm)"
-    checked: 2026-12-11
-    expect: ["To install a new package, use the helm install command"]
-  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-    title: "Deployments (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+    title: "Declarative Management of Kubernetes Objects Using Kustomize (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["Declarative Management of Kubernetes Objects Using Kustomize"]
+  - url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/
+    title: "kubectl diff (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["kubectl diff", "kustomize"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

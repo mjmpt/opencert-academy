@@ -1,0 +1,16 @@
+id: cysa-q-0003
+exam: cysa
+lang: pt-br
+scenario: "Uma empresa quer deixar de confiar em qualquer dispositivo apenas por estar conectado à rede do escritório. Cada solicitação a uma aplicação interna deve ser autenticada e autorizada com base no usuário, na integridade do dispositivo e no contexto."
+question: "Qual abordagem descreve esse objetivo?"
+options:
+  - { id: a, text: "Defesa em profundidade com um firewall de perímetro" }
+  - { id: b, text: "Controle de acesso à rede apenas na porta do switch" }
+  - { id: c, text: "Uma rede plana com firewalls nos hosts" }
+  - { id: d, text: "Arquitetura Zero Trust" }
+explanation:
+  correct: "Zero Trust elimina a confiança implícita baseada na localização da rede e verifica cada solicitação de acesso a cada recurso, conforme descrito no NIST SP 800-207."
+  wrong:
+    a: "Mesmo um perímetro forte ainda confia no que está dentro dele."
+    b: "Isso verifica os dispositivos no momento da conexão, não em cada solicitação."
+    c: "Firewalls nos hosts ajudam, mas não definem autorização por solicitação."

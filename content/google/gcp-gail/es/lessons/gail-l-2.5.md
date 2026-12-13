@@ -94,7 +94,7 @@ Este flujo mantiene los archivos sensibles de los clientes dentro de un perímet
 
 ## Errores comunes
 
-- **Dar a un agente demasiadas herramientas activas a la vez.** Suministrar decenas de funciones solapadas reduce la precisión en la selección de herramientas. Mantenga el conjunto activo enfocado, idealmente entre 10 y 20 herramientas relevantes, o seleccione las herramientas dinámicamente según el contexto de la conversación.
+- **Dar a un agente demasiadas herramientas activas a la vez.** Suministrar demasiadas funciones solapadas puede aumentar el riesgo de seleccionar una herramienta incorrecta o poco adecuada. Mantenga activas solo las herramientas pertinentes y tome como orientación un máximo sugerido de alrededor de 10 a 20; no es un mínimo ni un límite estricto. Si el catálogo es más amplio, seleccione las herramientas dinámicamente según el contexto de la conversación.
 - **Ejecutar escrituras de alto impacto sin validación.** Permitir que la llamada a funciones actualice una base de datos o envíe un pedido sin confirmación del usuario implica errores costosos cuando los argumentos del modelo son incorrectos.
 - **Escribir descripciones vagas de funciones y parámetros.** Los modelos se basan en los nombres del esquema, en las descripciones y en tipos de parámetro sólidos (como enumeraciones y enteros) para elegir la herramienta correcta y proporcionar entradas válidas.
 - **Dejar las aplicaciones de producción en el nivel gratuito de Google AI Studio.** Ejecutar cargas reguladas o de cara al cliente con claves de API personales renuncia a los SLA, al cumplimiento de HIPAA y SOC2, a los controles de VPC y a los compromisos empresariales de privacidad de datos.

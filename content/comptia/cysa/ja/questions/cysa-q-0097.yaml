@@ -1,0 +1,20 @@
+id: cysa-q-0097
+exam: cysa
+lang: ja
+scenario: ベンダー管理の医療機器にパッチを適用できず、ベンダーから予定日も示されません。
+question: 脆弱性報告でどう扱うべきですか。
+options:
+- id: a
+  text: スキャン対象から外す
+- id: b
+  text: 修正済みと記録する
+- id: c
+  text: 代替制御、責任者、期限を伴う例外を記録する
+- id: d
+  text: すべての機器を直ちに電源から外す
+explanation:
+  correct: 修正の阻害要因は、文書化した例外として管理します。
+  wrong:
+    a: リスクを隠します。
+    b: 誤りです。
+    d: 患者ケアへの影響があります。

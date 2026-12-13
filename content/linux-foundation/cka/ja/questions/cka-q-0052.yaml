@@ -1,0 +1,18 @@
+---
+id: cka-q-0052
+exam: cka
+lang: ja
+scenario: "peer entryにnamespaceSelectorとpodSelectorの両方があります。"
+question: "この2つのselectorはどのように評価されますか。"
+options:
+  - { id: a, text: "両方が一致する必要があり、label付きnamespace内のlabel付きPodが選ばれる" }
+  - { id: b, text: "どちらか一方のselectorが一致すればよい" }
+  - { id: c, text: "namespace selectorがpod selectorを上書きする" }
+  - { id: d, text: "pod selectorがnamespace listを絞り込む" }
+explanation:
+  correct: "selectorを組み合わせたpeerでは論理積となり、namespace labelとPod labelの両方が一致する必要があります。"
+  wrong:
+    b: "論理和にすると、意図したpeerより広い範囲にアクセスを許可します。"
+    c: "組み合わせたpeerで一方のselectorが他方を上書きすることはありません。"
+    d: "pod selectorはPodを選びます。namespaceはnamespace selectorで選びます。"
+---

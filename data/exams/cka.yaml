@@ -8,8 +8,8 @@ exams:
     version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
     target_for_content: true
     version_notes: "The v1.32 curriculum revision (carried into v1.35 and v1.37) removed etcd backup and restore as a listed competency and added Gateway API, Helm and Kustomize, CRDs and operators, network policies and workload autoscaling. This course follows the v1.37 list only."
-    exam_languages: [en]
-    language_notes: "Recorded as en only in this round; a Chinese exam is offered through the Linux Foundation China site (CNCF page, read 2026-12-11). Add languages to this list only after confirming the current offer."
+    exam_languages: [en, ja, zh-hans]
+    language_notes: "The Linux Foundation handbook confirms English, Japanese and Simplified Chinese for CKA exam tasks."
     question_count: "15 to 20 performance based tasks"
     question_types: [performance based tasks]
     duration_minutes: 120
@@ -19,9 +19,10 @@ exams:
     price_usd: "395 (CNCF page price read 2026-12-11)"
     retirement: "not stated; certification valid for 2 years, renewable by retaking the exam"
     level: associate
-    checked: 2026-12-11
+    checked: 2026-12-13
     notes: "Candidates may use the official Kubernetes documentation during the exam (Linux Foundation resources page). No prerequisites."
     sources:
+      - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
       - https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/
       - https://www.cncf.io/certification/expert/cka
       - https://docs.linuxfoundation.org/tc-docs/certification/faq-cka-ckad-cks

@@ -1,0 +1,18 @@
+---
+id: cka-q-0003
+exam: cka
+lang: zh-hans
+scenario: "审计发现某个 RoleBinding 向一个宽泛的组授予了对 secrets 使用 verb * 的权限。"
+question: "正确的整改方式是什么？"
+options:
+  - { id: a, text: "将该组加入 cluster-admin，以简化审计" }
+  - { id: b, text: "保留该设置，因为 wildcard 授权效率更高" }
+  - { id: c, text: "将 wildcard verb 换成明确列出的 verb，并尽可能用 resourceNames 限定 secrets 访问范围" }
+  - { id: d, text: "删除该组及其拥有的所有 Pod" }
+explanation:
+  correct: "wildcard 也会授予对未来新增 resource 的权限。明确指定 verb 并使用 resourceNames 可以恢复最小权限。"
+  wrong:
+    a: "cluster-admin 会扩大问题，而不是解决它。"
+    b: "wildcard verb 会随着新 resource 加入而悄然扩权，因此会成为审计问题。"
+    d: "删除工作负载是在惩罚用户，没有修正 policy 设计缺陷。"
+---

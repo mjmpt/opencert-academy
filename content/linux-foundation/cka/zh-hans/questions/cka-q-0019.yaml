@@ -1,0 +1,22 @@
+---
+id: cka-q-0019
+exam: cka
+lang: zh-hans
+scenario: kubectl 显示 Pod 启动失败，kubelet 报告的 运行时 错误提到了 socket。
+question: 检查什么可以直接查看 运行时 的实际状态？
+options:
+- id: a
+  text: 在 node 上运行 crictl images 和 crictl pods
+- id: b
+  text: 从 client Pod 运行 nslookup
+- id: c
+  text: 运行 kubectl top pods
+- id: d
+  text: 运行 kubectl get storageclasses
+explanation:
+  correct: crictl 通过 CRI 直接查询 container 运行时，绕过 kubelet 的报告层。
+  wrong:
+    b: DNS 检查验证名称解析，不会检查 container 运行时。
+    c: top 显示资源使用指标，不会报告 运行时 object 状态。
+    d: StorageClass 描述 provisioning driver，与 运行时 socket 无关。
+---

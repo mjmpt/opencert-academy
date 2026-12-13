@@ -8,14 +8,14 @@ title: "Container output streams: logs and events in practice"
 summary: "Read current and previous container logs, follow streams, and evaluate output across containers and restarts."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
-    title: "Debugging Clusters (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Debugging"]
-  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-    title: "Deployments (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+    title: "Logging Architecture (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["Log rotation", "Only the contents of the latest log file are available through kubectl logs"]
+  - url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+    title: "kubectl logs (Kubernetes)"
+    checked: 2026-12-13
+    expect: ["previous", "timestamps"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -30,9 +30,9 @@ A crashing application loses its error trail every restart, and multi-container 
 
 ### kubectl logs reads container stdout and stderr
 
-Containers write logs to stdout and stderr captured by the runtime and surfaced through kubectl logs pod -c container. With --tail, --since, --since-time, --timestamps, and -f follow flags, operators slice streams during incidents. Init containers log separately addressable by name. The scenario crashing app writes fatal errors seconds before exit, captured reliably by previous log retrieval. Log access needs pod and container names precise, labels selecting pods where needed with -l selectors.
+Containers write logs to stdout and stderr captured by the runtime and surfaced through kubectl logs pod -c container. With --tail, --since, --since-time, --timestamps, and -f follow flags, operators slice streams during incidents. Init containers log separately addressable by name. The scenario crashing app writes fatal errors seconds before exit, which may still be available after a restart. Log access needs pod and container names precise, labels selecting pods where needed with -l selectors.
 
-Previous logs survive crashes. Current logs vanish with containers.
+Use --previous for a retained, terminated instance of the same container. It cannot retrieve rotated files. Only the latest log file for the selected instance is available through kubectl logs.
 
 ### Multi-container pods fragment the story
 
@@ -42,9 +42,9 @@ Read sidecar streams before theorising about application code.
 
 ### Log rotation and retention bound history
 
-Kubelet and runtime rotate container logs at size limits, typically ten megabytes times five files per container configurable, after which earliest history is lost. Crashes preserve previous container logs under rotation limits. Node log files under /var/log/pods and /var/log/containers hold underlying records inspectable on hosts. The scenario rotation fix from node pressure lessons also preserves diagnostic history. Exam tasks expect previous log retrieval fluency specifically because crash evidence lives there.
+Kubelet works with the container runtime to manage container log rotation. The retention limits are configurable and depend on the kubelet settings and runtime integration; do not assume one fixed size or file count across clusters. By default the kubelet retains one terminated instance and its logs after a restart. Evicting the pod removes its local container logs. Node log files under /var/log/pods and /var/log/containers hold underlying records inspectable on hosts. The scenario rotation fix from node pressure lessons also preserves diagnostic history. Exam tasks expect previous log retrieval fluency specifically because crash evidence lives there.
 
-Rotation deletes old evidence by design. Capture logs during incidents promptly.
+Rotation removes older local log data as limits are reached. Export logs to a cluster-level logging backend when retention must outlast the node's local files.
 
 ### Events complement logs with cluster causality
 
@@ -100,6 +100,6 @@ Timestamped current logs are examined first, then previous container logs reveal
 - The vanishing crash evidence comes first: read current cluster state before changing anything.
 - **kubectl logs reads container stdout and stderr**: Containers write logs to stdout and stderr captured by the runtime and surfaced through kubectl logs pod -c container.
 - **Multi-container pods fragment the story**: Sidecars, proxies, and main containers each emit separate streams.
-- **Log rotation and retention bound history**: Kubelet and runtime rotate container logs at size limits, typically ten megabytes times five files per container configurable, after which earliest history is lost.
+- **Log rotation and retention bound history**: Kubelet works with the container runtime to manage container log rotation. The retention limits are configurable and depend on the kubelet settings and runtime integration; do not assume one fixed size or file count across clusters.
 - **Events complement logs with cluster causality**: Probe failures, pull errors, scheduling decisions, and eviction reasons live in events, while application behaviour lives in logs.
 - Prove controller-visible state with describe output and ready counts, not apply success alone.

@@ -1,0 +1,22 @@
+---
+id: cka-q-0027
+exam: cka
+lang: ja
+scenario: Deployment rolloutが止まり、kubectl rollout statusがtimeoutしました。
+question: 最初に確認すべき有力な証拠はどれですか。
+options:
+- id: a
+  text: Deployment conditionと、probeまたはimage pullの失敗を示すPod event
+- id: b
+  text: PodのStorageClass parameter
+- id: c
+  text: top nodesで確認するnode CPU使用率
+- id: d
+  text: edgeのingress log
+explanation:
+  correct: 停止したrolloutはprogress conditionを記録し、Pod単位の原因はeventやdescribe出力に現れます。
+  wrong:
+    b: Podの原因eventにvolumeの問題がある場合を除き、StorageClassは関係しません。
+    c: node使用率は、特定のrolloutが止まる直接原因を示す最初の情報ではありません。
+    d: edge logにはPodの失敗後に生じるトラフィック影響が出ますが、rolloutの原因は分かりません。
+---

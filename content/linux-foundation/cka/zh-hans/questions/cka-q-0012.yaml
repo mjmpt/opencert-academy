@@ -1,0 +1,18 @@
+---
+id: cka-q-0012
+exam: cka
+lang: zh-hans
+scenario: "应用升级前，必须先展示从当前版本出发受支持的升级路径。"
+question: "输入显示升级计划的 kubeadm 命令形式：____"
+options:
+  - { id: a, text: "kubectl upgrade version" }
+  - { id: b, text: "kubeadm upgrade plan" }
+  - { id: c, text: "kubeadm plan upgrade" }
+  - { id: d, text: "kubeadm version upgrade" }
+explanation:
+  correct: "kubeadm upgrade plan 会在执行 apply 前列出从当前版本出发受支持的升级路径。"
+  wrong:
+    a: "kubectl 没有用于此处集群版本升级规划的命令。"
+    c: "plan upgrade 的词序不是 kubeadm 子命令形式。"
+    d: "这种形式的 kubeadm version 用于报告版本，不用于列出升级路径。"
+---

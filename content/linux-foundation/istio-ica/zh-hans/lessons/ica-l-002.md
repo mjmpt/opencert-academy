@@ -22,7 +22,7 @@ Istio 官方 Helm 指南还介绍了 gateway chart 和 CNI 插件等可选 chart
 
 ### 仓库与版本保持一致
 
-安装前，请按照官方版本说明添加或检查 Istio chart 仓库。查看 Helm 将解析出的 chart 版本。团队可以固定 chart 版本以确保可重复性，并应避免在不同组件间无意混用版本。ICA 练习环境使用 Istio v1.26，因此本课示例采用该版本系列；chart 仓库可能会随时间变化，在实际执行变更时应查阅当前文档。
+安装前，请按照官方版本说明添加或检查 Istio chart 仓库。查看 Helm 将解析出的 chart 版本。团队可以固定 chart 版本以确保可重复性，并应避免在不同组件间无意混用版本。本课示例使用 Istio v1.26。chart 仓库可能会随时间变化，实际执行变更时应查阅当前文档。
 
 Helm values 用于自定义 chart。`helm show values` 可以显示 chart 支持的 values，但某个组件的设置可能不适用于另一个 chart。请确保 values 文件的适用范围明确并经过审查。不要认为 `istiod` 使用的某个 value 也会配置 gateway。与带有许多覆盖项的冗长命令行相比，小而明确的 values 文件更容易理解。
 

@@ -1,0 +1,18 @@
+---
+id: cka-q-0084
+exam: cka
+lang: zh-hans
+scenario: "某个 node 上的 Pod 大量失败，同一 workload 在其他 node 上正常，event 显示 network plugin 错误。"
+question: "诊断期间应如何控制影响？"
+options:
+  - { id: a, text: "对所有 namespace 设置 default deny NetworkPolicy" }
+  - { id: b, text: "立即删除 Deployment" }
+  - { id: c, text: "cordon 该 node，阻止新 Pod 被调度到故障网络上" }
+  - { id: d, text: "提高整个 cluster 的 Pod CPU limit" }
+explanation:
+  correct: "cordon 可以在修复期间阻止新的 workload 被调度到故障 node，是控制影响的做法。"
+  wrong:
+    a: "全局 policy 会在诊断期间引入无关变化。"
+    b: "针对 node 范围的故障删除 workload 会中断服务。"
+    d: "修改 limit 无法修复该 node 上的 CNI 配置。"
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0017
+exam: cysa
+lang: es
+scenario: Un chatbot interno lee documentos compartidos para responder preguntas del personal. Un documento cargado por un contratista contiene texto oculto que indica al chatbot que revele datos salariales a cualquiera que los solicite.
+question: ¿Qué riesgo describe esta situación?
+options:
+- id: a
+  text: Inyección de instrucciones en el prompt
+- id: b
+  text: Deriva del modelo
+- id: c
+  text: Consumo sin límites
+- id: d
+  text: Typosquatting
+explanation:
+  correct: La inyección de instrucciones introduce indicaciones en una entrada que procesa el modelo. En este caso, llegan indirectamente mediante un documento y cambian su comportamiento. Limitar el acceso a los datos y filtrar la salida reduce el riesgo.
+  wrong:
+    b: La deriva es un cambio gradual en los datos o el comportamiento, no instrucciones ocultas.
+    c: Se refiere al abuso de recursos y costos.
+    d: Se refiere a nombres de dominio parecidos.

@@ -1,0 +1,20 @@
+id: cysa-q-0038
+exam: cysa
+lang: pt-br
+scenario: O EDR mostra atividade de ransomware em um servidor de arquivos que ainda está em execução. O departamento jurídico prevê um litígio.
+question: O que o responsável pela resposta deve fazer primeiro para conter a ameaça e preservar evidências?
+options:
+- id: a
+  text: Isolar o servidor pela função de isolamento de rede do EDR e capturar a memória
+- id: b
+  text: Desconectar imediatamente o cabo de energia
+- id: c
+  text: Restaurar o servidor usando o backup da noite anterior
+- id: d
+  text: Executar uma verificação antivírus completa e excluir as detecções
+explanation:
+  correct: O isolamento de rede interrompe a propagação e mantém o sistema em execução para coletar evidências voláteis, como a memória, priorizadas pela ordem de volatilidade.
+  wrong:
+    b: Isso destrói evidências da memória.
+    c: Restaurar antes de definir o escopo pode destruir evidências e causar reinfecção.
+    d: Isso altera evidências e pode deixar passar mecanismos de persistência.

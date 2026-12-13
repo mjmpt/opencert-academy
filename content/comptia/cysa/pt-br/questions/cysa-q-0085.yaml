@@ -1,0 +1,20 @@
+id: cysa-q-0085
+exam: cysa
+lang: pt-br
+scenario: Um analista relaciona um domínio malicioso a outras vítimas e à família de malware que o utilizou.
+question: Qual modelo descreve essa investigação que conecta infraestrutura, capacidade e vítimas?
+options:
+- id: a
+  text: Diamond Model of Intrusion Analysis
+- id: b
+  text: Modelo OSI
+- id: c
+  text: CVSS
+- id: d
+  text: STRIDE
+explanation:
+  correct: O Diamond Model relaciona adversário, capacidade, infraestrutura e vítima.
+  wrong:
+    b: Camadas de rede.
+    c: Pontuação.
+    d: Categorias de modelagem de ameaças.

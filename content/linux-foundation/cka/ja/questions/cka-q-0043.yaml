@@ -1,0 +1,18 @@
+---
+id: cka-q-0043
+exam: cka
+lang: ja
+scenario: "containerにCPUを0.25 core割り当てます。"
+question: "250 milliCPUを表すYAML形式はどれですか。"
+options:
+  - { id: a, text: "cpu: 250" }
+  - { id: b, text: "cpu: \"250m\"" }
+  - { id: c, text: "cpu: 250M" }
+  - { id: d, text: "cpu: 0.25m" }
+explanation:
+  correct: "m suffixは1 coreの1000分の1を表すため、250mは0.25 coreです。"
+  wrong:
+    a: "単位のない250は250 whole coreを意味し、このnodeでは配置できません。"
+    c: "大文字MはKubernetesのquantityでmilliCPUを表すsuffixではありません。"
+    d: "0.25mは0.25 milliCPUで、実質的にごくわずかです。"
+---

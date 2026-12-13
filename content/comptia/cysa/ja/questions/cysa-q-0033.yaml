@@ -1,0 +1,20 @@
+id: cysa-q-0033
+exam: cysa
+lang: ja
+scenario: 検知エンジニアは、T1566やT1059.001などのIDを使って、SOCのルールがどの攻撃者の技法をカバーし、どこに不足があるか把握したいと考えています。
+question: 適したフレームワークはどれですか。
+options:
+- id: a
+  text: Cyber Kill Chain
+- id: b
+  text: MITRE ATT&CK
+- id: c
+  text: Traffic Light Protocol
+- id: d
+  text: NIST SP 800-40
+explanation:
+  correct: ATT&CKは戦術と技法をID付きでまとめています。検知範囲の対応付けやハンティングの計画に標準的に使われます。
+  wrong:
+    a: 段階は7つありますが、技法IDはありません。
+    c: TLPは情報共有の制限を示します。
+    d: これはパッチ管理を扱います。

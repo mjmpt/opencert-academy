@@ -1,7 +1,7 @@
 ---
 id: ica-l-026
 exam: istio-ica
-exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+exam_version: ICA curriculum released 2025-08-12
 objective_ids:
 - istio-ica-troubleshooting-1
 lang: en

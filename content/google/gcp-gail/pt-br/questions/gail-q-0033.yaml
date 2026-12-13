@@ -1,0 +1,16 @@
+id: gail-q-0033
+exam: gcp-gail
+lang: pt-br
+scenario: "Uma varejista de eletrônicos quer que o widget de suporte responda sobre garantia e devoluções somente com base nos próprios manuais PDF e páginas de suporte, com citações clicáveis."
+question: "Qual serviço de grounding do Google Cloud atende a esse requisito de conteúdo proprietário?"
+options:
+  - { id: a, text: "Grounding with Google Search sem repositórios de dados internos" }
+  - { id: b, text: "Grounding with Agent Search conectado a documentos no Cloud Storage e repositórios de sites" }
+  - { id: c, text: "Geração de áudio Lyria 3 no Agent Platform Media Studio" }
+  - { id: d, text: "Agrupamento não supervisionado de arquivos de áudio brutos do contact center" }
+explanation:
+  correct: "Grounding with Agent Search conecta Gemini a até 10 repositórios de sites ou documentos no Cloud Storage e retorna groundingMetadata para citações verificáveis."
+  wrong:
+    a: "Grounding with Google Search consulta a Web pública, não os PDFs privados no Cloud Storage."
+    c: "Lyria cria faixas de música e não fundamenta respostas sobre garantia em documentos da empresa."
+    d: "O agrupamento reúne dados sem rótulos. Ele não usa RAG para responder com citações dos manuais de garantia."

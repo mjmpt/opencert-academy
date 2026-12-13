@@ -39,15 +39,15 @@ Clearing site data removes saved courses and progress. A progress backup restore
 
 | Catalog | Coverage |
 |---|---|
-| Courses | 100 certifications across 27 vendor catalogs |
-| Lessons | 11,188 including 3,276 English originals |
-| Practice questions | 33,725 across all course languages |
+| Courses | 100 current courses and one retired course across 27 vendor catalogs |
+| Lessons | 11,537 including 3,305 English originals |
+| Practice questions | 34,904 across all course languages |
 | Course languages | 14 including English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish |
 | Interface languages | 17, including right-to-left Arabic and Urdu |
 
 | Vendor | Courses |
 |---|---|
-| AWS | [AIF-C01](content/aws/aif-c01/en/intro.md), [AIP-C01](content/aws/aip-c01/en/intro.md), [DEA-C01](content/aws/aws-data-engineer/en/intro.md), [DOP-C02](content/aws/aws-devops-pro/en/intro.md), [SCS-C03](content/aws/aws-security-specialty/en/intro.md), [CLF-C02](content/aws/clf-c02/en/intro.md), [DVA-C02](content/aws/dva-c02/en/intro.md), [SAA-C03](content/aws/saa-c03/en/intro.md), [SAP-C03](content/aws/sap-c03/en/intro.md), [SOA-C03](content/aws/soa-c03/en/intro.md) |
+| AWS | [AIF-C01](content/aws/aif-c01/en/intro.md), [AIP-C01](content/aws/aip-c01/en/intro.md), [DEA-C01](content/aws/aws-data-engineer/en/intro.md), [DOP-C02](content/aws/aws-devops-pro/en/intro.md), [SCS-C03](content/aws/aws-security-specialty/en/intro.md), [CLF-C02](content/aws/clf-c02/en/intro.md), [DVA-C03](content/aws/dva-c03/en/intro.md), [DVA-C02 (retired)](content/aws/dva-c02/en/intro.md), [SAA-C03](content/aws/saa-c03/en/intro.md), [SAP-C03](content/aws/sap-c03/en/intro.md), [SOA-C03](content/aws/soa-c03/en/intro.md) |
 | C++ Institute | [CPA-21-02](content/cpp-institute/cpa/en/intro.md), [CPE-20-01](content/cpp-institute/cpe/en/intro.md) |
 | Cisco | [200-201](content/cisco/cbrops/en/intro.md), [200-301](content/cisco/ccna-v2/en/intro.md), [100-150](content/cisco/ccst-net/en/intro.md), [350-401](content/cisco/encor/en/intro.md) |
 | CompTIA | [CompTIA A+](content/comptia/aplus/en/intro.md), [CompTIA Cybersecurity Analyst (CySA+) V4](content/comptia/cysa/en/intro.md), [CompTIA Linux+ (V8)](content/comptia/linuxplus/en/intro.md), [CompTIA Network+](content/comptia/netplus/en/intro.md), [CompTIA PenTest+ (V3)](content/comptia/pentestplus/en/intro.md), [CompTIA SecAI+ (V1)](content/comptia/secaiplus/en/intro.md), [CompTIA Security+ (V8)](content/comptia/secplus-v8/en/intro.md) |

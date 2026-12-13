@@ -1,7 +1,7 @@
 ---
 id: ica-l-001
 exam: istio-ica
-exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+exam_version: ICA curriculum released 2025-08-12
 objective_ids:
 - istio-ica-installation-1
 lang: en
@@ -44,7 +44,7 @@ A regional health network has approved a service mesh for a staging cluster. The
 
 Before installation, inspect the current context and compare it with the ticket. `kubectl config current-context` prints the selected context name. `kubectl cluster-info` can help confirm the API endpoint. Context names are labels, however. A team should also verify the account, cluster identity, and change environment using its normal access controls. Do not copy a command from a staging runbook and assume the shell still has the same context.
 
-The CLI ships with charts that match its release. The Istio installation guide describes those compiled-in charts as the default. This pairing reduces the chance that an operator accidentally combines a CLI binary with unrelated chart files. The release archive also contains manifests for inspection and customization. Pin the Istio release in the change record and use that release’s documented syntax. This course follows the ICA environment at v1.26, so later-release examples should not be treated as proof that a flag existed in v1.26.
+The CLI ships with charts that match its release. The Istio installation guide describes those compiled-in charts as the default. This pairing reduces the chance that an operator accidentally combines a CLI binary with unrelated chart files. The release archive also contains manifests for inspection and customization. Pin the Istio release in the change record and use that release’s documented syntax. These examples use Istio v1.26. Check the v1.26 documentation before using a flag from a later release.
 
 ### Profiles select a starting component set
 

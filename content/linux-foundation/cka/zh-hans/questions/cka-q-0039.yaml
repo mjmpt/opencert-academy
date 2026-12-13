@@ -1,0 +1,18 @@
+---
+id: cka-q-0039
+exam: cka
+lang: zh-hans
+scenario: "HTTP readiness 检查每五秒访问 port 8080 上的 ready path。"
+question: "输入 readinessProbe httpGet 的 port 字段值：____"
+options:
+  - { id: a, text: "httpGet: ready" }
+  - { id: b, text: "periodSeconds: 5" }
+  - { id: c, text: "path: /ready" }
+  - { id: d, text: "port: 8080" }
+explanation:
+  correct: "httpGet port 指定 readiness HTTP check 连接的 container port；完整配置还会将其与 path 配对。"
+  wrong:
+    a: "httpGet 是一个 mapping，不能只写 ready 这个值。"
+    b: "periodSeconds 控制检查间隔，不是被探测的 port。"
+    c: "path 是 probe 配置中与 port 并列的 URL path 字段。"
+---

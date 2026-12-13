@@ -6,21 +6,22 @@ exams:
     code: GH-200
     version: "Current GitHub Learn exam outline, checked 2026-12-12"
     target_for_content: true
-    version_notes: "GitHub publishes a current outline but no numbered version or effective date on the official certification page."
+    version_notes: "The GH-200 study guide lists skills measured as of January 2026."
     exam_languages: [en, pt-br, es, ko, ja]
     language_notes: "GitHub Learn lists English, Portuguese, Spanish, Korean, and Japanese. Polish is not listed."
-    question_count: "60 scored multiple-choice questions plus approximately 10 to 15 pretest items; varies by exam"
+    question_count: "GitHub generally lists 60 scored questions plus about 10 to 15 pretest items. Counts vary by exam."
     question_types: [multiple choice]
     duration_minutes: 100
-    passing_score: "700 (scaled score)"
+    passing_score: "700 on a scale of 1 to 1000"
     aliases: ["GitHub Actions Certification", "GitHub Actions"]
-    practice: { questions: 60, minutes: 100, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [pass], note: "The vendor specifies 60 scored questions plus approximately 10 to 15 pretest items. Practice uses 60 scored-style questions in 100 minutes. The 70% practice mark is an estimate. The official passing score is 700 on a scaled exam." }
+    practice: { questions: 60, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "OCA uses 60 practice questions and approximates the scaled score. The vendor does not publish a fixed percentage conversion." }
     price_usd: "99 (regional pricing may vary)"
     retirement: "not stated"
     level: associate
     checked: 2026-12-13
-    notes: "GitHub labels the exam intermediate. OCA groups intermediate courses at the associate level. Exam delivery is proctored through Pearson VUE, at a test center or online. Certificate validity is 24 months per the exam page. No formal prerequisites."
+    notes: "GitHub labels the exam intermediate. OCA groups intermediate courses at the associate level. Exam delivery is proctored through Pearson VUE, at a test center or online. The standard validity period is one year. Some credentials due to expire before renewal became available received a six-month extension. Check your Microsoft Learn profile for your expiration date and renewal eligibility. No formal prerequisites."
     sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports
       - https://learn.microsoft.com/en-us/credentials/certifications/github-actions/
       - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200
       - https://learn.github.com/certification/ACTIONS

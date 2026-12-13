@@ -1,0 +1,16 @@
+id: dva3-q-0310
+exam: dva-c03
+lang: pt-br
+scenario: "Um assistente de programação com IA sugere refatorar um caminho de solicitação do Lambda para reduzir trabalho repetido. O endpoint tem latência p99 alta e a conta aumentou após uma alteração recente."
+question: "O que o desenvolvedor deve fazer antes de aceitar a otimização?"
+options:
+  - { id: a, text: "Implantar a refatoração em produção imediatamente." }
+  - { id: b, text: "Registrar a linha de base de latência, erros, taxa de transferência e custo, testar a alteração com solicitações representativas e comparar os resultados." }
+  - { id: c, text: "Remover as métricas do CloudWatch para reduzir o custo de telemetria." }
+  - { id: d, text: "Medir somente a quantidade de linhas do código-fonte." }
+explanation:
+  correct: "Uma sugestão de otimização é uma hipótese. Medições antes e depois mostram se a alteração melhora desempenho ou custo e preserva o comportamento."
+  wrong:
+    a: "A implantação imediata em produção ignora validação e medição."
+    c: "Remover métricas elimina evidências necessárias para avaliar a alteração."
+    d: "A quantidade de linhas não mede desempenho em execução nem custo."

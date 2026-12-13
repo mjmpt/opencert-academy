@@ -1,0 +1,18 @@
+---
+id: cka-q-0100
+exam: cka
+lang: ja
+scenario: "あるnode上のPodからClusterIPへcurlすると失敗しますが、他nodeでは成功します。"
+question: "失敗nodeに局所化したcomponent状態はどれですか。"
+options:
+  - { id: a, text: "そのnode上のkube-proxy設定状態" }
+  - { id: b, text: "cluster全体のCoreDNS zone data" }
+  - { id: c, text: "API object内のService selector label" }
+  - { id: d, text: "Ingress TLS Secretのnamespace配置" }
+explanation:
+  correct: "DNSとbackendが動作しながらnode単位でClusterIPが失敗する場合、そのnodeのkube-proxy転送状態が疑われます。"
+  wrong:
+    b: "zone dataはcluster全体で使うため、全nodeで失敗するはずです。"
+    c: "selectorはcluster全体で共有されるAPI objectです。"
+    d: "TLS Secretの配置はedge終端に影響し、内部ClusterIP経路には関係しません。"
+---

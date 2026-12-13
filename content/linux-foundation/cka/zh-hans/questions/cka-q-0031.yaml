@@ -1,0 +1,18 @@
+---
+id: cka-q-0031
+exam: cka
+lang: zh-hans
+scenario: "GitOps 管理中，每当 ConfigMap 变化时都必须自动重启 Pod。"
+question: "用什么机制将 ConfigMap 变化关联到 rollout？"
+options:
+  - { id: a, text: "增加 etcd 中 ConfigMap 的副本数" }
+  - { id: b, text: "在 Deployment 的 Pod template 上添加 ConfigMap 内容的 checksum annotation" }
+  - { id: c, text: "将 ConfigMap 改为 Secret 后再挂载" }
+  - { id: d, text: "将 ConfigMap 设为 immutable，使更新失败" }
+explanation:
+  correct: "ConfigMap 编辑后，template checksum annotation 会改变 Pod template，从而触发 rolling restart。"
+  wrong:
+    a: "etcd 副本与 Pod template 变化检测无关。"
+    c: "改为 Secret 只会改变数据类型处理方式，不会触发 rollout。"
+    d: "immutable 会阻止更新，不会将更新关联到重启。"
+---

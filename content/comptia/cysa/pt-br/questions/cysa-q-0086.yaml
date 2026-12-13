@@ -1,0 +1,20 @@
+id: cysa-q-0086
+exam: cysa
+lang: pt-br
+scenario: Uma equipe red team e o SOC trabalham juntos, executando técnicas uma a uma e ajustando as detecções imediatamente.
+question: Como se chama esse exercício?
+options:
+- id: a
+  text: Exercício de mesa
+- id: b
+  text: Varredura de vulnerabilidades
+- id: c
+  text: Teste caixa-preta
+- id: d
+  text: Exercício purple team
+explanation:
+  correct: Purple teaming combina ataque e defesa para melhorar as detecções.
+  wrong:
+    a: Somente discussão.
+    b: Verificação automatizada de falhas.
+    c: O testador não recebe informações.

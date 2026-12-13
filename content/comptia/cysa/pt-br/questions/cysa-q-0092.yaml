@@ -1,0 +1,20 @@
+id: cysa-q-0092
+exam: cysa
+lang: pt-br
+scenario: Um servidor comprometido ainda está em execução. A equipe pretende coletar evidências.
+question: O que deve ser coletado primeiro?
+options:
+- id: a
+  text: Memória
+- id: b
+  text: Backups do mês passado
+- id: c
+  text: Imagem do disco
+- id: d
+  text: Configuração impressa
+explanation:
+  correct: 'Siga a ordem de volatilidade: colete a memória antes do disco.'
+  wrong:
+    b: É o menos volátil.
+    c: É menos volátil que a memória.
+    d: Não é volátil.

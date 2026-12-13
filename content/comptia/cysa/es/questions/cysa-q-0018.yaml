@@ -1,0 +1,20 @@
+id: cysa-q-0018
+exam: cysa
+lang: es
+scenario: Un equipo quiere que un agente de IA cierre tickets, desactive cuentas y envíe correos por su cuenta para acelerar el trabajo del SOC.
+question: ¿Qué riesgo debería señalar primero el responsable de seguridad?
+options:
+- id: a
+  text: Sintaxis de consulta alucinada
+- id: b
+  text: Envenenamiento de datos de modelos públicos
+- id: c
+  text: Autonomía excesiva del agente por concederle permisos amplios sin aprobación humana
+- id: d
+  text: Tiempo de respuesta lento del modelo
+explanation:
+  correct: Un agente con amplios permisos de escritura puede causar daños por errores o manipulación. Aplique el mínimo privilegio y exija aprobación humana para acciones de gran impacto.
+  wrong:
+    a: Es un riesgo real, pero el mayor es el conjunto de acciones que puede realizar.
+    b: Es posible, pero no es el problema principal de este diseño.
+    d: El rendimiento no es el riesgo de seguridad.

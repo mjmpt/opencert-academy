@@ -1,0 +1,18 @@
+---
+id: cka-q-0023
+exam: cka
+lang: zh-hans
+scenario: "管理员为了清理 production 中遗留的 instance，删除了 CRD。"
+question: "最可能忽略了什么后果？"
+options:
+  - { id: a, text: "删除 CRD 会同时删除该 kind 的所有 instance" }
+  - { id: b, text: "instance 会自动转换成下一个 CRD version" }
+  - { id: c, text: "只有 storage version 的 instance 会被删除" }
+  - { id: d, text: "etcd 会保留孤立副本，因此 instance 仍可查询" }
+explanation:
+  correct: "删除 CRD 会移除 type 注册并删除所有 instance，这是破坏性的生命周期行为。"
+  wrong:
+    b: "删除不会执行 version 转换或 migration。"
+    c: "definition 删除后，所有 version 的 instance 都会消失。"
+    d: "CRD 删除后不会保留可查询的孤立 instance。"
+---

@@ -1,0 +1,20 @@
+id: cysa-q-0100
+exam: cysa
+lang: pt-br
+scenario: Após um incidente de ransomware, a equipe pergunta "por quê?" cinco vezes para chegar dos servidores criptografados a uma VPN sem patch e sem responsável.
+question: Que técnica é essa?
+options:
+- id: a
+  text: Análise de causa raiz usando os cinco porquês
+- id: b
+  text: Busca proativa por ameaças (threat hunting)
+- id: c
+  text: Fuzzing
+- id: d
+  text: Transferência de risco
+explanation:
+  correct: A análise de causa raiz procura as causas subjacentes.
+  wrong:
+    b: É a busca proativa por ameaças (threat hunting).
+    c: Testa entradas.
+    d: Trata de seguro.

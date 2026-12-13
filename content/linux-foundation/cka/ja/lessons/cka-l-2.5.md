@@ -1,0 +1,100 @@
+---
+id: cka-l-2.5
+exam: cka
+lang: ja
+title: "Admissionとschedulingのresource制限: request、limit、quota"
+summary: "resource requestとlimitを設定し、LimitRangeとResourceQuotaを適用してAdmissionの影響を理解します。"
+---
+
+## シナリオ
+
+あるteamのpodがnodeのCPUを使い切り、他teamの処理を圧迫します。requestを小さく見積もったため、schedulerは問題なくpodを詰め込んでいました。管理者はworkloadごとに実態を反映したrequestとlimitを設定し、LimitRangeで未指定値を補い、ResourceQuotaでnamespace全体を制限します。Admissionとschedulingに関するresource fieldはCKAの明示的なcompetencyです。監査でkubectl topの実使用量と宣言値を比較したところ、production podはrequestの3倍を使い、staging podは10分の1しか使っていませんでした。
+
+## 押さえておく知識
+
+### Requestで配置を予約し、limitで上限を設ける
+
+CPUとmemoryのrequestはscheduling用の予約値です。schedulerとkubeletはrequestを満たすallocatable capacityのあるnodeへpodを配置します。limitはruntimeが強制する上限です。CPU limit超過ではthrottlingされ、memory limit超過ではcontainerがout of memoryで終了します。requestは通常の使用量、limitは許容できる最大値に合わせます。小さすぎるrequestは、limitを設定してもnode上の競合を防げません。事例では実使用量より著しく低いrequestのためnodeを過剰に詰め、throttlingが増えていました。妥当な値はtemplateを複製して決めず、過去のmetricから測定します。調査にはまずmetric pipelineを使います。metrics-serverがあればkubectl top podとkubectl top nodeでworkloadごとの現在使用量を確認でき、kubectl describe podでruntimeが受け取ったrequestとlimitを見られます。通常load時にcontainerが使う量にrequestを合わせ、burst用に少し余裕を持たせます。throttlingやkillのほうがnode全体の枯渇より望ましい水準をlimitとします。CPUはcoreまたはmillicoreで、500mは半core、100mは10分の1 coreです。memoryはMiやGiなどbinary suffixを使い、大文字小文字を区別します。mだけではmillibyteの意味になります。schedulerはnodeのraw capacityからsystem予約分を引いたallocatableに対し、そのnode上のpod request合計を比較します。合計がallocatableを超えるとnodeがidleに見えても新podはPendingになり、FailedScheduling eventが出ます。余剰capacityがあるとcontainerはrequest以上を使える場合があります。これはburstingと呼ばれますがschedulerは余剰を保証しません。小さなrequestではresourceを節約できず、Admission時の拒否をruntime競合へ先送りするだけです。症状は明確なscheduling拒否ではなくthrottling、latency、killとして現れます。
+
+requestは配置を予約し、limitは上限を強制します。どちらも測定値を使います。
+
+### LimitRangeで未指定値に既定値を適用する
+
+namespaceのLimitRangeはdefault requestとlimit、Admission時に強制するminとmaxを指定できます。resource fieldを省略したpodにも既定値が設定され、無制限の見積もりで稼働することを防げます。minまたはmaxに違反するpodはAdmissionで拒否されます。管理者はplatform標準に合わせたproduction defaultを追加します。LimitRangeはtypeによりcontainer単位、pod単位などで適用されます。試験taskではLimitRangeを作成し、defaultはmanifestではなくAdmission後のobjectに設定されるため、podをdescribeして確認します。defaultはLimitRange objectがあるnamespaceだけに適用されます。Admission pluginがnamespace単位で動作するためです。LimitRangeにはContainer entryのdefault、defaultRequest、min、max、pod全体を制限するPod entry、storage request用のPersistentVolumeClaim entryなどがあります。maxLimitRequestRatioはlimitとrequestの比率を指定し、その係数を超えたcontainerを拒否します。teamが妥当なrequestを設定した後、throttling対策としてlimitを削除したい場合には、この比率制約を使います。既定値はAPI serverがAdmission時に適用するため、manifestに未記載でも保存後のpod objectに実際の値が表示されます。kubectl get pod -o yamlでresources blockを読み、kubectl describe limitrangeの値と比較します。Gitのmanifestとlive objectの差は、default適用時には正常なAdmission動作です。しかしfileだけを比較するreview担当者にはdriftと誤解されることがあります。GitOps pipelineを使うteamは、namespaceのdefaultをmanifest近くに記録し、追加値の出所を分かるようにします。
+
+Admission後のpod objectにdefaultが現れます。manifestだけでなく実体を確認します。
+
+### ResourceQuotaでnamespace全体の消費量を制限する
+
+ResourceQuotaはnamespace内のCPU request、memory、pod数、PVC数などの集計値を制限します。quotaを超える作成要求は分かりやすいerrorとともにAdmissionで拒否されます。node capacityとは独立してteamごとの上限を設けられます。事例ではstaging namespaceのpod数とCPUを制限し、production用node poolを実験に使い切らないようにします。quota statusにはusedとhardの値が表示されます。LimitRangeで各podの最低値と上下限を整え、ResourceQuotaでnamespace全体を制限すると妥当なresource envelopeになります。quota keyは集計対象を正確に示します。たとえばrequests.cpu、requests.memory、limits.cpu、limits.memory、count/pods、PVC向けrequests.storageなどです。quotaがCPUまたはmemoryを制限するときは、新しいpodにそのresourceのrequestまたはlimitが必須となる場合があります。省略したpodはAdmissionで拒否され、403 errorには超過したquotaとresource名が表示されます。これは強制機能が正しく働いている状態で、cluster障害ではありません。変更前にkubectl describe quotaで全resourceのUsedとHardを確認します。quotaは既存podをevictしたりresizeしたりせず、新規作成を拒否します。そのためworkloadをrestartまたは削除するまではnamespace内の消費量が上限を超えている場合があります。Quotaはnode capacityとも独立します。nodeを増やしてもnamespace quotaは自動で増えず、nodeの処理能力より大きくも小さくも設定できます。scope selectorでquotaを特定PriorityClassのpodだけに適用し、共有namespace内でcritical system workloadの別枠を確保できます。
+
+Quotaはnamespace全体を制限し、LimitRangeはpodごとの値を整えます。両方を使います。
+
+### Quality of Serviceはrequestとlimitから決まる
+
+podはrequestとlimitの設定に応じてGuaranteed、Burstable、BestEffortのquality classに分類されます。これはnode pressure時のeviction判断に影響します。GuaranteedはCPUとmemoryのrequestがlimitと一致します。BestEffortはどちらも指定しません。QoS classだけでeviction順序が決まるわけではありません。troubleshootingではこれらのfieldからschedulingとeviction挙動を調べます。事例ではproductionの重要podに実際の使用量に合うresource値を設定します。classを理解するとeviction riskを説明できます。判定はinit containerを含むpod内すべてのcontainerから行います。Guaranteedには全containerでCPUとmemory両方のlimitを設定し、それぞれrequestと一致させる必要があります。Burstableは少なくともひとつのrequestまたはlimitを設定しているものの、Guaranteed条件を満たさないpodです。BestEffortはrequestもlimitもありません。nodeのmemory pressure時、kubeletはまずrequestを超えて使うpodを考慮します。同じgroupでは低いPod priorityを先にし、その後requestに対する使用量で比較します。QoS classは傾向を示す指標であり、単独で固定の優先順を決めるものではありません。CPU pressureは異なります。kernelがthrottlingを行い、containerをkillしないため、eviction stormはmemoryの問題です。ticketではOOMKillとevictionを区別します。OOMKillはmemory limitを超えたcontainerを終了させ、podはそのcontainerを同じnode上で再起動します。Evictionはpod全体をnodeから削除し、controllerがあれば別nodeで作り直します。describe出力のreason fieldで区別できます。重要serviceをGuaranteedにしても、requestが実態より著しく小さければ有効ではありません。大きなreservationを持つ隣接podの配置を優先してしまいます。
+
+QoS classはeviction riskの目安です。実際の判断ではrequest超過、priority、requestに対する使用量を確認します。
+
+検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。noisy neighbourによる飽和ではkubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
+
+noisy neighbourの飽和への対応は、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
+
+## 実践手順
+
+request、limit、LimitRange、ResourceQuotaを使いnamespaceを制限します。
+
+1. metricから現在のpod requestと実使用量を比較します。
+2. 測定値に沿ってcontainerのrequestとlimitを決めます。
+3. production defaultと上限を持つLimitRangeを適用します。
+4. CPU、memory、pod数を制限するResourceQuotaを適用します。
+5. 新podへのdefault適用と上限超過時の拒否を確認します。
+
+```yaml
+resources:
+  requests: {cpu: "250m", memory: "256Mi"}
+  limits: {cpu: "500m", memory: "512Mi"}
+---
+apiVersion: v1
+kind: LimitRange
+metadata: {name: defaults, namespace: production}
+spec:
+  limits:
+  - type: Container
+    default: {cpu: "500m", memory: "512Mi"}
+    defaultRequest: {cpu: "250m", memory: "256Mi"}
+    max: {cpu: "2", memory: "2Gi"}
+```
+
+container resourceは予約量と上限を分けて、試験で使うmillicoreとMiB単位で設定します。LimitRangeは省略されたpodにdefaultを適用し、大きすぎる値をAdmissionで拒否します。この例にnamespace ResourceQuotaを加えれば、個別podと集計消費量の両方を制限できます。
+
+| 仕組み | 適用範囲 | 強制するcomponent |
+|---|---|---|
+| request | containerごとの配置予約 | scheduler |
+| limit | containerごとの上限 | runtimeのthrottlingまたはkill |
+| LimitRange | namespace内のdefaultと上下限 | Admission controller |
+| ResourceQuota | namespaceの集計値 | Admission controller |
+
+## よくある落とし穴
+
+- **resource値を根拠なく複製する。** 過剰配置やkillが起きます。実使用量を測ります。
+- **requestなしでlimitだけ設定する。** schedulingが実態を考慮しません。両方を意図して設定します。
+- **nodeへ詰めるためrequestを小さくする。** schedulerに誤った見積もりを渡します。妥当な値を設定します。
+- **QoSのeviction順を無視する。** pressure時は低い優先順位からevictされます。重要podを適切に分類します。
+- **LimitRangeなしでquotaを使う。** quotaの範囲内でpod値が無制限です。両方を組み合わせます。
+
+## 試験のポイント
+
+- 実測値に基づきrequestとlimitを設定する。
+- defaultと上下限のためLimitRangeを適用する。
+- namespaceを制限するResourceQuotaを適用する。
+- QoS classとevictionへの影響を説明する。
+
+## まとめ
+
+- noisy neighbourの飽和へ対応する前に、現在のcluster状態を読み取ります。
+- **Requestで配置を予約し、limitで上限を設ける。** CPUとmemory requestはallocatable capacityに基づくscheduling予約です。
+- **LimitRangeで未指定値に既定値を適用する。** namespaceごとにdefaultとAdmission時のmin、maxを指定できます。
+- **ResourceQuotaでnamespace全体の消費量を制限する。** CPU request、memory、pod数、PVC数などを集計します。
+- **Quality of Serviceはrequestとlimitから決まる。** Guaranteed、Burstable、BestEffortはeviction順位の参考ですが、順位の規則そのものではありません。
+- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。

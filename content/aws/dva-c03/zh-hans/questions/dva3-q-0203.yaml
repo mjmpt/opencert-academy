@@ -1,0 +1,16 @@
+id: dva3-q-0203
+exam: dva-c03
+lang: zh-hans
+scenario: "服务日志组接收的事件可能包含客户健康标识符。团队希望为大多数读取者屏蔽匹配的敏感值，同时允许获批响应人员检查原始值。"
+question: "哪项 AWS 控制措施适用？"
+options:
+  - { id: a, text: "配置 CloudWatch Logs 数据保护策略，并严格限制 logs:Unmask" }
+  - { id: b, text: "加密日志组并允许所有操作员读取" }
+  - { id: c, text: "为每个请求启用模型调用日志" }
+  - { id: d, text: "仅为应用程序角色添加 logs:Unmask 的 IAM 拒绝" }
+explanation:
+  correct: "CloudWatch Logs 数据保护策略可以审计并屏蔽所选敏感标识符。具有 logs:Unmask 的主体可以查看原始值，因此应将该权限限制给获批响应人员。"
+  wrong:
+    b: "加密不会对获准读取日志的人员屏蔽值。"
+    c: "模型调用日志与应用程序日志事件屏蔽无关。"
+    d: "仅拒绝应用程序角色仍会让其他主体不受限制。"

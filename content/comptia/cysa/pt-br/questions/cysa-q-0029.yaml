@@ -1,0 +1,20 @@
+id: cysa-q-0029
+exam: cysa
+lang: pt-br
+scenario: Um sistema legado de laboratório não pode receber patches. A equipe o coloca em uma VLAN própria, com regras de firewall que permitem acesso somente a partir de duas estações administrativas.
+question: Que tipo de controle é esse isolamento?
+options:
+- id: a
+  text: Dissuasório
+- id: b
+  text: Compensatório
+- id: c
+  text: Corretivo
+- id: d
+  text: Gerencial
+explanation:
+  correct: Quando o controle normal, neste caso a aplicação de patches, não é possível, uma alternativa que reduz o mesmo risco é um controle compensatório. O isolamento também é preventivo e técnico.
+  wrong:
+    a: Controles dissuasórios desencorajam ações; este bloqueia o acesso.
+    c: Controles corretivos atuam após um evento.
+    d: Este é um controle técnico.

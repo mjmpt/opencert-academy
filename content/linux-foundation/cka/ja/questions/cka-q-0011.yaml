@@ -1,0 +1,22 @@
+---
+id: cka-q-0011
+exam: cka
+lang: ja
+scenario: control planeノードが3台ありますが、すべて同じrackに配置されており、HAを実現できたと説明されています。
+question: 残っている設計上の問題は何ですか。
+options:
+- id: a
+  text: rack単位の障害でquorumの利点が失われる
+- id: b
+  text: control planeノードは同一hardwareでなければならない
+- id: c
+  text: API endpointごとに専用DNSが必要になる
+- id: d
+  text: HA構成ではetcdに外部databaseが必要になる
+explanation:
+  correct: 障害ドメインが集中しているため、node数が適切でも、1つのインフラ障害でquorumを失う可能性があります。
+  wrong:
+    b: control planeノードに同一hardwareは必須ではありません。
+    c: client accessはload balanced endpointや複数endpointのkubeconfigで対応できます。
+    d: 標準的なtopologyではstacked etcdがcontrol planeノード上で実行されます。
+---

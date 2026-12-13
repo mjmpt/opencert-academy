@@ -1,0 +1,31 @@
+id: dva3-q-0043
+exam: dva-c03
+exam_version: "DVA-C03, in use beginning 2026-12-01"
+objective_ids: [dva3-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Lambda function calls GetSecretValue on every invocation and the team sees added latency and cost."
+question: "What should they do?"
+options:
+  - { id: a, text: "Put the secret value in an environment variable" }
+  - { id: b, text: "Cache the secret with the AWS Parameters and Secrets Lambda Extension or an SDK cache" }
+  - { id: c, text: "Increase memory" }
+  - { id: d, text: "Use a longer rotation interval" }
+answer: [b]
+explanation:
+  correct: "The Lambda extension or the SDK caching libraries keep the secret in memory and refresh it, so most invocations make no API call."
+  wrong:
+    a: "Exposes the secret in configuration."
+    c: "Does not remove the API call."
+    d: "Does not change per-invocation calls."
+sources:
+  - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.html
+    title: "Use Secrets Manager secrets in Lambda functions"
+    checked: 2026-12-13
+    expect: ["extension", "cache"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

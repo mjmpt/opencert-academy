@@ -1,0 +1,20 @@
+id: cysa-q-0064
+exam: cysa
+lang: pt-br
+scenario: Analistas diferentes tratam o mesmo tipo de alerta de formas distintas e obtêm resultados diferentes.
+question: O que deve ser implementado?
+options:
+- id: a
+  text: Playbooks padronizados para tipos comuns de alerta
+- id: b
+  text: Mais painéis
+- id: c
+  text: Menos fontes de logs
+- id: d
+  text: Turnos mais longos
+explanation:
+  correct: Playbooks tornam as respostas consistentes e repetíveis.
+  wrong:
+    b: Não padroniza as ações.
+    c: Reduz a visibilidade.
+    d: Não tem relação.

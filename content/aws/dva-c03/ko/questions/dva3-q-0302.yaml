@@ -1,0 +1,16 @@
+id: dva3-q-0302
+exam: dva-c03
+lang: ko
+scenario: "팀은 `test` 및 `prod` 스테이지가 있는 하나의 REST API를 운영합니다. 클라이언트는 안정적인 사용자 지정 호스트 이름과 의도한 API 스테이지로 요청을 보내는 경로가 필요합니다."
+question: "호스트 이름 경로를 특정 API 스테이지에 연결하는 API Gateway 기능은 무엇입니까?"
+options:
+  - { id: a, text: "사용량 계획" }
+  - { id: b, text: "통합 응답 매핑 템플릿" }
+  - { id: c, text: "사용자 지정 도메인의 API 매핑" }
+  - { id: d, text: "Lambda 계층" }
+explanation:
+  correct: "API 매핑은 사용자 지정 도메인 경로를 API와 스테이지에 연결합니다."
+  wrong:
+    a: "사용량 계획은 API 키, 요청 제한, 할당량을 관리합니다."
+    b: "통합 응답 템플릿은 통합의 응답을 변환합니다."
+    d: "Lambda 계층은 함수 간 공유 코드를 패키징합니다."

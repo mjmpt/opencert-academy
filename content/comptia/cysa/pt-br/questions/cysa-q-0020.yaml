@@ -1,0 +1,16 @@
+id: cysa-q-0020
+exam: cysa
+lang: pt-br
+scenario: "Os notebooks da equipe de vendas raramente se conectam à rede do escritório ou à VPN, então a varredura semanal da rede não encontra a maioria deles."
+question: "Qual abordagem de varredura resolve esse problema?"
+options:
+  - { id: a, text: "Varredura baseada em agente que envia resultados do notebook onde quer que ele esteja" }
+  - { id: b, text: "Varreduras externas pela internet" }
+  - { id: c, text: "Varreduras internas sem agente com maior frequência" }
+  - { id: d, text: "Monitoramento passivo no datacenter" }
+explanation:
+  correct: "Um agente é executado no endpoint e envia os resultados ao console pela internet. Assim, a cobertura não depende da localização na rede."
+  wrong:
+    b: "Os roteadores domésticos ocultam os notebooks."
+    c: "Os notebooks continuam fora da rede."
+    d: "Os notebooks não enviam tráfego para esse local."

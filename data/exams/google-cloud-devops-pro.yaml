@@ -6,9 +6,9 @@ exams:
     code: Professional Cloud DevOps Engineer
     version: "Exam guide live November 23, 2026"
     target_for_content: true
-    version_notes: "Google says the new English guide applies to exams on or after November 23, 2026. No numbered exam version or retirement date is stated. The Japanese guide transition date is unclear."
+    version_notes: "Google says the new English guide applies to exams on or after November 23, 2026. No numbered exam version or retirement date is stated."
     exam_languages: [en, ja]
-    language_notes: "Google lists English and Japanese. Polish is not listed."
+    language_notes: "Google lists English and Japanese. Polish is not listed. The course follows the English guide. The Japanese guide lists 15%, 27%, 23%, 20% and 15%. The Japanese transition date is unconfirmed. Checked 2026-12-13."
     question_count: "50 to 60 multiple choice questions"
     question_types: [multiple choice]
     duration_minutes: 120
@@ -18,9 +18,10 @@ exams:
     price_usd: "200 plus tax where applicable"
     retirement: "not stated"
     level: professional
-    checked: 2026-12-12
+    checked: 2026-12-13
     notes: "No prerequisites. Google recommends 3 or more years of industry experience, including 1 or more years designing and managing production systems using Google Cloud. The certification is valid for 2 years."
     sources:
+      - https://services.google.com/fh/files/misc/professional_cloud_devops_engineer_exam_guide_japanese.pdf
       - https://cloud.google.com/learn/certification/cloud-devops-engineer
       - https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf
     domains:

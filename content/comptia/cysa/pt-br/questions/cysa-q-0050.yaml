@@ -1,0 +1,20 @@
+id: cysa-q-0050
+exam: cysa
+lang: pt-br
+scenario: Uma estação de trabalho envia pequenas consultas DNS a cada 60 segundos para subdomínios aparentemente aleatórios de um domínio.
+question: O que isso provavelmente indica?
+options:
+- id: a
+  text: Pré-busca normal do navegador
+- id: b
+  text: Atualização de driver de impressora
+- id: c
+  text: Comando e controle ou exfiltração de dados por DNS
+- id: d
+  text: Renovação de concessão DHCP
+explanation:
+  correct: Beaconing regular e subdomínios codificados sugerem C2 ou tunelamento por DNS.
+  wrong:
+    a: Não ocorre em intervalos fixos para subdomínios aleatórios.
+    b: Não tem relação.
+    d: Usa outro protocolo.

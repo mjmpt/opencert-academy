@@ -1,0 +1,16 @@
+id: dva3-q-0023
+exam: dva-c03
+lang: pt-br
+scenario: "Uma tabela de sessões deve marcar os registros para exclusão após 24 horas, sem um trabalho de exclusão agendado."
+question: "Qual recurso o desenvolvedor deve usar?"
+options:
+  - { id: a, text: "Um job noturno com Scan e DeleteItem" }
+  - { id: b, text: "DynamoDB Streams" }
+  - { id: c, text: "Point-in-time recovery" }
+  - { id: d, text: "Time to Live com um atributo de timestamp de expiração" }
+explanation:
+  correct: "O TTL do DynamoDB marca um item para exclusão assíncrona após seu timestamp Unix. A expiração não define um prazo exato de exclusão, e as exclusões por TTL não consomem capacidade de gravação."
+  wrong:
+    a: "Gera custo de leituras e escritas e exige código."
+    b: "Registra mudanças; não apaga itens."
+    c: "É um recurso de backup."
