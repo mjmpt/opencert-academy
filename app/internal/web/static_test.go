@@ -36,6 +36,12 @@ func TestStaticPages(t *testing.T) {
 			t.Errorf("%s: status %d", path, resp.StatusCode)
 			continue
 		}
+		if strings.Contains(body, "#desktop-app") || strings.Contains(body, "example.test/repo/releases") {
+			t.Errorf("%s: unexpected download link", path)
+		}
+		if path == "/en/progress/" && !strings.Contains(body, "Save a course once") {
+			t.Error("progress page lacks offline study guidance")
+		}
 		if !strings.Contains(body, want) {
 			t.Errorf("%s: missing %s", path, want)
 		}
